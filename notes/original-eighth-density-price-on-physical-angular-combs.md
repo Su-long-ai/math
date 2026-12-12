@@ -49,4 +49,31 @@ where the prime logarithm is absorbed into \(M^\epsilon\). If \(A=\rho V^2/n\) i
 \]
 For the second inequality use \(V\le n\). For a genuine dyadic shell \(V\le|F|<2V\), set \(E\) to the intersection of that shell and \(I\); its actual eighth contribution differs from \(|E|V^8\) by a fixed factor. The same proof permits this shell version without changing the center or prime bank. One \(n^{-o(1)}\)-dense coherent comb therefore pays the fifth-scale amount in that amplitude shell whenever \(\rho V^2/n\) tends to infinity. This does not require \(V\) to be near \(n\); for instance fixed \(V\ge n^{1/2+\delta}\) and \(\rho=n^{-o(1)}\) are sufficient. A single ordinary real angular interval is \(D=1\).
 
-**Scope and non-claims.** A small measure discrete high set need not be dense in any useful complete comb. The theorem also does not sum over many different centers or separate sparse rational denominators for free. In the hypothetical near-six regime \(\mu=n^{-2-o(1)}\), \(V=n^{1-o(1)}\), the union of normalized physical angle images for \(q\asymp n^{1-\eta}\) must have size at least \(n^{-\max(1,2\eta)-o(1)}\), by the two alternatives in (1). For \(\eta<1/2\) the unconditional lower here is only \(n^{-1-o(1)}\); the larger \(n^{-2\eta-o(1)}\) lower applies only on the small-baseline alternative. To exclude near-six via this receiver one must actually supply a smaller common dilation image for a substantial physical shell. No such supply is proved here. No sliding signed central mode, selected residue prior, or unavailable power-scale input is assumed.
+## Sparse grids and arbitrary small subbanks after one genuine row purge
+
+There is a uniform refinement useful when selecting the prime bank *after* fixing a rational grid. For \(q,q'\in[Q,2Q]\) set
+\(\mathcal G(q,q')=\sum_{s\ne0}r_{qs}r_{q's}\), a nonnegative matrix. The unweighted full-bank Gram bounds its total by \(M^\epsilon n^2\). For each \(\epsilon>0\), use this bound initially with a smaller exponent and delete rows whose full sum exceeds \(M^\epsilon n^2/Q\). The deleted ordinary primes are \(o(Q/\log Q)\) when \(Q\) tends to infinity at a fixed power of \(M\) (the small number of bounded \(Q\) cases does not enter the asymptotic assertions). For every subset \(\mathcal P'\) of the remaining primes, of cardinality \(K'\), coefficient domination now gives
+\[
+ \left\|\sum_{q\in\mathcal P'} G_q\right\|_2^2
+     \ll_{f,\epsilon} M^\epsilon n^2 K'/Q .
+\]
+All centers \(\theta_0\) and all subsequent subbanks are covered by the same nonnegative row deletion. The pullback receiver (1) thus strengthens to
+\[
+ K' Q\,(V^2\mu-c|J|)_+^2
+       \ll_{f,\epsilon} M^\epsilon n^2 |J| .                         \tag{3}
+\]
+
+For example, let \(M=n^{O(1)}\), \(\mu=n^{-2+o(1)}\), \(V=n^{1-o(1)}\), and \(Q\asymp n^{1-\eta}\) for fixed \(0<\eta<1\). For **every** subbank of the retained \(q\)'s of size \(K'\le c_0V^2/(nQ)\), one has
+\[
+ \left|\bigcup_{q\in\mathcal P'}q(E-\theta_0)\right|
+      \gg M^{-\epsilon} K' Q\mu\, (V/n)^4\, (n^2\mu),
+\]
+with an absolute sufficiently small \(c_0\). Indeed the set on the left has size \(\le 2K'Q\mu\), which puts it in the small-baseline branch of (3). At near-six scales, apart from subpower factors this is its maximal possible union size. No claim of disjointness between a single pair of images follows.
+
+For an incomplete rational comb, let \(R\subseteq\mathbb Z/D\) be any chosen label set and \(I=\theta_0+R+[-h,h]\), \(\rho=\mu/|I|\), \(0<h<1/(2D)\). Use a largest residue class modulo \(D\) of the retained primes, with \(K'\gg Q/(D\log Q)\); no prime-in-progression theorem is needed. Its common multiplier on labels is some \(a\in\mathbb Z/D\), so \(J=aR+[-2Qh,2Qh]\) has \(|J|\le2Q|I|\), even when the enlarged windows overlap or \(a\) is not invertible. With \(Q\asymp \rho V^2/n\) of suitably small constant as before, and at polynomial \(Q\), (3) yields
+\[
+  |E|\,V^8\ll_{f,\epsilon} M^\epsilon \frac{D\,n^3 V^2}{\rho^2}.
+\]
+Unlike filling the grid with empty arcs, this uses density on the *actual chosen sparse comb*. For a medium band \(V=n^{1-\sigma}\), density \(n^{-o(1)}\), this pays the fifth scale whenever \(D\le n^{2\sigma+o(1)}\), provided the bank size \(Q\) is polynomial. There is no assertion that the original high band has such a sparse placement.
+
+**Scope and non-claims.** A small measure discrete high set need not be dense in any useful complete comb. The theorem also does not sum over many different centers or separate sparse rational denominators for free. In the hypothetical near-six regime \(\mu=n^{-2+o(1)}\), \(V=n^{1-o(1)}\), the union of normalized physical angle images for \(q\asymp n^{1-\eta}\) must have size at least \(n^{-\max(1,2\eta)-o(1)}\), by the two alternatives in (1). For \(\eta<1/2\) the unconditional lower here is only \(n^{-1-o(1)}\); the larger \(n^{-2\eta-o(1)}\) lower applies only on the small-baseline alternative. To exclude near-six via this receiver one must actually supply a smaller common dilation image for a substantial physical shell. No such supply is proved here. No sliding signed central mode, selected residue prior, or unavailable power-scale input is assumed.

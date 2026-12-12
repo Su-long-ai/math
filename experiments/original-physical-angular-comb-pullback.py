@@ -36,3 +36,25 @@ assert all(a*a + b*b <= unweighted[s]**2 for s, (a,b) in coeff.items())
 assert sum(a*a+b*b for a,b in coeff.values()) <= sum(v*v for v in unweighted.values())
 assert r[0] == sum(f[x] == f[y] for x,y in product(X, repeat=2))
 print(f"PASS: exact inverse branches with noninjective comb dilation and {len(coeff)} marked weighted coefficients")
+
+# For a selected subbank the fixed nonnegative full Gram rows dominate all later phases.
+unphased = {q: Counter({d//q: count for d, count in r.items() if d and d % q == 0})
+            for q in qs}
+rows = {q: sum(sum(count * unphased[qp][s] for s, count in unphased[q].items())
+               for qp in qs) for q in qs}
+for subset in (qs[:1], qs[1:], qs):
+    coeff = defaultdict(lambda: [0, 0])
+    for q in subset:
+        for s, count in unphased[q].items():
+            a, b = phase[q*s % 4]
+            coeff[s][0] += count*a
+            coeff[s][1] += count*b
+    assert sum(a*a+b*b for a,b in coeff.values()) <= sum(rows[q] for q in subset)
+
+D_sparse, R_sparse, qq = 4, (0, N//4), (3, 7)
+assert len({q % D_sparse for q in qq}) == 1
+I_sparse = {(b+t) % N for b in R_sparse for t in (-1,0,1)}
+J_sparse = {(qq[0]*b+t) % N for b in R_sparse for t in range(-7,8)}
+assert all({q*a % N for a in I_sparse} <= J_sparse for q in qq)
+assert len(J_sparse) <= 7*len(I_sparse)
+print("PASS: simultaneous full row dominance and a selected sparse-label comb")
