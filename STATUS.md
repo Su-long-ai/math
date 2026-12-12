@@ -1,5 +1,9 @@
 # STATUS
 
+## 2026-12-12 — Entropy-interpolated power moduli and a constant near-unit window
+
+**PROVED; arbitrary middle amplitudes remain OPEN.** [Power projection](checkpoints/original-entropy-interpolation-cheap-power-moduli.md) supplies an optimal exponent common physical power modulus to any finite list of polynomial-height low-doubling integer sets, for a prescribed denominator exponent. [Sublog-rank occupancy and near-unit width](checkpoints/original-all-sublog-rank-and-fixed-near-unit-width.md) now work for r=o(log M) and respectively a fixed positive deficit depending only on the desired saving accuracy and f. The latter gives fifth scale on that piece of the original spectrum, without a near-unit dominance assumption. [Finite checks](https://github.com/Su-long-ai/math/actions/runs/49001847883/job/150720213023) passed. No unrestricted small-doubling chart of controlled volume and no lower bound on the new bounded-order vertical inventory are presumed.
+
 ## 2026-12-12 — Fifth-scale conditional receivers on actual source-target fibres
 
 **PROVED receivers; supply and the full n⁵ theorem OPEN.** [True single return via surface codegrees](checkpoints/original-single-secant-source-weighted-surfaces.md), integrating [0a7d3857](https://github.com/Su-long-ai/math/commit/0a7d3857e10bb1ebe9a037d5e0b696322977f687) and the direct projective transfer; [parallel sections via the triple difference ledger](checkpoints/original-parallel-sections-and-a-fifth-scale-receiver.md), including arbitrary fourth-target intercepts and varying modular directions. Subpower coverage of the original T₈ by subpower menus across sufficiently many primes would give the desired fifth power. This is not an absolute n⁵ estimate on arbitrary bare octets. [Exact finite and numerical checks](https://github.com/Su-long-ai/math/actions/runs/48998416453/job/150709051344) passed.

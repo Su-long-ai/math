@@ -1,0 +1,18 @@
+name: Original entropy interpolation and cheap power moduli
+on:
+  push:
+    paths:
+      - "checkpoints/original-entropy-interpolation-cheap-power-moduli.md"
+      - "checkpoints/original-all-sublog-rank-and-fixed-near-unit-width.md"
+      - "experiments/original_entropy_interpolation_moduli.py"
+      - ".github/workflows/original-entropy-interpolation-moduli.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_entropy_interpolation_moduli.py
