@@ -117,3 +117,36 @@ Here \(s_0\) is arbitrary real, all top digits are arbitrary, and the same raw-m
 Apply (3), the same complete curve bound, and \(A_\ell(0)=\mathbf1_{\ell=0}\) as above.
 
 In particular any supplied collection of genuinely marked \(H_p(s)\ge n^{6-o(1)}/p^3\) native shifts has at most \(\sqrt p\,n^{o(1)}\) distinct lower pairs on a fixed-degree nonlinear curve. This also applies when the marked correlation was inherited by [true common high overlaps](https://github.com/Su-long-ai/math/blob/68bd00f4151f36d2e344f9957cb7a6da78973820/notes/original-true-high-keys-amplify-raw-marked-pair-correlation.md) at \(T=n^{6-o(1)}\), without changing the physical lag, raw mark, or exponent in that supplier. It does **not** transfer an unmarked high \(H(s)\) whose overlap does not satisfy that supplier, and does not pay a straight line of lower pairs.
+
+
+## Arbitrary fixed native depth, and curves in a proper affine subspace
+
+Let \(h>s\ge1\) be fixed, \(D=p^s\), \(d=h-s\), and replace the raw classes \(X_r\) by classes modulo \(D\). Assume the actual true bounds
+\[
+ R_D=\sum_{r\bmod D}|X_r|^2\le (n^2/D)n^{o(1)},\quad
+ |(2S-2S)\cap p^h\mathbb Z|\le n^{o(1)},\quad D\le n^{1-\epsilon}.
+\]
+These raw bounds are hypotheses when \(s>1\); no prime-power divisor average is silently substituted for them. For \(s=1\) the typical raw bound is immediate from ordinary raw difference divisors; the score kernel is available in the near-six low-fold model when \(h\beta\ge2\). Retain the same physical \(G_D=C_D^{\rm raw}-D_0\) and \(H_D\) with \(|D_0|\le3n\). For \(g\) a native numerator, write its **true** lower \(d\) digits as \(b_0,\ldots,b_{d-1}\), with any top \(s\) digits whatever. Suppose the lower-digit points lie on a bounded-degree absolutely irreducible algebraic curve \(\mathcal C\subset\mathbb A^d(\mathbb F_p)\), whose affine span has dimension \(r\). Then
+\[
+ \boxed{\quad
+ \sum_{\mathcal C(\mathbb F_p)}
+ H_D(a_0+g/p^h)
+ \ll n^{o(1)}\bigl(\sqrt p\,R_D^3+p^{d-r+1}R_D^2\bigr).
+ \quad}                                                                   \tag{8}
+\]
+The analogous \(G_D^2\) bound has \(R_D^2,R_D\) in place of \(R_D^3,R_D^2\). Hence with the genuinely inherited \(H_D\ge n^{6-o(1)}/D^3\), a curve contains at most
+\[
+                 n^{o(1)}\bigl(\sqrt p+K p^{1-r}\bigr),\qquad K=p^h/n^2 .
+\]
+In particular **any** geometrically nonlinear curve (\(r\ge2\)) is vetoed at the natural \(K\)-scale when \(K\ge p^{1/2+\eta}\), even if it only varies in two of the many lower digits. For example \(h=5,s=1,\beta=.48\) gives \(K=n^{.40+o(1)}\) and \(\sqrt p=n^{.24+o(1)}\), entirely below the square-root raw prime scale. The strip has to arise on actual lower digits of high keys; the displayed estimate does not supply a geometric relation or high overlaps.
+
+For the proof, a true marked \(G_D^2\) score is \(\Lambda=D w\), so the upper \(s\) digits disappear exactly. Let \(w=\sum_{j=0}^{d-1}p^jv_j\bmod p^d\), canonical digits. The exact physical phase factors as
+\[
+ e(gw/p^d) = \prod_{i=0}^{d-1}
+      e(b_i v_{d-1-i}/p)\,
+      e(b_i A_i/p),\qquad
+      A_i=\frac{w\bmod p^{d-1-i}}{p^{d-1-i}}\in[0,1).
+\]
+Use the same finite Fourier expansion of \(e(b_i A_i/p)\) in \(b_i\) as in (3), with coefficients \(a_{\ell_i}(A_i)\) of uniformly logarithmic \(\ell^1\) norm. Their dependence is **triangular**: the factor containing \(v_j\) as the main linear coefficient depends in its carry only on \(v_0,\ldots,v_{j-1}\). Let \(L\subset\mathbb F_p^d\) be the linear space of coefficient vectors whose linear form is constant on \(\mathcal C\), of cardinality \(p^{d-r}\). For one fixed \(\eta\in L\), summing the absolute exceptional weights over \(v_{d-1},v_{d-2},\ldots,v_0\) costs at most \((O(\log p))^d\): the required entry in each correction is \(\ell_{d-1-j}=\eta_{d-1-j}-v_j\), and among the surviving factors \(v_j\) occurs only in that Fourier coefficient. Thus the **total** exceptional budget over all \(w\) is \(p^{d-r}n^{o(1)}\), not a product of worst pointwise carry counts. When \(r=d\) the only residue in this budget is \(w=0\) by the same triangular induction and \(a_\ell(0)=\mathbf1_{\ell=0}\).
+
+Normalize the curve and apply the complete additive bound to each nonconstant linear form. Every finite normalization and pole order has bounded complexity, and a nonconstant linear function on the projective curve has a pole of bounded positive order \(<p\). The average per such coefficient on the complete curve is therefore \(O(\sqrt p)\), without a parameter completion. Multiplying by the full spectral mass \(\le R_D^3n^{o(1)}\) gives the first term in (8). For each fixed \(w\bmod p^d\), freeze one true nonzero chord: the true p-adic score kernel gives at most \(R_D n^{o(1)}\) in total absolute coefficients of \(G_D^2\) on that residue, hence at most \(R_D^2n^{o(1)}\) squared. Multiply by the triangular exceptional budget and the \(O(p)\) curve points to obtain the second term. For \(G_D^2\) without autocorrelation there is no coefficient square and the full absolute budget is \(O(R_D^2)\), giving its stated variant.

@@ -126,3 +126,53 @@ assert abs(h_dir-h_split) < 1e-9*max(1,abs(h_dir))
 assert abs(h_dir.imag) < 1e-8*max(1,h_dir.real) and h_dir.real > 0
 print(f"marked exact correlation uses {len(rho)} physical two-chord lags; "
       f"native carry discrepancy={abs(h_dir-h_split):.4g}")
+
+
+# General d triangular carry, including a one-dimensional constant-form space.
+def carry_coeff(p0, A_num, A_den, ell):
+    return sum(e(b*(A_num-ell*A_den), p0*A_den) for b in range(p0))/p0
+
+p0,d0=11,4
+for w in (1, 20, 347, 877, p0**d0-15):
+    for digits in ((1, 2, 3, 4), (4, 4, 4, 4), (10, 2, 9, 5), (10,10,10,10)):
+        g = sum(b*p0**i for i,b in enumerate(digits))
+        prod = 1+0j
+        for i,b in enumerate(digits):
+            j = d0-1-i
+            v = w//p0**j % p0
+            A_num = w % p0**j
+            sub = sum(carry_coeff(p0,A_num,p0**j,ell)*e(b*(v+ell),p0)
+                      for ell in range(p0))
+            prod *= sub
+        assert abs(prod-e(g*w,p0**d0)) < 1e-12
+
+# A proper affine span: digits (t, t², 2t+3t²+5, 4t−t²+8), rank 2.
+# Dummy low fields p0 tiny enough to exhaust the true triangular normal space.
+L = []
+for y in range(p0):
+    for z in range(p0):
+        eta = ((-2*y-4*z)%p0,(-3*y+z)%p0,y,z)
+        assert len({(eta[0]*t+eta[1]*t*t+eta[2]*(2*t+3*t*t+5)+
+                     eta[3]*(4*t-t*t+8))%p0 for t in range(p0)}) == 1
+        L.append(eta)
+assert len(set(L))==p0**2
+cache={}
+max_wt=0
+for eta in ((0,0,0,0),L[1],L[-1]):
+    mass=0.0
+    for w in range(p0**d0):
+        weight=1.0
+        for j in range(d0):
+            num,den=w%p0**j,p0**j
+            v=w//den%p0
+            ell=(eta[d0-1-j]-v)%p0
+            key=(num,den,ell)
+            if key not in cache:
+                cache[key]=abs(carry_coeff(p0,num,den,ell))
+            weight*=cache[key]
+        mass+=weight
+    max_wt=max(max_wt,mass)
+    assert mass < 81
+    if eta==(0,0,0,0):
+        assert abs(mass-1)<1e-10
+print(f"deep native digits={d0}; rank-two constant spectra={len(L)}; tested carry masses ≤{max_wt:.5g}")
