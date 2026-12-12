@@ -1,5 +1,9 @@
 # STATUS
 
+## 2026-12-12 · Regular offsets on unrelated raw rows (main target OPEN)
+
+[Proved](checkpoints/original-regular-offset-tilted-moment-strip.md) for at most \(K\) rows of length \(K\), holes allowed, with each own pitch regular as specified: \(T_8\le M^{o(1)} K^{118/11}\), improving to \(M^{o(1)} K^{21/2}\) on the \(K^3\)-high tail. The row test uses signed quadratic and cubic moments in addition to the linear moment; the terminal descent permits **different** complementary exclusions against every row. [CI](https://github.com/Su-long-ai/math/actions/runs/49025374898/job/150796553379) on source `b0d964f8` tested 50,640 proper words and pure/nonpure mixed contractions, not the asymptotic estimate. The family is restricted; neither arbitrary singular rows nor arbitrary sparse sets follow.
+
 ## 2026-12-12 · Full eighth moment on disparate raw rows: \(11/2\) at square-root capacity (main target OPEN)
 
 [Proved](checkpoints/original-unrelated-pitch-terminal-descent.md): \(M^\epsilon\{R^2n^4+R^3K[n^3K+R(n^3+n^2K^2)]\}\) for completely independent offsets and pitches. Exact quadratic progression indicators and derivative-divisor accounting control the angular terminal palettes; within-row rectangles have the shorter width and squared pitch. [CI](https://github.com/Su-long-ai/math/actions/runs/49022453653/job/150787088118) on source `f1d34c7a` tested pure and nonpure, complex and unit weights. No claim of a raw row inverse or of paying arbitrary sparse inputs.

@@ -1,0 +1,17 @@
+name: Original tilted moment strip
+on:
+  push:
+    paths:
+      - "checkpoints/original-regular-offset-tilted-moment-strip.md"
+      - "experiments/original_tilted_moment_strip.py"
+      - ".github/workflows/original-tilted-moment-strip.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_tilted_moment_strip.py
