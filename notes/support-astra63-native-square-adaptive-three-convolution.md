@@ -58,6 +58,25 @@ Hence on a bank of \(K\asymp n/\log n\) prescribed native primes,
 \]
 The bound is uniform separately at each \(p\), so that one may choose the worst menu on each prime before averaging. In the near-sixth regime and with \(J\ll 1+p^{1-\gamma}\), all terms have a power saving relative to \(T_8\) as soon as \(\gamma>1/2\), for this effective-modulus-\(p\) case only. Markov gives a power saving on all but a vanishing proportion of the **same** primes. Joining this with §2 now deals with all nonconstant square-modulus rows at \(\gamma>1\), including a mixture of primitive and effective-modulus-\(p\) owners. This is not a guarantee for one arbitrarily appointed exceptional prime.
 
+## 4. Optional prescribed higher prime powers
+
+The convolution argument is not specific to exponent two. Let \(P\asymp n^\beta\), \(h\) be fixed with \(h\beta\ge2\), and \(q=p^h\). At almost every prime of this dyad the physical-stencil theorem, for \(Y=2S\) and powers \(1,\ldots,h\), implies
+\[
+ \#\{d\in S-S:d\equiv t\bmod p^j\}
+       \le n^{(2-j\beta)_++o(1)}
+\]
+for every \(j\) and \(t\): subtract one member of the fibre and add a representative of each \(Y\)-residue to the resulting kernel; the sums are distinct in \(2Y-Y\). The binary divisor cap and the exception of at most \(3n\) true equal-score pairs then give
+\[
+ r_{p^j}(t)\le n^{o(1)}\big(n{\bf1}_{t=0}+n^{(2-j\beta)_+}\big),
+ \qquad
+ \|r_{p^h}\|_2\le n^{1+o(1)} .
+\]
+With two unit coefficients selected as in §2, write the third as \(p^v c'\) with \(c'\) a unit and \(0\le v<h\), and let the accepted offsets form an interval of \(R\) residues. Its lift contributes at most \(n^{4}\) times the resulting per-source bound, and the squared bridge norm is at most
+\[
+ n^{o(1)}\Big[nR+n^{(2-(h-v)\beta)_+}\big(R+R^2/p^v\big)\Big].
+\]
+Indeed the bridge support is on multiples of \(p^v\), and \(\sum_{t\in p^v\mathbb Z/q\mathbb Z}r_{I-I}(t)\le R(1+R/p^v)\) for a cyclic interval (doubling the constant is harmless). In the natural-size case \(h\beta=2\) this is \(n^{o(1)}(nR+p^v R+R^2)\); it saves a power on the near-sixth core whenever \(R\) is a fixed power below both \(n\) and \(p^{h-v}\). For instance at \(p\asymp n^{2/3}, q=p^3\), a unit or valuation-one remaining coefficient tolerates \(R<n^{1-\eta}\); for valuation two the threshold is \(R<n^{2/3-\eta}\). This does not select a direction, and makes no claim for every residue class of a fixed exceptional prime.
+
 The [finite GitHub Actions fixture](../experiments/astra63_native_square_adaptive_arcs.py) checks all three coefficient cases, including the \(p\)-multiple and wrapped intervals, with genuine exact-total records for two cubics. This is a check of the identities and upper-bound transfer, not experimental evidence that near-sixth cores exist.
 
 **Provenance:** Astra63 adversarial endpoint line; derived from the physical-stencil prime-power theorem plus the fixed cubic binary divisor bound. No third-party submission.
