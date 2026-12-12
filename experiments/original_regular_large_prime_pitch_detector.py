@@ -53,3 +53,72 @@ for n in (10, 14, 18):
     t8 = sum(v*v for v in r4.values())
     assert t8 * len(r4) >= n**8 and t8 * (4*n**3+1) >= n**8
 print(f"{good} nontrivial quadratic reconstructions, {checked} certificate hits, {raw_wrap} genuinely wrapped hits; 3 true fifth-scale interval controls")
+
+
+def integer_det(rows):
+    matrix = [list(row) for row in rows]
+    previous, sign, n = 1, 1, len(matrix)
+    for i in range(n-1):
+        if not matrix[i][i]:
+            pivot_index = next((j for j in range(i + 1, n) if matrix[j][i]), None)
+            if pivot_index is None:
+                return 0
+            matrix[i], matrix[pivot_index] = matrix[pivot_index], matrix[i]
+            sign = -sign
+        pivot = matrix[i][i]
+        for j in range(i+1, n):
+            for k in range(i+1, n):
+                numerator = pivot * matrix[j][k] - matrix[j][i] * matrix[i][k]
+                assert numerator % previous == 0
+                matrix[j][k] = numerator // previous
+            matrix[j][i] = 0
+        previous = pivot
+    return sign * matrix[-1][-1]
+
+higher_nonzero = 0
+for d in (1, 2, 3):
+    # The actual derivative ratio for f(x)=x^3+2x is a quadratic.
+    p = 101
+    cols = [(i, a) for i in range(d + 1) for a in range(3*d - 2*i + 1)]
+    v_powers = sum(i for i, a in cols)
+    assert len(cols) == (d + 1)*(2*d + 1)
+    for shift, step, root in ((4, 6, 3), (1, 2, 9), (9, 3, 10)):
+        root_derivative_inv = pow((3*root*root + 2) % p, -1, p)
+        rows, changed, reduced = [], [], []
+        for t in range(len(cols)):
+            y = shift + step*t
+            u = 1+(t % 4)
+            exact = u * (3*y*y+2) * root_derivative_inv
+            v = (exact + p//2) % p - p//2
+            assert (v-exact) % p == 0
+            rows.append([t**a * u**(d-i) * v**i for i, a in cols])
+            changed.append([t**a * u**(d-i) * (v-exact)**i for i, a in cols])
+            reduced.append([t**a * u**(d-i) * ((v-exact)//p)**i for i, a in cols])
+        original = integer_det(rows)
+        assert original == integer_det(changed)
+        assert original == p**v_powers * integer_det(reduced)
+        higher_nonzero += bool(original)
+assert higher_nonzero >= 3
+print(f"{higher_nonzero} nonzero wrapped higher-degree determinants with the full forced prime valuation")
+
+# Test the root-packing claim, including repeated factors and prime powers.
+count_root_pack = 0
+for q in (2, 3, 5):
+    for exp in (2, 3, 4):
+        for c0 in range(-2, 3):
+            for c1 in range(-2, 3):
+                for c2 in range(-2, 3):
+                    for c3 in range(-2, 3):
+                        coeff = (c0,c1,c2,c3)
+                        if all(c % q == 0 for c in coeff):
+                            continue
+                        d = max(i for i, c in enumerate(coeff) if c)
+                        if d == 0:
+                            continue
+                        modulus = q**exp
+                        step = q**((exp+d-1)//d)
+                        roots = {t % step for t in range(modulus)
+                                 if (c0+t*(c1+t*(c2+t*c3))) % modulus == 0}
+                        assert len(roots) <= d
+                        count_root_pack += 1
+print(f"{count_root_pack} primitive prime-power root-packing checks")
