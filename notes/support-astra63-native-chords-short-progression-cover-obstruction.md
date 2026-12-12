@@ -77,4 +77,28 @@ Retain all but these roots and split into the two tails. For fixed genuine sourc
 \]
 All same-residue pairs on the retained roots supply \(\gg N=nm\) genuine off-diagonal chords by Cauchy. Consequently \(J=o(m)\) and total physical width \(o(mL^2)\) cannot cover \(Z\). This can be applicable even when individual intervals are much too long for the low-volume integer-AP test. At critical scale the width threshold is \(m M^2 n^{-2\gamma}\), far larger than the integer cover length \(N\); its proof uses a true anchor and one-variable monotonicity, not a determinant estimate for false arbitrary \(h,s\) points. As before, such an interval cover is not supplied merely by small additive fold.
 
+
+## 5. All composite moduli, and subpower-many much longer progressions
+
+There is also an all-modulus (not merely typical-prime) obstruction in the critical near-Sidon regime. For every integer \(q\) of polynomial height, including \(p\)-power and mixed factors,
+\[
+        |Z\bmod q|\ \ge\
+        n^{-o(1)}\frac{m}{\,1+M/(p q)\,}.                               \tag{5}
+\]
+In particular it misses no potentially bad high composite modulus \(q\ge M/p\). This lower bound is smaller than a typical optimal projective estimate; it applies to **every** individual modulus \(q\), even one chosen after seeing all of \(X\).
+
+To prove it, for any desired fixed \(\epsilon>0\), remove the roots \(y\) with \(\gcd(f'(y),q)>n^\epsilon\). Uniformly in \(q\) this deletes only \(o(n)\) roots. Indeed, for any divisor \(d>n^\epsilon\) of \(q\), completing the square reduces \(f'(y)\equiv0\bmod d\) to a square congruence with fixed discriminant. If the discriminant is nonzero, there are \(d^{o(1)}\) classes modulo \(d\): away from the finitely many bad primes the roots are simple and there are at most two, and at the finitely many bad primes the larger valuation of the fixed discriminant bounds the extra multiplicity independently of the exponent. If the discriminant is zero, the square root of the modulus forces a linear congruence of modulus at least \(\sqrt d/O_f(1)\). Thus in both cases the bad roots are in \(d^{o(1)}\) classes of modulus at least \(\sqrt d/O_f(1)\). A single class of step \(h\) has at most \(n^{1+o(1)} h^{-1/4}+n^{1/2+o(1)}\) original roots by raw energy and the fact that its actual differences lie in at most \(O(1+M/h)\) values. Sum this at most \(n^{o(1)}\) times over \(d\mid q\). The same deletion can be done for a subpower list of moduli simultaneously.
+
+For a given native residue \(r\), write \(y=r+pt\) and \(G_r(t)=(f(r+pt)-f(r))/p\in\mathbb Z[t]\). Note \(G_r'(t)=f'(y)\) exactly. For any fixed value of \(G_r(t)\bmod q\), after the deletion there are at most \(n^{3\epsilon+o(1)}\) residue classes of \(t\bmod q\). One can see this without any squarefree requirement. Fix the derivative gcd \(d\mid q\) and at a prime \(\ell^k\Vert q\) put \(v=\min(k,v_\ell(G_r'(t)))\). If \(v=0\), there are at most three simple roots of the congruence. If \(v=k\), the trivial \(\ell^k\) bound suffices. For \(0<v<k\), among solutions \(t'\equiv t\bmod\ell^{v+1}\), Taylor expansion shows that
+\(v_\ell(G_r(t')-G_r(t))=v+v_\ell(t'-t)\) when \(t'\ne t\); hence the solutions in each such class all agree modulo \(\ell^{k-v}\) and occupy at most \(\ell^v\) classes modulo \(\ell^k\). Taking at most \(\ell^{v+1}\le\ell^{2v}\) initial classes gives \(\le\ell^{3v}\) solutions. Multiply locally and sum over the subpower number of \(d\)'s. This argument works even when \(\ell=p\) since the derivative above is the actual one.
+
+For each actual source \(x\in X_r\), the difference \(z\) belongs to one of \(|Z\bmod q|\) classes and determines \(G_r(t_y)\bmod q\). Each allowed \(t_y\) class has \(O(1+M/(p q))\) true \(y\)'s in the physical range. The retained original rows still provide \(\gg nm\) true chords, so summing this source-wise bound gives (5) after taking \(\epsilon\) arbitrarily small. This eliminates for example a base-prime digital score host whose projection at a scale \(q\asymp M/p\) is \(o(m)\); it does not supply such a modulus from low fold alone.
+
+Combining this modular bound with the **per-source** real width argument gives a useful extension of the AP obstruction. Suppose a subpower list of arbitrary translated arithmetic progressions covers \(Z\), and every progression has length \(L_j\le pM n^{o(1)}\). All their integer pitches \(D_j\) can be taken of polynomial height or the progression has at most one integer hit in the actual score span. Do the preceding derivative deletion for all these strides and also discard \(|y|<M n^{-\epsilon}\). For one original source, the number of true remaining neighbors with \(z\) in progression \(j\) is bounded both by \(n^{O(\epsilon)+o(1)}(1+M/(p|D_j|))\) using its single congruence class, and by \(n^{O(\epsilon)+o(1)}(1+|D_j|L_j/M^2)\) using its physical span in the two monotone tails. Their minimum is at most
+\[
+     n^{O(\epsilon)+o(1)}
+             \left(1+\sqrt{\frac{L_j}{pM}}\right).
+\]
+Hence all the progressions together would capture at most \(n^{1+o(1)}\) true chords, a contradiction to \(\gg n m\) for fixed \(p=n^{\beta+o(1)}\), \(\beta<1\). The admissible progression length is now about \(pM\), not just \(N=n^2/p\); there is no constraint on total volume in this subpower-row variant. The pooled norm proof above remains useful for polynomially many short rows, where one cannot discard the derivative-exceptional roots independently for every row.
+
 **Provenance:** true original score/prime fibers and physical raw-difference receiver; no external submission. This note concerns the genuine normalized chord ledger, not a replacement with raw modular pairs.
