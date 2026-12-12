@@ -78,3 +78,32 @@ for bucket in receipts.values():
         nonzero += ls[2] != rs[2]
 assert nonzero
 print(f"PASS: {len(small)} true signed defects, {checks} anchor corrections ({nonzero} nonzero)")
+
+# Positive-fibre accounting, and modular injection without a signed-sum loss.
+from collections import Counter
+from itertools import product
+ordered_rows = defaultdict(Counter)
+for row in product(roots, repeat=radius):
+    a, b, c = signature(row)
+    ordered_rows[a, b][c] += 1
+two_moment_energy = sum(sum(fibre.values()) ** 2 for fibre in ordered_rows.values())
+three_moment_energy = sum(v**2 for fibre in ordered_rows.values() for v in fibre.values())
+key, thick = max(ordered_rows.items(), key=lambda item: len(item[1]))
+assert two_moment_energy <= len(thick) * three_moment_energy
+assert len(thick) > 1
+
+s1, s2 = key
+f_native = lambda x: x**3 + 2*x**2 + x + 3
+anchor_set = {-40, 5, 3 + p**3, 3, -40 - p**3, 719}
+representatives = {}
+for v in anchor_set:
+    representatives.setdefault(v % (p**3), v)
+translated = {
+    p**3 * cube + (3*r + 2)*p**2*s2 +
+    (3*r*r + 4*r + 1)*p*s1 + radius * f_native(r)
+    for cube in thick
+}
+assert len(translated) == len(thick)
+assert len({v % (p**3) for v in translated}) == 1
+assert len({x + y for x in translated for y in representatives.values()}) == len(thick) * len(representatives)
+print(f"PASS: true positive fibre {key} has {len(thick)} cube labels; modulo {p**3} injection retained all of them")
