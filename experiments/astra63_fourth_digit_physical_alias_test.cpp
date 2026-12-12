@@ -225,6 +225,54 @@ void generic_upper_half(int p) {
     << " proper_mod4/p^5=" << m4/std::pow(p,5) << '\n';
 }
 
+void critical_composite(int p, int l) {
+  assert(p%3==2 && l%3==2 && l<p);
+  const Int q=cube(p)*l;
+  const Int width=static_cast<Int>(std::floor(q*std::pow(p,-0.65)));
+  const int begin=p*p/2+1;
+  std::vector<Int> cubes(p*p+1);
+  for(int x=begin;x<=p*p;++x) cubes[x]=cube(x)%q;
+  std::mt19937_64 rng(0x9e7a26dULL + q);
+  std::uniform_int_distribution<Int> unit(1,q-1), offset(0,q-1);
+  std::vector<std::vector<int>> best(p);
+  int largest=0;
+  Int best_a=0,best_b=0;
+  for(int rep=0;rep<64;++rep) {
+    Int a;
+    do {a=unit(rng);} while(a%p==0 || a%l==0);
+    const Int b=offset(rng);
+    std::vector<std::vector<int>> current(p);
+    for(int x=begin;x<=p*p;++x)
+      if(x%p && x%l && (a*cubes[x]+b)%q<width) current[x%p].push_back(x);
+    int good=0;
+    for(const auto& g:current) if(g.size()>=2) ++good;
+    if(good>largest) {
+      largest=good; best_a=a; best_b=b; best=std::move(current);
+    }
+  }
+  std::vector<int> roots;
+  for(const auto& g:best) if(g.size()>=2) {
+    std::uniform_int_distribution<int> draw(0,static_cast<int>(g.size())-1);
+    roots.push_back(g[draw(rng)]);
+    if(roots.size()==120) break;
+  }
+  assert(static_cast<int>(roots.size())==std::min(120,largest));
+  std::vector<int> seen(p);
+  for(int x:roots) {
+    assert(x>=begin && x%p && x%l && !seen[x%p]++);
+    assert((best_a*cubes[x]+best_b)%q<width);
+  }
+  const U64 e=proper_moment(roots,0), q8=proper_moment(roots,q), p3=proper_moment(roots,cube(p));
+  assert(e < q8 && q8 <= p3);
+  const double benchmark=std::pow(roots.size(),8)/width;
+  std::cout << "composite p=" << p << " ell=" << l << " n=" << roots.size() 
+    << " eligible=" << largest << " modulus_exponent=" << std::log(q)/std::log(p)
+    << " width/p^3=" << static_cast<double>(width)/cube(p)
+    << " multiplier=" << best_a << " offset=" << best_b << " width=" << width
+    << " proper exact/modq/modp3=" << e << "/" << q8 << "/" << p3
+    << " proper_mod_q/(n^8/width)=" << q8/benchmark << '\n';
+}
+
 int main() {
   std::cout << std::fixed << std::setprecision(7);
   for (int p : {11,17,23,29,41,53,59}) {
@@ -280,5 +328,6 @@ int main() {
     }
   }
   for(int p:{53,101,149,197}) generic_upper_half(p);
+  for(const auto& [p,l]:std::vector<std::pair<int,int>>{{53,11},{101,17},{149,23},{197,29}}) critical_composite(p,l);
   std::cout << "Finite exact tests only; angles p>17 sampled, and arc optimization is not arbitrary moment optimization.\n";
 }
