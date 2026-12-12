@@ -2,6 +2,7 @@
 #include <array>
 #include <cassert>
 #include <cstdint>
+#include <cmath>
 #include <iostream>
 #include <numeric>
 #include <map>
@@ -91,6 +92,82 @@ bool actual_read(const Row& a, const Row& b, I p, Pair& r) {
     assert(Wide(Ak)*C==Wide(Ck)*A);
     assert(Wide(Ck)*Uk+Wide(Ak-Ck)*Vk==Wide(score(ka))*Ak);
     return true;
+}
+
+void check_deep_plant(const Row& root, const std::vector<Row>& targets, I p, I k){
+    constexpr I L=64;
+    constexpr long double circle=6.283185307179586476925286766559005768L;
+    const I J=cube(p);
+    I a=1;
+    while(mod(mod(cube(k),J)*a,J)!=1)++a;
+    std::set<I> A;
+    for(I x:root)A.insert(std::abs(x));
+    for(const auto& w:targets)for(I x:w)A.insert(std::abs(x));
+    std::set<I> used;
+    for(I x:A)used.insert(mod(x,p));
+    bool consecutive=false;
+    for(I r=1;r<p&&!consecutive;++r)
+        if(!used.count(mod(k*r,p))&&!used.count(mod(k*(r+1),p))){
+            A.insert(k*r);A.insert(k*(r+1));used.insert(mod(k*r,p));used.insert(mod(k*(r+1),p));consecutive=true;
+        }
+    assert(consecutive);
+    I good=0,bad=0;
+    for(I r=1;r<=p;++r){
+        I z=mod(k*r,p); if(used.count(z))continue;
+        I t=1;
+        for(;t<=L;++t){
+            I j=r+p*t,s=mod(cube(j),J);
+            if(20*std::min(s,J-s)<J){ // true arc \|phase\|<1/20
+                I x=k*j;
+                assert(mod(a*mod(cube(x),J),J)==s);
+                A.insert(x);good++;break;
+            }
+        }
+        if(t>L){
+            I h=1+mod(1103515245*z+12345,p);
+            A.insert(z+p*h);bad++;
+        }
+        used.insert(z);
+    }
+    assert(I(A.size())==p&&I(used.size())==p&&good>0);
+    I gcd=0;
+    for(I x:A)gcd=std::gcd(gcd,x);
+    assert(gcd==1);
+    for(const auto& y:targets){
+        Pair t;
+        assert(score(root)==score(y)&&actual_read(root,y,p,t));
+        for(I x:y)assert(A.count(std::abs(x)));
+    }
+    std::map<I,int> pairs;
+    for(I x:A)for(I y:A)++pairs[cube(x)+cube(y)];
+    std::vector<std::pair<I,int>> lag;
+    lag.reserve(pairs.size()*pairs.size());
+    for(auto [x,wx]:pairs)for(auto [y,wy]:pairs)lag.emplace_back(x-y,wx*wy);
+    std::sort(lag.begin(),lag.end());
+    std::vector<I> floor_weight(p);
+    long double deep=0;
+    I T8=0;
+    for(size_t i=0,j=0;i<lag.size();i=j){
+        I w=lag[i].second;
+        for(j=i+1;j<lag.size()&&lag[j].first==lag[i].first;++j)w+=lag[j].second;
+        I s=lag[i].first,e=w*w;
+        T8+=e;
+        floor_weight[mod(s,p)]+=e;
+        deep+=e*std::cos(circle*mod(a*mod(s,J),J)/J);
+    }
+    long double shallow_max=0;
+    for(I b=1;b<p;++b){
+        long double H=0;
+        for(I t=0;t<p;++t)H+=floor_weight[t]*std::cos(circle*mod(t*b,p)/p);
+        shallow_max=std::max(shallow_max,H);
+    }
+    assert(deep>=-1e-6L*T8&&deep<=1.000001L*T8);
+    assert(shallow_max<=1.000001L*T8);
+    std::cout<<"deep same-prime host n=p="<<p<<" M="<<*A.rbegin()
+             <<"; true numerator "<<a<<" / "<<J
+             <<"; good filler "<<good<<" fallback filler "<<bad
+             <<"; T8="<<T8<<"; H(deep)/T="<<deep/T8
+             <<"; maximum H(nonprincipal shallow)/T="<<shallow_max/T8<<"\n";
 }
 
 int main(){
@@ -257,5 +334,5 @@ int main(){
              <<"; source";
     for(I x:transplanted_source)std::cout<<" "<<x;
     std::cout<<"\n";
-
+    check_deep_plant(transplanted_source,transplanted,transplanted_p,k);
 }
