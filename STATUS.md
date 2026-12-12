@@ -1,5 +1,9 @@
 # STATUS
 
+### 2026-12-12 — [All nonvertical true shift curves](checkpoints/original-exact-chord-curves.md)
+
+**Proved:** uniformly \(M^\epsilon n^4\) for any single fixed bounded-degree nonvertical curve in the true first and third difference moments; this pays integer infinity and forces at least \(n^{1+\delta-o(1)}\) distinct true third sums under polynomial-height excess. **Transfer:** nonnegative two-chord Fourier correlation, or bounded guarded weights on the original paired four-cycles, supply a same-real-lag modular zero after the exact zero is pruned. This does not price the full modular fibre. **OPEN** for arbitrary sparse alphabets without the extra exact reading.
+
 ## Guarded two-cycle transfer (12 December)
 
 [Theorem and calibration](checkpoints/original-true-cube-all-vertex-unique-lifts.md): actual unrestricted excess supplies two short-prime-labelled alternating four-cycles with all eight physical lifts unique. A clipped native density transports the signed crossed real-lag signal at the original mark. Labels are still late; **not** a pre-target bound or a proof of the unrestricted moment.
