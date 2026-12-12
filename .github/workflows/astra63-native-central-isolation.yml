@@ -28,6 +28,7 @@ on:
       - experiments/check_astra63_mixed_colour_second_digit.py
       - experiments/check_astra63_two_prime_rectangles.py
       - experiments/check_astra63_true_score_crt_rectangles.py
+      - experiments/check_astra63_true_crossed_raw_marks.py
   workflow_dispatch:
 permissions:
   contents: read
@@ -61,3 +62,4 @@ jobs:
       - run: python3 experiments/check_astra63_mixed_colour_second_digit.py
       - run: python3 experiments/check_astra63_two_prime_rectangles.py
       - run: python3 experiments/check_astra63_true_score_crt_rectangles.py
+      - run: python3 experiments/check_astra63_true_crossed_raw_marks.py
