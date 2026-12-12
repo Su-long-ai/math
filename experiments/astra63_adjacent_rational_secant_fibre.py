@@ -1324,3 +1324,120 @@ if __name__ == '__main__':
     assert 3*shQ[0]*sum((x-shP[0])**2 for x in shP)>0
     print(dict(shifted_top_common_zero_coordinate_checks=2,
                explicit_shifted_opposite_pair_guard=1))
+
+
+    # A common observed target with twelve PROPER actual equal-score
+    # target triples. The two different raw sums keep all five features
+    # active, while the exact original cubic score is unchanged.
+    def qrank(rows):
+        rows = [list(map(Q,row)) for row in rows]
+        rr = 0
+        for j in range(len(rows[0]) if rows else 0):
+            k = next((k for k in range(rr,len(rows)) if rows[k][j]),None)
+            if k is None:
+                continue
+            rows[rr],rows[k] = rows[k],rows[rr]
+            pivot = rows[rr][j]
+            for k in range(rr+1,len(rows)):
+                t = rows[k][j]/pivot
+                if t:
+                    rows[k] = [a-t*b for a,b in zip(rows[k],rows[rr])]
+            rr += 1
+        return rr
+
+    def qdet(rows):
+        rows = [list(map(Q,row)) for row in rows]
+        d = Q(1)
+        for j in range(len(rows)):
+            k = next((k for k in range(j,len(rows)) if rows[k][j]),None)
+            if k is None:
+                return 0
+            if k != j:
+                rows[j],rows[k] = rows[k],rows[j]
+                d = -d
+            pivot = rows[j][j]
+            d *= pivot
+            for k in range(j+1,len(rows)):
+                t = rows[k][j]/pivot
+                rows[k] = [a-t*b for a,b in zip(rows[k],rows[j])]
+        assert d.denominator == 1
+        return d.numerator
+
+    def choose_minor(rows):
+        for cols in combinations(range(len(rows[0])),len(rows)):
+            dd = qdet([[row[j] for j in cols] for row in rows])
+            if dd:
+                return dd
+        raise AssertionError('independent rows did not yield a pivot minor')
+
+    def late_features(P, Y):
+        return (1,*Y,sum(x*y*y for x,y in zip(P,Y)))
+
+    late_P=(167,1,436,12)
+    late_w=10
+    late_Y=sorted(set(permutations((9,228,423))) |
+                  set(permutations((9,255,414))))
+    assert len(late_Y)==12
+    assert all(F(late_P,0)==F((*Y,late_w),0)
+               and len(set((*late_P,*Y,late_w))) == 8 for Y in late_Y)
+    eval_rows = [late_features(late_P,Y) for Y in late_Y]
+    assert qrank(eval_rows)==5
+
+    # A false exact modular alias: every target obeys the SAME quadratic
+    # primitive row modulo 2, but no single true rational section can
+    # contain the whole set. Its fixed nonzero minor is divisible by 2.
+    parity = [sum(x*(y*y-y) for x,y in zip(late_P,Y)) for Y in late_Y]
+    assert {v%2 for v in parity}=={0}
+    d_bad=choose_minor(list(zip(*eval_rows)))
+    assert d_bad%2==0
+
+    # A pivot may be a nonunit even on genuine lifts; rationally omitting
+    # a dependent feature does not justify suppressing its denominator.
+    y,yprime=(228,9,423),(255,9,414)
+    assert y in late_Y and yprime in late_Y
+    assert y[0]%27==yprime[0]%27 and y[2]%27!=yprime[2]%27
+    assert Q(yprime[2]-y[2],yprime[0]-y[0])==-Q(1,3)
+
+    # The measured small integer rows (not artificial prime aliases)
+    # actually gain rank as varying modular representatives wrap.
+    # Use each prime only once, with mixed depths.
+    arc_rows=[]
+    for pp,hh in ((19,2),(17,2),(13,2),(11,3),(7,3),(5,3),(3,4),(2,7)):
+        qq=pp**hh
+        b=(qq//3,qq//2+2,qq//7+3,pp*pp+1)
+        raw = [(v[4]+sum(x*y for x,y in zip(b,v)))%qq for v in eval_rows]
+        circle=sorted(set(raw))
+        gap,begin=max(((v-u)%qq or qq,v)
+                      for u,v in zip(circle,circle[1:]+circle[:1]))
+        width=qq-gap
+        short=[(x-begin)%qq-width//2 for x in raw]
+        assert max(short)-min(short)==width<qq
+        assert max(map(abs,short))<qq/2
+        assert all((t-x+begin+width//2)%qq==0 for t,x in zip(short,raw))
+        arc_rows.append((qq,short))
+
+    for which in (range(len(late_Y)),
+                  [j for j,Y in enumerate(late_Y) if sum(Y)==660]):
+        vv=[tuple(row[j] for j in which) for row in zip(*eval_rows)]
+        base=[]
+        for row in vv:
+            if qrank(base+[row])>len(base):
+                base.append(row)
+        d0=choose_minor(base)
+        selected=[]
+        all_rows=base[:]
+        modulus_product=1
+        for qq,row in arc_rows:
+            rr=[row[j] for j in which]
+            if qrank(all_rows+[rr])>len(all_rows):
+                all_rows.append(rr)
+                selected.append(qq)
+                modulus_product*=qq
+        assert selected
+        det=choose_minor(all_rows)
+        assert (det*d0)%modulus_product==0
+        print(dict(actual_late_arc_targets=len(tuple(which)),feature_rank=len(base),
+                   independent_short_rows=len(selected),selected_primepowers=selected,
+                   determinant_full_depth_verified=True))
+    print(dict(false_exact_rational_alias_parity=1,bad_nonunit_pivot=27,
+               original_all_eight_distinct=True))
