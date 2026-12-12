@@ -1,0 +1,19 @@
+name: True cross-row fibre checks
+on:
+  push:
+    paths:
+      - 'checkpoints/original-rigid-cross-row-short-fibre-charges.md'
+      - 'experiments/astra63_rigid_cross_row.py'
+      - '.github/workflows/astra63-rigid-cross-row.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/astra63_rigid_cross_row.py
