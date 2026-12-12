@@ -1,0 +1,17 @@
+name: Astra genuine critical Markoff early menu
+on:
+  push:
+    branches: [research/astra63-adversarial]
+    paths:
+      - experiments/check_astra63_markoff_critical_early_menu.py
+      - .github/workflows/astra63-markoff-critical-early-menu.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  true-source-fan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/check_astra63_markoff_critical_early_menu.py
