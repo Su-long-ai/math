@@ -1,3 +1,9 @@
+# Sharp cube-root occupancy at all fixed ranks; the solid high band is settled
+
+**Unrestricted eighth moment still OPEN.** Read [short raw relations and the missing composite modulus](checkpoints/original-sharp-cubic-occupancy-every-fixed-rank.md). An arbitrary fixed-rank progression of W distinct scores contains at most M^{o(1)} W^{1/3} actual integer roots of any fixed integral cubic, with no height or stride hypothesis on the progression itself. The proof uses polynomially short second-order cancellations on a fixed number of roots for every modulus d, then builds a composite d for which its cube divides no nonzero reading in a small convex progression. It closes the entire [solid high-band supply](checkpoints/original-solid-high-band-constant-rank-and-true-anchors.md) and every efficiently supplied bounded-rank real spectral progression at any amplitude, **including** the previously isolated jump. [Actual cubic, projection-dual, sieve and Bohr checks](https://github.com/Su-long-ai/math/actions/runs/48982688243/job/150659007209).
+
+Next distinguish three questions: quantify the proof's rank as losses grow; derive or replace a true compact supply at an intermediate dominant amplitude; handle dispersed original stock without treating a typical marked prime as the specially built composite. A fixed proportion of the maximum and a fixed fraction of the eighth mass are sufficient, not guaranteed. On the native route the source-only forecast and isolated signed center remain open.
+
 # New frontier: true cubic occupancy, independent short Taylor readings and the isolated jump
 
 **Main node OPEN.** Read the [two actual orientations, 36 residue targets](checkpoints/original-two-true-secant-readings-fifth-scale-decoder.md) first on the marked-prime route. Supplied readings decode; a source-only subpower menu under fixed excess is still missing. Neither a single large signed center nor the cancellation of all its coded neighbors supplies that menu.
