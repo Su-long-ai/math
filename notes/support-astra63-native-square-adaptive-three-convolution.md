@@ -89,6 +89,20 @@ For almost every prime of the same prescribed dyad, the *raw* zero-difference co
 
 For the first pair, now consisting of one genuine unit-scaled score and one arbitrary such raw reading, expand its squared convolution norm as \(\sum_t r_f(t)r_{G_2}(t)\). The genuine score has off-diagonal bound \(n^{o(1)}\) from §1, so the zero term is \(n^{2+o(1)}\) and the rest is bounded by \(n^{o(1)}\|r_{G_2}\|_1=n^{2+o(1)}\). For the third reading the bridge against \(I\) has squared norm \(\le n^{1+o(1)}R^2\), and the true total still determines \(y_4\) up to three choices. If the third reduced reading is instead of the form \(pG'_3\) with \(G'_3\) having bounded fibres modulo \(p\), its bridge squared norm is \(\le n^{1+o(1)}R\) for \(R<p\), because only the zero difference of the interval can then lie in \(p\mathbb Z/q\). This regains the bound of §2. These statements do not turn a general rational secant reading with no retained score coordinate into a linear test.
 
+## 6. A fixed power small-fold tolerance (with a fixed exception fraction)
+
+The preceding pointwise bound has the following quantitative variant. For any fixed \(\eta,\xi>0\), there is \(\kappa=\kappa(f,C,\eta,\xi)>0\) such that, if
+\[
+                       |2Y-Y|\le n^{2+\kappa}\qquad(Y=2S),
+\]
+then all but at most a \(\xi\)-fraction of the primes in the prescribed dyad \(p\asymp n\) have \(|Y\bmod p^2|\ge n^{2-\eta}\) for large \(n\). This follows directly from the power-projection theorem by contradiction and a subsequence \(\kappa\to0\): \(|Y|=n^{2+o(1)}\), and \(|Y+Y|\le|2Y-Y|\). A fixed \(\kappa\) is **not** asserted to give a vanishing exception fraction by this argument.
+
+At any such prime also satisfying the elementary \(r_p(0)\) bound of §1, \(\sup_{t\ne0} r_q(t)\le n^{\eta+\kappa+o(1)}\), by adding one representative of each \(Y\)-residue to a translated true difference fibre with the same residue, into \(2Y-Y\). Thus the first-pair norm becomes \(n^{1+(\eta+\kappa)/2+o(1)}\). A unit third slot has bridge squared norm \(\le n^{o(1)}(nR+n^{\eta+\kappa}R^2)\); the estimate for a nonzero \(p\)-multiple only uses the old \(r_p(0)\). For \(R\le n^{1-\tau}\) and \(\tau>\eta+\kappa\), this gives
+\[
+                     N_p \le n^{6-(\tau-\eta-\kappa)/2+o(1)}.
+\]
+Consequently a core retaining its own genuine \(T_8\ge n^{6-\delta}\) is covered with a power saving if \(\tau>\eta+\kappa+2\delta\). This variant permits a fixed positive gap from the sixth scale when an appropriately controlled score fold and a signed test on a sufficiently large fraction of the native primes are both supplied. Neither is supplied from the arc bound itself.
+
 The [finite GitHub Actions fixture](../experiments/astra63_native_square_adaptive_arcs.py) checks all three coefficient cases, including the \(p\)-multiple and wrapped intervals, with genuine exact-total records for two cubics. This is a check of the identities and upper-bound transfer, not experimental evidence that near-sixth cores exist.
 
 **Provenance:** Astra63 adversarial endpoint line; derived from the physical-stencil prime-power theorem plus the fixed cubic binary divisor bound. No third-party submission.
