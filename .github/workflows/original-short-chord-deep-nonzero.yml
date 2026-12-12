@@ -1,0 +1,17 @@
+name: Original deep short physical chord supplier
+on:
+  push:
+    paths:
+      - "checkpoints/original-short-chord-deep-nonzero-prime-bank.md"
+      - "experiments/original_short_chord_deep_nonzero.py"
+      - ".github/workflows/original-short-chord-deep-nonzero.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_short_chord_deep_nonzero.py
