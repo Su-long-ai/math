@@ -58,6 +58,7 @@ def original_census(A,k):
     for w in product(A,repeat=4):
         words[sum(fs[x] for x in w)].append(w)
     actual = Counter()
+    signed = Counter()
     proper = 0
     patterns = 0
     signs = (1,-1,1,-1)
@@ -70,6 +71,14 @@ def original_census(A,k):
             b2 = sum(s*d*d for s,d in zip(signs,ds))
             lag = fs[q[2]]-fs[p[2]]+fs[q[3]]-fs[p[3]]
             actual[a3,b2,lag]+=1
+            if ds[0]>0 and ds[1]<0 and ds[2]<0 and ds[3]>0:
+                signed[a3,b2,lag]+=1
+                for i,j in ((0,3),(1,2)):
+                    z=ds[i]+ds[j]
+                    b=signs[i]*ds[i]**2+signs[j]*ds[j]**2
+                    k3=ds[i]**3+ds[j]**3
+                    assert b%z==k3%z==0
+                    assert z**4-4*k3*z+3*b*b==0
             is_proper = len(set((*p,*q))) == 8
             proper += is_proper
             if not is_proper:
@@ -95,7 +104,9 @@ def original_census(A,k):
                     patterns += 1
     assert proper>0
     print("genuine words, proper, exceptional checks, alphabet",sum(actual.values()),proper,patterns,A)
-    return actual
+    assert sum(signed.values())>0
+    print('strict signed-align words', sum(signed.values()))
+    return actual,signed
 
 
 def phase_test(actual,d,p,q):
@@ -126,7 +137,8 @@ if __name__=="__main__":
         p,q,lag=param_checks(k)
         A=tuple(sorted(set((*p,*q,start,start+1))))
         h0=shifted_pair_counts(A,k)
-        actual=original_census(A,k)
-        errs=[phase_test(actual,d,5,q) for d in (0,1/31,sqrt(2)/139) for q in (5,7)]
+        actual,signed=original_census(A,k)
+        errs=[phase_test(words,d,5,q) for words in (actual,signed)
+              for d in (0,1/31,sqrt(2)/139) for q in (5,7)]
         print("kappa, true double-central fixture, nonzero lag, raw norm, phase error",
               k,(p,q),lag,h0,max(errs))

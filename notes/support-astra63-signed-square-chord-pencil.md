@@ -89,3 +89,33 @@ In particular \(C\) is **not** assumed real for \(\beta\ne0\); the modulus squar
 For any prescribed integers \(u,w\) not both zero, averaging \(K_d(ju/p,jw/p)\), \(j\bmod p\), yields at least \(H(d)/p\) on the same real phase and true words with \(p\mid uA_3+wB_2\). The exact zero term is \(O(Ln^4)\) by §2 whenever the pencil coefficients have polynomial height (the exact bound itself permits arbitrary real coefficients). Independently averaging \(\alpha\) over \(j/p\) and \(\beta\) over \(k/q\) gives at least \(H(d)/(pq)\) on the two actual simultaneous marks \(p\mid A_3,\ q\mid B_2\); the argument even allows \(p=q\). This is not a claim of saving either factor in the averaging cost, nor of concentration of the resulting nonzero quotient values. If needed the marginal exact selves are paid independently by \(Ln^4\), so both nonzero integer readings remain on winners when \(pq\ll H(d)/(Ln^4)\). This adds an even reading to the [pure cubic signed transfer](../checkpoints/original-exact-chord-curves.md), not the old native matched score reading.
 
 A two-dimensional bank of independent moduli with \(pq\asymp n\) has the same formal \(H(d)/n\) cost as one balanced modulus. The two readings are nevertheless different native cells, and their joint congruences alone do not furnish a genuine small early \(\lambda\) menu. The next falsifiable test is whether a prescribed dense collection of actual phase slopes yields an economical account for the nonzero two-dimensional quotient, rather than simply replacing one long cell by two shorter long cells.
+
+[Pencil calibration #49036877729 / job 150833728044](https://github.com/Su-long-ai/math/actions/runs/49036877729/job/150833728044) passed at `9720c1bf`, including an eight-distinct central-value fixture for each of three cubic scores and the modular Fourier tests.
+
+## 4. On a positively supplied sign pattern, every bounded-degree plane curve is inexpensive
+
+For the alternating square signs, restrict the actual word to \(D_1,D_4>0\) and \(D_2,D_3<0\), with all four shifts nonzero. On this restricted stock **every fixed algebraic curve** of bounded degree \(d_0\) in the actual \((B_2,A_3)\) plane costs \(L_{d_0} n^4\), not only every line. Moreover this very sign pattern carries a signed modular transfer from the original \(H(d)\).
+
+Factor the plane curve over \(\mathbb C\). A line was already proved above. If a degree \(r\ge2\) irreducible component contains at most \(r^2\) distinct observed integer points, just use the fixed-value bound for each point. Otherwise its defining polynomial \(G\) can be taken with polynomial-height integer coefficients. Indeed the integer point evaluations on all degree-\(\le r\) monomials have a one-dimensional kernel: a second independent polynomial would violate Bézout. Maximal minors then give the desired coefficients. This replacement is for the whole component and not just for one selected prefix.
+
+Each same-sign block now has **opposite square signs**. Write its two shifts as \(x,y\), its raw sum as \(z=x+y\ne0\), and its own two readings as \(b=\pm(x^2-y^2)\), \(k=x^3+y^3\). Both \(b,k\) are divisible by \(z\), and
+\[
+                        k=\frac{z^3}{4}+\frac{3b^2}{4z}.                  \tag{3}
+\]
+Fix the two complete chords of the other block, with prefix readings \(s=(s_2,s_3)\). If \(G(s)\ne0\), the total \(s+(b,k)\) on the curve implies \(z\mid G(s)\). There are \(L_{d_0}\) possible nonzero \(z\). For each, (3) defines a translated parabola in the two **total** readings; Bézout gives \(O_{d_0}(1)\) intersections unless \(G\) is that parabola. The values \(z,b\) recover \(x,y\) up to the already chosen sign order, and the definite midpoint decoder finishes. The cost is \(L_{d_0}n^4\).
+
+The coincident-parabola exception is also inexpensive. Its quadratic, linear and constant coefficients determine \(z,s_2,s_3\): the coefficient of the quadratic term is \(3/(4z)\), the abscissa of the vertex is \(s_2\), and its ordinate is \(s_3+z^3/4\). Here \(s_3\ne0\) because the prefix itself is a same-sign block of nonzero shifts. The fixed sum of two prefix cubes determines both prefix shifts up to a divisor loss. They admit at most \(n^2\) complete prefix chords. One tail shift in \(A-A\) (at most \(n^2\)) determines the other by the fixed \(z\), and the midpoint norm completes the count. In particular no estimate for a whole unconstrained parabola is being used.
+
+Discard the words just paid whenever either choice of prefix gives \(G(s)\ne0\). For the rest the two block vectors \(s,t\) satisfy \(G(s)=G(t)=G(s+t)=0\). At fixed complete prefix, \(s\ne0\). An irreducible nonlinear plane curve shares no component with its translate by \(s\): otherwise the polynomial would be invariant under every integer multiple of \(s\), hence every complex multiple, and it would contain a line. Bézout gives only boundedly many \(t=(b,k)\). For each, \(z^4-4kz+3b^2=0\) permits only four values of \(z\). Apply the definite midpoint decoder once again. This proves the asserted nonlinear bound with no excluded \(B_2=0\) or diagonal curve exceptions on this sign pattern.
+
+To see the same sign-restricted stock in the actual signed signal, denote by \(C_+\), \(C_-\) the previous \(C\) restricted to positive and negative raw shifts respectively. Use
+\[
+ K_d^{+-}(\alpha,\beta)=
+          \int |C_+(\theta;\alpha,\beta)|^2
+                |C_-(\theta+d;\alpha,\beta)|^2\,d\theta .
+\]
+After reversing the conjugated chords, the shifts are exactly of the required signs and the phase remains \(e(dv+\alpha A_3+\beta B_2)\), on the true original words. At zero extra frequencies, \(|C_+|=|C_-|\ge (|F(\theta,0)|^2-n)_+/2\). On the locus where both \(|F|^2\)'s exceed \(2n\) this yields a constant multiple of the original \(H(d)\) integrand, while the discarded part contributes at most \(8n^2 T_4\ll Ln^4\) by the ordinary binary divisor bound. Hence
+\[
+                  K_d^{+-}(0,0)\ge c\,H(d)-O(Ln^4)
+\]
+with an absolute \(c>0\), independent of the real shift. The averages from §3 apply to this same positivity. No proof that the *nonlinear* equation holds modulo a modulus follows from this positivity; it supplies the linear / simultaneous coordinate marks, while the exact nonlinear upper concerns the shared underlying sign pattern.
