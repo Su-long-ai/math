@@ -82,6 +82,17 @@ def main():
             assert labels <= W
             for (j,u,y),(l,v,w) in product(edges,repeat=2):
                 conic(q,j,l,u,v,k)
+    for m0 in (7,11,17):
+        q0=m0**3
+        scale=[]
+        for j in range(m0,2*m0+1):
+            for s in range(q0*j,q0*j+8):
+                t=j*(3*s*s+q0*q0*j*j+4)
+                A=t+0.5
+                near=((A/j-q0*q0*j*j-4)/3)**0.5
+                assert abs(near-s) < 1.0/(q0*m0*m0)
+                scale.append(t)
+        assert len(scale)>m0
     inert = [5,11,17,23,29,41,47]
     kept = 0
     for q,j,u in product(range(20,40),inert,range(-300,301,3)):
