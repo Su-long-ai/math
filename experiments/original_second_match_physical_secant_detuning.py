@@ -32,7 +32,7 @@ def true_words():
         s=values[X[1]]+values[X[3]]  # actual real phase uses another split
         words[z,t%p].append((X,tq%q,s))
     sum_before=sum_after=sum_ref=deleted_mass=0
-    checked=kept_joint=0
+    checked=kept_joint=paired_exits=0
     rng=Random(229)
     for (z,tp),old in words.items():
         U=sum(exp(2j*pi*(s%1009)/1009) for _,_,s in old)
@@ -67,11 +67,18 @@ def true_words():
                             Z=tuple(((1-lam)*x+lam*Y[j])%q for j,x in zip(ori,X))
                             assert sum(g(a,k) for a in Z)%q==z%q
                             kept_joint+=1
+                            binary_old=(g(X[0],k)+g(X[1],k))%q
+                            binary_other=(g(X[2],k)+g(X[3],k))%q
+                            b1=(g(Z[0],k)+g(Z[1],k))%q
+                            b2=(g(Z[2],k)+g(Z[3],k))%q
+                            assert (b1!=binary_old)==(b2!=binary_other)
+                            if b1!=binary_old:
+                                paired_exits+=1
                         checked+=1
     assert abs(sum_before-sum_after)<=2*deleted_mass+1e-7
     assert sum_ref>=sum_after/q-1e-7
-    assert checked>100 and kept_joint>0
-    return checked,kept_joint,deleted_mass,len(words)
+    assert checked>100 and kept_joint>0 and paired_exits>0
+    return checked,kept_joint,paired_exits,deleted_mass,len(words)
 
 
 def finite_decoder():
