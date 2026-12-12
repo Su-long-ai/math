@@ -1,0 +1,17 @@
+name: Four-source projective Fourier probes
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-owner-projective-fourier.md'
+      - 'experiments/original_owner_projective_fourier.py'
+      - '.github/workflows/original-owner-projective-fourier.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_owner_projective_fourier.py
