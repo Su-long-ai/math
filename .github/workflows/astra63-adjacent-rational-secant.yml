@@ -1,0 +1,19 @@
+name: Adjacent exact rational secant receiver
+on:
+  push:
+    paths:
+      - 'notes/astra63-adjacent-rational-secant-no-lines.md'
+      - 'experiments/astra63_adjacent_rational_secant_fibre.py'
+      - '.github/workflows/astra63-adjacent-rational-secant.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/astra63_adjacent_rational_secant_fibre.py

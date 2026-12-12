@@ -1,0 +1,115 @@
+"""Exact regression for the true adjacent rational two-receiver geometry."""
+
+from fractions import Fraction as Q
+from itertools import combinations, product
+
+
+def F(X, k):
+    return sum(z*z*z+k*z for z in X)
+
+
+def swapped(P):
+    return P[1],P[0],P[2],P[3]
+
+
+def receiver(P,Z,lam,k):
+    return (sum(lam*x*z*z+((1-lam)*x*x+Q(k,3)*(1+lam))*z
+                for x,z in zip(P,Z))
+            +Q(k,3)*(2-lam)*sum(P)-F(P,k))
+
+
+def middle(P,Z,lam):
+    return tuple((1-lam)*a+lam*b for a,b in zip(P,Z))
+
+
+def reading(P,Z,k):
+    d = tuple(z-x for x,z in zip(P,Z))
+    top = sum(z**3 for z in d)
+    slope = sum((3*x*x+k)*z for x,z in zip(P,d))
+    return Q(slope,top)
+
+
+def gates(P,k):
+    U,V,W = P[0]+P[1],P[2],P[3]
+    R,D = P[0]-P[1],V-W
+    factors = [F(P,k), R, U,V,W,U+V+W,V**3+W**3,U*R*R+(V+W)*D*D]
+    nums = (U**3,4*V**3,4*W**3)
+    factors.extend(sum(s) for r in (1,2,3) for s in combinations(nums,r))
+    return factors
+
+
+def rank_mod(A,p):
+    rows = [[z%p for z in row] for row in A]
+    r = 0
+    for j in range(len(rows[0])):
+        pivot = next((i for i in range(r,len(rows)) if rows[i][j]),None)
+        if pivot is None:
+            continue
+        rows[r],rows[pivot] = rows[pivot],rows[r]
+        lead = pow(rows[r][j],-1,p)
+        rows[r] = [v*lead%p for v in rows[r]]
+        for i in range(r+1,len(rows)):
+            c = rows[i][j]
+            rows[i] = [(a-c*b)%p for a,b in zip(rows[i],rows[r])]
+        r += 1
+    return r
+
+
+def check_boundary(P,k):
+    if any(x==0 for x in gates(P,k)):
+        raise AssertionError("actual source on forbidden gate")
+    report = {}
+    for p in (7,11,13,17,19,23,29,31,37):
+        if any(z % p == 0 for z in gates(P,k)):
+            continue
+        pts = set()
+        for j in range(4):
+            for suffix in product(range(p),repeat=3-j):
+                Z = (0,)*j+(1,)+suffix
+                if sum(z**3 for z in Z)%p:
+                    continue
+                if any(sum(a*z*z for a,z in zip(S,Z))%p for S in (P,swapped(P))):
+                    continue
+                assert Z[0] and (Z[1]-Z[0])*(Z[1]+Z[0]) % p==0
+                assert rank_mod([[3*z*z for z in Z],
+                                 [2*a*z for a,z in zip(P,Z)],
+                                 [2*a*z for a,z in zip(swapped(P),Z)]],p)==3
+                pts.add(Z)
+        assert len(pts)<=12
+        report[p]=len(pts)
+    assert sum(report.values())
+    return report
+
+
+if __name__ == '__main__':
+    for k,P,T,p in ((0,(2,3,-1,-10),(5,18,-4,-19),47),
+                    (2,(2,4,-1,-7),(6,12,-3,-13),79)):
+        assert F(P,k)==F(T,k)!=0
+        assert (F(P[:2],k)-F(T[:2],k))%p==0
+        values=[]
+        for S in (P,swapped(P)):
+            r = reading(S,T,k)
+            assert r not in (0,1) and receiver(S,T,r,k)==0
+            assert F(middle(S,T,r),k)==F(P,k)
+            values.append(str(r))
+            for lam in (Q(2,3),Q(-3),r):
+                assert F(middle(S,T,lam),k)-F(P,k)==3*lam*(1-lam)*receiver(S,T,lam,k)
+        print(dict(linear=k,source=P,target=T,old_witness_prime=p,q=values,
+                   simple_rational_boundary_over_test_fields=check_boundary(P,k)))
+
+    k = -855
+    P = (2,3,-6,-14)
+    center = (5,5,-20,-20)
+    direction = (2,-2,1,-1)
+    assert all(gates(P,k))
+    assert F(P,k)==F(center,k)==9900 and check_boundary(P,k)
+    points = [tuple(c+t*v for c,v in zip(center,direction)) for t in range(3)]
+    assert all(F(T,k)==9900 for T in points)
+    assert all(T[0]-T[1]==2*(T[2]-T[3]) for T in points)
+    assert P[0]-P[1]!=2*(P[2]-P[3])
+    for lam in (Q(-2),Q(-1),Q(1,2),Q(2),Q(5,7)):
+        images = [middle(P,T,lam) for T in points]
+        assert all(Z[0]-Z[1]!=2*(Z[2]-Z[3]) for Z in images)
+        assert any(receiver(P,T,lam,k)!=0 for T in points)
+    print(dict(linear=k,level=9900,actual_parallel_level_line=points,
+               no_test_label_keeps_entire_line=True))
