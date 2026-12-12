@@ -33,12 +33,12 @@ def sliding(coeff,seq):
 
 
 def rational_recurrence():
-    p=1009
     cases=0
     for h in range(1,5):
         n=6*h+1
         for q in [Q(2),Q(-3),Q(3,2),Q(2,3)]:
-            assert len({residues(q**i,p) for i in range(n)})==n
+            p=next(p for p in range(1009,3000) if prime(p)
+                   if len({residues(q**i,p) for i in range(n)})==n)
             c=root_polynomial([q**i for i in range(2*h+1)])
             assert sum(c)==0
             # Denominator clearing on this finite block preserves both the
@@ -50,7 +50,7 @@ def rational_recurrence():
             score=[f(19+p*x) for x in t]
             u=[x%p for x in t]
             assert set(sliding(c,t))=={0}
-            assert set(sliding(c,u)) == {0} or all(x%p==0 for x in sliding(c,u))
+            assert all(x%p==0 for x in sliding(c,u))
             assert all(x%p==0 for x in sliding(c,[x*x for x in u]))
             assert any(sliding(c,score))
             cases+=1

@@ -15,7 +15,7 @@ Take \(d\ne0\bmod p\), \(u_0\in\mathbb F_p\) and a modular progression \(u_0+d[1
 \[
                     \ell L^2 |d^2|_p\ \le R,                                \tag{2}
 \]
-where \(\ell\) is the list-length cap in (1). Let \(J\) be its actual hit indices in this one color and \(V=|J|\). The hits are distinct, since (2) forces \(L<p\). For any equal-length comparison of indices with \(\Delta j=0\) **over the integers**, \(\Delta t=0\bmod p\) and
+where \(\ell\ge3\) is the list-length cap in (1). Let \(J\) be its actual hit indices in this one color and \(V=|J|\). The hits are distinct, since (2) forces \(L<p\). For any equal-length comparison of indices with \(\Delta j=0\) **over the integers**, \(\Delta t=0\bmod p\) and
 \(\Delta t^2=d^2\Delta j^2\bmod p\), of least residue at most \(R\). Thus (1) implies \(\Delta j^2=0\bmod p\), which is \(\Delta j^2=0\) over the integers by (2). For three-fold sums, the two integer moments then have support at most \(3L\), there being only so many first moments. The weighted critical quadratic Vinogradov bound gives energy \(O_\epsilon(L^\epsilon V^3)\); Cauchy forces support \(\gg_\epsilon V^3/L^\epsilon\). In particular
 \[
                               V\ll_\epsilon L^{1/3+\epsilon}.                 \tag{3}
@@ -28,7 +28,7 @@ After selecting \(p\) but **before** reading \(r\), specify an arbitrary list \(
 \[
  \mathcal E:=|\mathcal D|\bigl(L_0^4 Z+L_0^2 Z^3\bigr)=o(p),                 \tag{4}
 \]
-then removing at most \(O_{f,\ell}(\mathcal E)\) extra residues \(r\), uniformly in the start \(u_0\), gives
+with \(\ell\ge6\), then removing at most \(O_{f,\ell}(\mathcal E)\) extra residues \(r\), uniformly in the start \(u_0\), gives
 \[
                               V\ll_\epsilon L^{1/6+\epsilon}                 \tag{5}
 \]
