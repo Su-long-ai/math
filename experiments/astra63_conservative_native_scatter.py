@@ -67,7 +67,7 @@ def detailed(P,Y,p,b):
             assert LL==P and RR==Y and (got or 0)==0
         assert max(abs(x-y) for x,y in zip(LL,P))<F(1,10000)
         assert max(abs(x-y) for x,y in zip(RR,Y))<F(1,10000)
-    assert exc<=2 and len(set(labels))>3
+    assert exc<=2 and 4*len(set(labels))>=len(labels)
     return mod(r,p),mod(k,p),exc
 
 
@@ -137,3 +137,32 @@ for p in (257,271):
     rays=[(r,k) for r in range(2,11) for k in (1,2,3)
           if (1+(h0:=r*pow(1-r,-1,p)%p)+h0*h0)%p]
     print("nonvacuous complete-rational Fourier check:",p,validate_rational_correlations(p,rays))
+
+
+# The fixed finite poles needed in the nonpure normalization argument.
+def nonpure_poles(p,t,b):
+    roots=[a for a in range(1,p) if a**3%p==1]
+    assert len(roots)==3 and b%p
+    finite=[]
+    for a in roots:
+        zeros=[]
+        for x,y in product(range(p),repeat=2):
+            if (score((x,y),b)-t)%p:
+                continue
+            w=(x+a*a*y)%p
+            v=(x-a*a*y)%p
+            if not w:
+                zeros.append((x,y))
+                assert a!=1 and 2*b*(1-a)*v%p==4*t%p
+                continue
+            L=(3*(x*x-a*y*y)+b*(1-a))*pow(w,-1,p)%p
+            assert L==(3*v+b*(1-a)*pow(w,-1,p))%p
+        if a==1:
+            assert not zeros
+        else:
+            assert len(zeros)==1
+            finite.append(zeros[0])
+    assert len(set(finite))==2
+    return finite
+
+print("distinct nonpure affine poles:",nonpure_poles(19,2,2),nonpure_poles(31,3,2))
