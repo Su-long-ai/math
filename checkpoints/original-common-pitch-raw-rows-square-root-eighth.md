@@ -183,7 +183,41 @@ remaining score belongs to one residue and an interval of length
 \(Q\). All estimates then hold with \(r\le R_0\) and this same load bound.
 When \(H_0=0\), use \(W=0\) in (3).
 
-## 4. A cover-free consequence for an excess
+## 4. Above the cell-diagonal threshold, and deletion from the original stock
+
+Without requiring \(R\le\sqrt n\), for every \(\epsilon>0\) one has
+\[
+         \int_{\{|F|\ge C_{f,\epsilon} M^\epsilon\sqrt{nR}\}}
+                        |F|^8\ll_{f,\epsilon} M^\epsilon n^4 RK .           \tag{5}
+\]
+Indeed, in each group, at \(|F_{\rm group}|^2\ge2rm\) the first line
+of (3) implies \(|F_{\rm group}|^4\le 8r^2 K W\). Pair as before, using
+positivity of \(W\) and \(|F_{\rm group}|^4\) to remove the band on the
+right. This costs \(L m^4 r K\). On the band of (5) at least one
+group of the full partition has modulus at least the full modulus
+divided by the number of groups and therefore clears its own threshold.
+Bound by that group's eighth power times the eighth power of the number
+of groups and sum. Bounded initial roots cannot carry this band, and
+\(D>2M\) makes it empty after increasing the constant. The same argument
+applies to (1a) with \(R_0,H_0\) instead of \(R,K\). This identifies
+the part not paid by \(RK\) alone: a large number of short rows may
+still leave room in the middle amplitudes.
+
+There is also an absolute deletion bound. Suppose the unweighted original
+stock has \(T_8(X)\ge n^{5+\delta}\). Take any fixed \(C\subset X\)
+with such a common-pitch cover, with the other seven slots completely
+unrestricted. The proportion of original records with a specified slot
+in \(C\) is at most
+\[
+   \left(\frac{T_8(C)}{T_8(X)}\right)^{1/8}
+       \ll L\left(\frac{|C|}{n}\right)^{1/2}
+                  \left(\frac{R(R+K)}{n^{1+\delta}}\right)^{1/8}.
+\]
+This is Hölder on the actual one-slot integral and (1). No restriction
+on the remaining seven roots or passage to a near-sixth subset is used.
+It does not permit choosing \(C\) after observing those seven roots.
+
+## 5. A cover-free consequence for an excess
 
 Suppose an actual unweighted \(X\) satisfies \(T_8\ge n^{5+\delta}\)
 at polynomial height. For **every** positive integer \(K,D\), let
@@ -191,7 +225,7 @@ at polynomial height. For **every** positive integer \(K,D\), let
 \[
  R_{K,D}\big(R_{K,D}+K\big)\ \ge\ n^{1+\delta-o(1)},\qquad
  R_{K,D}\ \gg n^{-o(1)}
-        \min\big(n^{(1+\delta)/2},\,n^{1+\delta}/K\big).                    \tag{5}
+        \min\big(n^{(1+\delta)/2},\,n^{1+\delta}/K\big).                    \tag{6}
 \]
 The cells themselves are a cover. The loss is uniform in the grid and
 its origin. In the \(T_8=n^{6-o(1)}\) regime, for every \(K\le n\)
