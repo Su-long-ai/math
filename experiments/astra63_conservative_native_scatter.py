@@ -488,3 +488,111 @@ for p in (59,61,67):
 P,Y=next((P,Y) for P,Y in collect(61,2) if all((x+y)*(x-y)%61 for x,y in zip(P,Y)))
 print("depress-and-lift fixed general cubic with exact congruence:",
       transvection_check(tuple(3*x for x in P),tuple(3*y for y in Y),61,18,3))
+
+
+# True normalized native chord regression: arbitrary-offset row coloring,
+# summed raw collision budget, and the independently recovered Eisenstein norms.
+def normalized_chord_cover(X,p,abc):
+    from math import gcd
+    aa,bb,cc=abc
+    f=lambda x:aa*x**3+bb*x*x+cc*x+13
+    Xr=defaultdict(list)
+    for x in X:
+        Xr[x%p].append(x)
+    E=Counter()
+    Z=set()
+    for row in Xr.values():
+        for x,y in product(row,repeat=2):
+            assert (f(x)-f(y))%p==0
+            if x!=y:
+                E[(x-y)//p]+=1
+            Z.add((f(x)-f(y))//p)
+    fullE=sum(v*v for v in E.values())
+    widths=(max(map(abs,Z))+1,max(map(abs,Z))//3+1,max(map(abs,Z))//13+1)
+    info=[]
+    for width in widths:
+        def locate(z):
+            D=3 if z>=0 else 5
+            j,u=divmod(z,D)
+            return D,u,j//width
+        book={locate(z) for z in Z}
+        stats=defaultdict(list)
+        lower=0
+        for row in Xr.values():
+            x0=row[0]
+            colors=defaultdict(list)
+            for x in row:
+                colors[locate((f(x)-f(x0))//p)].append(x)
+            for key,group in colors.items():
+                lower+=len(group)*(len(group)-1)
+                D=key[0]
+                for x,y in product(group,repeat=2):
+                    if x==y:
+                        continue
+                    h=(x-y)//p
+                    z=(f(x)-f(y))//p
+                    assert z%h==z%D==0
+                    assert 0<abs(z//D)<width
+                    R=z//h
+                    assert (3*aa*(x+y)+2*bb)**2+3*(aa*p*h)**2==12*aa*R-12*aa*cc+4*bb*bb
+                    stats[key].append((h,R))
+        perE=0
+        for key,data in stats.items():
+            D=key[0]
+            ej=sum(v*v for v in Counter(h for h,R in data).values())
+            perE+=ej
+            norm=max(Counter(R for h,R in data).values())
+            by_label=defaultdict(list)
+            for h,R in data:
+                g=gcd(h,D)
+                H=1<<(abs(h).bit_length()-1)
+                by_label[H,g].append((h,R))
+            for (H,g),entry in by_label.items():
+                count=len(entry)
+                assert count*H<=2*norm*width*g
+                assert count*count*g<=4*H*ej
+                assert count**3<=8*norm*width*ej
+        assert perE<=fullE and lower==sum(map(len,stats.values()))
+        assert (lower+len(X))*p*len(book)>=len(X)**2
+        info.append((len(book),lower,fullE,perE))
+    return info
+
+ET=tuple(2*19*j+j*j%19 for j in range(19))
+et_diffs=[x-y for x,y in product(ET,repeat=2) if x!=y]
+assert len(set(et_diffs))==len(et_diffs)
+print("true chord short-progression cover pool, strict Sidon:",
+      normalized_chord_cover(ET,5,(1,-7,17)))
+print("true chord short-progression cover pool, high raw multiplicity:",
+      normalized_chord_cover(tuple(range(10,67)),7,(2,3,-5)))
+
+
+def digit_cover_obstruction():
+    from random import Random
+    rng=Random(991)
+    B,L,r=23,2,4
+    W={sum(u*B**i for i,u in enumerate(v)) for v in product(range(-L,L+1),repeat=r)}
+    assert len(W)==(2*L+1)**r
+    for k in (1,2,3):
+        w={sum(u*B**i for i,u in enumerate(v))
+           for v in product(range(-k*L,k*L+1),repeat=r)}
+        assert len(w)==(2*k*L+1)**r
+    maxhit,total=0,0
+    for _ in range(200):
+        K=rng.randrange(1,900)
+        a=rng.choice(tuple(W))
+        d=rng.randrange(1,65)*B**rng.randrange(r+1)
+        hits=sum(a+d*i in W for i in range(K))
+        m,unit=0,d
+        while unit%B==0:
+            m+=1
+            unit//=B
+        if m>=r:
+            assert hits<=1
+        else:
+            for s in range(r-m+1):
+                assert hits<=min((2*L+1)**(r-m), (K//B**s+1)*(2*L+1)**s)
+        total+=1
+        maxhit=max(maxhit,hits)
+    return len(W),total,maxhit
+
+print("low-fold digit-box short-AP obstruction checks:",digit_cover_obstruction())
