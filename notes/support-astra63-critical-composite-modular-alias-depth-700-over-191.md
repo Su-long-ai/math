@@ -1,6 +1,6 @@
-# Exact rational denominator recycling extends the critical modular alias depth to \(700/191\)
+# Exact rational denominator recycling extends critical modular alias depth to \(224/61\)
 
-**Proved for pure cubes.** The [earlier physical critical-height construction](support-astra63-critical-composite-modular-alias-depth-227-over-62.md) extends from depth \(227/62\) to \(700/191=3.66492\ldots\). In precise terms, for every fixed \(\kappa<700/191\) sufficiently close to that boundary, choose inert primes \(p,\ell\) with \(\ell\asymp p^{\kappa-3}\) and \(q=p^3\ell\). One obtains \(|A|\asymp p\) actual unit roots in \((p^2/2,p^2]\) in distinct nonzero raw classes mod \(p\) with
+**Proved for pure cubes.** The [earlier physical critical-height construction](support-astra63-critical-composite-modular-alias-depth-227-over-62.md) extends from depth \(227/62\) to \(700/191\) by the first argument below, and to \(224/61=3.67213\ldots\) by the sharp mixed-read refinement in §6. In precise terms, for every fixed \(\kappa<224/61\) sufficiently close to that boundary, choose inert primes \(p,\ell\) with \(\ell\asymp p^{\kappa-3}\) and \(q=p^3\ell\). One obtains \(|A|\asymp p\) actual unit roots in \((p^2/2,p^2]\) in distinct nonzero raw classes mod \(p\) with
 \[
              D_8^{\rm proper}(q)\gg p^{5+c_\kappa},
                  \qquad T_8(A)\ll p^{5-c'_\kappa}
@@ -69,3 +69,42 @@ The other cases from the preceding theorem still apply: the all-one-\(\ell\)-cla
 | 197 | 29 | 120 / 173 | 10,368 | 2,228,212,224 | 4,430,098,944 |
 
 The last two rows cap the retained roots at 120 to use compact exact disjointness masks. The modular proper count is respectively \(0.198,0.325,0.352,0.371\) times \(n^8/W\) in these four finite runs. The finite separations do not measure an asymptotic exponent; the proof above controls that exponent and the continuous parameter range near its endpoint.
+
+
+## 6. Mixed numerator congruence counting reaches \(224/61\)
+
+The five-read argument can be tuned so a strong fourth seed makes a bad fifth read **impossible**, even when \(3D_0>\alpha\) and the previous §2 bound on reduced normal numerators cannot be pooled with the small-height numerators. The distinction between the two actual representation types is useful here.
+
+Let \(P=p^{D_0}\), \(N=p^\alpha\). In the case of no strong fourth read with at least three short types, normalize by the fixed primitive projection \((r_0,z_0)\) as in §2. Call a target **short** when its normalized reduced numerator has height \(O(N)\) by a short-vector gate; otherwise call it **normal** and use the small affine representation. With a prescribed reduced denominator \(h\), a normal numerator has at most \(O(P^3/h)\) possible values: its original denominator is a multiple of \(h\) of size \(O(P)\), and each of the two original affine coefficients has \(O(P)\) values. Every one of the five fractional target labels has a denominator at most \(O(P)\), and their signed sum is a genuine rational integer after clearing denominators, as before. Thus every strictly positive prime layer is attained at least twice. Constants \(O(1)\) in these height bounds are harmless.
+
+**Mixed read count.** Read three targets, either all short or two short and one normal. Write \(L\) for the lcm of the read denominators, \(L_{\rm out}\) for that of the two unread denominators, \(C=\gcd(L,L_{\rm out})\), and \(G=L/C\). Exact proportionality to an integer forces
+\[
+                  \sum_{i\ {\rm read}}\epsilon_i z_i\,L/d_i=0\bmod G.    \tag{4}
+\]
+For each prime dividing \(G\), a maximal denominator valuation appears in at least two read slots, because it is strictly higher than the valuation in either unread slot. Consequently at least one read **short** numerator coefficient is a unit at that prime, even if a single read slot is normal. Also \(G^2\) divides the product of the read denominators, in particular \(G\ll P^{3/2}\ll N\). With all normal numerator choices fixed, (4) gives \(O(N^k/G)\) possible short numerators for the \(k=2\) or \(3\) short slots: the linear map from a full \(G\)-residue box is onto, and partitioning or covering each \(O(N)\)-length interval by \(G\)-length blocks gives this bound. There is no hypothesis that any *one* coefficient be a unit at all primes.
+
+Enumerate \(L\), then the read denominators and \(G\) as its divisors; their multiplicity is \(p^{o(1)}\) for each \(L\). There is no need to enumerate either unread denominator. If there is an adaptive choice with \(C\le p^c\), all three-short reads cost at most \(N^3 p^{c+o(1)}\), since \(G=L/C\) and \(\sum_{L\le O(P^3)}1/L=p^{o(1)}\). If one normal denominator is \(h\) and an adaptive choice satisfies \(C/h\le p^c\), then the mixed reads cost at most \(N^2 P^3p^{c+o(1)}\), using the same harmonic sum and the \(P^3/h\) normal bound. The exact last-two root divisor completes each read. Let \(\sigma=\max(0,3D_0-\alpha)\), so this mixed cost carries an extra budget of \(\sigma\) relative to the common numerator budget \(N^3\).
+
+**Choose which three denominators to read.** Every positive prime layer occurs in at least two of the five denominators. The log contribution to \(C\) is present exactly when the layer is represented among both read and unread slots.
+- With five short slots, choose a uniform triple. A layer present twice is split with probability \(3/5\), and one present three times with probability \(9/10\); the ratio to the number of occurrences is at most \(3/10\) in all cases. Thus some read triple has \(C\le P^{3/2}\).
+- With four short slots and one normal denominator \(h\), either choose a uniform three of the four short slots, or the normal and a uniform two of the four short slots. In the former choice the expected log \(C\) is at most \(\frac14\sum_{\rm short}\log d_i+\frac12\log h\). To verify, a layer absent from the normal is split precisely if the omitted short slot contains it; a layer present in the normal is split if a chosen short slot contains it, which costs at most \(r/4+1/2\) for \(r\) short occurrences. In the latter choice the expected log \(C\) is at most \(\frac13\sum_{\rm short}\log d_i+\frac16\log h\): for normal-absent layers with \(r\ge2\) short occurrences the split probability is at most \(r/3\); for normal-present layers with \(r=1,2,3,4\) it is \(1/2,5/6,1,1\). Subtracting \(\log h\) for the normal numerator cost, one may use whichever estimate is better. If \(h=p^t\), the common \(N^3\)-relative exponent is at most
+\[
+              \min(D_0+t/2,\ (4/3)D_0-(5/6)t+\sigma)
+                    \le (9/8)D_0+(3/8)\sigma .
+\]
+- With three short and two normal slots, choose uniformly two of the three short slots and one of the two normal slots. For a layer with no normal occurrence, the split probability is at most one third times its short occurrence count. For two normal occurrences there is always a split, exactly cancelled by subtracting the selected normal's log denominator. For one normal occurrence and \(r=1,2,3\) short occurrences, the split probabilities are \(1/2,5/6,1\); subtracting the normal selection probability \(1/2\) gives at most \(r/3\). Thus the expected effective log \(C-\log h_{\rm selected}\) is at most \(\frac13\sum_{\rm short}\log d_i\le\log P\), giving exponent \(D_0+\sigma\) beyond \(N^3\).
+- With at most two short slots use three normal slots without any congruence saving; total reads cost \(p^{9D_0+o(1)}\).
+
+In the parameters below the mixed exponents are strictly less than \((3/2)D_0\), and the three-normal total is strictly less than \(3\alpha+(3/2)D_0\). Uniformly, failure of every strong fourth read costs \(p^{3\alpha+(3/2)D_0+o(1)}\) actual reads after the triple seed. The corresponding expected selected exact proper exponent is
+\[
+                    3-5\gamma+\varepsilon+3\alpha+(3/2)D_0.             \tag{5}
+\]
+
+**Parameters and the fifth gate.** Now set \(\gamma_* =20/61\) and, for fixed \(\delta>\gamma_*\) sufficiently close, choose \(\gamma=(\delta+\gamma_*)/2\), \(g=\gamma-\gamma_*>0\), \(\varepsilon=2g\),
+\[
+ \omega=\kappa+7\gamma-4-g,\qquad R_1=\kappa-s-\omega=3-6\gamma+g,\qquad
+ \alpha=R_1+g,\qquad \eta=2s-\alpha .
+\]
+In the limit \(g\downarrow0\), \(\alpha=63/61\), \(\eta=19/61\), \(\omega=120/61\), \(D_0=22/61\), \(\sigma=3/61\). Thus all strict inequalities used in the mixed count and in the older gates hold locally: \(3\alpha+(3/2)D_0>9D_0\), \(\alpha>(3/2)D_0\), \((9/8)D_0+(3/8)\sigma<(3/2)D_0\), \(D_0+\sigma<(3/2)D_0\), and \(\alpha+5D_0<\kappa\). The rank-two and rank-\(\ge3\) exclusions of the bad fifth lattice apply unchanged. The remaining rank-one possibility would have a primitive unit projection on the seed of norm \(O(p^{R_1})\), contradicting the stronger fourth minimum \(p^\alpha\). Thus every strong fourth seed has a good fifth read, with exponent \(5-g\).
+
+Here \(D_0=\alpha-s+\varepsilon=2-5\gamma+4g\), the largest of the three candidate exponents. Equation (5) is \(15-(61/2)\gamma+14g=5-(33/2)g\). The common-\(\ell\) and all-bad-three cases still give strict margins. A sufficiently small choice of the divisor-bound epsilon leaves a strict true power saving on some outcome of the positive-probability physical sample, while its modular proper eighth moment is still \(\gg p^{5+\delta-\gamma}\). This proves the \(224/61\) endpoint stated at the top.
