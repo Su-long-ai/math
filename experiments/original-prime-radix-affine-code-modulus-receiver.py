@@ -71,7 +71,10 @@ def run():
         raise AssertionError("small-grid g missing")
     d=ev(g,q)
     for b in (-3,-1,0,1,2,5):
-        T=mul(g3,[b])+[0]*(R-len(g3))
+        # Carry the top monomial into the previous coefficient at the actual radix.
+        base_r=g3[:-1]
+        base_r[-1]+=q
+        T=[b*a for a in base_r]+[0]*(R-len(base_r))
         # Modify the actual polynomial without changing its physical evaluation.
         T[:4]=[a+c for a,c in zip(T[:4],[q,2*q-1,-q-2,1])]
         assert ev(T,q)==b*d**3
