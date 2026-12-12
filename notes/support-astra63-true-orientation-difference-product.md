@@ -189,3 +189,72 @@ comparison itself does not delete unknown true lifts. Even at the
 balanced scale this is **one-sided**; applying the operator norm to
 both layers only gives a sixth-scale error. It supplies dispersion
 of this mark but does not solve the required early paired menu.
+
+## Same-prime binary match when early frequencies per touched pair are few
+
+A restricted continuation of the previous bound keeps the actual
+native binary match \(t=\sum f(\text{the touched pair})\bmod p\)
+between the four positive source roots and four negative target
+roots. At each source one may select a nonzero \(j\), using the
+original source but before seeing the target. Assume that for
+each fixed residue pair of touched source roots at most \(J\)
+values of \(j\) are used as its other two roots vary. Thus an
+arbitrary choice after two touched roots is permitted (with their
+raw lifts, paying at most \(B^2\)), not an arbitrary choice after
+four roots without a bound on \(J\).
+
+Assume \(p\) is sufficiently large in terms of \(f\), omit
+\(r=0\) and \(s=0\) modulo \(p\), and omit the finitely many
+singular binary values \(t\). These omissions are part of the
+statement. In normalized depressed cubic coordinates the actual
+binary curve is \(E_t:4t=S(S^2+3r^2+4\kappa)\). Also require
+that \(S=0\) (or the corresponding fixed inflection-centred
+sum before normalization) does not occur. This is automatic
+on the smooth native \(t\ne0\) here.
+
+For a fixed \(t\), group a source using
+\((A,A S)\), \(A=3j r\). There are \(O(Jp)\) such source labels:
+\(S\) and \(t\) determine the unordered residue pair to at most one
+choice, since the coefficient of its product in the cubic binary
+sum is a unit. The target labels are the actual \(E_t\) points
+\((r',S')\), \(r'\ne0\), with projected coordinates
+\((r',r'S')\), injective. The row Gram matrix for this restricted
+finite Fourier matrix has \(O(p)\) diagonal and \(O_f(\sqrt p)\)
+off diagonal. For distinct rows the off diagonal is the sum on
+\(E_t\) of a nontrivial additive character of \(a r'+b r'S'\).
+If \(b\ne0\), this has a double pole at an infinity with
+\(S'\ne0\); if \(b=0\), it has a simple pole there. These orders
+are prime to \(p\), so the one-variable Weil bound applies on
+the smooth projective model, with only boundedly many excluded
+points. The distinct-pole argument is over the algebraic closure
+and does not presume that all infinity points are rational.
+Gershgorin, and separately the full finite Fourier norm, give
+\[
+                  \|K_t\|_{\rm op}\ll_f
+                      \min\{p,\sqrt{p+Jp^{3/2}}\}.
+\]
+
+Group source true angular amplitudes by these labels and \(t\),
+then integrate their squared norm over original real \(\theta\).
+Equality of labels implies equality of \(S\) modulo \(p\), since
+\(A\ne0\). Along with \(t\) this forces the same unordered residue
+prefix, with at most \(2B^2\) raw alternatives. Once the two
+physical prefixes are fixed, equality of total integer source
+score costs at most \(T_4\), by Cauchy for the two complementary
+pair-score lists at a prescribed true integer shift. Therefore
+the integrated source norm squared is at most \(L n^4B^2\),
+uniformly over the choice of \(j\). The target pair's squared
+raw amplitude across all \(t\) is at most \(n^2B^2\) pointwise.
+The last two target roots supply \(\overline{F^2}\), of
+\(L^2\) norm \(\le Ln\). All phase arguments are actual integer
+scores; Cauchy gives the exact-conservation **unnormalized**
+modular marked numerator
+\[
+           \ll L n^4 B^2 \min\{p,\sqrt{p+Jp^{3/2}}\}.
+\]
+For a balanced prime and \(J=n^\gamma\), this beats
+\(T_8/p\) when \(\delta>3/4+\gamma/2\), if the usual old proper
+stock supplies that marked scale. No cutoff on real angles was
+used. For arbitrary four-root adaptation the source rows may
+fill the two-dimensional space, and this proof then only recovers
+the full Fourier norm \(p\), without the required marked saving.
