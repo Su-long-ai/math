@@ -1,6 +1,6 @@
 # Exact source-adaptive diagonal quadratic tests at the old balanced prime
 
-**Status: an exact-receiver upper bound, not a supply theorem.** On the same actual integer words and old mark, an arbitrary early menu of \(J\) exact diagonal-quadratic tests with arbitrary affine corrections catches only \(LJ n^{-\delta/3}\) of the \(T_8/p\) scale if \(T_8\ge n^{5+\delta}\). This is a count of real/integer zero residuals, **not** of zeros modulo \(p\); there is no additional smaller prime. For this exact problem it avoids the Walsh cleanup loss in the small-prime real-angle transfer. It does not assume or prove a small source menu for the two genuine secant parameters.
+**Status: an exact-receiver upper bound, not a supply theorem.** On the same actual integer words and old mark, an arbitrary early menu of \(J\) exact diagonal-quadratic tests with arbitrary affine corrections catches only \(LJ n^{-\delta/3}\) of the \(T_8/p\) scale if \(T_8\ge n^{5+\delta}\). This is a count of real/integer zero residuals, **not** of zeros modulo \(p\); there is no additional smaller prime. For this exact problem it avoids the Walsh cleanup loss in the small-prime real-angle transfer. The final sharpening improves the saving to \(9\delta/23-\epsilon\) for arbitrary affine corrections and to \(5\delta/11-\epsilon\) for a genuine secant menu. None of these bounds assumes or proves a small source menu for the two genuine secant parameters.
 
 ## 1. Statement
 
@@ -88,3 +88,53 @@ The result rules out an exact early menu carrying a subpower proportion of the t
 ## Finite regression receipt
 
 [GitHub Actions run 49040945566, job 150846942977](https://github.com/Su-long-ai/math/actions/runs/49040945566/job/150846942977) passed on source `4dbca5a1c4c9f66c9ded75e20c7e3d0b68cf9771`. It checked 31,689 finite residue-plane incidences (including 8,626 with at least one rank-one block projection), 344 nonuniform atom fixtures, and a maximum observed finite plane size of nine. The independent actual integer enumeration tested 81,730 true marked words of which 4,896 use eight distinct roots, with 8,145 extra actual lifts over their residue representatives; it also checked 2,609 true rank-three no-infinity triples and 223 genuine radical-zero triples. None of these is an asymptotic estimate or a counterexample to the main theorem.
+
+## Sharpening: unequal-dimensional real incidence, with all physical lifts kept
+
+The \(5/3\) cell exponent in (2) can be improved to \(2-\rho_d\), where
+\[
+  \rho_d=\frac{d+1}{3d-1},\qquad
+  d=\begin{cases}
+  8&\text{arbitrary source-dependent affine correction in (1)},\\
+  4&\text{the actual secant residual }S+\lambda(x)R,\quad \lambda(x)\in\mathbb R,\\
+  3&\text{that same residual when }\lambda(x)\text{ is a given bounded-degree rational formula in }x .
+  \end{cases}
+\]
+Thus, for every fixed \(\epsilon>0\), at the **same original old prime** the bound becomes
+\[
+ N\ll_{f,\epsilon}LJ\,n^\epsilon n^{4\rho_d}W_p^{1-\rho_d}
+                        +L(T^{7/8}/p+n^4).                           \tag{4}
+\]
+When \(T\ge n^{5+\delta}\), this saves \(n^{-\rho_d\delta+\epsilon}\) at scale \(T/p\): respectively \(9\delta/23,\ 5\delta/11,\ \delta/2\) before the arbitrary epsilon loss. In the pure positive-tail case the same leading bound holds with no old prime (put \(W=T\)), without an \(n^4\) deletion. In the general-complex case of (1) drop the imaginary part after normalizing the nonzero leading scalar, retaining the real diagonal quadratic top.
+
+Here are the detailed input and the physical multiplicity accounting. Because \(g\) is strictly increasing on our tail, the first three actual target coordinates determine the fourth uniquely by the true score. Use these three as the target coordinates. The same is true for the source, which adds five real affine coefficients for (1), or adds just one slope for the actual secant. A prescribed rational slope only imposes a fixed-degree algebraic substitution and needs no new coordinate (exclude a pole, or treat a prescribed infinity separately by its fixed residual). Quantifying the missing source and target coordinates subject to the cubic level and positive-tail inequality, and eliminating them over the reals, presents the edge relation as a semi-algebraic graph in \(\mathbb R^3\times\mathbb R^d\) of bounded complexity. Its complexity is uniform in the actual \(z\) and in the affine or slope labels. The projected vertices still determine the original owners; we are not merging any lifts.
+
+On any subset of sources injective modulo the original \(p\) (in all four slots), the graph is \(K_{u,u}\)-free for some \(u\ll L\). Indeed a set of more than three such sources contains two linearly independent modulo \(p\), since proportional rows lie on a ray with at most three residue points. Fix those two. By §4 at most nine other distinct residue rows can make a triple of rank at most two modulo \(p\). By §2 at most \(L\) other actual rows can make a true rank-three radical exception. Choose a third outside those lists. This triple has at most 24 common **actual** targets. Both earlier removals in §4 are still used; no mere modular codegree has been substituted into this real graph. For the pure case the argument does not need residue injection: positive distinct sources are never proportional, §3 pays the true rank-two exception, and §2 pays the radical exception.
+
+Use Fox–Pach–Sheffer–Suk–Zahl, [*A semi-algebraic version of Zarankiewicz's problem*, Theorems 1.1 and 4.3](https://arxiv.org/abs/1407.5705), for \(m\) targets and \(R\) sources. At fixed complexity and dimensions, the needed version has a polynomial dependence on \(u\) and gives
+\[
+    I(m,R)\ll_\eta u^{O(1)}
+                \bigl(m^{a+\eta}R^b+m+R\bigr),\qquad
+          a=\frac{2d}{3d-1},\quad b=\frac{3(d-1)}{3d-1}.               \tag{5}
+\]
+For clarity about uniformity when \(u\) is not fixed, the dependence follows by tracking their proof. The packing argument of §2 takes a sample of \(O(u^2m_{\rm ground}/\Delta)\) for crossing threshold \(\Delta\); the shatter function has a fixed exponent independent of \(u\), so the packing and its deletion recursion give a polynomial-in-\(u\) coefficient in Corollary 2.3. Samples larger than the ground set are covered by the same shatter upper bound at the full ground set; repeated neighborhoods are either fewer than \(u\) in a separated family or already give a non-crossing block. In the unequal-dimensional partition proof, the partition parameter \(r\) can be chosen from the bounded degree, dimensions and \(\eta\) alone: the cell main-term contraction is \(C r^{-\eta}\) by \(a+b/3=1\), and on an \(e\)-dimensional real lower component \(e\le3\) the cell crossing exponent is \(1-1/e\), no worse. The unbalanced case uses Corollary 2.3 and its dual. On the complementary balanced range \(R\le m^d,\ m\le R^3\), both linear quantities \(m,R\) are bounded by \(m^a R^b\); thus the cell linear terms and the \(O(r u(m+R))\) fully-contained-cell cost can be absorbed by the main-term constant. The degree/component losses for points on the partition zero set occur over at most three dimension drops and depend on \(r\) and the bounded degrees, not \(u\). More explicitly one can keep a single polynomial-\(u\) linear coefficient from the unbalanced case and set the main-term coefficients successively larger by fixed factors with increasing variety dimension; this pays the at-most-constant lower-dimensional components and the cell linear costs independently of the contraction. These bounds justify the stated polynomial uniformity; merely citing an unspecified \(C(u)\) would not be sufficient here. For the symmetric real \(d=4\) version with exponent \(8/5\) one can also directly use [*Multilevel polynomial partitioning and semialgebraic hypergraphs*, Theorem 5.3](https://arxiv.org/abs/2407.20221), which explicitly exhibits polynomial dependence.
+
+For nonpure at a given cell \(i\), bin its source residues by dyadic physical multiplicity \(h\). If one bin has \(R\) residues, its physical mass is comparable to \(U=hR\le m_i\). Split only the bin into at most \(2h\) source layers, each containing at most one source per residue. Use (5) in each layer, keeping the **entire** original target list each time. The main term in this bin before the arbitrary epsilon loss is
+\[
+       h m_i^a R^b
+        = m_i^a U^{2b-1}(hU)^{1-b}
+        \le m_i^{1+a}\ell_i^{\,1-b};
+\]
+here \(hU\le\sum_{\mathbf r}(\text{physical multiplicity of }\mathbf r)^2=m_i^2\ell_i\), and \(2b-1>0\). The number of dyads is logarithmic. The summed linear terms are at most a logarithmic factor times \(m_i + m_i\max_{\mathbf r}(\text{multiplicity})\), and across cells are bounded by \(L(n^4+n^2\sqrt{W_p})\), using the same full-coordinate collision from §4. The main terms sum by Hölder as
+\[
+ \begin{split}
+  \sum_i m_i^{1+a}\ell_i^{1-b}
+    &=\sum_i (m_i^2\ell_i)^{1-b}
+              (m_i^2)^{a+b-1}m_i^{1-a}\\
+    &\le
+       \Big(\sum_i m_i^2\ell_i\Big)^{1-b}
+           W_p^{a+b-1}\Big(\sum_i m_i\Big)^{1-a}
+     \ll L\,n^{4(2-a-b)}W_p^{a+b-1}.
+ \end{split}
+\]
+The linear bound is no larger since \(W_p\ge n^4\) on the original stock and \(0<2-a-b\le1/2\). Take the arbitrarily small \(\eta\) in (5) so \(m_i^\eta\le n^\epsilon\). In the pure case use (5) directly on all sources in a cell and the simpler \(\sum_i m_i^{a+b}\) Hölder. All edge counts again dominate arbitrary absolute bounded weights; in particular the same marked physical signed shift is kept. The zero-slope-at-the-endpoint exception \(h=0\) is handled by reversal exactly as in §5. No modular-to-exact conversion or early-label supply is obtained.
