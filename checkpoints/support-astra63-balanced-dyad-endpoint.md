@@ -1,0 +1,5 @@
+# Balanced true secant fans — endpoint, not main closure
+
+**PROVED (pure cube endpoint).** The primitive critical-height host has (n^5) order total eighth moment, and one balanced prime dyad supplies (n^{5-o(1)}) true simultaneous two-orientation matches. Many of the same physical owners can support (n^{1/2-o(1)}) marks distinct in actual integer partner, prime and exact rational parameter pair. [Full proof and scope](../notes/support-astra63-balanced-dyad-secants-and-rational-fans.md).
+
+**OPEN.** Neither a fixed-excess contradiction nor a bound on the number of occupied parameter pairs inside one source and one prime follows. The prime-independent rational-menu obstruction may not be transferred to prime-dependent residue menus. Next: find rare real one-source one-prime fibres whose entropy exceeds the constant-density-grid heuristic, or an upper that bars those heavy fibres for fixed (f) and arbitrary input.

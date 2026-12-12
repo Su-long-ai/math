@@ -1,0 +1,15 @@
+name: Balanced dyad genuine two-secant endpoint
+on:
+  push:
+    paths: ["experiments/astra63_balanced_dyad_secant_endpoint.cpp", ".github/workflows/astra63-balanced-dyad-secant-endpoint.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -O2 -std=c++17 -Wall -Wextra experiments/astra63_balanced_dyad_secant_endpoint.cpp -o /tmp/astra63-balanced-dyad
+      - run: /tmp/astra63-balanced-dyad
