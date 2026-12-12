@@ -1,5 +1,9 @@
 # STATUS
 
+## 2026-12-12 · Chart and repeated-direction tests (OPEN)
+
+[Curved charts](checkpoints/original-curved-chart-power-defect-supplier.md) and [arbitrary leading rotations](checkpoints/original-rotated-modular-digit-mixed-power-supplier.md) now have true mixed-power obstructions and scalar high-band bounds, not just fixed small leading rotations. On typical second digits, [polynomial cubes](checkpoints/original-rigid-higher-polynomial-cube-exclusion.md) and [repeated-direction ladders](checkpoints/original-rigid-repeated-direction-ladder-charges.md) are separately charged. Adapted from the algebra branch through bf7fd570, checked on [curved fixtures](https://github.com/Su-long-ai/math/actions/runs/49012624162/job/150755274473) and [local identities](https://github.com/Su-long-ai/math/actions/runs/49012624261/job/150755274828). Neither input model is inferred for arbitrary sparse roots.
+
 ## 2026-12-12 · All good primes above the 8/9 four-cube threshold (OPEN)
 
 [Centered Boolean lifting](checkpoints/original-centered-boolean-lifts-no-four-cube.md) removes the squareclass exception and improves \(12/13\) to \(8/9\) in the monochromatic four-cube obstruction. The leading constraints alone really miss the split case: [branch CI](https://github.com/Su-long-ai/math/actions/runs/49012369332/job/150754469057) checks 250 split coefficient fixtures where they pass but the next obstruction fails. No general sparse cube supply or scalar exponent-five upper follows.
