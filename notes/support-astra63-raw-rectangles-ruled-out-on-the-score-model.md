@@ -33,7 +33,7 @@ There remains no contradiction for a raw Sidon class: it has no nonzero-step rec
 
 ## Global raw energy without the ambient-height loss
 
-This strengthens the global estimate in [the earlier raw-energy note at b1615d9a](https://github.com/Su-long-ai/math/blob/b1615d9a/notes/original-small-score-fold-forces-raw-sidon-energy.md). That argument treats each raw gap separately and costs an extra \(1+M/|B|\) for a supplied score host \(s_0+B\). One can instead price the two directed steps at once, without a modulus. The bound works for every fixed integer polynomial \(f\) of degree \(D\ge3\), also on signed raw inputs:
+For a fixed cubic on positive inputs the same joint factorization is already in §4 of [Flatseafly’s GEN3-R3 expert brief, revision 4](https://github.com/Flatseafly/CubicMomentResearch/blob/17cdaf8159aba50d8cbc5bfead550fd0e0200cf4/EXPERT_BRIEF_GEN3_R3.md). The exact cube-modulus one- and two-divisible-step receiver above, and the arbitrary-degree signed-tail formulation below, are distinct. Within this repository it strengthens the global estimate in [the earlier raw-energy note at b1615d9a](https://github.com/Su-long-ai/math/blob/b1615d9a/notes/original-small-score-fold-forces-raw-sidon-energy.md). That argument treats each raw gap separately and costs an extra \(1+M/|B|\) for a supplied score host \(s_0+B\). One can instead price the two directed steps at once, without a modulus. The bound works for every fixed integer polynomial \(f\) of degree \(D\ge3\), also on signed raw inputs:
 \[
    f(X)\subset s_0+B
    \quad\Longrightarrow\quad
