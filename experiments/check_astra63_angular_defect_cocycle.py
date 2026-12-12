@@ -3,7 +3,7 @@
 from collections import Counter
 from fractions import Fraction
 from itertools import combinations_with_replacement, product
-from math import isclose, tau
+from math import gcd, isclose, tau
 import cmath
 
 
@@ -65,6 +65,51 @@ def explicit_chart(q, u, d, a0, H):
     return len(addresses), max(reads.values())
 
 
+def generator_rows(a):
+    q = len(a)
+    c = [[a[i]+a[j]-a[(i+j) % q] for j in range(q)] for i in range(q)]
+    table = {v for line in c for v in line}
+    K = len(table)
+    for h in (1, 2, q-1):
+        assert gcd(h, q) == 1
+        support = {c[i][h] for i in range(q)}
+        js = sorted(support-{0})
+        j_of = {d:j for j, d in enumerate(js)}
+        reps = {}
+        for t in range(q):
+            graph = {}
+            for i in range(q):
+                nxt = (i+h) % q
+                begin, end = c[i][t], c[nxt][t]
+                p, n = c[(i+t) % q][h], c[i][h]
+                assert end-begin == p-n
+                graph.setdefault(begin, []).append((end, p, n))
+            todo = [0]
+            paths = {0:(0,)*len(js)}
+            for begin in todo:
+                for end, p, n in graph[begin]:
+                    if end in paths:
+                        continue
+                    z = list(paths[begin])
+                    if p:
+                        z[j_of[p]] += 1
+                    if n:
+                        z[j_of[n]] -= 1
+                    paths[end] = tuple(z)
+                    todo.append(end)
+            assert len(paths) == len(graph)
+            for value, z in paths.items():
+                assert value == sum(d*v for d, v in zip(js,z))
+                assert sum(map(abs,z)) <= 2*(K-1)
+            reps.update(paths)
+        assert set(reps) == table
+        delta = gcd(*support)
+        if delta and gcd(delta,q) == 1:
+            cap = (K-1)*(max(support)-min(support))
+            assert all(not v%delta and abs(v)<=cap for v in a)
+    return K
+
+
 def fixed_orbit():
     roots = (2, 5, 11, 17)
     scores = [x**3+2*x for x in roots]
@@ -108,6 +153,10 @@ def main():
     cyc = tuple(i % 5 for i in range(23))
     d = defects(cyc)
     assert d == {-2, 0, 3, 5, 8} and not is_sidon(d)
+    row_counts = [generator_rows(tuple(i % 5 for i in range(23))),
+                  generator_rows(tuple(10007*(i % 7)+11*(i % 3) for i in range(47))),
+                  generator_rows(tuple((i*i+3*i) % 19 for i in range(71)))]
+    print("connected carry row table sizes", row_counts)
     D, moments = fixed_orbit()
     print("cyclic functions", tested, "Sidon accepted", accepted,
           "short five-value defect", sorted(d), "exact orbit", D, moments)
