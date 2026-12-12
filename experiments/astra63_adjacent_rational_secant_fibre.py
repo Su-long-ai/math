@@ -432,6 +432,7 @@ if __name__ == '__main__':
                 [2*p*x+z for x,p,z in zip(X,es[:4],es[4:8])])
 
     full_source_checks=regular_positives=0
+    regular_positive_examples=[]
     for k in (0,2):
         levels={}
         fixture=None
@@ -469,6 +470,7 @@ if __name__ == '__main__':
         assert all(F(middle(S,X,1/(1+r)),k)==c for S,r in ((P,h),(swapped(P),g)))
         assert rational_rank(grads(P,X,h,g,k))==3
         regular_positives+=1
+        regular_positive_examples.append((k,P,X))
         for qq in (13,17,19,23,29,31,37,41,43,47,53):
             U,V,W,R=P[0]+P[1],P[2],P[3],P[0]-P[1]
             if any(x%qq==0 for x in (U,V,W,R,V*V-W*W,c)) or h.denominator%qq==0 or g.denominator%qq==0:
@@ -571,3 +573,59 @@ if __name__ == '__main__':
             actual_grids+=1
     assert aliases
     print(dict(true_covariance_grids=actual_grids,nonzero_lag_aliases=aliases))
+
+
+    # Actual one-reading geometries from the same true c and same target,
+    # with positive source permutations. Check the purely real top-kernel
+    # exceptional classification and the true one-anchor sublevel.
+    direct_triples=exceptional_triples=anchor_pairs=0
+    for k,P,X in regular_positive_examples:
+        good_sources={}
+        for V in permutations(P):
+            try:
+                lam=reading(V,X,k)
+            except ZeroDivisionError:
+                continue
+            if lam in (0,1):
+                continue
+            assert F(V,k)==F(X,k)==F(middle(V,X,lam),k)
+            assert all(z>0 for z in V+X)
+            good_sources[V]=lam
+        def det3(R):
+            a,b,c=R
+            return (a[0]*(b[1]*c[2]-b[2]*c[1])-a[1]*(b[0]*c[2]-b[2]*c[0])
+                    +a[2]*(b[0]*c[1]-b[1]*c[0]))
+        for R in combinations(good_sources,3):
+            u=tuple((-1)**j*det3([tuple(x for i,x in enumerate(row) if i!=j)
+                                  for row in R]) for j in range(4))
+            if not any(u):
+                continue
+            assert any(x>0 for x in u) and any(x<0 for x in u)
+            assert all(sum(x*y for x,y in zip(row,u))==0 for row in R)
+            up=tuple(x for x in u if x>0)
+            um=tuple(x for x in u if x<0)
+            if len(up)==len(um)==2 and up[0]==up[1] and um[0]==um[1]:
+                ii=tuple(i for i,x in enumerate(u) if x>0)
+                jj=tuple(i for i,x in enumerate(u) if x<0)
+                assert len({Q(sum(row[i] for i in ii),sum(row[j] for j in jj))
+                            for row in R})==1
+                exceptional_triples+=1
+            else:
+                direct_triples+=1
+        for U,V in combinations(good_sources,2):
+            for j in range(4):
+                if U[j]!=V[j]:
+                    continue
+                u,v=([x for i,x in enumerate(row) if i!=j] for row in (U,V))
+                ker=(u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0])
+                assert any(x>0 for x in ker) and any(x<0 for x in ker)
+                a,b=U[j],X[j]
+                assert a!=b
+                for S in (U,V):
+                    true_R_j=middle(S,X,good_sources[S])[j]
+                    assert (true_R_j-a)/(b-a)==good_sources[S]
+                anchor_pairs+=1
+    assert direct_triples and exceptional_triples and anchor_pairs
+    print(dict(true_positive_3_source_direct_fibres=direct_triples,
+               true_positive_3_source_shared_ratio_fibres=exceptional_triples,
+               actual_anchor_3_tail_receiver_pairs=anchor_pairs))
