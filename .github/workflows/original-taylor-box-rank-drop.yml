@@ -20,6 +20,7 @@ on:
       - 'experiments/original-dyadic-address-tree-near-unit-receiver.py'
       - 'experiments/original-prime-radix-affine-code-modulus-receiver.py'
       - 'experiments/original-prime-radix-triangular-near-unit-chart.py'
+      - 'experiments/original-finite-order-cubic-defect.py'
       - '.github/workflows/original-taylor-box-rank-drop.yml'
 permissions:
   contents: read
@@ -46,3 +47,4 @@ jobs:
       - run: python3 experiments/original-dyadic-address-tree-near-unit-receiver.py
       - run: python3 experiments/original-prime-radix-affine-code-modulus-receiver.py
       - run: python3 experiments/original-prime-radix-triangular-near-unit-chart.py
+      - run: python3 experiments/original-finite-order-cubic-defect.py
