@@ -2,7 +2,7 @@
 
 from fractions import Fraction as Q
 from itertools import combinations, permutations, product
-from math import lcm, pi
+from math import isqrt, lcm, pi
 from cmath import exp
 
 
@@ -505,3 +505,44 @@ if __name__ == '__main__':
             full_source_checks+=1
     print(dict(positive_actual_regular_receiver_fixtures=regular_positives,
                residue_curve_ideal_multiplicity_checks=full_source_checks))
+
+
+    # A genuine infinite reading need not be a repeated/opposite chord case.
+    # 1^3+12^3=9^3+10^3 gives a nontrivial four-difference source for the
+    # five-actual-root exact closure by a final quadratic.
+    D=(1,12,-9,-10)
+    assert sum(z**3 for z in D)==0 and all(D[i]+D[j] for i,j in combinations(range(4),2))
+    assert D[2]**3+D[3]**3==-(D[0]**3+D[1]**3)!=0
+    infinity_fixtures=0
+    for k in (0,2):
+        chosen=None
+        for prefix in product(range(1,62),range(1,62),range(10,62)):
+            subtotal=sum(d*p*(p+d) for d,p in zip(D,prefix))
+            num=-k*sum(D)-3*subtotal
+            denom=3*D[3]
+            if num%denom:
+                continue
+            r=num//denom
+            discr=D[3]**2+4*r
+            if discr<0:
+                continue
+            s=isqrt(discr)
+            if s*s!=discr or (-D[3]+s)%2:
+                continue
+            P=prefix+((-D[3]+s)//2,)
+            X=tuple(p+d for p,d in zip(P,D))
+            if min(P+X)>0 and len(set(P+X))==8:
+                chosen=(P,X)
+                break
+        assert chosen is not None
+        P,X=chosen
+        assert F(P,k)==F(X,k)
+        assert sum(d**3 for d in D)==0
+        lead=3*sum(p*d*d for p,d in zip(P,D))
+        assert lead>0
+        for t in (Q(-2),Q(-1),Q(0),Q(1,2),Q(1),Q(2)):
+            assert F(tuple(p+t*d for p,d in zip(P,D)),k)-F(P,k)==lead*t*(t-1)
+        infinity_fixtures+=1
+        print(dict(linear=k,infinite_adjacent_source=P,infinite_adjacent_target=X,
+                   true_closure_pair_of_differences=D[2:]))
+    print(dict(nontrivial_true_infinite_labels=infinity_fixtures))
