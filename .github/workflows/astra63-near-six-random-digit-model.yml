@@ -1,0 +1,19 @@
+name: True near-six digit model arithmetic guards
+on:
+  push:
+    paths:
+      - 'notes/support-astra63-near-six-random-digit-model.md'
+      - 'experiments/astra63_near_six_random_digit_model.py'
+      - '.github/workflows/astra63-near-six-random-digit-model.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/astra63_near_six_random_digit_model.py
