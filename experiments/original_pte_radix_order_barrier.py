@@ -94,6 +94,106 @@ def exhaustive(e, p, L, indices):
     return tested
 
 
+def residue_rank(rows, p):
+    rows = [[x % p for x in row] for row in rows]
+    j = 0
+    for col in range(len(rows[0])):
+        pivot = next((k for k in range(j, len(rows)) if rows[k][col]), None)
+        if pivot is None:
+            continue
+        rows[j], rows[pivot] = rows[pivot], rows[j]
+        inv = pow(rows[j][col], -1, p)
+        rows[j] = [(t * inv) % p for t in rows[j]]
+        for k in range(j + 1, len(rows)):
+            q = rows[k][col]
+            if q:
+                rows[k] = [(x - q * y) % p for x, y in zip(rows[k], rows[j])]
+        j += 1
+        if j == len(rows):
+            return j
+    return j
+
+
+def even_digits(r, de, ep, lam):
+    a, _, exps = blocks(r)
+    D = 3 * a + 2
+    co = {e: [0] * r for e in exps}
+    for e in exps:
+        co[e][a - e if e <= a else 2 * a + r - e] = 1
+    co[D][-1] += de
+    co[D - 2][-1] += ep
+    co[D + 1] = [lam * u for u in co[D]]
+    return co
+
+
+def even_matrix(r, de, ep, lam):
+    co = even_digits(r, de, ep, lam)
+    L = 3 * r - 1
+    rows = [[0] * (L + 1) for _ in range(L)]
+    for e, row in co.items():
+        for j, val in enumerate(row):
+            rows[j][e - 1] = val
+        for f, other in co.items():
+            for j, x in enumerate(row):
+                for k, y in enumerate(other):
+                    rows[r + j + k][e + f - 1] += x * y
+    assert all(lam * row[L - 1] - 2 * row[L] == 0 for row in rows)
+    return co, rows
+
+
+def even_regression():
+    total = 0
+    for r in range(4, 32, 2):
+        L = 3 * r - 1
+        large_p = 1000003
+        for de in range(1, 5):
+            for ep in ([0] if r == 4 else range(1, 5)):
+                for lam in range(1, 5):
+                    co, rows = even_matrix(r, de, ep, lam)
+                    if residue_rank(rows, large_p) == L:
+                        break
+                else:
+                    continue
+                break
+            else:
+                continue
+            break
+        else:
+            raise AssertionError(("no small positive rank certificate", r))
+        # Independently read the same exact integer linear system in two
+        # other prime fields and their ordinary CRT product.
+        good = [p for p in (43, 53, 73, 101, 103, 109, 127, 131)
+                if residue_rank(rows, p) == L]
+        assert len(good) >= 2, (r, de, ep, lam, good)
+        p1, p2 = good[:2]
+        for alpha, beta in ((1, 2), (p1 - 1, p2 - 1)):
+            s = alpha + p1 * ((beta - alpha) * pow(p1, -1, p2) % p2)
+            mod = p1 * p2
+            kernel = [0] * (L - 1) + [lam * s, -2 * s]
+            assert all(sum(x * y for x, y in zip(row, kernel)) % mod == 0
+                       for row in rows)
+        if r > 14:
+            continue
+        m = large_p // (4 * lam * lam * L * (L + 1))
+        indices = [1, 2, m // 2, m - 1, m]
+        assert len(set(indices)) == len(indices)
+        base = 4 * L * r * large_p**2
+        words = []
+        for i in indices:
+            digits = [sum(u[j] * pow(i, e, large_p) for e, u in co.items())
+                      % large_p for j in range(r)]
+            words.append(sum(d * base**j for j, d in enumerate(digits)))
+        assert len(words) == len(set(words))
+        for size in range(1, L + 1):
+            seen = set()
+            for w in combinations_with_replacement(words, size):
+                key = (sum(w), sum(x * x for x in w))
+                assert key not in seen, (r, de, ep, lam, size)
+                seen.add(key)
+            total += len(seen)
+    return total
+
+
 def main():
     coefficient_checks()
     block_coefficient_checks()
@@ -112,6 +212,8 @@ def main():
     for r in range(3, 10):
         a, b, e = blocks(r)
         n += exhaustive(e, 43, 4 * a + 2 * b, [1, 2, 13, 41, 42])
+    even_total = even_regression()
+    print(f"even full-order certificates through r=30 in multiple prime fields; {even_total} exact radix multisets")
     assert witness(range(8), 4), "2^3-cube parity must make a true cubic defect"
     print(f"triangular coefficients through r=30 and two-block coefficients through r=50; {n} exact radix multisets; "
           "positive parity witness")

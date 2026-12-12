@@ -152,3 +152,96 @@ on the necessary relation order as the allowed \(C\) grows.
 [Finite arithmetic regression](../experiments/original_pte_radix_order_barrier.py)
 checks the encoded powers and exhaustive multisets on small samples;
 it is not the source of the asymptotic assertion.
+
+### 5. The full \(3r-1\) obstruction for even \(r\)
+
+The parity loss in §4 is unnecessary. For every fixed even \(r\ge4\)
+there are arbitrarily large sets of height \(O_r(m^{2r-1})\) for which
+first and second moments distinguish equal-size multisets through
+length \(3r-1\). The \(r=2\) case is already in §1.
+
+Use \(r=2a+2,\ D=3a+2,\ E=[1,a]\cup[2a+1,D]\). Encode \(i\) as the
+\(r\) coefficients of
+\[
+ {\cal P}(i,T)=\sum_{e\in E} i^e A_e(T)
+ \quad\text{over }\mathbb F_p,
+\]
+initially with \(A_e=T^{a-e}\) for low \(e\) and
+\(A_e=T^{2a+r-e}\) for high \(e\). Let \(U_k=[t^k]{\cal P}(t,T)^2\),
+and write \({\cal A}=A_D,\ {\cal B}=A_{D-1},\ {\cal C}=A_{D-2}\).
+First choose the coefficients so that the \(A_e\) are a basis and
+\[
+  \{U_k:1\le k\le2D,\ k\notin E\}\ \cup\ \{{\cal B}^2\}
+  \tag{11}
+\]
+is a basis in degree at most \(2r-2\).
+
+For \(a\ge2\) perturb \({\cal A}=T^a+\delta T^{r-1}\) and
+\({\cal C}=T^{a+2}+\epsilon T^{r-1}\). The low and mixed columns are
+triangular modulo degree \(\ge2a\), as in §4; moving either high digit
+up cannot change its leading reading. The high columns have indices
+\(4a+3,\ldots,2D\) and baseline degrees \(2a,\ldots,4a+1\).
+For \(k_0=2D-2\) replace the high column by
+\[
+ U_{k_0}-3{\cal B}^2-(2\delta/a)U_{5a+1}
+                    -(2\epsilon/(a+2))U_{5a+3}.
+\]
+Here the two subtracted columns have baseline coefficients \(a,a+2\),
+respectively. The new column has zero constant and linear terms, and
+its \(\delta\epsilon T^{4a+2}\) coefficient is
+\(2-4/a-4/(a+2)\ne0\): each mixed correction pairs one perturbed
+digit with the lowest high digit. All other columns together
+with \({\cal B}^2\) have independent baseline leading degrees
+\(0,\ldots,4a+1\). This coefficient proves the full determinant
+nonzero as a polynomial. The digit-basis determinant is nonzero at
+the origin, so both can be made nonzero at fixed positive integers
+\(\delta,\epsilon\). For \(a=1\) keep \({\cal C}=T^3\), take
+\({\cal A}=T+\delta T^3,\ {\cal B}=T^2,\ A_1=1\): the six columns
+\(U_2,U_6,\ldots,U_{10}\) plus \(T^4\) are independent for any
+nonzero \(\delta\), by first eliminating \(1,T^5,T^3\), then
+\(T,T^2,T^4,T^6\).
+
+Now replace the encoding polynomial by
+\({\cal P}(t,T)+\lambda t^{D+1}{\cal A}\).
+Write \(N_j\) for differences of index power sums. The first
+moment gives \(N_e=0\) for \(e\in E\setminus\{D\}\) and
+\(N_D=-\lambda N_{D+1}\). In the second-moment equation substitute
+this relation and quotient by the line \(\langle{\cal A}^2\rangle\);
+this removes both high columns \(N_{2D+1}, N_{2D+2}\).
+There remain exactly \(2r-2\) columns \(Q_k(\lambda)\),
+\(1\le k\le2D,\ k\notin E\). Near \(\lambda=0\),
+\[
+ \begin{split}
+ Q_{2D} &= \lambda U_{2D-1}\pmod{{\cal A}^2},\\
+ Q_{2D-1} &= U_{2D-1}+2\lambda{\cal A}{\cal C},\\
+ Q_{2D-2} &= {\cal B}^2+2{\cal A}{\cal C}+O(\lambda).
+ \end{split}
+\]
+Thus \(Q_{2D}-\lambda Q_{2D-1}+\lambda^2Q_{2D-2}\) has
+leading term \(\lambda^2{\cal B}^2\), while all the other
+columns are independent of it at their baseline by (11) and
+\(U_{2D}={\cal A}^2\). The quotient determinant is not identically
+zero. Fix a positive integer \(\lambda\) avoiding its roots and
+take \(p\) avoiding the finitely many determinant divisors. Now the
+second moment forces \(N_1=\cdots=N_{2D}=0\) and
+\(2\lambda N_{2D+1}+\lambda^2N_{2D+2}=0\).
+
+Put \(L=2D+1=3r-1\). For a multiset of length \(<L\), Newton is
+already decisive. At length \(L\), let \(\Delta e_L\) be the
+difference of last elementary symmetric coefficients. Newton at
+the odd indices \(L\) and subsequent \(L+1\), respectively, gives
+\(N_L=L\Delta e_L\) and
+\(N_{L+1}=(L+1)e_1\Delta e_L\).
+Use true indices \(1\le i\le m=\lfloor p/K_r\rfloor\), for a fixed
+\(K_r\ge4\lambda^2L(L+1)\). Then
+\(0<2\lambda L+\lambda^2(L+1)e_1<p\) for all sufficiently large
+\(p\). It follows that \(\Delta e_L=0\) and the multisets agree.
+The digits determine \(i\) because \(A_1\) still gives a recoverable
+first-index coordinate. To get the actual integer set, use least
+residue digits in base \(B=4Lrp^2\): first and second moments have
+no carries, so their exact integer equalities imply all the
+conditions used. The height remains \(O_r(pB^{r-1})\).
+
+This attains the \(r+(2r-1)\) linear readings available from the
+two moment vectors. It is a growing-\(C\) obstruction, not a
+counterexample at one fixed \(C\) to all proposed finite lengths.
