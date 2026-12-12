@@ -1,0 +1,15 @@
+name: Astra prime-cube artificial alias
+on:
+  push:
+    paths: ["experiments/astra63_prime_cube_artificial_alias.cpp", ".github/workflows/astra63-prime-cube-artificial-alias.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -O2 -std=c++17 -Wall -Wextra experiments/astra63_prime_cube_artificial_alias.cpp -o /tmp/astra-primecube-alias
+      - run: /tmp/astra-primecube-alias
