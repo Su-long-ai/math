@@ -26,3 +26,9 @@ the true second-moment equality first fixes \(\sum r_i^2\) by reducing modulo \(
 For the five-tuples the same exact digit equations give \(P_1,P_2,P_3,P_4,P_6\) modulo \(p\). Newton first fixes \(e_1,\ldots,e_4\). Since \(e_6=0\) and \(P_5=e_1P_4-e_2P_3+e_3P_2-e_4P_1+5e_5\), the coefficient of \(e_5\) in \(P_6\) is \(6e_1\ne0\), the other terms fixed. This determines the whole true multiset as before. Hence every bounded difference up to arity five is zero on this family. The height is \(\asymp p^3\).
 
 Neither construction gives bounded difference counts for every fixed arity at its stated height. In particular the moment of order four at the critical-height family and orders above five in the second family are not covered by these arguments.
+
+## 3. Scope relative to existent methods, and finite checks
+
+[Croot, Mao, and Yip, arXiv:2609.05061](https://arxiv.org/abs/2609.05061), Theorems 1.1–1.2, give affirmative Wright-type PTE suppliers under explicit raw small-difference-set or density hypotheses. Their hypotheses do not follow from the polynomial-height condition or from strict Sidon structure; the fixed-arity examples here concern the opposite raw regime. No counterexample to their results is claimed.
+
+The [finite fixture](../experiments/astra63_strict_sidon_short_pte_endpoints.py) passed [GitHub Actions #49004151045 / job #150727636726](https://github.com/Su-long-ai/math/actions/runs/49004151045/job/150727636726) at `4e3f9d6cddae8e6eb844803cd5d70fcc8ad73cff`. It exhaustively checked the proven arity-three range through 32 roots and the proven arity-five range through 16 roots, including every true equality of first and second moments and the ordinary strict Sidon condition. Further searches at arity four through 99 roots and arity six through 35 roots found no nonzero differences; these larger orders remain **finite observations only**.
