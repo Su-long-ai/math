@@ -10,10 +10,12 @@ assume, writing \(D_i\) for their positive pitches,
  D_i\ge K^{\beta_0-o(1)},\qquad \beta_0=706/239,\qquad
  \gcd(D_i,(3ar_i+b)f'(r_i))\le M^{o(1)},\\
  D_i\ne D_j\quad\Longrightarrow\quad
-                       \gcd(D_i,D_j)\le K^{1/2+o(1)} .
+                       \gcd(D_i,D_j^2)\le K^{1+o(1)} .
  \end{gathered}                                                       \tag{1}
 \]
-Identical pitches may repeat arbitrarily. There is no requirement
+Identical pitches may repeat arbitrarily. In particular, if the pitches
+are squarefree, the shared divisor of different pitches may be as large
+as \(K^{1+o(1)}\). There is no requirement
 that any pitch contain a large prime factor. Then for all \(|w_x|\le1\),
 \[
               \int_{\mathbb T}
@@ -213,6 +215,22 @@ The actual minimum-slot cost is then
 The final \(K^4\) factor over tests, and terminal root
 multiplicity \(\sum_* n_*\ll M^{o(1)}K^2\), prove (2).
 
-The small shared-gcd condition in (1) is used to keep the degree
+There is a slightly wider conductor allowance at pitch
+\(D_i\ge K^{3-o(1)}\): the same argument permits
+\(\gcd(D_i,D_j^2)\le K^{9/8+o(1)}\) for different pitches.
+In (7) use \(3-1-9/8=7/8\) in place of \(\beta_0-2\).
+The four crossover values are then obtained by setting
+\(\beta_0=3\) in \(C_k\); \(3k C_k/2\le7/8\), with equality
+only at \(k=2,\ C_2=7/24\). The strict margin in \(\eta\)
+opens that equality. All macroblock inequalities only
+improve as the pitch parameter increases.
+
+The small shared-square-divisor condition is used to keep the degree
 of the exterior quadratic reading genuine. Removing it for two
 different pitches is not established by this argument.
+
+[Finite checks](../experiments/original_regular_large_prime_pitch_detector.py)
+exercise the primitive-witness normalization on a genuine cubic
+derivative with a composite modulus, the exact determinant divisor
+when the anchor derivative is a nonunit, and coefficient content
+and cross products over different common divisors.
