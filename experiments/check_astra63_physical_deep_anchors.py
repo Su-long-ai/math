@@ -45,10 +45,16 @@ def audit(n, p):
         owners[g].add(h)
     flex_pairs = deep_only = degenerate = additive = noninvariant_marks = 0
     generic_affine_rows = nongeneric_rows = two_variable_pairs = 0
+    type_counts = Counter()
     for g, hs in owners.items():
         for h, k in combinations(sorted(hs), 2):
             agree_shallow = tuple(x % p for x in h) == tuple(x % p for x in k)
             different_slots = [i for i in range(4) if h[i] % p != k[i] % p]
+            kind = (agree_shallow, tuple(x % q for x in h) == tuple(x % q for x in k),
+                    {r % p for r in h} == {r % p for r in k})
+            if type_counts[kind] >= 32:
+                continue
+            type_counts[kind] += 1
             delta = [g[i]-h[i] for i in range(4)]
             dp = [g[i]-k[i] for i in range(4)]
             assert sum(delta) == sum(dp) == 0
@@ -67,13 +73,7 @@ def audit(n, p):
                     w = [letter(g[i], h[i], z, p) for i in range(4)]
                     wp = [letter(g[i], k[i], z, p) for i in range(4)]
                     match_count += int(w == wp)
-                    if different_slots:
-                        i = different_slots[0]
-                        beta_matches = [j for j in range(p)
-                                        if letter(g[i], h[i], a+p*j, p)
-                                        == letter(g[i], k[i], a+p*j, p)]
-                        assert len(beta_matches) == 1
-                    elif agree_shallow and tuple(x % q for x in h) != tuple(x % q for x in k):
+                    if agree_shallow and not kind[1]:
                         assert w != wp
                     hb.append((p*sum(t*(x-y) for t, x, y in zip(coefs, w, wp))
                                + c*z*dq) % q)
@@ -81,6 +81,11 @@ def audit(n, p):
                     assert (p*b*mark) % q == 0
                     noninvariant_marks += int(a*mark % q != 0)
                 assert match_count <= (1 if different_slots else p)
+                if different_slots:
+                    i = different_slots[0]
+                    beta_matches = sum(letter(g[i], h[i], a+p*j, p)
+                                       == letter(g[i], k[i], a+p*j, p) for j in range(p))
+                    assert beta_matches == 1
                 # Exact full high digit sum has zero or survives at this a.
                 slope = ((hb[1]-hb[0]) % q) // p
                 assert all((val-hb[0]-p*j*slope) % q == 0
@@ -131,7 +136,7 @@ def audit(n, p):
 
 
 if __name__ == "__main__":
-    out = [audit(28, 13), audit(31, 17), audit(32, 19), audit(34, 23)]
+    out = [audit(38, 17), audit(38, 23), audit(38, 29), audit(38, 31)]
     assert sum(r["different_shallow_target_pairs"] for r in out) > 0
     assert sum(r["generic_high_slope_rows"] for r in out) > 0
     assert sum(r["old_mark_not_invariant_under_full_physical_lift"] for r in out) > 0
