@@ -49,7 +49,7 @@ def vprops(P,Q,b):
 
 def real_stock():
     P=(1,9,19,14)
-    Q=(2,21,10,4)
+    Q=(21,2,10,4)
     A3,B2,C1=vprops(P,Q,0)
     assert A3 and C1
     lam=Fraction(C1,A3)
