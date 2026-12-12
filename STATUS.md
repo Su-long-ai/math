@@ -1,5 +1,9 @@
 # STATUS
 
+## Proved: early equation lists of size below \(q^{2/3}\) on the actual old match
+
+[Triple-source argument](checkpoints/original-triple-source-menus.md), [CI](https://github.com/Su-long-ai/math/actions/runs/49040429734). Three surfaces have at most 24 common field targets off an explicit signed-minor obstruction. Exact rank-three obstruction reduces to a complementary pair-sum ratio; reduction aliases are paid on genuine owner triples, even for late choices of the orientations. The result is a power-small **upper** compared with \(T/p\), not the missing lower. **Scalar cut OPEN.**
+
 ## Proved: full source-adaptive mixed quadratic probe on the old native cohort
 
 [Transfer](checkpoints/original-smooth-polarization.md), [complete finite-field argument](notes/support-astra63-mixed-polarization-native-cubic.md). At fixed excess the \(q^{-1/12}\) saving relative to \(LT/p\) now allows an arbitrary nonzero source multiplier and an arbitrary linear vector on all four target coordinates. The pure and nonpure actual-word fixtures, physical phase and separated zero-multiplier product ran on [996452de](https://github.com/Su-long-ai/math/actions/runs/49040147882). No supply of a large nonzero test or upper on the untouched center follows. **Main theorem open.**
