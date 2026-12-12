@@ -1,0 +1,14 @@
+name: Astra63 strict Sidon real PTE boundaries
+on:
+  push:
+    branches: [research/astra63-adversarial]
+    paths: ["experiments/astra63_strict_sidon_short_pte_endpoints.py", ".github/workflows/astra63-strict-sidon-short-pte-endpoints.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/astra63_strict_sidon_short_pte_endpoints.py
