@@ -25,6 +25,10 @@ At \(p=59\) the returned full-residue \(p^4\) sample sits in length \(140609=0.6
 A separate test restricts **every** genuine root to the upper half of \([1,p^2]\), picks from 32 sampled unit multipliers and uses a \(p^3\)-length arc, allowing positive-fraction raw residue coverage rather than all residues. The actual eight-distinct results are:
 
 | \(p\) | Size of \(A\) | \(T_8\) proper | \(D_8(p^4)\) proper | \(D_8(p^3)\) proper |
-|---:|---:|---:|---:|---:| | 53 | 34 | 1,152 | 2,234,880 | 4,810,752 | | 101 | 59 | 4,608 | 40,697,856 | 86,564,736 | | 149 | 85 | 19,584 | 300,161,664 | 585,976,320 | | 197 | 108 | 19,584 | 849,988,224 | 1,856,727,936 |
+|---:|---:|---:|---:|---:|
+| 53 | 34 | 1,152 | 2,234,880 | 4,810,752 |
+| 101 | 59 | 4,608 | 40,697,856 | 86,564,736 |
+| 149 | 85 | 19,584 | 300,161,664 | 585,976,320 |
+| 197 | 108 | 19,584 | 849,988,224 | 1,856,727,936 |
 
 For the last row \(a=440479608\), the left endpoint of the rotated arc is \(153150514\), and its length is \(7645373\). This is substantial modular mass from eight distinct **actual original integer roots**, not from repeated-slot records. It is compatible with a universal \(p^{5+o(1)}\) modular upper on raw light-fibre inputs and provides no fixed-power counterexample to such an upper.
