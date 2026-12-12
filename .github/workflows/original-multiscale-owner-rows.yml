@@ -1,0 +1,18 @@
+name: Original multiscale arcs and owner-adaptive score rows
+on:
+  push:
+    paths:
+      - "experiments/original_multiscale_owner_rows.py"
+      - ".github/workflows/original-multiscale-owner-rows.yml"
+      - "checkpoints/original-multiscale-rational-arc-sieve-on-true-octets.md"
+      - "checkpoints/original-four-source-adaptive-linear-row.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_multiscale_owner_rows.py

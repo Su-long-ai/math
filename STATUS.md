@@ -1,5 +1,9 @@
 # STATUS
 
+## 2026-12-12 — Adaptive modular score rows and actual octet anti-concentration
+
+**Proved receivers; unrestricted fifth-power theorem OPEN.** [Weighted common triples and one-direction triple energy](checkpoints/original-four-source-adaptive-linear-row.md) price an additional linear test after all four true source roots, including four distinct weights. On a balanced prime bank, capturing a subpower share would force exponent ≤ 17/3. [Multiscale modular minors and the original H](checkpoints/original-multiscale-rational-arc-sieve-on-true-octets.md) detect concentration in power-width arcs by using the matched lag law C₄(D)²/T₈, without an n⁶/T₈ loss. The selected scales are not a given native prime. [Actions fixtures](https://github.com/Su-long-ai/math/actions/runs/48995934405/job/150701002893) pass; neither test supplies its own missing direction or resolves intermediate amplitudes.
+
 ## 2026-12-12 — Sharpen unrestricted saving: T₈ ≪_f n⁶ L² exp(−c_f log(3n)/log L)
 
 **Proved estimate; exponent-five theorem OPEN.** L = log(3M), arbitrary integer input and every fixed integral cubic. [Separated-rank proof](checkpoints/original-short-bohr-rank-and-single-log-eighth-saving.md) uses log(3K) address rank and retains the exp(O(log(3K) log log(3K))) size and covering costs. It sharpens the actual moment-ratio inequality to t₈ ≤ n^(−3) exp(O_f(log(3/ρ) log L)), where t_j = T_j/n^j and ρ=t₃₂/t₈. Hölder gives the unconditional improvement, not a fixed-power gain. [Branch regression](https://github.com/Su-long-ai/math/actions/runs/48990282734/job/150682991576) includes 18,822 ordered sum-fibre comparisons and rank-four packing of 20,736 distinct readings.
