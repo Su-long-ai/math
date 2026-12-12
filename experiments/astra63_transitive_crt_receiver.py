@@ -641,6 +641,129 @@ def reduced_three_slot_secant_jets(p,b):
             "nonpure_first_jets":nonpure,"nonpure_special_double_pole_cases":special}
 
 
+
+def six_permutation_resultant_screen(p,S,b):
+    from functools import lru_cache
+    from itertools import permutations
+    from math import comb, factorial, prod
+    def el(a):
+        i,j,k=a
+        return ((i+j+k)%p,(i*j+i*k+j*k)%p,i*j*k%p)
+    es=el(S)
+    ss,ee,zz=es
+    C=(ss**3-3*ss*ee+3*zz+b*ss)%p
+    assert ss and C
+    phi=(3*ee+b)*pow(ss,-1,p)%p
+    orders=list(permutations(range(3)))
+    sig=lambda a: -1 if sum(a[i]>a[j] for i in range(len(a)) for j in range(i+1,len(a)))%2 else 1
+    @lru_cache(None)
+    def schr(e,k):
+        if len(set(k))<3:
+            return 0
+        inc=sorted(k)
+        lam=[inc[2]-2,inc[1]-1,inc[0]]
+        H=[1]
+        def hh(i): return H[i] if i>=0 else 0
+        for i in range(1,max(lam)+3):
+            H.append((e[0]*hh(i-1)-e[1]*hh(i-2)+e[2]*hh(i-3))%p)
+        return sig(k)*sum(sig(a)*prod(hh(lam[i]-i+a[i]) for i in range(3)) for a in orders)%p
+    @lru_cache(None)
+    def parts(n):
+        return [(i,j,n-i-j) for i in range(n+1) for j in range(n-i+1)]
+    @lru_cache(None)
+    def raw_mom(i,j,ey):
+        z=0
+        for a in parts(i):
+            for d in parts(j):
+                ad=tuple(zip(a,d))
+                if ad!=tuple(sorted(ad)) or len(set(ad))<3:
+                    continue
+                c=(factorial(i)//prod(map(factorial,a)))*(factorial(j)//prod(map(factorial,d)))
+                z+=c*schr(es,tuple(2*x+y for x,y in ad))*schr(ey,tuple(x+2*y for x,y in ad))
+        return z%p
+    def mom(i,j,ey):
+        sy=ey[0]
+        a=(-3*C+b*(2*ss+sy))%p
+        d=(-3*C+b*(ss+2*sy))%p
+        return sum(comb(i,x)*comb(j,y)*3**(x+y)*a**(i-x)*d**(j-y)*raw_mom(x,y,ey)
+                    for x in range(i+1) for y in range(j+1))%p
+    y0=(10,13,21)
+    ey0=el(y0)
+    dm=prod((v[j]-v[i]) for v in (S,y0) for i in range(3) for j in range(i+1,3))%p
+    assert dm
+    for i,j in [(1,1),(2,1),(1,2),(3,1),(1,3),(4,1),(1,4),(3,2),(2,3),(3,0),(0,3)]:
+        true=sum(sig(pi)*
+                 sum(S[k]**2*y0[pi[k]] for k in range(3))**i*
+                 sum(S[k]*y0[pi[k]]**2 for k in range(3))**j for pi in orders)%p
+        assert true==dm*raw_mom(i,j,ey0)%p
+    def ey(t):
+        e=(phi*t-b)*inv3%p
+        z=(C-t**3+3*t*e-b*t)*inv3%p
+        return (t,e,z)
+    def trim(a):
+        a=[v%p for v in a]
+        while len(a)>1 and not a[-1]:
+            a.pop()
+        return a
+    def plus(a,d):
+        return trim([(a[i] if i<len(a) else 0)+(d[i] if i<len(d) else 0)
+                     for i in range(max(len(a),len(d)))])
+    def mul(a,d):
+        out=[0]*(len(a)+len(d)-1)
+        for i,x in enumerate(a):
+            for j,y in enumerate(d):
+                out[i+j]+=x*y
+        return trim(out)
+    def spl(a,d):
+        a=trim(a)
+        out=[0]*max(1,(len(a)-len(d)+1))
+        while a!=[0] and len(a)>=len(d):
+            i=len(a)-len(d)
+            u=a[-1]*pow(d[-1],-1,p)%p
+            out[i]=u
+            a=plus(a,[0]*i+[-u*y for y in d])
+        return trim(out),a
+    def norm(a):
+        if a==[0]:
+            return a
+        iv=pow(a[-1],-1,p)
+        return trim([v*iv for v in a])
+    def gcd(a,d):
+        while d!=[0]:
+            _,r=spl(a,d)
+            a,d=d,r
+        return norm(a)
+    def interp(vals):
+        out=[0]
+        for i,v in enumerate(vals):
+            pol=[v]
+            for j in range(len(vals)):
+                if j!=i:
+                    iv=pow((i-j)%p,-1,p)
+                    pol=mul(pol,[-j*iv,iv])
+            out=plus(out,pol)
+        return out
+    inv3=pow(3,-1,p)
+    remainders=[]
+    full=[]
+    for i,j in [(3,1),(4,1),(3,2),(5,1)]:
+        def eq(t):
+            return (mom(i,j,ey(t))-mom(j,i,ey(t)))%p
+        lim=max(i+2*j,j+2*i)-3
+        poly=interp([eq(t) for t in range(lim+1)])
+        assert all(sum(x*t**k for k,x in enumerate(poly))%p==eq(t)
+                   for t in [ss,(lim+1)%p,(lim+2)%p,(lim+3)%p])
+        assert eq(ss)==0
+        qu,rem=spl(poly,[-ss%p,1])
+        assert rem==[0]
+        remainders.append(qu)
+        full.append(poly)
+    gg=remainders[0]
+    for q in remainders[1:]:
+        gg=gcd(gg,q)
+    return {"p":p,"S":S,"b":b,"invariants":full,"after_source_sum_gcd":gg}
+
+
 def explicit_carry():
     # Two independent actual cube identities: 1729 and 8^3*39312.
     # The shallow q=5 matching is one cycle, not the two taxicab pairings.
@@ -673,6 +796,7 @@ def main():
     translated=translated_primitive_grid(pure,307,raw)
     endpoints=[grid]+[primitive_grid_endpoints(f,p)[1] for f,p in [(pure,101),(other,101),(other,307),((2,3,-5,2),307)]]
     print(json.dumps({"crt":reports, "primitive_grid_endpoints":endpoints, "translated_primitive_grid":translated,
+                      "six_permutation_resultants":[six_permutation_resultant_screen(101,(1,2,4),b) for b in (0,2,-9,4)],
                       "three_slot_secant_jets":[reduced_three_slot_secant_jets(p,b)
                                                  for p,b in [(17,0),(17,2),(19,-9),(23,4)]],
                       "independent_prime_combs":[independent_prime_comb(pure,(11,17),4),
