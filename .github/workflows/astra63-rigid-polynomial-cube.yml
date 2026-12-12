@@ -1,0 +1,20 @@
+name: Rigid polynomial cubes and short parameter progressions
+on:
+  push:
+    paths:
+      - 'checkpoints/original-rigid-repeated-direction-ladder-charges.md'
+      - 'checkpoints/original-rigid-higher-polynomial-cube-exclusion.md'
+      - 'experiments/astra63_rigid_polynomial_cube.py'
+      - '.github/workflows/astra63-rigid-polynomial-cube.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/astra63_rigid_polynomial_cube.py
