@@ -1155,3 +1155,61 @@ def fixed_binary_raw_twist_and_owner_regression():
 
 print("fixed first-binary raw direction: uncapped fibre, owner phases and true mixed scalar translations:",
       fixed_binary_raw_twist_and_owner_regression())
+
+
+def true_native_translation_replacement_obstruction_regression():
+    from collections import Counter, defaultdict
+    from itertools import product, permutations
+    X=(-22,-15,-8,-4,1,2,3,11,19)
+    f=lambda x:x**3
+    gradient=lambda x:3*x*x
+    score={f(x) for x in X}
+    pair={a+b for a,b in product(score,repeat=2)}
+    G={a-b for a,b in product(pair,repeat=2)}
+    diffs={a-b for a,b in product(G,repeat=2)}
+    Pu=(65,53,3,10)
+    Qu=(64,54,2,17)
+    assert len(set(Pu+Qu))==8 and sum(map(f,Pu))==sum(map(f,Qu))==424529
+    assert sum(Pu[:2])==sum(Qu[:2])
+    assert sum(map(f,Pu[:2]))-sum(map(f,Qu[:2]))==3894
+    assert 3894%11==0 and 3894%(11**2)!=0
+    out=[]
+    for p in (7,11,13):
+        p2,p3=p*p,p**3
+        preimages=Counter(((f(x)+f(y))%p,(gradient(x)+gradient(y))%p) for x,y in product(range(p),repeat=2))
+        assert max(preimages.values())<=6
+        Ks={((z//p2)%p) for z in diffs if z%p2==0}
+        Grep={z%p3 for z in G}
+        target_bins=defaultdict(set)
+        for z in G:
+            target_bins[z%p2].add(z%p3)
+        rows=defaultdict(list)
+        for x in permutations(X,4):
+            a,b=sum(f(t) for t in x[:2]),sum(f(t) for t in x[2:])
+            if a%p and b%p:
+                rows[a+b,a%p].append((x,a))
+        checked=satisfied=nearby=0
+        for group in rows.values():
+            for (P,s),(Q,t) in product(group,repeat=2):
+                if len(set(P+Q))!=8:
+                    continue
+                d=s-t
+                dp=sum(map(gradient,P[:2]))-sum(map(gradient,Q[:2]))
+                for j in (1,2):
+                    h=p2*j
+                    dh=sum(f(x+h) for x in P[:2])-sum(f(x+h) for x in Q[:2])
+                    assert (dh-d-p2*j*dp)%p3==0
+                    if dh%p3 in Grep:
+                        assert (j*dp)%p in Ks
+                        satisfied+=1
+                    for g in target_bins[d%p2]:
+                        residue=((g-dh)//p2)%p
+                        if min((3*residue)%p,(-3*residue)%p)<=1:
+                            assert ((j*dp+residue)%p) in Ks
+                            nearby+=1
+                    checked+=1
+        out.append((p,checked,satisfied,nearby,len(Ks),max(preimages.values())))
+    return out
+
+print("translation replacement: true proper stock, derivative decoder, exact kernels and old-tag phase-neighbours:",
+      true_native_translation_replacement_obstruction_regression())
