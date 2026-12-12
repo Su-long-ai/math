@@ -897,3 +897,57 @@ if __name__ == '__main__':
             anchored_tests+=1
     print(dict(actual_direct_product_qs=modes,actual_direct_product_targets=len(P),
                actual_phase_factor_times=3,real_six_score_carry_checks=anchored_tests))
+
+
+    # Short raw-chart carries: one true two-axis cycle and a true raw
+    # hexagon can exist as root paths, but cannot close *score addresses*.
+    # Use three genuine raw moduli that are independently checked at the
+    # full coefficient width allowed by the actual root box.
+    p1,p2=10007,14303
+    base=41
+    picked=None
+    for p3 in range(17387,17488):
+        hi=base+p1+p2+p3
+        J=(6*hi)//min(p1,p2,p3)
+        if all((a==0 and b==0)
+               or ((a*p1+b*p2)%p3!=0 or abs((a*p1+b*p2)//p3)>J)
+               for a,b in product(range(-J,J+1),repeat=2)):
+            picked=p3
+            break
+    assert picked is not None
+    p3=picked
+    raw=(base,base+p1,base+p1+p2,base+p1+p2+p3,
+         base+p2+p3,base+p3,base)
+    cs=(p1,p2,p3,p1,p2,p3)
+    counts=0
+    for k in (0,2):
+        f0=lambda x:x**3+k*x
+        all_inc={p:[(y-x,f0(y)-f0(x)) for x,y,c in zip(raw,raw[1:],cs) if c==p]
+                 for p in cs}
+        assert all(len(w)==2 and sum(h for h,_ in w)==0
+                   and sum(s for _,s in w)!=0 for w in all_inc.values())
+        counts+=sum(len(w) for w in all_inc.values())
+        for u,v in combinations((p1,p2,p3),2):
+            assert f0(base+u+v)-f0(base+u)-f0(base+v)+f0(base)==3*u*v*(2*base+u+v)
+            assert f0(base+u+v)-f0(base+u)-f0(base+v)+f0(base)>0
+            counts+=1
+
+    # A real score collision need not be a raw collision until the
+    # consistent branch is fixed, even with all derivatives units.
+    br=0
+    for k in (0,2):
+        for p in (7,11,13,17,19):
+            scores={}
+            for x in range(p):
+                if (3*x*x+k)%p:
+                    scores.setdefault((x**3+k*x)%p,[]).append(x)
+            if any(len(xs)>1 for xs in scores.values()):
+                for u,xs in scores.items():
+                    for color,x in enumerate(xs):
+                        assert xs[color]==x and (x**3+k*x)%p==u
+                    br+=len(xs)>1
+                break
+        else:
+            raise AssertionError("need an actual unit-derivative modular alias")
+    print(dict(short_raw_independent_axis_moduli=(p1,p2,p3),
+               checked_raw_score_cycle_increments=counts,true_good_residue_aliases=br))
