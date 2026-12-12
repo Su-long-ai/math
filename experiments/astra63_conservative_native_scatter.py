@@ -884,3 +884,66 @@ def true_three_progression_squareclass_regression():
 
 print("true second-digit 3AP: polynomial-height sixth degree, exact divisor and zero squareclass gates:",
       true_three_progression_squareclass_regression())
+
+
+def true_native_raw_antimenu_regression():
+    from collections import Counter, defaultdict
+    from itertools import product, permutations
+    from cmath import exp
+    from math import pi
+    X=(-22,-15,-8,-4,1,2,3,11,19)
+    f=lambda x:x**3
+    base=defaultdict(Counter)
+    words=defaultdict(list)
+    for P in product(X, repeat=4):
+        c=sum(map(f,P))
+        base[c][sum(P)]+=1
+        words[c].append(P)
+    mass={c:sum(row.values()) for c,row in base.items()}
+    T=sum(t*t for t in mass.values())
+    J2=sum(t*t for row in base.values() for t in row.values())
+    assert T>=J2>=len(X)**4
+    proper=defaultdict(list)
+    for P in permutations(X,4):
+        proper[sum(map(f,P))].append((P,sum(P),frozenset(P)))
+    ledger=Counter()
+    for stock in proper.values():
+        for x,s,A in stock:
+            for y,t,B in stock:
+                if A.isdisjoint(B):
+                    ledger[s-t]+=1
+    assert sum(ledger.values())>0 and ledger[sum((2,3,-8,-15))-sum((1,19,-4,-22))]>0
+    for lam in ((1,2,-3,4),(1,0,0,-3),(1,0,0,0),(0,0,0,0)):
+        variant=Counter((c,sum(a*x for a,x in zip(lam,P))) for c,ps in words.items() for P in ps)
+        J=sum(v*v for v in variant.values())
+        k=sum(bool(a) for a in lam)
+        assert J**4<=J2**k*T**(4-k)
+    out=[]
+    for p in (7,11,13,19):
+        residues={c:tuple(sum(t for s,t in row.items() if s%p==r) for r in range(p)) for c,row in base.items()}
+        V_num=p*sum(t*t for row in residues.values() for t in row)-T
+        assert V_num>=0
+        # Work entirely with true same-score residue histograms.
+        bins=[sum(sum(row[r]*row[(r-l)%p] for r in range(p)) for row in residues.values())
+              for l in range(p)]
+        assert sum(bins)==T and bins[0]*p-T==V_num
+        assert all(abs(z*p-T)<=V_num for z in bins)
+        for J in (1,2,4):
+            W=0
+            for c,ps in words.items():
+                row=residues[c]
+                for x in ps:
+                    first=(sum((i+2)*v*v for i,v in enumerate(x))+7*p-4*c)%p
+                    menu={(first+j*j+j)%p for j in range(J)}
+                    W+=sum(row[r] for r in menu)
+            assert max(0,p*W-J*T)**2<=J*p*V_num*T
+        hist=[sum(w for d,w in ledger.items() if d%p==r) for r in range(p)]
+        # Numerical transform checked against independent integer bins.
+        spec=[sum(w*exp(2j*pi*a*d/p) for d,w in ledger.items()) for a in range(p)]
+        assert all(abs(sum(spec[a]*exp(-2j*pi*a*r/p) for a in range(p))/p-hist[r])<1e-6
+                   for r in range(p))
+        out.append((p,V_num,max(hist),sum(hist)))
+    return (T,J2,sum(ledger.values()),out)
+
+print("true native-prime score-fibre residue anti-menu, fixed direction and proper stock:",
+      true_native_raw_antimenu_regression())
