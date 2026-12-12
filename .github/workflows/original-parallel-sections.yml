@@ -4,6 +4,8 @@ on:
     paths:
       - "checkpoints/original-parallel-sections-and-a-fifth-scale-receiver.md"
       - "experiments/original_parallel_sections.py"
+      - "checkpoints/original-single-secant-source-weighted-surfaces.md"
+      - "experiments/original_single_secant_source_surfaces.py"
       - ".github/workflows/original-parallel-sections.yml"
   workflow_dispatch:
 permissions:
@@ -15,3 +17,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 experiments/original_parallel_sections.py
+      - run: python3 experiments/original_single_secant_source_surfaces.py
