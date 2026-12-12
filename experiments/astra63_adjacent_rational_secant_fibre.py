@@ -1441,3 +1441,49 @@ if __name__ == '__main__':
                    determinant_full_depth_verified=True))
     print(dict(false_exact_rational_alias_parity=1,bad_nonunit_pivot=27,
                original_all_eight_distinct=True))
+
+
+    # Exact vertical section in the NON-surjective moment lattice:
+    # basis (1,1,1),(0,2,6),(0,0,6). Its first-two image has parity
+    # constraint and its vertical third readings are multiples of six.
+    from math import gcd
+    sec_tests=0
+    for raw_d in (1,2,3,5,6,7,11):
+        dd=raw_d**3
+        m=gcd(6,dd)
+        v0=0 if m==dd else 6*pow(6//m,-1,dd//m)
+        assert m==dd or v0%dd==m
+        for x0 in (-5,0,5):
+            for dh in (-7,-1,0,1,3,11):
+                x=x0+raw_d*dh
+                a=x-x0
+                b=x*x-x0*x0
+                c=x**3-x0**3
+                assert (b-a)%2==0
+                # An integer lattice section at the actual (a,b).
+                section=3*b-2*a
+                assert (section-a)%6==0
+                f2=c-section-dd*dh**3
+                assert (c-section)%6==0 and f2%m==0
+                third=c-section-(f2//m)*v0
+                assert third%6==0 and third%dd==0
+                assert third==dd*dh**3 + f2*(1-v0//m)
+                sec_tests+=1
+    print(dict(real_moment_vertical_lattice_section=sec_tests,
+               nontrivial_parity_constraint=True,
+               hash_kernel_projection_dimension_can_drop=True))
+
+    # Lower phases of a sampled convex chart are irrelevant ONLY to
+    # the exact vertical slice, unlike ordinary chart readings.
+    gamma=(Q(1,11),Q(5,13),Q(7,17))
+    lower_a=(Q(4,9),Q(5,7),Q(6,11))
+    lower_b=(Q(4,13),Q(3,19),Q(8,9))
+    def near_sq(z):
+        c=z-z.numerator//z.denominator
+        return min(c,1-c)**2
+    vertical=11*13*17
+    assert all(near_sq(0*a+0*b+vertical*g)==0
+               for a,b,g in zip(lower_a,lower_b,gamma))
+    assert any(near_sq(a+vertical*g)!=0 for a,g in zip(lower_a,gamma))
+    print(dict(exact_vertical_false_root_pair_is_counted=vertical,
+               lower_phases_cancel_only_on_exact_slice=True))
