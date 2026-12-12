@@ -1,0 +1,19 @@
+name: True swap gap and guarded modular double read
+on:
+  push:
+    paths:
+      - 'notes/original-true-swap-gap-adaptive-curve-and-double-read.md'
+      - 'experiments/original_true_swap_gap_double_read.py'
+      - '.github/workflows/original-true-swap-gap-double-read.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  real-double-read:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the genuine swap gap, double read and signed guard
+        run: python3 experiments/original_true_swap_gap_double_read.py
