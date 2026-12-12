@@ -1303,3 +1303,42 @@ def short_literal_lag_replacement_regression():
 
 print("small arbitrary true shifts: physical score errors and exact sum-of-two-squares receiver:",
       short_literal_lag_replacement_regression())
+
+
+def angular_harmonics_of_literal_replacement_regression():
+    from collections import Counter
+    from itertools import product
+    P=(3,-15,2,-8)
+    Q=(1,19,-4,-22)
+    X=tuple(sorted(set(P+Q)))
+    f=lambda x:x**3
+    assert len(X)==8 and sum(map(f,P))==sum(map(f,Q))
+    d0=sum(map(f,P[:2]))-sum(map(f,Q[:2]))
+    assert d0==-10208
+    four={sum(map(f,row)) for row in product(X,repeat=4)}
+    zset={a-b for a,b in product(four,repeat=2)}
+    oldpair={f(x)+f(y) for x,y in product(X,repeat=2)}
+    Gset={a-b for a,b in product(oldpair,repeat=2)}
+    q3=[]
+    for p in (11,29):
+        p2,p3=p*p,p**3
+        assert d0%p==0
+        zmod=Counter(z%p3 for z in zset)
+        for j in (1,3):
+            h=p2*j
+            dh=sum(f(x+h) for x in P[:2])-sum(f(x+h) for x in Q[:2])
+            dhprime=sum(3*x*x for x in P[:2])-sum(3*x*x for x in Q[:2])
+            assert dhprime%p
+            for k in (1,2,3):
+                limit=Counter((k*(d0-G)+z)%p3 for G,z in product(Gset,zset)
+                              if (k*(d0-G)+z)%p2==0)
+                compatible=sum(bool(zmod[(k*(G-dh))%p3]) for G in Gset)
+                if compatible:
+                    assert limit[(-k*p2*j*dhprime)%p3]>0
+                assert abs(dh)>max(map(abs,zset))+max(map(abs,Gset))
+                assert not any(k*(G-dh) in zset for G in Gset)
+                q3.append((p,j,k,compatible))
+    return q3
+
+print("phase substitution harmonics: continuous support and same p-cube congruence interfaces:",
+      angular_harmonics_of_literal_replacement_regression())
