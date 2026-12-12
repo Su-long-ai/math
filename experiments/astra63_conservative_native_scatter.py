@@ -811,3 +811,76 @@ def dependent_third_face_regression():
 
 print("uncolored repeated/linear dependent directions: formal menu and true nonzero 4AP face:",
       dependent_third_face_regression())
+
+
+def true_three_progression_squareclass_regression():
+    from math import isqrt
+    from random import Random
+    a,b,c_f,e=2,6,13,1
+    f=lambda x: a*x**3+b*x*x+c_f*x+e
+    fp=lambda x: 3*a*x*x+2*b*x+c_f
+    B=lambda x: 3*a*x+b
+    kappa=3*a*c_f-b*b
+    p,s=11,5
+    def inspect(z,D,W):
+        assert (D-W)%2==0
+        x,y=z+(D-W)//2,z+(D+W)//2
+        assert (x-z)%p==(y-z)%p==0
+        u=[(xx//p)%p for xx in (x,z,y)]
+        assert (u[0]-2*u[1]+u[2])%p==0 and len(set(u))==3
+        d=x-2*z+y
+        F=f(x)-2*f(z)+f(y)
+        assert d%(p*p)==F%(p*p)==0
+        c,k=d//(p*p),F//(p*p)
+        gate=12*a*F-4*d*kappa-3*a*a*d**3
+        Y=2*B(z)+3*a*d
+        assert gate==Y*(3*a*W**2+2*B(z)*d)
+        if B(z)%p:
+            assert Y%p
+            if gate:
+                assert gate%Y==0
+                assert (gate//Y-2*B(z)*d)==3*a*W**2
+            else:
+                assert c!=0 and 12*a*k==4*kappa*c+3*a*a*p**4*c**3
+                assert 2*c*B(z)==-3*a*(W//p)**2
+                # B(z) and -6ac have the same signed squareclass.
+                square=B(z)*(-6*a*c)
+                assert square>0 and isqrt(square)**2==square
+        if (x-z)%s==(y-z)%s==0:
+            assert c%s==0 and (k-fp(z%s)*c)%(s*s)==0
+            if not gate and B(z)%p and B(z)%s:
+                assert c%(s*s)==k%(s*s)==0
+        return (x,z,y),c,k,gate
+    v=137
+    (x,z,y),c,k,zero_gate=inspect(v*v-1,-2*p*p*s*s,2*p*s*v)
+    assert x>0 and c==-50 and zero_gate==0 and B(z)==6*v*v and B(z)%s
+    assert (3*a)**3*f((6*v*v-b)//(3*a))==(3*a)**3*f(z)
+    _,forbidden_c,_,forbidden_gate=inspect(s*v*v-1,-2*p*p*s,2*p*s*v)
+    assert forbidden_c==-10 and forbidden_c%(s*s)!=0 and forbidden_gate==0
+    assert B(s*v*v-1)%s==0 and B(s*v*v-1)%p!=0
+    _,delta0,_,nonzero_gate=inspect(z,0,2*p*s*7)
+    assert delta0==0 and nonzero_gate!=0
+    rng=Random(809)
+    tested=0
+    for _ in range(500):
+        z=rng.randrange(100,10000)
+        ci=rng.randrange(-100,101)
+        w=rng.randrange(-200,201)
+        if w%p and (p*ci-w)%2==0:
+            inspect(z,p*p*ci,p*w)
+            tested+=1
+    assert tested>=200
+    # On the raw zero slice of each signed squareclass sextic, both
+    # opposite raw differences divide each nonzero score difference.
+    sextic_checks=0
+    for d in (-6,-1,1,6,41):
+        g=lambda x: a*(d*x*x-b)**3+b*(3*a)*(d*x*x-b)**2+c_f*(3*a)**2*(d*x*x-b)+e*(3*a)**3
+        for q in range(4,11):
+            for h1,h2 in ((1,2),(-2,1),(3,3)):
+                l=g(q)+g(q-h1-h2)-g(q-h1)-g(q-h2)
+                assert l%(h1*h2)==0
+                sextic_checks+=1
+    return tested,sextic_checks,c,forbidden_c,nonzero_gate
+
+print("true second-digit 3AP: polynomial-height sixth degree, exact divisor and zero squareclass gates:",
+      true_three_progression_squareclass_regression())
