@@ -218,11 +218,13 @@ def multicell_test():
                 root_tests+=1
     # An exact physical shared-axis witness with a true multi-root CRT
     # cell, crossed native p-mark, and no strict signed zero subsum.
-    X,Y=(12,54,59,17),(20,41,51,30)
-    xs=list(set(X+Y+(47,)))
-    q,r,p=5,7,43
+    X,Y=(351,211,346,451),(494,354,489,594)
+    xs=list(set(X+Y+(386,)))
+    q,r,p=5,7,47
     f=fs[0]
-    assert 47%(q*r)==12%(q*r)
+    assert 386%(q*r)==X[0]%(q*r)
+    assert X[0]-X[1]+X[2]-X[3]==q*r
+    assert Y[0]-Y[1]+Y[2]-Y[3]==q*r
     cells=Counter((x%r,f(x)%p) for x in xs)
     assert all(cells[x%r,f(x)%p]==1 for x in X+Y)
     V,t=labels(X,f)
