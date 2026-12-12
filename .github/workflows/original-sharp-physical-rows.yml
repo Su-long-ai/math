@@ -1,0 +1,17 @@
+name: Sharp true cubic hits on physical rows
+on:
+  push:
+    paths:
+      - "experiments/original_sharp_physical_rows.py"
+      - "checkpoints/original-sharp-physical-row-cubic-occupancy.md"
+      - ".github/workflows/original-sharp-physical-rows.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_sharp_physical_rows.py
