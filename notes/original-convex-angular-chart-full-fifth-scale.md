@@ -7,7 +7,7 @@ An angular address chart consists of a full lattice \(\Gamma\subset\mathbb R^r\)
        \boxed{\quad \frac{\rho W}{H}\,V^8
                  \ll n^{3+o(1)} V^2\rho^{-2}.\quad}                         \tag{1}
 \]
-In particular a chart capturing \(\gg |E|H n^{-o(1)}\) distinct true high grid points from a measurable amplitude band \(E\) at subpower density accounts for \(|E|V^8\) at the fifth scale. The result prices middle as well as nearly full amplitudes. In fact middle amplitudes (V=n^{1-\alpha+o(1)}) permit density as low as (n^{-\alpha-o(1)}) at the same fifth scale. It says neither that an arbitrary band supplies such a chart nor that one may upgrade a conditional selected native phase to a real high angle.
+In particular a chart capturing \(\gg |E|H n^{-o(1)}\) distinct true high grid points from a measurable amplitude band \(E\) at subpower density accounts for \(|E|V^8\) at the fifth scale. The result prices middle as well as nearly full amplitudes. In fact middle amplitudes \(V=n^{1-\alpha+o(1)}\) permit density as low as \(n^{-\alpha-o(1)}\) at the same fifth scale. It says neither that an arbitrary band supplies such a chart nor that one may upgrade a conditional selected native phase to a real high angle.
 
 ## 1. A real Gaussian dominatee without a John's factor
 
@@ -80,3 +80,10 @@ The low tail is harmless since \(W/H\le n^{o(1)}\) by the local upper on address
 ## 4. What would constitute a supplier
 
 At physical resolution \(1/H\), a fine exact grid of order \(\asymp H\) and any fixed real base has the required local address bound whenever distinct addresses of a candidate chart remain distinct as grid points. Averaging the real base gives the correct mean discretization of a measurable band; it does not supply an actual chart. The remaining assertion would be that sufficiently many of the original large grid values, at some true common base, sit densely in one or a few such convex charts of sublogarithmic rank. A theorem giving an abstract Freiman isomorphism without preserving real angular labels, or separation only on the kept high addresses, does not meet this interface. Likewise the result does not turn a shallow marked lower into an unmarked genuine large value.
+
+
+### Repeated addresses need not be removed by properization
+
+One may instead count **distinct angular readings** \(W_0=|L(\Gamma\cap C)\bmod1|\) and let \(\rho_0\) be the high fraction among these readings. Assume that each \(1/H\)-arc contains at most \(n^{o(1)}\) distinct readings; there is no hypothesis on their address multiplicities. Then (1) holds with \(W,\rho\) replaced by \(W_0,\rho_0\).
+
+Indeed let \(\Gamma_0=\{z\in\Gamma:L(z)=0\bmod1\}\) and \(U=|\Gamma_0\cap C|\). The fiber above any one reading from \(C\) has at most \(|\Gamma_0\cap2C|\le 3^rU\) points, by subtracting an anchor and partitioning modulo \(3\Gamma_0\). Conversely, one actual representative of every distinct reading, added to all \(U\) central-kernel points, injects into \(\Gamma\cap2C\). Thus \(W_0 U\le|\Gamma\cap2C|\le e^{O(r)}W_0U\), and the enlarged chart \(2C\) gives at least \(U\) addresses for each original high reading. Its high address fraction is \(\ge \rho_0 e^{-O(r)}\). For the local count in \(2C\), partition modulo \(4\Gamma\), subtract one anchor in each residue and divide by four; then \(v\in\Gamma\cap C\) and \(\|4L(v)\|\le 1/H\). The corresponding four arcs have length \(O(1/H)\), and each distinct reading has at most \(3^r U\) addresses. Hence the local Gaussian mass bound (3) is unchanged except that \(W\) is replaced by \(W_0\): both the numerator's local count and the normalization acquire the same factor \(U\). The remainder of the proof is identical. This also covers a finite arithmetic subgroup in the exact real angle circle, by representing it with one extra cyclic coordinate.
