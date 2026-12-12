@@ -308,6 +308,88 @@ whose geometric group is smaller and whose arithmetic
 Frobenius coset always has a fixed point, nor does it supply
 a legitimate contour in the first place.
 
+
+## 5. Source-adaptive root covers with bounded true branch overlap
+
+There is a different, source-adaptive version of §4 in which
+the testing polynomial is a form in the **one target binary
+score** \(T'\) and the projective variable. It uses the
+[source-adaptive Gram argument](https://github.com/Su-long-ai/math/blob/4b5536c589216e1760aff1e5f958da61e89a12bd/checkpoints/original-source-adaptive-square-sieve.md)
+at the old native modulus. It is not the exact signed
+\(H_{bqr}\) Cauchy identity of §§3–4.
+
+Keep the same old noncentral marked words and cells
+\((z,\ell\bmod b)\). For each actual source \(P\) choose a
+polynomial-height binary form
+\(\Phi_P(T';X,Y)\) of a fixed projective degree \(j\ge2\),
+before the fresh primes, whose geometric root cover over
+\(\overline{\mathbb Q}(T')\) is connected and whose finite
+branch discriminant has only simple roots. Put
+\[
+ Z=\#\{(P,P')\text{ in the same old cell}:
+       \Delta_P(T')\text{ and }\Delta_{P'}(T')\text{ have a
+       common finite geometric root}\}.
+\]
+All ordered pairs, including self, are counted. Let \(N_R\)
+be the number of genuine marked targets that have a
+rational projective root of their source's test. Then
+\[
+ N_R\ll L\left\{\frac{W_b}{Q}
+ +\sqrt{(W_b/Q^2+n^4)(QW_b+Q^2 Z)}\right\}.             \tag{3}
+\]
+In particular if \(Z\le Ln^4\) and \(W_b\ge n^{4+\delta}\),
+take \(Q=n^\eta,\ 0<\eta<\delta\). This exact early condition
+has power-small coverage.
+
+The proof uses \(K_{q,P}(a)=
+\mathbf1_{\{\Phi_P(a;X,Y)\ {\rm has\ a\ projective\ root}\}}
+-\pi_j\), just as in §4. Set a row to zero at the bounded
+bad primes of that source (divisor-many in the bank). The
+root-sieve lower still holds since each actual rational
+root gives the same projective reduction at every good prime,
+and \(1-\pi_j\ge1/3\). Consider two actual sources in the
+same old cell. Apart from the \(Z\) exceptional pairs, their
+finite branch sets are disjoint in characteristic zero, so
+by their polynomial-height resultant all but divisor-many
+fresh primes have disjoint finite branch sets. The §4
+ordered-root cover argument then gives
+\(\sum_a K_{q,P}(a)\overline{K_{q,P'}(a)}=O(\sqrt q)\);
+at remaining primes the trivial bound is \(O(q)\).
+For \(m=qr\) use the tensor product \(K_{q,P}K_{r,P}\).
+Averaging the absolute source-pair Gram kernel therefore
+costs \(LQ\) for each nonexceptional actual pair and \(O(Q^2)\)
+for an exceptional pair.
+
+On the target side the paired absolute row weights at fixed
+\((z,\ell,T'\bmod qr)\) have squared sum at most \(W_{bqr}\).
+Cauchy between these grouped target weights and the source
+rows, and a further Cauchy over independent \(q,r\), gives
+the second term in (3) by the same actual divisor estimate
+for \(W_{bqr}\) as before. The first term is the diagonal
+in the sum of squared root indicators. This counting bound
+also bounds any such signed stock in absolute value.
+For a tensor test before averaging the same Gram estimate allows arbitrary **separable** unit-bounded
+weights on the complete true sources and targets (including
+the actual physical cut), not new constraints on the two
+shores.
+
+A concrete nonfixed source family is
+\[
+ \Phi_P(T';X,Y)=X^j-XY^{j-1}-(T'-\beta(P))Y^j,
+\]
+where \(\beta(P)\) is one actual binary score of \(P\).
+The simple finite branch points are \(\beta(P)\) plus a
+fixed list of algebraic constants, the critical values of
+\(X^j-X\). A shared branch forces the difference of the two
+true \(\beta\)'s to equal one among a bounded list of fixed
+integers (the other algebraic values are impossible).
+For each source and such difference, the two actual scores
+of \(P'\) are fixed and ordinary binary divisors give \(L\)
+partners. Thus \(Z\le Ln^4\). As before this only prices a
+supplied condition; a source polynomial with the required
+target root need not be furnished by the unrestricted
+collision equation.
+
 [Exact finite calibration](../experiments/original_mixed_discriminant_native_square_sieve.py)
 checks actual weighted square witnesses, both CRT-marked sides, and
 signed character comparisons at fixed displacements, not the asymptotic

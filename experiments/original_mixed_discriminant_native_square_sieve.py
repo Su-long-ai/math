@@ -145,6 +145,50 @@ def root_trial(A,k,b,P,j):
                 count+=1
     return direct,count
 
+
+def source_root_trial(A,k,b,P,j):
+    from math import factorial
+    _,shells=scores(A,k)
+    cells=defaultdict(Counter)
+    for z,rows in shells.items():
+        for t,s,n in rows:
+            cells[z,t%b][t]+=n
+    pi0=sum((Fraction((-1)**(i+1),factorial(i)) for i in range(1,j+1)),Fraction(0))
+    roots=0
+    bound_checks=0
+    for row in cells.values():
+        roots+=sum(n*n for n in row.values())   # T'=beta(P), root zero.
+    for i,p in enumerate(P):
+        for q in P[i+1:]:
+            m=p*q
+            target_square=0
+            for row in cells.values():
+                v=Counter()
+                for t,a in row.items():
+                    v[t%m]+=a
+                target_square+=sum(a*a for a in v.values())
+            for d0 in (0,1/(b*m+10),float(Fraction(1,11))):
+                Y=0j
+                source_gram=0.0
+                for row in cells.values():
+                    ares=defaultdict(complex)
+                    bv=defaultdict(complex)
+                    for t,w in row.items():
+                        ares[t%m]+=w*exp(2j*pi*t*d0)
+                        bv[t%m]+=w*exp(-2j*pi*t*d0)
+                    D=[]
+                    for a in range(m):
+                        # R^j-R-(a-t); the root-zero branch is a=t.
+                        h=sum(v*float(root_stat(0,t,j,-1,a,p,pi0))*
+                                float(root_stat(0,t,j,-1,a,q,pi0)) for t,v in ares.items())
+                        D.append(h)
+                    Y+=sum(v*D[a] for a,v in bv.items())
+                    source_gram+=sum(abs(h)**2 for h in D)
+                assert abs(Y)**2 <= target_square*source_gram+1e-5
+                bound_checks+=1
+    assert roots and bound_checks
+    return roots,bound_checks
+
 if __name__=="__main__":
     from fractions import Fraction
     A=(2,3,5,7,8,9,11,13)
@@ -152,6 +196,8 @@ if __name__=="__main__":
                                     for k,b in ((0,1),(2,19),(-2,19),(2,19*23)))))
     roots,nroot=map(sum,zip(*(root_trial(A,k,b,(7,11,13,17),j)
                              for k,b,j in ((0,1,3),(2,19,3),(-2,19,4)))))
-    print(f"{roots} weighted true rational roots and {nroot} centered-root same-shift controls; "
+    sr,st=source_root_trial(A,2,19,(7,11,13,17),3)
+    print(f"{sr} source-dependent rational-root witnesses and {st} exact source Gram controls; "
+          f"{roots} weighted true rational roots and {nroot} centered-root same-shift controls; "
           f"{hits} actual ordered marked score records, {accepted} weighted exact square witnesses, "
           f"{comp} same-shift CRT Cauchy/character comparisons")
