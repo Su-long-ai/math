@@ -192,3 +192,36 @@ if __name__ == '__main__':
                 assert check==(1-r)**3*(u**3+3*u*v*v+4*k*u-4*c)
                 total+=1
     print(dict(equal_label_actual_projected_identity_checks=total))
+
+
+    # Exact finite-extension fields / split-prime specialization of the
+    # rephased nonpure parallel-line quartic, independent of any CI proof.
+    line_checks = 0
+    for p in (31,43,61,67):
+        eta = next(u for u in range(2,p) if pow(u,3,p)==1)
+        if eta == 1:
+            raise AssertionError("wrong rephasing")
+        inv2,inv3,inv4 = (pow(z,-1,p) for z in (2,3,4))
+        ie = pow(eta,-1,p)
+        for k in (2,-3,-855):
+            C = -k*(1-ie)*inv3 % p
+            if C==0:
+                continue
+            for t in range(2,10):
+                if (1-pow(t,6,p))%p==0:
+                    continue
+                for L0 in range(1,10):
+                    q=C*pow(t*L0%p,-1,p)%p
+                    S2=-t*t*L0%p
+                    X=((L0+q)*inv2,(L0-q)*inv2,S2*inv2,S2*inv2)
+                    v=(t,-t,1,-1)
+                    def score(Y):
+                        return (sum(z**3 for z in Y)+k*(sum(Y[:3])+ie*Y[3]))%p
+                    A=(1-pow(t,6,p))*inv4
+                    B=k*(1-(1+ie)*inv2*t*t)
+                    D=3*C*C*pow(4*t*t%p,-1,p)
+                    c=score(X)
+                    assert (A*L0**4+B*L0*L0-c*L0+D)%p==0
+                    assert all(score(tuple(x+j*z for x,z in zip(X,v)))==c for j in (1,2,3,4))
+                    line_checks+=1
+    print(dict(rephased_noncubic_linear_flat_level_line_quartics=line_checks))
