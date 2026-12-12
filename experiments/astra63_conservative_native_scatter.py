@@ -1066,3 +1066,42 @@ def true_matched_raw_fourier_phase_regression():
 
 print("same physical stock arbitrary signed raw twist: full rank-two Parseval:",
       true_matched_raw_fourier_phase_regression())
+
+
+def uncapped_native_binary_residue_gate_regression():
+    from collections import Counter, defaultdict
+    from itertools import product
+    X=(-22,-15,-8,-4,1,2,3,11,19)
+    f=lambda x:x**3
+    data=[(sum(map(f,x)),f(x[0])+f(x[1]),sum(x[:2]),sum(x[2:])) for x in product(X,repeat=4)]
+    results=[]
+    for p in (5,7,11):
+        R=Counter(x%p for x in X)
+        B2=sum(k*k for k in R.values())
+        pair_center=sum(R[r]*R[s] for r,s in product(R,repeat=2) if (f(r)+f(s))%p==0)
+        assert pair_center<=3*B2
+        full=defaultdict(Counter)
+        full_energy=0
+        gated=defaultdict(Counter)
+        for c,v,s,t in data:
+            full[c,v%p][s%p,t%p]+=1
+            if v%p and (c-v)%p:
+                gated[c,v%p][s%p,t%p]+=1
+        mass=lambda table:sum(sum(r.values())**2 for r in table.values())
+        for c,r in full.items():
+            v=c[1]
+            if v==0 or (c[0]-v)%p==0:
+                full_energy+=sum(r.values())**2
+        assert mass(full)==mass(gated)+full_energy
+        D=Counter()
+        for row in gated.values():
+            for (r,s),m in row.items():
+                for (t,u),n in row.items():
+                    D[(r-t)%p,(s-u)%p]+=m*n
+        assert max(D.values())<=4*B2**4
+        assert D[(0,0)]==sum(m*m for row in gated.values() for m in row.values())
+        results.append((p,B2,pair_center,mass(gated),full_energy,max(D.values())))
+    return results
+
+print("uncapped native gate: true residue occupancies, central loss and fibre norm:",
+      uncapped_native_binary_residue_gate_regression())
