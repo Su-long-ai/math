@@ -162,3 +162,10 @@ This remains true if the maximizing menu is chosen after seeing \(p\) and all of
 Divide by the number of primes and apply Markov, absorbing logarithms. Dyadic \(J,W\) permit the uniform statement at almost every prime. This counts true roots rather than all positions in a modular rectangle.
 
 Consequently the number of actual raw classes with at least \((n/p)n^{-o(1)}\) roots whose lower digits \(u=(x-r)/p\bmod p\) all belong to one real arc of width \(W/p\) after any **one selected common-menu dilation** is at most \(p\sqrt{JW/p}\,n^{o(1)}\). The arc center and the multiplier from the menu can vary by row, since each such row supplies its complete off-diagonal pair count to (7). This rules out a plentiful common family of short real linear charts. It does not apply to unrelated private multipliers on every row, nor directly to a quadratic phase selected within a row as in (6).
+
+
+The same gate can be charged directly on the **original undilated eight-root ledger**, without resampling any letter. For a predesignated positive-minus-negative chord, keep only actual distinct endpoints counted by \(R_p\). After fixing those two endpoints, the remaining six original letters satisfy one true three-against-three difference equal to a prescribed integer; its multiplicity is at most \(T_6\) by Cauchy. Thus the removed mass is at most \(R_pT_6\), also for any signed test of modulus at most one. Relative to \(T_8/p\), (7) bounds it by
+\[
+ n^{o(1)}\frac{n^2 T_6}{T_8}\sqrt{JW/p}.
+\]
+At near-sixth this is a fixed-power loss whenever \(JW/p\) is. In the general fixed excess \(T_8\ge n^{5+\delta}\), the same argument loses at most an extra \(n^{(1-\delta)/2+o(1)}\) by \(T_6\le T_4^{1/2}T_8^{1/2}\). This is a price for an actual gated raw chord, not a lower supply for individually raw-matched marked octets.
