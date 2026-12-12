@@ -61,3 +61,30 @@ The exact fixed readings are \(R=6q\) and \(S=126q^3+6\kappa q\), independent of
  t_i=10p^2+2pi+(i^2\bmod p),\qquad 0\le i<p .
 \]
 The base values are strict Sidon: equality of ordinary two-sums first gives equal index sums because the errors are between \(0\) and \(2p-2\); reducing the square parts modulo \(p\) then gives equal unordered index pairs (for odd \(p\)). Let \(A\) be the union of the four affine transforms of these true \(t_i\). All roots are positive, \(|A|\asymp p\), \(M\asymp p^2\), \(q\asymp M\), and these \(p\) ordered quadruples are distinct. Every one of the four individual transformed sets has raw fourth moment \(O(p^2)\) by Sidon and scalar affine invariance; the raw \(L^4\) triangle inequality gives the same \(O(p^2)\) order for the union by positive coefficient counting, even if there is overlap. Thus the order \(n\) in the wrapped case cannot be reduced to subpower by mere near-Sidon raw energy. This is a family of true **four-root edges**, not a super-fifth eighth-moment obstruction.
+
+
+## 4. One raw endpoint can be screened at the same time, without a loss from the singular branch
+
+There is a useful exact description of the apparent exceptional polynomial. If \(N_x=0\), then with \(t=w_0+R-x\) the centered pair symmetry is
+\[
+                f(t)+f(w_0-t)=C(w_0).
+\]
+Consequently
+\[
+            S=f(x)-f(x-R),\qquad
+            u+v=y+(x-R),\qquad F(u,v)=f(y)+f(x-R).              \tag{3}
+\]
+In particular \(R\mid S\) if \(R\ne0\); no hidden denominator enters that divisibility. If \(w=u+v\ne w_0\), equality of raw and score sums in (3) forces \(\{u,v\}=\{y,x-R\}\), by the same binary score/product identity. The actual raw \(y\) repeats across the two shores. This is not a proper four-root occurrence. If \(w=w_0\) is integral, the lower pair is genuinely centered, hence we do not invert its score/product coefficient.
+
+In fact at any fixed \(S\ne0\), both exceptional branches together have only \(O_{f,\epsilon}(M^\epsilon n)\) actual four-root occurrences **even after allowing every integer \(R\)**. For \(w\ne w_0\), the pair \((x,x-R)\) in (3) is now an actual raw pair from \(A\) with fixed nonzero binary difference \(S\); its factor \(x-(x-R)\) lies in a divisor menu, and for each nonzero gap there are at most two possible roots by the cubic difference polynomial. This is at most \(M^{o(1)}\) pairs, after which \(y\) has only \(n\) choices. For \(w=w_0\), take the actual \(x,y\); then \(S=f(x)-f(w_0-y)\). The reflected second endpoint is integral and height \(O_f(M)\). Again there are only \(M^{o(1)}\) possibilities for the pair \(x,w_0-y\), then at most \(n\) actual ordered centered lower pairs. This prices the entire exception on any whole original eight-word cut by \(M^\epsilon n^5\), independently of any number of tentative raw residues.
+
+On proper noncentered occurrences, fix \(S,R\) and additionally screen the actual first raw root by an arbitrary set \(A_0(P,R)\subset A\), chosen after observing the opposite half and the **admitted exact** \(R\) but before the screened inner root. The pointwise receiver is then
+\[
+        \#\{\hbox{admitted original four-root occurrences}\}
+                 \ll M^\epsilon |A_0(P,R)| ,
+\]
+by the same per-root divisor argument (the raw-zero product refinement remains available). For example if the extra screen is a list of \(J_0\) genuine score residues \(\bmod p\) whose largest original root occupation is \(\rho n\), while the true raw pair defect belongs to \(J_R\) residues \(\bmod q\), then outside the just-priced exceptions the original full mass is at most
+\[
+               M^\epsilon n^5\,J_0\rho\, J_R(1+M/q).
+\]
+The raw-residue and score-residue screens may be coupled through the observed opposite half, and the latter may use the admitted exact \(R\) as just stated. This is a simultaneous receiver, not a claim that high moment supplies either screen or that one can choose the score screen after looking at the very root it purports to restrict.

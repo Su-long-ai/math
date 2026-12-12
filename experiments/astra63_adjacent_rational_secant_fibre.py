@@ -1013,6 +1013,10 @@ if __name__ == '__main__':
             val=(3*a)**3*(f0(x)+f0(centre+raw-x)-score
                          -(a*centre**3+b*centre**2+c*centre+2*d))
             assert val.denominator==1
+            if val==0:
+                assert score==f0(x)-f0(x-raw)
+                if lin:
+                    assert sorted((u,v))==sorted((y,x-raw))
             if lin:
                 assert int(val)%lin==0
             else:
