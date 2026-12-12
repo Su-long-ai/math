@@ -23,6 +23,7 @@ on:
       - experiments/check_astra63_native_late_quadratic.py
       - experiments/check_astra63_true_sixfold_vertical.py
       - experiments/check_astra63_shifted_power_moduli_bank.py
+      - experiments/check_astra63_real_normalized_chord_digits.py
   workflow_dispatch:
 permissions:
   contents: read
@@ -51,3 +52,4 @@ jobs:
       - run: python3 experiments/check_astra63_native_late_quadratic.py
       - run: python3 experiments/check_astra63_true_sixfold_vertical.py
       - run: python3 experiments/check_astra63_shifted_power_moduli_bank.py
+      - run: python3 experiments/check_astra63_real_normalized_chord_digits.py
