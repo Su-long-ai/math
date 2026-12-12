@@ -446,9 +446,10 @@ def transvection_check(P,Y,p,b,congruence=1):
         t=dot(x,w)
         k=zscale*Z
         return tuple(a+k*(s*v-t*u)-(k*k//2)*dot(w,w)*s*u for a,u,v in zip(x,e,w))
-    def at(j):
+    def at(j,depth=0):
         z=j*(j-r)**2
-        x=move(move(x0,move1,z),move2,c*z*z)
+        Q0=p**depth
+        x=move(move(x0,move1,Q0*z),move2,Q0*c*z*z)
         assert dot(x,x)==dot(x0,x0)
         return lags(x)
     assert at(0)[:2]==at(r)[:2]==(P,Y)
@@ -459,7 +460,23 @@ def transvection_check(P,Y,p,b,congruence=1):
     samples=[at(j)[2] for j in range(55)]
     for a,c in ((1,0),(0,1),(1,1),(1,2),(5,3),(11,19)):
         assert len({(a*E[0]+c*E[1])%p for E in samples})>1
-    return r, len(samples), len(str(max(abs(s) for pair in at(q-1)[:2] for s in pair)))
+    depth_checks=0
+    for depth in (1,2,3):
+        Q0=p**depth
+        old=at(0,depth)[2]
+        for j in (0,1,r,r+p,p-1,p,p+1,q-1):
+            U,V,E=at(j,depth)
+            assert all((u-v)%Q0==0 for u,v in zip(U+V,P+Y))
+            z=j*(j-r)**2
+            for ii in range(2):
+                lag=E[ii]-old[ii]
+                assert lag%Q0==0
+                assert (lag//Q0-l1[ii]*z-c*l2[ii]*z*z)%p==0
+                assert ((7*q+3)*E[ii]-(7*q+3)*old[ii]-3*Q0*(lag//Q0))%(Q0*q)==0
+                if j==r+p:
+                    assert lag%(Q0*q)==0
+                depth_checks+=1
+    return r, len(samples), len(str(max(abs(s) for pair in at(q-1)[:2] for s in pair))),depth_checks
 
 for p in (59,61,67):
     data=[]
