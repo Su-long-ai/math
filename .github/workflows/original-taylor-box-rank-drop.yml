@@ -11,6 +11,7 @@ on:
       - 'experiments/original-rms-long-inverse-interface.py'
       - 'experiments/original-digital-cube-occupancy-obstruction.py'
       - 'experiments/original-true-cubic-padic-prefix-receiver.py'
+      - 'experiments/original-score-modulus-raw-cylinders.py'
       - '.github/workflows/original-taylor-box-rank-drop.yml'
 permissions:
   contents: read
@@ -28,3 +29,4 @@ jobs:
       - run: python3 experiments/original-rms-long-inverse-interface.py
       - run: python3 experiments/original-digital-cube-occupancy-obstruction.py
       - run: python3 experiments/original-true-cubic-padic-prefix-receiver.py
+      - run: python3 experiments/original-score-modulus-raw-cylinders.py
