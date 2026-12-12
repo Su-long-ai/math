@@ -128,6 +128,103 @@ Moments read(const std::vector<int>& x, int p) {
   return m;
 }
 
+struct Entry {
+  Int score;
+  U64 lo, hi;
+  bool operator<(const Entry& x) const {return score<x.score;}
+};
+
+U64 proper_moment(const std::vector<int>& roots, Int mod) {
+  const int n=static_cast<int>(roots.size());
+  assert(n<=128);
+  if(n<8) return 0;
+  std::vector<Entry> book;
+  book.reserve(static_cast<std::size_t>(n)*(n-1)*(n-2)*(n-3)/24);
+  std::vector<Int> sc(n);
+  for(int i=0;i<n;++i) sc[i]=mod ? cube(roots[i])%mod : cube(roots[i]);
+  for(int i=0;i<n;++i) for(int j=i+1;j<n;++j)
+    for(int k=j+1;k<n;++k) for(int l=k+1;l<n;++l) {
+      U64 lo=0,hi=0;
+      for(int ix:{i,j,k,l}) {
+        if(ix<64) lo|=1ULL<<ix;
+        else hi|=1ULL<<(ix-64);
+      }
+      const Int s=sc[i]+sc[j]+sc[k]+sc[l];
+      book.push_back({mod ? s%mod : s, lo, hi});
+    }
+  std::sort(book.begin(),book.end());
+  U64 total=0;
+  for(std::size_t begin=0,end;begin<book.size();begin=end) {
+    for(end=begin+1;end<book.size() && book[end].score==book[begin].score;++end){}
+    for(std::size_t i=begin;i<end;++i) for(std::size_t j=i+1;j<end;++j)
+      if(!(book[i].lo&book[j].lo) && !(book[i].hi&book[j].hi)) ++total;
+  }
+  return 1152 * total;
+}
+
+struct Coverage { int count=0; Arc arc; };
+
+Coverage upper_half_arc(int p, Int q, Int a, Int width, Data& pt,
+                        std::vector<int>& tally, const std::vector<Int>& cubes) {
+  const int begin=p*p/2+1, n=static_cast<int>(pt.size());
+  for(int x=begin;x<=p*p;++x) pt[x-begin]={a*cubes[x]%q,x};
+  std::sort(pt.begin(),pt.end());
+  std::fill(tally.begin(),tally.end(),0);
+  int stop=0, covered=0;
+  Coverage best;
+  for(int start=0;start<n;++start) {
+    while(stop<start+n) {
+      const int i=stop<n ? stop : stop-n;
+      const Int s=pt[i].first + (stop<n ? 0 : q);
+      if(s-pt[start].first>=width) break;
+      if(tally[pt[i].second%p]++==0) ++covered;
+      ++stop;
+    }
+    if(covered>best.count) best={covered,{width,a,pt[start].first}};
+    if(--tally[pt[start].second%p]==0) --covered;
+  }
+  return best;
+}
+
+void generic_upper_half(int p) {
+  assert(p%3==2 && p<=197);
+  const int begin=p*p/2+1;
+  const Int q=cube(p)*p, width=cube(p);
+  std::vector<Int> cubes(p*p+1);
+  for(int x=begin;x<=p*p;++x) cubes[x]=cube(x)%q;
+  Data pt(p*p-begin+1);
+  std::vector<int> tally(p);
+  std::mt19937_64 rng(0x93f7e3dULL+p);
+  std::uniform_int_distribution<Int> pick(q/8,7*q/8);
+  Coverage best;
+  for(int i=0;i<32;++i) {
+    Int a;
+    do {a=pick(rng);} while(a%p==0);
+    const auto c=upper_half_arc(p,q,a,width,pt,tally,cubes);
+    if(c.count>best.count) best=c;
+  }
+  std::vector<std::pair<Int,int>> eligible;
+  for(int x=begin;x<=p*p;++x) {
+    const Int delta=(best.arc.a*cubes[x]%q-best.arc.left+q)%q;
+    if(delta<width) eligible.emplace_back(delta,x);
+  }
+  std::sort(eligible.begin(),eligible.end());
+  std::fill(tally.begin(),tally.end(),0);
+  std::vector<int> x;
+  for(auto [d,y]:eligible) {
+    (void)d;
+    if(!tally[y%p]++) x.push_back(y);
+  }
+  assert(static_cast<int>(x.size())==best.count);
+  if(x.size()>108) x.resize(108);
+  const U64 i=proper_moment(x,0), m4=proper_moment(x,q), m3=proper_moment(x,q/p);
+  assert(i<=m4 && m4<=m3);
+  std::cout << "upper-half p=" << p << " n=" << x.size() << " covered=" << best.count
+    << " a=" << best.arc.a << " left=" << best.arc.left << " arc=" << width 
+    << " proper exact/mod4/mod3=" << i << "/" << m4 << "/" << m3
+    << " proper_mod4/p^5=" << m4/std::pow(p,5) << '\n';
+}
+
 int main() {
   std::cout << std::fixed << std::setprecision(7);
   for (int p : {11,17,23,29,41,53,59}) {
@@ -173,10 +270,15 @@ int main() {
       << "/" << e3.mod3 << " mod3/p^5=" << e3.mod3/norm << " max-roots=" << x3.back() 
       << " pitch p+1 exact=mod4=" << baseMoment << '\n';
     if (p==59) {
+      const U64 i4=proper_moment(x4,0), p4=proper_moment(x4,q4), p3=proper_moment(x4,q3);
+      assert(i4<=p4 && p4<=p3);
+      std::cout << "  p4-winner eight-distinct exact/mod4/mod3=" << i4 << "/" << p4
+        << "/" << p3 << '\n';
       std::cout << "  last p4-selected original roots:";
       for (int x : x4) std::cout << " " << x;
       std::cout << '\n';
     }
   }
+  for(int p:{53,101,149,197}) generic_upper_half(p);
   std::cout << "Finite exact tests only; angles p>17 sampled, and arc optimization is not arbitrary moment optimization.\n";
 }
