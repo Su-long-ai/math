@@ -46,4 +46,30 @@ There is a fixture where \(B_h=\{0,1,4,10,12,17\}\) is strictly Sidon, so that a
 
 This only prices true overlaps large enough to activate the three-root norm count. Very low raw energy or raw Sidon behaviour in the arbitrary class from the [parent cube-modulus checkpoint](https://github.com/Su-long-ai/math/blob/4beadcbca91d35538a0001db9ce9a0343ba31c78/checkpoints/original-all-sublog-rank-and-fixed-near-unit-width.md) may have no such overlaps. Neither the unrestricted vertical supplier nor the original scalar eighth-moment bound follows.
 
+## 3. Twelve-fold bootstrap to \(\rho<12/7\)
+
+The following continuation (adversarial endpoint line, independently checked here) applies the same genuine shift one degree further. For any true \(h\), take **six** roots on each side from \(B_h\). If their first sums agree, the same construction as in §1 gives the true defect \(3h\Delta_2\) in \(\mathcal D_{12}(H)\). Once both their first and second sums agree, their actual cubic difference is in \(\mathcal D_6(H)\), without any shift.
+
+Write \(\Phi_3(B_h)=\{(x,x^2,x^3):x\in B_h\}\). In a fixed exact first-sum fibre of \(6\Phi_3(B_h)\), choose a reference second sum. Distinct second sums give distinct elements of \(\mathcal D_{12}(H)\) by multiplication of their differences by \(3h\). For each of these second sums, fix a reference third sum. There are at most \(|\mathcal D_6(H)|\) third sums in its fibre. Thus
+\[
+                |6\Phi_3(B_h)|\le |6B_h|\,
+                       |\mathcal D_{12}(H)|\,|\mathcal D_6(H)|.
+\]
+Both defect sets include zero and \(\mathcal D_6\subset\mathcal D_{12}\) by padding. On the other hand, the critical **weighted** cubic estimate in [Wooley, *Nested efficient congruencing and relatives*, Theorem 1.1](https://www.math.purdue.edu/~twooley/publ/2017nec.pdf), with weights the indicator of \(B_h\), gives \(J_{6,3}(B_h)\ll_\epsilon M_0^\epsilon r_h^6\). Cauchy on the actual support of the \(r_h^6\) labelled six-sums therefore gives \(|6\Phi_3(B_h)|\gg_\epsilon M_0^{-\epsilon}r_h^6\). There is no use of an unweighted full interval estimate at sparse cardinality.
+
+For fixed \(h\ne0\), all \(S\in6B_h\) give genuine pairs \((S,S+6h)\in(6H)^2\), and \((h,S)\mapsto(S,S+6h)\) is injective. Summing gives the unconditional receiver
+\[
+ |\mathcal D_{12}(H)|^2
+      \ \gg_\epsilon\ M_0^{-\epsilon}
+                     \frac{\sum_{h\ne0} r_h^6}{|6H|^2}.
+\]
+With \(W=|H-H|\), Hölder and \(\sum_{h\ne0}r_h=m^2-m\) imply
+\(\sum_{h\ne0}r_h^6\gg m^{12}/W^5\). The low-fold assumptions of §2 therefore give
+\[
+               |\mathcal D_{12}(H)\setminus\{0\}|
+                    \ \ge\ m^{6-(7/2)\rho-o(1)}
+                    \qquad\text{if }\rho<12/7.
+\]
+The exponent is weaker than the more economical six-fold bound in its range, but twelve folds extend the raw growth threshold above \(3/2\). Without some growth input on \(H\), this is not an arbitrary polynomial-height supplier.
+
 **Branch regression.** [GitHub Actions 49003146439 / job 150724400913](https://github.com/Su-long-ai/math/actions/runs/49003146439/job/150724400913) passed 9,394 exact integer norm checks and the simultaneous exact first- and second-moment tests. It confirmed the twelve-distinct-root Sidon-step output 18,600, and found 262 distinct nonzero outputs on the translated progression and 64 on the 3AP-free ternary digit fixture. The deliberately sparse nonuniform fixture yielded no nonzero output through this receiver. The fixture claims no asymptotic numerical proof.
