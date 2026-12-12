@@ -158,3 +158,34 @@ quartic[1] += p
 res = integer_det(sylvester(quartic, B_quadratic))
 assert res == 3*p*p
 print("Pure derivative-square fixture: genuine cubic double root, wrapped nonzero p-divisible discriminant, and exact nonzero p^2 resultant with full rank deficiency")
+
+
+def shift_poly(coeff, shift):
+    from math import comb
+    return [sum(coeff[j]*comb(j,i)*shift**(j-i) for j in range(i,len(coeff)))
+            for i in range(len(coeff))]
+
+# Nonpure derivative read on the literal row y=t: f'=3*t^2+2,
+# test anchor r=1, so the native quadratic J has denominator 5.
+# These true cubic-over-linear functions reduce to that same J.
+numerator = conv([4,1], [2,0,3])
+numerator[0] += p
+denominator = [20,5]
+alternate_numerator = conv([5,1], [2,0,3])
+alternate_numerator[0] += p
+alternate_denominator = [25,5]
+for t in range(19):
+    a, b = (sum(c*t**i for i,c in enumerate(coeff))
+            for coeff in (numerator, denominator))
+    assert (5*a - b*(3*t*t+2)) % p == 0
+for x0,x1 in ((0,3),(4,15),(31,75)):
+    originals = []
+    for window in (x0,x1):
+        local_A, local_B = shift_poly(numerator,window), shift_poly(denominator,window)
+        originals.append((shift_poly(local_A,-window),shift_poly(local_B,-window)))
+    left,right = conv(originals[0][0],originals[1][1]),conv(originals[1][0],originals[0][1])
+    assert left == right
+wrapped_cross = [i-j for i,j in zip(conv(numerator,alternate_denominator),
+                                      conv(alternate_numerator,denominator))]
+assert wrapped_cross == [5*p,0,0,0,0]
+print("Nonpure macroblock calibration: genuine translated rational agreement, and equal modular graphs with nonzero cross coefficient when the size gate is dropped")
