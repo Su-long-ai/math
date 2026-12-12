@@ -167,5 +167,83 @@ def test():
     print(f"rectangles={rec_total} rejected_crt_cells={rejects} nonzero_true_raw_carries={nonzero_carry} cap_cells={n_cells}")
 
 
+
+def multicell_test():
+    rng=Random(90071)
+    root_tests=quartets=aliased=0
+    fs=(lambda x:x**3,lambda x:x**3+x*x+2*x)
+    for f in fs:
+        for q,r in ((2,3),(3,5),(5,7)):
+            xs=[i for i in range(-14,17) if rng.randrange(4)]
+            grid=defaultdict(list)
+            for x in xs:
+                grid[x%q,x%r].append(x)
+            true=Counter()
+            proper=Counter()
+            split=Counter()
+            for a in range(q):
+                for c in range(q):
+                    for b in range(r):
+                        for d in range(r):
+                            for x in grid[a,b]:
+                                for y in grid[c,b]:
+                                    for z in grid[c,d]:
+                                        for w in grid[a,d]:
+                                            V,T=labels((x,y,z,w),f)
+                                            assert V%(q*r)==0
+                                            true[V]+=1
+                                            quartets+=1
+                                            if a!=c and b!=d: split[V]+=1
+                                            if len({x,y,z,w})==4 and V:
+                                                # Adjacent repetitions are not needed to get true matches.
+                                                assert T!=0 and V-T!=0 or len({f(x),f(y),f(z),f(w)})<4
+                                                proper[V]+=1
+                                            if (a==c or b==d) and len({x,y,z,w})==4:
+                                                aliased+=1
+            assert quartets
+            for theta in (0,0.017131,rng.random()):
+                B={k:sum(e(theta*f(x)) for x in v) for k,v in grid.items()}
+                R={(a,c):sum(B.get((a,b),0)*B.get((c,b),0).conjugate()
+                             for b in range(r))
+                   for a in range(q) for c in range(q)}
+                lhs=sum(abs(v)**2 for v in R.values())
+                diag_cols=sum(abs(B.get((a,b),0))**2*abs(B.get((c,b),0))**2
+                              for a in range(q) for c in range(q) if a!=c
+                              for b in range(r))
+                proper_trace=sum(abs(v)**2 for (a,c),v in R.items() if a!=c)-diag_cols
+                close(lhs,sum(k*e(theta*v) for v,k in true.items()),sum(true.values()))
+                close(proper_trace,sum(k*e(theta*v) for v,k in split.items()),sum(true.values()))
+                Fx=sum(e(theta*f(x)) for x in xs)
+                assert (q*r)**2 * lhs+1e-6 >= abs(Fx)**4
+                root_tests+=1
+    # An exact physical shared-axis witness with a true multi-root CRT
+    # cell, crossed native p-mark, and no strict signed zero subsum.
+    X,Y=(12,54,59,17),(20,41,51,30)
+    xs=list(set(X+Y+(47,)))
+    q,r,p=5,7,43
+    f=fs[0]
+    assert 47%(q*r)==12%(q*r)
+    cells=Counter((x%r,f(x)%p) for x in xs)
+    assert all(cells[x%r,f(x)%p]==1 for x in X+Y)
+    V,t=labels(X,f)
+    VY,ty=labels(Y,f)
+    assert V==VY!=0 and t!=ty and t%p==ty%p
+    sig=(X[0],X[2],Y[1],Y[3],X[1],X[3],Y[0],Y[2])
+    assert len(set(sig))==8
+    vals=[(1 if i<4 else -1)*f(x) for i,x in enumerate(sig)]
+    assert sum(vals)==0
+    for m in range(1,255):
+        assert sum(v for i,v in enumerate(vals) if m&(1<<i))!=0
+    x0,x2,y1,y3=sig[:4]
+    by=lambda a,b:[x for x in xs if x%r==a%r and f(x)%p==b%p]
+    assert by(x0,f(x0)-t)==[X[1]]
+    assert by(y1,f(y1)+t)==[Y[0]]
+    residual=f(x0)+f(x2)+f(y1)+f(y3)-f(X[1])-f(Y[0])
+    assert [(z,w) for z in xs for w in xs if f(z)+f(w)==residual]
+    assert f(X[3])+f(Y[2])==residual
+    print(f"multicell_trace_checks={root_tests} real_quartets={quartets} label_repeats_with_distinct_roots={aliased}")
+    assert aliased>1000
+
 if __name__ == "__main__":
     test()
+    multicell_test()

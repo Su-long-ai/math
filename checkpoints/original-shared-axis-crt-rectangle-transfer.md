@@ -171,3 +171,77 @@ The two ways this is power-small are precisely (7). In particular, for \(E_*(A)\
               \xi<\max\big((3\delta-1)/4,\,2\delta-1\big).
 \]
 For a near-sixth critical sequence with the all-grid raw energy bound, the exponent may approach one. This is a dispersal conclusion about the genuine integer carry, not a small pre-target menu. No independence of the two carries, or size reduction for the unlisted stock, was shown.
+
+
+## 8. At a full native prime, trade two-mark uniqueness for genuine small cells
+
+There is a different unconditional range of this signed supplier: for **\(\delta>1/2\)** one may keep both shared axes and \(p\asymp n\) on almost every prime in an independent dyad, and still prune every overlap of physical roots. This changes an essential feature of §§1–4: a two-axis CRT cell need **not** be unique. Every actual root in an eligible cell is used, with its true score, and its cell has bounded multiplicity. The mixed \(r,p\) reading remains unique.
+
+Take fixed sufficiently small \(\tau,\eta>0\), \(Q=n^\tau,\ R=n^{1/2}\), \(D_0=QR\), and put \(\mu=n^{1+\eta}/D_0\). Replace eligibility by one cap on each raw marginal degree and the cap \(\mu\) on the actual \((q,r)\)-cell degree, all measured before selection. Keep the injective tail and the extra mixed-native guard from §6. For each actual \(x\), the expected number of other roots in its cell over independent \(q,r\) is \(\ll Ln/D_0\), by two ordinary prime-divisor tests on a nonzero raw difference. Thus the base guards reject at most \(Ln^{-\eta}\) of the bank for each root, even when \(D_0<n\). The §6 loss for the \(r,p\) guard is still power-small for almost every \(p\) and for all real shifts at once. A true rectangle means one actual root independently selected in each of four distinct eligible cells arranged as before. Every such cycle individually has four distinct physical roots.
+
+Use the cell **sum**
+\[
+        B_{ab}=\sqrt{qr}\sum_{x\in(a,b)\ {\rm eligible}}e(\theta f(x)).
+\]
+There is no random representative or false uniqueness. With the same \(Z=BB^*-\operatorname{diag}(BB^*)\) the true weighted cycle trace is now
+\[
+   \|Z\|_{\rm HS}^{2}
+             - E_{q,r}(\theta),\qquad
+   E_{q,r}(\theta)=\sum_b\sum_{a\ne a'} |B_{ab}|^2|B_{a'b}|^2.
+\]
+The removed expression is not constant here: repeated columns may have different roots in the repeated cells. The absolute bound
+\(E_{q,r}\ll(qr)^2\mu^2\sum_b d_b^2\) follows first from
+\(|\sum_{x\in(a,b)} e(\theta f(x))|^2\le \mu d_{ab}\).
+The average of \(\sum_b d_b^2\) is at most \(n+Ln^2/R\) by ordinary prime divisors of nonzero raw differences. After mixing against \(|F(\theta+d)|^4\), this costs
+\[
+          L Q^2 R \mu^2 n^4 = L n^{11/2+2\eta}.                           \tag{8}
+\]
+
+For the rank-one lower bound it is important to **average before squaring**. With the constant unit vector \(u\) on \(q\) rows,
+\[
+   \langle u,Zu\rangle\ge |F_{q,r}|^2
+      -r\sum_{a,b}\left|\sum_{x\in(a,b)\ {\rm eligible}}e(\theta f(x))\right|^2 .
+\]
+Write \(\overline C(\theta)\) for the average of the non-diagonal part of the sum on the right, not including \(r\). It consists of true distinct-root score differences from common CRT cells, with coefficient at most \(L/D_0\) per ordered distinct-root pair by the same two divisor tests. Its Fourier coefficients are nonnegative (before the phases), so integer orthogonality gives
+\[
+             \|\overline C\|_4\le (L/D_0)
+                    \||F|^2\|_4=(L/D_0)T^{1/4}.
+\]
+All of the cell squared sums are nonnegative. Replacing their diagonal cardinality by \(n\) and \(r\) by an upper constant times \(R\) is therefore valid **before** subtraction. Jensen first on the real rank-one statistic and then on \(|F_{q,r}|^2\) gives
+\[
+ {\mathbb E}_{q,r}\|Z\|_{\rm HS}^{2}
+                 \ge (|F_b|^2-O(R)(n+\overline C))_+^2
+\]
+where \(F_b\) denotes the average true sum over the selected alphabets. Use \((s-t)_+^2\ge s^2-2st\) for nonnegative \(s,t\). Hölder and \(T_4\le Ln^2\) now cost only
+\[
+                  O(L R n^2\sqrt T+LT/Q)
+\]
+in the mixed integral (plus the small original guard loss). In particular one is not multiplying the rank-one diagonal by \(\mu\) in absolute value at each angle. Equations (8) and this genuine subtraction prove the analogue of (4) with the same main lower order, for instance \(\tfrac12H(d)\) minus power-small errors when \(H(d)\ge T/L_0\).
+
+The relative cap shared by the two axes is unchanged: at nonzero \(v\), each of \(q,r\) divides that true integer score, and the unweighted total \(r_v\) in the cap is still the original one. The removal of \(v=0\) and both zero raw carries in §§3 and 5 remains unchanged; neither proof used uniqueness of CRT cells.
+
+For the physical overlap count, choosing a first vertex and its two neighbours gives at most \(Ln^3/D_0\) starts for each pair of axes. The fourth cell now has \(\le\mu\) possibilities, so the number of actual first rectangles across the bank is \(\le Ln^3\mu\). Once an overlapping true \(x\), the native bin and \(v\) are known, §6 still gives a **unique** neighbour via the mixed guard \((x\bmod r,f(x)\bmod p)\), not via the two CRT axes. The two remaining true vertices again cost divisor-many. Thus the absolute weighted deletion at a full \(p\asymp n\) costs
+\[
+             LpK D_0^2n^3\mu
+                          \le LK n^{11/2+\tau+\eta}.
+\]
+All errors are power-small when the margins are small in terms of \(\delta-1/2\). We have obtained same shared axes, original real sign, full native binary score mark, eight distinct physical roots and two genuine nonzero raw carries. Each of the two-axis cells may still contain \(n^{1/2-\tau+o(1)}\) possible lifts, not \(O(1)\).
+
+The mixed guard does give a useful **late one-word decoder even in these multiple cells**. Fix the four original positive-shore roots \(x_0,x_2,y_1,y_3\), the prime \(r\), and the common native residue \(t\). The target \(x_1\) has prescribed residue \(x_0\bmod r\) and score residue \(f(x_0)-t\bmod p\); the target \(y_0\) similarly has prescribed residue \(y_1\bmod r\) and score \(f(y_1)+t\bmod p\). These two targets are unique if retained. The two remaining targets have a prescribed actual integer score **sum** by the original equality. On the positive alphabet, after discarding bounded roots, this sum is above the exceptional central level, so there are divisor-many possibilities. For a signed alphabet the same decoder needs to omit or separately pay that central sum case. Native \(p,r,t\) are input to this decoder; there is still no pre-target supplier of a small list of \(t\)'s or \(r\)'s. The shared \(q\) is not needed for the decoder, though it is needed by the supplier.
+
+
+## 9. All fixed excesses: shallow shared axes, allowing repeated raw labels
+
+For every fixed \(\delta>0\), one can keep the original \(p\asymp n\) and the real signed \(H(d)\) with **both** shared axes at total scale \(D_0=QR=n^\lambda\), for any fixed \(0<\lambda<\delta\) with \(Q,R\) both growing by fixed powers and \(Q,R<n\). Take disjoint prime banks (different dyads if necessary). This version explicitly allows \(a=a'\) and \(b=b'\) in the raw row/column **labels**. All eight physical roots after pruning are distinct. The two finite-axis matchings may coincide on one or both labels; no absolute two-axis lift or honest four-distinct-cell rectangle is asserted here. The case in §8 is different, requiring distinct row and column labels in each rectangle.
+
+Use the degree caps and mixed \(r,p\) guard of §8 with \(\mu=n^{1+\eta}/D_0\), with \(\eta>0\) sufficiently small. The same divisor proof works with \(P\asymp n\), since \(RP>n\) by a fixed power. Now use the **full** trace \(\|BB^*\|_{\rm HS}^{2}\) and allow a physical root from each of the four cell positions even if some positions have coincident labels. This trace dominates \(|F_{q,r}|^4\) by the constant unit vectors, with no row or column subtraction. After averaging the lower bound is at least \(|F_b|^4\). Thus the analogue of (4) holds with only the small guard error and the bounded-tail error.
+
+At \(v=0\), the count at each pair of axes is at most \(r_0\le Ln^2\) and the total unnormalized trace weight per pair is \(O(D_0^2)\). The lost comparator mass is \(\ll LD_0^2n^4=o(T/L_0)\) (one may take \(0<\lambda<\delta\le1\)). For \(v\ne0\), there are still at most divisor-many pairs of axes, since the raw paired multisets on either side agree modulo the corresponding prime even at coincident labels.
+
+Before clipping, remove all **internal** physical repeats in a single cycle. For example \(x_0=x_1\) forces \(a=a'\); the other two roots are in a common CRT cell and have a specified actual nonzero score difference \(v\). There are \(\ll L\) choices for these other roots, then at most \(Ln/Q\) repeat roots in their common \(q\)-row. An adjacent \(q\)-edge repeat similarly gives \(Ln/R\). An opposite repeat forces all four positions into one CRT cell; choose the repeated root and solve the remaining binary score sum at the resulting exact value. The usual binary sum divisor bound gives \(\ll Ln\) possibilities. For signed inputs the only exceptional binary level is the constant central level \(2f(-b/(3a))\); at that level the repeated root itself has a specified score and at most a bounded number of choices, and the last two have at most \(Ln\) choices. Thus the true removed comparator is bounded by \(L D_0 n\sum_v r_v=L D_0n^5\). In particular both constituent true binary differences at the \(r\)-edges are now nonzero. The clip of §3 works as before and the total first-cycle inventory across axes, with the permitted coincident labels, is \(\ll Ln^3\mu\) as in §8.
+
+The mixed guard counts an overlapped pair by \(\ll L\) second cycles per first: fix a shared physical root, determine its true \(r\)-neighbour from its raw residue and the native score residue as in §6, then apply the divisor bound to the remaining actual score difference. This pays at most \(L pK D_0^2 n^3\mu=L pK D_0 n^{4+\eta}\), uniformly for \(p\asymp n\), and handles both a nonzero local-native integer defect and the exact zero defect. No divisor average on the latter is needed. Under the margins this and the internal deletion are power-small. Equations (1) and (5) thus give the same signed numerator, eight-distinctness, and two nonzero true raw carries at full native \(p\).
+
+For the original positive alphabet \(A\subset[1,M]\), the same argument even prunes **strict signed zero subsums**. Remove only bounded roots, and if necessary negate the cubic so that all retained scores are positive and lie above the bounded central binary level. This does not alter true score equalities or the real \(H(d)\). In a cycle with four distinct roots at \(v\ne0\), a strict internal vanishing subsum has three terms. The remaining root's score is then \(\pm v\); after fixing it, choose one other root and the last two solve a prescribed noncentral score sum or a nonzero difference. This costs \(Ln\) per \(q,r,v\), as for an internal repeat. For a cross-cycle strict subsum, use its complement if needed so that it prescribes the signed sum of one or two, but not zero, positions of the second cycle, conditional on the entire first cycle. There are divisor-many ways to specify these physical positions by score injectivity or the same binary divisor bound. A zero difference is impossible because the second cycle has distinct roots, and a central binary sum is excluded by the chosen tail. Knowing even one such root determines the whole second cycle up to \(L\) by the mixed guard and the final nonzero difference, so the same \(LpK D_0 n^{4+\eta}\) deletion applies.
+
+Thus this shallow version supplies the actual four-plus/four-minus word with every physical vertex distinct, no strict signed zero subsum on the positive alphabet, an original signed real displacement, and the shared residue matchings plus the old binary native score mark. The ambient cell bound \(\mu=n^{1-\lambda+\eta}\) can be large, and no source-only menu of axes or native score marks follows. The price of the shared axes in the actual word weights is still \(L K D_0^2\).
