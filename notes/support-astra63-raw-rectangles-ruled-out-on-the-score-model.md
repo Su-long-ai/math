@@ -31,6 +31,24 @@ In particular, if a class \(H=\{(x-r)/d:x\in X,\ x\equiv r\bmod d\}\) has \(m=n^
 
 There remains no contradiction for a raw Sidon class: it has no nonzero-step rectangles at all. In addition, the theorem gives a selected \(d\), not this estimate at arbitrary prescribed \(d\), and small raw pair sumsets have not been shown to occur at that selected modulus. This receiver alone does not prove a fixed-power saving at the sixth scale.
 
+## The global raw consequence and a height-restricted power saving
+
+One does not need a modulus to see that the extracted raw input is itself near Sidon in energy. Indeed the **same** factorization of the genuine alternating value \(E\) applies to every true raw rectangle, with no divisibility on its steps. All such \(E\) lie in the ordinary two-sum difference \(2S-2S\), a set of size \(n^{2+o(1)}\) by Plünnecke–Ruzsa. Each nonzero value costs only \(M^{o(1)}=n^{o(1)}\) rectangles. The diagonal steps give only \(O(n^2)\). Thus
+\[
+                       E_{\rm add}(X)\le n^{2+o(1)},\qquad
+                       |X+X|\ge n^{2-o(1)} .
+\]
+The discarded bounded number of tail roots affects neither conclusion for the retained core. In particular \(M\ge n^{2-o(1)}\).
+
+Combining this with the known extraction of such a true low-fold core from \(T_8=n^{6-o(1)}\) (see the [near-sixth core](../checkpoints/original-multiscale-rational-arc-sieve-on-true-octets.md#4-power-sparsity-for-the-low-fold-core-up-to-three-early-anchors)) implies the following qualitative unconditional estimate in a restricted height range: for every fixed \(\eta>0\), there is a \(\delta=\delta(f,\eta)>0\) such that \(M\le n^{2-\eta}\) gives \(T_8(A)\ll_{f,\eta} n^{6-\delta}\). Otherwise a counterexample sequence with exponent tending to six supplies a core contradicting the height bound. This is a fixed-power saving over six in that range, not the fifth-power result. It does not cover general critical-height near-Sidon inputs, and does not assume they are the special explicit Erdős–Turán construction.
+
+For completeness, (1) gives more precise arithmetic sparsity of genuine rectangles than the global bound. If only one step \(h\) is required to satisfy \(d\mid h\), then every \(E\) is in \(d\mathbf Z\) and there are only \(d^2\) residue values modulo \(d^3\). Thus
+\[
+                 \sum_{\substack{h\ne0\\d\mid h}} r_X(h)\big(r_X(h)-1\big)
+                                       \le d^2 M^{o(1)},
+\]
+where \(r_X(h)\) is the number of true raw directed \(h\)-pairs. Requiring both steps yields the \(dM^{o(1)}\) bound above. Repeated raw differences at other divisor patterns are not ruled out by these sharper estimates.
+
 ## Finite regression
 
 The [finite fixture](../experiments/astra63_true_score_raw_rectangles.py) passed [GitHub Actions #49003385546 / job #150725164765](https://github.com/Su-long-ai/math/actions/runs/49003385546/job/150725164765) at `bef351b91198c333a18d83a6f9bc27b9d3fbd626`. For the nonpure fixed cubic \(x^3+2x^2+3x+1\), the four-root no-wrap case checked all sumsets through eight folds and eight ordered true rectangles carrying two exact readings and two residue readings. Enlarging the same residue class gave 14 true readings but only eight residue readings; four residue groups collided, including an explicit difference \(12d^3\). This finite collapse is correctly disallowed by the exact model.
