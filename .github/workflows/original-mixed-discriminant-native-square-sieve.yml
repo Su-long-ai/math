@@ -1,0 +1,18 @@
+name: Mixed native discriminant sieve
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/astra63-pte-independent
+    paths:
+      - '.github/workflows/original-mixed-discriminant-native-square-sieve.yml'
+      - 'experiments/original_mixed_discriminant_native_square_sieve.py'
+      - 'notes/original-mixed-discriminant-native-square-sieve.md'
+permissions:
+  contents: read
+jobs:
+  exact-sieve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_mixed_discriminant_native_square_sieve.py
