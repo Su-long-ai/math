@@ -71,5 +71,31 @@ def main():
     print("dyadic profiles, genuine fibres and no-wrap lattice moments",len(S),len(parts))
 
 
+
+def prime_carry_regression():
+    q=7; h=3
+    sets=((0,1,3,4),(0,1,2,6),(0,2,3,5),(1,2,3,6),(0,1,2,3),(0,1,3,5))
+    def mixed(items):
+        C=Counter({(0,):1})
+        for i,T in enumerate(items):
+            sign=1 if i<h else -1
+            C=convolute(C,Counter({(sign*x,):1 for x in T}))
+        out=Counter()
+        for (x,),cnt in C.items():
+            out[x%q]+=cnt
+        return max(out.values())
+    assert mixed(sets)<=mixed((tuple(range(4)),)*6)
+    q=5
+    points={(0,0),(1,0),(4,0),(0,1)}
+    v=power(Counter(points),2,2)
+    assert v[(5,0)] and v[(0,1)]
+    score=Counter()
+    for (x,y),k in v.items():
+        score[x+q*y]+=k
+    assert score[5]>=v[(5,0)]+v[(0,1)]
+    assert sum(x*x for x in score.values())>sum(x*x for x in v.values())
+    print("prime-radix true scalar carry vs vector equality",q,score[5])
+
 if __name__=="__main__":
+    prime_carry_regression()
     main()
