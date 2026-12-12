@@ -239,3 +239,24 @@ for A,B,known in ((A1,B1,Q1),(A2,B2,Q2)):
 cross = [x-y for x,y in zip(conv(A1,B2),conv(A2,B1))]
 assert any(cross) and all(c % gcd(Q1,Q2) == 0 for c in cross)
 print(f"{composite_nonzero} nonzero composite-divisor determinants; genuine coefficient content and common-modulus cross comparison")
+
+
+# Exact endpoint algebra for the two iterative stitching bounds.
+for k in range(2,101):
+    assert 216*(10*k*k-9*k+26)-83*24*k*k == 24*(k-6)*(7*k-39) >= 0
+    assert 510*(20*k*k-9*k+26)-179*(48*k*k+26*k) == (k-3)*(1608*k-4420) >= 0
+
+# An actual dense rational-height class with large CRT step.
+# The true g cancels exactly in the top interpolation coefficient.
+for k in (2,3,4,6):
+    step = 9
+    g = step**k
+    pts = [(step*j, step**k*j**k) for j in range(k+1)]
+    assert all(gcd(n,g) == g for _,n in pts)
+    denom = [min(abs(x-y) for y,n in pts if x!=y) for x,m in pts]
+    assert all(d == step for d in denom)
+    leading = sum(Fraction(y,
+                   __import__('math').prod(x-z for z,w in pts if x!=z))
+                   for x,y in pts)
+    assert leading == 1
+print("Iterative stitch thresholds and true CRT-spacing cancellation: exact finite controls")

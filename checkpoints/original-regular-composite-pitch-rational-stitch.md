@@ -7,7 +7,7 @@ length at most \(K\), with holes allowed. For the nonsingleton rows
 assume, writing \(D_i\) for their positive pitches,
 \[
  \begin{gathered}
- D_i\ge K^{\beta_0-o(1)},\qquad \beta_0=706/239,\qquad
+ D_i\ge K^{\beta_0-o(1)},\qquad \beta_0=510/179,\qquad
  \gcd(D_i,(3ar_i+b)f'(r_i))\le M^{o(1)},\\
  D_i\ne D_j\quad\Longrightarrow\quad
                        \gcd(D_i,D_j^2)\le K^{1+o(1)} .
@@ -25,7 +25,7 @@ that any pitch contain a large prime factor. Then for all \(|w_x|\le1\),
                            \ll M^{o(1)} K^{10}.                        \tag{2}
 \]
 The [large-prime version](https://github.com/Su-long-ai/math/blob/417036811e24d3e0d9b24ebfbd763fb09d6e776f/checkpoints/original-regular-large-prime-pitch-quadratic-detector.md)
-can use the lower pitch threshold \(25/9\). This composite version
+can use the lower pitch threshold \(216/83\). This composite version
 does not replace that result, or imply a row cover for unrestricted \(X\).
 
 ## 1. Preserve the true signed test and divide the witness first
@@ -120,9 +120,14 @@ power, one has
 As in the earlier proof, from true dense data we also have,
 in the local window origin,
 \[
- |[t^j]A|\ll M^{o(1)}T' W^{-j}K^{(k+\deg A)\eta},\qquad
- |[t^j]B|\ll M^{o(1)}T' W^{-j}K^{(k+\deg B)\eta}.                      \tag{6}
+ |[t^j]A|,\ |[t^j]B| \ll M^{o(1)}T' W^{-j}K^{k\eta}.                      \tag{6}
 \]
+Indeed the interpolation sites in the same actual CRT class
+are separated by at least \(W K^{-\eta}g_*^{1/k}/M^{o(1)}\),
+where \(g_*\) is their common reduced-value divisor. The
+factor \(g_*\) in the numerator bound is canceled as in the
+large-prime proof, and any remaining fractional power is
+controlled by \(g_*\ll M^{o(1)}K^{k\eta}\).
 For \(k=0\), replace this by the simpler
 \(\max(|A|,|B|)\le T'\) from the primitive witness.
 In (5) we may initially use \(b_0=k+2\).
@@ -134,11 +139,11 @@ the leading coefficient of \(A\) is divisible by
 \(d_P/\gcd(d_P,L(r))\), with only a subpower removal.
 Both alternatives are impossible whenever
 \[
-                 \beta_0-2+\xi-(3k+2)\eta>0                           \tag{7}
+                 \beta_0-2+\xi-(2k+2)\eta>0                           \tag{7}
 \]
 by a fixed margin, since \(T'\ll K^{1-\xi-\gamma}\)
 and \(Q\ge K^{\beta_0-\gamma-o(1)}\).
-As verified below, (7) holds exactly where a degree \(k\le4\)
+As verified below, (7) holds exactly where a degree \(k\le5\)
 factor needs stitching or has no sufficient direct bound.
 It follows that \(\deg A=k,\ \deg B=k-2\), excluding \(k=0,1\)
 there. For the remaining dense factors we can now strengthen
@@ -157,32 +162,28 @@ On the other thresholds set
  W\asymp K^w,\quad r_0\asymp W K^{-\eta}.
 \]
 Take all positive slacks as in the earlier theorem.
-Then \(w>2\eta\), and \(w>\eta+(1-\xi)/5\), since
-\((5\beta_0-12)/13>1/5\) and the uncapped left slope is larger.
+Then \(w>2\eta\), and \(w>\eta+(1-\xi)/6\), since
+\((5\beta_0-12)/13>1/6\) and the uncapped left slope is larger.
 The capped case follows from the small-class cutoff.
-Thus nonlinear factors and degree \(k\ge5\) rational functions
-are already paid per \(W\)-window. For \(1\le k\le4\), also pay
+Thus nonlinear factors and degree \(k\ge6\) rational functions
+are already paid per \(W\)-window. For \(1\le k\le5\), also pay
 a degree directly when \(w>\eta+(1-\xi)/k\) by a small margin.
 That leaves, up to small slacks,
 \[
- \xi\le C_k,\qquad
- (C_1,C_2,C_3,C_4)=
- \left(\frac{50-10\beta_0}{37},\
-       \frac{37-10\beta_0}{24},\
-       \frac{98-30\beta_0}{59},\
-       \frac{61-20\beta_0}{35}\right).
+ \xi\le C_k=\frac{1/k-(5\beta_0-12)/13}{11/26+1/k}.
 \]
-For these degrees the left side of (7) is at least
-\(\beta_0-2-3k C_k/2\) before the small slacks.
-All four margins are positive, including the tightest at
-\(k=2\), \((18\beta_0-53)/8=41/1912\).
+At \(\eta\le\xi/2\) the left side of (7) is at least
+\(\beta_0-2-kC_k>0\) for \(1\le k\le5\).
+Indeed its numerator with denominator \(179(11k+26)\) is
+\(804k^2-2982k+3952\), positive everywhere.
 For \(k=0\), (7) is automatic from \(\eta\le\xi/2\).
-Thus only \(k=2,3,4\) with the stated exact degrees require stitching.
+Thus only \(2\le k\le5\) with the stated exact degrees require
+stitching.
 
-For two such factors in one macroblock of width \(S\ge W\),
-translate the window origins to the common macroblock origin,
-as in the large-prime proof. By their coefficient divisibilities
-(4)–(5), every coefficient of the cross product
+Enlarge the active window scale \(W_1\) to aligned macroblocks
+of size \(S\ge W_1\), and translate each pair of origins to one
+actual origin as in the large-prime proof. Their coefficient
+divisibilities (4)–(5) imply every coefficient of
 \(A_1 B_2-A_2 B_1\), after the subpower gcd with \(L(r)\),
 is divisible by a modulus at least
 \[
@@ -190,24 +191,33 @@ is divisible by a modulus at least
                            \ge Q K^{-2k\eta-o(1)}.
 \]
 The coefficient bound is
-\(M^{o(1)}(T')^2 K^{(4k-2)\eta}(1+S/W)^{2k-2}\).
+\(M^{o(1)}(T')^2 K^{2k\eta}(1+S/W_1)^{2k-2}\).
 It forces equality of the two true rational functions if
 \[
-       s=\log_K S<
-               w+\frac{\beta_0-2(1-\xi)-(6k-2)\eta}{2k-2}.
+       \log_K(S/W_1)<
+              \frac{\beta_0-2(1-\xi)-4k\eta}{2k-2}.
 \]
 Here the divisor \(g\) only helps: the coefficient size gains
 \(g^{-2}\) while the available modulus loses just \(g^{-1}\).
-As before it suffices to choose also \(s>\eta+(1-\xi)/k\).
-Their gap is affine in \(\xi\) when using the worst
-\(\eta=\xi/2\). At zero each gap is strictly positive.
-At \(C_k\) the gap has the sign of
-\(\beta_0-2-(3k-3)C_k\), nonnegative for \(k=2,3,4\);
-only \(k=3\) is equality at \(706/239\). It is opened by
-the strict margin in \(\eta\). If \(w\) itself beats the lower
-bound use \(W\) directly, rather than imposing \(S\ge W\)
-below a smaller upper bound.
+The numerator is bounded below, before small slacks, by
+\(\beta_0-2-(2k-2)C_k\ge0\).
+This reduces to
+\[
+           \beta_0(20k^2-9k+26)\ge48k^2+26k,
+\]
+whose difference at \(\beta_0=510/179\), multiplied by \(179\),
+is \((k-3)(1608k-4420)\ge0\) on the relevant integer degrees.
+The strict margin in \(\eta\) opens the equality at \(k=3\).
 
+Thus as in the large-prime proof we may reapply the actual
+CRT-spacing bound (6) on the newly dense factors and iterate
+enlargement by a fixed power of \(K\) until
+\(s=\log_K S>\eta+(1-\xi)/k\) by a power. At each intermediate
+stage evaluate (5) anew for any surviving dense factor;
+the integer origin and the signed original support remain
+the same. Charge nondense factors at the usual
+\(M^{o(1)}K^{1-\eta}\) cost per stage. If \(w\) itself already
+beats the lower scale, use the original small windows.
 Counting one true function per macroblock yields
 \(M^{o(1)}K^{1-\eta}\) hits for any one external row, including
 the small discarded factors and divisor bins. There is no replacement
@@ -219,10 +229,10 @@ multiplicity \(\sum_* n_*\ll M^{o(1)}K^2\), prove (2).
 
 There is a slightly wider conductor allowance at pitch
 \(D_i\ge K^{3-o(1)}\): the same argument permits
-\(\gcd(D_i,D_j^2)\le K^{9/8+o(1)}\) for different pitches.
-In (7) use \(3-1-9/8=7/8\) in place of \(\beta_0-2\).
+\(\gcd(D_i,D_j^2)\le K^{17/12+o(1)}\) for different pitches.
+In (7) use \(3-1-17/12=7/12\) in place of \(\beta_0-2\).
 The four crossover values are then obtained by setting
-\(\beta_0=3\) in \(C_k\); \(3k C_k/2\le7/8\), with equality
+\(\beta_0=3\) in \(C_k\); \(k C_k\le7/12\), with equality
 only at \(k=2,\ C_2=7/24\). The strict margin in \(\eta\)
 opens that equality. All macroblock inequalities only
 improve as the pitch parameter increases.

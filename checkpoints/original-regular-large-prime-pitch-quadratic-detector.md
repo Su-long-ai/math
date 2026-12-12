@@ -6,7 +6,7 @@ Let \(f=aX^3+bX^2+cX+e\) be a fixed integral cubic. Suppose
 rows, each of length at most \(K\), with holes allowed. For each
 nonsingleton row of pitch \(D_i\) and origin \(r_i\), assume
 \[
- p_i\mid D_i,\quad p_i\text{ prime},\quad p_i\ge K^{25/9-o(1)},\quad
+ p_i\mid D_i,\quad p_i\text{ prime},\quad p_i\ge K^{216/83-o(1)},\quad
  \frac{D_i}{p_i}\le M^{o(1)},\quad
  \gcd(D_i,(3ar_i+b)f'(r_i))\le M^{o(1)}.                               \tag{1}
 \]
@@ -174,9 +174,9 @@ For any other \(\alpha\), the same direct bound pays
 \(\xi\le4-2\alpha+\epsilon_1\) with an arbitrarily small slack.
 In the remaining range put
 \[
- \beta_0=25/9,\qquad
+ \beta_0=216/83,\qquad
  \eta=(\xi+2-\alpha)/3+\delta,\qquad
- w=\min\!\left(1,\frac{17}{117}+\frac{12\xi}{13}-\tau\right),\quad
+ w=\min\!\left(1,\frac{84}{1079}+\frac{12\xi}{13}-\tau\right),\quad
  W\asymp K^w,\quad r_0\asymp W K^{-\eta}.
 \]
 Choose \(0<\delta<\epsilon_1/12\), so
@@ -184,93 +184,98 @@ Choose \(0<\delta<\epsilon_1/12\), so
 \(\sigma\) of (4) sufficiently small relative to these margins.
 Then (4) holds for \(p=p_i\) from (1) on a \(W\)-window.
 We have \(w>2\eta\): if uncapped,
-\(w-\xi\ge 17/117-\xi/13-\tau>0\); if capped, use
+\(w-\xi\ge 84/1079-\xi/13-\tau>0\); if capped, use
 \(\alpha>3/2+\epsilon_0\). Thus in each window the higher
 \(Y\)-degree factors cost \(M^{o(1)}\sqrt W=O(r_0)\).
-Also \(w>\eta+(1-\xi)/7\), because \(17/117>1/7\)
+Also \(w>\eta+(1-\xi)/13\), because \(84/1079>1/13\)
 and the uncapped left slope is larger (and the capped case is
-immediate). All rational functions of degree \(k\ge7\)
+immediate). All rational functions of degree \(k\ge13\)
 therefore cost \(O(r_0)\) each. Keep only rational functions
-of degree \(2\le k\le6\) with at least \(r_0\) hits.
+of degree \(2\le k\le12\) with at least \(r_0\) hits.
 
-If \(w>\eta+(1-\xi)/k\) by a chosen small power margin, each
-degree \(k\) factor is already paid by its \(T^{1/k}\) bound on
-the individual \(W\)-window. Otherwise we compare different
-windows. For a remaining dense factor, the divisor/CRT bound
-gives a genuine \(g\ll M^{o(1)}K^{k\eta}\) whose class contains
-at least \(r_0/M^{o(1)}\) hits. Using the real numerator and
-denominator bounds at well-separated such sites gives, in
-that window's integer origin,
+At any active window scale \(W_1\ge W\), call a true rational
+function dense if it supplies at least \(W_1 K^{-\eta}\) retained
+hits. Charge the other hits at cost \(M^{o(1)}K^{1-\eta}\)
+over all windows. In a dense window, choose one divisor \(g\)
+and one CRT class supporting
+\(r_1\gg W_1 K^{-\eta}/M^{o(1)}\) of its hits. These indices
+are distinct in an arithmetic progression of step at least
+\(g^{1/k}\). Therefore one can choose any bounded number of
+interpolation sites spaced by \(\gg r_1 g^{1/k}\),
+and \(g\ll M^{o(1)}K^{k\eta}\).
+For a polynomial \(A\) of degree \(a'\le k\), interpolate using
+\(|A(t)|\le Tg\) on these actual sites, in the window's integer
+origin. It gives
 \[
- |[t^j]A|\ll M^{o(1)}T W^{-j} K^{(k+\deg A)\eta},\qquad
- |[t^j]B|\ll M^{o(1)}T W^{-j} K^{(k+\deg B)\eta}.                      \tag{5}
+ |[t^j]A|\ll M^{o(1)}T W_1^{-j}
+                 K^{a'\eta} g^{1-a'/k}
+              \ll M^{o(1)}T W_1^{-j}K^{k\eta};                         \tag{5}
 \]
-For example interpolate \(\deg A+1\) sites separated by
-\(\gg r_0/M^{o(1)}\) at which \(|A(t)|\le Tg\), and expand in
-the origin of the window. In the range that needs comparison,
-the bound \(T K^{2k\eta}\) is less than \(p\) by a fixed power
-(as checked below). Thus the degrees do not drop modulo \(p\).
-Since \(A=BJ\bmod p\), we have \(\deg A=k,\ \deg B=k-2\).
+the same bound applies to \(B\) with its own degree. Keeping
+the true CRT step in the spacing saves a whole factor
+\(K^{k\eta}\) over interpolation at arbitrary distinct integers.
+This works again after every enlargement of the window.
 
-For one degree \(k\), split the true raw index into macroblocks
-of size \(S\asymp K^s\), \(S\ge W\), assigning each \(W\)-window
-to the macroblock containing its starting point. Use the same
-integer origin for the whole macroblock. The binomial theorem
-bounds the coefficient of degree \(i\) after translation by
-its bound in (5) times \(O((1+S/W)^{\deg A-i})\), and likewise
-for \(B\). Hence for two different dense factors in the same
-macroblock
+When the initial \(w\) beats \(\eta+(1-\xi)/k\) by a small
+fixed margin, the whole-function \(T^{1/k}\) bound already pays
+the short windows. Otherwise, up to the chosen small slacks,
 \[
-   |[t^i](A_1 B_2-A_2 B_1)|
-     \ll M^{o(1)}T^2 K^{(4k-2)\eta} W^{-i}
-                                     (1+S/W)^{2k-2-i}.
+     \xi\le C_k=\frac{1/k-84/1079}{11/26+1/k}
 \]
-Each coefficient is divisible by \(p\): both rational
-functions reduce to the same physical \(J(t)\) in this same
-raw-row coordinate. Every one has size less than \(p\) provided
-\[
-                 s<
-       w+\frac{\beta_0-2(1-\xi)-(4k-2)\eta}{2k-2}.                     \tag{6}
-\]
-Then the two true rational functions are equal over
-\(\mathbb Q(t)\). They need not have overlapping hits or
-proportional denominators modulo \(p\). Thus all dense factors
-of degree \(k\) in one macroblock only contribute the
-\(M^{o(1)} T^{1/k}\) hits of a single actual rational function,
-irrespective of where those hits lie. One can sum over at
-most \(O(1+K/S)\) macroblocks, obtaining \(M^{o(1)}K^{1-\eta}\),
-provided
-\[
-                         s>\eta+(1-\xi)/k.                             \tag{7}
-\]
-Use \(s\le1\) if needed.
+for the relevant \(2\le k\le12\). In this range the exponent
+\(1-\xi+k\eta\) of the bound (5) is strictly less than
+\(\beta_0\), since
+\(1+(k/2-1)C_k<1+13/11<216/83\).
+Thus the degrees cannot drop modulo \(p\); the identity
+\(A=BJ\bmod p\) gives \(\deg A=k,\ \deg B=k-2\).
 
-Here are the numerical margins in (6)–(7).
-Ignoring the tiny slacks and putting \(\eta=\xi/2\)
-for the worst comparison, the case \(w\le\eta+(1-\xi)/k\)
-has \(\xi\le C_k\), where
+For one degree \(k\), enlarge the active windows from size
+\(W_1\) to aligned macroblocks of size \(S\ge W_1\).
+We may use dyadic integer sizes so that partitions are nested.
+For two dense factors in a single macroblock, use its common
+integer origin. The binomial theorem and (5) give
 \[
- (C_2,C_3,C_4,C_5,C_6)=
-        (83/216,\ 44/177,\ 7/45,\ 64/729,\ 5/138).
+ |[t^j](A_1B_2-A_2B_1)|
+        \ll M^{o(1)}T^2 K^{2k\eta} W_1^{-j}
+                                      (1+S/W_1)^{2k-2-j}.
 \]
-In this range \(w\) is uncapped and
-\(1-\xi+2k\eta\le1+(k-1)C_k<2\),
-proving the promised degree preservation up to small slacks.
-The gap between the upper bound in (6) and lower bound
-in (7) is affine in \(\xi\). At zero it is
-\(17/117+(7/9)/(2k-2)-1/k>0\) for all five \(k\)
-(the smallest gap is \(1/156\) at \(k=3\)).
-At \(C_k\) its sign is that of
-\(7/9-(2k-3)C_k\), nonnegative in all cases
-and zero only for \(k=4\). The available strict margin
-\(\eta\le\xi/2-\epsilon_1/12\) opens that one equality,
-so \(\tau,\sigma\) and the stipulated subpower losses
-can all be absorbed. This also permits a narrow range
-past the formal \(C_k\) in case of small slacks. When
-\(w\) already beats the lower bound, there is no need
-to take \(S\ge W\) subject to (6): use the short
-windows individually, as above. Otherwise (6) has
-strict room for \(S\ge W\).
+Each coefficient is divisible by \(p\): the two functions
+reduce to the same physical \(J(t)\) in this same coordinate.
+The size is less than \(p\) if
+\[
+             \log_K(S/W_1)<
+                \frac{\beta_0-2(1-\xi)-2k\eta}{2k-2}.                  \tag{6}
+\]
+Thus all the dense functions of this degree in the macroblock
+are one true rational function over \(\mathbb Q(t)\),
+regardless of overlapping hits.
+
+The numerator on the right of (6) is strictly positive by
+a fixed margin. Before the small slacks it is at least
+\(\beta_0-2-(k-2)\xi\), and for the relevant range
+\(\xi\le C_k\), the inequality
+\(\beta_0-2\ge(k-2)C_k\) is equivalent to
+\[
+     \beta_0(10k^2-9k+26)\ge24k^2 .
+\]
+At \(\beta_0=216/83\) the difference after multiplying by \(83\)
+factors as \(24(k-6)(7k-39)\), nonnegative at every integer
+\(k\ge2\). The strict margin \(\eta\le \xi/2-\epsilon_1/12\)
+opens the equality at \(k=6\); the other smaller slacks are
+chosen accordingly.
+
+After one enlargement, discard macroblocks where the retained
+single function is not dense at their new scale, and compute
+(5) anew in the others. Iterating (6) increases the scale by
+a fixed power of \(K\) per stage, in a number of stages
+bounded in terms of the requested loss and not \(K\).
+It reaches a scale of exponent \(s>\eta+(1-\xi)/k\),
+by a fixed margin, well below one. The whole-function
+\(M^{o(1)}T^{1/k}\) bound on at most \(O(1+K/K^s)\)
+last macroblocks gives \(M^{o(1)}K^{1-\eta}\) hits.
+The finitely many discarded sparse stages have the same total
+cost. No sparse component has been used to infer a coefficient
+bound at a larger scale.
 
 In all cases there are at most \(M^{o(1)}K^{1-\eta}\)
 eligible indices per exterior row, also counting the
