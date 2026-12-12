@@ -122,3 +122,39 @@ for q in (2, 3, 5):
                         assert len(roots) <= d
                         count_root_pack += 1
 print(f"{count_root_pack} primitive prime-power root-packing checks")
+
+
+def cubic_disc(coeff):
+    d, c, b, a = coeff
+    return b*b*c*c - 4*a*c*c*c - 4*b*b*b*d - 27*a*a*d*d + 18*a*b*c*d
+
+def conv(a, b):
+    c = [0] * (len(a)+len(b)-1)
+    for i, x in enumerate(a):
+        for j, y in enumerate(b):
+            c[i+j] += x*y
+    return c
+
+def sylvester(a, b):
+    d, e = len(a)-1, len(b)-1
+    return [[0]*i+a[::-1]+[0]*(e-1-i) for i in range(e)] + [
+            [0]*j+b[::-1]+[0]*(d-1-j) for j in range(d)]
+
+# Actual derivative-square seed for f(x)=x^3, y=3t-1, r=1.
+p = 101
+J = conv([-1, 3], [-1, 3])
+B_linear = [4, 1]
+true_cubic = conv(J, B_linear)
+assert cubic_disc(true_cubic) == 0
+wrapped_cubic = true_cubic.copy()
+wrapped_cubic[0] += p
+disc = cubic_disc(wrapped_cubic)
+assert disc and disc % p == 0
+
+B_quadratic = [2, 0, 1]
+quartic = conv(J, B_quadratic)
+quartic[0] += p
+quartic[1] += p
+res = integer_det(sylvester(quartic, B_quadratic))
+assert res == 3*p*p
+print("Pure derivative-square fixture: genuine cubic double root, wrapped nonzero p-divisible discriminant, and exact nonzero p^2 resultant with full rank deficiency")

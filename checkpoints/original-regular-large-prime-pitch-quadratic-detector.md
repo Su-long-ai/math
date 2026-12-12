@@ -22,7 +22,10 @@ and reaches the fifth scale for \(\beta\ge49/15\), including different
 large primes on every row. Unlike the independent
 [common-pitch exceptional-amplitude method](https://github.com/Su-long-ai/math/blob/455e0557/checkpoints/original-short-slope-common-pitch-amplitude.md),
 this estimate compares actual rational quadratic pieces of the
-derivative certificate. It is not an inverse for arbitrary sparse sets.
+derivative certificate. It is not an inverse for arbitrary sparse sets. If \(3ac=b^2\), so the cubic is a translated pure cube up to scale and an additive constant, the last section reaches the fifth scale throughout \(\beta\ge3\):
+\[
+                       T_8 \ll M^{o(1)}K^{10}.                         \tag{1b}
+\]
 
 ## A prime-congruence sampling lemma
 
@@ -401,3 +404,111 @@ bounded at \(a=2\). Their maximum there is
 \(6+(49-15\beta)_+/36\). The dense-case sums use
 \(\sum n_*\le M^{o(1)}K^2\).
 This proves (1a) in all the stated large-prime regimes.
+
+
+## Pure-score discriminants and the critical prime pitch
+
+Suppose \(3ac=b^2\). For all \(p=p_i\) in the argument, the genuine
+derivative ratio on any external row is then
+\(J(t)=((3ay(t)+b)/(3ar_i+b))^2\) modulo \(p\), the square of a
+nonconstant affine polynomial. Both the leading coefficient of its
+square root and its denominator are \(p\)-units.
+
+It suffices to work with \(\beta=3\).
+Set \(a_* =114/59\), where \(a\) in the following inequalities
+denotes the terminal exponent, not the cubic coefficient.
+The preceding general proof already costs at most \(K^6\)
+before the \(K^4\) factor for \(a\le a_*\): evaluate its increasing
+linear pieces at \(a_*\), the decreasing one at \(3/2\), and
+absorb the arbitrarily small slacks. For larger \(a\), count
+\(U\le K^{4-2a+\epsilon'}\) directly with an arbitrarily small
+fixed \(\epsilon'>0\); and if
+\(\kappa=\log_K U\ge (30-13a)/36+\epsilon'\), use the preceding
+general proof. For the only remaining ranges,
+\[
+    a_*\le a\le2,\qquad 4-2a<\kappa\le(30-13a)/36+O(\epsilon'),
+    \qquad w=(3+12\kappa)/13-\tau,\quad
+    \eta=(\kappa+2-a)/3+\delta .
+\]
+In particular \(w\) is not capped at one. The previously used
+conditions for the Hilbert-irreducibility error, the leading
+coefficient comparison, and (13) have uniform positive margins
+throughout this range. Use the higher-degree determinant as
+before. Its rational curves of \(k\ge5\) now give at most
+\(M^{o(1)}T^{1/5}\) points, which are absorbed in
+\(r_0=WK^{-\eta}\), since
+\[
+               w>\eta+(1-\kappa)/5 .
+\]
+Without tiny slacks this inequality is
+\(\kappa>(349-65a-75\beta)/154\), whose right side is
+negative here even at \(\beta=3,a=a_*\).
+
+It remains to discard dense rational functions \(A/B\) with
+\(k=3,4\). The divisor/CRT argument in the higher-degree section
+gives some true divisor \(g\ll M^{o(1)}K^{k\eta}\) whose class
+claims at least \(r_0/M^{o(1)}\) distinct indices. The numerator
+and denominator bounds at these well-separated interpolation
+sites imply, in the window's origin, the real coefficient bounds
+\[
+ |[t^i]A|\ll M^{o(1)}T W^{-i} K^{(k+\deg A)\eta},\qquad
+ |[t^i]B|\ll M^{o(1)}T W^{-i} K^{(k+\deg B)\eta}.                      \tag{15}
+\]
+All coefficients have absolute value below \(p\); hence their
+degrees are preserved modulo \(p\). As \(A=BJ\bmod p\) we have
+\(\deg A=k\) and \(\deg B=k-2\).
+
+For \(k=4\), the degree-two common factor of \(A,B\) modulo \(p\)
+means their integer Sylvester matrix has rank deficiency two
+modulo \(p\). Consequently \(p^2\) divides the integer
+\(\operatorname{Res}(A,B)\). This is the full integer valuation
+from two independent deficient columns, not just divisibility
+by \(p\). However the resultant has degree two in the coefficients
+of \(A\), four in those of \(B\), and weighted index eight under
+rescaling \(t\). By (15),
+\[
+            |\operatorname{Res}(A,B)|
+                 \ll M^{o(1)} T^6 K^{40\eta} W^{-8}<p^2.
+\]
+After subtracting six, the exponent at \(\beta=3\) before
+slacks is
+\(-2\kappa/39+(40/3)(2-a)-24/13<0\), with a uniform margin
+for \(a\ge a_*\). The resultant is nonzero over \(\mathbb Q\),
+a contradiction.
+
+For \(k=3\), the square in \(J\) implies \(p\mid\operatorname{Disc}(A)\).
+The cubic discriminant is homogeneous of coefficient degree four
+and index weight six, so by (15)
+\[
+              |\operatorname{Disc}(A)|
+                     \ll M^{o(1)}T^4 K^{24\eta} W^{-6}<p .
+\]
+For the unslacked powers the last inequality is
+\(20\kappa>203-104a\). It follows from
+\(\kappa\ge4-2a\), since \(64a-123>0\) for \(a\ge114/59\).
+Thus \(A\) has a true repeated factor and has the form
+\(A=c L_1^2 L_2\) with integral linear \(L_1,L_2\) and a
+nonzero integer \(c\); this includes a true triple factor.
+Their leading coefficients and \(c\) are \(p\)-units because
+the leading coefficient of \(A\) is a \(p\)-unit.
+Reducing modulo \(p\), \(L_1\) must account for the double factor
+of \(J\), with no ambiguity when \(B\) shares that root.
+It follows that \(L_2\) is proportional to \(B\) modulo \(p\).
+Over the integers, the factor-height bound for \(A(Wt)\)
+gives
+\(|[t^i]L_2|\ll M^{o(1)}TW^{-i}K^{6\eta}\).
+Use (15) for \(B\) to see that the \(2\times2\) cross-product
+determinant of \(L_2,B\) has size at most
+\(M^{o(1)}T^2W^{-1}K^{10\eta}<p\). Since it is divisible by
+\(p\), it vanishes, contradicting coprimality of \(A,B\)
+over \(\mathbb Q\).
+
+Only the actual rational quadratic patches remain. Apply
+the already proved leading-part and constant-price estimate
+to them, then the same original stock minimum-slot bound.
+Combining with the small-\(U\) and smaller-terminal-class
+bounds proves (1b) with an arbitrarily small height loss.
+No assumption on the raw additive energy has been used.
+The cubic discrimination step needs \(3ac=b^2\); for a
+general cubic the degree-three rational functions remain the
+barrier to this exact fifth exponent by this argument.
