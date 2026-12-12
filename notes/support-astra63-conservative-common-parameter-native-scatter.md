@@ -121,4 +121,29 @@ In particular one may average the bounds over \((a,b')\in\mathbb F_p^2\). For an
 
 The [finite GitHub Actions regression](https://github.com/Su-long-ai/math/actions/runs/49010006397/job/150746603408) checks exact real conservation and the single-lag formula on 32 actual proper marked pure/nonpure records plus the old (p=47) signed fixture, nonpure affine-pole locations, and complete rational sums at several primes. These are finite checks only; the asymptotic bound uses the pole classification and Weil estimate.
 
+## 6. Late adaptive readouts and the same prime to any fixed power
+
+There is also a version uniform over **record-adaptive phase directions**, without bounding the same-source fibre of \((r,\kappa,\ell_\times)\). At every original record \(D=(P,Y)\) choose arbitrary \(a_D,b_D\) modulo \(p\), not both zero, independently of the future common \(j\); a genuine rational realization is allowed when the coefficients are \(p\)-integral. Apply the phase \(a_D\beta_h(r)+b_D\gamma_h(r)\), with arbitrary old bounded complex weights. Its pole set always consists of both translated roots, of order two or one. Thus with the same source \(P\), **different** \(r\)-residues always give a non-Artin–Schreier phase difference. Charge all pairs with the **same** \(r\)-residue by absolute weight. If \(m_{P,r}\) is the number of actual marked targets with that reading, then
+\[
+     \sum_r m_{P,r}^2\le r_{z,t}\max_r m_{P,r}.
+\]
+The ordinary one-row receiver prices \(\sum_P\max_r m_{P,r}\): choose a single most popular proposed residue separately after each full source. This uses the **upper** bound for arbitrary source-only choices, not a missing supplier for a positively weighted small menu. The same Cauchy step with weights \(r_{z,t}\) therefore gives
+\[
+  \frac{\mathbb E_j |F_j|^2}{W_p^2}
+       \ll \frac{\sum_P\max_r m_{P,r}}{W_p}+p^{-1/2}
+       \ll \frac{n^4+L B n^2\sqrt{W_p}}{W_p}+p^{-1/2}.
+\]
+In addition to applying to arbitrary adaptive Fourier directions of the two-lag vector in §5 (on its stock), this applies directly to the actual separation \(\gamma_h(r)=v-u\) with any record-adaptive unit multiplier, without a \(\kappa\ne0\) hypothesis.
+
+When the two cuts of §5 are present one can even obtain these shape readouts as **exact real rational** combinations of the two genuine deformed lags. Let \(L_{12},L_\times\) denote the full actual old binary integer lags, not just their residues. The same polarization over \(\mathbb Q\) gives \(E_{W,j}=\kappa_W\beta_h+L_W\gamma_h\). Since
+\(\Delta=\kappa_{12}L_\times-\kappa_\times L_{12}\) is a \(p\)-unit, exact inversion gives
+\[
+       \gamma_h=\frac{\kappa_{12}E_{\times,j}-\kappa_\times E_{12,j}}{\Delta},
+       \qquad
+       \beta_h=\frac{L_\times E_{12,j}-L_{12}E_{\times,j}}{\Delta}.
+\]
+This does not force the originally chosen \(j=0\) contribution to cancel, even though these normalized coordinates are explicitly read out.
+
+Moreover let \(a\ge2\) be fixed, choose \(H\) larger if needed so \(N\equiv1\bmod p^a\) and the physical small-shift estimates still hold for \(0\le j<p^a\), and let the coefficient pair per record be arbitrary **primitive modulo \(p^a\)** (its reduction is not both zero). Use the same prime with the phase modulo \(p^a\). For two different \(r\bmod p\) the phase difference \(\Phi\) has a finite pole of order one or two upon reduction, so its derivative modulo \(p\) is nonzero as a rational function. Retain the common open set where denominators are units. Writing \(j=j_0+p^{a-1}t\) and summing the last digit annihilates every class with \(\Phi'(j_0)\not\equiv0\bmod p\); the linear Taylor expansion is exact modulo \(p^a\) for \(a\ge2\). The surviving derivative roots number \(O(1)\), so the complete normalized correlation is \(O(1/p)\). For same-\(r\bmod p\) pairs still use the same earlier histogram bound. Thus the displayed global bound applies with \(p^{-1}\) in place of \(p^{-1/2}\), with old original complex weights and the same real conserving deformations.
+
 **Provenance:** same-source native scatter and conserving Möbius/conic deformation. All cuts are made on the genuine original marked cells; no external submission.
