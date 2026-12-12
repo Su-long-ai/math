@@ -1,5 +1,9 @@
 # STATUS
 
+## 2026-12-12 · Rigidity of true second digits in the critical low-fold model (OPEN)
+
+[The common score kernel](checkpoints/original-rigid-second-digit-lifts-and-cube-exclusion.md) forces a pair of exact integer Freiman lifts from the modular parabola for almost every \(p\asymp n^\beta,\ \beta>4/5\), outside power-small raw classes and after a subpower coloring. This forbids nonzero-step Boolean five-cubes and, at \(\beta>12/13,\ (2/p)=-1\), even four-cubes. The associated hereditary difference-set exponents are \(15/16,7/8\). [Branch regression](https://github.com/Su-long-ai/math/actions/runs/49010689366/job/150748889319) passed; no assertion of a cube supplier, unrestricted exponent-six power saving, or exponent-five closure.
+
 ### 2026-12-12 · Full native window for one return; projected vertical high sets
 
 Integrated [one genuine source-only return](checkpoints/original-native-single-return-corner-codegree.md), [exact vertical-slice occupancy](checkpoints/original-vertical-convex-occupancy-projected-cubic-spectrum.md), and [logarithmic-order true rows](notes/original-logarithmic-fold-vertical-cubic-expansion.md), from secant-algebra (afa4c047, b69747e8), sparse-lifting (d80ca53b), with nonidentical weighted extension. The exact [Actions regression](https://github.com/Su-long-ai/math/actions/runs/49006971121/job/150736757796) includes the noninjective-lattice and true-fibre conventions. Unconditional scalar bound remains [the single-log-log saving](checkpoints/original-short-bohr-rank-and-single-log-eighth-saving.md). A source-only parameter supplier or a fixed-order analogue for arbitrary sparse rows is still missing; the node is **OPEN**.

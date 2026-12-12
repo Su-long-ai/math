@@ -1,0 +1,17 @@
+name: Original exact second-digit lifts and forbidden cubes
+on:
+  push:
+    paths:
+      - "checkpoints/original-rigid-second-digit-lifts-and-cube-exclusion.md"
+      - "experiments/original_digit_lifts.py"
+      - ".github/workflows/original-digit-lifts.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_digit_lifts.py
