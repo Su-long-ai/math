@@ -73,3 +73,29 @@ For genuine roots \(x=u+Dv+D^4w\), \((u,v,w)\in X\), \(D>2H\), the projection is
 In particular a sufficiently separated grid \(D\gtrsim H^3\) has the diagonal-size bound at polynomial height. This does **not** give the corresponding bound for arbitrary raw height, typical pitch, or original sparse roots with no such supplied address; the true missing interface is exactly that implication or some other way of disposing of the scalar carry book.
 
 The [finite GitHub regression](../experiments/check_astra63_ternary_cubic_grid_diagonal.py) enumerates actual raw coefficient moments, valid primitive planes and both exact projection fibres, including nonpure cubics. This is a check of the mathematical bookkeeping, not an asymptotic numerical acceptance test.
+
+
+## 4. A shorter plane census that also covers every fixed dimension \(r\ge3\)
+
+Let \(X\subset[-H,H]^r\cap\mathbb Z^r\), \(B=H^r\), and use the full homogeneous coefficient vector of \(\mathcal P_x\) in \(r\) indeterminates. Then
+\[
+ \int_{\mathbb T^{\binom{r+2}{3}}}
+          \left|\sum_{x\in X} e(c_x\cdot\theta)\right|^8
+            \ll_{f,r,\epsilon} H^\epsilon n^2 B^2 .                \tag{7}
+\]
+Here each projected system can be kept integral at polynomial height by eliminating one or two variables with a nonzero pivot minor, then multiplying the restricted forms by the cube of that minor. The induced integer linear maps have precisely the original line or plane as raw kernel. In the last quotient we apply (2) over its rational function field; when \(r>3\) it need not be a scalar one-variable polynomial. The factor-count proof of (2)–(4) is unchanged. Also \(\sum_h m_h^3\ll_{r,\epsilon}H^\epsilon B\) since \(r\ge3\); no additional primitive-line saving is required beyond the ordinary shell count.
+
+For a direct proof of (5) in this setting, use both minima \(d\le e\) of the rank-two plane lattice in the induced **sup norm**. These minima are at most \(O(H)\) because the plane is witnessed by actual short directions. Choose a shortest primitive \(h_0\) and a second independent vector \(k\) at the second minimum. In a coordinate \(i\) of \(h_0\) of maximum modulus, reduce \(k\) by an integer multiple of \(h_0\) so that \(|k_i|\le d/2\); all the other coordinates then have magnitude \(O(e)\). The two resulting vectors still determine the same plane. For each fixed dyadic \(d,e\) there are therefore \(O_r(d^{r+1}e^{r-1})\) planes: \(O_r(d^r)\) choices for \(h_0\), then \(O_r(d e^{r-1})\) reduced \(k\). No count of arbitrary lattice bases or probabilities of good primes is needed.
+
+On that plane \(m_E\ll H^2/(de)\), and the primitive line inventory is
+\[
+             \sum_{h\subset E} m_h^2\ll L H^2/(de)+O(H^2/d^2).
+\]
+Indeed the rank-two lattice count above the second minimum is \(O(R^2/(de))\) in the intrinsic plane body, and below it there is just its shortest primitive line. Rank-two counting in this norm is equivalent, with absolute constants by a planar John ellipse, to the Euclidean two-minima count. This justifies the estimates independent of the orientation of the plane inside the ambient cube. The two dyadic contributions of the plane and its primitive sublines are at most
+\[
+              L H^6 d^{r-2} e^{r-4} \quad\text{and}\quad
+                   H^6 d^{r-3} e^{r-3}.
+\]
+For \(r=3\) the first uses \(d/e\le1\); for \(r\ge4\) use \(d,e\ll H\) in its nonnegative exponents. Both are bounded by \(L H^{2r}\), and dyadic summation gives the desired higher-dimensional (5). This replaces the perpendicular short-axis count in §2, which remains an independent check in three dimensions.
+
+Only the first-difference factor and the bound on the number (at most the degree less one) of roots of its quotient equation were needed for (7). Thus the same statement holds for the full homogeneous coefficient family of any fixed degree at least two, with the dimension of its coefficient torus adjusted to that degree. Its relation to a one-frequency physical moment still requires genuine extra integer readings.
