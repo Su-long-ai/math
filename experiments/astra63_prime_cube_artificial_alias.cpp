@@ -7,6 +7,7 @@
 #include <iostream>
 #include <numeric>
 #include <random>
+#include <tuple>
 #include <vector>
 using I=long long;
 using C=std::complex<long double>;
@@ -56,6 +57,29 @@ void one(I p,unsigned seed){
     for(I v=0;v<q;++v){grid1+=alias[v]*alias[v];grid2+=fourth[v]*fourth[v];support+=fourth[v]>0;}
     assert(grid1==grid2&&grid1>=real_T&&support<=8*W+1);
     assert(grid1>real_T && real_T>=diagonal(p));
+    using Q = std::tuple<I,I,uint64_t>;
+    std::vector<Q> exact_quad;
+    assert(p<64);
+    for(I i=0;i<p;++i)for(I j=i+1;j<p;++j)for(I k=j+1;k<p;++k)for(I l=k+1;l<p;++l){
+        I z=scores[i]+scores[j]+scores[k]+scores[l];
+        exact_quad.emplace_back(mod(z,q),z,(1ULL<<i)|(1ULL<<j)|(1ULL<<k)|(1ULL<<l));
+    }
+    std::sort(exact_quad.begin(),exact_quad.end());
+    I proper_fake=0,proper_real=0,witness_left=0,witness_right=0;
+    for(size_t i=0;i<exact_quad.size();++i)for(size_t j=i+1;j<exact_quad.size();++j){
+        auto [ri,xi,mi]=exact_quad[i];
+        auto [rj,xj,mj]=exact_quad[j];
+        if(ri!=rj)break;
+        if(mi&mj)continue;
+        if(xi!=xj){
+            assert(mod(xi-xj,q)==0);
+            proper_fake+=1152;
+            if(!witness_left){witness_left=xi;witness_right=xj;}
+        } else proper_real+=1152;
+    }
+    assert(proper_fake>0 && proper_fake<=grid1-real_T && proper_real<=real_T-diagonal(p));
+    std::cout<<"proper p="<<p<<" eight_distinct_fake_mod_alias="<<proper_fake<<" eight_distinct_true="<<proper_real
+             <<" witness_four_scores="<<witness_left<<','<<witness_right<<" witness_delta_over_p3="<<(witness_right-witness_left)/q<<"\n";
     auto evalH=[&](I k){C ret=0;for(I d=0;d<q;++d) if(angle[d])ret+=(long double)angle[d]*ep(d*k,q);assert(fabsl(ret.imag())<1e-5L*real_T);return ret.real();};
     long double central=evalH(1),lowF=0,deepF=0;
     for(I b=1;b<p*p;++b){lowF=std::max(lowF,std::abs(fs(scores,b,p*p)));deepF=std::max(deepF,std::abs(fs(scores,1+b*p,q)));}
