@@ -1,0 +1,17 @@
+name: Astro analytic short-grid true stock
+on:
+  push:
+    paths:
+      - "notes/support-astra63-two-short-grids-true-signed-stock.md"
+      - "experiments/check_astra63_two_short_grids.py"
+      - ".github/workflows/astra63-analytic-short-grids.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/check_astra63_two_short_grids.py
