@@ -1,0 +1,17 @@
+name: Crossings, true mixed cuts and secant Fourier tests
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-marked-crossing-walsh.md'
+      - 'experiments/original_marked_crossing_walsh.py'
+      - '.github/workflows/original-marked-crossing-walsh.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_marked_crossing_walsh.py
