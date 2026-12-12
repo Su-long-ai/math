@@ -321,6 +321,70 @@ def check_same_shore_literal():
         reports.append((p,len(menu),count))
     print(f"Same-sign literal proper native-match fixtures: {reports}")
 
+    from math import prod
+    aux=(41,43,47,59)
+    R=prod(aux)
+    lift_reports=[]
+    for p in (13,19,31,37,61,97,127,193,277):
+        zz=next(x for x in range(2,p) if x**3%p==1)
+        L=(p*R)**4+1
+
+        def close_crt(center,rp,rq):
+            want=rq+R*((rp-rq)*pow(R,-1,p)%p)
+            lower=int(F(center)*L)
+            return F(lower+(want-lower)%(p*R),L)
+
+        rr=close_crt(-1,1,-1)
+        ss=close_crt(-3,2*zz,-3)
+        tt=close_crt(2,2*zz*zz,2)
+        U,V,nC,nE=elkies(rr,ss,tt)
+        C,E=-nC,-nE
+        assert U**3+V**3==C**3+E**3
+        rq=-pow(10,-1,R)%R
+        center=F(-1,10)
+        S=choudhry(C,E,close_crt(center,0,rq))
+        scale=L**5
+        SP=tuple(int(x*scale) for x in S)
+        assert all(x>0 and x%p for x in SP)
+        assert all(F(x,scale)==y for x,y in zip(SP,S))
+        for qaux in aux:
+            assert len({x%qaux for x in SP})==4
+        lower=int(center*L)
+        start=lower+(rq-lower)%R
+        retained=[]
+        for j in range(p):
+            T=choudhry(U,V,F(start+R*j,L))
+            TP=tuple(int(x*scale) for x in T)
+            assert all(F(x,scale)==y for x,y in zip(TP,T))
+            assert min(TP)>0
+            assert all((SP[i]-TP[i])%aux[i]==0 for i in range(4))
+            if len(set(TP+SP))!=8 or any(t%p in (0,s%p) for t,s in zip(TP,SP)):
+                continue
+            retained.append(TP)
+        alphabet=set(SP)|{x for row4 in retained for x in row4}|{p*i for i in range(1,p+1)}
+        menus=set()
+        by_aux=[Counter(x%(p*qaux) for x in alphabet) for qaux in aux]
+        for i,x in enumerate(SP):
+            assert by_aux[i][x%(p*aux[i])]==1
+        for TP in retained:
+            for i,x in enumerate(TP):
+                assert by_aux[i][x%(p*aux[i])]==1 and (x-SP[i])%aux[i]==0
+            s1,s2,s3,s4=SP
+            t1,t2,t3,t4=TP
+            Xrow=(s2,s1,t1,t4)
+            Yrow=(s4,s3,t3,t2)
+            assert score(Xrow,lambda x:x**3)+score(Yrow,lambda x:x**3)==0
+            old=(s2**3-t1**3)%p
+            assert (old+s4**3-t3**3)%p==0
+            _,_,_,lo,hi=row(Xrow)
+            _,_,_,l2,h2=row(Yrow)
+            assert (hi-lo+h2-l2)%p==0
+            if (hi-lo)%p:
+                menus.add(old)
+        assert len(menus)>=max(1,(p-40)//3)
+        lift_reports.append((p,len(retained),len(menus),len(alphabet)))
+    print(f"Fixed true auxiliary edges + unique (p,q)-lifts: {lift_reports}")
+
 if __name__ == "__main__":
     check_actual()
     check_modular()
