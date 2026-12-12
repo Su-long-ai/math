@@ -1,0 +1,19 @@
+name: Short Bohr rank and scalar eighth saving
+on:
+  push:
+    paths:
+      - "checkpoints/original-short-bohr-rank-and-single-log-eighth-saving.md"
+      - "experiments/original_short_bohr_rank.py"
+      - ".github/workflows/original-short-bohr-rank.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  unwrapped:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_short_bohr_rank.py
+      - run: python3 experiments/original_cubic_image_fourth.py
+      - run: python3 experiments/original_physical_dual_sieve.py
