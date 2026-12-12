@@ -6,6 +6,7 @@ on:
       - .github/workflows/astra63-native-central-isolation.yml
       - experiments/check_astra63_native_central_isolation.py
       - experiments/check_astra63_peak_compact_inverse.py
+      - experiments/check_astra63_physical_deep_anchors.py
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,3 +18,4 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 experiments/check_astra63_native_central_isolation.py
       - run: python3 experiments/check_astra63_peak_compact_inverse.py
+      - run: python3 experiments/check_astra63_physical_deep_anchors.py
