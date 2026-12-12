@@ -125,3 +125,10 @@ for matrix in [((1,1),(1,-1)),((1,1,0),(1,0,1),(0,1,1))]:
         assert max(images.values())<=gcd(2,q)**d
         adjugate_cases+=1
 print("affine quadrilaterals:",affine_cases,"; composite determinant cases:",adjugate_cases)
+
+print("one-bit affine 3-cube templates:", sum(
+    all(c+sum(d*y for d,y in zip(u,t)) in [0,1] for t in product(range(2),repeat=3))
+    for c in range(2) for u in product(range(-1,2),repeat=3)
+))
+assert sum(all(c+sum(d*y for d,y in zip(u,t)) in [0,1] for t in product(range(2),repeat=3))
+           for c in range(2) for u in product(range(-1,2),repeat=3)) == 8

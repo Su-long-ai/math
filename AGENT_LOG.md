@@ -1,5 +1,7 @@
 # Sparse lifting lane
 
+* [True cubic p-adic prefix receiver](notes/original-true-cubic-padic-prefix-receiver.md). Regular branches and true critical p-adic annuli convert a supplied prefix-density cap to raw-root occupancy without an additive rank hypothesis. No such cap is supplied from arbitrary excess.
+
 * [Generic digital obstruction with all large modular fibers ≤3](notes/original-generic-digital-host-and-modular-barrier.md). Randomized genuine integer additive model retains the fifth excess and sharp fourth estimate while defeating low-rank convex hosts and dense moving-center RMS at power precision.
 
 * [Digital obstruction to purely score-space inverse](notes/original-digital-cube-convex-occupancy-obstruction.md). Near-Sidon noncubic integer alphabets still violate the fifth scale while satisfying every near-log convex occupancy with an even smaller exponent.
