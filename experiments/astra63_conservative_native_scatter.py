@@ -596,3 +596,100 @@ def digit_cover_obstruction():
     return len(W),total,maxhit
 
 print("low-fold digit-box short-AP obstruction checks:",digit_cover_obstruction())
+
+
+def all_modulus_fibre_checks():
+    from math import gcd
+    tests=0
+    worst_unit=0
+    pp=11
+    for aa,bb,cc in ((1,0,0),(2,3,-5),(1,3,3),(1,0,1)):
+        ff=lambda x:aa*x**3+bb*x*x+cc*x
+        for Q in (14,49,121,360,1573,175):
+            primes=0
+            x=Q
+            for k in range(2,Q+1):
+                if x%k==0:
+                    primes+=1
+                    while x%k==0:
+                        x//=k
+                if x==1:
+                    break
+            for r in (0,1,2,5,10):
+                book=Counter()
+                for t in range(Q):
+                    y=r+pp*t
+                    v=(ff(y)-ff(r))//pp
+                    dg=gcd(3*aa*y*y+2*bb*y+cc,Q)
+                    book[(v%Q,dg)]+=1
+                assert all(v<=3**primes*d**3 for (_,d),v in book.items())
+                tests+=len(book)
+                worst_unit=max(worst_unit,max((v for (_,d),v in book.items() if d==1),default=0))
+    return tests,worst_unit
+
+print("all-composite native score fibre regression:",all_modulus_fibre_checks())
+
+
+def real_crt_projection_floor(p,m,q,count=8):
+    from random import Random
+    rng=Random(202615+p)
+    root={x**3%q:x for x in range(q)}
+    assert len(root)==q
+    n=p*m
+    N=p*m*m
+    data=[]
+    for _ in range(count):
+        rows=[]
+        for r in range(p):
+            d=rng.randrange(q)
+            u=[root[(d+p*a)%q] for a in range(1,m+1)]
+            row=[(r+p*((x-r)*pow(p,-1,q)%q)-1)%(p*q)+1 for x in u]
+            assert all(x%p==r and x**3%q==(d+p*a)%q for a,x in enumerate(row,1))
+            rows.append(row)
+        X=tuple(x for row in rows for x in row)
+        assert len(set(X))==n
+        raw=Counter(x-y for x,y in product(X,repeat=2))
+        h,z=Counter(),Counter()
+        for row in rows:
+            for x,y in product(row,repeat=2):
+                if x==y:
+                    continue
+                h[(x-y)//p]+=1
+                z[(x**3-y**3)//p]+=1
+        assert set(v%q for v in set(z)|{0})=={v%q for v in range(-(m-1),m)}
+        assert sum(h.values())==sum(z.values())==p*m*(m-1)
+        zz=Counter()
+        for u,v in product(z,repeat=2):
+            zz[u+v]+=z[u]*z[v]
+        E=sum(v*v for v in raw.values())
+        Ep=sum(v*v for v in h.values())
+        Eadd=sum(v*v for v in zz.values())
+        assert len(zz)*Eadd>=p**4*m**4*(m-1)**4
+        data.append((E/n**2,Ep/N,len(h)/N,len(zz)/N,Eadd/N**3))
+    return tuple(round(sum(v[i] for v in data)/count,4) for i in range(5))
+
+print("genuine CRT projection sharpness, raw budgets and growing integer lifts:",
+      [real_crt_projection_floor(*row) for row in ((7,4,113),(11,5,281),(17,5,419))])
+
+
+def kummers_specialized_four_root_check(q,a=17):
+    from random import Random
+    rng=Random(2066)
+    m=10
+    upper=0
+    qr={x**3%q:x for x in range(q)}
+    assert len(qr)==q
+    used=0
+    for _ in range(200):
+        hs=tuple(rng.randrange(1,m+1) for _ in range(4))
+        if sorted(hs[:2])==sorted(hs[2:]):
+            continue
+        c1,c2,c3,c4=(a*h for h in hs)
+        found=sum((qr[(d+c1)%q]+qr[(d+c2)%q]-qr[(d+c3)%q]-qr[(d+c4)%q])%q==0
+                  for d in range(q))
+        upper=max(upper,found)
+        assert found<=81
+        used+=1
+    return used, upper
+
+print("same-row non-diagonal Kummer specialization sample:",kummers_specialized_four_root_check(10007))
