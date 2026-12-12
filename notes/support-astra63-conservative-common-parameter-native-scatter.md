@@ -1,0 +1,98 @@
+# Conservative same-parameter scattering on the true native marked records
+
+**Proved for every fixed cubic in the old prime window.** The scatter variable is common to every original ordered octet in the chosen marked roster. It produces actual additive phases of genuinely score-conserving rational deformations. It does **not** bound the isolated old central coefficient or the unrestricted moment and does not silently replace the original alphabet. The first argument below gives a simpler integer translational scatter; the rest preserves the real equal-score relation of the deformed endpoints exactly.
+
+Throughout use the depressed integral \(g(x)=x^3+b x\), a true level \(z\) with the same old matched binary residues \(t,s\), both smooth and nonzero, and the old proper, transverse original records \((P,Y)\). Let \(r_{z,t}\) be the genuine vertex roster size, \(W_p=\sum_{z,t}r_{z,t}^2\gg T_8/p\), and \(\mu=M^{o(1)}B^2\) the existing residue-tuple lift cap, \(B\le n^{o(1)}\max(1,n/P)\) with the old small fixed slack. Reading an actual raw dyad in prescribed residues costs \(B^2\) and the opposing exact score at the true \(z\) costs only a binary divisor bound; this remains the lift convention. There are at most \(n^4\) genuine source occurrences over the cells. Any removed masks below are on these same actual records. Arbitrary old complex weights of modulus at most one may be included, provided they do not depend on the new common scatter parameter.
+
+## 1. Common integer translational scatter, without conserving the deformed total
+
+Put \(A_P(Y)=\sum P_iY_i^2,\ B_P(Y)=\sum P_i^2Y_i\). The pair \((A_P,B_P)\) has \(O(1)\) targets in each simultaneous residue fibre, after fixed unary source gates. To see this, if a common curve for prescribed outputs meets infinity, the nonzero quadratic poles of \(A_P\) on either factor force a corner with equal pole order on both. The nonzero linear poles of \(B_P\) at that corner require
+\[
+ (P_1+\rho^2P_2)(P_3^2+\sigma P_4^2)^2
+     +(P_3+\sigma^2P_4)(P_1^2+\rho P_2^2)^2=0.
+\]
+Exclude this at all nine corners, as well as the zero leading coefficients. These are nonzero bounded-degree fixed polynomials (evaluate each at \(P_1=P_3=1,\ P_2=P_4=0\)); take their cyclotomic products for prime-independent integer gates. A positive-dimensional affine curve cannot avoid infinity in its projective closure, and Bézout now gives the bound.
+
+For a single shared \(h\bmod p\), the actual integer correction is
+\[
+    \sum_i[g(Y_i+hP_i)-g(Y_i)-g(hP_i)]
+                              =3h A_P(Y)+3h^2 B_P(Y).
+\]
+For arbitrary fixed true weights, the complete quadratic Gauss sum gives for each source an average squared row sum
+\(O((\mu+r_{z,t}/\sqrt p)\sum_Y |w_{P,Y}|^2)\): equal simultaneous residues cost \(O(\mu)\), and every other complete character sum is zero or \(O(\sqrt p)\). Across all sources use Cauchy with weights \(r_{z,t}\). Therefore for the signed original-record sum \(F_h\) after this modulation,
+\[
+          \mathbb E_h|F_h|^2
+              \ll W_p^2\left(\frac{\mu n^4}{W_p}+p^{-1/2}\right).             \tag{1}
+\]
+The same shared \(h\) is used throughout, not an independent random frequency for each source. The first ratio is power-small in the full existing native window when \(T_8\ge n^{5+\delta}\). The remaining sections give a genuinely conserving replacement of this translation.
+
+## 2. Exact real conservation with a common parameter
+
+Let \(D=Y-P\), and write the real cubic along the secant as
+\[
+       \phi(u)=\sum_i g(P_i+uD_i)=z+A u(u-1)(u-r).
+\]
+Here \(A=\sum D_i^3\ne0\), and the genuine third parameter \(r\) reduces to a finite residue distinct from 0 and 1. Write the corresponding first binary polynomial as \(\phi_1(u)=\phi_1(0)+A_1u^3+3B_1u^2+C_1u\). Put \(\kappa=A_1(1+r)+3B_1\). Use
+\[
+       h=\frac{r}{1-r}+\frac{j}{N},\quad N=1+p^H,\qquad
+       u=\frac{r+(r-1)h}{1+h+h^2},\qquad v=1+hu .
+\]
+One directly has \(\phi(u)=\phi(v)\) over \(\mathbb Q\), by substituting \(v=1+hu\) into
+\(u^2+uv+v^2-(1+r)(u+v)+r=0\) and taking the nontrivial solution. At \(j=0\), \(u=0,\ v=1\). Thus each transformed pair of quartets is a genuine same-score pair; for \(0\le j<p\) and a sufficiently large fixed \(H\), the physical coordinates, scores and each fixed old real Fourier phase are uniformly close to those of the unchanged original record. Indeed \(r,r/(1-r)\) have polynomial height, the real denominator \(1+h+h^2\ge3/4\), and \(|j/N|\le p^{1-H}\). Quantitative errors can be made \(n^{-C_0}\) for any prescribed fixed \(C_0\), at polynomial heights per record.
+
+Use as the new genuine lag \(E_j=\phi_1(v)-\phi_1(u)\). Away from its modular poles, \(N\equiv1\bmod p\). In the **same** original matched cells \(A_1+3B_1+C_1=0\bmod p\); using the equal-total conic relation gives
+\[
+         E_j\equiv \kappa (v-u)(v+u-1)
+            =\kappa\frac{(h+1)\,U(h)\,[D_0(h)+(h-1)U(h)]}{D_0(h)^2}
+                    \pmod p,
+\]
+where \(U(h)=r+(r-1)h,\ D_0(h)=1+h+h^2\). The actual ordinary real phase is \(e(\theta E_j)\). The modulation is the additive character of its rational lag reduced modulo \(p\), not the small real number \(E_j/p\) evaluated without reducing denominators. Individual modular poles omit at most two \(j\)'s per record; the deformation over the reals exists even there. These are still weights/readouts of the same native original records; the new rational roots need not lie in the original alphabet or preserve its old binary residue match.
+
+## 3. Price the zero modulation and the finite pole exceptions
+
+Omit \(h_0=r/(1-r)\) equal modulo \(p\) to a root of \(D_0\); this is a fixed finite set of ordinary source-only parameters \(r\), hence power-small by the native source-only row receiver. The other issue is \(\kappa=0\); we now price it on the same roster at all good primes.
+
+On each reduced binary cubic for the source's dyad write
+\[
+  B_i(Y)=\sum_{j\ {\rm in\ dyad}\ i}P_j(Y_j-P_j)^2,\quad
+  C_i(Y)=\sum_{j\ {\rm in\ dyad}\ i}(3P_j^2+b)(Y_j-P_j).
+\]
+Conservation of the two original modular binary scores and of the total row gives that \(\kappa=0\) implies \(C_1B_2-B_1C_2=0\), including \(r=-1\): the two equations are \(-3r B_i-(1+r)C_i=0\). Remove the bounded basepoints \(B_i=C_i=0\) in either dyad, which costs \(O(\mu)\) true targets per source by the literal lifts. The remaining row equates the two rational functions \(C_i/B_i\). Each is nonconstant: it is nonzero as a function yet has simple zeros at all three infinity points, after the fixed nonzero pole-coefficient gates of §1. Thus a shared curve of two sources, on the part where neither row is a basepoint, has both projections nonconstant and onto the raw projective cubics.
+
+### Single-sided contacts, and the all-corners alternative
+
+If a common branch reaches infinity on just one side, the other side is a finite zero of \(C_i/B_i\). It is on the source's binary tangent \(C_i=0\), regardless of possible cancellation. There are at most three such finite choices for a **given** source. For a prospective source, its same-side dyad with tangent through that fixed finite point lies on a quadratic polar intersected with its smooth binary cubic, so has \(O(1)\) possibilities. The polar is nonzero on the cubic: if the finite tangent contact is \(R\), its polynomial on the true residue \(t\) is
+\[
+  3R_1 P_1^2+3R_2P_2^2+2b(P_1+P_2)+b(R_1+R_2)-3t;
+\]
+it cannot be the zero polynomial (if all terms vanish, \(R=0,b=0\) leaves \(-3t\)). If the common curve also has a corner, the corner tag fixes one bounded-degree rational reading in the other dyad, giving \(O(1)\) possibilities there as well. If it has no corners, surjectivity supplies single-sided contacts from **both** factors, already enough. If there are no single-sided contacts, the corner graph covers all three vertices each side and has a matching of size two, as in [the two-corner receiver](support-astra63-all-primes-corner-matching-owner-rows.md).
+
+### Lock two nonpure corner tags by their common poles
+
+At an infinity point of ratio \(\rho=-a,\ a^3=1\), the leading coefficient of \(C/B\) after removing a reciprocal pole coordinate equals
+\[
+        U_a(x,y)=\frac{3(x^2-a y^2)+b(1-a)}{x+a^2y}
+                =3v+\frac{b(1-a)}w,\qquad
+               w=x+a^2y,\quad v=x-a^2y .
+\]
+At a corner, both side pole orders agree, and two sources sharing the branch must share their ratio of these leading coefficients. Thus two disjoint corners give a diagonal invertible scaling between the planes of the two \(U\)-readings on the respective binary cubics.
+
+For \(b=0\) the readings are two independent linear forms, and the two-tag affine-curve argument applies directly. For \(b\ne0\), \(U_1=3v\) has simple poles precisely at the raw three-point infinity divisor. For \(a\ne1\) use
+\[
+            w^3+3wv^2+2b(1+a)w+2b(1-a)v=4t.
+\]
+At the distinguished infinity with \(w\) leading zero, \(w\sim-2b(1-a)/(3v)\) and \(U_a\sim3v/2\); at the other two infinity points both \(w,v\) have simple poles and \(U_a\sim3v\). This reading has one additional finite simple pole: \(F_a\) given by \(w=0,\ v=2t/[b(1-a)]\), the simplicity following from the nonzero \(v\)-derivative there. For different \(a\ne1\) these finite poles are distinct because the two \(w=0\) lines meet only at the origin. Consequently for any two distinct \(a,a'\) the common pole support of \((U_a,U_{a'})\) is exactly \(D_\infty\). The pair map to its curve in \(\mathbb P^1\times\mathbb P^1\) is birational: choose a reading with an extra finite pole \(F_a\). The image \((\infty,U_{a'}(F_a))\) has that unique preimage and its local multiplicity to the normalization is one, since \(1/U_a\) has a simple zero. A finite morphism of projective nonsingular curves with such a fibre has degree one.
+
+If the two weighted image curves after diagonal scaling do not agree, there are boundedly many intersections by bounded degrees. If they agree, normalization gives an isomorphism of the raw cubics preserving the **common pole divisor** of the two coordinates, exactly \(D_\infty\). Its complete degree-three linear system is the plane embedding, so the isomorphism is affine in raw coordinates. The quadratic and leading cubic comparisons from the two-corner receiver make it monomial with cube-root ratio. This violates the original source gate, provided its two-reading points have unique geometric preimages. This last condition is a permissible fixed unary gate: in characteristic zero, for each smooth nonzero binary score \(t\), ambiguity on the normalization has only finitely many preimages, so the algebraic incidence of ambiguous affine points over \(t\) has dimension at most one. Write the two rational-reading equalities with cleared denominators, auxiliary inverses for the smooth score, pole and distinct-preimage exclusions, and eliminate the second point. A nonzero polynomial in the true source pair belongs to that elimination ideal over the fixed cyclotomic field. Clearing its certificate denominators and taking a norm gives a fixed nonzero integer gate valid after reduction outside finitely many primes. Only the fixed three pairs of infinity labels are involved. At the surviving source the induced raw isomorphism really sends its right dyad to its left, by this uniqueness gate.
+
+Thus each source in this zero-modulation row has only \(O(1)\) reduced source partners sharing a curve on the nonbase part. All other common residue fibres are bounded by Bézout. Charging actual lifts and summing source codegrees gives \(O(n^4+LBn^2\sqrt{W_p})=o(W_p)\) by a fixed power exactly as for the one-return row; basepoints themselves cost \(O(\mu n^4)\), also power-small relative to \(W_p\).
+
+## 4. Complete rational character sums on the original records
+
+On what remains, \(\kappa\ne0\) and the two poles of the rational phase as a function of the **same** \(j\) are the two distinct roots of \(D_0\) translated by \(-h_0\), \(h_0=r/(1-r)\), both of order two. Indeed at each root \(h\) of \(D_0\), the numerator is \(\kappa(h^2-1)U(h)^2\ne0\). Two such functions on the same-source row coincide only when \((r,\kappa)\) coincide. Equality must preserve their two-point pole set, and no nonzero translation preserves a two-point set in odd characteristic; equality of \(h_0\) determines \(r\), then the nonzero shape determines \(\kappa\). More strongly, the difference of two distinct functions has some pole of order two: if pole sets differ, use a pole exclusive to one; if equal, their shapes agree only up to the nonzero scalar difference. The standard additive-character Weil bound is \(O(\sqrt p)\) in the distinct case since a pole of order prime to \(p\) precludes an Artin–Schreier phase. Omitting the at most four poles of a pair does not change the bound.
+
+For each true source and prescribed \(r,\kappa\), the \(\kappa\)-equation on the first dyad is a quadratic with nonzero top \(-3r\) times its pole coefficient, so has \(O(1)\) reduced dyads; then the prescribed \(r\)-row fixes \(O(1)\) reduced opposing dyads by the same nonzero quadratic pole. This makes each true same-function class \(O(\mu)\). The rational complete-sum argument now gives (1) on this surviving genuine stock, with \(e_p(E_j)\) in place of the simple Gauss phase. The varying ordinary real factor \(e(\theta E_j)\), if used, differs from the **same original** weight \(e(\theta E_0)\) by the uniform tiny error from §2. The pruned masks and modular pole exceptions are harmless at the original \(W_p\) scale. Hence for most values of the common \(j\) the conservative actual-lag signal is polynomially small, throughout the original native window.
+
+There is no conclusion for the fixed \(j=0\) central winner, where this same family is exactly the original lag. There is also no small common integer alphabet or polynomial-height common denominator for the whole deformed roster: the proof controls each rational record and its real plus modular weights, not an unrestricted integer transfer.
+
+**Provenance:** same-source native scatter and conserving Möbius/conic deformation. All cuts are made on the genuine original marked cells; no external submission.
