@@ -12,7 +12,7 @@ from itertools import combinations
 from math import lcm
 import json
 
-from check_astra63_native_central_isolation import source_stock, transverse
+from check_astra63_native_central_isolation import ep, source_stock, transverse
 
 
 def log_unit(x, p):
@@ -198,10 +198,65 @@ def permuted_coefficient_fixture():
             return dict(p=p, roots=list(x+y), first_differing_depth=s, rows=rows, nonzero=nz)
     raise AssertionError("no native permuted-coefficient fixture")
 
+
+def interval_spectrum(a, b, n):
+    return [(b-a)/n]+[
+        ep(-j*a, n)*(1-ep(-j*(b-a), n))/(1-ep(-j, n))/n for j in range(1, n)
+    ]
+
+
+def physical_box_fourier():
+    p = 17
+    n = p*p
+    q = p**3
+    f, stock = source_stock(38, p)
+    # Actual directed differences chosen from the same raw alphabet.
+    z = f[1]-f[2]+p*(f[3]-f[4])+p*p*(f[5]-f[6])
+    assert z % p
+    boxes = [(j*n//4, (j+1)*n//4) for j in range(4)]
+    fs = [interval_spectrum(a, b, n) for a, b in boxes]
+    assert max(sum(abs(v) for v in arr) for arr in fs) <= 2+2*n.bit_length()
+    values = []
+    for x, y in stock:
+        if len(values) >= 96:
+            break
+        fscores = tuple((f[u], f[v]) for u, v in zip(x, y))
+        if any((a-z) % p == 0 or (b-z) % p == 0 for a, b in fscores):
+            continue
+        word = tuple(((log_unit(a-z, p)-log_unit(b-z, p))//p) % n for a, b in fscores)
+        lag = fscores[0][0]-fscores[0][1]
+        values.append((word, lag))
+    assert len(values) == 96
+    recon = {}
+    for word, lag in values:
+        for u in word:
+            if u in recon:
+                continue
+            recon[u] = [sum(t*ep(u*j, n) for j, t in enumerate(arr)) for arr in fs]
+    seq = list(range(4))
+    matches = checked = 0
+    worst = 0.0
+    for box in ((i,j,k,l) for i in seq for j in seq for k in seq for l in seq):
+        for angle in (1, 1+z):
+            direct = fourier = 0j
+            for word, lag in values:
+                central = ep(angle*lag, q)
+                take = all(boxes[b][0] <= x < boxes[b][1] for x, b in zip(word, box))
+                direct += central*int(take)
+                phases = [recon[x][b] for x, b in zip(word, box)]
+                fourier += central*phases[0]*phases[1]*phases[2]*phases[3]
+                matches += int(take)
+            worst = max(worst, abs(direct-fourier))
+            checked += 1
+    assert matches == 2*len(values)
+    assert worst < 1e-8
+    return dict(p=p, original_records=len(values), exact_memberships=matches,
+                box_sums=checked, max_numeric_error=worst)
+
 if __name__ == "__main__":
     out = [check_stock(p) for p in (17, 31)]
-    print(json.dumps(out, indent=2))
     assert sum(z["rows"][0] for z in out) > 0
     assert sum(z["rows"][1] for z in out) > 0
     print(json.dumps(dict(actual_stocks=out, permuted_coefficients=permuted_coefficient_fixture(),
-                          deepest_actual_fixture=exact_late_fixture()), indent=2))
+                          deepest_actual_fixture=exact_late_fixture(),
+                          physical_box_fourier=physical_box_fourier()), indent=2))
