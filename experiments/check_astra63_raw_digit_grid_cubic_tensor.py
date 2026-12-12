@@ -9,7 +9,7 @@ def polynomial(cf, x):
     return ((a * x + b) * x + c) * x + d
 
 
-def certificate(cf, roots, ds, us):
+def certificate(cf, roots, ds, us, expected_center_tags=()):
     """Each root carries its true (possibly transformed) address."""
     a, b, c, _ = cf
     assert len({x for x, _ in roots}) == len(roots)
@@ -63,6 +63,9 @@ def certificate(cf, roots, ds, us):
                         assert residual <= upper
                     counter[(defects[0], tops)] += n1*n2
         assert counter
+        if shift == 0:
+            for tag in expected_center_tags:
+                assert counter[tag] > 0, (tag, counter)
         seen[shift] = (sum(counter.values()), len(counter))
     assert seen[0][0] == center
     print(f"roots={len(roots)} degree=(3) pitches={ds} true T8={center} shifted counts and tag supports={seen}")
@@ -93,3 +96,9 @@ if __name__ == "__main__":
         assert polynomial(adjusted, q*x) == q**3 * polynomial(cf, x)
         raw.append((q*x, tagged))
     certificate(adjusted, raw, (1, pitch), (8, 9))
+
+    # A real central case with both low and high carries nonzero:
+    # 1^3 + 12^3 = 9^3 + 10^3, with an arbitrary common pair padded.
+    filled = [(u + 5*v, (u, v)) for u in range(-2, 3) for v in range(4)
+              if u + 5*v > 0]
+    certificate((1, 0, 0, 0), filled, (1, 5), (2, 3), ((10, (-8,)),))
