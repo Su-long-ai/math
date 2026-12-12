@@ -81,6 +81,17 @@ def genuine_quad_fixture(rank, N=10**17, H=16):
                 for j in range(rank) if j != i
             )
             assert exact_modified_score == reduced
+
+    if rank == 2:
+        # Each of the four-row overlaps is independent, and all consecutive
+        # five-row minors vanish; one quadratic relation spans many R=4 bins.
+        assert rows[-1][0] - rows[0][0] > 3*4
+        for j in range(len(rows)-3):
+            four = rows[j:j+4]
+            assert any(det([(1,h,h*h,z[i]) for h,z in four]) for i in (0,1))
+        for j in range(len(rows)-4):
+            assert rows[j+4][0] - rows[j][0] == 4
+            assert list(matrix_minors(rows[j:j+5], 3)) == [0]
     print(f"rank={rank}, real rows={len(rows)}, verified integer minors={len(minors)}, "
           f"polynomial-degree=2, exact coordinate eliminations={rank * len(rows)}")
 
@@ -95,7 +106,42 @@ def no_tilt_control(N=110, H=16, modulus=7):
     print(f"no-tilt control: {len(rows)} real modular-digit rows; full local mixed rank")
 
 
+def saturated_shear_checks():
+    # These are deliberately not tilt-exit fixtures: their nonzero minors
+    # distinguish a genuine normalized basis identity from two zeros.
+    count_nonzero = 0
+    count = 0
+    for c in (47,59,101,-127):
+        for D in (3,5,6):
+            basis = [
+                (a,i,j)
+                for a in range(3)
+                for i in range(D//3 + 1)
+                for j in range(D//3 + 1)
+                if a+3*(i+j) <= D
+            ]
+            s = len(basis)
+            for origin in (100,121,180):
+                old_rows, new_scaled_rows = [], []
+                for h in range(s):
+                    value = cubic(origin+h)
+                    u = value % abs(c)
+                    v = (value-u)//c
+                    assert value == u+c*v
+                    old_rows.append(tuple(h**a * u**i * v**j for a,i,j in basis))
+                    # c^j times h^a u^i (z'_r)^j; z'_r=h^3/c.
+                    new_scaled_rows.append(tuple(h**(a+3*j) * u**i for a,i,j in basis))
+                old = det(old_rows)
+                new = det(new_scaled_rows)
+                assert new == old*c**sum(j for _,_,j in basis)
+                count_nonzero += bool(old)
+                count += 1
+    assert count_nonzero >= 12
+    print(f"saturated shear exact determinant identities={count}, nonzero originals={count_nonzero}")
+
+
 if __name__ == "__main__":
     for r in (2, 3, 4):
         genuine_quad_fixture(r)
     no_tilt_control()
+    saturated_shear_checks()
