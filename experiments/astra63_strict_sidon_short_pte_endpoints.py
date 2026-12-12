@@ -40,6 +40,47 @@ def sidon(A):
     return len(set(sums)) == len(sums)
 
 
+def tune_quadratic_family(p):
+    from collections import defaultdict
+    m = p//4
+    groups = defaultdict(list)
+    for a in combinations_with_replacement(range(1,m+1),4):
+        groups[sum(a),sum(i*i for i in a)].append(a)
+    for core in groups.values():
+        for pos,u in enumerate(core):
+            for v in core[:pos]:
+                d3 = (sum(i**3 for i in u)-sum(i**3 for i in v))%p
+                d4 = (sum(i**4 for i in u)-sum(i**4 for i in v))%p
+                if not d3:
+                    continue
+                b = (-d4*pow(2*d3,-1,p))%p
+                forbidden_sum = (-3*b*pow(2,-1,p))%p
+                if 3<=forbidden_sum<=3*m:
+                    continue
+                for c in range(p):
+                    def residue(i):
+                        return (i*i+b*i+c)%p
+                    ur,vr = tuple(map(residue,u)),tuple(map(residue,v))
+                    if sum(ur)!=sum(vr):
+                        continue
+                    crossed = sum(i*j for i,j in zip(u,ur))-sum(i*j for i,j in zip(v,vr))
+                    sq = sum(j*j for j in ur)-sum(j*j for j in vr)
+                    denom = 2*p*crossed
+                    if not denom and not sq:
+                        C=4
+                    elif not denom or (-sq)%denom:
+                        continue
+                    else:
+                        C=(-sq)//denom
+                    if C<4:
+                        continue
+                    X,Y = tuple(C*p*i+r for i,r in zip(u,ur)),tuple(C*p*i+r for i,r in zip(v,vr))
+                    assert sum(X)==sum(Y) and sum(t*t for t in X)==sum(t*t for t in Y)
+                    shift = sum(t**3 for t in X)-sum(t**3 for t in Y)
+                    if shift:
+                        return b,c,C,X,Y,shift
+    return None
+
 if __name__ == "__main__":
     for p in (47,83,131):
         A = endpoints(p,4,4*p,2)
@@ -66,4 +107,9 @@ if __name__ == "__main__":
         result = first_proper(A,6)
         print("cubic height arity6 exact witness search:",p,len(A),result)
         if result:
+            break
+    for p in (53,79,101,137,163):
+        found = tune_quadratic_family(p)
+        print("tuned critical strict Sidon arity4:",p,found)
+        if found:
             break
