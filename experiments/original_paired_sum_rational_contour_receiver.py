@@ -117,12 +117,40 @@ def level_lines():
     return checks + len(lines)
 
 
+def adaptive_lines(H):
+    from fractions import Fraction
+    a,b,c,e = 2,-3,5,4
+    f = lambda t: a*t**3+b*t*t+c*t+e
+    vc = Fraction(-2*b,3*a)
+    zc = 4*f(vc/2)
+    checked = 0
+    for A,B,C in ((1,1,1),(1,-1,0),(2,3,21),(3,-2,5),(5,7,-19)):
+        u_at = lambda v: Fraction(C-B*v,A)
+        exceptional = defaultdict(set)
+        for x,y,p,q in product(H, repeat=4):
+            u,v=x+y,p+q
+            if A*u+B*v!=C or v==vc:
+                continue
+            z=f(x)+f(y)+f(p)+f(q)
+            wx = lambda t: 4*A**3*(z-f(x)-f(u_at(t)-x)-2*f(t/2))
+            g = wx(Fraction(v)); k=(3*a)**3*wx(vc)
+            assert g.denominator == k.denominator == 1
+            assert g == A**3*(3*a*v+2*b)*(p-q)**2
+            assert int(k) % (3*a*v+2*b) == 0
+            if not k and z != zc:
+                exceptional[z].add(x)
+            checked += 1
+        assert all(len(xs)<=2 for xs in exceptional.values())
+    return checked
+
+
 if __name__ == "__main__":
     H = (-12,-7,-2,0,3,7,11,16)
     vertices = sum(pencil(H,O) for O in
                    ((Fraction(0),Fraction(0)),
                     (Fraction(1,2),Fraction(2,3)),
                     (Fraction(-83,31),Fraction(671,37))))
-    print(f"{level_lines()} exact rational level-line checks; "
+    print(f"{adaptive_lines(H)} actual line divisibility checks; "
+          f"{level_lines()} exact rational level-line checks; "
           f"{vertices} weighted physical pair-sum cells, "
           f"{contrasts(H)} exact signed same-axis contrasts")

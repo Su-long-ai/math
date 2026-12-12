@@ -196,3 +196,78 @@ hypotheses. Approximate residue directions, target-chosen slope,
 and separate changing functions on source and target do not give
 this receiver. We have not supplied the conserved contour for
 any general excess stock.
+
+## 5. Stronger: source-adaptive paired-sum curves, with no affine exception
+
+The fixed-contour proof is not the limit of the receiver. **For each
+actual source four-word separately**, allow a list of \(L\) arbitrary
+realized rational-coefficient plane curves of degrees bounded by
+\(D_*\) in the *target* paired sums \(u,v\), with no requirement that
+another source use the same curves or level. Only count original
+target words lying on at least one supplied curve. The resulting
+bound is
+\[
+        O_{f,D_*,\epsilon}\bigl(M^\epsilon(
+                  n^5+L n^5+L n^4\sqrt M)\bigr).
+        \tag{3}
+\]
+Thus \(L=M^{o(1)}\) suffices at \(M=n^{2+o(1)}\). The rational
+contour equality above is the one-curve special case
+\(A(U,V)-\Psi(u_{\rm src},v_{\rm src})B(U,V)=0\). The proof that
+follows does not need the bivariate restriction theorem or any
+information on shared levels. It is a different, source-local
+divisor argument.
+
+We again pay degenerate scopes globally as in §1. Also remove
+the entire exceptional total score \(z=2C=4f(\xi)\), at
+\(O(M^\epsilon n^4)\) by the fixed four-score cap. The nonlinear
+curve components are paid per source by §2, so consider one
+rational affine line with at least two actual integer points.
+Take its primitive form \(A_1 u+B_1 v=C_1\); its coefficients
+have polynomial height from the two points. An axis line, say
+\(u\) fixed, has \(O(M^\epsilon n)\) exact-score targets: choose
+one member of its dyad, which determines the other, and use
+the binary divisor count for the complementary dyad. If that
+complementary score is central, at most two choices of the first
+member produce it unless the fixed dyad is itself central; the
+latter case is already paid or has a noncentral complement.
+A line with at most one actual paired-sum point is even simpler.
+
+Suppose \(A_1B_1\ne0\). Fix the first target root \(x\in X\).
+Now \(u(v)=(C_1-B_1v)/A_1\) and the second target root is
+\(u(v)-x\). The second dyad difference \(d\) satisfies
+\[
+ A_1^3(3av+2b)d^2=G_x(v),\qquad
+ G_x(T)=4A_1^3\{z-f(x)-f(u(T)-x)-2f(T/2)\}\in\mathbb Z[T].
+\]
+This is a polynomial of degree at most three. Let
+\(v_c=-2b/(3a)=2\xi\). Outside the already paid second central
+dyad, \(3av+2b\) is a nonzero integer. By polynomial remainder
+modulo this same integer it divides the *fixed integer*
+\[
+                      K_x=(3a)^3G_x(v_c).
+\]
+Indeed \((3a)v\equiv-2b\) modulo \(3av+2b\); multiplying the
+evaluation of a polynomial of degree at most three by
+\((3a)^3\) clears all denominators. The height of \(K_x\) is
+polynomial. If \(K_x\ne0\), the divisor estimate gives only
+\(O(M^\epsilon)\) values of \(v\); \(u(v)\) and the other
+three target roots then have at most two possibilities each
+\(v\), by the one square equation.
+
+Finally \(K_x=0\) means
+\[
+ f(x)+f(u(v_c)-x)=z-2f(\xi).
+\]
+The expression on the left, as a polynomial in \(x\), is
+quadratic with leading coefficient \(3a u(v_c)+2b\).
+If it is constant, then \(u(v_c)=v_c\) and the constant
+is \(2f(\xi)\), contrary to \(z\ne4f(\xi)\).
+Thus at most two raw roots \(x\) are exceptional. For each
+one choose its first dyad companion in at most \(n\) ways;
+this determines \(v\), and the remaining square again has
+at most two solutions. The whole moving line is therefore
+paid by \(O(M^\epsilon n)\) targets, uniformly in its slope.
+This gives (3). Neither a source-only such curve nor a
+fixed conserved contour is supplied by the original score
+equation alone.
