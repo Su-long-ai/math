@@ -3,9 +3,9 @@ from collections import Counter, defaultdict
 from itertools import product
 from random import Random
 
-p,q=5,7
+p,q=11,17
 D=p*q
-N=160
+N=360
 rng=Random(2837311)
 by_score=defaultdict(list)
 pool=defaultdict(list)
@@ -63,7 +63,7 @@ for _ in range(50000):
         break
 assert chosen
 P,Y,pr,qr=chosen
-X=sorted(set(P+Y)|{1,2,3,4,5,6,36,71,106})
+X=sorted(set(P+Y)|{1,2,3,4,5,6,1+D,1+2*D,1+3*D})
 
 table=Counter()
 for words in product(X,repeat=4):
