@@ -1,6 +1,6 @@
 # An independent bank of near-optimal shifted power moduli
 
-**Proved extension of entropy interpolation.** Let \(Y\subset[-N^C,N^C]\cap\mathbf Z\) with \(|Y|=N^{b+o(1)}\) and \(|2Y|\le N^{o(1)}|Y|\). For fixed \(\beta>0,\ 0<\eta<\beta\), and \(h\ge1\), there are \(N^{\eta-o(1)}\) distinct integer moduli \(d=N^{\beta+o(1)}\le N^\beta\), pairwise satisfying \(\gcd(d,d')\le N^{\eta+o(1)}\), such that each satisfies
+**Proved finite-loss extension, now superseded for projection density** by the [step-uniform physical extrapolation theorem](https://github.com/Su-long-ai/math/blob/61206379cf31c04c4ea4a6433dd260dd6b8e8998/checkpoints/original-typical-prime-powers-by-physical-extrapolation.md); the older full-digit/relative-fibre proof is recorded here for provenance. Let \(Y\subset[-N^C,N^C]\cap\mathbf Z\) with \(|Y|=N^{b+o(1)}\) and \(|2Y|\le N^{o(1)}|Y|\). For fixed \(\beta>0,\ 0<\eta<\beta\), and \(h\ge1\), there are \(N^{\eta-o(1)}\) distinct integer moduli \(d=N^{\beta+o(1)}\le N^\beta\), pairwise satisfying \(\gcd(d,d')\le N^{\eta+o(1)}\), such that each satisfies
 \[
                   |Y\bmod d^h|
                        \ \ge\ N^{\min(b,h\beta-(h-1)\eta)-o(1)}.       \tag{1}
@@ -75,3 +75,5 @@ Remove a greedily chosen \(N^{o(1)}\) factor of the family to exclude zero in th
 For a fixed finite list of inputs and powers one may use a common \(q_0\) from the original theorem, retain the good \(t\)'s simultaneously, and sum the corresponding interpolation deficits if the individual bounds already saturate each input's theoretical maximum. In the general lossy case the conclusion for one common \(s\) has the **sum** of the fixed losses; choosing independently for each input does not prove one common \(s\).
 
 The bank gives divisor decorrelation and an exact optimal h=1 budget. It does not assert that one can take a positive \(\eta\) with subpower loss at \(h\ge2\), rule out the critical near-Sidon raw source, or resolve the eighth moment.
+
+**Branch regression.** [GitHub Actions 49004607208 / job 150729113591](https://github.com/Su-long-ai/math/actions/runs/49004607208/job/150729113591) passed exact normalized-fibre collision accounting, whole-digit entropy transfer in three non-dyadic bases, and the physical gcd-minor check. This is a finite regression of the older construction.
