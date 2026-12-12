@@ -1,5 +1,9 @@
 # STATUS
 
+## 2026-12-12 — Fifth-scale conditional receivers on actual source-target fibres
+
+**PROVED receivers; supply and the full n⁵ theorem OPEN.** [True single return via surface codegrees](checkpoints/original-single-secant-source-weighted-surfaces.md), integrating [0a7d3857](https://github.com/Su-long-ai/math/commit/0a7d3857e10bb1ebe9a037d5e0b696322977f687) and the direct projective transfer; [parallel sections via the triple difference ledger](checkpoints/original-parallel-sections-and-a-fifth-scale-receiver.md), including arbitrary fourth-target intercepts and varying modular directions. Subpower coverage of the original T₈ by subpower menus across sufficiently many primes would give the desired fifth power. This is not an absolute n⁵ estimate on arbitrary bare octets. [Exact finite and numerical checks](https://github.com/Su-long-ai/math/actions/runs/48998416453/job/150709051344) passed.
+
 ## 2026-12-12 — Adaptive modular score rows and actual octet anti-concentration
 
 **Proved receivers; unrestricted fifth-power theorem OPEN.** [Weighted common triples and one-direction triple energy](checkpoints/original-four-source-adaptive-linear-row.md) price an additional linear test after all four true source roots, including four distinct weights. On a balanced prime bank, capturing a subpower share would force exponent ≤ 17/3. [Multiscale modular minors and the original H](checkpoints/original-multiscale-rational-arc-sieve-on-true-octets.md) detect concentration in power-width arcs by using the matched lag law C₄(D)²/T₈, without an n⁶/T₈ loss. The selected scales are not a given native prime. [Actions fixtures](https://github.com/Su-long-ai/math/actions/runs/48995934405/job/150701002893) pass; neither test supplies its own missing direction or resolves intermediate amplitudes.
