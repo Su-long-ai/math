@@ -178,6 +178,13 @@ def resultant(P,Q):
     return int(det)
 
 
+def horner(coeffs, x):
+    v=0
+    for c in reversed(coeffs):
+        v=v*x+c
+    return v
+
+
 def adaptive_curves(H):
     a,b,c,e=2,-3,5,4
     f=lambda t:a*t**3+b*t*t+c*t+e
