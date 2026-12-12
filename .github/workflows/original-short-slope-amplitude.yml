@@ -1,0 +1,17 @@
+name: Original short slope amplitude
+on:
+  push:
+    paths:
+      - "checkpoints/original-short-slope-common-pitch-amplitude.md"
+      - "experiments/original_short_slope_amplitude.py"
+      - ".github/workflows/original-short-slope-amplitude.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_short_slope_amplitude.py
