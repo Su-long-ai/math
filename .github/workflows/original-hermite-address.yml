@@ -1,0 +1,18 @@
+name: Hermite address lattice and binomial columns
+on:
+  push:
+    paths:
+      - "checkpoints/original-cubic-occupancy-hermite-physical-kernel.md"
+      - "experiments/original_hermite_address.py"
+      - ".github/workflows/original-hermite-address.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hermite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_hermite_address.py
+      - run: python3 experiments/original_physical_dual_sieve.py
