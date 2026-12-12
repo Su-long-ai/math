@@ -292,3 +292,32 @@ Take ordinary prime CRT axes \(A=p,\ B=q\) in the shallow transitive supplier wi
 
 
 **Exact finite checks.** [GitHub Actions](https://github.com/Su-long-ai/math/actions/runs/49029749394/job/150810651762) at source commit \(\texttt{f97abcb1}\) ran [the CRT, carry and local-determinant script](../experiments/astra63_transitive_crt_receiver.py). In \(X=[1,84]\) it enumerated 81,746 genuine four-edge paths in the prime pair \((5,7)\), finding 15,135 proper matching representatives for cubes and 11,904 for \(x^3-2x^2+3x+4\) (one retained entry per prior column mask, not a full pair count). The first explicit example was \((1,22,12,19)\) paired with \((6,13,3,24)\). A separate exact transitive taxicab fixture \((1,12,120,264)\) against \((9,10,16,272)\) gave genuine nonzero linear and quadratic carries \(90,9820\). The signed triple formulas also checked 108 nonzero-divisor and two bounded exceptional cases for \(x^3-9x\), plus the nonsingular local determinant in 24 cases and the 25-term Weyl matrix average. This is finite evidence, not a claim that the critical low-fold model exists or that the main moment is proved.
+
+
+## A genuine primitive \(p^3\) high-comb endpoint is not a true low-fold model
+
+For every fixed integral cubic \(f(t)=at^3+bt^2+ct+e\), \(a\ne0\), and every sufficiently large prime \(p\nmid 6a\), there is a genuine \(X\subset[1,p^2]\), \(n\asymp p\), with **both** its raw \(p\)-residues and its score \(p\)-residues distinct, and one actual cyclic interval \(I\) of length \(p^2\) such that
+\[
+                  f(X)\bmod p^3\ \subset I .
+\]
+Consequently, for every prescribed constant \(0<u<1\), at least \(c_u p\) distinct primitive numerators \(b_0\bmod p\) give
+\[
+       \left|F\left(b_0/p^3\right)\right|\ge (1-u)n .
+\]
+The same holds simultaneously at \(b_0/p^3\) and \(b_0/p^3+b_1/p^3\) whenever \(|b_1|\) is at most a sufficiently small fixed multiple of \(p\). These are actual real Fourier evaluations of original integer roots, not a freely prescribed modular graph.
+
+Indeed write \(x=r+pt\), \(1\le r<p\), \(0\le t<p\), and retain \(r\) with \(B(r)=3ar+b\) and \(f'(r)\) both units. Write \(f'(r)=p A_r+c_r\), \(0\le c_r<p\). The index \(g_r(t)\bmod p\) of the actual score bucket of length \(p^2\) is exactly
+\[
+ g_r(t)=B(r)t^2+A_rt+\left\lfloor \frac{c_rt}{p}+\frac{f(r)}{p^2}\right\rfloor
+                       \pmod p.
+\]
+For fixed nonzero integer \(h=t-t'\), the difference of the two floor terms has at most two possible values. For each of those, the equation \(g_r(t'+h)=g_r(t')\) is linear in \(t'\) modulo \(p\) with nonzero coefficient \(2B(r)h\). There are at most two actual \(t'\) in the range. Including the diagonal, \(\sum_j|\{t:g_r(t)=j\}|^2\le5p\). Hence this row hits at least \(p/5\) actual buckets. Summing over \(r\), some single bucket is hit by \(\gg p\) genuine raw residues. Choose one root from each and then one per score residue, paying at most three for the last step. Rotating all the phases by the center of the chosen interval makes their real parts at least \(\cos(\pi |b_0|/p)\). This proves the near-unit claim, and choosing a smaller shared set of numerators proves the two-angle claim.
+
+**Polynomial-height true separation.** The same actual comb and raw/score injectivity can be kept while making the true \(T_8\) diagonal scale and making the true six-fold sumset large. Put \(X_N=X+p^3N\), \(0\le N\le p^5\). Translating preserves every disclosed score modulo \(p^3\). For an ordered \(k+k\) tuple on \(X\), its scalar score equality after translation is a polynomial of degree at most two in \(N\), identically zero exactly when the actual first, second and third raw moments all match. This follows in succession by the quadratic, linear and constant coefficients, using \(a\ne0\). Every nonpersistent root of that polynomial is counted at most twice over all sampled translations. Since \(f(X)\bmod p\) is injective, there are at most \(n^{2k-1}\) candidate tuples even before using the full \(p^3\) congruence. The mean nonpersistent count is therefore \(O(n^{2k-1}/p^5)\). The weighted discrete cubic restriction estimate [Bourgain–Demeter–Guth, Theorem 4.1](https://annals.math.princeton.edu/wp-content/uploads/annals-v184-n2-p07-p.pdf#page=5), with coefficients supported on the actual \(X\), pays the persistent counts \(J_{4,3}(X)\ll n^{4+o(1)}\) and \(J_{6,3}(X)\ll n^{6+o(1)}\). Choose one \(N\) for which both true moments are at most a fixed multiple of their respective averages. Then \(X_N\) has polynomial height \(O(p^8)\) and
+\[
+              T_8(X_N)\ll n^{4+o(1)},\qquad
+              |6 f(X_N)|\gg n^{6-o(1)}.
+\]
+The latter is Cauchy on the actual six-fold score multiplicities using \(T_{12}(X_N)\ll n^{6+o(1)}\). In contrast \(|6 f(X_N)\bmod p^3|\le6p^2\), while the averaged sampled eighth moment at the \(p^3\) grid is \(\gg n^6\) just from the primitive near-unit numerators. The actual mixed \(H(\xi)\) at any real lag is at most the true \(T_8\) by Cauchy. Thus even strong actual primitive-grid peaks, an exact small modular host, and genuine raw lift injectivity are not a substitute for true low folds or true mixed excess. The unshifted construction has critical height \(p^2\) but we make **no** true \(T_8\) claim for it; the separating translation deliberately uses the larger polynomial height.
+
+[Finite checks](https://github.com/Su-long-ai/math/actions/runs/49032493381/job/150819542461) on \(\texttt{58b9b4c6}\) retained 102 to 164 roots at \(p=307\) in three fixed cubic examples, with seven nonzero primitive near-unit points in each; the \(p=101\) tests retained 56 and 77 roots. The translated eight-root fixture separately recomputed the actual \(T_8=66424\), \(T_{12}=70283424\), and true six-fold count 1716 at integer translation \(307^3\). This is not a counterexample to the main scalar bound or to an argument using the true low-fold hypothesis.
