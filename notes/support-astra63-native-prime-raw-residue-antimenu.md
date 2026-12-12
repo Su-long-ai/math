@@ -44,7 +44,7 @@ At critical height and at an original prime \(p\asymp n\), if \(T\ge n^{5+\delta
 \]
 In particular the share is power-small for \(J\le n^{\min(1,\delta+1/10)-\epsilon}\) with fixed slack. It also prices any positive subroster by the same absolute bound; if its mass is \(T n^{-o(1)}\), the relative saving persists. This is stronger than just pricing a menu of *exact integer raw sums*, because one modular residue can include many genuine integer lifts.
 
-For the [same-native two-secant decoder](https://github.com/Su-long-ai/math/blob/9f58291f/checkpoints/original-two-true-secant-readings-fifth-scale-decoder.md), on its already validated gate after fixing the source and the two genuine labels there are at most 36 target **residue** quadruples. Any early menu of \(J\) such ordered label pairs therefore predicts at most \(36J\) target raw residues in (3). This implication requires neither uniqueness of lifting to integers nor that the two labels differ numerically; it applies only on the branch where the decoder’s stated hypotheses hold. In particular no \(n^{o(1)}\)-sized early menu of paired labels can account for a subpower share of the complete original \(n^{5+\delta}\) stock on almost any native prime at this scale. It does not show that the hypothetical excess *would have to admit* such a menu, and does not cover a marked stock whose mass is already power-small relative to \(T\). No use is made of independently resampled secants. In the native single-binary-match construction a fixed prime often supplies only \(W_*\asymp T/p\) accepted records. Bound (3) on the complete stock is not a power-saving relative to such a \(W_*\); retaining that old prime’s extra binary-score match in the large-sieve variance is a distinct missing estimate.
+For the [same-native two-secant decoder](https://github.com/Su-long-ai/math/blob/9f58291f/checkpoints/original-two-true-secant-readings-fifth-scale-decoder.md), on its already validated gate after fixing the source and the two genuine labels there are at most 36 target **residue** quadruples. Any early menu of \(J\) such ordered label pairs therefore predicts at most \(36J\) target raw residues in (3). This implication requires neither uniqueness of lifting to integers nor that the two labels differ numerically; it applies only on the branch where the decoder’s stated hypotheses hold. In particular no \(n^{o(1)}\)-sized early menu of paired labels can account for a subpower share of the complete original \(n^{5+\delta}\) stock on almost any native prime at this scale. It does not show that the hypothetical excess *would have to admit* such a menu, and does not cover a marked stock whose mass is already power-small relative to \(T\). No use is made of independently resampled secants. In the native single-binary-match construction a fixed prime often supplies only \(W_*\asymp T/p\) accepted records. Bound (3) on the complete stock is not a power-saving relative to such a \(W_*\); the matched strengthening in §4 below handles this extra conditioning only for some of the near-sixth range.
 
 For fixed integer coefficients \(\lambda_1,\ldots,\lambda_4\) the same conclusion holds for the target label \(s=\sum_i \lambda_i y_i\), with \(J_2\) in (2) replaced by
 \[
@@ -67,3 +67,66 @@ For completeness (5) with the same typical-prime error and \(T_{\rm proper}\) in
 The same mixed-shore proof applies to pre-prime fixed shore filters or signed/complex product weights of modulus at most one, using their actual joint raw-score fibre energies on the two shores in the Cauchy bound. If a different prior prime was used to fix the two shore filters, the method may choose a new prime afterwards; it does not justify adapting those filters separately at every prime of the large-sieve sum.
 
 [Finite regression](../experiments/astra63_conservative_native_scatter.py) exercises the exact residue variance, truly proper raw-difference histogram, arbitrary owner-adaptive residue menus and zero/nonzero coefficients in the weighted direction. It checks algebraic identities and the bounds on the genuine finite stock, not the asymptotic large sieve.
+
+## 4. Keep the old binary-score match itself, at near-sixth mass
+
+For a fixed partition of the four slots into two two-root blocks, group the same physical shores further by \(v=f(x_1)+f(x_2)\bmod p\). Let \(A_{c,v}(s)\) and \(q_{c,v}\) be the resulting integer ledger and its mass, and set
+\[
+ W_p=\sum_{c,v}q_{c,v}^2,\qquad
+ V_p^{\rm match}
+   =\sum_{c,v,r}(A_{c,v}(r\bmod p)-q_{c,v}/p)^2.
+\]
+Thus \(W_p\) counts the genuine original score octets on this **same** prime's binary-score match, and includes any signs arising by simultaneous sign changes of the corresponding raw and score coordinates. The old prime is not replaced by a second prime.
+
+A pointwise inequality in the raw dual variable \(\alpha\) resolves the covariance with the prime-dependent block group. With \(F(\theta,\alpha)=\sum_x e(\theta f(x)+\alpha x)\), double orthogonality in the actual score \(c\) and in \(v\) gives exactly
+\[
+ \begin{split}
+  \sum_{c,v}|\widehat A_{c,v}(\alpha)|^2
+     &=\frac{1}{p}\sum_{b\bmod p}\int_{\mathbb T}
+             |F(\theta,\alpha)|^4|F(\theta+b/p,\alpha)|^4\,d\theta\\
+     &\le\int_{\mathbb T}|F(\theta,\alpha)|^8\,d\theta
+      =\sum_c|\widehat A_c(\alpha)|^2 .
+ \end{split}
+\]
+The inequality is Cauchy in the continuous \(\theta\) with the **same** raw angle \(\alpha\) on both factors. Apply it at every nonzero \(\alpha=a/p\) and use (1)–(2). This proves
+\[
+                              V_p^{\rm match}\le V_p.                    \tag{6}
+\]
+For a fixed four-slot integer direction \(\lambda\), the same argument uses four-factor Hölder instead of the displayed Cauchy. Nonzero \(\lambda_i\bmod p\) permute the nonzero \(a\)'s, so the bound is \(V_p^{k/4}T^{1-k/4}\) with \(k\) nonzero coefficients; finite fixed coefficients allow excluding their prime divisors.
+
+On positive roots (or with each binary block's exact central level already excluded) \(T/p\le W_p\le n^{o(1)}T/p\) for almost all \(p\asymp n\) when \(T\ge n^{5-o(1)}\). The lower bound is Cauchy on the \(p\) bins at each \(c\). For the upper bound, a nonzero true binary block difference has only \(O_f(1)\) prime divisors in a balanced window at polynomial height. At zero block difference both binary true scores agree exactly, giving at most \(n^{4+o(1)}\) original records by two applications of the usual binary cubic divisor estimate (positive roots pay even the exact central level). Apply Markov to the resulting prime sum. The \(n^{5+o(1)}\) repeated-root stock on the positive side, charged by the same nonzero divisors or by the \(n^{4+o(1)}\) zero block difference stock, is \(n^{4+o(1)}\) for almost every prime. Thus in the positive-excess range proper and all matched stocks have the same exponent. More generally only the separate lower and upper bounds assumed/proved for a chosen old matched stock should be used.
+
+Apply (3) on \(c,v\) instead of \(c\). In particular on the same typical \(p\asymp n\), if \(M=n^{2+o(1)}\) and \(T\ge n^{5+\delta-o(1)}\) for fixed \(\delta>9/10\), an owner-adaptive menu of \(J\) raw target residues catches at most the following fraction of \(W_p\):
+\[
+                   J/p+\sqrt J\,n^{-(\delta-9/10)/2+o(1)} .               \tag{7}
+\]
+This applies to the two native secants on the existing geometric gate, with \(36J\) raw residues accounting for \(J\) label pairs. It is valid relative to a gate stock of size at least \(W_p n^{-o(1)}\), as is understood whenever a comparable witnessed physical signal has been supplied. There is no need for unique integer lifts. It **does not** retain a power saving relative to \(W_p\) for \(\delta\le9/10\), and at \(\delta\) close to one the \(J\)-range is still only \(J<n^{1/10}\) with appropriate slack. Beyond this statement, one needs a genuinely stronger estimate of the old matched variance, not a new choice of unrelated moduli.
+
+## 5. The same-prime projector at arbitrary excess, with a freely chosen direction
+
+This is a separate exact finite-field variance identity, not an improvement of (6) for the *fixed* total raw sum direction. Work at the same old \(p\), on an alphabet with raw residue cap \(B\) and on symmetric same-\((c,v)\) rows where **both** binary score residues above the fixed cubic offsets are noncentral. Thus the old \(p\) still makes the same two true binary scores match separately modulo \(p\). These are ordinary conditions of the [native geometry gate](https://github.com/Su-long-ai/math/blob/9f58291f/checkpoints/original-two-true-secant-readings-fifth-scale-decoder.md); for this paragraph no secant reading itself is required. Our claims are relative to this supplied old stock, or an arbitrary comparable subroster, not a promise that the stock has any given minimum size.
+
+For a genuine target shore let \(r=(r_1,r_2)\in\mathbb F_p^2\) be the two **separate** binary raw sums. Fixing \(c,v,r\) fixes each pair's binary score and binary raw sum in the field. After the fixed integral affine depression, the binary cubic has sum
+\[
+                 s\big((s^2+3u^2)/4+\kappa\big)
+\]
+where \(s\) is the sum of the two transformed roots and \(u\) is their difference. For \(p\nmid6a\) the noncentral condition forces \(s\ne0\) and enables recovery of \(u^2\), hence at most two ordered residue pairs per block. In particular the physical number of target shores at every \((c,v,r)\) is at most \(4B^4\). Alternatively choose the first binary pair in at most \(2B^2\) ways, then the second pair has a fixed **true** binary sum of scores, necessarily noncentral over the integers because its residue is noncentral. The binary divisor estimate bounds its completions by \(O(M^\epsilon)\), improving the cap to \(M^{o(1)}B^2\) even with signed raw inputs. Let \(a_{c,v}(r)\) be this finite histogram, \(W=\sum_{c,v}q_{c,v}^2\) the old true matched mass, and put
+\[
+             E_\square=\sum_{c,v,r}a_{c,v}(r)^2\le 4n^4 B^4.               \tag{8}
+\]
+For each \(\lambda\in\mathbb F_p^2\), project the two sums by \(r\mapsto\lambda\cdot r\). Let \(V_\lambda\) be the raw residue variance from (1) on these projected \((c,v)\) histograms. Exactly,
+\[
+                   \mathbb E_{\lambda\in\mathbb F_p^2}V_\lambda
+                                      =(1-1/p)E_\square.                 \tag{9}
+\]
+In fact the collision weight minus \(1/p\) is \(1-1/p\) at equal vectors and averages to zero at every nonzero difference vector, because one out of \(p\) linear forms kills it. The zero direction occurs in this average with weight \(p^{-2}\) and does not affect the existence or density-one conclusion.
+
+If \(W\ge n^{4+\delta-o(1)}\), \(B=n^{o(1)}\), for a fixed \(\delta>0\), then for all but a vanishing fraction of directions \(\lambda\) at this same **fixed old prime**, \(V_\lambda\le n^{4+o(1)}\). Choose such a direction before observing the actual sources and targets. For any menu of \(J\) projected residues observed after all four actual source roots, the captured share is at most
+\[
+                      J/p+\sqrt J\,n^{-\delta/2+o(1)}.                   \tag{10}
+\]
+In particular \(J<n^\delta\) with a fixed power of slack is genuinely paid relative to this old stock. It also applies to two native secant labels once their validated gate delivers at most 36 target residue quadruples for each pair of label values. The existing two-parameter decoder may give a stronger numeric charge when it applies. The useful distinction here is that (10) prices a **single** selected raw linear projection's early menu and does not require either secant label or a unique integer lift.
+
+One can pick this direction from a prescribed bag of slopes rather than from the entire field: let \(\lambda=(1,u)\) with \(u\) chosen from any \(L_0\) distinct fixed slopes. Each nonzero difference vector is killed by at most one such slope. Thus the mean variance is at most \(E_\square+W/L_0\), and a typical such slope has no larger than a subpower loss times this bound. This yields the analogous menu saving with \(\sqrt{J/L_0}\) added. Neither (9) nor the bag bound makes an arbitrary **preassigned** direction good, or allows choosing the direction separately for every actual source.
+
+The proper and matched finite tests keep their actual original equations: the matched check verifies the pointwise two-block budget, and the projection check verifies (9) on the exact histogram, including the zero-direction weight.
