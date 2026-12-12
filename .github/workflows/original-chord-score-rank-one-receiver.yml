@@ -1,0 +1,17 @@
+name: Chord score rank-one receiver
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-chord-score-rank-one-receiver.md'
+      - 'experiments/original_chord_score_ap_receiver.py'
+      - '.github/workflows/original-chord-score-rank-one-receiver.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_chord_score_ap_receiver.py
