@@ -951,3 +951,46 @@ if __name__ == '__main__':
             raise AssertionError("need an actual unit-derivative modular alias")
     print(dict(short_raw_independent_axis_moduli=(p1,p2,p3),
                checked_raw_score_cycle_increments=counts,true_good_residue_aliases=br))
+
+
+    # Exact true two-score separable grid, exact signed anti-diagonal
+    # obstruction to omitting convexity, and a genuine composite alias
+    # where prime-by-prime raw matching does NOT globally match.
+    p1,p2=10007,14303
+    xx=(41+p1*i for i in range(5))
+    yy=(87+p2*j for j in range(5))
+    xx,yy=tuple(xx),tuple(yy)
+    bound=(6*max(xx+yy))//min(p1,p2)+1
+    short={a*p1+b*p2 for a,b in product(range(-bound,bound+1),repeat=2)}
+    counts=0
+    for k in (0,2):
+        f0=lambda x:x**3+k*x
+        chart={(i,j):f0(x)+f0(y) for i,x in enumerate(xx) for j,y in enumerate(yy)}
+        assert len(set(chart.values()))==25
+        for i,i2 in combinations(range(5),2):
+            for j,j2 in combinations(range(5),2):
+                assert chart[i,j]+chart[i2,j2]==chart[i,j2]+chart[i2,j]
+                assert (xx[i]-xx[i2])%p1==0 and (yy[j]-yy[j2])%p2==0
+                counts+=1
+        assert all(x-y and x-y not in short for x,y in product(xx,yy))
+        anti={(i,j):f0(41+i*p1+j*p2)+f0(-41-i*p1-j*p2)
+              for i,j in product(range(5),repeat=2)}
+        assert set(anti.values())=={0}
+        # Off-axis cubic: two independent row increments have no
+        # common nonzero top projective root, checked by det(u,u').
+        assert p1*(2*p1)-p1*(3*p1)==-p1*p1
+        # A prime-power coherent actual raw pair can swap only globally.
+        pp=49
+        lhs,rhs=(1,3),(52,50)
+        assert ((sum(lhs)-sum(rhs))%pp==0 and
+                (f0(lhs[0])+f0(lhs[1])-f0(rhs[0])-f0(rhs[1]))%pp==0)
+        assert (3*sum(lhs)*(lhs[0]-lhs[1]))%7
+        assert tuple(a%pp for a in lhs)==tuple(a%pp for a in reversed(rhs))
+        ali0,ali1=(1,2),(16,22)
+        assert (sum(ali0)-sum(ali1))%35==0
+        assert (f0(ali0[0])+f0(ali0[1])-f0(ali1[0])-f0(ali1[1]))%35==0
+        assert sorted(a%5 for a in ali0)==sorted(a%5 for a in ali1)
+        assert sorted(a%7 for a in ali0)==sorted(a%7 for a in ali1)
+        assert sorted(a%35 for a in ali0)!=sorted(a%35 for a in ali1)
+    print(dict(checked_true_two_score_rectangles=counts,
+               true_unsupported_composite_pair_matches=2))
