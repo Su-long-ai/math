@@ -10,4 +10,6 @@
 
 **PROVED (natural full proper signed ledger at the same isolated unit).** A strictly \(n=p\) endpoint can have every root individually coherent at \(1/p^3\), yet no shallow or shifted lower-depth neighbors; it supports \(T_8/p\) genuinely proper exact marked mass, positive on the *entire* marked ledger. The large cell is still a negligible planted subset; geometric transverse gates were not claimed on a constant fraction of the full ledger at this strict scale.
 
+**PROVED (natural true geometric signed ledger at strict \(p=n\)).** A single residue-sampled, primitive, fully coherent fifth-scale host keeps both the negligible locally anomalous cell and natural-scale \(T_8/p\) genuine transverse marks passing both exits and adjacent secants at the same \(p=n,d=1/p^3\). No full-stock anomalous entropy or fixed-power excess follows.
+
 **OPEN.** Neither a fixed-excess contradiction nor a super-natural lower on positive eighth-moment mass follows. Next: find rare real one-source one-prime fibres whose entropy exceeds the constant-density-grid heuristic, or an upper that bars those heavy fibres for fixed \(f\) and arbitrary input.

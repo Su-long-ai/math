@@ -5,6 +5,7 @@
 #include <cmath>
 #include <iostream>
 #include <numeric>
+#include <random>
 #include <map>
 #include <set>
 #include <tuple>
@@ -269,6 +270,7 @@ int main(){
     for(size_t i=1;i<v.size();++i)
         assert(v[i].c!=v[i-1].c||v[i].z!=v[i-1].z);
     std::vector<I> accepted(primes.size());
+    std::vector<std::array<I,8>> coherent_marks;
     I full=0, clones=0, rich=0, single_prime_multitarget=0, certificate_readings=0;
     std::vector<std::tuple<int,Reading,Row,I>> witness;
     Row witness_source{};
@@ -312,6 +314,13 @@ int main(){
                            !actual_read(x,y2,p,r2)||!actual_read(x,y3,p,r3))continue;
                         if(mod(r0.first*r1.second-r1.first*r0.second,p)==0)continue;
                         full++;accepted[l]++;certificate_readings+=4;
+                        if(p==23){
+                            std::array<I,8> raw{x[0],x[1],-x[2],-x[3],y[0],y[1],-y[2],-y[3]};
+                            std::set<I> rr;
+                            bool coherent=true;
+                            for(I v:raw){I a=mod(cube(v),cube(p));if(5*std::min(a,cube(p)-a)>=cube(p))coherent=false;rr.insert(mod(v,p));}
+                            if(coherent&&rr.size()==8)coherent_marks.push_back(raw);
+                        }
                         admitted[u]++;
                         per[u-i].emplace_back(p,Reading{r0,r1},y,v[u].c);
                     }
@@ -417,4 +426,39 @@ int main(){
     std::cout<<"\n";
     check_deep_plant(transplanted_source,transplanted,transplanted_p,k);
     check_coherent_lifts();
+    {
+        constexpr I p=23;
+        std::vector<std::vector<I>> options(p);
+        for(I x=1;x<=H;++x){
+            I a=mod(cube(x),cube(p));
+            if(5*std::min(a,cube(p)-a)<cube(p))options[mod(x,p)].push_back(x);
+        }
+        long double expect=0;
+        for(const auto& raw:coherent_marks){
+            long double prob=1;
+            for(I x:raw)prob/=options[mod(x,p)].size();
+            expect+=prob;
+        }
+        std::mt19937 rng(37);
+        constexpr int repeats=4096;
+        I count=0,best=0;
+        for(int j=0;j<repeats;++j){
+            std::vector<I> A(p);
+            for(I r=0;r<p;++r)if(!options[r].empty()){
+                std::uniform_int_distribution<size_t> pick(0,options[r].size()-1);
+                A[r]=options[r][pick(rng)];
+            }
+            I retained=0;
+            for(const auto& raw:coherent_marks){
+                bool hit=true;
+                for(I x:raw)if(A[mod(x,p)]!=x)hit=false;
+                retained+=hit;
+            }
+            count+=retained;best=std::max(best,retained);
+        }
+        std::cout<<"same-prime coherent bulk residue sampling p=23 exact eligible true marks "
+                 <<coherent_marks.size()<<" analytically exact expected count "<<expect
+                 <<" repeat sample mean "<<static_cast<long double>(count)/repeats<<" best "<<best<<"\n";
+        if(expect>=1)assert(count>0);
+    }
 }
