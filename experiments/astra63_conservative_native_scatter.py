@@ -272,3 +272,75 @@ def check_deep_polynomials(P,Y,p):
     return roots
 
 print("same-prime square phase, pure raw polynomial conservation:",check_deep_polynomials(*genuine,47))
+
+
+# Shared arithmetic lattice: all genuine rows use the same N^4, while
+# the exact full cube equality and real-score lag on the lattice are preserved.
+def check_shared_integer_lattice(P,Y,p):
+    A,_,C=coeff(P,Y,0)
+    K=A-C
+    Q=A*A-A*C+C*C
+    assert A*K*Q%p
+    q=p*p
+    N=1+p**13
+    r=F(C,A)
+    D=tuple(y-x for x,y in zip(P,Y))
+    output=[]
+    for j in (0,1,p-1,p,p+1,q-1):
+        S=N*N+(A+C)*j*N+Q*j*j
+        XX=tuple(S*S*x-S*K*j*N*w for x,w in zip(P,D))
+        YY=tuple(S*S*y-S*j*(C*N+Q*j)*w for y,w in zip(Y,D))
+        assert score(XX,0)==score(YY,0)
+        if j==0:
+            assert XX==tuple(N**4*x for x in P)
+            assert YY==tuple(N**4*y for y in Y)
+        assert all( abs(x-F(u,N**4))<F(1,p**2)
+                    for (x,u) in zip(P+Y,XX+YY))
+        for cut in ((0,1),(0,2),(0,3)):
+            P0=tuple(P[i] for i in cut)
+            Y0=tuple(Y[i] for i in cut)
+            A0,B0,_=coeff(P0,Y0,0)
+            k=A0*(1+r)+3*B0
+            old=score(Y0,0)-score(P0,0)
+            actual=score(tuple(YY[i] for i in cut),0)-score(tuple(XX[i] for i in cut),0)
+            d=F(S,N*N)
+            z=F(j,N)
+            expect=d**4*(1+(2*A-C)*z)*(old*d-k*(A+Q*z)*z)
+            assert actual==N**12*expect and actual%q==mod(expect,q)
+            D0=1+(A+C)*j+Q*j*j
+            assert actual%q==D0**4*(1+(2*A-C)*j)*(old*D0-mod(k,q)*(A+Q*j)*j)%q
+            output.append(actual%q)
+    return len(output)
+
+for p in (31,47):
+    rows=collect(p,0)+([genuine] if p==47 else [])
+    assert rows
+    print("common N^4 actual integer octets and real Fourier lag:",p,len(rows),
+          sum(check_shared_integer_lattice(P,Y,p) for P,Y in rows))
+
+
+def distinct_integer_scale_shapes(p):
+    book=defaultdict(set)
+    ds=set()
+    for A,C in product(range(1,p),repeat=2):
+        if A==C:
+            continue
+        s=A+C
+        Q=A*A-A*C+C*C
+        if not Q%p:
+            continue
+        ds.add((s%p,Q%p))
+        for a,b in ((1,0),(0,1),(1,1),(3,5)):
+            data=[]
+            for j in range(1,12):
+                v=(1+s*j+Q*j*j)%p
+                x=(v**4*(1+(2*A-C)*j)*(a*v+b*(A+Q*j)*j)-a)%p
+                data.append(x)
+            assert any(data)
+            book[tuple(data)].add(C*pow(A,-1,p)%p)
+    top=max(map(len,book.values()))
+    assert top<=90
+    return len(ds),len(book),top
+
+print("uniform integer scale modular shape histograms:",
+      distinct_integer_scale_shapes(31),distinct_integer_scale_shapes(47))
