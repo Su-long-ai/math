@@ -141,3 +141,80 @@ An actual subpower menu of integer errors is allowed by treating
 each \(P+e\) as a separate chart; for a fixed cubic \(P\) at most
 one constant shift can be affine-composed with \(f\), since its
 cubic and quadratic coefficients determine that real affine map.
+
+## 4. Fixed-degree implicit charts, including all irreducible conics
+
+The same fifth-scale payment holds if the supplied chart is
+\(C(t,f(x))=0\) for a fixed-total-degree polynomial
+\(C\in\mathbb Q[T,S]\), \(|t|\le M\), and the true hit lies on
+**any component other than an uncharged affine line** of
+\(C(T,f(Z))=0\). A chart is only used at \(t\) where
+\(C(t,S)\) is not the zero polynomial; equivalently one may first
+remove the content depending on \(T\). The composition then has
+no pure-\(T\) factor since \(f\) is nonconstant. The uncharged lines
+are precisely \(Z=(a/d)T+\beta\), \(a/d\) reduced nonzero and
+\(\max(|a|,d)<\sqrt M\). A horizontal line contributes one raw root.
+Anything on a charged component is paid even if its chart also
+has uncharged components.
+
+Factor over \(\mathbb Q\). A component irreducible over
+\(\mathbb Q\) but not absolutely irreducible has only boundedly
+many rational points by the same conjugate-intersection argument.
+For absolutely irreducible degree at least three, use
+Bombieri--Pila as in §1; for lines, use the actual short index
+bound in §2. Thus we only need handle absolutely irreducible
+conics. Their coefficients can be taken as primitive integers
+of polynomial height whenever there are at least five true
+integral points: five distinct points determine the conic,
+since a different conic through them would contradict Bézout;
+the coefficient heights then follow from bounded-size minors.
+
+After an invertible bounded integral linear change of coordinates
+if needed write the conic as
+\[
+ A x^2+Bxt+Ct^2+Dx+Et+F=0,\quad A\ne0,\qquad \Delta=B^2-4AC.
+\]
+The new box is still of size \(O(M)\). Put
+\(\xi=2Ax+Bt+D,\ \eta=2BD-4AE,\ K_0=D^2-4AF\);
+then \(\xi^2=\Delta t^2+\eta t+K_0\).
+When \(\Delta\ne0\), use the injective affine change
+\[
+ U=2\Delta t+\eta,\qquad V=2\xi,\qquad
+ U^2-\Delta V^2=K=\eta^2-4\Delta K_0.
+\]
+Absolute irreducibility implies \(K\ne0\), because a zero norm
+factors into two lines over the algebraic closure. The coordinates
+and \(K,\Delta\) all have polynomial height. If \(\Delta\) is a
+square, the split product is bounded by the divisor estimate.
+Otherwise write \(\Delta=b^2 d\) with \(d\) squarefree and view
+\(U+bV\sqrt d\) in the maximal order of \(\mathbb Q(\sqrt d)\).
+There are at most \(\tau(|K|)^2\) ideals of norm \(|K|\), by prime
+ideal factorization and quadratic degree. Generators of one ideal
+differ by a unit. In imaginary degree two there are at most six units.
+In real degree two the two embeddings of each generator are bounded
+above by a fixed power of \(M\) and below by the reciprocal,
+since their product has magnitude \(|K|\ge1\).
+The logs of their absolute first embeddings are either equal
+(up to at most two signs) or separated by \(\log((1+\sqrt5)/2)\):
+a real quadratic unit of absolute embedding \(u>1\) has
+\(u+u^{-1}\) or \(u-u^{-1}\) a nonzero integer, giving the bound.
+Thus only \(O(\log M)\) generators per ideal enter the box,
+uniformly in the discriminant. This gives \(O_\epsilon(M^\epsilon)\)
+integral points on every such conic.
+
+For \(\Delta=0\), irreducibility requires \(\eta\ne0\).
+The coordinate \(t=(\xi^2-K_0)/\eta\), and then \(x\), are rational
+polynomials in the integer \(\xi\). Returning to the original
+coordinates gives two nonconstant rational polynomials of degrees
+at most two, at least one quadratic. If the original raw \(x\)
+is quadratic, apply §2 with parameter \(\xi\); the proof of §2
+only uses the bound on the output and the polynomial coefficient
+height, not a bound \(|\xi|\le M\). If the original raw \(x\) is linear,
+invert it: the original \(t\) is now a rational quadratic in the
+integer \(x\). Apply the same Gaussian-congruence and real-root-ball
+test of §2 to \(|t|\le M\) to obtain actual raw arithmetic rows with
+at most \(O(\sqrt M)\) numerical indices each. In either case §3
+finishes the fifth-scale payment. This proof covers real definite,
+indefinite, parabolic and rotated coordinate cases with moving
+coefficients. It still does not supply the underlying charts for
+arbitrary sparse roots.

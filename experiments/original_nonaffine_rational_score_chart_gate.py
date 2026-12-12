@@ -109,8 +109,43 @@ def mixed_steps():
     return tested
 
 
+def conic_steps():
+    cases = hits = 0
+    # Definite, nonsquare indefinite, split indefinite, parabolic;
+    # last fixture is in swapped coordinates for T=X².
+    fixtures = (
+        (1, 0, 1, 0, 0, -5), (1, 0, -2, 0, 0, -1),
+        (1, 0, -1, 0, 0, -15), (1, 2, 1, 0, -1, 0),
+        (1, 0, 0, 0, -1, 0), (-1, 0, 0, 0, 1, 0),
+        (7, -9, 13, -21, 7, -1),
+    )
+    from fractions import Fraction
+    for a,b,c,d,e,f in fixtures:
+        delta = b*b - 4*a*c
+        eta = 2*b*d - 4*a*e
+        k0 = d*d - 4*a*f
+        for x,t in product(range(-30, 31), repeat=2):
+            v = a*x*x+b*x*t+c*t*t+d*x+e*t+f
+            xi = 2*a*x+b*t+d
+            assert xi*xi-delta*t*t-eta*t-k0 == 4*a*v
+            if delta:
+                uu, vv = 2*delta*t + eta, 2*xi
+                kk = eta*eta - 4*delta*k0
+                assert kk
+                assert uu*uu-delta*vv*vv-kk == -16*a*delta*v
+            elif not v:
+                assert eta
+                assert Fraction(xi*xi-k0, eta) == t
+                assert Fraction(xi-b*t-d, 2*a) == x
+            cases += 1
+            hits += v == 0
+    return cases, hits
+
+
 if __name__ == "__main__":
     g, r = gauss_rows()
+    c, h = conic_steps()
+    print(f"{c} exact conic identities, {h} actual integer points")
     print(f"{g} valuation cases, {r} integral quadratic rows; "
           f"{rational_denominators()} exact resultant checks; "
           f"{mixed_steps()} valid mixed-difference tuples")
