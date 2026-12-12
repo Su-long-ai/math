@@ -1,4 +1,12 @@
-# A fixed rational contour in true paired sums pays the fifth scale
+# True paired-sum curves as a source-adaptive fifth-scale receiver
+
+**Strongest statement (§6).** After seeing each actual source four-word,
+it suffices to supply \(L\) bounded-degree curves in the two true target
+paired sums. The resulting captured count is \(O(M^\epsilon(1+L)n^5)\)
+at **all** heights, not merely at \(M\asymp n^2\). This asserted
+supply is still absent for the general problem. The preceding fixed
+contour and line approaches are retained below for their independent
+pencil and real-geometric forms.
 
 **Proved conditional receiver.** Let \(f\) be a fixed integral
 cubic, \(X\subset[-M,M]\cap\mathbb Z\), \(n=|X|\). On each ordered
@@ -271,3 +279,97 @@ paid by \(O(M^\epsilon n)\) targets, uniformly in its slope.
 This gives (3). Neither a source-only such curve nor a
 fixed conserved contour is supplied by the original score
 equation alone.
+
+## 6. A resultant removes the height restriction for every adaptive curve
+
+In the setting of §5 the answer improves to
+\[
+                        O_{f,D_*,\epsilon}\bigl(M^\epsilon(1+L)n^5\bigr).
+\]
+There is no \(n\)-versus-\(M\) hypothesis. No determinant-method
+point count, restriction theorem, or supplied line factorization is
+needed. Again remove the total score \(z=4f(\xi)\) globally using
+the fixed four-score cap. Separately pay degenerate central target
+dyads: with one central dyad and this total score excluded its
+complement is noncentral, so costs \(O(M^\epsilon n)\) per source.
+
+First replace a supplied curve by a polynomial of the same degree
+bound with **integer coefficients of polynomial height**, retaining
+all of its actual paired-sum points in the box. Take the rectangular
+evaluation matrix of monomials \(U^iV^j\) of degree \(\le D_*\) at
+these integer pairs. By the supplied relation it has deficient rank.
+Pick a maximal independent row set, solve the homogeneous
+system by minors (or an unused zero column), and clear denominators.
+The row entries are polynomially bounded, there are a bounded
+number of columns, and the new nonzero polynomial vanishes on
+all the same points, possibly more.
+
+Any factor in one variable which passes through one of the true
+integer pairs can be replaced here by its numerical axis
+\(U=u_0\) or \(V=v_0\), and paid by §5. Strip these factors, plus
+\(V-v_c\) if it is present with \(v_c=2\xi\) nonintegral, by
+synthetic division and clearing the fixed denominator. The
+coefficient height stays polynomial. The remaining polynomial
+\(C_*(U,V)\), if it is nonconstant, has no identically zero
+horizontal or vertical specialization at an integer hit, and
+\[
+                 C_0(U)=(3a)^{D_*} C_*(U,v_c)\in\mathbb Z[U]
+\]
+is nonzero.
+
+Fix the actual first target root \(x\in X\), and put
+\[
+ G_x(U)=4(3a)^3\{z-f(x)-f(U-x)-2f(\xi)\}\in\mathbb Z[U].
+\]
+For an actual surviving pair of paired sums \(u,v\), apply
+remainder modulo \(D_v=3av+2b\ne0\) to the original equations.
+The chart \(C_*(u,v)=0\) implies \(D_v\mid C_0(u)\).
+The true target score equation makes
+\(4[z-f(x)-f(u-x)-2f(v/2)]\) a multiple of \(D_v\)
+(the second dyad difference squared), so it also implies
+\(D_v\mid G_x(u)\). These are divisibilities of genuine
+integers: in each polynomial evaluation use
+\((3a)v\equiv-2b\pmod{D_v}\), then clear the indicated bounded
+power of \(3a\).
+
+When \(C_0\) is a nonzero constant it already bounds the choices
+of \(v\) by the divisor estimate. Otherwise, if
+\(R_x=\operatorname{Res}(C_0,G_x)\ne0\), the integral resultant
+identity gives \(D_v\mid R_x\); all degrees are bounded and
+\(R_x\) has polynomial height. Hence there are \(O(M^\epsilon)\)
+possible \(v\), then \(O_{D_*}(1)\) possible \(u\) from
+\(C_*(U,v)=0\), and at most two choices for the last pair via the
+same square equation.
+
+If \(R_x=0\), some complex root \(\tau\) of \(C_0\) obeys
+\[
+                    f(x)+f(\tau-x)=z-2f(\xi).
+\]
+Unless \(\tau=2\xi\) this is a genuine quadratic in \(x\),
+so yields at most two actual integers per \(\tau\).
+At \(\tau=2\xi\), it would require the removed score \(z=4f(\xi)\).
+Thus there are only \(O_{D_*}(1)\) exceptional \(x\)'s. For
+each choose its companion in at most \(n\) ways, giving its
+actual \(u\). Now there are only \(O_{D_*}(1)\) possible \(v\)
+by the absence of an axis component through a true point, and
+again at most two second dyad solutions. Altogether any one
+curve has \(O(M^\epsilon n)\) targets per source. This proves
+the upgraded bound and also upgrades (1) for every rational
+contour.
+
+The same divisor argument allows a weaker source-side
+certificate: a nonzero bounded-degree integer polynomial
+\(C_0(U)\) of polynomial height with
+\(3av+2b\mid C_0(u)\), instead of a true curve. For this
+version one must additionally bound the *actual* \(u\)-lifts
+per \(v\) by \(M^\epsilon\) in the nonexceptional case, e.g.
+if every root of \(C_0\) modulo each prime dividing
+\(|3av+2b|\) is simple and \(|3av+2b|\asymp M\):
+Hensel and CRT give at most \(D_*^{\omega(|3av+2b|)}\)
+residue classes and only \(O(1)\) lifts per class. For exceptional \(x\) one fixes \(u\) by
+its true first dyad; any \(u\) with \(C_0(u)\ne0\) gives
+divisor-many \(v\), and the \(O(1)\) roots \(C_0(u)=0\) give
+at most \(O(M^\epsilon n)\) by the binary score estimate after
+that dyad is fixed. Both variants still need genuine
+pre-target supply; a polynomial inferred from the same
+already examined target is not a certificate.

@@ -144,13 +144,94 @@ def adaptive_lines(H):
     return checked
 
 
+def resultant(P,Q):
+    while P and not P[-1]:
+        P = P[:-1]
+    while Q and not Q[-1]:
+        Q = Q[:-1]
+    if not P or not Q:
+        return 0
+    k,l = len(P)-1,len(Q)-1
+    if not k or not l:
+        return (P[0]**l if not k else Q[0]**k)
+    R=[]
+    for i in range(l):
+        R.append([0]*i+P[::-1]+[0]*(l-1-i))
+    for i in range(k):
+        R.append([0]*i+Q[::-1]+[0]*(k-1-i))
+    R=[[Fraction(x) for x in row] for row in R]
+    det=Fraction(1)
+    for j in range(k+l):
+        z=next((i for i in range(j,k+l) if R[i][j]),None)
+        if z is None:
+            return 0
+        if z!=j:
+            R[z],R[j]=R[j],R[z]
+            det=-det
+        d=R[j][j]
+        det*=d
+        for i in range(j+1,k+l):
+            m=R[i][j]/d
+            if m:
+                R[i]=[a-m*b for a,b in zip(R[i],R[j])]
+    assert det.denominator==1
+    return int(det)
+
+
+def adaptive_curves(H):
+    a,b,c,e=2,-3,5,4
+    f=lambda t:a*t**3+b*t*t+c*t+e
+    vc=Fraction(-2*b,3*a)
+    zc=4*f(vc/2)
+    checked=exceptions=0
+    # C(u,v)=q(u)+scale*v+mixed*u*v.
+    for q,scale,mixed in (((-12,1,1),-1,0), ((-5,0,1),-3,1),
+                          ((-24,-2,0,1),2,0), ((-2,1),1,0),
+                          ((1,0,2),-5,2)):
+        dd=max(len(q)-1,2)
+        low=list(q)
+        low[0]+=scale*vc
+        low[1]+=mixed*vc
+        low=[int((3*a)**dd*u) for u in low]
+        cache={}
+        for x,y,p,r in product(H,repeat=4):
+            u,v=x+y,p+r
+            if horner(q,u)+scale*v+mixed*u*v or v==vc:
+                continue
+            z=f(x)+f(y)+f(p)+f(r)
+            if z==zc:
+                continue
+            key=(z,x)
+            if key not in cache:
+                raw=[int(z-f(x)-f(-x)-2*f(vc/2)),
+                     -(3*a*x*x-2*b*x+c),3*a*x-b,-a]
+                g=[4*(3*a)**3*j for j in raw]
+                cache[key]=(g,resultant(low,g))
+            g,r0=cache[key]
+            d=3*a*v+2*b
+            assert horner(low,u)%d==0
+            assert horner(g,u)%d==0
+            assert r0%d==0
+            checked+=1
+            exceptions+=not r0
+        zs={z for z,_ in cache}
+        assert all(sum(not R for (T,_),(g,R) in cache.items() if T==z)
+                   <=2*(len(low)-1) for z in zs)
+    return checked,exceptions
+
+
 if __name__ == "__main__":
     H = (-12,-7,-2,0,3,7,11,16)
     vertices = sum(pencil(H,O) for O in
                    ((Fraction(0),Fraction(0)),
                     (Fraction(1,2),Fraction(2,3)),
                     (Fraction(-83,31),Fraction(671,37))))
-    print(f"{adaptive_lines(H)} actual line divisibility checks; "
+    assert resultant([-2,1],[-4,0,1])==0
+    assert abs(resultant([-2,1],[-5,0,1]))==1
+    cu, ex = adaptive_curves(H)
+    assert cu>0
+    print(f"{cu} actual resultant-divisibility checks, {ex} exceptional actual words; "
+          f"{adaptive_lines(H)} actual line divisibility checks; "
           f"{level_lines()} exact rational level-line checks; "
           f"{vertices} weighted physical pair-sum cells, "
           f"{contrasts(H)} exact signed same-axis contrasts")
