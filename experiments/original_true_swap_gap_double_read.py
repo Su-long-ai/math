@@ -312,7 +312,7 @@ def check_same_shore_literal():
             _,_,_,lo,hi=row(Xrow)
             _,_,_,llo,hhi=row(Yrow)
             r=(hi-lo)%p
-            assert r and (r+hhi-llo)%p==0 or r==0
+            assert (r+hhi-llo)%p==0
             if r:
                 assert not any(k**3%p==p-1 and (k*s2-s4)%p==0 and (k*s1-s3)%p==0 for k in range(p))
                 menu.add(old)
