@@ -86,6 +86,55 @@ def run(q, kappa):
     print("nonzero lambda counts/zero-degree patterns/scale ratio", len(samples),sorted(zero_stats.items()),max_nonzero)
 
 
+    # Exact rank-one obstruction for independently source-scaled swaps.
+    perm=((0,1,2,3),(1,0,2,3),(0,1,3,2),(1,0,3,2))
+    def chars(x):
+        return ((x[0]+x[1])%q,(x[2]+x[3])%q,
+                (x[0]-x[1])%q,(x[2]-x[3])%q)
+    active=[x for x in X if all(chars(x)[2:]) and any(chars(x)[:2])]
+    def scr(x):
+        return tuple(i*pow(chars(x)[2],-1,q)%q for i in x)
+    def prop(x,y):
+        return all((x[i]*y[j]-x[j]*y[i])%q==0
+                   for i,j in I.combinations(range(len(x)),2))
+    bucket={}
+    forced=None
+    for x in active:
+        key=chars(scr(x))[3]
+        if key in bucket and scr(x)!=scr(bucket[key]):
+            forced=(x,bucket[key])
+            break
+        bucket[key]=x
+    assert forced and not prop(*forced)
+    sample=active[::max(1,len(active)//23)]+list(forced)
+    designs=[
+        lambda x,j: (j+1)*pow(chars(x)[2],-1,q)%q,
+        lambda x,j: 1+(j+j*x[(j+1)%4]+sum(x))%(q-1),
+    ]
+    rankone=0
+    for length in (3,4):
+        for b in designs:
+            for x,y in I.combinations(sample,2):
+                if prop(x,y):
+                    continue
+                columns=[tuple((b(x,j)*x[i]-b(y,j)*y[i])%q for i in perm[j])
+                         for j in range(length)]
+                assert all(any(col) for col in columns)
+                if not all(prop(columns[0],col) for col in columns[1:]):
+                    continue
+                rankone+=1
+                d=chars(columns[0])
+                nonzero=[i for i,v in enumerate((any(d[:2]),d[2],d[3])) if v]
+                assert len(nonzero)==1
+                j0=nonzero[0]
+                character=((1,1,1,1),(1,-1,1,-1),(1,1,-1,-1))[j0]
+                coeff=[b(x,j)*character[j]%q for j in range(length)]
+                for i in range(4):
+                    assert prop([col[i] for col in columns],coeff)
+    assert rankone>0
+    print("nontrivial all-orientation adaptive rank-one cases",rankone)
+
+
 if __name__ == "__main__":
     for q,k in ((5,0),(7,1),(11,0),(13,1)):
         run(q,k)

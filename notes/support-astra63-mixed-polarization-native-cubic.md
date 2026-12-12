@@ -434,3 +434,91 @@ Thus completed-target Cauchy again proves a squared mean
 specific to an involution and cannot be repeated verbatim
 for arbitrary source-dependent coefficients on three
 independent permutations.
+
+
+## All four binary-block orientations with separate source scales
+
+Let \(G=\langle(12),(34)\rangle\), acting by permutation matrices, and
+let \(J\subset G\) consist of three or four distinct orientations.
+Relabel targets to put the identity in \(J\). For arbitrary
+\(b_\sigma(P)\in\mathbb F_q^\times\) and arbitrary full-source linear
+terms \(A_{\mathbf u}(P)\), put
+\[
+ Z_{\mathbf u}(P)=\sum_{\sigma\in J}u_\sigma b_\sigma(P)\sigma P,\qquad
+ B_{\mathbf u}=\sum_{P,Q}\alpha(P)\beta(Q)
+  e_q\!\left(Z_{\mathbf u}(P)\cdot Q^{\odot 2}
+                      +A_{\mathbf u}(P)\cdot Q\right).
+\]
+Under the same smooth level and two-coordinate marginal assumptions
+as above,
+\[
+              \mathbb E_{\mathbf u}|B_{\mathbf u}|^2
+                      \ll q^{-1/2+2\eta}.                        \tag{10}
+\]
+The individual source scales are independent of the averaging
+variables \(\mathbf u\); the lower-linear coefficients need not
+be. Unlike a fixed-coefficient change of axes, (10) does not assume
+one common leading operator on all sources.
+
+Here are the extra details for the completely zero quadratic
+Gram term in (7). Decompose the source representation into
+\(E_0\oplus E_1\oplus E_2\), where \(E_0\) is the two-dimensional
+space constant on each block, and \(E_1,E_2\) are the two
+one-dimensional within-block antisymmetric spaces. Their
+characters on \(G\) are \(\chi_0=1,\chi_1,\chi_2\). We may
+remove sources with any zero projection to these spaces: for
+\(E_1,E_2\) this is a raw residue pair equality and for \(E_0\)
+it implies at least one raw residue pair opposite. The source
+mass removed is \(O(q^{-1+\eta})\). For each source and
+each \(i\) remove \(\mathbf u\) with
+\[
+                  \sum_{\sigma\in J}u_\sigma b_\sigma(P)
+                                               \chi_i(\sigma)=0 .
+\]
+The mean removed mass is \(O(q^{-1})\). This deletion is separate
+on the source side and costs an admissible mean squared error.
+
+For a retained source pair \(P,P'\), write
+\(D_\sigma=\sigma(b_\sigma(P)P-b_\sigma(P')P')\)
+and let \(r=\dim\operatorname{span}(D_\sigma:\sigma\in J)\).
+Pairs on a common ray have probability \(O(q^{-2+\eta})\)
+since the ray meets the smooth nonzero level at at most three
+points. Off these pairs all \(D_\sigma\) are nonzero.
+If \(r\ge2\), the full leading equality
+\(\sum_\sigma u_\sigma D_\sigma=0\) has probability at most
+\(q^{-2}\). If \(r=1\), letting \(D=D_{\mathrm{id}}\), every
+\(\sigma^{-1}D\) belongs to \(\mathrm{span}(P,P')\). The
+three vectors of character values \((1,\pm1,\pm1)\) at
+any three distinct binary-block swaps are independent in
+characteristic \(q>3\). Therefore if the three projections of
+\(D\) were all nonzero, their orbit would span three dimensions,
+a contradiction. For an \(i\) whose projection of \(D\) is zero,
+the nonzero projections of \(P,P'\) now imply
+\[
+                 b_\sigma(P')/b_\sigma(P)
+                      =b_{\mathrm{id}}(P')/b_{\mathrm{id}}(P)
+                     \qquad(\sigma\in J).
+\]
+Indeed the same projection of \(\sigma^{-1}D_\sigma\) is zero.
+Consequently \(D_\sigma=\big(b_\sigma(P)/b_{\mathrm{id}}(P)\big)
+\sigma D\). Its membership in the fixed line through \(D\)
+forces \(D\) to lie in just one of the three character spaces.
+Full equality would then force that space's effective
+coefficient at \(P\) to vanish, already removed. Hence the
+full leading coincidence probability is \(O(q^{-2+\eta})\).
+
+For two specified coordinates of \(Z_{\mathbf u}(P)-Z_{\mathbf u}(P')\),
+either some equation is nonzero in \(\mathbf u\) (probability
+\(O(q^{-1})\)), or both equations hold already in the identity
+column. The latter forces the two raw residue coordinates of
+\(P'\) to be proportional to those of \(P\), and so has
+probability \(O(q^{-1+\eta})\), including the fixed point
+\((0,0)\). This bounds the two- and three-zero Gaussian
+terms of (7). The full equality bound handles the four-zero
+term; zero or one zero coordinate needs no source saving.
+Thus the absolute completed-target Gram mean is \(O(q^{3/2+\eta})\).
+Multiplying by the target squared norm \(O(q^{-2+\eta})\)
+proves (10). This result is a frequency-mean bound on the
+separable true stock transfer, not a positive supply of a
+specific third reading.
+
