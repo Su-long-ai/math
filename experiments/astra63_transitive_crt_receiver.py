@@ -796,7 +796,7 @@ def main():
     translated=translated_primitive_grid(pure,307,raw)
     endpoints=[grid]+[primitive_grid_endpoints(f,p)[1] for f,p in [(pure,101),(other,101),(other,307),((2,3,-5,2),307)]]
     print(json.dumps({"crt":reports, "primitive_grid_endpoints":endpoints, "translated_primitive_grid":translated,
-                      "six_permutation_resultants":[six_permutation_resultant_screen(101,(1,2,4),b) for b in (0,2,-9,4)],
+                      "six_permutation_resultants":[six_permutation_resultant_screen(101,(1,2,4),b) for b in (0,2,-9,5)],
                       "three_slot_secant_jets":[reduced_three_slot_secant_jets(p,b)
                                                  for p,b in [(17,0),(17,2),(19,-9),(23,4)]],
                       "independent_prime_combs":[independent_prime_comb(pure,(11,17),4),
