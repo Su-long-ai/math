@@ -215,3 +215,60 @@ def cross_fibres(p,t,s,b):
     return used,highest
 
 print("two crossed-score joint fibre regression:",cross_fibres(19,2,3,2),cross_fibres(31,2,3,2))
+
+
+def polynomial_lag(r,k,l,j,q):
+    t=pow(1-r,-1,q)
+    d=(t*t-t+1)%q
+    h=(t-1+j)%q
+    D0=(1+h+h*h)%q
+    U=(r+(r-1)*h)%q
+    V=(D0+(h-1)*U)%q
+    return D0**4*V*(k*(h+1)*U+l*D0)*pow(d,-6,q)%q
+
+
+def check_deep_polynomials(P,Y,p):
+    q=p*p
+    b=0
+    A,B,C=coeff(P,Y,b)
+    r=F(C,A)
+    h0=r/(1-r)
+    d=1+h0+h0*h0
+    N=1+p**13
+    D=tuple(y-x for x,y in zip(P,Y))
+    for cut in ((0,1),(0,2)):
+        PP=tuple(P[i] for i in cut)
+        YY=tuple(Y[i] for i in cut)
+        A1,B1,C1=coeff(PP,YY,b)
+        K=A1*(1+r)+3*B1
+        old=score(YY,b)-score(PP,b)
+        for j in (0,1,p-1,p,p+1,q-1):
+            h=h0+F(j,N)
+            D0=1+h+h*h
+            u=(r+(r-1)*h)/D0
+            v=1+h*u
+            s=(D0/d)**2
+            PP0=tuple(s*(x+u*w) for x,w in zip(P,D))
+            YY0=tuple(s*(x+v*w) for x,w in zip(P,D))
+            assert score(PP0,b)==score(YY0,b)
+            lag=score(tuple(YY0[i] for i in cut),b)-score(tuple(PP0[i] for i in cut),b)
+            assert mod(lag,q)==polynomial_lag(mod(r,q),mod(K,q),old,j,q)
+    # Last-digit Taylor check on different real-rational phase labels. The old
+    # integer stock above tests normalization; here the functional stress-test
+    # scans coefficients explicitly at the same prime.
+    r1,r2=4,8
+    assert r1%p!=r2%p
+    roots=0
+    for j0 in range(p):
+        def lag(j):
+            return (polynomial_lag(r1,1,2,j,q)-polynomial_lag(r2,4,2,j,q))%q
+        z=lag(j0)
+        delta=(lag(j0+p)-z)%q
+        assert delta%p==0
+        roots+=delta==0
+        for u in range(p):
+            assert lag(j0+p*u)==(z+u*delta)%q
+    assert roots<=11
+    return roots
+
+print("same-prime square phase, pure raw polynomial conservation:",check_deep_polynomials(*genuine,47))
