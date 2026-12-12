@@ -82,3 +82,58 @@ A \(J\)-element owner menu multiplies this cost by \(J\): choose a best single l
 In particular the original real signed numerator after cutoff can retain every physical third point at its own labeled raw short prime, but those short primes and the actual parameter values are still late. Nothing here proves the unrestricted fifth scale or supplies its missing early parameter list.
 
 [Exact jet calibration](https://github.com/Su-long-ai/math/actions/runs/49034282012/job/150825306200) at source \(\texttt{d82275cf}\) computed 295,920 direct second-order coefficients on actual residue triples with pure and nonpure cubic rows, including 936 nonpure special cases of the double-pole branch. This is finite identity evidence, not the asymptotic count.
+
+
+## 4. At least one genuinely transverse alignment per target for every \(\delta>0\)
+
+There is a different local selection statement with **no \(\delta>1/3\) threshold**. It allows the order of the three unaligned target slots to be selected from six real permutations after the short label is known. On the original guarded signed stock, for **each** of the four target roots at least one of its two private incident raw short primes admits such an aligned genuine secant with finite, simple third intersection. The eight real roots and the signed real phase are unchanged; the geometrical orientation can depend on the edge. The conclusion does not supply a predictable parameter or a single common orientation for all edges.
+
+### A single-shore algebraic gate
+
+For three ordered source values \(S\) and three target values \(Y\) in an ordinary residue field, suppose \(F_3(S)=F_3(Y)=C\), and both triples have distinct entries. Write \(s=e_1(S), t=e_1(Y)\) and \(E_S=e_2(S), E_Y=e_2(Y)\). Define the two **oriented tangent readings** at each of the six permutations \(\pi\) of \(Y\) by
+\[
+ U_\pi=\sum_i(3S_i^2+b)(Y_{\pi(i)}-S_i),\qquad
+ V_\pi=\sum_i(3Y_{\pi(i)}^2+b)(S_i-Y_{\pi(i)}).
+\]
+Their difference \(U_\pi-V_\pi\) is the true leading secant coefficient, by the scalar level identity. Thus if all six secants fail, each \(U_\pi V_\pi(U_\pi-V_\pi)\) vanishes.
+
+Let \(\Delta(S)=\prod_{i<j}(S_j-S_i)\), and write \(R_j\) for the alternating permutation sum of \(U^jV-UV^j\), divided by \(\Delta(S)\Delta(Y)\). It is a polynomial in the symmetric coefficients of the two triples and \(b\), as follows either by alternation or the explicit expansion below. Then
+\[
+                  R_2=18\{t(3E_S+b)-s(3E_Y+b)\}.                       \tag{8}
+\]
+On \(s\ne0\) and \(R_2=0\), the entire target symmetric triple is a function of \(t\):
+\[
+ E_Y=\frac{(3E_S+b)t/s-b}{3},\qquad
+ e_3(Y)=\frac{C-t^3+3tE_Y-bt}{3}.                                    \tag{9}
+\]
+Substitute (9) into \(R_3,R_4\). These univariate polynomials have degrees at most \(4,6\), respectively, and are both divisible by \(t-s\): there the three symmetric coefficients agree, while the alternating expressions are antisymmetric under exchanging the triples. Form the resultant of the respective quotients \(R_3/(t-s),R_4/(t-s)\), clearing the powers of \(s\) and fixed constants. It gives a nonzero **source-only** algebraic gate \(\Pi_b(S)\) for every fixed \(b\).
+
+Here is an explicit certificate of nonvanishing, including enough to reproduce the coefficients. Write \(X_\pi=\sum_i S_i^2Y_{\pi(i)},Z_\pi=\sum_i S_iY_{\pi(i)}^2\). Then
+\[
+ U_\pi=3X_\pi-3C+b(2s+t),\qquad
+ V_\pi=3Z_\pi-3C+b(s+2t).
+\]
+For the alternating moment of \(X^iZ^j\), group the multinomial expansions by unordered triples of pairs \((a_k,d_k)\) with \(\sum a_k=i,\ \sum d_k=j\). After division by the two Vandermondes, each term is
+\[
+ \binom{i}{a_1,a_2,a_3}\binom{j}{d_1,d_2,d_3}
+ \frac{\det[S_l^{\,2a_k+d_k}]_{k,l}}{\Delta(S)}
+ \frac{\det[Y_l^{\,a_k+2d_k}]_{k,l}}{\Delta(Y)}.                        \tag{10}
+\]
+Repeated pairs have determinant zero; the orientation of the row order cancels between the two determinants. Each determinant quotient is the signed Schur polynomial with partition obtained by sorting its three exponents, subtracting \((0,1,2)\) and reversing. This gives (8) and the degree bounds (after substitution each target elementary symmetric coefficient has degree no greater than its weight).
+
+At \(b=0,\ S=(1,2,4)\) in \(\mathbb F_{101}\), (10) gives the quotient coefficients, in ascending order,
+\[
+ R_3/(t-7): (69,65,55,42),\qquad
+ R_4/(t-7): (83,60,72,86,65,84).
+\]
+Their degrees are three and five. Normalize the first polynomial and reduce the second by it to obtain \(9t^2+55t+93\); its monic normalization is \(t^2+51t+44\). Reduction of the first monic polynomial by this quadratic gives \(87t+55\), whose root is \(40\), and the quadratic there is \(48\ne0\). Thus the resultant is nonzero for \(b=0\). Under scaling the roots and \(t\) have weight one and \(b\) has weight two, so after clearing denominators the resultant is weighted homogeneous with exactly this nonzero \(b=0\) leading part. It cannot vanish identically in \(S\) for *any* fixed \(b\). Fixed exceptional characteristics can be discarded for each normalized cubic.
+
+Outside \(s\Pi_b(S)=0\), failure of all six alignments would force \(R_2=R_3=R_4=0\), then \(t=s\), hence the same target and source multisets by (9). If the aligned raw pair was the only congruent unordered pair at that short prime, this is impossible. Thus some actual alignment has \(U,V,U-V\ne0\). It has the claimed finite simple genuine third intersection. No smoothness of a completed affine grid or sparse equidistribution assumption is used for this special selection lemma.
+
+### Preserve it on the same old real signed stock
+
+Work with raw labels on all eight short edges in the original guarded lower. Keep their [private score-pair property](support-astra63-critical-crt-transitive-score-cycles.md#the-short-primes-in-a-guarded-native-mark-can-be-made-genuinely-private), so all other raw equalities at each short prime are certainly excluded. Take the finite list of source-only tests \(s\Pi_b(S)\) obtained by omitting each one of the four possible matched source slots. Their actual integer zero set has only \(O(n^3)\) four-source vertices for each test, hence \(Ln^5\) true octets at the original height. The usual old-native divisor average pays these exact exceptional source tests.
+
+For a retained true source and a chosen target, if **both** of its incident short marks fail to yield any genuine transverse alignment, each short prime must divide the corresponding known nonzero source test, one for each of that target's two original source neighbors. These possibilities form a joint source-only subpower list. The [four-target native anti-palette](support-astra63-critical-crt-transitive-score-cycles.md#a-genuinely-early-palette-cannot-name-the-two-incident-marks-at-any-target) pays this event at \(Ln^4B_p\) before comparing with \(H(\xi)/p\). This works for every fixed \(\delta>0\) on the same typical native prime range (e.g. \(p\asymp n\)), with absolute deletion so the same physical signed phase survives. One mark per target therefore certifies an actual regular **choice** among the six orientations. This is not the fixed-orientation statement of §§1–3; nor does it furnish a small ahead-of-target list for the actual \(\lambda\)'s.
+
+[Alternating-invariant calibration](https://github.com/Su-long-ai/math/actions/runs/49034783483/job/150826925506) at \(\texttt{48cb0312}\) checked (10) against direct permutations, the displayed resultant computation, and nonzero-level specializations of three fixed nonpure cubics. The coefficient and prime-divisor arguments above, not numerical pattern extrapolation, establish the general statement.
