@@ -2,7 +2,8 @@
 
 from fractions import Fraction as Q
 from itertools import combinations, product
-from math import lcm
+from math import lcm, pi
+from cmath import exp
 
 
 def F(X, k):
@@ -317,3 +318,24 @@ if __name__ == '__main__':
             assert all(F(tuple(x+base*d+b*e for x,d,e in zip(P,v0,v)),0)==c
                        for b in range(-5,6))
     print(dict(parallel_plane_line_identity_tests=plane_checks))
+
+
+    # Same real two-point phases, whose actual difference is a nonzero unit
+    # numerator at the chosen prime. This is a finite triangle check, not a
+    # numerical measurement of the asymptotic measure bound.
+    close_checks=0
+    for pp in (100003,100019,100043):
+        for scores,weights in (((1,8,27,64),(1,1,1,1)),
+                               ((3,12,33,72),(1,2,4,8)),
+                               ((-127,0,25,108),(8,5,2,4))):
+            def ave(theta):
+                return sum(w*exp(2j*pi*theta*t) for w,t in zip(weights,scores))/sum(weights)
+            for numerator in (1,2,3):
+                angle=Q(numerator,pp)
+                theta1,theta2=-angle/2,angle/2
+                u=max(1-abs(ave(theta1)),1-abs(ave(theta2)))
+                assert u>=0 and u<1e-3
+                assert theta2-theta1==angle and angle.denominator==pp
+                assert abs(ave(theta2-theta1))>=1-4*u-1e-13
+                close_checks+=1
+    print(dict(actual_real_near_unit_difference_samples=close_checks))
