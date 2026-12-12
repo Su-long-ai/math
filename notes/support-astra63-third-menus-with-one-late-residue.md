@@ -69,15 +69,14 @@ For independent **true integral** \(V,V'\), the above
 orthogonal to positive \(V\), and hence has both signs.
 In a complex signed sum of the three \(\sqrt{d_j^3}\),
 the positive and negative entries are respectively real
-and purely imaginary. With at most three entries they
-cannot separately sum to zero unless some entry is zero
-and the others are opposite of equal magnitude; even that
-would already require the remaining real and imaginary
-terms each to vanish, which is impossible with exactly one
-of each sign. Equivalently no nonzero mixed-sign \(d\)
-of length three can produce such a signed sum. The
-converse from \(\Delta=0\) follows by taking square roots
-in characteristic zero or over the algebraic closure.
+and purely imaginary. With at most three entries, one
+of the signs occurs exactly once. Its corresponding
+real or imaginary part cannot vanish. The converse
+from \(\Delta=0\) follows by taking square roots.
+Equivalently \(\Delta>0\) over the integers for any
+mixed-sign cubic vector \(w\): it is a strictly positive
+sum of terms if \(w_1 w_2\le0\), or else the opposite
+\(w_3\) makes \(|w_1+w_2-w_3|>2\sqrt{w_1w_2}\).
 Thus every exact nonproportional pair fails the field test
 for only \(L\) possible primes. Average over the independent
 small bank with external weights \(m_i^2\) and normalized

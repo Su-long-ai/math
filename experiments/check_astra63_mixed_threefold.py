@@ -135,6 +135,36 @@ def run(q, kappa):
     print("nontrivial all-orientation adaptive rank-one cases",rankone)
 
 
+    # Source-adaptive equations after reading one target residue.
+    def discriminant(u,v):
+        a,b,c=(u[(i+1)%3]*v[(i+2)%3]-u[(i+2)%3]*v[(i+1)%3]
+               for i in range(3))
+        return (a**3+b**3-c**3)**2-4*a**3*b**3
+
+    human_pairs=list(I.combinations(I.product(range(1,5),repeat=3),2))
+    assert all(discriminant(u,v)>0 for u,v in human_pairs if not prop(u,v))
+    fibres=[[x for x in X if x[3]==r] for r in scalars]
+    checked=0
+    for u,v in I.combinations(active[::max(1,len(active)//25)],2):
+        if not discriminant(u[:3],v[:3])%q:
+            continue
+        for r, fibre in enumerate(fibres):
+            lower_u=tuple((u[i]+u[3]*r+i*r*r)%q for i in range(3))
+            lower_v=tuple((v[i]*v[3]+i*r+i*i*r*r)%q for i in range(3))
+            const_u=(r*r+dot(u,v))%q
+            const_v=(r*r*r+dot(v,u))%q
+            count=sum(
+                (sum(a*t*t+b*t for a,b,t in zip(u[:3],lower_u,y))+const_u)%q==0
+                and
+                (sum(a*t*t+b*t for a,b,t in zip(v[:3],lower_v,y))+const_v)%q==0
+                for y in fibre
+            )
+            assert count<=12
+            checked+=1
+    assert checked
+    print("conditional adaptive last-residue slice checks",checked)
+
+
 if __name__ == "__main__":
     for q,k in ((5,0),(7,1),(11,0),(13,1)):
         run(q,k)
