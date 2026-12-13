@@ -1,3 +1,20 @@
+## Scalar cut / one true chord, old mark and real displacement (OPEN)
+
+[Signed chord combs](checkpoints/original-real-d-chord-combs.md),
+[Actions control](https://github.com/Su-long-ai/math/actions/runs/49171147498/job/151262012133).
+On a true winning pair with just one bottom endpoint, the original
+octets at the original prime \(p\asymp n\) retain signed mass
+\(T/(p n^{o(1)})\) on a transverse nonzero true score chord, all
+ten roots distinct. The mark is on the original score reading
+multiplying the real \(d\), not the transverse witness. Transport
+in total variation to a smoothed secondary \(n^{1+\eta}\)-grid
+uses the difference placement. Separately in a near-sixth low-fold
+model, every actual bright set of full exponent contains angular
+cubes with directions near a single native prime grid, without
+replacing real angles by rationals. Next: quantify the aperture
+versus denominator tradeoff. Neither conclusion upper-bounds the
+unrestricted centre.
+
 ## Scalar cut / two actual integer chord axes (OPEN)
 
 New [two-axis supply](checkpoints/original-two-genuine-chord-directions.md)

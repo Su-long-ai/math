@@ -1,5 +1,19 @@
 # STATUS
 
+## Actual signed transverse chord and true-angle returns (OPEN)
+
+**Proved supply, not a closure.** [Two wave placements](checkpoints/original-real-d-chord-combs.md)
+transport the same ten-slot centre at native \(p\asymp n\), retaining
+the original phase and allowing properness. Difference placement
+costs only \(LnT/(pQ)\) on a smoothed second grid of size \(Q\),
+or \(Ln^2T/(pQ)\) exact, per bounded exclusion set. A separate
+positive comb for bright masks produces popular genuine angular
+differences, at one reusable old denominator for the near-sixth
+low-fold class. Exact all-shift statements for masks have a
+finite-complexity assumption; the uniform old-denominator result
+has real errors. No early secant menu or central upper follows.
+[Controls](https://github.com/Su-long-ai/math/actions/runs/49171147498/job/151262012133).
+
 ## Two genuine score-chord directions through mixed sixth tails (OPEN)
 
 **Proved under bottom saturation.** The
