@@ -142,3 +142,88 @@ whose old coordinates are different. The score-chart
 counterexamples in this note are entirely modular; they do not
 settle the same-integer-quotient question. No code or numerical
 regression was used.
+
+## True opposed auxiliary marks if the chart carries a bright original pair
+
+There is a positive result, with a stronger hypothesis than
+simply large exact rectangle energy. Suppose the actual chart
+roots \(A\) have polynomial height, \(|A|=n\), and
+\[
+ T=\int |F|^8\ge n^{5+\delta},\qquad
+ H(d)=\int |F(t)|^4|F(t+d)|^4\,dt\ge T/L,\qquad L=n^{o(1)},
+\]
+where \(\delta>1/2\) and \(d\) is an actual real displacement.
+Assume furthermore that the native \(p\) obeys the projected
+coefficient bound
+\[
+             \sum_{0\ne v\in p\mathbb Z} C_4(v)^2\le LT/p,
+\]
+where \(C_4(v)\ge0\) counts actual signed four-root lags on \(A\).
+Then auxiliary independent typical primes \(q,r\asymp Q=n^\gamma\)
+with \(0<\gamma<(\delta-1/2)/3\) can be chosen so that at least
+\[
+                     T/(L n^3 Q^6)
+\tag{2}
+\]
+fully proper **pairs** of actual score rectangles have equal
+nonzero integer lag, marked at \(q\) on both vertical
+chords and at \(r\) on both horizontal chords in each rectangle.
+Their actual lags are multiples of \(pqr\). This is an unsigned
+equal-lag conclusion, not a claim that the \(d\)-phase remains
+large after the last Cauchy inequality.
+
+Here is the count. By the true divisor average, within any
+original chart row or column the class of any stated root at
+a typical auxiliary prime has size at most \(Lh/Q\) on average;
+a nonzero true difference names only \(L\) primes in the bank.
+Before marking, trim roots whose horizontal \(r\)-class or
+vertical \(q\)-class exceeds \(n^\eta h/Q\), with \(\eta>0\)
+small relative to the slack in the exponent. Weight the bad
+fraction for each root by its number of occurrences in the
+original actual octets. Their total absolute weight is \(T\),
+so typical pairs preserve \(H(d)\ge T/(2L)\) in the trimmed
+chart. This trimming loses \(n^{O(\eta)}\) in subsequent
+bounds, which can be made smaller than all fixed power
+slacks (or replaced by increasing subpower caps and losses).
+
+For the current phase matrix \(Z_{ij}=e(t f(x_{ij}))\) in
+occupied cells, lift rows to \((i, x_{ij}\bmod r)\) and columns
+to \((j,x_{ij}\bmod q)\). Let \(Y\) be that actual sparse
+phase matrix after the lift. The summation maps onto the
+old indices have operator norm at most \(\sqrt r\) and
+\(\sqrt q\); hence the Schatten-four norm gives
+\[
+ \operatorname{tr}(YY^*YY^*)\ge
+       \operatorname{tr}(ZZ^*ZZ^*)/(qr)^2
+       \ge |F(t)|^4/(h^4(qr)^2).
+\]
+The left hand side expands into exact rectangles with both
+opposed raw marks. Degenerate rows/columns and proper
+zero-score rectangles contribute a constant of at most
+\(Lnh/Q\), with the stated slack from trimming. For the
+proper zero case choose one marked nonzero chord and price
+the true remaining nonzero difference by divisor.
+Against \(|F(t+d)|^4\) the cost is at most \(Ln^{7/2}/Q\);
+this is power-small versus the mixed lower \(T/(L n^2Q^4)\)
+because \(3\gamma<\delta-1/2\).
+
+Now use \(C_4\) on nonzero true lags divisible by \(pqr\).
+Independence of the two auxiliary banks and actual integer
+divisors give, on typical pairs, squared mass at most
+\(LT/(pQ^2)\). This estimate holds before trimming and
+dominates the trimmed \(C_4\) coefficientwise. Cauchy from
+the preceding mixed lower yields (2) with repetitions only
+between books still allowed. There are at most
+\(L n h^2/Q^2\) rectangles by an anchor, both adjacent roots,
+and the unique original opposite cell. Given a specified
+coincident true corner in the opposite rectangle and its
+exact nonzero lag, choose a marked adjacent root in at most
+\(Lh/Q\) ways and price the remaining chord by divisor.
+Thus cross-book repetitions cost at most
+\(Ln^{5/2}/Q^3=o(T/(L n^3Q^6))\) by the same strict inequality.
+
+The pointwise trace lift by itself does not give this result
+from an arbitrary unweighted high rectangle energy: the
+square of its constant term may dominate such a hypothesis.
+The use of the bright original pair and its true scalar fourth
+moment is essential to the transfer just proved.
