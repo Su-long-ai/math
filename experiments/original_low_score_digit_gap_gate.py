@@ -168,9 +168,23 @@ def rank_gate_calibrations():
     print("finite coefficient/ray identities",cases)
 
 
+def mixed_modulus_axis_calibration():
+    f=lambda x:2*x**3-5*x*x+4*x+7
+    for p,q in ((101,97),(127,125),(131,128)):
+        for j in (1,2,3,4,5):
+            H=lambda x:sum((d+1)*x**d for d in range(1,j+1))
+            word=[(f(a)%q,H(a)%p) for a in range(q)]
+            distribution=Counter(((u+s)%q,(v+t)%p)
+                    for u,v in word for s,t in word)
+            energy=sum(z*z for z in distribution.values())
+            assert energy<=45*p*p
+        print("finite mixed-modulus graph",p,q)
+
+
 if __name__=="__main__":
     probe(lambda x:x**3,lambda x:3*x*x,5,4)
     probe(lambda x:2*x**3-5*x*x+4*x+7,lambda x:6*x*x-10*x+4,7,4)
     probe(lambda x:2*x**3-5*x*x+4*x+7,lambda x:6*x*x-10*x+4,11,3)
     axis_divisibility()
     rank_gate_calibrations()
+    mixed_modulus_axis_calibration()

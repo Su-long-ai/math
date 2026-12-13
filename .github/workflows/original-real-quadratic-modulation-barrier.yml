@@ -1,0 +1,17 @@
+name: Raw grids do not bound arbitrary real quadratic tuning
+on:
+  push:
+    paths:
+      - "checkpoints/original-real-quadratic-modulation-barrier.md"
+      - "experiments/original_real_quadratic_modulation_barrier.py"
+      - ".github/workflows/original-real-quadratic-modulation-barrier.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_real_quadratic_modulation_barrier.py
