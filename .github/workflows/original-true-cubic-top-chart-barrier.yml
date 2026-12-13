@@ -1,0 +1,17 @@
+name: True cubic top-chart barrier calibration
+on:
+  push:
+    paths:
+      - "checkpoints/original-true-cubic-top-chart-barrier.md"
+      - "experiments/original_true_cubic_top_chart_barrier.py"
+      - ".github/workflows/original-true-cubic-top-chart-barrier.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_true_cubic_top_chart_barrier.py
