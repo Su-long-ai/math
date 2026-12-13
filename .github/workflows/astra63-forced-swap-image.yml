@@ -1,0 +1,17 @@
+name: Astra forced native swap image calibration
+on:
+  push:
+    paths:
+      - "notes/support-astra63-forced-native-complete-swap.md"
+      - "experiments/check_astra63_forced_swap_image.py"
+      - ".github/workflows/astra63-forced-swap-image.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/check_astra63_forced_swap_image.py
