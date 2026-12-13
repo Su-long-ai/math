@@ -54,4 +54,21 @@ The identity in (1) is Parseval for the genuine real return and does not depend 
 \]
 Indeed expand the three Fourier transforms, put one operand in \(\ell^2\) and the other and the target in \(\ell^4\), and use \(\|\widehat{\lambda_2}\|_4^4\le\|\lambda_2\|_2^2\). This last bound only gives a decay when the displayed density penalty is sufficiently small; there is no absorption of an arbitrary subpower penalty into a stretched logarithm.
 
+
+## 3. Two concrete interfaces for a supplied real comb
+
+The same argument admits asymmetric finite input. If \(B\) is the genuine bright set, and \(S,U\) are arbitrary nonempty grid sets with
+\[
+             |B+S|\le K|B|,\qquad |U+S|\le K'|S|,
+\]
+put \(h=1_{B+S}*m_{-S}\). Then \(h=1\) on \(B\) as before. Sanders's Proposition 4.2 gives \(X\) of size at least \(|U|\exp(-O(k^2\log(2K)\log(2K')))\), and (3)--(5) still hold. Choosing \(k\simeq_u\log(2K)\) contradicts such input whenever the resulting \(D/|X|\) is at most \(C n^\beta\) and \(K n^{-\gamma}\) is small. This does not require \(B+B\) to be small. In particular the loss is controlled by \(O_u(\log^3(2K)\log(2K'))\), not the larger symmetric surrogate when \(K'\) and \(K\) are different.
+
+There is a direct power expansion if a progression of actual grid displacements is already given. Let \(S\) be a proper symmetric generalized progression of rank \(r\) in \(\mathbb Z/D\) with \(r\log\log(3n)=o(\log n)\) and \(D/|S|\le L C\) (or \(C n^{\beta/2}\)). Shrink each nonnegative coordinate length by the factor \(k=\lceil C_u\log n\rceil\), rounding down, to obtain \(S_-\), so that \(kS_-\subset S\) and \(|S_-|\ge|S|/(3k)^r=|S|/n^{o(1)}\). Apply (5) with \(X=S_-\), and use the support lower bound instead of (3):
+\[
+ \frac{\|\mu_{S_-}^{*k}*G\|_2^2}{\|G\|_2^2}
+                  \ge |B|/|B+S|.
+\]
+Indeed the convolution retains the \(L^1\) mass of \(G\) and is supported on the disjoint small intervals indexed by \(B+S\). Consequently \(|B+S|\ge n^{\gamma'}|B|\) for a fixed \(\gamma'>0\). Equivalently a translate of such a supplied chart cannot contain true bright teeth at relative density \(n^{-o(1)}\), since in that case use \(B\) equal to the intersection and \(|B+S|\le |2S|\le2^r|S|\). This requires a common physical progression, not independently selected moving centers for its fibers.
+
+
 **Remaining gap.** The forced same-level return from the genuine one-chord cascade is \(T/(Ln^6)\), which is typically a fixed negative power when \(T=n^{5+\delta}\) with \(\delta<1\), and therefore can lie below (1). The result does not make a dense lower-digit graph additive, or extract a source-only menu for the general eighth moment.
