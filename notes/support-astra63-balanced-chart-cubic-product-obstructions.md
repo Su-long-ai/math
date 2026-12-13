@@ -153,3 +153,67 @@ image. When \(\lambda=0\), all the lag values from this model are zero;
 the lemma does not claim an obstruction in that case. Together with
 the row test, this removes two concrete structured shapes for genuine
 lifts but leaves the arbitrary-partial-table mixed energy open.
+
+## 3. A rational-section bound independent of the native index
+
+The following separate algebraic receiver is useful if genuine rows are
+reindexed, so that the coefficient of \(i\) in the native score residue
+no longer gives a linear polynomial in the new index. It does not
+supply a characteristic curve or a product of rich columns.
+
+Let \(A(U)\in\mathbb Q(U)\), let \(f\in\mathbb Q[X]\) be cubic, and
+consider distinct slopes \(s\in\mathbb Q\) for which
+\[
+       f(R_s(U))=A(U)+sU+b_s,\qquad
+       R_s\in\mathbb Q(U),\quad b_s\in\mathbb Q .
+\]
+If the pole order of \(A\) at infinity is at most one (including
+the case of no pole), there is at most one such slope: except for
+one cancellation the right hand side has a simple pole, whereas a
+pole of a cubic composition has order divisible by three.
+Otherwise any nonempty family has pole order \(3m_\infty\) at
+infinity, \(m_\infty\ge1\). Every section then has pole order
+\(m_\infty\), with the same leading coefficient there because their
+leading coefficients are rational and have identical cubes.
+
+At each finite pole of \(A\), over \(\overline{\mathbb Q}\), all
+sections have the same pole order \(m_z\), one third of the order
+of \(A\); no section has any other finite pole. Set
+\(S=\sum_z m_z\). A section's leading coefficient at each such
+pole has at most three possible values, since its cube is
+prescribed. For two distinct slopes, put \(D=R_s-R_{s'}\).
+At a finite pole where these two leading coefficients agree,
+\[
+ f(R_s)-f(R_{s'})=D\cdot
+  \big[a_f(R_s^2+R_sR_{s'}+R_{s'}^2)+b_f(R_s+R_{s'})+c_f\big],
+\]
+with \(a_f,b_f,c_f\) the cubic, quadratic and linear coefficients
+of \(f\). The bracket has pole order \(2m_z\), since its leading
+coefficient is \(3a_f\) times the square of the common leading
+coefficient. The left side is finite there, so \(D\) has a zero of
+order at least \(2m_z\). At a disagreement \(D\) has pole order
+\(m_z\). The same common-leading calculation at infinity, where
+the difference of the displayed affine terms has a simple pole,
+gives a zero of order \(2m_\infty-1\) of \(D\). A nonzero rational
+function on the projective line has equally many poles and zeros
+counting orders. Thus the weighted disagreement \(d(s,s')\),
+with weight \(m_z\) at pole \(z\), satisfies
+\[
+ d(s,s')\ge2(S-d(s,s'))+2m_\infty-1.
+\]
+
+If \(N\) sections have distinct slopes, at every pole the number
+of ordered pairs with different symbols is at most \(2N^2/3\)
+by Cauchy's inequality applied to its at most three symbol
+counts. Sum the last displayed inequality for all ordered
+distinct pairs, using this upper bound for the weighted
+disagreement. It gives
+\[
+                N\le 1+\frac{2S}{2m_\infty-1}.
+\]
+In particular the bound is linear in the degree of the rational
+function \(A\), not exponential in its number of poles. The
+argument permits arbitrary intercepts and uses no finite-field
+genericity condition. It is only a rational-function statement:
+actual integer point counts and a common rational score graph
+must be supplied separately.
