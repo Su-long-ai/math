@@ -85,3 +85,14 @@ Strip exactly one root by setting \(G_3=G/F\) on that support. Applying Cauchy t
  \end{split}
 \]
 The exact exponent in the first line is \((n^3V^2/T)^{1/3}n^{\eta+o(1)}\). This includes arbitrary wave phases, support cuts and a real sampling measure chosen after the input, and can be applied with a real translate of the high set. It rules out substantial energy on frequencies that are in an arbitrarily narrow angular band for even a fixed small fraction \(\tau\) of the sampled level. It does not assert that a Fourier coefficient merely larger than a fixed small constant has such a narrow cap of that fixed probability. No independent resampling of the original cubic moments or replacement of integer scores by residues is made.
+
+
+## 4. Arbitrary angular rephasing before choosing the roots
+
+The same conclusion holds if the phase tests everywhere are
+\[
+                   \| (R+f(x))\theta-\chi(\theta)-c_x\|\le\varepsilon
+\]
+for an arbitrary common measurable angular rephasing \(\chi:\mathbb T\to\mathbb T\). In particular \(\chi\) may be the actual argument of a high Weyl sum, or any choice made after seeing \(\mu\) and \(F\). For each sample subtract \(\theta_0\)'s phase **including** \(\chi(\theta_0)\). The successful addresses then lie in the same rectangular symmetric body translated by the vector whose angular coordinates are \(\chi(\theta_i)-\chi(\theta_0)\). Its **centered** integer reading count is unchanged and is still what (2) bounds. There is no claim of independence between the rephasing values and the sampled angles. The arbitrary per-root centers \(c_x\) cancel, while common angular rephasings only translate the address body. The Fourier wave bound (5) likewise uses the rephased cap set.
+
+For example, a near-unit Fourier coefficient in the rephased measure immediately produces a cap with positive fixed probability: if \(\left|\int e(H\theta-\chi(\theta))\,d\mu\right|\ge1-u\), choose its argument as center and use \(1-\cos(2\pi t)\ge8\|t\|^2\). Conversely, the cap count proof permits arbitrary behaviour on the other \(1-\tau\) fraction, so it is not just the un-rephased almost-invariance assertion. A power-small bias above a uniform arc large enough for the original level, as opposed to cap concentration, still has no automatic implication of this type.
