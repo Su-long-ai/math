@@ -288,3 +288,200 @@ stability or true smoothing argument converting the original
 triangular/tape data and low folds into a physical linear chart (or
 another Fourier-usable receiver). No stochastic reference point is
 credited as an original root or an original score.
+
+
+## 5. Adjacent carry obstruction and common cyclic Fourier mode
+
+Use the notation of the entropy macros. For a fixed macro \(i\), a
+context \(\alpha\) denotes the earlier true prefix and its current
+inactive label \(A_i\). Conditioned on the two independent contexts
+\(\alpha,\beta\), the active block labels \(t,u\) are independent on
+\([0,L_i-1]\), with relative entropy to the uniform product costing,
+on average, \(O(D_i)\) on a good macro. For any bounded nonnegative loss
+\(a\le1\), comparison between the true conditional law \(P\) and the
+uniform product \(Q\) satisfies
+\[
+ \mathbb E_Q a\le 2\mathbb E_P a+2D_{\rm KL}(P\|Q).
+                                                                    \tag{8}
+\]
+This follows by the weighted \(L^2\) triangle inequality for
+\(\sqrt P,\sqrt Q\) and squared Hellinger bounded by KL. The reverse
+comparison has the same Hellinger remainder and so also uses this
+direction of KL. No global change of measure through the full sparse
+prefix is made.
+
+If \(j=i+1\), \(L_i>1\) and \(g_j>1\), then the two good-macro estimates
+have the absolute obstruction
+\[
+                  D_i+D_j+J_j\gg 1.                              \tag{9}
+\]
+In particular with threshold \(\eta\) sufficiently small, a good active
+macro cannot be immediately followed by a good macro with a low inactive
+bit. To see this, replace the first inactive bit of the actual \(j\)-th
+digit on each shore by its modal value \(c_\alpha(t)\) or \(c_\beta(u)\)
+given the full lower prefix; the expected errors cost \(O(D_j)\) by (3).
+Predict the corresponding output inactive bit by a mode given the
+actual output prefix before \(j\). Its error costs \(O(D_j+J_j)\) by
+(4). For fixed \(\alpha,\beta\), move to the uniform product at cost
+\(O(D_i)\) via (8). Write \(L=L_i\), even, and compare the four cases
+\((t+\epsilon L/2,u+\epsilon' L/2)\) for
+\(t,u\in[0,L/2-1]\) and \(\epsilon,\epsilon'\in\{0,1\}\).
+The \(00\) and \(11\) cases have identical lower physical output and their
+carry into \(j\) differs by one. The \(10\) and \(01\) cases have the same
+integer sum and the same carry. If the modal predictions hold in all
+four, their two equations in \(\mathbb F_2\) require
+\(\Delta c_\alpha+\Delta c_\beta=1\) and
+\(\Delta c_\alpha-\Delta c_\beta=0\). This is impossible.
+The four cases partition the uniform product, so failure there is at
+least \(1/4\), proving (9).
+
+Here is a different, true Fourier interface even when the next macro
+is not good. Write \(W_{\alpha,t}\) for the physical integer suffix
+of \(X\) above macro \(i\) and let
+\[
+ G_\alpha(t;\theta)=e(\theta t/L)\,\mathbb E e(\theta W_{\alpha,t}),
+ \qquad e(y)=e^{2\pi i y}.
+\]
+At a context with no true support for a given \(t\), give that suffix
+any normalized finite law; the comparison (8) pays the invented
+test points, and they are **never counted as original points**.
+Given \(\alpha,\beta\), the current output active label is
+\(m\equiv t+u+b_{\alpha\beta}\pmod L\) with \(b_{\alpha\beta}\in\{0,1\}\).
+If \(s=t+u\) is known, all lower physical output and its carry into the
+suffix are determined. Conditioning on the true lower output fixes
+the other prefix, and additionally conditioning on the other inactive
+label costs at most \(H(A_i'\mid S_i')=O(D_i)\). Thus
+\[
+ I(t;Z\mid\alpha,\beta)\le \iota_i+O(D_i),
+ \qquad \iota_i=I(X_i;Z\mid S_i).
+\]
+One also has the **same ordinary sum** refinement
+\[
+ I(t;W_{\alpha,t}+W_{\beta,u}\mid s,\alpha,\beta)
+        \le \iota_i+O(D_i).                                 \tag{10}
+\]
+Indeed \(m\) is an observation of \(Z\) given contexts; given \(m,t\)
+one can recover the unique \(u\in[0,L-1]\), hence \(s\). The chain rule
+gives \(I(t;Z\mid m,\alpha,\beta)
+=I(s;Z\mid m,\alpha,\beta)+I(t;Z\mid s,\alpha,\beta)\).
+For fixed \(s\) the integer carry into the suffix is fixed, so removing
+it gives (10).
+
+For a fixed real \(\theta\), instead keep \(m\). The product
+\(G_\alpha(t;\theta)G_\beta(u;\theta)\) is the conditional Fourier
+reading of the output suffix, times a phase depending only on \(m\)
+and the two contexts. This follows by comparing \(t+u\) with its
+canonical representative \(m-b_{\alpha\beta}\): the integer difference
+of the two quotients is exactly the carry. Pinsker for the conditional
+joint-output law versus its mixture given \(m,\alpha,\beta\) bounds,
+on average, the squared difference from a predictor depending only
+on these. The cost is \(O(\iota_i+D_i)\). After (8), on the uniform
+product the optimal least-squares predictor is the cyclic convolution
+of \(G_\alpha,G_\beta\) on \(\mathbb Z/L\mathbb Z\), with the known
+shift \(b_{\alpha\beta}\). Write \(\widehat G_\alpha(j)\) for its
+normalized finite Fourier coefficients, and define
+\(e_j(\theta)=\mathbb E_\alpha|\widehat G_\alpha(j;\theta)|^2\)
+and \(E(\theta)=\sum_j e_j(\theta)\).
+Averaging over the two independent original contexts and using
+Parseval proves
+\[
+              E(\theta)^2-\sum_j e_j(\theta)^2
+                       \ll\iota_i+D_i.                        \tag{11}
+\]
+Consequently one shared mode contains all but
+\(O((\iota_i+D_i)/E(\theta))\) of the energy. The mode is unique and
+locally constant wherever \(E(\theta)\ge c\) for fixed
+\(c^2\gg\iota_i+D_i\), by the strict largest-atom margin and
+continuity. Because the suffix is integer,
+\(G_\alpha(t;\theta+1)=e(t/L)G_\alpha(t;\theta)\), so the unique mode
+increases by one modulo \(L\) over an integer change of \(\theta\).
+When \(L>1\) this forces a drop below the indicated high threshold
+somewhere in every full period. It does not bound the number of
+components or give a common real slope across them.
+
+### Exact conditional uniformity
+
+For clarity, the exact version of (10), on a full eligible interval
+\(t,u\in[0,L-1]\) with \(L\ge3\), has a stronger conclusion under a
+uniform original \(X\). Suppose every pair convolution of the
+conditional suffix laws for fixed contexts and fixed ordinary sum is
+identical across all its splits, and all sections are nonempty. Those
+suffix laws are uniform on finite integer sets. Their minimal support
+points are affine in \(t\), of common slope across the contexts, by
+comparing the least support point at consecutive splits. Subtract the
+minima and form the ordinary support polynomials \(P_{\alpha,t}\)
+with coefficients in \(\{0,1\}\) and constant coefficient one.
+Comparison of the constant coefficients of the normalized
+convolutions cancels their denominators, so
+\[
+ P_{\alpha,t+1}P_{\beta,u}=P_{\alpha,t}P_{\beta,u+1}.
+\]
+In formal power series all successive ratios equal a common
+\(R\) of constant coefficient one. If \(R\ne1\), at the first positive
+degree \(k\) whose coefficient \(c\) is nonzero, the coefficient of
+\(P_{\alpha,t}\) equals \(a+t c\), impossible in \(\{0,1\}\) for
+\(t=0,1,2\). Thus \(R=1\) and the suffixes are exact translates.
+This uses the least support coefficient, whose true mass can be
+arbitrarily small. The next section shows why a robust one-slope
+conclusion does not follow.
+
+## 6. True uniform periodic carry defeats all single real slopes
+
+Let \(L=2^{2m}\), \(q=2^m\), \(J=\lceil(\log L)^2\rceil\), and take
+an integer \(B>4J\) with \(B=O(J)\). Use \(T\) uniform on \([0,L-1]\)
+and \(U,V\) independent uniform on \([0,J-1]\), and set
+\[
+ W_t=B((t\bmod q)+qV)+U,\qquad X=T+L W_T .
+\]
+These are uniform **true integers** \(X\) on a set \(Y\) of exactly
+\(LJ^2\) points (all three indices decode). Its physical diameter is
+\(O(L^{3/2}J^2)\). In every fixed-fold integer sum, first fix the true
+sum \(s\) of the \(T\)'s. Its residue modulo \(q\) fixes the coarse
+residue, with only a bounded integer carry into the sum of the \(V\)'s.
+The \(V\)- and \(U\)-sums each have \(O(kJ)\) possible readings, hence
+\(|kY|\ll k^3|Y|\), in particular \(d=O(1)\).
+
+The low macro of width \(\log_2 L\) is fully active. In its original
+channel \(Z=X+X'\), set \(s=T+T'\) and \(a=s\bmod L\). Then \(a\) is
+independent of \(T\). Given \(T,T'\), the quotient above that macro is
+\[
+ B((a\bmod q)+q(V+V'+c_q))+U+U'+c_L,
+ \qquad c_q,c_L\in\{0,1\},
+\]
+with \(c_q\) the carry of the two residues modulo \(q\), and \(c_L\)
+the top carry of the low macro. Each of the two known shifts changes
+a triangular sum of uniforms by \(O(1/J)\) in total variation
+(the triangular law is unimodal with max atom \(1/J\)). Its output
+law is therefore \(O(1/J)\) in total variation from the corresponding
+law with both carries zero, which depends on \(a\) alone. All outputs
+are in an alphabet of polynomial cardinality in \(L\), and the
+entropy-continuity inequality bounds both the mixture entropy and the
+average conditional entropy variation by
+\(O((\log L+\log J)/J)\). Thus \(I(T;Z)\) and the same-s leakage (10)
+tend to zero. This is not merely a model with artificial residues, or
+one with the carry erased.
+
+In contrast, **every** real slope \(b\) leaves large actual information:
+\[
+ I\bigl(s; W_T+W_{T'}-\lfloor bs\rfloor\bigr)
+                   \ge \tfrac12\log L-O(\log J).             \tag{12}
+\]
+Indeed write the corrected tail as \(A_s+N_s\), where
+\(A_s=B(s\bmod q)-\lfloor bs\rfloor\) and all possible \(N_s\)
+belong to one set of \(O(J^2)\) integers from the two triangular
+sums and the coarse carry. When \(|B-b|\ge1\), for fixed
+\(\lfloor s/q\rfloor\) the function \(A_s\) is strictly monotone in
+the remainder (consecutive changes have absolute value at least
+one). When \(|B-b|<1\), for fixed remainder it is strictly monotone
+in the quotient. Thus any atom of \(A_s\) has at most \(O(L/q+q)\)
+preimages, and \(\max_s \Pr(s)\le1/L\) gives
+\(H(A_s)\ge\frac12\log L-O(1)\). Since
+\(H(A_s)\le H(A_s+N_s)+H(N_s)\) and
+\(H(A_s+N_s\mid s)\le H(N_s)\le O(\log J)\), (12) follows.
+This contradicts any universal bounded corrected-information claim
+for approximate carry KL with just one real slope. The example has
+an efficient extra exact floor coordinate \(\lfloor s/q\rfloor\);
+a real slanted convex strip in the integer coordinates \((s,\lfloor
+s/q\rfloor)\) then has only \(O(L)\) lattice points. The example does
+not rule out a bounded-rank lift that discovers such extra true
+directions, or a cubic-specific argument.
