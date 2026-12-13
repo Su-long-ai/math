@@ -50,3 +50,80 @@ Pigeonhole one common actual \(j\) across at least \(\gg |\mathcal Q|/L^{C_3}\) 
 ## Limit of the result
 
 The premises fix the same actual score set \(Y\) throughout. They are stronger than just a modular equation count and do not assert phase coherence on an old \(H(d)\) ledger. The new numerators can be arbitrary and are not confined to a short menu or a common rational polynomial. Even though all such primitive fractions are distinct, distinct sums at a product of several denominators need not stay separated at the physical \(M^{-3}\) angular resolution. This computation therefore does not on its own give a large small-fold obstruction in an existing high-angle chart or an improvement of the global eighth moment.
+
+## 4. Opposite phase colors force a nonzero real retune
+
+The preceding construction allows the common \(j\) to be zero. Here is a stronger variant, using only the physical \((2Y-2Y)\cap q\mathbb Z\) kernel and the stated binary multiplicity bound. Take \(\beta,c\) jointly Haar on the two-torus, and let \(w_i(y)=r_2(y)\psi(\beta y-c-i/2)\) on the nonexceptional labels, \(i=0,1\). The two phase variables for distinct integer \(y,z\) are jointly uniform, since \((\beta,c)\mapsto(\beta y-c,\beta z-c)\) is an integer torus homomorphism of nonzero determinant. Thus both masses \(W_i=\sum_y w_i(y)\) have the same expectation \(W_*\asymp n^2/L\), and variance \(O(L^{-1}\sum_y r_2(y)^2)\). In the subpower regime \(L=n^{o(1)}\), for all but a power-small fraction of \((\beta,c)\) one has \(W_i/W_*=1+O(n^{-c_0})\) for a fixed \(c_0>0\).
+
+For all but an arbitrarily small fixed proportion of \(\beta\), a large fixed proportion of all \(q\) have no nonzero \(d\in(2Y-2Y)\cap q\mathbb Z\) with \(\beta d\) in the arc of radius \(1/(100L)\) about \(1/2\). This is the same average union bound as §1, with an appropriately smaller arc/bump absolute constant if the desired exceptional fractions are smaller. The value \(d=0\) never causes this obstruction. Hence for every such \(q\) the mixed convolution of normalized pushforwards \(\mu_i=w_i/W_i\) represents zero with weight zero:
+\[
+(\mu_0*\mu_0*\widetilde\mu_0*\widetilde\mu_1)(0)=0.
+\]
+Indeed a physical representative would have a difference divisible by \(q\) and a phase at distance \(O(1/L)\) from \(1/2\). We do not need injectivity for each color here: a residue fiber of \(Y\) modulo \(q\) has size at most \(|(Y-Y)\cap q\mathbb Z|\le L\).
+
+The all-zero-color convolution at 0 has Fourier numerator \(B_4=\sum_a|\widehat\mu_0(a)|^4\ge1\). Subtract the mixed zero and use \(B_2=\sum_a|\widehat\mu_0(a)|^2\ll L^3\) to get
+\[
+B_4
+\le\sum_{a\ne0}|\widehat\mu_0(a)|^3
+                   |\widehat\mu_0(a)-\widehat\mu_1(a)|
+\le (B_4B_2)^{1/2}\max_{a\ne0}|\widehat\mu_0(a)-\widehat\mu_1(a)|.
+\]
+One nonzero \(a\) has a gap of reciprocal-subpower size. In physical unnormalized weight, \(w_0-w_1\) has exactly zero zeroth bump-frequency coefficient, and has only odd \(j\): its expansion involves \((1-(-1)^j)\widehat\psi(j)\). Normalization by the two slightly different \(W_i\) is harmless at this size. Thus the conclusion of §3 holds with nonzero odd \(j\), for a set of possible common real \(\beta\) of large fixed measure, not merely for one choice.
+
+One may also use a common rational \(\beta=s/q_0\) of subpower prime denominator \(q_0\) in a dyad \(Q_0\gg(L\log(3M))^C\). For every original \(q\), each of the at most \(L\) real nonzero differences has \(O(\log M/\log Q_0)\) possible prime divisors in this dyad; consequently for most pairs \((q,q_0)\) none is divisible by \(q_0\). A uniform \(s\) then gives the same opposite-color avoidance up to count-rounding. For the mass balance, averaging the phase \(c\) and the numerator \(s\) gives a variance bounded by
+\[
+O(\eta)\sum_{y\equiv z\ (q_0)}r_2(y)r_2(z)
+   + O_A(\eta^2(\eta Q_0)^{-A})n^4,\qquad \eta\asymp L^{-1}.
+\]
+Here the second term is the bump Fourier tail at nonzero multiples of \(q_0\); the first comes from the other Fourier modes. Averaging \(q_0\) by the same divisor bound, the relative variance is
+\[
+O\left(\frac{L}{\eta n^2}+\frac{\log(3M)}{\eta Q_0}+(\eta Q_0)^{-A}\right).
+\]
+Choose \(Q_0\) by a sufficiently large fixed power of \(L\log(3M)\) so that this suffices for the reciprocal-subpower gap and take \(q_0>J\). Then one common nonzero \(j\) and \(s\) give a genuine nontrivial shared rational translate, with \(q_0\) coprime to all the large primes. This argument chooses \(q_0\) from a bank; it does not grant an arbitrarily prescribed modulus.
+
+## 5. Large moduli and low digits
+
+If the true fold satisfies \(|2Y|\le n^2L\), the two-color argument does not intrinsically require the testing modulus \(D\) to be close to \(n^2\). Indeed for any suitable \(D\ge n^2\) with a physical kernel as in §4, one has
+\[
+B_4\ge D/|2Y|\ge D/(n^2L),\qquad
+B_2\le D L^3/n^2
+\]
+by Cauchy--Schwarz on the actual two-fold score support and the same fiber multiplicity. Discarding all indices \(a\ne0\) whose gap is below a sufficiently small multiple of \(\sqrt{B_4/B_2}\) costs at most half of the mixed-diagonal difference. Each remaining term has absolute size at most 2. Thus there are at least \(D/(n^2L^{O(1)})\) good frequency indices, each with a reciprocal-subpower gap and giving an actual nonzero odd retune.
+
+For \(D=p^h\), also suppose the physical kernel modulo \(D/p\) has size \(\le L\). In every fixed coset \(a_0\bmod p\), Fourier projection over \(a=a_0+pk\) gives
+\[
+\sum_{k\bmod D/p}|\widehat\mu_i(a_0+pk)|^2
+\le (D/p)\sum_{v\bmod D/p}
+       \biggl(\sum_{y\equiv v\ (D/p)} w_i(y)/W_i\biggr)^2
+\ll \frac{D\,L^3}{p n^2}.
+\]
+Consequently the large-gap index set occupies at least \(p/L^{O(1)}\) distinct bottom digits. Pigeonholing the actual nonzero retune \(j\) preserves the same type of bound on both count and bottom support. In particular \(\beta=s/D\) on this same denominator is allowed: any physical \(d\equiv0\bmod D\) has \(\beta d=0\bmod1\) and automatically avoids the opposite color. Mass balance uses the same variance calculation with exact projected kernels (for nonunit multiples \(j\), use kernels modulo \(D/(j,D)\), or take \(p\) larger than the Fourier cutoff and discard the tail). In the latter case almost all actual \(s\bmod D\) admit the balancing center, by collision variance on the same \(D\). This does not by itself give two simultaneous bright *uncolored* frequencies \(a/D\) and \((a+js)/D\): the \(a\)-index before removal of the bump is a colored Fourier read.
+
+## 6. Direct signed retune of the old true \(H(d)\)
+
+For completeness the color calculation also preserves the actual old physical shift, independently of the approximate balancing used for the pointwise result. Let
+\[
+H(d)=\int_0^1 |F(\theta)|^4|F(\theta+d)|^4\,d\theta,\qquad
+|F(\theta)|^4=\sum_v C_4(v)e(v\theta).
+\]
+For this section use all binary labels in \(G_c(\theta)=\sum_y r_2(y)\psi(\beta y-c)e(y\theta)\). For a fixed integer \(q\), real \(\beta,d,\xi\), and \(c\) averaged uniformly, the genuinely marked expression
+\[
+\int_c\sum_{a\bmod q}\int_\theta
+ G_c(\theta+a/q)\overline{G_{c+\xi}(\theta+a/q)}
+ |F(\theta+d)|^4
+\]
+equals \(\sum_j|\widehat\psi(j)|^2 e(j\xi)\sum_a H(d-a/q-j\beta)\). The \(c\)-average identifies the two bump frequencies without changing either original \(d\) or the integral equation. In the physical expansion the congruence filter requires \(v=y-z\in D_q=(Y-Y)\cap q\mathbb Z\). Nonzero support in \(\xi\) lies only in the union of \(O(\eta)\)-arcs about \(-\beta v\) for those same real \(v\), where \(\eta\) is the bump width. Subtract the stationary term \(q T_4^2\sum_j|\widehat\psi(j)|^2 e(j\xi)\), which is supported near \(\xi=0\) and so fits the same union. Write
+\[
+J_q(t)=\sum_{a\bmod q}H(t-a/q)-qT_4^2
+      =q\sum_{0\ne v\in D_q}C_4(v)^2e(vt).
+\]
+If \(\eta\le c/(1+|D_q|)\) for a sufficiently small constant, that union \(U\) has measure at most \(1/4\). Thus Cauchy--Schwarz on \(U\), and Parseval in the true auxiliary variable \(\xi\), give
+\[
+\sum_{j\ne0}|\widehat\psi(j)|^4|J_q(d-j\beta)|^2
+\gg \eta^4 |J_q(d)|^2 .
+\]
+For each real \(\beta\), since \(\sum_j|\widehat\psi(j)|^4\ll\eta^3\), some **nonzero** integer \(j\) has absolute value \(|J_q(d-j\beta)|\gg\sqrt\eta\,|J_q(d)|\). This lower is not a claim of pointwise Fourier cancellation.
+
+In the near-six application take \(T\ge n^6/L\), \(H(d)\ge T/L\), \(T_4\le L n^2\), and typical \(q\asymp n^2/L^A\) with \(|D_q|\ll L n^2/q\), for a sufficiently large fixed \(A\). Then \(J_q(d)\ge H(d)-qT_4^2\gg H(d)\), and \(qT_4^2\ll\sqrt\eta\,H(d)\) for \(\eta\asymp q/(Ln^2)\). The lower forces a positive displaced \(J_q(d-j\beta)\) beyond the stationary term, since \(J_q\ge-qT_4^2\) pointwise. Also \(\|J_q\|_\infty\le q|D_q|T_4^2\le n^6L^{O(1)}\), so the Fourier tail can be removed at \(|j|\le L^{O_A(1)}\). This genuinely retunes the old true \(d\) with the same \(q\), rather than selecting another modular model.
+
+The elementary RMS upper \(\int|J_q|^2=q^2\sum_{0\ne v\in D_q}C_4(v)^4\), averaged by divisors over \(q\), gives \(LqT_4^2 T\) at most, exactly the same size (up to subpower) as the forced \(\eta H(d)^2\) near six. This remains a supply result. It does not by itself prove a saving or closure.
