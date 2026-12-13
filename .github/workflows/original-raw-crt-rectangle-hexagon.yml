@@ -1,0 +1,17 @@
+name: Exact raw CRT rectangle clipping and six cycles
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-raw-crt-rectangle-hexagon.md'
+      - 'experiments/original_raw_crt_rectangle_hexagon.py'
+      - '.github/workflows/original-raw-crt-rectangle-hexagon.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_raw_crt_rectangle_hexagon.py
