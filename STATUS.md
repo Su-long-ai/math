@@ -1,5 +1,9 @@
 # STATUS
 
+## Proved transfer / signed four pencils and all-excess raw columns (OPEN)
+
+[True surface avoidance](checkpoints/original-signed-four-pencils.md): the rational Picard and singular-curve cuts, four elliptic pencils and mixed sixth-moment direction crossing are combined on the same signed owners. The surface threshold is now \(\delta>\min(1/4,C_0/12)\), combining with the two-crossing argument. Repaired the four-active raw direction step of the working proof; it cannot be reduced to an intercept chosen after just one anchor. [GitHub Actions 49135114270](https://github.com/Su-long-ai/math/actions/runs/49135114270/job/151146966121) passed exact singular, pencil, mixed-sixth and nonpure arithmetic fixtures (79,200 signed anchor identities, 2,130 discriminant checks). These do not prove the geometric classification. The unrestricted scalar moment remains open.
+
 ## Proved transfer / paired-root two-crossing improvement (OPEN)
 
 [Two true incidence geometries](checkpoints/original-two-crossings-real-paired-root.md). Independently reviewed the endpoint proof and substituted an elementary double resultant for the generic factor chart. The two marked crossing budgets control \(B_1=Nr^3/n^4,\ B_2=Ns^3/Q^2\), but under substantial capture \(B_1 B_2^2\ge T^4/n^{21+o(1)}\) at subpower losses, improving the three-coordinate excess range to \(\delta>1/4\). The proof allows signed true orientations. [GitHub Actions 49132817597](https://github.com/Su-long-ai/math/actions/runs/49132817597/job/151139671229): three true sign patterns at \(n=14,\ T=1,000,514\), 9,801 ordered complex-pair encodings, 409,119 exponent checks; these are finite audits only. It is a surface avoidance theorem, not \(T\ll M^\epsilon n^{21/4}\) or the requested \(n^5\).
