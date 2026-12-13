@@ -1,5 +1,19 @@
 # STATUS
 
+## Proved independent head-prime decoder at every fixed excess (OPEN)
+
+[Raw two-head charts](checkpoints/original-independent-head-cuts.md):
+average the first-book counts before clipping against the true
+integer lag. In the resulting square the two head divisors are
+summed independently, so all cross contacts cost Ln^4 D/(p²Q²)
+where D=L(1+n/(pr)). One cannot claim two divisor savings on a
+single reused prime. The weight can be dropped at zero shift.
+The construction does not require a full CRT rectangle and does
+not force the two chosen primes to be distinct. True cubic checks
+include 688 proper pairs (268 with different head primes) at n=28
+and a binary-sum ambiguity witness. A bound on linked pairs, not
+just a decoder for their two final roots, is missing.
+
 ## Proved preassigned-centre actual affine decoder and disjoint matching extraction (OPEN)
 
 [True contact determinant](checkpoints/original-fixed-center-affine-slope.md):

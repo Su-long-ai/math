@@ -1,3 +1,18 @@
+## Scalar cut / two true head cuts; near-six gives n^(4−o) in one source chart (OPEN)
+
+[Independently marked heads](checkpoints/original-independent-head-cuts.md)
+use a common raw p on all four chords, one raw head prime q per
+book (possibly different), and optionally r on the true lag.
+For p~n^a, q~n^b, r~n^c require a+b>1, 2max(a,b)<1+delta,
+a+b+c<1+delta. Two heads lift uniquely by CRT from the four
+positive roots; the remaining two have a true integer binary sum.
+One global index among its subpower many representations suffices.
+The signed stock is T/(Lp³rQ²) at the same real displacement.
+Optimizing at r=1 gives n^((5+3delta)/2−o), n^(4−o) near six.
+These are thin decoded subsets; no full-mass control is claimed.
+Next test the frequency of the moving sum landing in the actual
+binary image after the head lifts. Main proof OPEN.
+
 ## Scalar cut / no free affine seed; a large disjoint fibre (OPEN)
 
 [Fixed centre and true anchor determinant](checkpoints/original-fixed-center-affine-slope.md)
