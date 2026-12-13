@@ -108,4 +108,25 @@ Testing against \(1_U\) implies that
 Equal-score pairs contribute \(\ll Ln^3\), power smaller here. For \(\delta>1/3\), the upper in (4) also gives \(B\ll LC^2/n^2\). Therefore the absolute contribution to (7) from \(|\widehat\mu|>L'\sigma\) is \(\ll L\sqrt{T}\sqrt{B/(L'\sigma)^2}\ll L^2\sqrt{TC}/L'\), including the divisor cap for the multiplicity of nonzero scores. This removes that tail. With \(|\widehat\mu|\le L'\sigma\) kept, remove the tail \(C_4>L''\sqrt T/n\) using \(\sum C_4^2=T\) and the tail bound on its cardinality, choosing \(L''\) a sufficiently larger subpower than \(L'\). The low \(C_4\) terms and the terms with small real part contribute at most the applicable cutoff times the first norm of the other coefficient on \(\mathcal D\), bounded by Cauchy on at most \(n^2\) integers. Since \(\sqrt{TC}\asymp_L n^2 C\), the remaining terms carry (7). This gives \(n^{2-o(1)}\) actual chords of \(U\) satisfying (5) and \(C_4(d)\asymp_L \sqrt T/n\) **simultaneously**. For smaller \(\delta\), (7) and the separate dense signed band remain valid, but this argument does not pay all joint tails.
 
 
+
+## 5. Joint selection with every fixed excess, by permitting another true dominant level
+
+If a possibly different dominant amplitude is allowed, both phase and \(C_4\) can be made simultaneously large on the same actual chords for all fixed \(\delta>0\) at the original lower endpoint. Indeed \(T_6\gg\sqrt{T T_4}/L\) there, while \(\sum C_4^2=T\), \(T_4\asymp_L n^2\) and \(R(d)\le L\). Trim \(C_4\ll\sqrt T/(Ln)\) using \(\sum R=n^2\), and trim \(C_4\gg L\sqrt T/n\) by the second norm. After omitting the zero term we get a set \(\mathcal D_*\subset\mathcal D\) of at least \(n^2/L\) true frequencies with \(C_4(d)\asymp_L\sqrt T/n\).
+
+Make a complete dyadic partition \(G_i=|F|^4 1_{E_i}\) of the actual waves, with any amplitudes below a fixed inverse polynomial combined in one negligible class. Write \(a_i=\|G_i\|_2^2\), \(b_i=\int G_i\), \(u_i=\widehat G_i/T_4\), and \(\sigma_*=\sqrt T/(nT_4)\). Thus \(\sum_i a_i=T\) and \(\sum_i u_i(d)=C_4(d)/T_4\). In particular
+\[
+  \sum_{d\in\mathcal D_*}\operatorname{Re}\sum_i u_i(d)
+                    \gg n^2\sigma_*/L.
+\]
+Each \(i\) costs at most \(n\sqrt{a_i}/T_4\) in absolute value by Parseval. Therefore all \(a_i<T/L'\), for \(L'\) a sufficiently larger subpower, are negligible in total, and some truly dominant \(i\) has \(\sum_{\mathcal D_*}\operatorname{Re}u_i(d)\gg n^2\sigma_*/L\). The second norm \(\|u_i\|_2^2\le T/T_4^2\) trims the high-modulus tail \(|u_i|>L\sigma_*\), and the per-entry cutoff trims the low real parts. There remain \(n^{2-o(1)}\) frequencies in the **same** \(\mathcal D_*\) with
+\[
+     \operatorname{Re}\widehat{\mu_i}(d)\ge
+          \frac{\sqrt{a_i/b_i^2}}{Ln},\qquad
+     |\widehat{\mu_i}(d)|\le
+          \frac{L\sqrt{a_i/b_i^2}}n,\qquad
+     \mu_i=G_i/b_i.
+\]
+Here \(a_i\asymp_L T\); \(\mu_i\) is a real probability on the original \(E_i\), with \(L^2\)-density squared exactly \(a_i/b_i^2\). This uses the weight \(G_i/b_i\), not the uniform measure on \(E_i\). The selected \(E_i\) need not itself be at the minimum possible amplitude; the original minimum scale was used to supply \(\mathcal D_*\). The Fourier sum from the low endpoint and the new one agree on actual frequencies and their physical chord labels, not on any chosen real displacement.
+
+
 **Frontier.** A genuinely arithmetic bound \(\sum_{d\in\mathcal D}R(d)C_4(d)^2\ll L n^5\) would eliminate the excess at the lower endpoint. Formula (5) and the subset-stable paired restrictions in §4 are necessary weighted restrictions in that range, but neither (5) nor the subpower density of its actual root-pair graph supplies a narrow phase menu. For general \(V\) the lower-return exponent in (1) does not exceed (2) or (4). The unsigned unrestricted moment remains open.
