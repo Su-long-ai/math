@@ -1,5 +1,9 @@
 # STATUS
 
+## Proved transfer / arbitrary four-slot quadrics and the next surface range (OPEN)
+
+[Integrated proof and scope](checkpoints/original-quadric-anchor-colours.md). Projective ternary restrictions give small palettes of coefficients on one common actual \(R\)-dyad. Mixed minors and translated products recover a missing anchor; the remaining rank-one off-diagonal case exposes \((x,x^2,x^3)\) on each true incidence and four distinct colours are decoded up to divisors. The bounded-divisor, double-cover and plane-head arguments reduce general cuts above \(\delta=1/9\) at critical height to these quadrics or paid strata. [GitHub Actions 49137089063](https://github.com/Su-long-ai/math/actions/runs/49137089063/job/151153247188) passed two \(n=14\) true ledgers (\(T=1,000,514\) and \(740,026\)), 57,120 ordered four-edge checks including 2,464 zero first differences, signed section and quartic checks, and the exponent ledger. These are finite diagnostics, not a proof of the algebraic geometry. The unconditional scalar \(n^5 M^\epsilon\) estimate remains open.
+
 ## Proved transfer / signed four pencils and all-excess raw columns (OPEN)
 
 [True surface avoidance](checkpoints/original-signed-four-pencils.md): the rational Picard and singular-curve cuts, four elliptic pencils and mixed sixth-moment direction crossing are combined on the same signed owners. The surface threshold is now \(\delta>\min(1/4,C_0/12)\), combining with the two-crossing argument. Repaired the four-active raw direction step of the working proof; it cannot be reduced to an intercept chosen after just one anchor. [GitHub Actions 49135114270](https://github.com/Su-long-ai/math/actions/runs/49135114270/job/151146966121) passed exact singular, pencil, mixed-sixth and nonpure arithmetic fixtures (79,200 signed anchor identities, 2,130 discriminant checks). These do not prove the geometric classification. The unrestricted scalar moment remains open.
