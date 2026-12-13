@@ -415,8 +415,79 @@ def whole_curve_corner_regression():
     print("whole-curve regressions",dict(checks))
 
 
+def swap_one(P):
+    a,b,c,d=P
+    return (b,a,c,d)
+
+
+def nonspecial_raw(u,z,t,k,p):
+    inv3=pow(3,-1,p)
+    return laurent_raw({-1:u},
+         {-1:z*u,1:-2*k*inv3*pow(z*u%p,-1,p),
+          2:2*t*inv3*pow(z*u*u%p,-1,p)},p)
+
+
+def adjacent_corner_regression():
+    checks=Counter()
+    for p in (19,31,43,67,73):
+        zeta=next(z for z in range(1,p) if (1+3*z*z)%p==0)
+        for _ in range(75):
+            t,s,b,k,x=[rng.randrange(1,p) for j in range(5)]
+            z=(t+s)%p
+            if not z:
+                continue
+            kappa=rng.randrange(p)
+            forced=(rng.randrange(5)==0)
+            if forced:
+                b=k=p-1
+            e=rng.choice((1,-1))
+            P=nonspecial_raw(1,zeta,t,kappa,p)+nonspecial_raw(b,zeta,s,kappa,p)
+            Y=nonspecial_raw(x,e*zeta,t,kappa,p)+nonspecial_raw(k*x,zeta,s,kappa,p)
+            P0=P if e==1 else swap_one(P)
+            P1=swap_one(P0)
+            A,C=formal_A(P0,Y,z,kappa,p),formal_A(Y,P0,z,kappa,p)
+            A1,C1=formal_A(P1,Y,z,kappa,p),formal_A(Y,P1,z,kappa,p)
+            assert not A[-3] and not C[-3] and A1[-3] and C1[-3]
+            assert A1[-3]*x%p==C1[-3]
+            assert 3*A[-1]%p==(-kappa*((1-x)**2*pow(x,-1,p)
+                              +(b-k*x)**2*pow(k*x%p,-1,p)))%p
+            assert 3*C[-1]%p==(-kappa*((1-x)**2
+                              +(b-k*x)**2*pow(b,-1,p)))%p
+            q=k*pow(b,-1,p)%p
+            assert 3*A[0]%p==((t+s*pow(q*q%p,-1,p))*pow(x*x%p,-1,p)
+                    +2*(t+s*q)*x-3*z)%p
+            assert 3*C[0]%p==((t+s*q*q)*x*x
+                    +2*(t+s*pow(q,-1,p))*pow(x,-1,p)-3*z)%p
+            if forced:
+                assert A[-1]==C[-1]==0
+                checks["exact-kappa-cancel-on-minus-one-lines"]+=1
+            checks["adjacent-NN-sign-flip-Laurent"]+=1
+
+        for b,k in product(range(1,p),repeat=2):
+            n0=(1+b*b*pow(k,-1,p))%p
+            g2=(1+k*k*pow(b,-1,p))%p
+            if b==k==p-1:
+                continue
+            if not(n0 or g2):
+                assert (b*b-b+1)%p==0 and k==(1-b)%p
+                # Projective matrix [[-2,k],[1,-2k]] must fail to
+                # square to a scalar: evaluate its lower-left entry.
+                assert (-2*(1+k))%p and 3*k%p
+                checks["double-endpoint-noninvolution"]+=1
+            elif not n0 and b!=1:
+                x=2*pow(1-b,-1,p)%p
+                G=(1-2*(1-b)*x+(1-b+b*b)*x*x)%p
+                assert G==((1+b)**2*pow((1-b)**2%p,-1,p))%p!=0
+                checks["single-endpoint-no-cancel"]+=1
+
+    assert checks["adjacent-NN-sign-flip-Laurent"]>=300
+    assert checks["double-endpoint-noninvolution"]>=6
+    print("adjacent curve regressions",dict(checks))
+
+
 if __name__ == "__main__":
     gen_native_geometry()
     physical_scalar()
     unknown_equal_reading()
     whole_curve_corner_regression()
+    adjacent_corner_regression()
