@@ -348,8 +348,35 @@ def affine_reciprocal_plane():
     print("opposite-corner reciprocal-plane identities", checks)
 
 
+def special_curvature():
+    # Formal power series (at 1/D=0) up to degree two, mod p.
+    # Multiply by D^-2 first and solve for the two secant readings.
+    count=0
+    for p in (7,13,19,31,37,43,61):
+        for _ in range(500):
+            U,V,S,a,w=(rng.randrange(p) for _ in range(5))
+            if not U*V: continue
+            vals=[]
+            for s in (-1,1):
+                n=[0,s*V*pow(2,-1,p),a+s*w]
+                d=[-U*pow(4,-1,p), n[1], n[2]-S]
+                f=[]
+                for k in range(3):
+                    f.append((n[k]-sum(d[j]*f[k-j] for j in range(1,k+1)))
+                             *pow(d[0],-1,p)%p)
+                vals.append(f)
+            assert (vals[0][1]+vals[1][1])%p==0
+            dx=(vals[1][1]-vals[0][1])%p
+            assert (dx*U+4*V)%p==0
+            dy=(vals[0][2]+vals[1][2])%p
+            assert (dy*2*V**2+dx**2*(V**2+a*U))%p==0
+            count+=1
+    print('special-corner curvature formal jets',count)
+
+
 if __name__ == "__main__":
     gen_native_geometry()
     physical_scalar()
     unknown_equal_reading()
     affine_reciprocal_plane()
+    special_curvature()

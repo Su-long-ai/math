@@ -10,9 +10,9 @@ This can depend arbitrarily on the true cell and old prime, but must be fixed wi
 \]
 A fixed list of \(J\) polynomials costs a factor \(J\) in the first term; the second pays a common geometric deletion. This includes \(l'-l=\eta\) for **every** fixed difference \(\eta\): for nonzero \(\eta\) use (1), and at zero use the previous cubic receiver. It also includes \(l+l'=1\) and every centered affine relation \(l'-\tfrac12=k(l-\tfrac12)\) with \(k\ne1\). Any fixed pair of opposite orientations, including \((12),(34)\), follows by swapping either shore within its binary levels. The polynomial need not be symmetric, irreducible, or inherited from an a priori model.
 
-In fact §7 below proves the same estimate for **every affine line** on regular finite nonendpoint readings. Section 5 covers some bounded-degree adaptations after a genuine first binary reading, and §6 applies to a true angular readout. No assertion of arbitrary per-source line selection is made.
+**Strengthening.** Section 8 removes one of the two nonvanishing conditions in (1) for cellwise tests. An arbitrary fixed affine line is covered, including equality. Section 5 is a separate source-adaptive extension with its stated leading hypotheses.
 
-## 1. Leading terms of the exact elimination
+## 1. Optical leading terms of the exact elimination
 
 As in the companion, \(Q_{P,l}=A+lB\), \(C=A+B\), so \(l=A/(A-C)\); write primes for source \(\tau P=(12)(34)P\). We continue to use \(P\)'s binary sums/differences \(u_j,r_j\) and \(Y\)'s \(v_j,d_j\). On \(E_t\times E_s\), \(C(P,Y)=A(Y,P)\); the same reversal interchanges \(A',C'\). The separate source/target degrees of \(A\) are \((2,1)\) and of \(C\) \((1,2)\), with constant true level in that cell. For bidegree \((a,b)\) homogenize the test:
 \[
@@ -62,7 +62,7 @@ where the last step uses \(\alpha\delta=4\beta\gamma\). But (4) gives \((s/t)^2=
 
 Only the fixed finite \(s/t\) exceptions, singular levels, repeated raw residue and fixed scalar quadratics were removed, costing \(Ln^4\) as above and in §5 of the companion. On the remaining good open, uniform bounded bidegree of (2) gives bounded row-component degree; any good target curve can lie in only boundedly many good reduced source rows, else a product would exist. The identical bounded-degree graph, physical target multiplicity dyads and \(\sum_i m_i^2\ell_i\le E_p(A)^4\) from the companion apply. They yield \(Ln^2\sqrt W\), and any true signed sum with absolute weights \(\le1\) is bounded by this positive upper with the deletions.
 
-At this stage this does not permit a polynomial selected independently for every actual source, unbounded complexity, or relations passing a diagonal endpoint except the separately proved equality case; see §7 for the affine extension. A significant true overcount captured by a small cellwise list of difference residues or polynomial curves would be excluded here, but no such capture follows from the eighth-moment excess by this argument.
+The argument up to this point does not directly permit a polynomial selected independently for every actual source, unbounded complexity, or relations passing a diagonal endpoint except the separately proved equality case. A significant true overcount captured by a small cellwise list of difference residues or polynomial curves would be excluded here, but no such capture follows from the eighth-moment excess by this argument.
 
 ## 5. A nonconstant early source reading can adapt the relation
 
@@ -126,4 +126,54 @@ At the target first-special corner, \(d_1/v_2\to\delta,\ d_2/v_2\to\beta\), with
  b=(\delta u_1r_1+\beta u_2r_2)/2,\quad
  c=\delta^2u_1/4+u_2/6,\quad d=\beta r_2/2 .
 \]
-Now evaluate at the source **second-special** corner with \(r_2\sim2H,\ u_1\sim U_1H,\ r_1\sim R_1H,\ u_2=O(H^{-2})\). Here \(R_1^2=-U_1^2/3\), and the original source-top plane coefficient is \(\sigma=\delta U_1 R_1/2\in\{1,-1\}\), with \(\delta=6\gamma/U_1^2\). The leading coefficients \(a/H^2,b/H^2,c/H,d/H\) are \(1,\sigma,-3/U_1^3,\beta\). As \(k\ne0\), either sign forces \(-3/U_1^3=\sigma\beta\). It follows \(U_1^6=-27\) and \(\delta^3=(8/3)\gamma\). From (4), \(\alpha^3=(8/3)\beta\), whence \(s/t=-1\), already excluded. This handles all affine lines through exactly one diagonal endpoint. The fixed exceptional-ratio list and physical count stay uniform as the slopes and intercepts vary by old cell. This last extension does not cover general curved relations through an endpoint.
+Now evaluate at the source **second-special** corner with \(r_2\sim2H,\ u_1\sim U_1H,\ r_1\sim R_1H,\ u_2=O(H^{-2})\). Here \(R_1^2=-U_1^2/3\), and the original source-top plane coefficient is \(\sigma=\delta U_1 R_1/2\in\{1,-1\}\), with \(\delta=6\gamma/U_1^2\). The leading coefficients \(a/H^2,b/H^2,c/H,d/H\) are \(1,\sigma,-3/U_1^3,\beta\). As \(k\ne0\), either sign forces \(-3/U_1^3=\sigma\beta\). It follows \(U_1^6=-27\) and \(\delta^3=(8/3)\gamma\). From (4), \(\alpha^3=(8/3)\beta\), whence \(s/t=-1\), already excluded. This handles all affine lines through exactly one diagonal endpoint. The fixed exceptional-ratio list and physical count stay uniform as the slopes and intercepts vary by old cell. This argument alone does not cover general curved relations through an endpoint.
+
+## 8. Every bounded-degree relation touching at most one diagonal endpoint
+
+The fixed cellwise polynomial receiver holds for **every** nonzero bounded-degree curve \(\Phi(l,l')=0\) missing at least one of \((0,0),(1,1)\), not just affine. If it misses both, see §1. For exactly one endpoint, reverse shores to assume \(\Phi(0,0)=0,\ \Phi(1,1)\ne0\) (reversal carries the affine readings to \(1-l,1-l'\)). The top source term of (2) still forces both projections of the source curve in a putative good product onto, balanced at all poles. Unlike the earlier two-sided case, no top target quartic is assumed. In this section also pay the raw scalar-equivalent block relations in either shore by the already established \(Ln^2\sqrt W\) deletion (see §3 of [the prescribed receiver](support-astra63-native-double-swap-modular-receiver.md)). The same coefficient \(L\) covers the bounded exceptional ratios below.
+
+### 8.1 Two offcorners: no vertical or horizontal limiting tangent survives
+
+If the source has no special-special corner, its two opposite offcorners force the exact plane \(d_2=\alpha v_1+\beta v_2,\ d_1=\gamma v_1+\delta v_2\) on the target as in §3. By that section and the plane pole argument (§5), only the pure rank-one case (4) remains, on a balanced target curve with both opposite offcorners.
+
+At its first-special corner, set the local pole scale to \(v_2\); the \(A,A'\) coefficients at order one are \(a+b,a-b\) and \(C,C'\) at order two are \(c+d,c-d\), with \(a,b,c,d\) the expressions in the last subsection of §7. The two \(c\pm d\) do not vanish identically along the source: otherwise at the opposite source second-special corner their leading coefficients are \(-3/U_1^3\pm\beta\), so \(U_1^6=-27\). Exactly as in §7, this gives \(\delta^3=(8/3)\gamma,\ \alpha^3=(8/3)\beta\), and then \(s/t=-1\).
+
+Likewise neither \(a+\epsilon b\), \(\epsilon=\pm1\), vanishes identically along the source. To see this use the source **first**-special corner, with \(r_1\sim2H,\ u_1\sim t/(3H^2),\ u_2\sim U_2H\). At its nonspecial second block,
+\[
+                  r_2=\zeta u_2+\frac{2s}{3\zeta u_2^2}+O(u_2^{-5}),
+                           \qquad \zeta^2=-1/3 .
+\]
+As \(a=u_2^2/6+s/(3u_2)\), cancellation of the leading term in \(a+\epsilon b\) forces \(\epsilon\beta\zeta=-1/3\), hence \(\epsilon\beta/\zeta=1\). The next coefficient is \((2s/U_2+\epsilon\delta t)/(3H)\), so a vanishing identity would give \(s/t=-\epsilon\delta U_2/2=-\epsilon\gamma U_2^3/3\), using \(\delta=(2/3)\gamma U_2^2\) from (4) and \(\alpha=6\beta/U_2^2\). On the other hand (4) gives \(s/t=27/U_2^6\). Squaring the first equation and multiplying by the second gives \((s/t)^3=-1\), already an excluded fixed ratio.
+
+Both parameters therefore tend to zero at the same nonzero first order for generic points of the source curve. Their leading ratio \(l'/l=k\) must be a fixed root of the lowest nonzero homogeneous part \(\Phi_m(1,k)\), with \(k\ne0,\infty\). Equivalently on the source,
+\[
+                     k(a+b)(c-d)-(a-b)(c+d)=0 .
+\]
+Evaluate at the opposite source second-special corner, just as in §7. The two cases \(\delta U_1R_1/2=\pm1\) give \(-3/U_1^3=\pm\beta\), whence \(s/t=-1\). This concludes the case without assuming nonzero tangent coefficients for an arbitrary curve.
+
+### 8.2 Special-special: two curvature readings prevent a product
+
+At a source special-special corner \(r_1\sim2H,\ r_2\sim2wH\), the leading source term forces the target into \(v_2=k_0v_1\) with \(k_0=-1/w^2\ne0\). Let \(v=v_1\); \(h_t(v)\) and \(h_s(k_0v)\) are nonsquares because each has a simple pole at zero. If their square classes are dependent, their nonzero simple cubic numerator roots coincide (the levels are smooth), yielding \(s=k_0^3t,\ \kappa k_0^2=\kappa\) and \(d_2=\pm k_0 d_1\). That is the paid scalar-with-optional-swap equivalence. Otherwise the target function field is biquadratic over the rational function field in \(v\). Above \(v=0\) there are **two** branches with
+\[
+              d_2/d_1\to\pm J,\quad J^2=s/(t k_0)=-w^2s/t.
+\]
+Indeed the quotient of the two radicals' squares is a unit in the formal local ring with two distinct square roots there, while either individual radical ramifies by its simple pole. Thus both signed branches on the normalization are available on the same irreducible target curve. There is no need to assume that the ramification index in each original projection is one.
+
+Put \(U=u_1+J^2u_2,\ V_\pm=r_1u_1\pm J r_2u_2,\ a_0=(2\kappa/3)(u_1+u_2)-(t+s)\). None of \(U,V_+,V_-,a_0\) vanishes identically along the source outside the fixed ratios: at its stated special-special corner a zero of \(U\) requires \(t^2=s^2\), a zero of either \(V_\pm\) requires \(t^3+s^3=0\), and \(a_0\to-(t+s)\). At either target branch write \(D=d_1\) as the local pole scale. Then \(A_+\to a_0,\ A_-/D\to V_\pm/2,\ C_+/D^2\to U/4,\ C_-=O(D^{-1})\). Expanding \(l=A/(A-C)\) and the primed reading yields
+\[
+       l-l'\sim-\frac{4V_\pm}{U D},\qquad
+       \frac{l+l'}{(l-l')^2}\longrightarrow
+                                -\frac12-\frac{a_0U}{2V_\pm^2}.                     \tag{8}
+\]
+For example the leading sum is \(-8a_0/(UD^2)-8V_\pm^2/(U^2D^2)\); the possible vanishing of this coefficient is allowed.
+
+Write the nonzero polynomial \(\Phi\) in the variables \(x=l-l'\), \(y=l+l'\) and take the initial terms of least weight for weights \((1,2)\). After dividing their identity at each branch by the corresponding leading power of \(x\), a nonzero polynomial in \(y/x^2\) remains: for the fixed least weight each power of \(y\) occurs with only one power of \(x\). Thus each curvature in (8) is a fixed constant along the source (possibly different for the two signs). Since \(a_0U\not\equiv0\), their comparison gives \(V_+/V_-\) constant, and hence \(r_2u_2=c_* r_1u_1\) with a fixed finite nonzero \(c_*\). Write \(F_t(x)=x^2h_t(x)=(-x^4-4\kappa x^2+4tx)/3\). We have on the source
+\[
+ F_s(u_2)=c_*^2F_t(u_1),\qquad
+ \big((2\kappa/3)(u_1+u_2)-(t+s)\big)(u_1+J^2u_2)=c_{**}F_t(u_1)
+\]
+for a nonzero \(c_{**}\), by either curvature. Now take any source place over a nonspecial first infinity. There \(u_1\) has a pole; the first quartic equation forces \(u_2\) to have the same pole order. The second has at most twice that pole order on the left and exactly four times on the right, contradiction.
+
+**Row orientation.** Apply the weighted incidence count in §4 with the physical target held fixed and the source as the curve variable when \(\Phi(1,1)\ne0\). It is exactly this orientation that guarantees a nonzero row equation by the one-sided highest source term. Interchanging the collision factors does not change the bound; no nonvanishing assertion for the row in the other direction is required. For a list, orient each test separately and take the union upper.
+
+This completes the fixed-curve receiver with a single diagonal endpoint allowed. No assertion is made for arbitrary nonlinear curves through **both** diagonal endpoints, or for a source-adaptive curve passing an endpoint without the leading hypotheses in §5. Section 7's affine one-endpoint argument was independently checked by the secant-algebra line.
