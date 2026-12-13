@@ -1,0 +1,17 @@
+name: Four true pencils at one-sixth excess
+on:
+  push:
+    branches: [research/astra63-adversarial]
+    paths:
+      - experiments/astra63_four_pencils_sixth_excess.py
+      - .github/workflows/astra63-four-pencils-sixth-excess.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/astra63_four_pencils_sixth_excess.py
