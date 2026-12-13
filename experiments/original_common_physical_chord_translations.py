@@ -180,7 +180,7 @@ def raw_two_face_fixture():
                         b1,b2 = (z+p*(2*B*d0*inv*z % p) for z in (d1,d2))
                         fvals = {(i,j):p*(F(t+i*d1+j*d2)-F(u_actual+i*b1+j*b2))
                                  for i,j in product(range(2),repeat=2)}
-                        assert (fvals[1,1]-fvals[1,0]-fvals[0,1]+fvals[0,0])%p**4 == (-2*p**3*L*coeff*d1*d2)%p**4
+                        assert (fvals[1,1]-fvals[1,0]-fvals[0,1]+fvals[0,0])%p**4 == (2*p**3*L*coeff*d1*d2)%p**4
                         faces += 1
     return curves, faces
 
