@@ -123,6 +123,7 @@ def scaled_pure():
         rr = [s.Poly(s.fraction(s.factor(f.subs(sub)))[0],q,domain=s.QQ) for f in R]
         gp = s.gcd(*rr)
         print(label, "gcd", s.factor(gp.as_expr()), "rational roots", s.polys.polytools.ground_roots(gp), flush=True)
+        assert gp.degree() == 0
     zq = s.solve(knum,q)[0]
     rr = [s.Poly(s.fraction(s.factor(f.subs(q,zq)))[0],p,a0,domain=s.QQ) for f in R]
     print("scaled q =", s.factor(zq), flush=True)
@@ -138,7 +139,19 @@ def scaled_pure():
     if res.is_zero:
         print("positive-dimensional resultant check unresolved", flush=True)
         return
-    for pr in s.polys.polytools.ground_roots(res):
+    rrats = s.polys.polytools.ground_roots(res)
+    assert set(rrats) == {0, s.Rational(1,12)}
+    for factor, multiplicity in s.factor_list(res.as_expr())[1]:
+        fp = s.Poly(factor,p,domain=s.ZZ)
+        if fp.degree() <= 1:
+            continue
+        for ell in s.primerange(5,512):
+            ell=int(ell)
+            if int(fp.LC()) % ell and all(int(fp.eval(j)) % ell for j in range(ell)):
+                print("NO RATIONAL ROOT certificate", fp.degree(), "mod", ell, "unit leading coefficient, no finite residue root", flush=True)
+                break
+    found = []
+    for pr in rrats:
         if pr == s.Rational(1,12):
             continue
         aeq = s.gcd(*(s.Poly(f.subs(p,pr),a0,domain=s.QQ) for f in clean))
@@ -149,6 +162,9 @@ def scaled_pure():
             xr = s.factor(n.subs({p:pr,a0:ar,q:qr}))
             kr = s.factor(Kmod.subs({p:pr,a0:ar,q:qr}))
             print("RATIONAL scaled candidate",pr,ar,qr,xr,kr,flush=True)
+            found.append((pr,ar,qr,xr,kr))
+    assert found == [(0,s.Rational(1,36),0,0,0)]
+    print("Pure d!=0 rational obstruction: unique guard-surviving candidate has xi=0 and K=0.",flush=True)
 
 
 def main():
