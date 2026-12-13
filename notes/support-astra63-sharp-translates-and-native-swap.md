@@ -283,6 +283,71 @@ arbitrary rescaling after seeing an entire source, for the
 simultaneous two-block swap, or for \(\delta\le1/3\).
 
 
+
+### Full native ledger without a global cap of raw lifts
+
+An independent audit by adversarial_endpoint supplies the following
+upgrade. No cap on individual raw residue fibres, and no deletion of
+small cells by size, is required in the final native assertion.
+For typical \(p\asymp n\), put
+\[
+         E_p(A)=\sum_{a\bmod p}|A\cap(a+p\mathbb Z)|^2\le Ln.
+\]
+This follows by summing divisors of the nonzero true root differences
+over the balanced prime bank, adding diagonals, and applying Markov
+with a slowly increasing loss. Write \(W_p=\sum_i m_i^2\le LT/p\)
+for the full native stock and let \(c_{i,a,b}\) count its individual
+owners with a given ordered raw residue pair in the marked head.
+The real equal-score condition gives
+\[
+                  \sum_{i,a,b}c_{i,a,b}^2
+                      \le E_p(A)^2\,L n^2\le Ln^4 .
+\]
+Indeed the head residues agree across two owners, so there
+are at most \(E_p(A)^2\) choices for all four true head roots.
+Their true head-score difference prescribes the difference
+of the two remaining true pair scores. The number of such
+tail pairs is at most \(T_4\le Ln^2\) by Cauchy--Schwarz
+for two translates of the same actual binary representation
+function. This does not assume any distribution of the individual
+lift counts.
+
+For \(1/3<\rho<\delta\), remove each side owner whose feature
+atom has more than \(m_i p^{-\rho}\) copies, using the same
+raw pair count because the feature is injective when \(r\ne0\).
+The absolute deleted number of octets is
+\(\ll p^\rho\sum c_{i,a,b}^2\le Lp^\rho n^4\). Also the
+number of true head pairs with \(r=0\bmod p\) is at most \(E_p(A)\).
+If \(d_h\) counts those pairs by their exact head score \(h\),
+the bad owner count in cell \((z,t)\) is
+\(\sum_{h\equiv t}d_h b_{z-h}\), where \(b\) is the true binary
+score distribution of the tail. Its squared sum over all cells
+is at most
+\(\|d*b\|_2^2\le\|d\|_1^2\|b\|_2^2\le Ln^4\).
+The absolute cost when paired with all other owners is thus
+at most \(Ln^2\sqrt{W_p}\).
+For each of the bounded number of singular binary levels
+modulo \(p\), there are at most \(3E_p(A)\) actual head pairs:
+the adjacency matrix \(g(a)+g(b)=t\) has row and column degree
+at most three, and \(2u_av_b\le u_a^2+v_b^2\) with the same
+raw residue counts \(u=v\). The same convolution estimate,
+using the corresponding head pairs, gives squared bad stock
+at most \(Ln^4\). These are all absolute deletions.
+
+Use the kept measures divided by their original \(m_i\).
+They have mass at most one and point cap \(p^{-\rho}\).
+They may be completed to probability measures with the same
+cap on the smooth feature curves (there are \(\asymp p\)
+regular points by Weil, enough since \(\rho<1\)), assigning
+zero signed weight to the added mass. Section 2 then bounds
+the signed sum on each cell by \(m_i^2p^{-c_\rho}\).
+All the deletions above are power-small against \(T/p\).
+Thus the fixed cell-frequency cancellation is on the full
+true native signed ledger, up to absolute power-small error.
+The original real displacement may be arbitrary throughout. This
+upgrade remains a cancellation receiver, not a lower bound for
+a nonzero frequency.
+
 ## 4. Finite checks and the limit of the fixed-frequency theorem
 
 Arbitrary source-adaptive scaling is not covered. Multiplying the
