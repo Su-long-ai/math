@@ -145,6 +145,46 @@ def product_fibre_fixture():
     return checks
 
 
+def raw_two_face_fixture():
+    curves = faces = 0
+    for p in (5, 7, 11, 13):
+        for a, b, c in ((1,0,0),(1,2,3),(-2,1,5)):
+            for r in range(p):
+                L = 3*a*r*r+2*b*r+c
+                B = 3*a*r+b
+                if not L % p or not (3*a*L-4*B*B) % p:
+                    continue
+                inv = pow(L, -1, p)
+                def F(t):
+                    return L*t+p*B*t*t+p*p*a*t**3
+                for d0 in (1, p-1):
+                    t_actual = 3*p+2
+                    u_actual = 2*p+2-d0
+                    chord = F(t_actual)-F(u_actual)
+                    coeff = d0*(3*a*L-4*B*B)*inv*inv % p
+                    def read(t):
+                        zz = (t-d0)%p
+                        for q in (p,p*p):
+                            diff = F(t)-F(zz)-chord
+                            assert diff%q == 0
+                            zz += q*(diff//q*inv % p)
+                        assert (F(t)-F(zz)-chord)%p**3 == 0
+                        return zz
+                    s0, s1 = read(0), read(1)
+                    for t in (-p, -1, 0, 1, p, p*p+3):
+                        assert (read(t)-s0-(s1-s0)*t-p*p*coeff*(t*t-t))%p**3 == 0
+                    curves += 1
+                    for d1,d2 in ((1,1),(1,2),(-1,p-1),(p+2,2*p+1)):
+                        t = t_actual
+                        assert (read(t+d1+d2)-read(t+d1)-read(t+d2)+read(t))%p**3 == (2*p*p*coeff*d1*d2)%p**3
+                        b1,b2 = (z+p*(2*B*d0*inv*z % p) for z in (d1,d2))
+                        fvals = {(i,j):p*(F(t+i*d1+j*d2)-F(u_actual+i*b1+j*b2))
+                                 for i,j in product(range(2),repeat=2)}
+                        assert (fvals[1,1]-fvals[1,0]-fvals[0,1]+fvals[0,0])%p**4 == (-2*p**3*L*coeff*d1*d2)%p**4
+                        faces += 1
+    return curves, faces
+
+
 if __name__ == "__main__":
     rng = Random(0x64D8)
     for _ in range(60):
@@ -170,3 +210,5 @@ if __name__ == "__main__":
     assert cube_count > 0 and carries > 0
     print(f"12 weighted Jensen cube checks ({cube_count} nonzero weighted shifts); "
           f"{carries} true deep Taylor cube carries; {projected} mixed-power fibre checks")
+    raw_curves, raw_faces = raw_two_face_fixture()
+    print(f"{raw_curves} normalized true chord charts; {raw_faces} forbidden-unit face controls")
