@@ -600,8 +600,7 @@ rational flexes and be proportional to \(S\), contradicting
 the independence of the pencil. This pays the ramified case.
 
 Thus **every class-ten moving configuration is paid**.
-Only the stationary nonsquare scalar case of class ten is
-left in this note.
+The stationary configurations are addressed in §§2–6.
 
 
 ## 2. Stationary simple-top class ten and the exact norm dependence
@@ -689,7 +688,7 @@ right side has order greater than two. For this order comparison
 extend the \(E_j\) identity across \(E_i\); its surviving terms are
 ordinary polynomial sections.
 Thus two nonzero \(t_j\)'s force all four bases to be elliptic.
-The nonsquare scalar case is **not** excluded in this note.
+The nonsquare scalar case is excluded by the nonreal flex comparison in §6.
 
 ## 3. All four norm scalars squares: descent and the finite pole
 
@@ -970,3 +969,122 @@ unpaid class.
 any cut. The [regression](../experiments/original_d9_d10_stationary_twelfth.py) only checks the algebra of the finite
 reduction, not these missing cases and not the proof of lifting
 or specialization.
+
+
+## 6. The nonsquare stationary scalars: a true nonreal flex comparison
+
+Continue the stationary order \((2,2,2,2)\) from §2 and suppose
+some \(t_k\ne0\). We do **not** assume anything about its sign,
+squareclass, or whether other scalars are squares. Choose distinct
+\(i,j\) other than \(k\). From (4), both \(B_i,B_j\) are elliptic.
+For either such head \(h\) write the degree-four anti component
+of \(J_h=\sqrt{\Delta_h}L_h/\sqrt{\lambda_h}\) as \(V_h\).
+It has a factor \(X_h\) because \(\deg\Delta_h=4\). At every
+\(E_e\), \(e\ne h\), (4) gives \(V_h^2=-t_e(S_e S)^2\).
+On an integral Fermat elliptic curve equality of squares gives
+one of the two constant signs, so
+\[
+ V_h=S\sum_{e\ne h}p_{he}S_e+\gamma_h\Pi,\qquad p_{he}^2=-t_e.          \tag{7}
+\]
+Indeed subtract those matching restrictions; the residual
+vanishes on the three other coordinates and still contains
+\(X_h\), so it is a multiple of \(\Pi\). We work over the
+algebraic closure of the constant field here. All \(p,\gamma\)
+are algebraic constants, not functions of the head.
+
+In the translated gauge of §2, \(F_h=G_h/\sqrt{\lambda_h}\)
+has highest terms \(A+a\Pi\). Since
+\(q_h=(F_h+J_h)/\sqrt{\lambda_h}\), at either infinity of \(B_h\)
+one has, with the sign of \(\sqrt{\Delta_h}\) encoded by \(\sigma\),
+\[
+ q_h=S_h S+aS_h+\sigma\left(S\sum_{e\ne h}p_{he}S_e/X_h+
+                  \gamma_h S_h\right)+O_{\deg}(2).                 \tag{8}
+\]
+The term \(O_{\deg}(2)\) means a coefficient of \(Y\)-degree \(m\)
+grows at most as \(x_h^{2-m}\) at that infinity; compare Laurent
+germs in the monic score gauge. The displayed polynomials
+need no pure cube reduction. The expansion of \(1/\sqrt{\lambda_h}\)
+differs from \(1/x_h\) in degree \(-3\), so its correction to
+the degree-five leading form is included in the error.
+The height grading follows directly by rescaling \(Y=x_h\widetilde Y\)
+in the monic integral score quotient as in §2. It is valid
+even for coefficients with poles at the finite roots of \(\lambda_h\).
+
+For \(h=i\), the exact cubic-in-\(Y\) coefficient section is
+\[
+ [q_i]_3 = x_i S_i+aS_i+
+ u_i\left(S_Y\sum_{e\ne i} p_{ie}\prod_{b\notin\{i,e\}}Y_b
+                                     +\gamma_i S_i\right),          \tag{9}
+\]
+where \(S_Y\) omits \(X_i\), and \(u_i\in\overline{\mathbb Q}(B_i)\)
+has limits \(+1,-1\) at the two infinity places. Here is the
+reason that (9) is exact rather than a formal asymptotic. From
+the coefficient valuations in (2), the finite pole divisor of
+\(q_i\) on \(B_i\) has degree at most two: both minima are
+nonpositive (fixed normalized boundary), their sum is bounded
+below by \(-v(\lambda_i)\), and summing over all finite places
+counts each pole twice. A cubic coefficient after removing
+\(x_i S_i\) is bounded at both infinities by (8), and lies in
+the corresponding \(L(D)\) of degree at most two. Since
+\(p_{ik}\ne0\), the two cubic limiting vectors differ: test
+their difference on \(Y_k=0\) at a nonreal flex, where
+\(S_Y \prod_{b\notin\{i,k\}}Y_b\ne0\). Hence \(L(D)\) contains
+a function with distinct limits, and on the elliptic curve
+its dimension is exactly two. Normalize the nonconstant
+function to limits \(+1,-1\), and (9) follows coefficientwise
+from the two evaluations. In particular \(u_i\) is not a
+rational function of \(x_i\), even after algebraic closure.
+
+Now restrict the true normalized surface to the **generic**
+fibre over the head \(B_i\). At a nonreal flex of its fixed
+boundary with \(X_k=0\), choose the coordinates
+\((Y_j,Y_\ell)=(1,r)\) on the boundary, \(r^3=-1,\ r\ne-1\).
+The point on this curve is simple and smooth, since \(D_i\)
+has a simple transverse boundary zero there. Use \(t\) as a
+uniformizer, so \(x_j=1/t\), \(x_\ell=r/t+O(1)\), and \(x_i\)
+is fixed in the ground function field. The first jet of the
+quartic boundary in \(Y_k\) is \(r(1+r)Y_k\).
+The first subleading coefficient in (9) at the point is
+\(r(1+r)p_{ik}u_i\). Changes of the solved ambient Fermat
+coordinate with \(t\), including from translating the score,
+do not change this first jet because the leading boundary has
+the factor \(Y_k\). Consequently
+\[
+                   x_k=Y_k/t\longrightarrow -p_{ik}u_i.            \tag{10}
+\]
+
+At that same normalized branch \(x_j\) has its simple pole
+and the image lies at a single fixed infinity of \(B_j\), with
+its sign \(\sigma\) in (8). The curve is contained in the true
+quartic equation for head \(j\): the Stein map to \(B_j\) on
+the original surface restricts to the generic \(i\)-curve,
+and extends on its normalization. Evaluate (8) on this
+branch and divide by \(x_j^2\). The displayed terms contribute
+\[
+       r(1+r)\big[x_i x_k+
+                      \sigma (p_{ji}x_k+p_{jk}x_i)\big].
+\]
+Indeed \(S_j=x_i x_k x_\ell\), \(S/x_j\to1+r\); among the
+three other \(S_e/X_j\) only \(x_k x_\ell\) and \(x_i x_\ell\)
+survive after dividing by \(x_j\). The error contributes an
+algebraic constant depending on \(r\) and the infinity sign:
+any factor of the finite coordinates \(x_i,x_k\) decreases
+the above growth by at least one. The \(aS_j,\gamma_j S_j\)
+terms have lower growth and vanish. Thus (10) gives an
+identity of the ground function field
+\[
+         -p_{ik}(x_i+\sigma p_{ji})u_i+\sigma p_{jk} x_i
+                    =\text{algebraic constant}.
+\]
+Since \(p_{ik}\ne0\) and \(x_i\) is transcendental, this
+makes \(u_i\) rational in \(x_i\), contrary to its distinct
+two limits. This pays every nonsquare stationary scalar case,
+including when just one \(t_k\) is nonzero. No assumption on
+rational branch roots, squareclass, or a chosen finite pole
+profile has been used in this comparison.
+
+With §§1c–1d, §6 and the all-square proof, **all class-ten
+survivors are now paid**. The class-nine four-active stratum
+and the smaller classes that can now carry twelfth components
+still need work; in particular the established uniform supplied
+threshold remains \(1/12\). The scalar moment itself remains open.
