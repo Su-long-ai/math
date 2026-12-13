@@ -167,7 +167,7 @@ def scaled_pure():
     print("Pure d!=0 rational obstruction: unique guard-surviving candidate has xi=0 and K=0.",flush=True)
 
 
-def scaled_nonpure_specials():
+def scaled_nonpure_data():
     X,p,q,a0,b0,gam,delt,xi = s.symbols("X p q a0 b0 gam delt xi")
     aa,bb,cc=-3*X+a0,X+b0,6*X**2+gam*X+delt
     E2=-p*p*aa*aa/3-3*(X+q)*aa*bb-p*bb*bb
@@ -184,6 +184,11 @@ def scaled_nonpure_specials():
     kx=s.factor(kr/4-Q.nth(1).subs(gam,g).subs(delt,dl).subs(b0,b).subs(xi,xx))
     eq=s.factor(Q.nth(2).subs(gam,g).subs(delt,dl).subs(b0,b).subs(xi,xx))
     ll=s.factor(Q.nth(0).subs(b0,b))
+    return p,q,a0,b,xx,kr,kx,eq,ll
+
+
+def scaled_nonpure_specials():
+    p,q,a0,b,xx,kr,kx,eq,ll=scaled_nonpure_data()
     cases=[
         ("d=0",{p:s.Rational(1,12)},a0),
         ("a0=0",{a0:0},p),
@@ -212,12 +217,54 @@ def scaled_nonpure_specials():
                 print(tag,"RATIONAL SPECIAL",vr,qr,"kr",KR,"kx/kr",U,"xi",XIR,"K*",K0,flush=True)
 
 
+def nonpure_curve(modulus=None):
+    p,q,a,b,xi,kr,kx,eq,K=scaled_nonpure_data()
+    F=s.Poly(eq,q,p,a,domain=s.QQ).clear_denoms()[1].as_expr()
+    V=s.Poly(kx**3-xi*kr**3,q,p,a,domain=s.QQ).clear_denoms()[1].as_expr()
+    print("NONPURE curve input tridegrees", [s.Poly(z,q,p,a).degree_list() for z in (F,V)],flush=True)
+    if modulus is None:
+        field=s.QQ.frac_field(p,a)
+    else:
+        field=s.GF(modulus).frac_field(p,a)
+    FF=s.Poly(F,q,domain=field)
+    VV=s.Poly(V,q,domain=field)
+    W=VV.rem(FF)
+    print("remainder degree in q",W.degree(),flush=True)
+    assert FF.degree()==2 and W.degree()==1
+    nums=[s.Poly(W.nth(j),q,domain=field).nth(0) for j in range(2)]
+    _,G=s.fraction(s.together(W.nth(0)))
+    # Use the primitive pair after clearing a common denominator.
+    n0,d0=s.fraction(s.together(W.nth(0)))
+    n1,d1=s.fraction(s.together(W.nth(1)))
+    LL=s.Poly(n1*d0,p,a,modulus=modulus) if modulus else s.Poly(n1*d0,p,a,domain=s.QQ)
+    MM=s.Poly(n0*d1,p,a,modulus=modulus) if modulus else s.Poly(n0*d1,p,a,domain=s.QQ)
+    gg=s.gcd(LL,MM)
+    L,M=LL.exquo(gg),MM.exquo(gg)
+    print("cleared L,M bidegrees",[z.degree_list() for z in (L,M)],flush=True)
+    fp=lambda f:s.Poly(f,p,a,modulus=modulus) if modulus else s.Poly(f,p,a,domain=s.QQ)
+    RR=fp(FF.nth(2))*M*M-fp(FF.nth(1))*M*L+fp(FF.nth(0))*L*L
+    for guard in (fp(1-12*p),fp(p),fp(a),fp(432*b)):
+        while not RR.is_zero and RR.rem(guard)==0:
+            RR=RR.exquo(guard)
+    print("nonpure projected net degree",RR.degree_list(),RR.total_degree(),flush=True)
+    if modulus is None:
+        fs=RR.factor_list()[1]
+        print("nonpure projected factors",[(z.degree_list(),z.total_degree(),e) for z,e in fs],flush=True)
+        for z,e in fs:
+            print("nonpure projected factor",z.as_expr(),e,flush=True)
+    else:
+        print("projected p-section degrees",[(k,fp(RR.as_expr().subs(p,k)).degree(a)) for k in range(5)],flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mod", type=int, default=None)
-    ap.add_argument("--branch", choices=["zero", "unit", "all", "general", "reduced", "reduced-general", "scaled", "scaled-specials"], default="all")
+    ap.add_argument("--branch", choices=["zero", "unit", "all", "general", "reduced", "reduced-general", "scaled", "scaled-specials", "nonpure-curve"], default="all")
     ap.add_argument("--method", choices=["f5b", "buchberger"], default="f5b")
     args = ap.parse_args()
+    if args.branch == "nonpure-curve":
+        nonpure_curve(args.mod)
+        return
     if args.branch == "scaled-specials":
         scaled_nonpure_specials()
         return
