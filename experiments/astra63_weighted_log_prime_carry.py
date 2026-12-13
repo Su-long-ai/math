@@ -45,7 +45,7 @@ def check_crt(A, q, q_next, k, ell):
     low = fold(A, k)
     low_rep = {x % q: x for x in low}
     assert len(low_rep) == q
-    core = {x // q : x in fold(A, 2*k) if x % q == 0}
+    core = {x // q for x in fold(A, 2*k) if x % q == 0}
     high_rep = {x % q_next: x for x in fold(core, ell)}
     assert len(high_rep) == q_next
     combined = set()
