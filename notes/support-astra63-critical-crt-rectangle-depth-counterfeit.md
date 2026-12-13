@@ -1,4 +1,4 @@
-# A critical-height CRT rectangle can fake two extra modulus digits
+# Critical-height copies can fake CRT rectangle energy through depth three per prime
 
 This is an obstruction to a **modular-only** receiver at depth four,
 not a counterexample to any claimed upper on **equal integer lags**.
@@ -20,6 +20,8 @@ for which at least \(n^{4-40\epsilon-o(1)}\) ordered pairs of
 rectangles have **eight distinct roots**, both actual lags
 nonzero, and the same lag modulo \(p^2q^2\). The same is possible
 modulo \(p^3q\) (or \(p q^3\)), in a separately chosen set.
+The second construction below gives excess modular energy even at
+\(p^3q^3\), after excluding true zero carry and both zero-norm cases.
 
 In comparison the proposed exact-lag target scale
 \(n^{11/2}/(pq)^3=n^{5/2-6\epsilon+o(1)}\) is strictly smaller.
@@ -83,7 +85,95 @@ costs \(O(K^2)\) opposite rectangles per first rectangle, which
 is power-small beside \(n^{2-20\epsilon}\). All the advertised
 fully proper modular pairs remain.
 
-The construction explains why one needs either higher depth
-(such as \(p^3q^2\)), actual lift/carry information, or a new
-true integer argument for the target. It makes no claim at
-that higher depth. No code or numerical regression is used.
+## Depth \(p^3 q^3\), with true nonzero carry and no zero norm
+
+Now fix \(0<\epsilon<1/24\) and distinct primes
+\(p,q\asymp n^{1/2+\epsilon}\), away from 2 and 3. There is a
+different example at the same actual height \(M=n^2\), with
+the same single-root cell rule and the same
+\(O(n/\min(p,q))\) caps, for which
+\[
+ \#\{\text{fully proper rectangle pairs of true nonzero lags
+    equal mod }p^3q^3\}\gg n^{3-18\epsilon}.
+ \tag{1}
+\]
+Both real first-moment carries are nonzero in every counted
+pair. Both signed raw-gap norm tests are nonzero on each shore.
+Since \(3-18\epsilon>5/2-6\epsilon\), (1) still exceeds the
+proposed exact-lag target scale. In particular this also
+obstructs \(p^3q^2\) and \(p^2q^3\) in this fixed-pair setting.
+
+Take small fixed constant multiples
+\(R\asymp M/q^3,\ C\asymp M/p^3\), and start with the true
+integer grid
+\[
+  X_{r,s}=x_0+q^3 r+p^3s,\qquad 1\le r\le R,\quad 1\le s\le C.
+\]
+Here \(R,C\asymp n^{1/2-3\epsilon}\) are smaller than both
+primes. The base grid therefore occupies distinct raw CRT cells
+and it fits in \([1,M]\) with room to spare when \(x_0\le p^2\).
+Within the upper half of the rows choose an interval \(U\) of
+length comparable to \(R\), with endpoints summing to \(r_0\).
+Its two halves are interchanged by \(r\mapsto r_0-r\);
+discard the midpoint if needed. Reserve two disjoint lower row
+intervals of length comparable to \(R\). Use an upper and a
+lower column interval, both of length comparable to \(C\).
+
+Add \(D=pq\) to exactly the cells in \(U\) times the upper
+column interval; write \(x_{r,s}\) for the actual modified roots.
+This does not alter any raw cell. Choose \(x_0\in[1,p^2]\) with
+\[
+ 2x_0+q^3r_0+D\equiv0\pmod{p^2}.
+\]
+The root heights remain \(\le M\) because \(M\gg p^2+D\) and
+the base widths were chosen with fixed slack.
+
+Pair the actual upper-right anchors \((r,s)\) and
+\((r_0-r,s)\), one in each upper row half, with the same upper
+column \(s\). For the first rectangle choose any row in the first
+reserved lower interval; for the second choose any in the other.
+Choose each lower column independently from the lower column
+interval. The upper-right corner is the only changed cell in
+each rectangle. All eight roots are distinct: the two
+rectangles use disjoint sets of row labels.
+
+Each base lag is divisible by \(p^3q^3\). Indeed for a genuine
+additive rectangle of gaps \(h,k\) the pure-cubic lag is
+\(3hk(2X+h+k)\), and here one gap is divisible by \(p^3\) and
+the other by \(q^3\). The modification of a largest corner
+\(X\) adds the strictly positive score
+\(J(X)=(X+D)^3-X^3\). For the paired largest old corners
+\(X=X_{r,s},Y=X_{r_0-r,s}\), the exact difference is
+\[
+ \frac{J(X)-J(Y)}D=3(X-Y)(X+Y+D).
+\]
+The first factor \(X-Y\) is divisible by \(q^3\), the second
+\(X+Y+D\) by \(p^2\). Consequently the **actual modified**
+lags match modulo \(p^3q^3\), independent of the chosen lower
+neighbours. The actual lags are positive (both the oriented
+base lag and the added score are positive). The actual first
+moment carry is exactly \(D\).
+
+For the horizontal signed chords, the negative gap has
+magnitude \(h\), and the positive gap is \(h+D\). The latter
+also has larger positive centre sum. Thus
+\(h_1 t_1^2+h_2 t_2^2>0\), which rules out the zero-Pell-norm
+test; the vertical calculation is identical. Counting
+\(\gg R C\) anchor pairs and \(\gg R C\) independent lower
+choices on each shore proves (1).
+
+The displayed grid has \(RC\asymp n^{1-6\epsilon}\) roots.
+Fill to \(n\) using unused raw unit cells and their least
+positive CRT representatives. This is possible with the
+required caps: take a cap of order \(2n/\min(p,q)\); until
+\(n\) roots have been inserted, a fixed proportion of rows
+and of columns are below cap, with \(\gg pq>n\) corresponding
+cells. The occupied base grid was already below cap.
+The fill cannot change the counted actual roots or their lags.
+
+The example depends on the prescribed pair \(p,q\); it does
+not rule out an averaged lemma for many typical prime pairs
+chosen after one fixed set \(A\). And it does not establish
+any excess of *equal integer* lags. One needs more than a
+three-digit-per-axis modular obstruction in the fixed-pair
+formulation. No code or numerical regression is used.
