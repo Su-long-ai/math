@@ -139,3 +139,16 @@ Suppose in another model a list of genuine characters, perhaps much longer than 
 Here is the elementary floating argument. At a given \(g\) start with the fractional vector \(t_i=\{\chi_i(g)\}\). Preserve any row whose remaining floating coefficients have sum of absolute values \(>B\). There are strictly fewer such rows than floating variables by the column bound. Move in a nonzero real null direction of these rows, staying in the cube until a variable is integral, and iterate. Once a row ceases to be protected, its remaining possible change is at most \(B\), so the final zero-one vector \(\varepsilon\) satisfies \(\|Ct-C\varepsilon\|_\infty\le B\). The aggregate \((Ct)_j\bmod1\) is a genuine character. Since \(C\varepsilon\) is integral, the integer winding differs from \((C\varepsilon)_j\) by at most \(B+1\). The physical reading of \(C\varepsilon\) has only the original \(K\) genuine subset-sum choices. This gives the stated winding budget and no numerical approximation.
 
 Taking the \(v_j\)'s to be any maximal dissociated sublist always gives signed representations with entries in \(\{-1,0,1\}\) and \(r\le\log_2 K\). Without column sparsity, preserving all rows until only \(r\) fractional variables remain and then rounding gives the weaker \(K(2r+3)^r\). It is still subpower when \(\log(2K)\log\log(3K)=o(\log n)\). This section assumes the long character list and its weight subset-sum alphabet; it does not manufacture characters from an arbitrary small cocycle palette.
+
+
+## 8. Weighted sparse integer lifts suffice
+
+The sparsity cost can be weighted by the actual defect law, rather than imposed separately on every entry of the palette. Suppose there is an exact lifted cocycle \(\widetilde D:G^2\to\mathbb Z^r\), with a fixed real linear score reading equal to \(D\). If
+\[
+                    B=\mathbb E_{g,h}\|\widetilde D(g,h)\|_1 ,
+\]
+then averaging gives \(V(g)=\mathbb E_h\widetilde D(g,h)\), \(\delta V=\widetilde D\), and \(\mathbb E\|V\|_1\le B\). Each coordinate of \(V\bmod\mathbb Z^r\) is a genuine character. At most \(O(B)\) are nontrivial, by summing their fixed positive mean circle norms. On a set of measure at least \(3/4\), \(\|V\|_1\le4B\) and the vector of centered integer windings has \(\ell^1\)-norm \(O(B+1)\). Its number of possibilities is at most
+\[
+                  2^{O(B+1)}\binom{r+O(B+1)}{O(B+1)} .
+\]
+Thus if \(B=o(\log n)\) and this expression is subpower, the lifted score has a suitable bounded-role decomposition on that good set. The same two-good-translates argument moves it to a large genuine score core with one extra true defect-palette label. For example \(B=O(1)\), \(r=n^{o(1)}\) suffices, as does \(B=O(r)\), \(r=o(\log n)\). This confirms the receiver can ignore extremely rare costly labels. A true weighted-sparse integral lift is still a hypothesis.
