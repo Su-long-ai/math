@@ -1,7 +1,8 @@
 """Finite identities only, not the physical projection or the analytic supply."""
 from cmath import exp, pi
 from fractions import Fraction
-from math import gcd
+from math import gcd, isqrt
+from collections import Counter
 
 
 def trimmed(a):
@@ -143,3 +144,37 @@ for wanted in range(target):
     )
     assert abs(total - target * count / group) < 1e-8
 print("cyclic autocorrelation Wiener 1 and signed defect averaging verified")
+
+# Exact floor of sqrt(2)u with signed labels, avoiding float boundary tests.
+for width in (1300, 8192, 17031):
+    for m in (7, 17, 31, 46, 101):
+        bins = Counter()
+        for u in range(-width, width + 1):
+            root = isqrt(2 * u * u)
+            v = root if u >= 0 else -1 - root
+            bins[(u % m, v % m)] += 1
+        assert max(bins.values()) <= 10 * (1 + (2 * width + 1) / (m * m))
+print("two real-scale spacing cap: 15 signed interval/period checks")
+
+# Pair classes are disjoint, so their joint squared Fourier budget is a
+# subcount of the unrestricted fourth budget (including nontrivial repeats).
+for mod in (20, 36, 75):
+    z_scores = [x ** 3 + 2 * x + 1 for x in range(7, 13)]
+    labels = [0, 2, 1, 0, 2, 3]
+    all_pairs = Counter()
+    partition = [Counter() for _ in range(7)]
+    for i, x in enumerate(z_scores):
+        for k, y in enumerate(z_scores):
+            residue = (x + y) % mod
+            all_pairs[residue] += 1
+            partition[labels[i] + labels[k]][residue] += 1
+    joint = sum(v * v for group in partition for v in group.values())
+    unrestricted = sum(v * v for v in all_pairs.values())
+    assert joint <= unrestricted
+    numerically = 0.0
+    for group in partition:
+        for a in range(mod):
+            value = sum(count * turn(Fraction(a * residue, mod)) for residue, count in group.items())
+            numerically += abs(value) ** 2
+    assert abs(numerically - mod * joint) < 1e-8
+print("disjoint true pair classes: exact squared budgets on three moduli")
