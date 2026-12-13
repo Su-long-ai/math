@@ -103,7 +103,7 @@ Here \(H_0\) denotes the hyperplane class, not a true four-score. For \(\kappa=0
 
 For \(\kappa\ne0\), here is the arithmetic check for using the *specialized*, not only generic,
 line action in
-[Lyczak, Integral points on symmetric affine cubic surfaces](https://link.springer.com/article/10.1007/s00229-023-01498-z),
+[H. Uppal, Integral points on symmetric affine cubic surfaces](https://link.springer.com/article/10.1007/s00229-023-01498-z),
 Propositions 5.6 and 5.11 and Remark 5.14. In that paper put
 \(a=\kappa,b=0,n=K\). Outside its displayed exceptional denominator, the field
 of definition of the 27 lines is the compositum of the splitting fields of
