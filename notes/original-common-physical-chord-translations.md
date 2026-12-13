@@ -407,80 +407,90 @@ tiny calibration carries their moment.
 
 Take arbitrarily large primes \(p\equiv1\bmod(4\cdot13\cdot19)\);
 there are infinitely many by Dirichlet, and quadratic reciprocity
-makes \(19/13\) a square modulo each of them. Choose \(p\le k<3p\)
-with \(p\Vert w=13k^2-19\) (move the root by \(p\) if needed).
-Put \(t=38-286k,\ y=11w+kt,\ v=w+t\). Then
-\[
-                          13y^2-19v^2=1554w^2
-\]
-by substituting the line \(y-11w=k(v-w)\).
-The positive dyads
+makes \(19/13\) a square modulo each. Let \(k_0\) be a square root.
+Use the lattice \(a\equiv k_0 b\bmod p\) in \(\mathbb Z^2\),
+of determinant \(p\). A nonzero vector has
+\(w=13a^2-19b^2\) nonzero and divisible by \(p\); hence its
+norm is at least a fixed constant times \(\sqrt p\).
+Minkowski's second theorem gives two independent vectors of norm
+\(O(\sqrt p)\), so this lattice has covering radius \(O(\sqrt p)\).
+Use a target sufficiently far inside the cone
+\(9<a/b<11\) to find \(a,b\asymp\sqrt p\) there.
+Then \(w\asymp p\), \(p\Vert w\), and \(b\) is a \(p\)-unit,
+for sufficiently large \(p\).
+
+Put \(t=38b-286a,\ y=11w+at,\ v=w+bt\). Substitution gives
+\(13y^2-19v^2=1554w^2\). Thus the positive dyads
 \[
              (13w-y,\,19w-v),\qquad(19w+v,\,13w+y)
 \]
-therefore have the same difference of cubes, for large \(k\).
-Write \(g_1,g_2\) for their gaps and \(T_0,T_1\) for their doubled
-centres. Explicitly set
+have the same difference of cubes. Write \(g_1,g_2\) for their
+gaps and \(T_0,T_1\) for their doubled centres:
 \[
-    g_1=-16w+(1-k)t,\quad g_2=-4w+(1-k)t,\quad
-    T_0=20w-(k+1)t,\quad T_1=44w+(k+1)t,\quad
+    g_1=-16w+(b-a)t,\quad g_2=-4w+(b-a)t,\quad
+    T_0=20w-(a+b)t,\quad T_1=44w+(a+b)t,\quad
     A_*=g_2T_1-g_1T_0 .
 \]
-Here \(g_i,T_j\asymp p^2\), \(A_*\asymp p^4\),
-\(p\Vert g_2-g_1\), \(g_1\equiv g_2\) is a unit, and \(T_0\equiv
--T_1\ne0\bmod p\). The only extra exclusion is a fixed finite
-set of primes for which \(t\equiv0\bmod p\) at the chosen
-root; \(13k^2=19\) and \(286k=38\) have no common rational root.
-Consequently \(A_*\) is also a \(p\)-unit.
+All of \(g_i,T_i\asymp p\), \(A_*\asymp p^2\);
+\(p\Vert g_2-g_1\), \(g_1\equiv g_2\) is a unit, and
+\(T_0\equiv-T_1\ne0\bmod p\). In checking these residues,
+\(t\not\equiv0\bmod p\) outside finitely many primes since
+\(13k_0^2=19\) and \(286k_0=38\) have no common rational root.
+Consequently \(A_*\) is a \(p\)-unit. We also use
+\(g_1/(6w)>1/2\) uniformly on the chosen cone.
 
-Fix any depth \(j\ge4\), set \(b=j-2,\ l=2g_1\), and choose
-an even integer \(R\asymp p^{2b}\) with
+Fix any depth \(j\ge4\), set \(\lambda=p^{j-2}\),
+\(W=(g_2-g_1)/p,\ C=2W,\ l=T_0 C^2,\ A_0=T_0C\). Thus
+\(W,C\asymp1\), \(l,A_0\asymp p\), and \(lT_0=A_0^2\).
+Take the genuine square completion
 \[
-                  d=A_*+\frac{g_2-g_1}{p}R\equiv0\bmod 2p^{2b}.
+ d=-\lambda^2 C^2,\quad u=\lambda C(A_0+\lambda C),\quad
+ s=u+d=\lambda C A_0,\quad v'=A_0^2 .
 \]
-It exists: \((g_2-g_1)/p\) is a unit, it and \(A_*\) are even,
-and one can first solve modulo \(p^{2b}\) and then fix parity.
-Put
+Here \(v'=s(lT_0+s)/u\), so
+\(R_1=v'+u,\ R_2=lT_0+2s,\ R_3=v'-u\) satisfy
+\((lT_0)^2+R_1^2=R_2^2+R_3^2\) and are all congruent to
+\(lT_0\bmod\lambda\), with the required parity.
+Use gap \(lg_1\) on these three dyads and replace the \(lT_0\)
+dyad by the second original taxi dyad scaled by \(l\).
+The resulting raw face has
 \[
- r=2g_1R,\qquad u=d/p^b,\qquad s=u+d,\qquad
-                         v'=s(lT_0+s)/u=(1+p^b)(lT_0+s).
+ \Delta_1=(g_2-g_1)l,\qquad
+ \Delta_2=A_*l^2-2g_1 l d,\qquad \Delta_3=0.
 \]
-Use the same three centres \((v'+u,lT_0+2s,v'-u)\) and replace
-the \(lT_0\) dyad by the second equal-cube-score dyad scaled by \(l\).
-The centres are even and congruent to \(lT_0\bmod p^b\). The
-resulting raw face has
-\(\Delta_1=(g_2-g_1)l,\ \Delta_3=0\), and
-\[
-             \Delta_2=A_*l^2-2g_1 l d=-r\Delta_1/p .
-\]
-Now take the **pure cube** at every actual root \(x'=r+px\).
-The actual cube face is zero by
+Put \(r=(2g_1d-A_*l)/W\), an integer and a \(p\)-unit because
+\(W\mid l,d\) and \(p\nmid A_*lW\).
+Then \(\Delta_2=-r\Delta_1/p\), so the actual pure cube face
+on roots \(x'=r+px\) is zero by
 \(p^3\Delta_3+3rp^2\Delta_2+3r^2p\Delta_1=0\).
-All four chord scores are fixed modulo \(p^j\); the centre
-congruence proves this for gap \(lg_1\), and the replacement
-differs by \(6r p^2g_1 l d\), also zero modulo \(p^j\).
-All chords are in the same unit raw class \(r\bmod p\);
-the shared normalized gap is a unit. The three unchanged
-first-root readings are the same modulo \(p\), whereas the
-replaced first root differs. The unit steps therefore do not
-make this a raw-affine face.
 
-Here \(l\asymp p^2,\ r\asymp p^{2b+2},\ d\asymp p^{2b+1}\),
-and \(v'\asymp p^{3b+1}\); the maximum actual height is
-\(M\asymp p^{3j-4}\). The eight actual roots are positive and
-distinct for all sufficiently large \(p\). The unchanged linear
-centre exceeds the replaced centre by order \(p^{2b+1}\)
-before the final dilation, while both their gaps and the
-replaced centre are only order \(p^4\). The two largest centres
-differ by \(2u\); their four endpoints do not coincide when
-\(u\ne lg_1\), and at most one admissible \(R\) is excluded by
-that equality. Adjoin the eight to
-\([1,\lfloor\sqrt M\rfloor]\cap\mathbb Z\).
-The Hua and triangle argument gives
-\(n\asymp\sqrt M,\ T_8=n^{5+o(1)}\), with
+The three unchanged scores and the old \(lT_0\) score agree
+modulo \(p^j\) by the centre congruence modulo \(\lambda\).
+Replacing that old chord changes the score by
+\(6r p^2g_1 l d\), also zero modulo \(p^j\).
+The normalized raw gap is a unit, while the three unchanged
+first-root readings agree modulo \(p\) and the replaced first
+root differs. Thus the score face has two \(p\)-unit initial
+raw directions, but the actual raw face is not affine.
+
+All eight actual roots are negative of order
+\(p\lambda^2=p^{2j-3}\) before a common sign reflection:
+\(r=-p\lambda^2 C^2(g_1/(6w))+o(p\lambda^2)\),
+while the centres of the extreme chords are
+\(\pm\lambda^2 C^2+o(\lambda^2)\); their two endpoints have
+half those leading offsets. The ratio \(g_1/(6w)>1/2\)
+puts all real roots on the same strict negative scale.
+The \(R_2\) centre has order \(\lambda p\), distinct in scale
+from the replaced centre of order \(p^2\), so all eight roots
+are distinct. Reflect to positive roots; this flips all scores
+and raw digits' signs, preserving the checked properties.
+Adjoin the eight to \([1,\lfloor\sqrt M\rfloor]\cap\mathbb Z\).
+The same Hua and triangle argument gives
 \[
-                              p\asymp n^{2/(3j-4)} .
+           M\asymp p^{2j-3},\qquad
+           n\asymp\sqrt M,\quad T_8=n^{5+o(1)},\qquad
+                         p\asymp n^{2/(2j-3)} .
 \]
-In particular at depth four, \(p\asymp n^{1/4}\).
+In particular at depth four, \(p\asymp n^{2/5}\).
 Only a local original face is calibrated; no real winner mass
 or availability of simultaneously affine raw readings is asserted.
