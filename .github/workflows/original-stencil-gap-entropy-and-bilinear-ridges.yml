@@ -1,0 +1,17 @@
+name: Stencil gap entropy and formal ridge tests
+on:
+  push:
+    paths:
+      - "notes/original-stencil-gap-entropy-and-bilinear-ridges.md"
+      - "experiments/original_stencil_gap_entropy_and_bilinear_ridges.py"
+      - ".github/workflows/original-stencil-gap-entropy-and-bilinear-ridges.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  incidence-rank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_stencil_gap_entropy_and_bilinear_ridges.py
