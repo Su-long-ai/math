@@ -249,7 +249,7 @@ def taxi_lattice_point(k,p):
             break
         V=(V[0]-q*U[0],V[1]-q*U[1])
     radius=max(map(abs,U+V))
-    X,Y=1000*radius,100*radius
+    X,Y=100*radius,10*radius
     det=U[0]*V[1]-U[1]*V[0]
     a0=nearest(X*V[1]-Y*V[0],det)
     b0=nearest(U[0]*Y-U[1]*X,det)
@@ -265,13 +265,14 @@ def taxi_lattice_point(k,p):
 
 def pure_growing_face_family():
     checked = []
-    for p in range(103,860):
-        if not is_prime(p) or p in (13,19):
+    for p in range(200000003,200004003,4):
+        if not is_prime(p):
             continue
-        roots = [k for k in range(p) if (13*k*k-19)%p==0 and (38-286*k)%p]
-        if not roots:
+        residue=19*pow(13,-1,p)%p
+        k=pow(residue,(p+1)//4,p)
+        if k*k%p!=residue or not (38-286*k)%p:
             continue
-        a,b=taxi_lattice_point(roots[0],p)
+        a,b=taxi_lattice_point(k,p)
         w=13*a*a-19*b*b
         t=38*b-286*a
         y,v=11*w+a*t,w+b*t
@@ -303,7 +304,7 @@ def pure_growing_face_family():
             pairs=[(r+p*l*pair2[0],r+p*l*pair2[1])]
             pairs += [(r+p*((T+l*g1)//2),r+p*((T-l*g1)//2)) for T in mids]
             flat=set(sum((list(pair) for pair in pairs),[]))
-            assert len(flat)==8 and max(flat)<0
+            assert len(flat)==8 and max(flat)<0, (p,depth,r,sorted(flat))
             hs=[-x**3+y**3 for x,y in pairs]
             assert hs[0]+hs[1]==hs[2]+hs[3] and len({h%p**depth for h in hs})==1
             ts=[-(x-r)//p for x,y in pairs]
