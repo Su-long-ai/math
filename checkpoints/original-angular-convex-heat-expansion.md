@@ -88,18 +88,14 @@ Let \(m_B\) be uniform probability on \(B\). The lower bound is a finite positiv
 \]
 All norms here use counting and finite transforms are unnormalized sums of probability weights.
 
-For the upper bound, put disjoint intervals of a common length \(\ell\le1/(10D)\) about the actual teeth; choose \(\ell>0\) small enough that these intervals all remain in \(|F|\ge V/(2L)\), using continuity (or the derivative bound). Let \(G\) be their indicator on the real circle. For \(|h|\le D/2\) the identity
+For the upper bound on a fine-brightness grid, let \(G\) be the indicator of the disjoint intervals of length \(\ell=1/(10D)\) about the teeth. By hypothesis they remain in \(|F|\ge V/(2L)\). For \(|h|\le D/2\) the identity
 \[
  |\widehat G(h)|^2
  = (|B|\ell)^2|\widehat m_B(h)|^2
          \left(\frac{\sin(\pi \ell h)}{\pi\ell h}\right)^2
  \asymp (|B|\ell)^2|\widehat m_B(h)|^2
 \]
-holds with absolute constants, including \(h=0\) by continuity. Since \(\|G\|_2^2=|B|\ell\), the comparison between normalized frequency energies incurs a factor \(1/(D\ell)\) if \(\ell\) is chosen arbitrarily short. **To remove this factor, the calculation is performed on a translated fine grid with the original modulus copied as a period**, as follows.
-
-Choose any integer \(m\) large enough and subdivide the circle at length \(1/(mD)\); a tooth of \(B\) occupies an interval of length \(\ell=1/(mD)\), and \(m\) can be arbitrarily large. For \(G\) as above use not just the central period, but one centered integer period modulo \(mD\). Its frequencies split into \(O(m)\) consecutive translates of the represented period mod \(D\); \(W\) and \(\widehat m_B\) repeat exactly in absolute value. Instead of spending the physical estimate once per period, one may restrict the theorem to the fine-brightness hypothesis \(|F|\ge V/(2L)\) on intervals of length \(1/(10D)\) about \(B\), which is precisely the use at arbitrary fine grids in the stretched-log argument. Under that hypothesis take \(\ell=1/(10D)\) and the comparison costs only an absolute constant. The completely unrestricted \(D\) theorem (2) also follows, by the direct discrete variant below.
-
-For the fine-brightness hypothesis, apply the [one-slot stripping estimate, §2](https://github.com/Su-long-ai/math/blob/main/checkpoints/original-level-physical-fourier-gap.md#2-strip-one-actual-slot-before-counting-the-physical-frequencies) to each entire chart \({\cal Q}_t\). The [uniform small-rank occupancy theorem](https://github.com/Su-long-ai/math/blob/main/checkpoints/original-all-sublog-rank-and-fixed-near-unit-width.md#1-the-sharp-rank-range-for-this-argument) is uniform in its strides, shape and cardinality, so the resulting \(n^{o(1)}\) is independent of \(t\), even at very small \(t\). Divide by \(\|G\|_2^2\), use (4), (7) and (1), and bound the resulting energy by
+holds with absolute constants, including \(h=0\) by continuity. Since \(\|G\|_2^2=|B|\ell\) and \(D\ell=1/10\), the discrete and continuous normalized energies on this period differ only by an absolute factor. Apply the [one-slot stripping estimate, §2](https://github.com/Su-long-ai/math/blob/main/checkpoints/original-level-physical-fourier-gap.md#2-strip-one-actual-slot-before-counting-the-physical-frequencies) to each entire chart \({\cal Q}_t\). The [uniform small-rank occupancy theorem](https://github.com/Su-long-ai/math/blob/main/checkpoints/original-all-sublog-rank-and-fixed-near-unit-width.md#1-the-sharp-rank-range-for-this-argument) is uniform in its strides, shape and cardinality, so the resulting \(n^{o(1)}\) is independent of \(t\), even at very small \(t\). Divide by \(\|G\|_2^2\), use (4), (7) and (1), and bound the resulting energy by
 \[
  \frac{n^{1+o(1)}}{V^2}|{\cal Q}_t|^{1/3}
  \ \ll\ t^{-2/3}n^{o(1)} n^{\sigma/3}(n^3V^2/T)^{1/3}
