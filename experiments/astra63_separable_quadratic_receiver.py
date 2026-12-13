@@ -125,8 +125,36 @@ def marks_check():
     return sum(map(len,vertices.values())),len(pair_labels)
 
 
+def quartic_plane_comparison_check():
+    # The mixed-derivative elimination for P4=(r*y+s*z)*S3.
+    # Choose exact nonzero rational slopes; the necessary mixed coefficient
+    # equations solve to r*(alpha**3+beta**3-1)=0.
+    tested=0
+    for al, be, r in product((Fraction(-4,3),Fraction(2,3),Fraction(4,3)),
+                              (Fraction(-3,5),Fraction(1,5),Fraction(7,5)),
+                              (Fraction(-7,11),Fraction(0),Fraction(6,11))):
+        ss=-r*al**2/be**2
+        D_from_y=2*be*r-r/be**2
+        D_from_z=2*al*ss+r/be**2
+        assert (D_from_y-D_from_z)*be**2 == 2*r*(be**3+al**3-1)
+        tested+=1
+    # At [1:-1:0] and opposite nonzero coefficients, the cubic jet
+    # from z^3=-1-w^3 gives coefficient -4*a/3 in the diagonal quartic.
+    for a in (-7,-1,1,13):
+        z_coefficients={0:Fraction(-1),3:Fraction(-1,3)}
+        z4_cubic_jet=sum(
+            v[0][1]*v[1][1]*v[2][1]*v[3][1]
+            for v in product(z_coefficients.items(),repeat=4)
+            if sum(k for k,_ in v)==3
+        )
+        assert -a*z4_cubic_jet == Fraction(-4*a,3)
+        tested+=1
+    return tested
+
+
 if __name__ == "__main__":
     print("true joint mixed energy (total/zero/nonzero gap):",joint_energy_check())
     print("uniform curvature identities:",curvature_check())
     print("true common-score quotient normalization:",normalization_check())
     print("physical marked inventory / pairs:",marks_check())
+    print("quartic plane and infinity root jets:",quartic_plane_comparison_check())
