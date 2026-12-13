@@ -1,0 +1,17 @@
+name: Original native phase guarded paths
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'notes/support-astra63-guarded-paths-original-native-phase-lag.md'
+      - 'experiments/original_native_phase_guarded_paths.py'
+      - '.github/workflows/original-native-phase-guarded-paths.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_native_phase_guarded_paths.py
