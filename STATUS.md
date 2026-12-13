@@ -1,5 +1,20 @@
 # STATUS
 
+## Proved high ninth surface exclusions; scalar target OPEN
+
+At critical height and \(\delta>1/12\), substantial **supplied**
+low-degree cuts collapse to class three or four with at least one
+connected ninth head. [Proof and dependency map](checkpoints/original-high-ninth-surface-strata.md).
+The key new simultaneous branch-grid obstruction uses the
+degree-four no-rational-root condition and the full cubic difference
+law; naive interpolation over the good part of a \(4\times4\) grid
+alone would not work. The high-class cases, reviewed by the geometry,
+arithmetic and integration lines, concern the same true signed dyad.
+[Actions calibration](https://github.com/Su-long-ai/math/actions/runs/49141735185/job/151168017085)
+checks 14,176 grids, Fermat identities and true ledgers, not the
+asymptotic theorem. There is no supplied-cut implication from
+unrestricted \(T\).
+
 ## Proved / true score with moving power classes (OPEN scalar target)
 
 [Fourth-scale collision theorem](checkpoints/original-rational-shift-power-labels.md): arbitrary \(U\)-bank, \(J\)-list capture \(\le L n^2\sqrt{D_0 U J T}\) on the genuine paired stock, by two visible rational orders or a surviving quadratic and uniform ideal divisors. Profile separation is crucial. This is not a universal early-menu supply. Finite signed, mixed and critical-dilation checks on [789cbf4d](https://github.com/Su-long-ai/math/actions/runs/49140266734/job/151163316107) passed, including \(n=14,T=1,000,514\); §1 and the profile/list proof were independently reviewed.

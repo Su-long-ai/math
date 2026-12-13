@@ -1,0 +1,24 @@
+name: High ninth surface strata on true cubic levels
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-seventh-eighth-double-ninth-footprints.md'
+      - 'notes/support-astra63-d7-multiple-stationary-ninth-heads.md'
+      - 'checkpoints/original-d8-invariant-elliptic-two-clean-heads.md'
+      - 'checkpoints/original-d8-noninvariant-elliptic-boundary-divisors.md'
+      - 'checkpoints/original-d6-exactly-two-double-ninths.md'
+      - 'checkpoints/original-d6-one-double-ninth.md'
+      - 'checkpoints/original-d6-simultaneous-branch-grid.md'
+      - 'checkpoints/original-high-ninth-surface-strata.md'
+      - 'experiments/original_high_ninth_surface_strata.py'
+      - '.github/workflows/original-high-ninth-surface-strata.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_high_ninth_surface_strata.py

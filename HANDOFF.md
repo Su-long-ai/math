@@ -1,3 +1,27 @@
+## Scalar cut / the simultaneous branch grid (OPEN)
+
+[High ninth surface strata](checkpoints/original-high-ninth-surface-strata.md)
+extends the **supplied-cut** transfer to fixed excess
+\(\delta>1/12\), \(M\le n^{2+o(1)}\). If a true nonredundant
+per-score subpower-degree cut captures substantial mass, already
+class three or four with a connected degree-nine head must do so.
+Classes five through eight are excluded. In particular the
+[class-six grid](checkpoints/original-d6-simultaneous-branch-grid.md)
+interpolates only complementary coefficients of degree at most two
+on the good cells; it never assumes the singular binary fibres
+irreducible. [One doubled ninth](checkpoints/original-d6-one-double-ninth.md)
+includes a family payment for rational finite branch points even
+on positive-genus double covers. The degree-seven/eight cases use
+boundary divisors and true bilinear completions.
+
+Next: check the remaining connected and mixed ninth configurations,
+and separately seek a genuine subpower-degree surface from excess
+or a different scalar estimate. The grid cannot be applied to four
+independently selected curves without a common actual surface.
+[Regression](https://github.com/Su-long-ai/math/actions/runs/49141735185/job/151168017085)
+includes 3,544 two-block grids, 10,632 mixed grids and the signed
+\(n=14,T=1,000,514\) ledgers. None is evidence for supply.
+
 ## Scalar cut / fourth-scale collisions for moving power labels (OPEN)
 
 [Two rational branches](checkpoints/original-rational-shift-power-labels.md). At **all** polynomial heights, fixed prime exponent \(l\), a target pair \(y\) may choose its own rational function \(P_y(H)\) of the actual score, including an arbitrary scalar, before seeing the remaining pair. With the stated bounded degree/height and binary guards, the joint score/power-class collision count is at most \(L D_0 n^4\), where \(D_0\) is the largest repetition of the visible branch profile. This includes any nonempty profile of a translated \(P(H-a_y)\) times an arbitrary spectator table, with \(D_0\le L\). Even a bank of \(n\) systems selectable by the other shore, and a subpower list predicted from all four source roots, gives the fifth-power bound **if it covers a fixed share**. Two rational branches (or an odd quadratic for squares) with four anchors split across shores give a separate \(L J n^4\) absolute count. The argument does not force the forecasts or replace rational classes with single finite-field signs. The general upper remains open.
