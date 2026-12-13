@@ -219,3 +219,102 @@ the corresponding affine prediction is nonzero and has polynomial
 height. This is joint multi-prime coverage. It does not itself
 force a fixed-complexity univariate bracket profile or a profiled
 table, and the unrestricted cube and scalar bounds remain open.
+
+## 4. A stronger native receiver: fixed finite generalized-polynomial expressions
+
+The native affine residue allows a different, stronger univariate
+argument. Let \(q\) be prime, \(x\in[1,q]\) its integer residue
+representative, and \(Z_x=f(r_x)\equiv x\bmod q\) on true hits,
+with \(r_x\) of polynomial height in \(q\). For any **fixed finite
+expression** formed from \(x\), real constants, \(+,-,\times\)
+and the floor operation, the exact profile \(Z_x\) equal to
+that expression has at most \(O(q^{1-c})\) true hits. The
+constant \(c>0\) depends on the expression's finite complexity
+and on the height exponent, not on its real coefficients.
+This includes arbitrary bounded nesting and arbitrary fixed degree.
+It uses the native affine score residue; §1 did not.
+
+First, for any fixed finite list of real polynomials on \([1,N]\)
+there is a partition of the entire interval into genuine
+arithmetic progressions, each with length at least \(N^\gamma\),
+such that on each progression every polynomial is an
+integer-coefficient polynomial in its local integer parameter
+plus a real constant and a uniformly bounded error of absolute
+value at most \(1/4\). Here \(\gamma>0\) depends only on the
+degrees and number, and may be decreased to absorb constants.
+Prove this by induction on the maximum degree \(D\).
+For positive degree, apply
+[Maynard's simultaneous recurrence, Corollary 1.3](https://link.springer.com/article/10.1007/s00039-021-00559-3)
+to the leading coefficients \(\alpha_j\) of degree \(D\) and
+the powers \(d^D\). Thus for some \(1\le d\le N^{1/4}\) all
+\(\alpha_j d^D\) are within \(N^{-c_0}\) of integers, with
+\(c_0>0\) fixed. The linear case also follows from ordinary
+simultaneous Dirichlet approximation. Partition into the
+residue progressions of stride \(d\), then partition each
+of their parameter intervals into blocks of lengths between
+\(K\) and \(2K\), with \(K=\lfloor N^{c_0/(4D)}\rfloor\)
+(decrease \(c_0\) if needed). No short leftover is necessary.
+On each block, in local parameter \(t\), subtract the integer
+leading monomial. The remaining degree-\(D\) term has size
+\(O(N^{-c_0}K^D)=o(1)\); the other terms are arbitrary
+polynomials of degree at most \(D-1\). Apply the induction
+to those terms on that entire block. Earlier integer
+polynomials remain integer-coefficient under an integer
+affine change of parameter. Taking the small residual at
+each of the fixed number of levels below \(1/(4D)\)
+gives the assertion, with no restriction on the magnitude
+of any real coefficient.
+
+It follows that on every progression each of the indicated
+floors is an exact integer polynomial plus **one of two constant
+integer offsets**, pointwise. To handle nesting, localize the
+innermost floors first. On each progression there are only
+constantly many choices of the offset labels. For each choice
+substitute its integer polynomials and constants into the
+next layer. This gives a fixed finite list of ordinary polynomial
+templates on the *whole* local parameter interval, regardless
+of which points have that offset label. Refine that interval
+simultaneously for all templates, then repeat through the fixed
+nesting depth. This produces a partition by progressions still
+of power length and, on each progression, only constantly
+many exact ordinary polynomial profiles for the score. The
+sets of parameters assigned to the profiles may be completely
+scattered; the next bound does not require an interval of
+hits for any one profile.
+
+Fix one local parameter interval of length \(K\ge q^\gamma\)
+and one score profile \(A(t)\). With only boundedly many true
+hits there is nothing to prove. Otherwise interpolate its real
+coefficients at distinct true integer parameters (all
+differences have absolute value less than \(q\)). It is a
+rational polynomial with denominator prime to \(q\), and
+reduces modulo \(q\) to the affine residue \(a+dt\) of that
+progression: the degree is bounded and there are more distinct
+parameters than the degree. Its step \(d\) is nonzero modulo
+\(q\), because the original progression lies in \([1,q]\)
+and has length at least two.
+
+The factors of \(f(Y)-A(t)\), after division by the leading
+constant of \(f\), have positive \(Y\)-degree and can be made
+monic in \(Y\). An absolute factor not defined over the
+rationals has only boundedly many rational points by
+intersection with a distinct conjugate. For each rational
+absolutely irreducible factor of \(Y\)-degree at least two,
+the [unequal-box determinant estimate](https://arxiv.org/pdf/math/0506497),
+equation (3), in the box of sides \(K\) and
+\(\max(K,\max_x|r_x|)\) gives \(O(q^\epsilon K^{1/2})\)
+integer hits: its maximal monomial box weight is at least the
+large side to the \(Y\)-degree. Finally a factor linear in
+\(Y\) has form \(Y-B(t)\) with \(B\) a polynomial, by monicity.
+If it has more than its degree many true hits, interpolate
+\(B\) too with \(q\)-unit denominators. The identity
+\(f(B(t))=A(t)\) modulo \(q\) is impossible: its left side
+has degree zero or a positive multiple of three, while the
+right side has degree one. Thus each profile hits at most
+\(O(q^\epsilon K^{1/2})\) points. Summing over the partition,
+using \(K^{1/2}\le K q^{-\gamma/2}\), proves the receiver.
+
+This proof does not require the bracket-quadratic sieve of
+§1. It rules out any supplied bounded-complexity native
+generalized-polynomial sheet, but a large exact \(U^3\)
+inventory is not yet shown to supply one.
