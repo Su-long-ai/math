@@ -571,6 +571,128 @@ def mixed_ratio_endpoint():
     print("source ratio regression",dict(checks))
 
 
+def affine_full_corners():
+    checks=Counter()
+    for p in (19,31,43,67,73,127):
+        inv=lambda z: pow(z%p,-1,p)
+        zeta=next(z for z in range(1,p) if (1+3*z*z)%p==0)
+        for _ in range(140):
+            V,h,j,U,W,x,t,s,k=[rng.randrange(1,p) for i in range(9)]
+            beta,ga=(rng.choice((zeta,-zeta)) for i in range(2))
+            a=6*beta*inv(V*V)%p
+            eta=2*ga*V*V*inv(3)%p
+            assert (a*eta-4*beta*ga)%p==0
+            r1=(ga*h+eta*j)%p
+            r2=(a*h+beta*j)%p
+            t0=h*(h*h+3*r1*r1)*inv(4)%p
+            s0=j*(j*j+3*r2*r2)*inv(4)%p
+            assert (8*beta*s0+3*a**3*t0)%p==0
+            if t0*s0*(t0+s0)%p:
+                assert (ga*ga*V**6-9)%p
+                e1,e2=rng.randrange(p),rng.randrange(p)
+                P=laurent_raw({0:h},{0:r1},p)+laurent_raw({0:j},{0:r2},p)
+                S={-1:V,0:V*e1,1:V*e2}
+                D=laurent_add(laurent_scale(beta,S),{2:2*s0*inv(3*beta*V*V)})
+                Y=laurent_raw({2:t0*inv(3)},{-1:2},p)+laurent_raw(S,D,p)
+                A,C=formal_A(P,Y,t0+s0,0,p),formal_A(Y,P,t0+s0,0,p)
+                Am,Cm=formal_A(swap_both(P),Y,t0+s0,0,p),formal_A(swap_both(Y),P,t0+s0,0,p)
+                assert C[-2]==0 and (C[-1]+2*h*e1)%p==0
+                assert (C[0]+h*(2*e2+e1**2)+t0+s0)%p==0
+                assert Cm[-2]==(2*h+V*V*j*inv(3))%p
+                assert A[-1]==h*(ga-3*inv(V**3))*(h+2*V*V*j*inv(3))%p
+                assert Am[-1]==(-(ga+3*inv(V**3))*h*h-eta*h*j+V*j*j*inv(3))%p
+                checks["arbitrary-line-plane"]+=1
+            if x==1 or not (t+s)%p:
+                continue
+            eps=rng.choice((1,-1))
+            q=V*inv(U)%p
+            K=x*inv(q)%p
+            P=laurent_raw({2:t*inv(3)},{-1:2},p)+nonspecial_raw(U,ga,s,k,p)
+            Y=laurent_raw({2:t*inv(3*K*K)},{-1:2*K},p)+nonspecial_raw(x*U,eps*ga,s,k,p)
+            R=P if eps==1 else swap_both(P)
+            A,C=formal_A(R,Y,t+s,k,p),formal_A(Y,R,t+s,k,p)
+            Ao,Co=formal_A(swap_both(R),Y,t+s,k,p),formal_A(swap_both(Y),R,t+s,k,p)
+            assert not(A[-3] or C[-3] or A[-2] or C[-2])
+            assert Ao[-3] and (Co[-3]-x*Ao[-3])%p==0
+            assert not(Ao[-2] or Co[-2])
+            assert A[-1]==-k*U*(1-x)**2*inv(3*x)%p
+            assert C[-1]==x*A[-1]%p
+            assert 3*A[0]%p==((t*q*q+s)*inv(x*x)+2*(t*eps*inv(q)+s)*x-3*(t+s))%p
+            assert 3*C[0]%p==((t*inv(q*q)+s)*x*x+2*(t*eps*q+s)*inv(x)-3*(t+s))%p
+            checks["nonpure-simultaneous"]+=1
+
+        for eps,q in product((-1,1),range(1,p)):
+            for t in range(1,p):
+                s=1
+                if not (t+s)%p:
+                    continue
+                const=2*t*eps*q+s-t*q*q
+                cubic=t*inv(q*q)+s-2*(t*eps*inv(q)+s)
+                match=(const-t-s)%p==0 and (cubic+t+s)%p==0
+                assert match==((q-eps)%p==0)
+                checks["forced-sign"]+=1
+        for _ in range(150):
+            t,k,u=[rng.randrange(1,p) for j in range(3)]
+            rhs=(4*t*inv(u)-u*u-4*k)*inv(3)%p
+            ds=[z for z in range(p) if z*z%p==rhs]
+            if not ds:
+                continue
+            X=4*t*inv(3*u)%p
+            Y=X*ds[0]%p
+            assert (Y*Y-X**3+4*k*X*X*inv(3)+16*t*t*inv(27))%p==0
+            Y0=4*t*zeta*inv(3)%p
+            # Horizontal tangent at the nonspecial point: x(2P)=4k/3.
+            W=4*k*inv(3)%p
+            assert W and (Y0*Y0-W**3+4*k*W*W*inv(3)+16*t*t*inv(27))%p==0
+            checks["elliptic-gate-model"]+=1
+    print("full adaptive regressions",dict(checks))
+
+
+def actual_owner_lines():
+    X=range(1,15)
+    targets=defaultdict(list)
+    totals=Counter()
+    p=11
+    for P in product(X,repeat=4):
+        z=sum(x**3 for x in P)
+        t=(P[0]**3+P[1]**3)%p
+        targets[z,t].append(P)
+        totals[z]+=1
+    T=sum(s*s for s in totals.values())
+    W=sum(len(L)**2 for L in targets.values())
+    assert (T,W)==(1000514,193418)
+    stats=Counter()
+    def line(P):
+        return (sum(P)%p, (P[0]+P[2]*P[3])%p, 1)
+    for cell,group in targets.items():
+        choices=defaultdict(set)
+        for P in group:
+            choices[tuple(x%p for x in P)].add(line(P))
+        for P in group:
+            row=Counter()
+            for Q in group:
+                a,b=secant_ab(P,Q,0,p)
+                c,d=secant_ab(swap_both(P),Q,0,p)
+                if not b*d%p:
+                    continue
+                l=-a*pow(b,-1,p)%p
+                m=-c*pow(d,-1,p)%p
+                row[l,m]+=1
+                stats["finite-opposite"]+=1
+            def count(eq):
+                e,f,g=eq
+                return sum(r for (l,m),r in row.items() if (e+f*l+g*m)%p==0)
+            eqs=choices[tuple(x%p for x in P)]
+            actual=count(line(P))
+            major=max(map(count,eqs))
+            assert major>=actual
+            stats["adaptive"]+=actual
+            stats["lift-majorant"]+=major
+            stats["multiple-equations"]+=len(eqs)>1
+    assert min(stats.values())>0
+    print("physical opposite lines n,T,W",len(X),T,W,dict(stats))
+
+
 if __name__ == "__main__":
     gen_native_geometry()
     physical_scalar()
@@ -580,3 +702,5 @@ if __name__ == "__main__":
     whole_curve_corner_regression()
     adjacent_corner_regression()
     mixed_ratio_endpoint()
+    affine_full_corners()
+    actual_owner_lines()

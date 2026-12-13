@@ -2,6 +2,7 @@ name: Double-block swap at the true native prime
 on:
   push:
     paths:
+      - 'notes/support-astra63-arbitrary-source-opposite-affine.md'
       - 'notes/support-astra63-native-adjacent-fixed-curve.md'
       - 'notes/support-astra63-native-source-ratio-difference-receiver.md'
       - 'notes/support-astra63-old-prime-two-reading-fixed-curve.md'
