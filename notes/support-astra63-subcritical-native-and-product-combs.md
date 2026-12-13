@@ -548,3 +548,87 @@ wave is a common scalar. Since \(B_v\in p^2\mathbb Z\), both
 arbitrary upper \(p\)-digits disappear in the second wave. The
 remaining arbitrary \(q\)-digit of that second wave still cannot
 be discarded.
+
+### Pure deep prime powers: no external phase, and exact zero rectangle defect
+
+There is a clean pure version at the critical \(p\asymp n^{2/3}\).
+Take a **fixed** integer \(h\ge5\), the actual axis of order \(p^h\),
+and its saturated coarse subgroup of order \(p^3\). The actual mixed
+cylinder argument above then supplies \(p^{h-3}/\mathcal L\) joint
+lower digit labels, with the entire \(p\)-adic numerator lying on
+the original axis. One may take a protective extra prime for the
+global fine grid, but it does not occur in these retunes. Write
+\(r=h-3\) and choose the lower digits by Fubini along
+\[
+       c_j(b)=b^{j+1}+\mu_j\bmod p,\quad 0\le j<r,\quad
+       \mu_0=0 .
+\]
+Average the independent intercepts \(\mu_1,\ldots,\mu_{r-1}\) and
+the same real origin. There are \(\gg p/\mathcal L\) genuine high
+\(b\)'s for some choice. This uses \(r\) fixed and makes no assertion
+that powers of the integer representatives have no carries.
+
+Mark true raw \(p\)-chords exactly as above. Group now by the first
+two **\(p\)-digits of \(t=\delta/p\)**, say \(t=u+p v+p^2z\).
+The true \(p^3\) kernel bounds the number of actual chords per cell
+by a subpower. The \(p\)-axis count of potential cells is \(p^2\),
+which is \(\asymp n^2/p\). The final numerator digit is killed
+by the raw mark. For the two remaining arbitrary upper digits
+\(d,e\), their full phase is
+\[
+       e_{p^2}(d u)e_p(e u)\,e_p(d v) .
+\]
+Thus it is genuinely separated in \(u\) and \(v\), so (25) removes
+it without any external \(q\) tag. For a true rectangle
+\(\Delta u=\Delta v=0\) as integers; the remaining phase is exactly
+\[
+          \prod_{0\le j<r}
+                e_{p^{r-j}}\big(c_j(b)\Delta z\big).               \tag{29}
+\]
+If \(p^r\nmid\Delta z\), let \(k=r-v_p(\Delta z)\ge1\). Terms with
+\(j\ge k\) are trivial. The term with \(j=k-1\) is an actual
+nontrivial degree \(k\) polynomial character mod \(p\) (for \(p>r\)).
+Each earlier digit has a Fourier expansion on its standard digit
+group with norm \(O(\log p)\), as in (26), and all its Fourier
+characters have polynomial degrees \(<k\) as functions of \(b\).
+Completion and Weil therefore give \(O_h(p^{-1/2}(\log p)^{h})\)
+for \(k\ge2\), and exact zero for \(k=1\). If \(p^r\mid\Delta z\)
+all factors are one. The integer condition is precisely
+\(p^h\mid\Delta\delta\).
+
+This supplies \(p^4/\mathcal L\) true chord rectangles at the fine
+prime power, and anchoring one actual corner gives (27) on
+\(p^2/\mathcal L\) edges in an actual \(p\times p\) chart. There is
+**no \(q\) phase at all**, and now
+\[
+             A_u/p\equiv u+pv_0\pmod{p^2},\qquad
+             B_v/p^2\equiv v-v_0\pmod p .
+\]
+If \(h\) is any fixed integer large enough that \(p^h>\operatorname{diam}
+(4S-4S)\) and bounds all possible absolute alternating chord sums
+(e.g. \(h=10\) at \(M=n^{2+o(1)}\)), the genuine rectangle defect
+is **exactly zero**, not a selected subpower list. This refinement
+does not assert the integer coordinates \(z\) of the genuine chords
+have no carry; their carry was killed by (29), after the tiling in
+their actual first two digits.
+
+In this exact-zero version the greedy extraction in the preceding
+paragraph can be made independent of all intercepts, top digits
+and the true angle. Indeed the contribution of every surviving
+rectangle to the complete box average is \(1\) times its fixed
+nonnegative multiplicity, since its signed **integer** score
+difference is zero. The absolute off-diagonal bound is uniform.
+Remove charts based only on whether the residual stock still has
+more than \(p^4/\mathcal L\) exact rectangles, taking a sufficiently
+small subpower threshold that the final residual averaged absolute
+wave is below half the lower bound furnished by the good labels.
+For fixed chart order and physical records, the matrices used in the
+SVD are then fixed; a change in the common angle only changes the
+phase vectors. They can be reused across genuine intercept tests.
+Choosing (28) supplies two **pure** simultaneous strong waves, with
+\[
+      F_A:\ \eta_b\ \hbox{at true integer } A_u,\qquad
+      F_B:\ p^2\eta_b\ \hbox{at true integer } B_v/p^2 .
+\]
+No inference of an upper for either wave or of an original octet
+receiving a nonzero useful phase has been made.
