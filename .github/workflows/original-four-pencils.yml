@@ -1,0 +1,17 @@
+name: Four-pencil signed surface regression
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-signed-four-pencils.md'
+      - 'experiments/original_four_pencils.py'
+      - '.github/workflows/original-four-pencils.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_four_pencils.py
