@@ -63,3 +63,31 @@ for some integer \(\ell\). Use only levels up to the first trivial threshold of 
 Markov simultaneously over dyadic \(K\)'s and the prescribed stride list gives the same form for almost every \(Q\) with an adjusted subpower loss. This part does not use the high bank. For arbitrary \(K\) compare with the nearest upper dyad (or apply the monotone kernel bound directly). Combining with (2) and the factor \((K/m)^2\) of the positive Gram comparison proves (1).
 
 The [literal finite test](../experiments/original_p2_sparse_native_swap.py) checks the raw Gram and the divisor-witness implication on actual cubic chords; it does not prove prime-density asymptotics. A bank can still be spread over many bands or along one prime-adaptive stride. The next falsifier is a structural implication from failure of the mixed Fourier receiver to a fixed-stride short-band concentration (or a genuinely derived stronger, stride-uniform bound). Local porosity or ordinary completion by itself does not imply that structural step.
+
+
+## 3. A genuinely prime-dependent family of allowable strides
+
+For \(\beta\le 2/3-\epsilon\) the short-band exclusion also applies to the following adaptive striding family. In each class \(r\bmod P\) choose **any** two integers \(s_r,t_r\) of polynomial height, with \(s_r\ne0\), and for \(Q\equiv r\bmod P\) set
+\[
+                      d(Q)=s_r+t_r Q .
+\]
+The entire table may depend on the raw input; within each class it must be the same table entry for all \(Q\). This includes fixed affine polynomial \(Q\)-strides, the canonical CRT direction \(Q\bmod P\) on nonzero classes, and fixed polynomials \(d(Q)=s+Q R(Q)\) (take \(t_r=R(r)\bmod P\)). It excludes choosing an independent arbitrary pair \(s_Q,t_Q\) at every prime. There is a constant \(c>0\), depending on the fixed height and separation parameters but not the chosen table, so (1) can be replaced for these bands by
+\[
+          |B\cap J|\ \le\ L K
+                   \sqrt{n/Q_0+1/K+(Q_0/P)^{-c}} .                \tag{4}
+\]
+In particular the interval veto still has a fixed-power gap at \(K=P\). A prescribed subpower list of such tables is harmless.
+
+Indeed, along a given arithmetic progression \(Q=r+Pj\) the phase is
+\[
+              d(Q)W/(P Q)=s_r W/(P(r+Pj))+t_r W/P .
+\]
+Let \(Z=Q_0/P\), which is a fixed power of \(n\), and \(X=s_r W/P\). On the nonzero shell \(|X|/Q_0\) lies between two fixed positive powers of \(Z\), with lower exponent at least \(1-o(1)\) (in fact it is \(\gg Q_0/L\)). Choose a fixed derivative order \(k\ge3\), from a bounded set, so that
+\[
+            Z^{-2-o(1)}
+        \ \ll\  (|X|/Q_0) Z^{-k} \ \ll\  Z^{-1+o(1)} .
+\]
+On the interval of \(j\)'s of length \(\asymp Z\), the \(k\)-th derivative of \(hX/(r+Pj)\) has magnitude comparable to \(h(|X|/Q_0)Z^{-k}\), with constant ratios depending only on \(k\). For integers \(1\le h\le Z^\delta\) and fixed sufficiently small \(\delta>0\), the [Heath-Brown derivative estimate, Theorem 1](https://arxiv.org/abs/1601.04493) gives a uniform bound \(O(Z^{1-c_k})\): its three parenthetical terms are
+\(\lambda^{1/(k(k-1))}\), \(Z^{-1/(k(k-1))}\), and \(Z^{-2/(k(k-1))}\lambda^{-2/(k^2(k-1))}\), and even at \(\lambda=Z^{-2-o(1)}\) the last one saves a fixed power for \(k\ge3\). Erdős–Turán therefore gives a discrepancy bound \(O(Z^{-c})\) for every translated arc, including the center shift \(t_r W/P\). This calculation is on consecutive **integers** \(j\), so requires no prime exponential sum theorem.
+
+Integrating the dyadic upper envelope of (3) gives an average \(\ll 1/K+Z^{-c}\) on each progression. Sum over \(r\); by positivity pass to the prime dyad at only a logarithmic loss. No prime number theorem within any residue class is used. Average over the genuinely nonnegative \(\nu\), retaining the \(n\) diagonal, and use the exact same Gram majorization and subpower dyadic Markov as in §§1–2. Uniformity here means a uniform bound for **each table** (and a consequent exceptional set for that table), not one exceptional set valid for independently chosen entries at every prime. This removes a class of polynomial CRT slopes, not a general adaptive high-graph obstruction.
