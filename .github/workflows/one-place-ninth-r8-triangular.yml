@@ -1,0 +1,29 @@
+name: One-place rational ninth degree-eight triangular calibration
+on:
+  push:
+    paths:
+      - experiments/check_one_place_ninth_r8_triangular.py
+      - .github/workflows/one-place-ninth-r8-triangular.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ring:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        normal: [beta, crp, de, unmixed, none]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install python-flint==0.9.0
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends singular-ui
+      - name: Generate exact modular coefficient ideal
+        run: timeout 150s python -u experiments/check_one_place_ninth_r8_triangular.py --mod 101 --normal ${{ matrix.normal }} --out /tmp/r8.sing
+      - name: Diagnose dimension over a finite coefficient field
+        run: timeout 300s Singular -q /tmp/r8.sing
