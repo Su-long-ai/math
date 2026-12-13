@@ -1,0 +1,17 @@
+name: Verify the affine anchor determinant and matching bounds
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-fixed-center-affine-slope.md'
+      - 'experiments/original_fixed_center_affine_slope.py'
+      - '.github/workflows/original-fixed-center-affine-slope.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_fixed_center_affine_slope.py

@@ -1,5 +1,18 @@
 # STATUS
 
+## Proved preassigned-centre actual affine decoder and disjoint matching extraction (OPEN)
+
+[True contact determinant](checkpoints/original-fixed-center-affine-slope.md):
+sum contact squares over all ratios and actual nonzero lags at cost
+Ln^4/(p²q), with q the native prime and p the additional raw mesh.
+If the eliminated six-score determinant is nonzero, it pays for q
+and then the anchor is determined. If it vanishes, factor the integral
+identity, restore the raw row anchor and average on q dividing the
+nonzero actual lag. The original signed displacement survives a common
+bounded lag weight; at d=0 no weight needed. Fixed-cubic examples and
+additional integral scalings exercise both arithmetic branches. This
+is not a global upper bound for disjoint, unrestricted records.
+
 ## Proved common score translation and invertible affine mixing with a simultaneous raw divisor (OPEN)
 
 [Raw mesh and affine mixing](checkpoints/original-native-raw-mesh-one-affine-parameter.md):

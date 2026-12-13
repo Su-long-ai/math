@@ -1,3 +1,17 @@
+## Scalar cut / no free affine seed; a large disjoint fibre (OPEN)
+
+[Fixed centre and true anchor determinant](checkpoints/original-fixed-center-affine-slope.md)
+removes the global seed in the preceding affine theorem. Take centre
+zero and scale one throughout; true opposite score sums are preserved
+in the native field, their differences scaled by (1−tau)/(1+tau).
+The same short difference menus work at every fixed excess. At q~n,
+no extra raw mesh, the full test even forces n^(delta−o) pairwise
+vertex-disjoint true books for ONE nontrivial slope and ONE nonzero
+integer lag; near six this is n^(1−o). The short menu and matching
+size have a tradeoff; neither says that every slope works. Next price
+the disjoint books, for which the shared-anchor argument is unavailable.
+The global scalar target remains OPEN.
+
 ## Scalar cut / a unique affine two-source decoder on a simultaneous raw mesh, every fixed excess (OPEN)
 
 [One-parameter affine map](checkpoints/original-native-raw-mesh-one-affine-parameter.md).
