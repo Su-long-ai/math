@@ -130,6 +130,31 @@ def rational_ratio(beta):
                 ap=fmpz_poly([int(raw.to_dict().get((0,k),0)) for k in range(raw.total_degree()+1)])
                 aa=aa.gcd(ap)
         print("A=B with all coefficients of next equation vanishing, p guard",aa,flush=True)
+    assert S.factor(K.subs({q:0,b1:0}))==0
+    for pp0 in (S.Rational(beta,2),S.Rational(beta,14)):
+        fth=[S.fraction(S.factor(f0.subs(p,pp0)))[0] for f0 in (fs[0],fs[1],fs[3])]
+        gt=S.fraction(S.factor((guard*K).subs(p,pp0)))[0]
+        if gt==0:
+            print("fixed p",pp0,"all covered by guard",flush=True)
+            continue
+        aa2=S.Poly(S.prod(S.factor_list(gt)[1][j][0] for j in range(len(S.factor_list(gt)[1]))),q,b1,domain=S.QQ)
+        fits=[]
+        for ff in fth:
+            if ff==0:
+                continue
+            r=S.Poly(ff,q,b1,domain=S.QQ)
+            while True:
+                dd=r.gcd(aa2)
+                if dd.total_degree()<=0:
+                    break
+                r=r.exquo(dd)
+            fits.append(r)
+        assert fits
+        gg2=fits[0]
+        for h in fits[1:]:
+            gg2=gg2.gcd(h)
+        print("fixed p",pp0,"pruned common dimension guard",S.factor(gg2.as_expr()),
+              "pruned", [S.factor(f0.as_expr()) for f0 in fits],flush=True)
     def to_sym(f):
         return sum(S.Integer(int(k))*v**m[0]*p**m[1] for m,k in f.terms())
     for root in (S.Rational(beta,14), S.Rational(beta,2)):
