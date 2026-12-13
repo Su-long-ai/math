@@ -1,0 +1,25 @@
+name: Exact true quadric anchor colours and signed pencil checks
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-bounded-four-head-surface-divisor.md'
+      - 'checkpoints/original-three-five-divisor-and-double-plane-payment.md'
+      - 'notes/original-quadratic-double-anchor-and-four-head-divisors.md'
+      - 'notes/support-astra63-separable-cubic-mixed-pencil.md'
+      - 'checkpoints/original-connected-plane-moving-direction-payment.md'
+      - 'checkpoints/original-quadric-anchor-colours.md'
+      - 'experiments/astra63_separable_quadratic_receiver.py'
+      - 'experiments/original_quadric_anchor_colours.py'
+      - '.github/workflows/original-quadric-anchor-colours.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_four_pencils.py
+      - run: python3 experiments/astra63_separable_quadratic_receiver.py
+      - run: python3 experiments/original_quadric_anchor_colours.py
