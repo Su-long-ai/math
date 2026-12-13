@@ -1,5 +1,5 @@
 """Exact symbolic checks for stationary-twelfth partial footprints."""
-from itertools import combinations_with_replacement
+from itertools import combinations_with_replacement, product
 import sympy as S
 
 moves = (1, 2, 3, 4, 6, 8)
@@ -12,6 +12,16 @@ def orders(d):
 assert orders(9) == {(1,1,1,1), (1,1,1,3), (1,1,1,5), (1,1,1,6), (1,1,3,3)}
 assert orders(10) == {(2,2,2,2), (2,2,2,4)}
 assert not orders(11)
+pairs = {(0,0), (1,1), (2,0)}
+assert {
+    tuple(sorted(word)) for word in product(pairs, repeat=3)
+    if sum(3*a+e for a,e in word) == 12
+} == {((0,0),(2,0),(2,0)), ((1,1),(1,1),(1,1))}
+for coeffs in product(range(4), repeat=4):
+    valid = all(sum(a == b for a,b in (
+        (coeffs[j], coeffs[k]) for j in range(4) for k in range(j+1,4)
+        if i not in (j,k))) >= 2 for i in range(4))
+    assert valid == (len(set(coeffs)) == 1)
 for e, expected in [(3, {(1,1,1)}), (4, {(0,2,2)}), (5, {(1,1,3)})]:
     assert {
         q for q in combinations_with_replacement(range(4), 3)

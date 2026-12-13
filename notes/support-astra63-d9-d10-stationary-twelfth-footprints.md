@@ -87,8 +87,9 @@ bound in \(X_i,X_j,t\): distinct powers of \(x_i\) cannot identically
 cancel. The term \(\Pi^2 L_1\), restricted to \(t=0\), now forces
 \(L_1=0\) at that flex. Two clean heads furnish at least five of
 the flexes, spanning \(S=0\), hence \(L_1=cS\).
-The full class-nine case, including \((1,1,1,3)\) and the remaining
-stationary \((1,1,1,1)\) cases, is **not** paid here.
+The remaining class-nine \((1,1,1,1)\) cases with some \(c_i\ne0\)
+are **not** paid here. The all-zero case and \((1,1,1,3)\) are
+handled in §1a.
 
 For the mixed class-ten order \((2,2,2,4)\) the top section is
 \(\Pi^2 X_4^2\) after scaling. At an order-two head, a stationary
@@ -98,6 +99,119 @@ its pole degree at all other points is \(12-3\), even if those
 points separate on normalization. This is odd, contradicting even
 degree over \(B_j\). Thus all three such heads are moving. We do
 not pay the moving case here.
+
+## 1a. Class nine: the mixed orders and the stationary all-zero top
+
+For \((1,1,1,3)\) write \(P_9=\Pi X_4^2 L_3\). Each order-one
+head \(i\le3\) whose first coefficient is nonzero is either
+Fermat-paid or has \(L_3|_{E_i}=c_i S_i\): there are nine prescribed
+odd flexes, and the residual cubic just meets those nine. Its
+true fixed quartic boundary is \(S_iX_4\). For any other \(j\le3\),
+the \(X_j\)-triple is simple, hence the raw pole degree is \(12-3=9\),
+contrary to that quadratic base. Thus all those restrictions are
+zero and \(P_9\) is proportional to \(\Pi^2 X_4\).
+
+In class nine with all four order-one heads and \(c_i=0\) in §1,
+write \(P_9=\Pi^2 L\). We first analyze heads \(i\) of order one
+where \(L\) is not proportional to \(X_i\); in the mixed case
+this means \(i\le3\). The true quartic boundary \(D_i\) is fixed,
+and the norm scalar is constant since its normal \(x_i\)
+coefficient vanishes. Thus \(P\), up to this constant, is the
+product \(q_i q_i^\sigma\) of the two true quartics. If its
+positive-genus quadratic base ramifies at infinity, in its
+squarefree odd model the two growth orders must both be \(9/2\).
+The invariant polynomial part has degree at most four, so the
+top of \(P\) would be the anti square times \(X_i^{\deg\Delta_i}\)
+with \(\deg\Delta_i\ge3\), contrary to \(X_i\)-order two. If
+unramified, the growth orders are four and five (each at least four,
+sum nine, from the integral pure-cube gauge). The order-five
+factor is the top anti part and thus contains
+\(X_i^{\deg\Delta_i/2}\). Consequently the \(X_i\)-order is two
+on that factor and zero on the degree-four factor. The latter,
+restricted to \(E_i\), is precisely \(D_i\).
+Both statements follow by substituting \(Y=x_i\widetilde Y\)
+at the two infinity places, as in §2 below.
+
+We use a local parity observation. If \(D_i\) at the \(X_j\)-triple
+has exponent one at all its points without overlapping any further
+boundary factors, the raw pole degree \(12-3=9\) is odd. If the
+exponent is two at all three, the six boundary orders there
+leave degree six outside the triple. At a smooth point of boundary
+order two the raw function has a simple pole (\(t\) has order
+two and \(X_j\) order one). At a singular point it has none:
+boundary intersection multiplicity two forces no tangent along
+\(t=0\), hence the valuation of \(X_j\) is at least that of \(t\)
+on every normalized branch. The nonreal flex pair contributes
+evenly since it is conjugate over the regular function field
+of \(B_i\). Thus the rational flex must be singular, by parity of
+the raw degree over \(B_j\). This applies independently to the two
+true quartics. Substituting \(X_i=x_i t\) now shows the original
+local section at that flex has order at least five, since
+it is \(t\) times the product of two singular equations. Here
+the fixed power of \(t\) really is one, as the norm scalar is constant
+and the two true affine factors have degree four. Generic \(x_i\)
+coefficients of the Taylor polynomial preserve the claimed order.
+
+For \(L=X_4\), at any such \(i\le3\) the small degree-four
+factor is a coordinate monomial. Its exponents at the two other
+order-one coordinates are at most two, and the \(X_4\) exponent
+at most three. Thus at least one other order-one exponent is one
+or two. Exponent one is impossible by oddness; exponent two
+forces local order at least five at the corresponding rational
+flex, whereas \(\Pi^2X_4\) there has local order exactly four.
+This pays both the mixed order case and coordinate \(L\) in
+the four order-one case.
+
+For noncoordinate \(L\) all four heads above apply. If
+\(L(P_{ij})\ne0\) at a rational flex, it misses the entire
+\(X_j\)-triple on \(E_i\): a rational line through one nonreal
+point also contains its conjugate, hence would coincide with
+\(X_j=0\) on that plane. The small factor cannot contain \(E_j\)
+by the same sequence (exponent one odd, exponent two forces
+local order five contrary to leading order four).
+The part of its boundary coming from \(L\) has degree at most
+three. Since \(D_i\) has degree twelve, at least two of the
+other \(E_j\)'s must occur. Thus at least two of the complementary
+pairs of coefficients of \(L\) agree in each three-subset of the
+four coefficients. This forces all four coefficients equal;
+so \(L=S\) up to scale.
+
+There are three distinct \(S\)-lines, each meeting \(E_i\) at
+one rational flex, with no other overlaps of the three \(X_j\)
+triples. At a triple let \(a=0,1,2\) be the \(E_j\)-multiplicity
+of the small factor, and \(\ell=0,1\) whether it has the line
+through that rational flex. The possibilities \((0,1)\) and
+\((1,0)\) are odd raw degree. In \((2,1)\) the nonreal points
+contribute an even amount as above, and the remaining pole budget
+outside this triple is five. At a smooth rational flex of order
+three the pole order would be two, again impossible. Both true
+quartics are therefore singular with boundary order three, so
+their quadratic local forms are divisible by \(t\). The local
+degree-five term of \(P\) under \(X_i=x_i t\) would then be
+divisible by \(t^3\). But the top \(\Pi^2 S\) in local coordinates
+\(u=X_i,v=X_j\) has order-five term a nonzero constant times
+\(u^2v^2(u+v)\); its \(u^2v^3\) gives a nonzero coefficient
+of \(x_i^2t^2v^3\) after substitution, not cancellable by
+terms involving \(t\). This excludes \((2,1)\).
+The remaining \((0,0),(1,1),(2,0)\) with total boundary degree
+twelve force either all three \((1,1)\), or two \((2,0)\).
+
+In the first type the small and large leading factors are
+\(S_i S\) and \(X_i^2 S_i\). Both vanish on every \(E_j\ne E_i\);
+so the first subleading norm identity gives \(P_8|_{E_j}=0\).
+There is no term linear in \(t\) in the original ambient Fermat
+deformation, so this is the physical first normal coefficient,
+contrary to the nonzero stationary boundary at \(j\). Hence
+all heads have the second type. If \(i\)'s small factor misses
+the \(j\)-triple, \(P_8|_{E_i}\) is nonzero at every flex of the
+triple, hence \(j\)'s small factor misses \(i\)'s too. The four
+omissions pair as \((i,\ell),(j,k)\). On \(E_j\) the small factor
+\(X_j^2 X_k^2\) vanishes and the large factor \(X_i^2 X_\ell^2 S\)
+survives. The subleading identity would require that this large
+factor times a cubic section equals a nonzero constant times
+\(D_j^2=X_i^4 X_\ell^4\) on \(E_j\). At the rational flex on
+\(E_j\) where \(X_k=0\), \(S=0\) but \(X_i X_\ell\ne0\).
+This is a contradiction and pays the all-zero class-nine case.
 
 ## 2. Stationary simple-top class ten and the exact norm dependence
 
@@ -462,8 +576,8 @@ stationary class-ten all-square-scalar exclusion and no other
 unpaid class.
 
 **Still open at this threshold:** moving class-ten boundaries,
-stationary nonsquare scalars, the class-nine residuals stated in
-§1, lower classes with twelfth heads, and unconditional supply of
+stationary nonsquare scalars, the class-nine residual with nonzero
+coefficients stated in §1, lower classes with twelfth heads, and unconditional supply of
 any cut. The [regression](../experiments/original_d9_d10_stationary_twelfth.py) only checks the algebra of the finite
 reduction, not these missing cases and not the proof of lifting
 or specialization.
