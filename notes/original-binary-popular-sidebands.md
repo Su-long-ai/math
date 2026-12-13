@@ -694,3 +694,114 @@ condition. It is not an automatic consequence of a small
 additive defect, a dimension bound, high ordinary energy,
 or separate short-fibre bounds on the two charts. Arbitrary
 digital column maps remain outside this argument.
+
+
+## 7. Nonlinear algebraic columns are excluded by one actual derivative menu
+
+Use the same actual chart (10), but forget (11) and the
+extra shear tests on \(D_2\). The fixed moduli and true short-fibre
+hypotheses of (15) are still needed. Suppose \(J\) selected
+columns carry at least \(qJ/L\) edges and all their points
+\((B(\gamma),U(\gamma))\) lie on a single irreducible nonlinear
+complex algebraic plane curve \(\mathcal C\) of degree \(d\).
+A bound uniform as \(d\) varies is the following: this is
+impossible if, for any fixed \(\eta>0\),
+\[
+                       J^2\ \ge\ n^{1+\eta}d^2\max(1,n/q).
+                                                               \tag{16}
+\]
+For \(J\ge n/L\) this excludes every bounded-degree nonlinear
+locus and also degrees growing up to a suitable fixed power.
+A bounded union can be reduced to one component by keeping
+an edge-rich component. For real irreducibility one either
+has a geometrically irreducible component, or the real points
+lie in finite intersections of conjugate complex components.
+These intersections contribute at most \(O_d(qL)\) edges
+by the bounded multiplicity at each \(b,B(\gamma)\).
+Vertical lines give at most \(qL\) edges; the other lines
+on \(n/L\) edge-active columns were handled in §6.
+
+Indeed fix \(c=(A(b)+B(\gamma))\bmod D_1\) and retain one
+actual chosen column \(\gamma_b^c\) for each incident \(b\).
+There are at most \(L\) other selected edges over a fixed
+\((b,c)\), by the real fourth-power bound used in §6. Thus
+if \(r_c\) is the number of retained rows, then
+\(\sum_c r_c\ge qJ/L\).
+Write \(\tau_b^c=T(b)+U(\gamma_b^c)\) and
+\(\xi_b^c=b/q+\tau_b^c/\Lambda\).
+For each \(c\), all the angles
+\(\xi_b^c+\gamma_b^c/D_2+c/D_1+w\) are genuinely bright.
+Use \(\rho=\operatorname{coeff}(|F_v|^4)/|X_v|^4\) as in §6.
+The common factor \(e((c/D_1+w)d)\) is independent of the
+row, and the row gauge \(e(\gamma_b^c d/D_2)\) is fixed
+after conditioning \(d\bmod D_2\). Jensen and the same
+Gram Cauchy, now on a **single** conditioned measure, give
+\[
+ \sum_{b,b'\text{ at }c}
+          \widehat\mu(\xi_b^c-\xi_{b'}^c)\ge r_c^2/L ,
+ \quad
+ \mu=\sum_{u}p_u\,\rho_u*\check\rho_u ,
+                                                               \tag{17}
+\]
+where \(\rho_u\) denotes the normalized conditional law and
+\(p_u\) its mass. Crucially \(\mu\) is common to **every** \(c\).
+It is a probability supported on \(D_2\mathbb Z\) in a fixed
+true score fold, with atom at most \(L/n\). Its transform
+is nonnegative. The full real \(q\)-by-\(H\) squared Fourier
+budget in (15) is therefore at most \(L\max(n,q)\) for this
+single \(\mu\), by the same proof with its true atom bound.
+Consequently the genuine menus
+\[
+ \mathcal M_g=\{t\in\mathbb Z: |t|\le O(H),\
+              \widehat\mu(g/q+t/\Lambda)\ge1/L\},\qquad
+             \sum_{g\bmod q}|\mathcal M_g|\le L\max(n,q),       \tag{18}
+\]
+contain all but a subpower-controlled part of (17) at an
+appropriately decreased threshold. Cauchy on \(c\bmod D_1\)
+gives at least \(q^2J^2/(Ln)\) actual triples \((c,b,b')\)
+in the menus. Diagonal \(b=b'\) costs at most \(O(qJ)\),
+which is power-smaller under (16) (also for \(q<n\)).
+
+For a fixed \(b,b'\) with \(A(b)\ne A(b')\), fix the two
+bounded carries in \(B(\gamma_b^c)=c-A(b)+jD_1\); there
+are only a bounded number of choices for them. Fix also
+\(t\in\mathcal M_{b-b'}\). These data give a prescribed
+physical translation between the two points of \(\mathcal C\):
+its horizontal displacement is \(A(b')-A(b)+(j-j')D_1\)
+and its vertical displacement is \(t-T(b)+T(b')\).
+In particular the horizontal displacement is nonzero,
+by the representative convention. An irreducible nonlinear
+plane curve cannot equal its translate by a nonzero vector:
+invariance would make its defining polynomial constant
+along that translation direction, by restricting to all
+integer shifts and then to the whole complex line.
+Irreducibility over \(\mathbb C\) would force a line.
+Bézout now gives at most \(d^2\) intersection points and
+hence at most \(d^2\) allowed \(c\)'s for the fixed data,
+since the first actual horizontal coordinate determines \(c\).
+Summing over \(g=b-b'\) and (18), all triples with
+\(A(b)\ne A(b')\) cost at most \(L d^2 q\max(n,q)\).
+This is power-smaller than the preceding lower by (16).
+
+In the surviving equal-\(A\) triples let \(m_a\) be the
+number of rows at \(A=a\), and let \(E_a\) count the retained
+actual \((b,c)\) edges at those rows. There are at most
+\(\sum_a m_a E_a\) equal-\(A\) triples, with \(\sum_a m_a\le q\).
+Thus some \(a\) carries at least \(qJ^2/(Ln)\) retained
+edges. Fix one actual \(\gamma_0\) among the \(J\) columns
+to retain at least \(qJ/(Ln)\) rows at this same \(A=a\).
+By (10) their actual bright angles are now
+\(b/q+T(b)/\Lambda+\text{constant}\), with different \(b\)'s.
+The original flat \(\rho\), with atom bound \(L/n^2\),
+gives at most \(L\max(1,q/n)\) bright points in this pure
+chart, by (15). This is again power-smaller, proving (16).
+
+The proof also gives a genuine necessary derivative
+condition without any algebraic hypothesis. On any edge-rich
+column family in the numerically significant range above,
+if there is no equal-\(A\) escape, the same actual pure menus
+force large translate intersections of its column graph for
+some nonzero horizontal translations. This conclusion is
+not an inverse theorem supplying an algebraic locus: digital
+graphs can have large translate intersections without a
+dense low-degree algebraic component.
