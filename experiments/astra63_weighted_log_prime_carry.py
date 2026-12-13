@@ -1,7 +1,8 @@
 """Finite fixtures for the weighted true divisor ledger and CRT lift."""
 from collections import Counter
 from fractions import Fraction
-from math import log, prod
+from itertools import combinations
+from math import comb, log, prod
 from random import Random
 
 
@@ -58,6 +59,35 @@ def check_crt(A, q, q_next, k, ell):
     return len(combined)
 
 
+
+def check_smooth_subproducts(roots, native):
+    # Exact nonnegative weights from literal signed four-root totals.
+    S = Counter(x**3+4*x for x in roots)
+    pair = Counter()
+    for a, wa in S.items():
+        for b, wb in S.items():
+            pair[a+b] += wa*wb
+    weight = Counter()
+    for a, wa in pair.items():
+        for b, wb in pair.items():
+            if a != b and (a-b) % native == 0:
+                weight[(a-b)//native] += wa*wb
+    bank = [5, 11, 17, 23, 29, 41, 47]
+    count = 0
+    for order in range(1, 5):
+        subtotal = 0
+        for ps in combinations(bank, order):
+            q = prod(ps)
+            subtotal += sum(w for t, w in weight.items() if t % q == 0)
+            count += 1
+        expected_total = sum(
+            w * comb(sum(t % p == 0 for p in bank), order)
+            for t, w in weight.items()
+        )
+        assert subtotal == expected_total
+    return count
+
+
 def main():
     rng = Random(31007)
     bank = primes(73)
@@ -85,7 +115,8 @@ def main():
         W = out
     assert len(W) == q and sum(W.values()) == 1
     assert max(abs(w-Fraction(1,q)) for w in W.values()) < Fraction(1,200)
-    print(f"PASS: {pairs} original weighted integer pair records, {witnesses} actual CRT lifts")
+    subsets = sum(check_smooth_subproducts(range(-12, 15), d) for d in (1, 7, 7**2))
+    print(f"PASS: {pairs} original weighted integer pair records, {witnesses} actual CRT lifts, {subsets} smooth CRT subproduct ledgers")
 
 
 if __name__ == "__main__":

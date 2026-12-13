@@ -131,3 +131,94 @@ saturation statements gives genuine early secant menus.
 The accompanying finite check evaluates the exact weighted divisor
 ledger and composes two genuine saturated residue lifts. It does not
 infer the asymptotic prime assertion from numerical data.
+
+
+## 5. Smooth squarefree CRT with simultaneous subproduct budgets
+
+A different assertion is useful when many small, independent CRT
+axes matter more than entire fixed-fold saturation. Let \(n\) grow.
+Take a polynomial scale \(n^\epsilon\le H\le n^C\), and a
+polylogarithmic family of arbitrary nonnegative weights \(w(t)\)
+supported on \(0<|t|\le n^C\). There are distinct primes
+\(p_1,\ldots,p_k\) of size \(n^{o(1)}\), with \(k\) tending to
+infinity slowly enough that \(2^k=n^{o(1)}\), and one further
+distinct prime \(p_0=n^{o(1)}\), such that their total product
+is in \([H,(1+c)H]\) for any fixed \(c>0\). For **every** subproduct
+\(D\) of these primes, at the same selection,
+\[
+             \sum_{D\mid t} w(t)
+                 \ \le\ \frac{n^{o(1)}}{D}\sum_t w(t).             \tag{6}
+\]
+One may restrict every prime to any fixed reduced residue class,
+by the prime number theorem in that class. In particular for the
+pure cubic one can keep all factors inert. One can incorporate a
+fixed native divisor \(d\) simply by starting with the conditional
+weights \(w_d(t)=w(dt)\); the existing bound for \(\sum w_d\) is
+then multiplied by the new divisor budget \(n^{o(1)}/D\).
+This does not improve that existing bound and does not supply a
+repeated-prime-power gain.
+
+For the construction take \(P=(\log n)^B\), with \(B\to\infty\)
+and \(\log P=o(\log n)\), and choose an ordered sample of
+\(k=\lfloor\log H/\log(2P)\rfloor-2\) distinct primes from
+\([P,2P]\). The sample size is \(o(\log n/\log\log n)\) and tends
+to infinity. A nonzero \(t\) has at most \(C\log n/\log P\) prime
+divisors in the bank and the bank has \(\gg P/\log P\) members.
+For the product \(D_I\) on any fixed subset \(I\) of the sample
+indices, writing \(u=|I|\),
+\[
+        \Pr(D_I\mid t)\le (C_1\log n/P)^u,\qquad
+        \mathbb E\!\left[D_I\sum_{D_I\mid t}w(t)\right]
+                 \le (2C_1\log n)^u\sum_t w(t).
+\]
+The second inequality used \(D_I\le (2P)^u\), not independence
+of \(D_I\) and the weight. The right-hand loss, even at \(u=k\),
+is \(n^{o(1)}\). Markov and a union bound over the weights and all
+\(2^k\) index subsets give a *single* successful selection, with
+only subpower loss.
+
+Write \(D_*=D_{\{1,\ldots,k\}}\). The missing factor \(H/D_*\)
+is between \(P^2\) and \(n^{o(1)}\): its log is at most
+\(3\log(2P)+k\log 2\). In the fixed relative interval
+\([H/D_*,(1+c)H/D_*]\), omit the \(k\) used primes. For each of
+the already fixed weights \(t\mapsto w(D_I t)\), ordinary divisor
+averaging over the remaining primes gives the same budget this
+time with one new factor \(1/p_0\) and a factor
+\(O((\log n)^{O(1)})\). Another union bound with a subpower Markov
+loss handles all weights and all subsets \(I\), gaining (6) for
+the products containing \(p_0\) too. Every path took actual
+nonzero integer frequencies; nothing was changed by adding a
+multiple to a previously supplied location.
+
+For example (6) gives, for any fixed polynomial-height nonnegative
+trigonometric polynomial \(G\), with \(m=\int G\) and \(U=\int G^2\),
+\[
+              \|C_D G\|_2^2\le m^2+n^{o(1)}U/D,\qquad
+              C_DG(v)=D^{-1}\sum_{a\bmod D}G(v+a/D).
+\]
+With \(H=U/m^2\) in the polynomial range this is the RMS input for
+a true CRT grid at its actual amplitude-dependent scale, without
+a low-fold condition on the roots. It applies simultaneously to
+the fixed smoothed squared-level weights used in the
+[uniform real-shift bank](../checkpoints/original-truncated-level-native-angle-bank.md#4-joint-high-bank-at-a-real-displacement-selected-after-the-primes);
+the Jensen step there still allows all real translates of a fixed
+level. For a nonzero frequency divisible by a prescribed native
+factor first normalize by that factor as above. Markov and bin
+Cauchy therefore retain actual teeth, not selected new phases.
+The lower occupancy of a separate fine numerator block remains
+\(1/n^{o(1)}\), not near-full in all conditional coordinates.
+The lemma does not certify a high autocorrelation at each lag
+or make the selected higher digits independent.
+
+As an integer-only corollary, apply (6) to the difference counts
+of any set \(Y\subset[-n^C,n^C]\). At the full product \(D\asymp H\),
+Cauchy gives
+\[
+                   |Y\bmod D|\ \ge\
+               n^{-o(1)}\min(|Y|,H)
+\]
+regardless of doubling. If the actual fixed folds at this scale
+already have small growth, one obtains a subpower terminal
+difference kernel by adding one representative per residue as
+before. This does not force full congruence-class saturation
+and cannot replace (5) where exact coverage is required.
