@@ -53,3 +53,27 @@ With \(J_i\asymp h_i=p^{1/2}/n^{o(1)}\), this has the asserted size. Expanding a
 For completeness, remove coincidences at cost at most \(Ln^2J_1J_2\). For one within-book repeated vertex and fixed nonzero displacement \(u\), each companion has at most \(L\) true roots in its prescribed residue, so its entire wave has modulus at most \(Ln\). Sum over \(u\), and use \(\int Q_{\Omega_i}\le LnJ_i\), from the true nonzero chord multiplicity, to delete both within-book defects, including their product. In the remaining books, for fixed \(v\) and fixed literal root in a specified slot, choosing \(u\) and its physical mate costs \(LJ_i\), and the remaining pair is prescribed by a nonzero true score difference and costs a subpower. A shared vertex between books is thus removed absolutely at \(LJ_i\) times the other book's total coefficient mass, at most \(LJ_j n^2\). Centers are at most \(Ln^2J_1J_2\) by the same single-book \(L^2\) chord bounds. Their ratio to the displayed lower is \(\ll L n^2p^3/T=n^{-\delta+o(1)}\). This leaves all eight actual roots distinct.
 
 The geometric weakening is essential in the present proof: fixing the repeated horizontal displacement does not force the other coordinate difference to be purely vertical, and a separate receiver must handle that freedom. Also the average along one axis does not supply a bounded menu of particular displacements.
+
+
+## 4. A controlled exactly-one-per-residue chart, without transferring isolation
+
+The maximum-load condition above can be removed for typical \(p\), and one can arrange at most one chosen actual root per score residue while retaining the same \(H(d)/(p^2 n^{o(1)})\) conclusion. This is a controlled choice, not a claim about an arbitrary externally supplied thinned alphabet.
+
+Choose a sufficiently slowly growing subpower \(D\), large relative to all displayed subpower tolerances and the chart area loss. Let \(A_{\rm bad}(p)\) consist of the roots in native score residues containing more than \(D\) other literal roots (adjust \(D\) by one in the thinning denominator). The true nonzero score-divisor average bounds the proportion of primes at which a specified root is bad by \(n^{o(1)}/D\); mark that one literal root in the positive eighth moment expansion. Markov gives \(\|F_{\rm bad}\|_8^8\le T D^{-1/2}\) for typical \(p\). A weight \(0\le W(r)\le1\) on native residues cannot increase this last moment.
+
+Independently at each remaining residue, choose each actual root with probability \(1/D\), and choose no root with the remaining probability. Fix a chart and its axis and let
+\[
+ W(r)=\frac1J\sum_{u} w_u m(r)m(r+\alpha u),
+ \qquad 0\le W(r)\le1 .
+\]
+There are only finitely many such fixed masks in the argument. For each one, the error between the chosen weighted \(F\) and \(D^{-1}\) times the light-alphabet weighted \(F\) has expected eighth power norm \(O((n/D)^4)\). Indeed at each angle it is a sum of independent bounded centered variables over residues, with total variance at most \(n/D\); expanding the eighth moment leaves only terms with at least two occurrences of each distinct residue. A single choice therefore achieves this bound up to a constant for all the masks. This is power-small compared with \(T/D^8\). The same choice works for all relevant \(d\) because these are unshifted \(L^8\) estimates.
+
+To rerun the actual Fejer argument, keep the *original* \(F\) and isolate its original \(g_r=c+\eta_r\); do not assert that the chosen alphabet is isolated. Its cropped phase vector is
+\[
+  m g_{\rm chosen}=\frac{c}{D}m+
+      m\left(\frac{\eta-g_{\rm bad}}{D}
+                   +g_{\rm chosen}-\frac{g_{\rm light}}{D}\right).
+\]
+The weighted quadratic residual is still nonnegative by the Fejer argument. The two linear terms coming from \(\eta/D\) still satisfy the rectangle Fourier bound, with the extra \(D^{-2}\) scale from the coherent coefficient \(c/D\). For the other errors, **sum the linear terms over \(u\) first**: by symmetry \(w_{-u}=w_u\) the resulting two sums test precisely the fixed weight \(W(r)\) above. For the discarded wave with this weight, the bound \(\|F_{\rm bad,W}\|_8^8\le TD^{-1/2}\) permits deletion of only small true \(|F|^8\)-mass to ensure \(|F_{\rm bad,W}|\le D^{-1/32}|F|\). Likewise the weighted thinning error is smaller than \(|F|D^{-1-1/32}\) off a power-small true \(|F|^8\)-mass. Take \(D\) larger than the chart subpower area loss so that these linear errors are negligible against the coherent Fejer sum; Cauchy again preserves the true \(H(d)\)-mass of both endpoints. The zero displacement still costs at most \(n\), whereas the coherent average is at least \(n^{1+\delta/2}/n^{o(1)}\) on the bright band.
+
+The rest of the argument now applies with \(|F|/D\) in the coherent lower, producing \(H(d)/(p^2D^8n^{o(1)})\), which is the same stated subpower scale. The chosen paths use only literal roots from the original alphabet, now with at most one per native score cell. No claim is made that this controlled thinning preserves the isolated sum of native shifted correlations of the chosen alphabet itself.
