@@ -82,7 +82,7 @@ The proof's squared character norm at each actual additive
 angle is bounded by (1); no character-factorization of \(V\)
 itself is needed. The same polynomial-height Poisson
 hypercontractivity and the true score orthogonality then bound
-the endpoint-walk count by \(M^{o(1)}nq\cdot n\) for \(q\)
+the endpoint-walk count by \(M^{o(1)}n^2q\) for \(q\)
 left labels. A starting label and ordered colours recover the
 walk, since the true score fixes each next level. Thus with
 \(v\) right labels, two Cauchy inequalities give
