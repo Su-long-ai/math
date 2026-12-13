@@ -1,0 +1,17 @@
+name: Smooth true two-tooth nonzero sidebands
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-smooth-two-tooth-nonzero-sidebands.md'
+      - 'experiments/original_smooth_two_tooth_sidebands.py'
+      - '.github/workflows/original-smooth-two-tooth-sidebands.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_smooth_two_tooth_sidebands.py
