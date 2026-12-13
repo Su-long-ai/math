@@ -79,6 +79,16 @@ Every chosen angle satisfies both the original \(F\) and \(H\) thresholds; (4) i
 
 The [stretched-log angular veto](original-angular-return-stretched-log-veto.md) applies to \(E_{\rm out}\), because its \(F\)-height is at least \(n/A_0\), and its measure is at least \(1/D\). In the near-six model the size requirement there is met up to subpower factors. Hence (4) rules out this combination when the logarithmic loss \(\log(D A_0^8 T/n^8)\) is \(o((\log n)^{1/4})\). A merely \(n^{o(1)}\) loss is not sufficient for this comparison.
 
+
+The source of the exponent \(A_0^8\) in (4) is the chosen \(F\) threshold. If one replaces the first factor by \(\nu_2^{*r}\) for a fixed \(r\), the same argument retains \(H\ge T/A_0^2\) and instead gives \(F\)-height \(n/A_0^{1/r}\); the factor in (4) is \(A_0^{8/r}\) on this larger true fold. The denominator cost \(D\) must still be paid. Current main's [single-log-log angular dispersion, §3](original-physical-winner-eighth-and-angular-dispersion.md#3-angular-return-without-heredity-any-amplitude) strengthens the angular comparison: logarithmic losses \(o(\log n/\log\log n)\) suffice there, but still not arbitrary \(o(\log n)\).
+
+A separate interface to [the strong physical winner bound, §1](original-physical-winner-eighth-and-angular-dispersion.md#1-a-strong-norm-bound-not-just-a-measure-bound-for-near-unit-winners) is available if a **smaller** marked score support is supplied. For nonnegative \(W_d\le C_4(d)^2\), let \(M_W=\sum W_d>0\) and \(H_W(t)=\sum W_d e(dt)\). Apply (1) on its true support with a good grid \(D\) and coefficient bound \(A_0\), then test by \(W/M_W\). Every real \(s\) has a grid translate with \(|H_W|\ge M_W/A_0\), so its measure is at least \(1/D\). On the hereditary input and with the notation of that bound this implies
+\[
+      D^{-1}\ll_p (A_0T/M_W)^8 K(nT_6/T)^{8-p}.
+\]
+For instance with the legitimate hereditary choice \(p=5\), \(M_W\ge T/L\) and \(\Gamma=n^6/T\), it requires \(D\gtrsim n^2/(L A_0^8\sqrt{\Gamma})\) up to the displayed subpower/logarithmic factors. This tests actual mass concentrated on a much smaller physical support, not a newly supplied such concentration. At \(D\asymp_L n^2\) it does not improve the whole-spectrum count.
+
+
 ## 4. The logarithmic-fold boundary
 
 There is an independent simple boundary if many more true folds stay small. Suppose for some integer \(m\ge C_u\log n\), of polynomial size, \(|mS-mS|\le n^{3-\eta}\) for a fixed \(\eta>0\), and take a good \(D\le n^{3-\eta/2}\) by the divisor argument. Then every real \(s\) has a grid translate with
