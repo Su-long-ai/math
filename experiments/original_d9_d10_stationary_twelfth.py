@@ -64,4 +64,20 @@ polys = [
 ]
 assert [S.Poly(a,s,t).coeff_monomial(s*t*t) for a in polys] == [-pab,pba,pca-pcb]
 assert S.factor(xa**3+xb**3+xc**3+xd**3) == 0
+# Local D9 two-sheet factor allocations: a branch from x can use
+# neither degree <=1 nor a degree 2 pair containing x; vice versa z.
+labels = {"x", "z", "f"}
+for first in (set(q) for m in range(4) for q in combinations_with_replacement(sorted(labels), m) if len(set(q)) == m):
+    second = labels - first
+    possible_x = any(len(f) == 3 or (len(f) == 2 and "x" not in f) for f in (first,second))
+    possible_z = any(len(f) == 3 or (len(f) == 2 and "z" not in f) for f in (first,second))
+    assert (possible_x and possible_z) == (not first or not second)
+# Stationary D10 leading finite-coordinate test at a nonreal flex.
+X, Z, R, p, q, h, sign = S.symbols('X Z R p q h sign')
+w = S.symbols('w')
+slotprod = X*Z*R*w
+summation = (1+R)*w+X+Z
+other_pairs = p*Z*R*w+q*X*R*w+h*X*Z
+leading = S.Poly(S.expand(summation*(slotprod+sign*other_pairs)),w).nth(2)
+assert S.expand(leading-R*(1+R)*(X*Z+sign*(p*Z+q*X))) == 0
 print("D9/D10 order lists, infinity partitions, square sextic, Hesse discriminant, and S-line coefficient checks passed.")

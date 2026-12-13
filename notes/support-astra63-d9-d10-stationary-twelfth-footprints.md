@@ -1,7 +1,9 @@
 # Partial class-nine and class-ten footprints below the twelfth threshold
 
-This is a **partial supplied-cut exclusion**, not an improvement of the established
-\(\delta>1/12\) theorem and not a scalar eighth-moment bound. The signs, weights,
+This completes the class-nine and class-ten exclusions for supplied cuts under the
+\(\delta>1/15\) degree cap. It is **not** an improvement of the established
+\(\delta>1/12\) theorem, because lower classes can also contain twelfth heads,
+and it is not a scalar eighth-moment bound. The signs, weights,
 critical height, irreducible rational divisors, and genuine Stein pencils here
 are those of the [four-head transfer](../checkpoints/original-high-ninth-surface-strata.md).
 Set \(L=n^{o(1)}\). Use the signed depressed raw coordinate in which
@@ -87,9 +89,9 @@ bound in \(X_i,X_j,t\): distinct powers of \(x_i\) cannot identically
 cancel. The term \(\Pi^2 L_1\), restricted to \(t=0\), now forces
 \(L_1=0\) at that flex. Two clean heads furnish at least five of
 the flexes, spanning \(S=0\), hence \(L_1=cS\).
-The remaining class-nine \((1,1,1,1)\) case with four nonzero
-\(c_i\)'s is **not** paid here. The all-zero case and \((1,1,1,3)\)
-are handled in §1a and one through three nonzero coefficients in §1b.
+The all-zero case and \((1,1,1,3)\) are handled in §1a,
+one through three nonzero coefficients in §1b, and four
+nonzero coefficients in §1b's concluding two-head comparison.
 
 For the mixed class-ten order \((2,2,2,4)\) the top section is
 \(\Pi^2 X_4^2\) after scaling. At an order-two head, a stationary
@@ -315,9 +317,105 @@ Also \(b_k\le1\) by the order-four test, and \(b_\ell=0\) or two
 by parity. Thus \(b_k=0,b_\ell=2\). Dividing the degree-four
 small factor by \(X_iX_k^2\) leaves an actual linear section
 with a doubled \(S\)-line, impossible. This pays the single
-active case. Only four active heads remain at class nine.
+active case. It remains to treat four active heads.
 
 
+
+
+**Four active heads: a true nonreal flex rules out any divisor
+allocation.** As before all bases are unramified at infinity,
+and each pair of degree-five leading norm factors, divided
+by its own coordinate \(X_i\), gives two quartics
+\(U_i^\pm\). Their restrictions to \(E_i\) both equal the
+fixed \(D_i=S_i S|_{E_i}\) after normalization. Put
+\(F=S R_3+\lambda\Pi\). At a nonreal flex \(P_{ik}\)
+of \(E_i\cap E_k\), the residual \(F\) is smooth with
+linear part a nonzero multiple of
+\(c_k X_i+c_i X_k\). This follows by expanding \(R_3\)
+at \(X_i=X_k=0\); \(S\ne0\) at the nonreal flex. In the
+product \(P_9/X_i=S_i S F\), the only two local factors
+there are \(X_k\) and that branch of \(F\), with
+multiplicity one each. The restrictions of both quartics
+to \(E_i\) give simple zeros. Therefore one quartic
+contains \(X_k=0\), the other the branch of \(F\).
+The first derivative in the normal direction \(X_i\) at
+the fixed flex is zero for the former and nonzero for
+the latter. The ambient homogeneous Fermat chart does
+not affect these derivatives, since the dependent
+coordinate has zero first variation in \(X_i,X_k\)
+at this flex.
+
+Let \(C/B_i\) be the generic normalized true \(i\)-quartic.
+Choose the nonreal flex in its boundary with \(X_k=0\);
+it is a unique smooth point with simple boundary.
+Use \(t\) as uniformizer and name the other slots \(j,\ell\)
+so that \(x_j=1/t\) and \(x_\ell/x_j\to r\), where
+\(r^3=-1,\ r\ne-1\). The limiting finite value \(z\) of the
+raw \(x_k\) is a function on \(B_i\), after adjoining the
+constant \(r\). Indeed the linear jet of the actual quartic
+at that point gives \(z\) as minus the appropriate cubic
+coefficient evaluation divided by the nonzero boundary
+derivative \(r(1+r)\). At the two infinities of \(B_i\),
+its slopes as a function of \(x_i\) are different:
+they are exactly those two normal \(X_i\)-derivatives
+of \(U_i^\pm\), divided by that same constant.
+Thus \(z\notin\overline{\mathbb Q}(x_i)\). This simply uses
+that a rational function of \(x_i\) has the same Laurent
+germ at both unramified infinities when expressed in \(1/x_i\).
+The reciprocal statement from the generic \(k\)-quartic
+says \(x_i\) has a nonrational limiting value over the
+field \(\overline{\mathbb Q}(x_k)\) at the same nonreal flex.
+
+Now fix the third head \(j\), and view the same actual branch
+from the generic \(i\)-quartic. Its image at infinity of \(B_j\)
+determines one leading quartic \(U_j^\sigma\). The local
+initial product of its two possible leading quartics on
+the Fermat surface at \(P_{ik}\), where \(i,k\ne j\), is
+\[
+             \text{const}\cdot X_i X_k(c_k X_i+c_i X_k).
+\]
+All three lines are distinct. Every leading factor on a chosen
+sheet gets a subset of these actual local divisors. If
+the chosen factor vanishes to order zero, the order-four
+term of the true \(q_j\) at the branch cannot vanish.
+If it vanishes to order one, evaluate \(q_j/x_j^3\) to get
+a nonzero linear form in \(x_i,z\) plus a fixed constant.
+This is impossible: it either makes \(x_i\) constant or
+makes \(z\) rational in \(x_i\).
+
+If it vanishes to order two, the leading degree-two equation
+is the product of its assigned two linear forms, evaluated
+on \((x_i,z)\), plus affine terms. To justify the correction
+exactly, \(x_\ell=r x_j+O(1/x_j)\) in the original depressed
+gauge (the actual cubic score, with the other two variables
+finite, has no quadratic term). The degree-three part has
+constant at order \(x_j^3\), which must first vanish, and
+at order \(x_j^2\) contributes only linear forms in the two
+finite coordinates. Smaller degrees contribute just a constant
+there. Therefore if the assigned product contains \(X_i\),
+its equation is linear in \(z\), and with a nonzero coefficient
+as a rational function of \(x_i\); it again makes \(z\)
+rational in \(x_i\). Thus the chosen sheet in an order
+\(1+2\) distribution would have to carry \(X_k\) and the
+branch of \(F\), with \(X_i\) alone on the other sheet.
+But applying the calculation to the generic \(k\)-quartic
+instead forces the **same** order-two factor to carry
+\(X_i\) and the branch of \(F\), contradiction.
+
+Only \(0+3\) is possible at any nonreal pair of heads other
+than \(j\). Consequently for this fixed \(j\), all its three
+other coordinate divisors belong to the same leading quartic.
+After removing \(S_j\), that quartic is a linear section.
+It must still contain the local \(F\)-branch at both nonreal
+flexes of each pair of those three coordinates. A linear
+section through the two distinct flexes on \(X_i=X_k=0\)
+lies in the span of \(X_i,X_k\). The intersection of those
+three pairwise spans is zero, contradiction. This argument
+allows arbitrary reducibility of \(F\) away from the specified
+smooth nonreal points and does not pass a generic binary
+fibre factorization to integer solutions.
+
+All class-nine order patterns are therefore paid.
 
 ## 1c. Class ten: the mixed order is completely paid
 
@@ -1084,7 +1182,6 @@ rational branch roots, squareclass, or a chosen finite pole
 profile has been used in this comparison.
 
 With §§1c–1d, §6 and the all-square proof, **all class-ten
-survivors are now paid**. The class-nine four-active stratum
-and the smaller classes that can now carry twelfth components
-still need work; in particular the established uniform supplied
+survivors are now paid**, and §§1–1b pay class nine. The smaller
+classes that can now carry twelfth components still need work; in particular the established uniform supplied
 threshold remains \(1/12\). The scalar moment itself remains open.
