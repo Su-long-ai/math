@@ -94,3 +94,34 @@ For each cell let \(R_i(a)\) count good original records whose difference of act
 One can use any nonnegative grid readout of the same \(\ell^1\) norm. This is genuine anti-concentration for an unknown parameter displacement; it does not assert a transfer from, or upper bound on, an untouched central winner.
 
 The analytic upper line independently checked §3, including the pure rank-one and reciprocal sign/ratio calculation. Finite arithmetic tests are distinct from this product-curve proof.
+
+## 7. All fixed affine lines, including those through a diagonal endpoint
+
+For regular finite nonendpoint old-field readings the count of §4 in fact holds on **every affine line** in the two reading coordinates, including arbitrary slopes and intercepts fixed per exact marked cell. Lines through neither diagonal endpoint are covered by §1, and a line through both is equality, covered by the companion. Vertical/horizontal endpoint lines do not occur among such readings; the other vertical/horizontal lines already satisfy (1). Any remaining line, swapping or reversing the two orientations/physical shores as appropriate (\(l\mapsto1-l,\ l'\mapsto1-l'\) under reversal), reduces to \(l'=k l\) with \(k\ne0,1\). Its eliminant is
+\[
+                         (1-k)AA'+kAC'-A'C=0.                    \tag{7}
+\]
+The top source term is \((1-k)AA'\), so **the source** still has onto balanced projections in any good product (use the target gate \(v^2+3d^2\ne0\)). No analogous target-leading quartic is assumed.
+
+**Special-special case.** At a source special-special corner \(r_1\sim2H,\ r_2\sim2wH\), the leading quartic gives \(v_1+w^2v_2=0\). The target first projection cannot be constant, for otherwise both sums and hence both differences have only finitely many possibilities. At its first special infinity the second binary sum also vanishes, forcing balanced special-special; write \(d_2\sim Jd_1\) and obtain \(J^2=-w^2s/t\).
+
+Put \(U=u_1+J^2u_2,\ V=r_1u_1+Jr_2u_2\). At that target corner, \(A_-/d_1\to V/2,\ C_+/d_1^2\to U/4\), \(A_+\to a_0=(2\kappa/3)(u_1+u_2)-(t+s)\), and \(C_-=O(1/d_1)\). If \(k\ne-1\), the cubic term of (7) forces \(UV=0\) along the source, so evaluation at its original corner gives \(t+J^2s/w^2=0\) or \(t+Js/w=0\). Together with the condition for \(J^2\) this leaves \(s/t\) in a bounded set as before. For \(k=-1\), write (7) as \(2(A_+^2-A_-^2-A_+C_++A_-C_-)\). Its \(d_1^2\) coefficient forces \(V^2+a_0 U=0\) along the source. There
+\[
+ V\sim\frac{2}{3H}(t+Js/w),\qquad
+ U\sim\frac{1}{3H^2}(t+J^2s/w^2),\qquad a_0\to-(t+s)
+\]
+in the sense of the displayed normalized leading coefficients, allowed to be zero. Put \(j=J/w\), so \(s/t=-j^2\); the leading identity implies
+\[
+                           4(1-j^3)^2-3(1-j^2)(1-j^4)=0.
+\]
+Its top coefficient is 1, so it discards only a bounded number of ratios.
+
+**Offcorner case.** The two source offcorners force the same target plane \(d_2=\alpha v_1+\beta v_2,\ d_1=\gamma v_1+\delta v_2\) as in §3. The plane itself is balanced, forbids special-special, and has both projections onto, by the pole argument of §5. The same exact linear system (3) disposes of \(\kappa\ne0\) and gives (4) if \(\kappa=0\). We now use the *opposite* corners on the two sides to get the extra pure relation, without applying a source quartic argument at a target corner.
+
+At the target first-special corner, \(d_1/v_2\to\delta,\ d_2/v_2\to\beta\), with \(v_1\) vanishing. The leading target coefficient of (7) is \(k(a+b)(c-d)-(a-b)(c+d)\), where
+\[
+ a=(u_2^2+r_2^2)/4,\quad
+ b=(\delta u_1r_1+\beta u_2r_2)/2,\quad
+ c=\delta^2u_1/4+u_2/6,\quad d=\beta r_2/2 .
+\]
+Now evaluate at the source **second-special** corner with \(r_2\sim2H,\ u_1\sim U_1H,\ r_1\sim R_1H,\ u_2=O(H^{-2})\). Here \(R_1^2=-U_1^2/3\), and the original source-top plane coefficient is \(\sigma=\delta U_1 R_1/2\in\{1,-1\}\), with \(\delta=6\gamma/U_1^2\). The leading coefficients \(a/H^2,b/H^2,c/H,d/H\) are \(1,\sigma,-3/U_1^3,\beta\). As \(k\ne0\), either sign forces \(-3/U_1^3=\sigma\beta\). It follows \(U_1^6=-27\) and \(\delta^3=(8/3)\gamma\). From (4), \(\alpha^3=(8/3)\beta\), whence \(s/t=-1\), already excluded. This handles all affine lines through exactly one diagonal endpoint. The fixed exceptional-ratio list and physical count stay uniform as the slopes and intercepts vary by old cell. This last extension does not cover general curved relations through an endpoint.
