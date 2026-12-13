@@ -494,3 +494,70 @@ The same Hua and triangle argument gives
 In particular at depth four, \(p\asymp n^{2/5}\).
 Only a local original face is calibrated; no real winner mass
 or availability of simultaneously affine raw readings is asserted.
+
+
+### Distinct raw lift digits can also be prescribed
+
+Here is a separate elementary local-to-integer calibration, without
+the optimal prime/height relation of the preceding construction.
+For every fixed \(j\ge4\) and sufficiently large \(p\), one can
+specify **all four different** first-root digits modulo \(p\),
+while also making the eight absolute raw residues modulo \(p^2\)
+distinct. Its height is \(\le p^{10j+O(1)}\); it too is a local
+physical face, not a near-six inventory assertion.
+
+Choose physical trial residues \(x_i=1+pt_i\), with
+\(t_i=0,3,10,6\) in sign order \(+,-,+,-\).
+Unit Hensel gives \(y_i\equiv1\bmod p\) with
+\(x_i^3-y_i^3\equiv3p\bmod p^{j+1}\), so
+\((x_i-y_i)/p\equiv1\bmod p\).
+Let \(a_i^0=(x_i+y_i)/2\) and let \(b_i^0\) be the
+*signed* half-gap (all as local readings); the sign determines
+which order of the two output roots is the true positive chord.
+Each \(\beta_i^0=b_i^0/p\) is a unit. They satisfy the residue
+of the desired face equation
+\[
+                     3\sum b_i^0(a_i^0)^2+\sum (b_i^0)^3
+                            \equiv0\pmod {p^{j+1}} .
+\]
+Choose integers \(b_1,b_3>0,\ b_4<0\) representing their prescribed
+residues modulo \(p^{j+1}\), all of real absolute size \(\asymp D=p^{j+1}\).
+Since \(-\beta_2^0/(b_1/p)\equiv1\bmod p\), take its Hensel square
+root \(\kappa_0\equiv-1\bmod p\) modulo \(p^j\).
+Choose a rational \(\kappa\in[2,3]\) of height \(O(p^j)\)
+with that residue: use denominator \(p^j+1\) and choose the numerator
+in the interval of length \(p^j+1\) giving that real range.
+Set the **actual** \(b_2=-b_1\kappa^2\), which has the required
+residue modulo \(p^{j+1}\).
+
+The quadric is now split in \(a_1,a_2\). Set
+\(U=a_1-\kappa a_2,\ V=a_1+\kappa a_2\), and solve it exactly by
+\[
+                      V=-\frac{b_3a_3^2+b_4a_4^2+\frac13\sum_i b_i^3}
+                                       {b_1 U}.
+\]
+Choose integers \(U,a_3,a_4\) agreeing with
+\(a_1^0-\kappa a_2^0,a_3^0,a_4^0\bmod p^j\).
+Choose their real sizes near \(D,50D,1000D\), respectively,
+in intervals of length \(D\). This guarantees \(V\gg1000D\),
+positive, so \(a_1=(V+U)/2,\ a_2=(V-U)/(2\kappa)\) have
+distinct much larger positive sizes and stay well away from
+each of \(a_3,a_4\). All rooted \(a_i\pm b_i\) are then positive
+and different. Since \(U\equiv2\bmod p\), dividing the local
+quadric by \(p\) proves \(V\equiv a_1^0+\kappa a_2^0\bmod
+p^j\). Every actual \(a_i\) is \(p\)-integral with the expected
+residue. The true score face holds by the exact formula, and
+the scores still agree modulo \(p^{j+1}\) (a change of \(a_i\)
+modulo \(p^j\) alters the score by a multiple of \(p^{j+1}\)).
+Clear denominators by a \(p\)-unit of size \(p^{9j+O(1)}\):
+one may use a divisor of
+\(6(p^j+1)^6 b_1 U\,\operatorname{num}(\kappa)\).
+After scaling the rooted coordinates the score face is
+still exact by homogeneity. The first digits are still all
+distinct, their signed face is still nonzero (it was \(1\bmod p\)),
+and the second-root digits are disjoint from them, because they
+are the first digits minus one before the common \(p\)-unit
+scaling. This supplies actual positive pure-cube records with
+no raw modulo-\(p^2\) clone. The same fifth-scale filler argument
+applies, but does not improve the prime exponent of the preceding
+explicit family.
