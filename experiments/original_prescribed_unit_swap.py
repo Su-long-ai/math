@@ -168,3 +168,58 @@ def full_prescribed_tag_regression(p, q, depth, mark_power, k):
 print("complete fixed numerator with unchanged signed words, old native and deep mark:",
       full_prescribed_tag_regression(5, 7, 4, 1, -2),
       full_prescribed_tag_regression(5, 7, 4, 2, -2))
+
+
+def single_genuine_score_tag():
+    prime, D, a = 11, 11**4, 11**4-2
+    k, dnum, dden = -4, 2, 109
+    X = [j + prime*((j*j+7*j) % 31) for j in range(-8, 10)]
+    colors = defaultdict(list)
+    loads = Counter()
+    for x in X:
+        s = score(x,k) % prime
+        colors[loads[s]].append(x)
+        loads[s] += 1
+    U, V = colors[0], colors[1]
+    assert len(U) > 3 and len(V) > 2
+    assert len({score(x,k)%prime for x in U}) == len(U)
+    assert len({score(x,k)%prime for x in V}) == len(V)
+    hscores = {P: sum(score(x,k) for x in P) for P in product(U, repeat=2)}
+    cells = defaultdict(list)
+    htag = defaultdict(dict)
+    for P,h in hscores.items():
+        key = h % prime
+        tag = score(P[0],k)%prime
+        assert tag not in htag[key]
+        htag[key][tag] = P
+        for tail in product(V, repeat=2):
+            w = sum(score(x,k) for x in tail)
+            cells[h+w,key].append((P,w))
+    own = defaultdict(dict)
+    for P,h in hscores.items():
+        ts = htag[h%prime]
+        own[P] = {c: sum(phase(-a*swap(P,Q),D)*phase(-c*w,prime)
+                         for w,Q in ts.items())/prime for c in range(prime)}
+        assert abs(sum(abs(v)**2 for v in own[P].values())-len(ts)/prime) < 1e-10
+    total = reconstructed = 0j
+    true_words = offdiag = 0
+    for (z,t), row in cells.items():
+        for P, L in row:
+            for Q, R in row:
+                assert hscores[P]+L == hscores[Q]+R == z
+                assert hscores[P]%prime == hscores[Q]%prime == t
+                phi = phase(dnum*(R-L),dden)
+                w = score(Q[0],k)%prime
+                inp = sum(val*phase(c*w,prime) for c,val in own[P].items())
+                leg = inp*phase(a*swap(P,Q),D)
+                assert abs(leg-1) < 1e-10
+                total += phi
+                reconstructed += phi*leg
+                true_words += 1
+                offdiag += (P != Q)
+    assert true_words > 0 and offdiag > 0
+    assert abs(reconstructed-total) < 1e-8
+    return len(U), len(V), true_words, offdiag
+
+
+print("one literal score tag, two distinct actual colors:", single_genuine_score_tag())

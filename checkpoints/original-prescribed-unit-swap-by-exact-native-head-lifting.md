@@ -112,3 +112,23 @@ This is a **square-root-of-head-width floor**, not a near-full swap signal. With
 In §§1–3 set \(h=2j\ge4\) fixed, \(p\asymp n^{2/(h-1)}\), and use the native head mark \(p^j\). The [raw all-grid estimate](original-critical-all-grids-and-raw-square-lifting.md) gives the true injection since \(p^j=n^{1+1/(2j-1)+o(1)}\); the typical score kernel gives \(B_0=Ln^2/p^j\). The largest geometric deletion remains \(Ln^4(n/p)\), smaller than \(H(d)/p^j\) by \(n^{1/(2j-1)-o(1)}\). The regular unit-Jacobian map lifts uniquely to \(p^j\), with the same target-only \(y\bmod p\) tag. This forces any prescribed half of the low numerator digits at these genuine even depths.
 
 With source-head RMS weights there is also the improved \(H(d)/(Lp^j\sqrt{B_0})=H(d)/(Ln p^{j/2})\) lower bound, retaining exactly the original single target character \(e_p(cy)\). Indeed within the prescribed frequency coset the coefficient square sum is \(|I_P|/p^{3j+1}\): the translated lifts in the filter are disjoint and each weighted by magnitude \(p^{-j}\). Cauchy over the \(p^{j+1}\) modes bounds the sum of the source-head RMS coefficient envelopes by \(\sqrt{B_0}/p^j\). At depth four this gives \(n^{13/3-o(1)}\). Unlike §4, this version does not force an arbitrary *complete* numerator; it leaves the upper half free.
+
+
+## 6. Single genuine target-score retune by literal score colors
+
+One can remove the small \(q\) tag at the balanced prime by taking a genuine head color and a genuine tail color. This does not identify the full old book with a single color. Replace raw load in the averaging argument of §4 by **score** residue load. For each fixed root \(x\), there are at most two other roots with \(f(y)=f(x)\); remove these bounded identities from the divisor count. Each other true pair still has \(O_C(1)\) old primes dividing its nonzero score difference. Thus the same true-octet averaging and Hölder trim the score classes of load above \(B=n^{o(1)}\), while retaining \(H(d)/2\) relatively and uniformly.
+
+Partition the remaining literal roots into at most \(B\) classes, each injective for \(f(x)\bmod p\). For the actual sums \(F_j\) on these classes, \(|\sum_j F_j|^4\le B^3\sum_j |F_j|^4\) pointwise. Hence some head color \(U\) and tail color \(V\) have
+\[
+        H_{U,V}(d)=\int |F_U(\theta)|^4|F_V(\theta+d)|^4\,d\theta
+                         \ge H(d)/(2B^8).
+\]
+This is an actual positive square on four-root owners with both real head roots in \(U\) and both real tail roots in \(V\). Its old \(p\) mark Cauchy uses exactly the true \(z\), the original head score \(t\), and the original physical displacement.
+
+Given \(t\) and the first target **score** tag \(\omega=f(y)\bmod p\), score injectivity on \(U\) recovers the literal \(y\), and then \(y'\) from \(f(y')\equiv t-\omega\bmod p\). Now use the one-variable interpolation \(I_P^a(\omega)\) of §4. The resulting target modulation is only one global scalar character
+\[
+                            e_p(c f(y)).
+\]
+Thus it is an exact genuine retuning of a single original score slot, not an arbitrary literal sign or a modification to the physical displacement on the remaining slots. One could use \(y\bmod p\) as the tag instead, since score injectivity also implies raw-residue injectivity. The RMS lower bound is again \(H(d)/(Lp\sqrt n)\), with \(H(d)/(Lpn)\) for pointwise source weights. The head/tail colors and the entire chosen cosine spectrum may depend on the original displacement, but \(a/D\) is genuinely any prescribed full angle.
+
+For the \(p^2\) near-sixth version, take the whole trimmed class on which \(f(x)\bmod p^2\) is injective: typical \(p^2\)-divisible nonzero true score differences give at most \(Ln^2/p^2=o(n)\) nonself pairs by the binary divisor bound, and there are only \(O_f(1)\) nonself exact score-zero pairs. The absolute root trim is power-small, hence allowed by the \(H(d)\ge n^6/L\) margin. A **single** \(e_{p^2}(c f(y))\) target tag gives the exact numerators from §4 on this book, with the same \(H(d)/(Lnp)\) RMS force. It uses the genuinely deeper shallow-score tag \(p^2\), not a claim about only one \(p\)-digit character at this smaller native prime.
