@@ -69,3 +69,15 @@ The [actual \(p^2\) swap sparse operator](original-p2-sparse-fourier-swap-operat
 \((\lambda r+\mu)r(d_L-u d_r)=\beta\) on the original cubic, with \((d_r,d_L)=v'_y\ne0\). If \(d_r=0\) it is nonconstant in \(r\); if \(d_r\lambda\ne0\) its top degree term is proportional to \(u r^2\), not the original \(u^3+3u r^2\); and for \(\lambda=0\) the nonconstant equation has degree at most two. Bézout gives bounded column degree in every case. The upper digit is a base-block phase. Thus the sparse \(\ll p\) norm remains genuine in this adaptive case. It is a swap receiver, whereas the Fourier kernel in §2 tests a differently constructed actual score retune; the two should not be identified.
 
 The [literal integer regression](../experiments/original_p2_sparse_native_swap.py), run only in the repo Actions, independently checks the exact source-adaptive lift expansion on real matched words and the affine probability identity on signed rows. It does not test a hypothesis of asymptotically high `Q`-phase graphs.
+
+
+## 5. Injective mixed labels alone cannot give the remaining bound
+
+Let \(P=p^2\), let \(Q\) be coprime to \(P\) with \(Q/P\to\infty\), and set
+\(u_a=-\lfloor Qa/P+1/2\rfloor\bmod Q\) for \(0\le a<P\). The \(Q\)-labels are all distinct. Yet every graph frequency \(a/P+u_a/Q\bmod1\) has a representative of magnitude at most \(1/(2Q)\). The matrix
+\[
+                    \big(e((a/P+u_a/Q)W)\big)_{0\le a,W<P}
+\]
+has all entries within \(O(P/Q)=o(1)\) of one, and hence operator norm \((1-o(1))P\), as tested by the constant unit vector on each side. It respects both **full** \(P\)-projection and label injectivity. This is an arithmetic finite-group obstruction to an abstract graph-frequency estimate, not a construction of an actual cubic near-sixth input. The variable \(W\) is an arbitrary short integer interval here, not the literal normalized cubic score row required in §3.
+
+For arbitrary fixed deeper depth, the same accounting shows that increasing the number of lower digits alone does not remove this issue. With coarse modulus \(pQ\asymp n^2\), a fine modulus \(p^{r+1}Q\) has a high-bank size on the order of \(p^r\); assigning these \(r\) digits to the two source raw-lift coordinates balances literal collision cost only when \(p^{r+2}\asymp n^2\). The complete mixed Fourier scale is then \(\sqrt{p^r Q}\asymp n^2/p^{3/2}\). After the true two-slot mark (cost \(p^2\)) and an owner alias budget \(Ln^4\), it still loses a factor \(\sqrt p\) against a hypothesized \(n^6/(Lp^2)\) positive square. The head-row cardinality at this same balance already gives that missing \(\sqrt p\) by the trivial rectangular Hilbert–Schmidt bound. To get a further gain one must distinguish genuine score geometry from matrices like the coherent example above.
