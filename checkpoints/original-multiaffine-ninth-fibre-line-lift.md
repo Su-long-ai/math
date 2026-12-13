@@ -150,9 +150,12 @@ cubic part. For \(A_3=cL_1^3\), again \(A_1\) is divisible by
 \(L_1\). In all cases \(F=F_0(L_1(t))\) is univariate in a fixed
 linear coordinate. Every contained **real** marked graph (3) must
 have the same \(H\): the fixed polynomial \(F_0\) is represented
-as \(H-g(a z+b)\) with \(z=L_1(t)\), and as above the coefficients
-uniquely fix \(a,b,H\). So a nonvertical infinitely ruled surface
-contains at most one of the true labels.
+as \(H-g(a z+b)\) with \(z=L_1(t)\). Even if this coordinate
+is complex, \(H\) is unique: for \(\kappa\ne0\) the same coefficients
+fix \(a^3,a^4\) and then \(a,b,H\); for \(\kappa=0\), replacing
+\(a\) by a cube-root multiple replaces \(b\) by the same multiple,
+so \(b^3\) and \(H\) are unchanged. Hence a nonvertical infinitely
+ruled surface contains at most one true label.
 
 ## 3. A small palette of heavy physical lines
 
