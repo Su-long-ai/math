@@ -1,0 +1,20 @@
+name: Exact joint CRT harmonic regression
+
+on:
+  push:
+    branches: [research/astra63-adversarial]
+    paths:
+      - experiments/check_astra63_joint_harmonic_crt.py
+      - .github/workflows/astra63-joint-crt-harmonics.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  real-joint-trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/check_astra63_joint_harmonic_crt.py
