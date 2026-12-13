@@ -60,6 +60,38 @@ adaptive early affine or bounded-degree tests on one chord are
 allowed, but there is no proof that the true excess triggers
 one.
 
+## An early exact rational direction of the between-chord translation
+
+There is a different receiver if the test is on the **two
+chords together**, rather than on the raw endpoints of one
+chord. In the tested book write
+\[
+ P_1=(x_1,y_1),\quad P_2=(x_2,y_2),\qquad
+ R=P_2-P_1=\ell(a,b)
+\]
+with primitive integral direction \((a,b)\). An early menu of
+\(J\) such exact rational directions, still allowed to depend
+on the complete opposite book and its nonzero actual \(v\),
+costs at most \(LJ n^2\) original proper records. For the known
+direction, the common signed scale \(\ell\) divides \(v\) by
+integer polynomial subtraction. Thus there are \(L\)
+possible **actual** shifts \(R\).
+
+Properness and old residue injectivity imply \(R\not\equiv0
+\bmod p\). The two chord endpoints \(P_1,P_1+R\) both lie on
+\(C_s\). The additional equation
+\(F(P_1+R)-F(P_1)=0\) over \(\mathbb F_p\), with
+\(F(X,Y)=f(X)-f(Y)\), is a nonzero quadratic: its top part
+is \(3a_3(R_x X^2-R_y Y^2)\), where \(a_3\) is the fixed
+leading coefficient. By irreducibility of \(C_s\), its
+intersection has at most six points. The raw residue lifts
+determine the exact original roots. This proves the bound,
+without requiring a Pell regularity gate. For example two
+books with parallel actual translations are paid at \(Ln^2\),
+not merely if they have equal translations. A slope given
+only modulo \(p\) is not a substitute for an exact rational
+direction.
+
 ## Real simultaneous aliases in every native direction
 
 For pure cubes choose \(p\asymp n\), \(p\equiv2\bmod3\),
