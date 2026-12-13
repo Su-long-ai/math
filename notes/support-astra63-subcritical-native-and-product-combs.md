@@ -285,3 +285,72 @@ Controlling this scalar center on the same real near-six weighting,
 or paying the exact integer degeneracies with a saving, remains
 an additional problem. The regression tests good and bad factors,
 nonunit differences, and unconstrained \(a(s)\) on actual CRT grids.
+
+## 10. Independently chosen true lag components, including growing numbers of steps
+
+There is a stronger useful averaging form of §6. Write the common high set
+as \(E'\subset\mathbb Z/D\), with \(|E'|\ge D/(Ln^2)\) and
+\(|2E'-E'|\le L|E'|\), and let \(H_1,\ldots,H_k\) be any subgroups for
+which the uniform fibre bound of §6 holds, with the same \(L\).
+Its hypotheses may use arbitrarily many typical saturated prime powers
+with a common subpower loss: there is no need for \(D\) itself to have
+polynomial height, since the fine exact comb has no nonzero integer
+alias once \(D\) exceeds the physical score diameter.
+
+Set \(B_i=(E'-E')\cap H_i\). Adding representatives of the \(H_i\) cosets
+meeting \(E'\) into \(2E'-E'\), exactly as in §6, gives
+\[
+                           |B_i|\le L^2|H_i|/n^2 .
+\]
+The \(B_i\)'s are fixed **before** any earlier lag choices.
+For every \(U\subset E'\), Cauchy in the \(D/|H_i|\) cosets gives
+\[
+        \mathbb E_{h_i\in B_i}|U\cap(U-h_i)|
+          \ge |U|^2 /(L^3 |E'|).
+\]
+Thus with independent uniform \(h_i\in B_i\), repeated Jensen gives a
+genuine \(k\)-cube at shared origins in expectation, with surviving
+average at least \(|E'|/L^{3(2^k-1)}\). This is an average on the
+**product** of the fixed lag banks, not an assertion of a Cartesian
+rectangle of good choices.
+
+For two final retunes no intermediate cube is required. There is then
+only an exponential loss in \(k\), not in \(2^k\). Peel \(E'\) as follows:
+while a nonempty fibre of some \(H_i\) contains fewer than
+\[
+                       t_i=|E'|\,|H_i|/(4kD)
+\]
+current elements, delete that entire current fibre. A fixed coset for a
+given \(i\) is charged at most once; over all axes the loss is at most
+\(|E'|/4\). In the surviving \(E''\), for **every** \(x\in E''\) and every
+\(i\) the probability that an independent uniform \(h_i\in B_i\) moves
+\(x\) back into \(E''\) is at least \(t_i/|B_i|\ge1/(4k L^3)\).
+This uses actual differences in the coset, not a bound inferred from
+individual digits. It remains valid for a prescribed order, reused
+axes, and any length recorded in the peeling threshold.
+
+For two independent lag paths use the same initial \(x\in E''\).
+The average fraction of common origins for which both paths stay high
+is at least \((C k L^3)^{-2k}\) (up to absolute adjustment of \(C\)).
+Each true lag summed along one path therefore gives one final
+retuning at the **same original** \(d\) and common actual origin.
+The two-path witness weight is
+\[
+    \mathbb E_{x\in E''}
+          1_{\{\text{path of first shore from }x\text{ stays in }E''\}}
+          1_{\{\text{path of second shore from }x\text{ stays in }E''\}}.
+\]
+In particular it is separated between the shores for fixed \(x\), as
+needed to use the weighted version of §8. On the product of independent
+label assignments, the actual total retuning phase is the **sum** of
+the single-axis phases. Tests such as (19) can consequently be applied
+axis by axis before reintroducing the separated witness mask. In the
+fully nondegenerate Gram piece the remaining univariate chord
+coefficients really are a product across the axes. Peeling also allows
+\(k=k(n)\) with \(k\log(kL)=o(\log n)\) while keeping loss subpower,
+provided the stated uniform cap on all axes is verified.
+
+The estimate is a supplier of actual paths, not of a bound for the
+remaining scalar chord coefficients. The modular bank counterexample
+and the central coefficient in (19) are not suppressed merely by
+tensoring true high endpoints.

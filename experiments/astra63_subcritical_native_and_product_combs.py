@@ -229,6 +229,41 @@ def quadratic_mixed_label_gram():
     return cases
 
 
+
+def genuine_path_peeling():
+    D = 2*3*5*7
+    E = {x for x in range(D) if x % 5 != 4 and (x % 3 == 0 or x % 7 < 4)}
+    sizes = (6, 10, 15, 6, 7)
+    banks = []
+    for a in sizes:
+        step = D//a
+        banks.append({(x-y)%D for x,y in product(E, repeat=2) if (x-y)%step == 0})
+    EE = set(E)
+    while True:
+        removed = False
+        for a in sizes:
+            c = D//a
+            fibres = defaultdict(set)
+            for x in EE:
+                fibres[x % c].add(x)
+            for q in fibres.values():
+                if 4*len(sizes)*D*len(q) < len(E)*a:
+                    EE -= q
+                    removed = True
+        if not removed:
+            break
+    assert len(EE) >= 3*len(E)/4
+    counts = {x: 1. for x in EE}
+    lower = 1.
+    for a, b in zip(sizes,banks):
+        lower *= len(E)*a/(4*len(sizes)*D*len(b))
+        counts = {x: sum(counts.get((x+h)%D,0.) for h in b)/len(b) for x in EE}
+        assert all(z >= lower - 1e-12 for z in counts.values())
+    assert len({round(z,8) for z in counts.values()}) > 1
+    return len(EE), min(counts.values())
+
+
+print("Exact true finite path peeling:", genuine_path_peeling())
 print("Quadratic mixed CRT real-label Gram:", quadratic_mixed_label_gram())
 print("Critical mixed arc: genuine roots and complete labels:", mixed_carry_obstruction())
 print("Actual mixed-Q tilted slope identities:", mixed_q_tilt_identity())
