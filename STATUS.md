@@ -1,5 +1,9 @@
 # STATUS
 
+## Proved maximal real-frequency estimate and a chart obstruction, not the scalar bound (OPEN)
+
+The [adaptive fourth checkpoint](checkpoints/original-adaptive-real-fourth.md) proves a weighted maximal fourth inequality with explicit true raw correlation cost for any input, then applies the all-grid bound in the critical model. The low real-frequency grid modes are summed by their actual off-diagonal variance, not by the ambient length; residues tensor over CRT. Newton gives a sixth moment allowing arbitrary quadratic retuning at the cubic modulus. A Gram argument covers high prime powers at near-maximal amplitude. [Finite check](experiments/original_adaptive_real_fourth.py), [Actions 49121440195](https://github.com/Su-long-ai/math/actions/runs/49121440195/job/151103430625), includes true $T_8=1000514,111545$, composite and prime-power cases, direct versus compressed adaptive maxima, and an overlarge mask control. No Fourier-cheap complementary reading has been supplied.
+
 ## Physical projection at polynomial moduli (PROVED); exact scalar cut still OPEN
 
 [Proof](checkpoints/original-polynomially-sampled-physical-projection.md): for $|2Y|\le n^{o(1)}|Y|$, polynomial height, $|Y|=n^{b+o(1)}$, $Q=n^{\beta+o(1)}$ and a prechosen scale-bounded degree-$h$ polynomial $G$, one has $|Y\bmod G(p)|=n^{\min(b,h\beta)+o(1)}$ at almost every prime or integer $p\asymp Q$. Primitive parts, repeated factors and ideal gcd losses are accounted for. The critical near-sixth digit model admits arbitrary fixed monic remainder blocks and a simultaneous most-significant block through half the precision. [Finite checks](experiments/original_polynomial_precision.py) are separate from the density theorem. This does not produce early secant candidates or control an arbitrary central excess.
