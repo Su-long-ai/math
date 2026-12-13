@@ -1,5 +1,17 @@
 # STATUS
 
+## Proved sharp fixed-order vertical growth at arbitrary additive digit rank (OPEN)
+
+[Entropy partition](checkpoints/original-product-entropy.md) gives
+vertical exponent d−epsilon on every full-exponent subset of an
+essentially optimal-volume progression, allowing all ranks including
+logarithmic binary cubes, bounded-alphabet table substitutions and
+subpower readout errors. Hence projected high-set exponent −3 and a
+fixed saving from six for cubics on this class. [Finite controls](https://github.com/Su-long-ai/math/actions/runs/49165526617/job/151244033206):
+141 true words on a nonproper rounded chart, 80 genuine grids, and
+T8=48512168 at the n=32 binary interval. No general parameter supplier
+or unrestricted eighth-moment bound at five.
+
 ## Proved two-way projected spectral reduction and nested/tame chart theorem (OPEN)
 
 [Two flattenings](checkpoints/original-projected-high-vertical-equivalence.md)

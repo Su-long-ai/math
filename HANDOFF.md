@@ -1,3 +1,21 @@
+## Unbounded digit rank / true product entropy (OPEN)
+
+[Entropy partition](checkpoints/original-product-entropy.md), research
+tip 7272d823, [exact controls](https://github.com/Su-long-ai/math/actions/runs/49165526617/job/151244033206).
+For near-optimal-volume additive charts there is now **no rank or
+side-length restriction** on the integer progression. Even arbitrary
+bounded-alphabet real tables and subpower perturbations are allowed.
+At every fixed degree d and loss epsilon obtain a positive fibre with
+N^(d−epsilon) different true last readings and all lower moments fixed,
+at a fixed order. §§2–4: condition on subpower events by sparse edits;
+a random colouring and entropy-increment smoothing make each colour
+independently supply nearly log N entropy; require the entire finite
+grid to be genuine, then polarize and use the divisor bound. In
+particular the full-exponent projected cubic band has measure at most
+N^(−3+o(1)) on this class. Next test interdependent digit tables and
+whether arbitrary counterexample cores supply any such structure.
+No claim that arbitrary sparse sets fit a near-optimal-volume chart.
+
 ## Projected spectra, short-neighbour stencils and nested floors (OPEN)
 
 [Class theorem](checkpoints/original-bracket-vertical-stencils.md)
