@@ -118,15 +118,16 @@ print("PASS: actual z/slot-mark rank-two retunes, nonzero gaps and alias cases:"
 
 
 def coherent_mixed_graph(P, Q):
+    from math import cos, tau
     # Exact nearest-integer choices; no numeric search or tool-side experiment.
     assert Q > 20*P
     U=[-((2*Q*a + P)//(2*P)) for a in range(P)]
     assert len({u%Q for u in U})==P
     assert all(2*abs(Q*a+P*u)<=P for a,u in enumerate(U))
-    avg=sum(phase((Q*a + P*u)*W,P*Q)
+    avg=sum(cos(tau*(Q*a + P*u)*W/(P*Q))
             for a,u in enumerate(U) for W in range(P))/(P*P)
-    assert avg.real>0.99
-    return avg.real
+    assert avg>0.99
+    return avg
 
 
 print("synthetic injective mixed-label coherence (not cubic)",coherent_mixed_graph(25,1009))
