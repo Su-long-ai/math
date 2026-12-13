@@ -85,9 +85,9 @@ def check(A, f, exhaustive=False):
     # Here d is a genuine signed four-slot reading. A deep D-grid
     # counts exactly. D=1 intentionally folds the entire ledger.
     diam = max(X)-min(X)
-    D = 8*diam + 1
+    D = 16*diam + 1
     r4w = conv(conv(comb,comb),conv(comb,comb))
-    assert max(r4w)-min(r4w) < D
+    assert max(r4w)-min(r4w) == 16*diam < D
     assert sum(v*v for v in r4w.values()) == E
     assert sum(r4w.values())**2 == t**8
     print("true H^8 n=%d T=%d eighth=%d K=%d/%d" % (n,t,E,ktop,kbot))

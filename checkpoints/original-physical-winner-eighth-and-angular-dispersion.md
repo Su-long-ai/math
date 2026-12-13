@@ -68,7 +68,8 @@ The two budgets are
       \sum_s r(s)U_s=T,\qquad
       \sum_s r(s)V_s\le \sqrt{T_6\,nT}.
 \]
-The second uses \(\sum_s V_s^2=nT\). Minkowski, (2), then Hölder
+The second uses \(\sum_s V_s^2=nT\), summing over **all** integer
+shifts including those with \(r(s)=0\). Minkowski, (2), then Hölder
 between these two budgets give
 \[
  \|H_W\|_8\ll_p K^{1/8} T^{1-\zeta}
@@ -77,9 +78,9 @@ between these two budgets give
 This proves (1), including the strong exponent eight without a dyadic log.
 The same upper holds with a separate phase of modulus at most one at
 every summand of the double sum, not just a phase shared by the label.
-For \(D>8\operatorname{diam}f(A)\) a uniform full \(D\)-grid average
+For \(D>16\operatorname{diam}f(A)\) a uniform full \(D\)-grid average
 of the left side, at *any* translate, equals the true integral: the
-eighth expansion has maximum absolute frequency \(8\operatorname{diam}f(A)\).
+eighth expansion has maximum absolute frequency \(16\operatorname{diam}f(A)\).
 Smaller projected grids cannot just be declared equivalent.
 
 In a contradiction sequence \(T_8(A_{\rm start})\ge N^{5+\delta}\)
@@ -189,7 +190,7 @@ applied with threshold \(V/2\) instead of \(V\) contradicts this:
 first choose \(\beta<\delta/8\), then \(c\) sufficiently small in all
 the absolute losses, so the density exponent is below \(\delta/2\)
 and the upper expansion exponent is below \(\delta/7\).
-One may take \(D>8\operatorname{diam} f(A)\) arbitrarily large.
+One may take \(D>16\operatorname{diam} f(A)\) arbitrarily large.
 No finite-group torsion parameter or proper-box covering conjecture
 enters this step.
 
