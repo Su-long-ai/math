@@ -1,0 +1,469 @@
+# Partial class-nine and class-ten footprints below the twelfth threshold
+
+This is a **partial supplied-cut exclusion**, not an improvement of the established
+\(\delta>1/12\) theorem and not a scalar eighth-moment bound. The signs, weights,
+critical height, irreducible rational divisors, and genuine Stein pencils here
+are those of the [four-head transfer](../checkpoints/original-high-ninth-surface-strata.md).
+Set \(L=n^{o(1)}\). Use the signed depressed raw coordinate in which
+\(g(x)=x^3+\kappa x\); write \(E_i=\{X_i=t=0\}\) on the Fermat section,
+\(\Pi=\prod X_i\), \(S=\sum X_i\), and \(S_i=\Pi/X_i\).
+The payoff for a rational finite branch of a quadratic Stein base applies
+unchanged to a twelfth fibre: see [this calculation](../checkpoints/original-d6-one-double-ninth.md#1-a-rational-branch-is-enough).
+In its proof the true anchor lower bound now grows to
+\(R/(L M^{1/12})\ge n^{5/6+\delta-o(1)}\).
+A genus-zero quadratic base is paid in the same way as before.
+
+## 1. Exact scope of the changed threshold
+
+The two-crossing inequality is \(T^2\le Lr n^{10}\).
+If a selected connected degree is at least fifteen, \(r\le L M^{1/15}\);
+hence every such head is discarded for \(\delta>1/15\). The same
+signature determinant bound \(L M^{1/b+1/d_i}\) for the genuine
+integer heads gives
+\[
+ (d_i,b_i)=(3,\le4),(6,\le2),(9,\le2),(12,\le2).
+\]
+In particular the largest excluded exponent in \(n\) is
+\(2/5+2/3=16/15\) from a fivefold plane. Good connected twelfth
+components are quartic sections by the same Picard and specialization
+argument. For the total class \(d\), \(d-v_i\) now runs through
+\(1,2,3,4,6,8\). The inequality \(\sum v_i\le d\) gives \(d\le10\).
+
+The cases at \(d=10\) are \((2,2,2,2)\) and \((2,2,2,4)\).
+The cases at \(d=9\) are \((1,1,1,1),(1,1,1,3),(1,1,1,5),
+(1,1,1,6),(1,1,3,3)\), up to permutation. Lower classes may also
+contain newly allowed twelfth heads. In particular, merely resolving
+both high classes would not transfer the full avoidance theorem.
+
+At a class-nine order-one doubled twelfth with nonzero first normal
+\(x_i A_i+C_i\), odd zeros in \(\operatorname{div}(A_i)\) force the
+normal equation to be nonconstant in \(x_i\). Otherwise the two conjugate
+quartic boundaries are stationary and their product is a scalar
+times a square. The graph is smooth generically in the pencil blowup
+since the \(x_i\) derivative is \(A_i\). The rational map from the
+fixed Fermat elliptic curve \(E_i\) to \(B_i\) then gives the same
+rank-zero / genus-zero payment as the seventh-stratum argument.
+For orders \((1,1,3,3)\) and \((1,1,1,5)\) the leading section is
+\(\prod X_j^{v_j}\) times a linear section. Take an order-one head on
+which that linear section is nonzero. The three other odd coordinate
+exponents give nine odd zeros, at most three repaired by the linear
+section. For \((1,1,1,6)\) no residual linear section remains and
+the other two order-one coordinates supply six odd zeros. Thus
+these three order patterns are paid.
+
+For \((1,1,1,1)\), put \(P_9=\Pi J_5\). At any order-one head
+which is not yet paid and where \(J_5|_{E_i}\ne0\), evenness implies
+\[
+ J_5|_{E_i}=c_i S_i\ell_i^2.
+\]
+Indeed the nine coordinate flexes are distinct, the residual
+divisor after subtracting their simple zeros is twice an effective
+degree-three rational divisor, and its class differs from a line
+by rational two-torsion. The rational Fermat elliptic curve has no
+such two-torsion (isomorphic to \(u^3+v^3=1\), with rational
+torsion of order three). Hence \(\ell_i\) is a rational line.
+The true quartic boundary is \(S_i\ell_i\). If \(\ell_i\) misses
+one of the three coordinate triples, the corresponding raw
+function has pole degree \(12-3=9\), impossible over a quadratic
+Stein base. A rational line through a nonrational point of such
+a triple must also hit its conjugate, hence is the coordinate line,
+missing both other triples. Therefore \(\ell_i\) is proportional
+to \(S-X_i\), the line through the three rational flexes.
+Put \(c_i=0\) on zero restrictions. Subtract the matching restrictions
+to obtain \(J_5=S^2\sum_i c_i S_i+\Pi L_1\).
+
+There is one further top condition if at least two \(c_i\) are
+nonzero. At the rational flex with \(X_i=X_j=0\), any clean
+quartic boundary \(S_i(S-X_i)\) has order two, with the other two
+points of the \(X_j\)-triple simple. Were the true quartic smooth
+at the rational flex, \(t\) would have order two and \(X_j\) order
+one there; this would contribute an odd pole to \(x_j\), in addition
+to the even degree ten from points where \(X_j\ne0\). Thus each
+of the two conjugate (generic, geometrically connected) quartics
+is singular there. On \(X_i=t x_i\) their product, times the one
+fixed factor \(t\), has local order at least five in \(X_j,t\).
+Since \(x_i\) varies, the original local section has the same lower
+bound in \(X_i,X_j,t\): distinct powers of \(x_i\) cannot identically
+cancel. The term \(\Pi^2 L_1\), restricted to \(t=0\), now forces
+\(L_1=0\) at that flex. Two clean heads furnish at least five of
+the flexes, spanning \(S=0\), hence \(L_1=cS\).
+The full class-nine case, including \((1,1,1,3)\) and the remaining
+stationary \((1,1,1,1)\) cases, is **not** paid here.
+
+For the mixed class-ten order \((2,2,2,4)\) the top section is
+\(\Pi^2 X_4^2\) after scaling. At an order-two head, a stationary
+quartic boundary would be \(S_iX_4\). Choose \(j\notin\{i,4\}\).
+Its three \(X_j\)-points are simple and \(x_j\) is finite there;
+its pole degree at all other points is \(12-3\), even if those
+points separate on normalization. This is odd, contradicting even
+degree over \(B_j\). Thus all three such heads are moving. We do
+not pay the moving case here.
+
+## 2. Stationary simple-top class ten and the exact norm dependence
+
+Assume the all-doubled-twelfth order \((2,2,2,2)\) and that all
+four boundary maps to the quartic sections on \(E_i\) are constant.
+Write \(P_{10}=\Pi^2 Q_2\). Evenness on each \(E_i\) and the
+rational Fermat two-torsion argument above give that each ternary
+restriction of \(Q_2\) is zero or a scalar linear square.
+Consequently the rational quadratic matrix is of rank one: choose
+a nonzero diagonal entry, and compare the three-by-three
+principal matrices containing it; if all diagonal entries vanish
+all off-diagonal entries vanish as well. The same pole test used
+above at a nonzero restriction now forces the linear section to be
+proportional to \(S\). It cannot be a coordinate because the other
+heads would miss a whole triple. Scale \(P_{10}=(\Pi S)^2\), and
+write \(A=\Pi S\), \(D_i=S_i(S-X_i)\). Each fixed true boundary is
+\(D_i\). A generic quartic at any different head gives simple
+nonreal flex poles in \(x_i\); hence \(B_i\) is unramified at
+infinity. Pay genus zero and any finite rational branch first.
+
+We use the finite-place calculation in
+[the eighth footprint, §3](../checkpoints/original-seventh-eighth-double-ninth-footprints.md#3-normal-forms-at-an-unramified-higher-genus-eighth-head)
+with the following precise substitutions: the normalized true
+ternary equation \(q_i\) has degree four in the other variables,
+and fixed leading homogeneous form \(D_i\), in the monic
+pure-cube gauge. Its product with its conjugate is \(P/\lambda_i\);
+\(\lambda_i\) is the monic degree-two scalar of the order-two
+normal pencil. At all finite places the monic score quotient is
+integral after residue (its leading ternary Fermat cubic is
+irreducible). Its coefficient valuation is therefore
+multiplicative. The fixed nonzero boundary coefficient gives both
+minima nonpositive, and \(\lambda_i q_i\) has no finite pole on
+\(B_i\). The squarefree model gives
+\[
+ \lambda_i q_i=G_i+\sqrt{\Delta_i}L_i,\qquad
+ \lambda_i P=G_i^2-\Delta_i L_i^2.                                    \tag{2}
+\]
+Here \(L_i\ne0\), \(m_i=\deg\Delta_i/2\ge2\). Substituting
+\(Y=x_i\widetilde Y\) at each of the two unramified infinities
+gives both \(q_i\) growth orders at least four from their fixed
+boundary. Their sum is at most eight since \(\lambda_i P\) has
+degree twelve and the scalar has degree two. Thus they both
+have order four, and \(\deg G_i,\ \deg L_i+m_i\le6\).
+
+On the Fermat surface the two leading degree-six factors of (2)
+have \(X_i\)-orders summing to four. Their difference is divisible
+by \(X_i^{m_i}\), so both orders are two. After division by \(X_i^2\),
+their leading quartics restrict to the fixed \(D_i\).
+For \(j\ne i\) the summed order along \(E_j\) is two; neither factor
+can have order two there since \(D_i\) has simple nonreal flex
+zeros on \(E_i\cap E_j\). Thus both contain all three remaining
+coordinate factors once. The two residual linear sections have
+product \(S^2\), and both are \(S\) after normalizing boundary.
+Indeed \(S=0\) cuts three reduced lines, and no plane section of
+the smooth Fermat surface can contain a doubled line: it would be
+tangent everywhere along that line, while the Fermat Gauss map
+\([X_j]\mapsto[X_j^2]\) is finite. This proves the strict bound
+\[
+                 \deg L_i+m_i\le5,\qquad
+                 (G_i)_6=X_iA.                                      \tag{3}
+\]
+
+Write \(\lambda_i=(x_i+s_i)^2+t_i\). The degree-eleven identity in
+(2) and (3) first give \(P_9=2A R_4\): each \(E_j\) and each line
+of \(S\) divides \(P_9\) by taking a head different from its
+coordinate divisor. In the first normal pencil its \(x_i\)
+coefficient is \(2D_i R_4|_{E_i}\); hence
+\(R_4|_{E_i}=s_i D_i\). The original Fermat deformation has no
+linear \(t\) coefficient, so these are genuine coefficients.
+After a rational translation in each head leaving \(P_{10}\)
+unchanged, take \(\lambda_i=x_i^2+t_i\), \(R_4=a\Pi\), and set
+\(P_0=A+a\Pi\). For \(R_8=(P-P_0^2)_8\) one has
+\[
+ R_8|_{E_j}=t_jD_j^2,\qquad
+ R_8 + t_i A^2/X_i^2
+     =2(A/X_i)\,\widetilde B_i-a_i X_i^{2m_i-2} U_i^2 ,              \tag{4}
+\]
+where \(U_i=(L_i)_{5-m_i}\), \(a_i=\operatorname{lc}\Delta_i\), and
+\(\widetilde B_i=(G_i-x_iP_0)_4\). For \(j\ne i\) the terms
+containing \(A/X_i\) vanish on \(E_j\). At either nonreal flex in
+\(E_i\cap E_j\), \(D_j\) has a simple zero, so if \(t_j\ne0\)
+the left side has order exactly two there. Unless \(m_i=2\), the
+right side has order greater than two. For this order comparison
+extend the \(E_j\) identity across \(E_i\); its surviving terms are
+ordinary polynomial sections.
+Thus two nonzero \(t_j\)'s force all four bases to be elliptic.
+The nonsquare scalar case is **not** excluded in this note.
+
+## 3. All four norm scalars squares: descent and the finite pole
+
+Now impose \(t_i=0\) for all \(i\), so that after the displayed translation
+\(\lambda_i=x_i^2\). Set \(F_i=G_i/x_i\) and \(J_i=\sqrt{\Delta_i}L_i/x_i\),
+taking the Laurent germ at an unramified infinity. Then \(P=F_i^2-J_i^2\),
+with \(F_i\) top \(A\), \(J_i\) growth at most four, and the denominator
+of \(F_i\) only \(x_i\). Higher terms of a Laurent germ are compared in
+the homogeneous Fermat ring localized at \(X_i\). All statements
+of restriction to \(E_j\) below use \(j\ne i\) and so have no
+denominator there.
+
+Let \(r\le8\) be the highest remaining degree of \(P-P_0^2\).
+If some \(J_i^2\) has greater degree, its leading square would be
+\(2A(F_i-P_0)_{\rm top}\). After localizing \(X_i\), this forces
+the leading form of \(L_i\) to contain the three other coordinate
+divisors and all the lines of \(S=0\), hence to have degree at
+least four. This contradicts (3). If all \(J_i^2\) have smaller
+degree than \(r\), the leading residual is \(2A(F_i-P_0)_{\rm top}\)
+for every head, hence is divisible by \(A\) globally; add its
+quotient by \(2A\) to \(P_0\) and lower \(r\). The process cannot
+end in an exact square since the same strict comparison rules out
+every nonzero \(J_i\). Thus there is an active head, with
+\(r\) even and \(r\in\{0,2,4,6,8\}\).
+For an active head the top of \(J_i^2\) is
+\(a_i X_i^{2m_i-2} W_i^2\), with \(W_i\) homogeneous of degree
+\(r/2+1-m_i\). At each \(E_j\) different from \(i\) it is the
+negative of the common residual; a strict head gives zero there.
+At one of the other two coordinate triples, compare with that
+triple's own head to get the corresponding three zeros in
+\(W_i|_{E_j}\). Comparing both gives six zeros. For \(r\le4\)
+this forces \(W_i|_{E_j}=0\) for each \(j\ne i\), impossible
+at its degree at most one.
+
+For \(r=6\), a strict head would force \(S\) to divide the residual.
+Then for an active head \(W_i\) vanishes also at the third rational
+flex on \(E_j\) not in the two requisite triples: restrict to the
+line of \(S\) through that flex, where the \(A\)-term vanishes.
+This is again impossible at degree at most two. With all heads active
+they are all elliptic, and the six zeros give
+\(\sqrt{a_i} W_i=\sum_{j\ne i}p_{ij}\prod_{k\notin\{i,j\}}X_k\).
+The \(p_{ij}^2\)'s for fixed \(j\) are independent of \(i\ne j\)
+by restriction to \(E_j\). On any \(S\)-line write the four
+coordinates in order \(a,b,c,d\) as \((s,-s,t,-t)\).
+All four polynomials \(X_i\sqrt{a_i}W_i\) have the same square.
+Their \(st^2\) coefficients for \(i=a,b,c\) are
+\(-p_{ab},p_{ba},p_{ca}-p_{cb}\). The first two squares show
+the common squared entries in columns \(a,b\) agree, say \(p^2\).
+Then the square of the third is either zero or \(4p^2\), forcing
+\(p^2=0\). Vary \(a,b\) to contradict activity.
+
+It remains that \(r=8\). The restriction \(R_8|_{E_j}=0\) in (4)
+forces \(W_i|_{E_j}=0\) for every \(j\ne i\); hence
+\(W_i=\gamma_i S_i\), \(m_i=2\). On an \(S\)-line the residual
+is nonzero and cannot belong to any strict head. Thus all four
+are elliptic with \(a_i\gamma_i^2=\Gamma\ne0\) common. The degree-eight
+section \(R_8+\Gamma\Pi^2\) is divisible by \(A\), so absorb its
+quotient by \(2A\) into \(P_0\). We now have
+\[
+ P_0=A+a\Pi+R_3,\quad F_i-P_0=O_{\deg}(2),\quad
+ J_i=\sqrt{\Gamma}\Pi+C_i^{(3)}+O_{\deg}(2).
+\]
+The degree-three term \(C_i^{(3)}\) is polynomial: it comes from
+\(X_i(L_i)_2\) and a multiple of \(S_i\). In fact it is a linear
+combination of the four \(S_j\). To see this, compare degree seven
+in \(P-P_0^2+\Gamma\Pi^2\); by using all heads its section is
+divisible by \(\Pi\). Choose that representative. At degree six on
+\(E_j\), \(j\ne i\), the only surviving term is
+\(-[C_i^{(3)}|_{E_j}]^2\) (both \(A\) and \(a\Pi\) vanish).
+After translating the ambient cubic can have a linear deformation;
+this does not change the assertion: the degree-seven identity
+has a factor \(\Pi\) after localizing \(X_i\), and its correction
+on replacing the homogeneous Fermat polynomial by the actual score
+is still divisible by \(\Pi\). On \(E_j\) each participating
+\(C_i^{(3)}\) has the additional factor \(X_i\), since its
+\(S_i\) term vanishes there. The equality of squares therefore
+forces all three coordinate triples in its divisor, giving a
+multiple of \(S_j\). On \(E_i\) it is already a multiple of \(S_i\).
+These four restrictions determine the cubic section.
+
+At \(x_i=0\), \(L_i(0,Y)\) has top \(\gamma_i S_i\).
+This place is unramified on \(B_i\). Otherwise the anti term in
+(2) has local valuation one, the invariant terms have even orders,
+and the two conjugate minima give poles of total order at least six
+in \(q_i q_i^\sigma=P/x_i^2\), whose pole order is at most four
+at a ramified place. Unramified, one branch has an exact double pole
+of \(q_i\) and the other no pole. Indeed both double poles
+contradict the same norm calculation; both non-double would force
+\(L_i(0,Y)=0\). There can be no other finite poles by (2).
+The unique pole point \(p_i\) is rational because all the
+coefficients and the normalization in (2) are rational over the
+base; the two geometric places would otherwise be interchanged.
+At that pole \(\lim x_i^2 q_i\) is a nonzero scalar times \(L_i(0,Y)\)
+and has top \(\gamma_i S_i\): the numerator on the other sheet
+is zero.
+
+The limiting cubic is tri-affine. Indeed normalize its top to
+\(S_i\). In \(q_i=(F_i+J_i)/x_i\) each pure quadratic coefficient
+has finite limits at the two infinities and these agree: the
+only possible opposite limit would come from an \(X_iY_j^2\)
+term in \(C_i^{(3)}\), of which there is none. The function
+\([S_i]q_i-x_i-a\) has distinct limits at the two infinities,
+namely \(\pm\sqrt{\Gamma}\), and at most the single double finite
+pole. On an elliptic curve \(L(2p_i)\) has dimension two, so the
+subspace with equal values at the two infinities consists only
+of constants. Thus the pure quadratic coefficients have zero
+pole residue as asserted.
+
+Denote the resulting rational tri-affine cubic by \(R_i(Y)\),
+and set \(C_i=\{R_i=0,\ \sum g(Y)=H-g(h_i)\}\), in the true
+depressed coordinates, where \(h_i\) is the rational physical
+\(x_i\) read in the old unshifted gauge. Converting back from the
+temporary translation preserves the tri-affine cubic and its top.
+The generic head curve over \(B_i\) specializes to \(C_i\) at \(p_i\)
+by the normalized pole equation. All geometric components are
+generically reduced: they meet \(t=0\) in some of the nine simple
+zeros of \(S_i\) on \(E_i\). Their normalizations still have
+maps to all the other \(B_j\). Explicitly, the rational base map
+from the generic curve extends over the horizontal function
+field and its proper target over the DVR at each generic
+component (on the normalized blown-up surface); its residue
+map reads the actual raw \(x_j\). The generic residue field
+is unchanged: the displayed family is reduced and smooth in
+a transverse parameter at the generic component, hence its
+DVR is already normal there. This avoids assuming that a
+birational equivalence of generic members freely specializes.
+For a degree \(e\) component having \(m_j\) of the three
+\(X_j=0\) flexes, that raw map has pole degree \(e-m_j\) by the
+simple boundary. If this is positive it is even, since it
+factors through \(B_j\).
+
+## 4. The finite residue is integral, or a rational branch is already present
+
+Every other \(B_j\) is elliptic, so a rational component is impossible
+as soon as one raw coordinate is nonconstant. Degrees one and two are
+rational; a nonplanar degree-three integral curve in \(\mathbb P^3\)
+is a twisted cubic and is also rational. A degree-three planar
+component must have one infinity zero in each coordinate triple,
+by the \(e-m_j\) parity. Its plane is a Hesse plane
+\(a y+b z+c w=d\), with \(a^3=b^3=c^3\ne0\): the line through
+the three flexes has coefficients of this form. If the direction is
+rational, normalize the plane to \(y+z+w=d\), and then \(d\in\mathbb Q\)
+since the whole plane curve is Galois invariant (or directly since
+its quartic profiles must be rational, as below). The identity
+\[
+           (y-d)(z-d)(w-d)=(K-d^3-\kappa d)/3,\quad K=H-g(h_i),
+\]
+gives a rational branch at \(y=d\) after projecting to any pivot:
+if the right side is zero the component would split, and otherwise
+the quadratic discriminant of the two remaining values has a
+simple pole there. The projection is birational to \(B_j\) since
+its raw degree is two.
+
+Here are the coefficient checks also covering possibly nonrational
+Hesse planes. Normalize the pivot coefficient to one, \(b^3=c^3=1\),
+let \(D=d-y\), \(M_0=b^{-1}+c^{-1}\). Substitution of \(u=bz\),
+\(w=c^{-1}(D-u)\) in the score yields quadratic discriminant
+\[
+ -3D^4-6\kappa M_0D^2+12D(K-y^3-\kappa y)
+                      +\kappa^2(b^{-1}-c^{-1})^2.                    \tag{5}
+\]
+Leading coefficient is nine. Its monic \(y^2,y\) coefficients
+are \(-2d^2+4\kappa/3-2\kappa M_0/3\) and
+\(4(d^3-K+\kappa d(M_0-1))/3\). They are rational: the projection
+has the same quadratic field as \(B_j\) and is elliptic,
+so the quartic discriminant is already squarefree. For the rational
+direction \(M_0=2\), either \(d\) is rational or the identities give
+\(d^2=-\kappa\) (since \(d^3+\kappa d\) is rational). In the latter
+case there is a conjugate plane with offset \(-d\) and the **same**
+three boundary flexes. Distinct components cannot share a simple
+boundary point, so this case is impossible. This simple-boundary
+argument also proves rationality of the offset whenever the
+direction is rational.
+
+If exactly two coefficients coincide, take direction \((1,1,\zeta)\)
+with \(\zeta^3=1,\zeta\ne1\). The two pivot gauges have
+\(M_0=-\zeta,2\zeta\) and offsets \(d,d/\zeta\). Rationality of both
+quadratic coefficients gives \(d^2=\kappa(\zeta-1)/3\). For
+\(\kappa\ne0\), rationality of the first linear coefficient would
+make \(d(2+\zeta)\) rational, whose square is
+\(\kappa(\zeta^2-1)\), contradiction. For \(\kappa=0\) one obtains
+\(d=0\), and (5) has a rational branch at zero (or it is not
+elliptic). With all directions distinct the gauges have \(M_0=-1\).
+The two offsets \(d,d/\zeta\) both have rational squares, hence
+\(d=0\). The conjugate Hesse plane uses the complementary nonreal
+point in each coordinate triple. Removing the two plane sections
+from the class-three complete intersection leaves another
+plane section, through the three rational flexes, already paid.
+
+If reducible with no cubic component, the only split is \(4+5\);
+these two components are individually rational over the ground
+field by uniqueness of the degrees. The degree-four boundary
+partition is \((2,2,0)\) by evenness, and each selected pair is a
+nonreal conjugate pair. For a pivot with \(m_j=2\), the raw degree
+is two; this component is birational over \(\mathbb Q\) to \(B_j\)
+and gives infinity squareclass \(-3\). The degree-five partition
+is \((1,1,3)\), and a pivot with \(m_j=3\) has degree two with
+two rational infinity points, giving a square infinity squareclass
+on its \(B_j\). This contradicts the common \(a_j\gamma_j^2=\Gamma\).
+Thus in the unpaid cases \(C_i\) is geometrically integral of degree
+nine. In particular for all its pivots its raw degree is six
+and its map to \(B_j\) has degree three.
+
+## 5. An elliptic intermediate forces symmetry, then a rational branch
+
+Fix a physical raw pivot \(y=x_j\) on \(C_i\), and call the other
+two variables \(z,w\). Its equation is
+\[
+ (y+r)(z+s(y))(w+t(y))=(y+r)c(y)
+\]
+where \(s,t\) are affine divided by \(y+r\), and \(c\) is quadratic
+divided by \((y+r)^2\). All coefficients are rational. For
+\(y\ne-r\) and \(c\ne0\), put \(Z=z+s\), \(W=w+t\). Eliminating
+\(W=c/Z\) from the true score gives the monic polynomial
+\[
+ Z^6-3sZ^5+(3s^2+\kappa)Z^4+B Z^3
+        +(3t^2+\kappa)c Z^2-3tc^2Z+c^3,\quad B=g(y)-K-g(s)-g(t).
+\]
+At a branch value of \(B_j\) all indices of the raw projection
+on the normalization are even, so this polynomial must be a
+square. This implication does not require smooth fibres: local
+intersection length for the Cartier divisor \(y=y_0\) equals
+the sum of the actual branch indices; there are no roots at
+\(Z=0\) or at infinity here. Write the square as
+\((Z^3+aZ^2+bZ+d_0)^2\), choose \(v\) so that \(c=v^2,d_0=v^3\),
+and compare the two coefficients at each end (or invert \(Z=c/W\)).
+One obtains
+\[
+ 3s^2+4\kappa=-12tv,\qquad 3t^2+4\kappa=-12sv.
+\]
+Thus either \(s=t\) or
+\[
+                  (s+t)^2=16c,\qquad 3(s^2+st+t^2)+4\kappa=0.        \tag{6}
+\]
+When \(c=0\), the two lines \(ZW=0\) give two cubic score
+equations. An even fibre requires that their common corner is
+on the score (otherwise each component line contributes odd
+total length), and each remaining quadratic of the two cubic
+equations has vanishing discriminant; otherwise a noncorner
+simple root would have odd length. In particular \(s^2=t^2\).
+A branch at \(y=-r\) is rational and is already paid.
+
+Suppose no branch of \(B_j\) is rational. If the two rational
+functions \(s,t\) are distinct, their equality occurs only at
+one rational value or nowhere. Similarly \(s=-t\) can only
+occur at a rational value unless \(s+t\) vanishes identically.
+In that exceptional case (6) precludes all ordinary branch
+values, and \(c\) can have at most two zeros (it cannot vanish
+identically for an integral degree-nine residue).
+Otherwise there are no \(c=0\) branch values. If \(s,t\) are
+not both constant, the second equation in (6) is a nonzero
+quadratic in \(1/(y+r)\), since its leading coefficient is
+positive definite over the reals. It supplies at most two
+values. If both are constant, \(c\) is a nonconstant affine
+function of \(1/(y+r)\) (a constant \(c\) would factor out
+\(y+r\) from \(R_i\)); the first equation supplies at most
+one rational value. None of these options gives the required
+four finite geometric branch values of the elliptic base.
+Therefore \(s=t\) identically. Applying this at all three
+pivots means that \(R_i\) is symmetric in \(y,z,w\).
+
+Now swap \(z,w\) on the actual symmetric curve. This automorphism
+preserves \(y\) and the unique quadratic intermediate field
+\(B_j\): two distinct quadratic subfields would give a
+degree-four compositum inside an extension of degree six.
+It acts nontrivially on the intermediate, since its own fixed
+field has degree three over the raw \(y\)-field. The rational
+Fermat flex \([y:z:w:t]=[0:1:-1:0]\) is fixed by the swap.
+It is a single smooth point on \(C_i\) by the simple boundary;
+at this point \(y\) has the finite rational value \(-r\), as
+seen by dividing the local \(R_i\) equation by \(zw\).
+Its image on \(B_j\) is fixed by the deck automorphism, giving a
+rational branch at \(y=-r\), contradiction. This completes the
+stationary class-ten all-square-scalar exclusion and no other
+unpaid class.
+
+**Still open at this threshold:** moving class-ten boundaries,
+stationary nonsquare scalars, the class-nine residuals stated in
+§1, lower classes with twelfth heads, and unconditional supply of
+any cut. The regression only checks the algebra of the finite
+reduction, not these missing cases and not the proof of lifting
+or specialization.
