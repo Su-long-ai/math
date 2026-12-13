@@ -8,7 +8,7 @@ Let B be a set of m actual roots, and let each x in B have two labels L(x),R(x) 
 
     (L(x),z) to (R(x),z+ω(x)), coloured by the actual x.
 
-It has m|K| edges and at most (U+V)|K| vertices. It is simple by the joint injectivity assumption, and the edge colouring is proper: at either endpoint, the other endpoint is uniquely determined by x. Oliver Janzer's primary theorem [Rainbow Turán number of even cycles, Theorem 1.1](https://arxiv.org/abs/2006.01062v3) gives a rainbow C_(2s) for each fixed s≥2 when
+It has m|K| edges and at most (U+V)|K| vertices. It is simple by the joint injectivity assumption, and the edge colouring is proper: at either endpoint, the other endpoint is uniquely determined by x. Oliver Janzer's primary theorem [Rainbow Turán number of even cycles, Theorem 1.4](https://arxiv.org/abs/2006.01062v3) gives a rainbow C_(2s) for each fixed s≥2 when
 
     m > C_s (U+V) ((U+V)|K|)^(1/s).                    (1)
 
