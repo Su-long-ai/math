@@ -207,7 +207,7 @@ there are 111,488 after those exclusions out of 142,064,824 original
 octets. These controls do not test a supposed super-fifth input.
 The powers in (2) are a lower supply, not the needed upper bound.
 
-## 6. Two independent true prime marks on the witness roots
+## 6. Independent or identical true prime marks on the witness roots
 
 The following further argument from the analytic check gives
 simultaneous divisibility even on the **raw integer roots**
@@ -221,8 +221,10 @@ in §1 for which the raw root difference witnessing \(h\) is
 divisible by \(p\) and that witnessing \(k\) by \(q\).
 For \(T=n^{5+\delta+o(1)}\) and fixed \(\epsilon>0\) one may, for
 example, use both scales up to \(n^{1/6+5\delta/6-\epsilon}\). The
-marks can instead be on the two score chords. This is not a claim
-for two equal primes or for one preassigned prime of size \(n\).
+marks can instead be on the two score chords. One may also take **the same** typical prime on both axes,
+\(P=Q\), under this displayed budget. All four real pair scores
+then coincide modulo that prime. This is not the original prime of
+size \(n\) for general \(\delta\).
 
 Use the complete link family \(G_y(a,c)=R(y-a-c)\) at all centres.
 Every rectangle in §1 lifts to such a link: choose \(a_1-a_2=h\)
@@ -249,7 +251,17 @@ divisor bounds on the two **nonzero** differences, using the
 multiplicity and costs in §§2 and 5. Markov thus removes all the
 bad weighted terms for a typical pair of primes. Divide by the
 weights and by the at-most-\(L\) lift multiplicity to conclude.
-The same proof applies to score residues.
+For the **same** prime, the single-diagonal estimates still hold by
+averaging over that prime: among the two weights one is at most
+\(O(P)\), and the other uses a nonzero difference. Likewise on
+distinct rows and columns the improper or repeated-axis outputs
+now cost at most \(LP(n T_6+T_4^2)\), using just one nonzero
+difference. This is still covered by the stated budget since
+\(T_4^2\le L n T_6\). The same proof applies to score residues.
+For preassigned primes (or any two fixed colourings with \(P,Q\)
+colours), the crude worst-case condition
+\(PQ n T_6\le n^{-\eta}D_0\) also suffices without averaging, by
+charging the full product weight on all discarded terms.
 
 For a next test, examine the **same** original rectangles in which
 both integer differences between adjacent binary scores are actual
