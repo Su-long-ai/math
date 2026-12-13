@@ -1,0 +1,17 @@
+name: Centred true chords and fully adaptive long bands
+on:
+  push:
+    paths:
+      - "checkpoints/original-long-adaptive-band.md"
+      - "experiments/original_long_adaptive_band.py"
+      - ".github/workflows/original-long-adaptive-band.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_long_adaptive_band.py

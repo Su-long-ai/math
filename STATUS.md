@@ -1,5 +1,9 @@
 # STATUS
 
+## Proved centred chord exponent and arbitrary-stride true weighted obstruction (OPEN)
+
+[New estimate](checkpoints/original-long-adaptive-band.md): factor each nonzero gap as $hH$, split the step between the two factors, count either the integral quadratic norm values or the admissible steps and singular quadratic fibres. The resulting $U^{2/3}$ inventory, with no first-endpoint factor, gives an arbitrary real-stride bound when the exact ratio determinant vanishes. The actual oversized bank then supports **simultaneously** a positive lower transfer and a weighted upper excluding power-long bands even with a posteriori stride. [Finite regression](experiments/original_long_adaptive_band.py), [Actions 49123305418](https://github.com/Su-long-ai/math/actions/runs/49123305418/job/151109307060), checks 2,178 stridings, actual fifth-scale inputs and the weighted common-lag grid. The full arbitrary sparse bound is not implied.
+
 ## Proved native joint-swap incidence via full source and target cells (OPEN)
 
 [Native double-block receiver](notes/support-astra63-native-double-swap-modular-receiver.md) integrates the adversarial endpoint result at 3a8aa7a4, cross-checked by analytic upper, including true finite prefixes and the affine-parameter convention. Comparing affine equivalences of degree-five feature curves, then removing variable inter-block scalings by a true binary convolution, controls both proportional rays and exceptional common target curves. [Finite runner](experiments/support-astra63-native-double-swap.py), [Actions 49121713321](https://github.com/Su-long-ai/math/actions/runs/49121713321/job/151104307967), checked 59,554 varying rays, 2,157 finite plane fibres and 44,302 true original cells. No early reading or signed lower for this test follows.
