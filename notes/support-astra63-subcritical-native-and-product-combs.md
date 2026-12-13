@@ -77,4 +77,29 @@ For these prime choices the fine product comb, centered at **any** real \(\theta
 
 Parametrize the comb by \(\theta+\sum_i a_i/p_i^4\) using CRT. For each bottom tuple \(b_i=a_i\bmod p_i\), average over all free upper digits. This is a translate of the comb for \(\prod_i p_i^3\), whose frequency kernel is a subset of the original typical \(p_1^3\) kernel. Each conditional average is therefore \(O(\mathcal L n^6)\). The fine-comb average with one low factor is \(O(\mathcal L n^6/\mathcal L_1^4)\) as in §1, or use that \(T_4\) is exactly its fine-comb average when the kernel is zero. Consequently, whenever \(H(d)\ge n^6/\mathcal L\), at least \(\prod_i p_i/\mathcal L\) actual bottom tuples admit lifted witnesses at which both real factors are high.
 
-This is joint graph density across the bottom coordinates, not merely separately supplied projection sizes or a chosen cube. The upper digits may depend on the **entire** tuple. The argument neither gives independent upper menus nor a common large rectangular set of actual numerators. In particular, the one-prime Gram/BSG proof does not imply low additive growth for this multicomponent graph: the unconditioned fine resolution is now about \(\prod_i p_i^4\), not \(p^4\).
+This is joint graph density across the bottom coordinates, not merely separately supplied projection sizes or a chosen cube. The upper digits may depend on the **entire** tuple. The argument neither gives independent upper menus nor a common large rectangular set of actual numerators. Choosing only one upper lift per bottom tuple at this stage would lose the size needed for a direct low-growth conclusion. The next section avoids that loss.
+
+
+## 5. Retain all lifts: genuine low-growth product graphs and common axis banks
+
+Continue in the exact mixed-kernel setting of §4, and put \(D_i=p_i^4\), \(P=\prod_i p_i\). Rather than choosing one lift for each bottom tuple, retain the **whole** high set
+\[
+ E=\{a\bmod D:\ |F(\theta+a/D)|,\ |F(\theta+d+a/D)|\ge n/\mathcal L\}.
+\]
+The positive exact fine comb gives \(|E|\gg D/(\mathcal L n^2)\) since each retained height is at most \(n^8\). Exact fourth-power averaging likewise gives \(|E|\ll\mathcal L D/n^2\). The [actual pair-score Gram proof](../checkpoints/original-depth-four-high-graph-and-true-lag-cubes.md) applies without change at \(D\): form
+\(K_{a,s}=r(s)^{1/2}e_D(as)\)
+with the actual ordered pair-score count modulo \(D\), and dephase the fixed center in the input vector. As there,
+\[
+ \sum_{a,a'\in E}|F((a-a')/D)|^4\gg |E|^2 n^4/\mathcal L .
+\]
+The unshifted high difference set has size at most \(\mathcal L D/n^2\) by exact fourth-power averaging, now **comparable to the whole input high set's cardinality**. Energy, BSG, and Plünnecke yield one \(E'\subset E\) with
+\[
+ |E'|\gg D/(\mathcal L n^2),\qquad |kE'-\ell E'|\ll_{k,\ell}\mathcal L D/n^2
+\]
+for every fixed \(k,\ell\). Every member still has both genuine original high peaks.
+
+The number of members of \(E\) in any prescribed bottom tuple is at most \(\mathcal L(D/P)/n^2\), by the coarse cap in §4 and the retained height lower bound. Thus \(E'\) still projects onto \(\gg P/\mathcal L\) actual joint bottom tuples. Its popular actual differences \(\Delta\bmod D\), those with \(\gg D/(\mathcal L n^2)\) witness pairs, bear \(\gg |E'|^2/\mathcal L\) pairs and project to \(\gg P/\mathcal L\) bottom tuples too: each fixed bottom difference permits at most \(|E'|\mathcal L(D/P)/n^2\) actual pairs. One can require all bottom coordinates nonzero, because imposing any one zero coordinate costs \(O(|E'|^2\mathcal L/p_i)\) pairs before the popularity cut, using the same coarse-fiber bound summed over the other coordinates. At the witness origins \(a'/D+\theta\), the actual shifts \(d'=\Delta/D,d+d'\) have products of high peaks. Interchange \(a,a'\) for \(d-d'\). **Exact mixed fine averaging** then gives \(H(d'),H(d+d'),H(d-d')\gg n^6/\mathcal L\). No artificial modular score replaces the original real displacement.
+
+There are also common **pure-axis** popular banks, with many shared witnesses for a fixed-size cube. In the \(i\)-th CRT axis let \(A_i=(E'-E')\cap G_i\), where \(G_i\cong\mathbb Z/D_i\mathbb Z\) varies just this full coordinate (a physical shift with denominator \(p_i^4\)). Fixing all other full coordinates gives at most \(\mathcal L D_i/n^2\) high numerators by the single \(p_i^4\) fourth-power comb; fixing additionally the \(i\)-th bottom digit leaves at most \(\mathcal L p_i^3/n^2=O(\mathcal L)\) high numerators by the genuine \(p_i^3\) coarse eighth comb. In particular, the projection of \(E'\) on all other coordinates has size \(\gg (D/D_i)/\mathcal L\). Adding \(A_i\) to one distinct representative per such projection is injective as a product and is contained in \(2E'-E'\). Hence \(|A_i|\ll \mathcal L D_i/n^2\); the same upper price for any fixed-fold axis sumset follows by adding one representative per projection to the corresponding larger sumset.
+
+For **any** set \(E''\subset E'\) of size \(\gg |E'|/\mathcal L\), the number of ordered pairs differing only in axis \(i\) is at least \(|E''|^2/(D/D_i)\gg |E'|(D_i/n^2)/\mathcal L\) by Cauchy. A fixed bottom digit of the difference allows at most \(O(\mathcal L |E'|)\) pairs by the finer cap just described. Zero bottom digit can be discarded with a power margin. Since all actual axis differences lie in the same \(A_i\), the popular axis differences, each with \(\gg |E'|/\mathcal L\) pairs after choosing the subpower threshold, include \(\gg p_i/\mathcal L\) different nonzero bottom digits. Choose one and replace \(E''\) by its intersection with its translate. Repeat at any prescribed finite sequence of axes (repetition permitted, avoiding finitely many already generated coincident subset sums). The final intersection has \(\gg D/(\mathcal L n^2)\) **common genuine origins** at all cube vertices with the original \(d\) kept. This argument is a true bank of compatible choices conditional on the earlier choices, not a claim that all axis menus simultaneously form a large Cartesian product of valid lag tuples. It supplies no source-early secant address.
