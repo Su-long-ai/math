@@ -13,7 +13,7 @@ For each of its two ordered binary blocks put \(u=x_1+x_2,\ r=x_1-x_2\) relative
 \]
 for an arbitrary per-source \(c(P)\). Here “after the roots” may use the whole original data as an early choice, but cannot change within an individual source's target sum. No common coefficient between the two block levels or dependence on a second prime is required. A fixed finite early menu of \(J\) tests costs a factor \(J\).
 
-On the positive tail the count is at most (LJ n^2\sqrt W+Ln^4) below. Restoring any finitely many excluded initial roots by the usual pre-mark Hölder estimate and exact-mark divisor average, the total absolute count in (1) is
+On the positive tail the count is at most \(LJ n^2\sqrt W+Ln^4\), as shown below. Restoring any finitely many excluded initial roots by the usual pre-mark Hölder estimate and exact-mark divisor average, the total absolute count in (1) is
 \[
                               \ll LJ n^2\sqrt W + L(T_8^{7/8}/p+n^4).            \tag{2}
 \]
