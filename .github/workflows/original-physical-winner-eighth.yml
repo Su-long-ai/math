@@ -1,0 +1,20 @@
+name: Original physical winner eighth
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-true-level-chord-return-cascade.md'
+      - 'checkpoints/original-angular-return-stretched-log-veto.md'
+      - 'checkpoints/original-angular-convex-heat-expansion.md'
+      - 'checkpoints/original-physical-winner-eighth-and-angular-dispersion.md'
+      - 'experiments/original_physical_winner_eighth.py'
+      - '.github/workflows/original-physical-winner-eighth.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_physical_winner_eighth.py
