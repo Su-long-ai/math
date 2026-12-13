@@ -805,3 +805,69 @@ some nonzero horizontal translations. This conclusion is
 not an inverse theorem supplying an algebraic locus: digital
 graphs can have large translate intersections without a
 dense low-degree algebraic component.
+
+
+## 8. A polynomial-density affine patch also suffices
+
+Here both \(D_i=n^{1+o(1)}\) as in §6. Fix \(\delta\ge0\)
+and retain an actual affine-law patch (11) on \(J\ge
+n^{1-\delta}/L\) columns, with at least \(qJ/L\) edges on
+these columns, not necessarily \(qn/L\). This is impossible
+whenever
+\[
+                         7\delta<\min(1,\beta),
+                         \qquad q=n^{\beta+o(1)}.             \tag{19}
+\]
+The losses for a growing list of possible slopes must be
+included in both the \(D_2\) choice and the real chart.
+
+The bound on multiplicity at a fixed \((b,c)\) is unchanged.
+In particular the active patch has \(J/L\) distinct \(B\)
+coordinates on some row, so the slope \(s=a/d\) in lowest
+terms has \(d\le Ln^\delta\), \(|s|\le Ln^\delta\) and
+\(|a|\le Ln^{2\delta}\). Thus the prechosen rational slope
+list has size at most \(Ln^{3\delta}\). Choose \(D_1\) first
+as before. The true strip \(K_s\) of (14) has at most
+\(Ln^\delta\) entries per normal-width real interval, because
+the term \(D_1sk/\Lambda\) varies by \(Ln^\delta\) there.
+The same argument works for its bounded folds; in
+particular \(|K_s+K_s|\le Ln^{1+\delta}\).
+
+The two-anchor argument now gives at least \(qJ/(Ln)\)
+common rows: its numerator is at least \(qJ^2/L\), and
+there are only \(JD_1\) pairs of active column anchors
+and target output anchors. On these rows the same joint
+Cauchy gives (13), with both conditioned measures still
+having atoms at most \(L/n\). Thus any used \(K_s\)
+must have size \(N_s\ge n/L\).
+For each such prechosen strip the expected number of
+collisions modulo \(D_2\asymp n\) is at most
+\(N_s+LN_s^2/n\le LN_s^2/n\), by the ordinary divisor average.
+Give Markov a factor \(Ln^{3\delta+\eta}\) to choose
+one \(D_2\) for the whole slope list, with any fixed
+\(\eta>0\). For all tested slopes Cauchy yields
+\[
+             |K_s\bmod D_2|\ge n^{1-3\delta-\eta}/L.
+\]
+The translate injection into \(K_s+K_s\) therefore
+bounds a single \(D_2\)-fibre by \(Ln^{4\delta+\eta}\),
+even when \(N_s\) itself is only \(n/L\).
+The two-spectrum convolution has atom at most
+\(Ln^{-2+4\delta+\eta}\) (the second factor is supported
+on \(D_2\mathbb Z\)).
+
+Clear the denominator \(d\) in the common real numerator
+of (12). Its absolute range is then at most \(Ln^{1+2\delta}\),
+and the largest needed Fejér short width, with lattice
+denominator \(d\Lambda\), is at most the original normal
+short width: use range \(O((d+|a|)H)\). The \(q\)-typical
+test can still be made on the same prechosen actual symmetric
+short host. The full pure real budget is at most
+\(Ln^{6\delta+\eta}\max(1,q/n)\).
+The actual common rows in (13) instead force at least
+\(qn^{-\delta}/L\) distinct pure points above the subpower
+threshold (a possible diagonal costs only the row count
+in the pair sum, and is negligible under (19)).
+Choose \(\eta\) below the strict gap in (19) to contradict
+the budget. This is only an improved receiver for a
+supplied affine patch.
