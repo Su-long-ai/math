@@ -1,3 +1,19 @@
+## Scalar cut / true inverse cubic window transport (OPEN)
+
+Read [the window proof](checkpoints/original-inverse-cubic-window-entropy-transport.md).
+On a polynomial-height comparable shell, if the integer bins
+\(H=\lfloor f(X)/Q\rfloor,\ Q\asymp M^2\) have \(|2H|\le n^{1+o(1)}\),
+then a fixed positive fold of actual scores has at least \(n^{3-\epsilon}\)
+elements, or \(n^{1+2C-\epsilon}\) with near-uniform spacing and \(M=n^{C+o(1)}\).
+This excludes that coarse branch in a nearly-sixth-power counterexample
+and gives a conditional fixed gap below six. The lift is on true
+monochromatic Boolean cubes; orders \(3,9,27,\ldots\) have nonzero cubic jets
+by a ternary valuation and transport all coarse entropy to short score sums.
+No general projection hypothesis is supplied: attack the saturated high-bin
+graph and intermediate bins, not a new proof of the receiver.
+Branch 5aabc23c, [exact controls](https://github.com/Su-long-ai/math/actions/runs/49153431118).
+No full scalar upper or submission.
+
 ## Scalar cut / eighth norm of the actual winner and return of true angles (OPEN)
 
 Start at [the physical winner estimate, (1)–(9)](checkpoints/original-physical-winner-eighth-and-angular-dispersion.md). On a permitted hereditary extremizer at \(T=n^{6-\gamma+o(1)}\), every fixed weighted original four-slot response satisfies \(\int|H_W/T|^8\ll n^{-2+\gamma(6-p)/2+o(1)}\), \(5\le p<5+\delta\), versus the trivial unsigned \(n^{-2+\gamma+o(1)}\). All actual shifts, no congruence switch; a full gridded eighth average is exact at \(D>16\operatorname{diam} f(A)\). At every middle amplitude \(V\le n^{1-\eta}\) the hereditary one-slot estimate (6) gives a power even for adaptive displacement densities \(J\le n^{o(1)}V^8/T\). Separately every original fixed-excess input gives a normalized same-level angular return \(\le\exp[-c\log n/\log\log n]\) on dominant levels, without heredity. This uses [full sublog nonproper heat expansion](checkpoints/original-angular-convex-heat-expansion.md) and the existing separated-rank integer cover. See also the [asymmetric stretched-log version](checkpoints/original-angular-return-stretched-log-veto.md).

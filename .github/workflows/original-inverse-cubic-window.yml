@@ -1,0 +1,17 @@
+name: True inverse cubic window
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'experiments/original_inverse_cubic_window.py'
+      - 'checkpoints/original-inverse-cubic-window-entropy-transport.md'
+      - '.github/workflows/original-inverse-cubic-window.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_inverse_cubic_window.py
