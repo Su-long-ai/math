@@ -1,3 +1,25 @@
+## Scalar cut / full-circle simultaneous vetoes (OPEN)
+
+[All denominator discrepancies and exact deformation alias](checkpoints/original-comb-discrepancies-and-deformation-alias.md).
+For the actual old shifted density and \(C=n^8/H(d)\), normalized
+aperture \(\lambda\) through any \(U\) fixed grids costs in total
+at most \(\lambda(U+L(C-1))\). The grid may be selected after the
+angle, but not the rebase within that grid. At critical height,
+almost every carried angle has all polynomial-scale successive
+continued-fraction denominators \(q'\le n^{o(1)}\max(q,C)\).
+The signed formula (4) identifies the surviving term when using
+many narrow apertures rather than mistaking a small off-alias
+for a zero central signal.
+
+[Deformation bank](notes/support-astra63-quadratic-deformation-bank.md)
+keeps old marked source rows, actual signed weights and independent
+auxiliary quadratic retunes. [Narrow cap veto](checkpoints/original-level-uniform-phase-concentration-veto.md)
+permits per-frequency centers and common angular rephasing.
+Both are upper tests, not a concentration supplier. [Calibration](https://github.com/Su-long-ai/math/actions/runs/49143421409/job/151173382435)
+includes \(n=14,T=1000514,H(1/2)=112226\), with nonzero aliases
+in both banks. Next: a genuine supply or alias-breaking step on
+the original mass, not a resampled phase.
+
 ## Scalar cut / the quartic class removed (OPEN)
 
 [Quartic collapse](checkpoints/original-ninth-quartic-collapse.md)

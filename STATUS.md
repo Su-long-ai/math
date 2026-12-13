@@ -1,5 +1,20 @@
 # STATUS
 
+## Proved full-circle discrepancy, deformation and concentration restrictions; scalar target OPEN
+
+[Grid census](checkpoints/original-comb-discrepancies-and-deformation-alias.md)
+gives an \(\ell^1\) bound for the pushed density discrepancies
+over all integral denominators and an exact alias formula on selected
+apertures. [Marked quadratic deformations](notes/support-astra63-quadratic-deformation-bank.md)
+give an absolute-source second moment even with actual old-prime
+weights. [Phase caps](checkpoints/original-level-uniform-phase-concentration-veto.md)
+with arbitrary common rephasing cost at most \(n^{\eta+o(1)}C^{1/3}\)
+raw roots when the sampled density has squared norm \(\le LC\),
+at fixed cap mass and sufficiently small fixed width.
+[Independent checks and calibration](https://github.com/Su-long-ai/math/actions/runs/49143421409/job/151173382435)
+verify signs, exact arithmetic and the nonzero auxiliary lower
+on real apertures; no intermediate-amplitude concentration follows.
+
 ## Proved quartic ninth collapse; scalar cut OPEN
 
 Under \(M\le n^{2+o(1)}\), \(T\ge n^{5+\delta}\), fixed
