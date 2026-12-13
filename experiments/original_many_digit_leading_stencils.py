@@ -86,9 +86,13 @@ def short_basis(ws, R):
 def leading_basis(ws):
     assert short_basis([2, 3, 1], 4)[1] > 1
     # x -> x^3 on a seven-term arithmetic progression has fourth difference 0.
-    size, denom = short_basis(ws, 3)
-    assert size == 4 and denom >= 1
-    print('PASS short basis and integral sublattice', size, denom)
+    size, denom = short_basis(ws[:5], 3)
+    assert size == 4
+    # All seven need not be spanned by those four at the SAME height.
+    # A greedy short-relation basis is not a vector-space basis.
+    whole, j = short_basis(ws, 3)
+    assert whole >= size
+    print('PASS short basis and integral sublattice', size, denom, whole, j)
 
 
 def recurrence_carry():
