@@ -52,3 +52,51 @@ All differences counted in this step are from the unchanged actual old ledger. E
 For each row take the greatest number \(b_i\) of its owners in a union of \(J\) admitted bands. This maxima convention already dominates each source-dependent choice. Assign each captured owner to one of its bands, forming disjoint assigned parts. Within each part all pairs have circular separation at most \(V\) modulo \(q^m\), so row Cauchy gives \(\sum_i b_i^2\le J\mathcal B_q\), even if the chosen bands overlap. Source Cauchy gives \(\sum_i m_i b_i\le\sqrt{\mathcal W\sum_i b_i^2}\), proving (1). Finitely many orientations can be summed, preserving the asserted power.
 
 For comparison, an unmarked version for **any fixed fold** \(\ell\) of actual scores is even simpler. The close-difference count is \(\ll n^{2\ell-1}(V^{1/3}+1)\) by fixing \(2\ell-1\) raw roots and using the uniform cubic preimage count in a true interval of width \(O(V)\). Together with (2), it prevents a fixed positive fraction of the \(\ell\)-word stock from residing in a single width \(V\ll n^{3-\eta}\) interval modulo \(q^m\) at typical independent \(q\) (assuming also \(V\le Q_0^{m-\epsilon}\)). The signed marked argument above uses its original true level and has a different effective width. Neither result supplies a short score band from the unrestricted excess, and the independent new prime must not be silently identified with the old prime controlling an arbitrary crossed reading.
+
+
+## 4. Preset source-dependent polynomial rebalancing
+
+The same receiver permits every actual source \(P\), **after the old prime but before the independent new prime**, to fix an integral polynomial \(\ell_P(U)\) of bounded degree and polynomial-height coefficients. We now test the residue
+\[
+                                 \ell_P(q)s(Q)\pmod{q^m}
+\]
+rather than \(s(Q)\). The intervals and the choice of one or several intervals may still be made after \(q\) and after seeing \(P\). The only new restriction is that each \(\ell_P(U)\) have nonzero remainder modulo \(U^m\); an identically zero multiplier really would capture the entire row. There need not be a small list of polynomials across the sources. A source-dependent integral translation of the tested residue can be absorbed in the interval center. This does not assert the bound for arbitrary polynomials individually picked **after** the new prime.
+
+We first give the uniform replacement for (2). For fixed \(m,K,\epsilon\), and any fixed integer polynomial \(\ell\) with coefficients \(\ll Q_0^K\) and nonzero remainder modulo \(U^m\), one has
+\[
+ \#\{q\in[Q_0,2Q_0]\cap\mathbb Z:
+                   \|D\ell(q)/q^m\|\le V/q^m\}\ll Q_0^{1-c_3}
+                 \qquad(2V<|D|\le Q_0^K).                              \tag{6}
+\]
+Integer quotient terms of \(\ell\) modulo \(U^m\) can be deleted. Write its nonzero remainder as \(L_0(u)=\sum_{j<m}a_j u^j\). If it is constant, apply (2) with \(D L_0\) (which is still polynomial height and larger than \(2V\)). Otherwise put \(Z=|D|\max_j |a_j|Q_0^{j-m}\).
+
+Suppose first that \(Z\le Q_0^\zeta\) with fixed \(\zeta<1/(4m)\). The condition is \(|D L_0(q)-kq^m|\le V\) for one of \(O_m(Q_0^\zeta+1)\) integers \(k\). In the rescaled variable \(u=q/Q_0\in[1,2]\), the polynomial has coefficient norm at least
+\[
+                      |D|\max_{j<m}|a_j|Q_0^j > 2VQ_0 ,
+\]
+since the remainder is nonconstant and partly integral. This bound does not require \(k\ne0\), because its term is of the different degree \(m\). For a degree-\(\le m\) real polynomial on \([1,2]\) with coefficient norm \(B\), the sublevel \(|P(u)|\le V\) has length \(O_m((V/B)^{1/m})\): within a measurable set of length \(s\), choose \(m+1\) points separated by \(\gg_m s\) and use univariate Lagrange interpolation to get \(B\ll_m V s^{-m}\). The sublevel is a union of \(O_m(1)\) intervals, so it contributes \(O(Q_0^{1-1/m}+1)\) integer values of \(q\). Sum over \(k\).
+
+Suppose now \(Z>Q_0^\zeta\) and let \(\Phi(u)=D L_0(u)/u^m\). For any fixed \(k\ge3\), the polynomial
+\[
+                  Q_0^k s^{m+k}\Phi^{(k)}(Q_0s)\qquad(1\le s\le2)
+\]
+has degree at most \(m-1\) and coefficient norm comparable to \(Z\): each monomial survives \(k\) differentiations since \(j-m<0\), and the different degrees remain distinct. By the same sublevel inequality one can discard \(O(Q_0^{1-c_4})\) integers \(q\) where the magnitude of the \(k\)-th derivative is \(<Z Q_0^{-k-\zeta/2}\) up to bounded constants. On the rest dyadically subdivide its magnitude and remove the intervals shorter than \(Q_0^{1-\zeta/(8k)}\). There are \(O_{m,k}(\log Q_0)\) intervals: after clearing the positive denominator each magnitude/sign endpoint is a root of a polynomial of degree \(\le m+k\). On every remaining interval of length \(N\), for harmonics \(1\le r\le Q_0^\zeta\), the derivative of \(r\Phi\) has one sign and lies in a fixed-comparability dyad of size \(\lambda_k\), with
+\[
+            N^k\lambda_k\gg Q_0^{3\zeta/8},\qquad
+            \lambda_k\ll Q_0^{-1}
+\]
+by choosing \(k\) sufficiently large in terms of the fixed height bounds. Apply the same Heath-Brown derivative theorem on each interval. The discarded sets, dyadic summation and Erdős–Turán now prove (6). Neither a fixed sign of the original coefficients nor a noncanceling leading real derivative was assumed.
+
+For the marked application let \(N_{P}\) be the number of its permitted target owners, and split it disjointly among the selected \(J\) intervals. The product of two target indicators in the same assigned part gives
+\[
+ \left\|\frac{\ell_P(q)(s(Q)-s(Q'))}{q^m}\right\|\le V/q^m .
+\]
+Source Cauchy with weights \(m_{i(P)}\) therefore yields
+\[
+ \left(\sum_P N_P\right)^2
+ \le J\mathcal W\!
+       \sum_P\frac1{m_{i(P)}}
+       \sum_{Q,Q':\,i(Q)=i(Q')=i(P)}
+          1_{\{\|\ell_P(q)(s(Q)-s(Q'))/q^m\|\le V/q^m\}}.                \tag{7}
+\]
+For the near differences \(|s(Q)-s(Q')|\le2V\), simply remove the indicator: summing all \(P\) in the row cancels \(m_{i(P)}^{-1}\), so precisely (3) pays this part. For all other terms apply (6) with the polynomial actually assigned to that \(P\), and average over \(q\) while all rows and all assignments are frozen. Once more the normalization sums to the original \(\mathcal W\); the non-near part is \(\ll q^{-c}\mathcal W\) at typical \(q\). This proves (1) in the stated extension. The residue of \(s(Q)\) itself need not concentrate, and there is no hypothesis that the source polynomials or the band centers are related across rows.
