@@ -125,8 +125,7 @@ at \(\delta>1/2\).
 For (2), a sample list of \(\lceil8Q^{3-\eta}\rceil\) actual
 owners from one cell covers a fixed proportion of the averaged
 heavy mass. One list can be fixed before \(q\) is tested.
-Bounded integer evaluation minors (or the original pigeonhole
-version) give a nonzero polynomial of degree
+The original coefficient-list pigeonhole argument gives a nonzero polynomial of degree
 \(O(Q^{1-\eta/3})\le D\) vanishing on the samples, logarithmic
 height \(O(Q^{1-\eta/3}\log(3M))\). A covered point outside its
 true physical zero set can only occur at prime divisors of its
