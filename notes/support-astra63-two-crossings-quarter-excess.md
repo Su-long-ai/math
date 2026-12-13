@@ -1,6 +1,6 @@
 # True three-slot surface bound above \(T_8=n^{21/4}\) by two crossing arguments
 
-**Candidate proof, awaiting independent review.** This concerns an algebraic surface chosen separately for each **true four-root total**. It does not bound the unrestricted scalar moment or supply such a surface. It improves the excess threshold \(1/2\) of the real-slice boundary estimate when all slices come from one polynomial in the three raw coordinates. It does not make that improvement for independently prescribed curves after fixing the third coordinate.
+**Independently reviewed supporting estimate.** This concerns an algebraic surface chosen separately for each **true four-root total**. It does not bound the unrestricted scalar moment or supply such a surface. It improves the excess threshold \(1/2\) of the real-slice boundary estimate when all slices come from one polynomial in the three raw coordinates. It does not make that improvement for independently prescribed curves after fixing the third coordinate.
 
 ## 1. Statement and a marked planar estimate
 
@@ -26,28 +26,32 @@ We use the following slight bookkeeping variant of [the repeated-curve drawing](
 \]
 Indeed remove singleton labels. For a physical curve used by \(a\) labels, the sum of their mark counts is \(O(\sqrt L V\sqrt a)\) by counting pairs. Those with \(a>B_0\) contribute \(O(\sqrt L VN/\sqrt{B_0})\). Draw the remaining graph as in the linked argument, with \(O(D_1^3)\) cuts per label: distinct-curve crossings cost \(O(D_1^3N^2)\), same-curve detours \(O(D_1 B_0 I)\). Crossing plus the bounded edge multiplicity gives for this part \(L D_1^{O(1)}(B+N+B^{2/3}N^{2/3}+B\sqrt{B_0})\). Take \(B_0=\max(1,VN/B)\). Complex components with more than \(D_1^2\) marked real points are real up to scaling, by Bézout with the conjugate; the others cost \(D_1^{O(1)}N\).
 
-## 2. Good factorizations and coefficient charts
+## 2. True factor roots provide elementary second-plane charts
 
-Fix \(H\) for a moment and write \(P=P_H\), of degree at most \(D\). Use one fixed generic real linear change of \((Y,Z)\) for all the finitely many selected \(H\). This makes every \(P\), as a polynomial over \(\mathbb C(X)\) in \((Y,Z)\), of full total \((Y,Z)\)-degree in \(Y\), with leading coefficient \(a_H(X)\in\mathbb C[X]\), independent of \(Z\). Degree zero in \(Y,Z\) gives hits only at finitely many zeros of \(a_H\). Normalize the nonconstant generic \(P\) by \(a_H(X)\). Every generic absolute factor is then normalized monic in \(Y\); every such factor has positive \(Y\)-degree. We keep a common affine vector of all coefficients in \((Y,Z)\) of degree at most \(D\), padding by zero as necessary. This is also our normalization for all actual factors.
+Use one fixed generic real linear change of \((Y,Z)\) for the finitely many \(H\) so that each \(P_H\), over \(\mathbb C(X)\), has full total \((Y,Z)\)-degree in \(Y\). Its leading \(Y\)-coefficient is a nonzero polynomial of \(X\) only. Remove its at most \(D\) exceptional anchors; a polynomial of generic \((Y,Z)\)-degree zero only has those anchors. Every actual plane factor at a remaining anchor has full total degree in \(Y\), by additivity of both degrees in products. Normalize each such factor monic in \(Y\).
 
-Let \(E\) be a generic absolute factor. Its coefficient field is an extension \(F_E/\mathbb C(X)\) of degree at most \(D\): embeddings permute the at most \(D\) distinct monic absolute factors. On the smooth projective base curve of \(F_E\), its coefficients have a **common** pole divisor of degree \(O(D^2)\). To check this, at any valuation use multiplicativity of the nonarchimedean Gauss norm in \(F_E[Y,Z]\), passing to a splitting field if needed. All monic factors have Gauss norm at least one, so none can have greater Gauss norm than the whole normalized \(P\). On the base \(\mathbb P^1_X\) the common pole divisor of the normalized coefficients is bounded by the zero divisor of \(a_H\) and \(D[\infty]\), of degree at most \(2D\). Pull this back to \(F_E\). In particular this controls the pole maximum simultaneously across coefficients, not the sum of their individual degrees.
-
-The map from this base curve
+Form the first eliminant
 \[
-               X\ \longmapsto\ (\,K=H-f(X),\,\mathbf c(E)\,)
- \tag{3}
+ F_H(K,Y,Z)=\operatorname{Res}_X(f(X)-H+K,P_H(X,Y,Z)).
 \]
-therefore has image closure an irreducible algebraic curve of degree \(O(D^2)\): the pole divisor just used together with \(3[\infty]\) pulled back controls its projective linear series. The \(K\) projection is nonconstant. We call these the full charts of \(H\). There are at most \(D\) charts per \(H\), with duplicates harmless.
+It is nonzero and has polynomially bounded degree: the first polynomial is irreducible in \(\mathbb C[X,K,Y,Z]\) and cannot divide the nonzero second one, which is independent of \(K\). At an actual anchor \(x\) with \(f(x)=H-K\), the polynomial \(P_H(x,Y,Z)\) divides \(F_H(K,Y,Z)\) by the root-product formula (nonzero constant leading coefficient of \(f\)). In particular any chosen monic plane factor \(E_K\) at that anchor divides this specialization, also allowing the specialization to vanish.
 
-Outside \(D^{O(1)}\) exceptional complex values of \(X\), *every* actual irreducible factor of \(P(X,Y,Z)\) is on one of the charts, in the normalization above. This invocation of specialization can be made polynomial in \(D\): remove the zeros of \(a_H\). For each generic absolute factor of degree \(d\ge2\), choose one nonvanishing characteristic-zero [Ruppert–Noether form](https://arxiv.org/abs/0906.2925), of degree at most \(d^2-1\), in the coefficients of its homogenization. On its coefficient-field curve the form has poles of total order \(O(D^4)\), so there are \(O(D^4)\) zero places. Remove their base values for each orbit, as well as the finitely many poles. The monic leading term preserves degree; degree one needs no form. At any remaining base value, specialize at a place of one common splitting field. This preserves the normalized product and all its absolutely irreducible factors. The degree of that common field is not used in the exceptional-value estimate.
+After the selections in §3, take one generic common real \(h\). If the irreducible \(E_K\) does not divide a **nonzero** specialization \(F_H(K,Y,Z)\), their complex affine intersection is finite by Bézout; exclude its finitely many \(Z\)-coordinates. Do so for every relevant \(H,K\). Also make sure the generic \(Y\)-degree of \(F_H(K,Y,h)\) over \(\mathbb C(K)\) does not drop, for each \(H\). Thus at most \(D^{O(1)}\) values of \(K\) for each \(H\) remain exceptional for this univariate leading coefficient. The choices are allowed to depend on the finite real sets being counted; all degrees, not coefficient heights, enter the estimate.
 
-A **single** generic real linear functional \(\ell\) on coefficient space projects all charts to \((K,\ell(\mathbf c))\). Distinct full curves have distinct plane images: at one common generic \(K\) the finitely many fibres of all distinct full charts are disjoint, and \(\ell\) can distinguish their points there. Each image has degree \(D^{O(1)}\). The marked vertices below have distinct \(K\), so the projection loses no marked vertex identity. In applying an incidence estimate we retain only prescribed incidences from the full charts; extra projected incidences are not counted.
-
-Finally, for any **one fixed** full chart \(C\), the actual ternary words supported by its factors across all \(K\) number at most \(D^{O(1)} n^2\). Indeed the incidence variety
+For each selected \(K\), choose one complex root \(y_K\) of \(E_K(Y,h)\), and set the real marked vertex to \((K,U_K)\) with \(U_K=\Re y_K+t\Im y_K\). Choose the same generic real \(t\) so that the linear forms
 \[
-     (K,\mathbf c)\in C,\qquad E_{\mathbf c}(y,z)=0
+             (y_1,y_2)\ \longmapsto\
+                \tfrac{1-it}{2}y_1+\tfrac{1+it}{2}y_2
 \]
-has dimension two and degree \(D^{O(1)}\) in \(C\times\mathbb A^2\), by Bézout. Each factor is normalized and nonzero. Its projection to \((K,y,z)\) has proper algebraic closure, contained in a nonzero polynomial \(G_C(K,y,z)\) of degree \(D^{O(1)}\) (linear projection does not increase degree). When coordinates \(Y,Z\) were changed, undo that change here. Substitute \(K=f(y)+f(z)+f(w)\). This preserves nonzeroness, because \(w\) is transcendental over \(\mathbb C(y,z)\) before evaluation and \(f\) is nonconstant. The polynomial grid bound gives the stated \(\ll D^{O(1)} n^2\) words.
+separate the **finite** ordered pairs of roots that enter the test, including \((y_K,\overline{y_K})\) for every \(K\). Distinct ordered pairs cannot give equal affine polynomials of \(t\). Form a second eliminant \(G_H(K,U)\) with roots at all these linear combinations of two roots of \(F_H(K,Y,h)\): concretely, take the resultant in \(Y\) of \(g(Y)=F_H(K,Y,h)\) and \(b^{m}g((U-aY)/b)\), where \(m=\deg_Y g\), \(a=(1-it)/2\), \(b=(1+it)/2\). It is nonzero of degree \(D^{O(1)}\); multiply by its conjugate if a real polynomial is wanted. Away from the exceptional \(K\)'s its roots are exactly the prescribed combinations, by the resultant product formula. Thus if \(E_K\mid F_H(K,Y,Z)\), the real marker \((K,U_K)\) is on \(G_H=0\) except for these exceptions: since \(E_K\) is real, both \(y_K\) and its conjugate are roots of \(g\).
+
+Use the absolute irreducible components of \(G_H\) as the curves labelled by \(H\), assigning each recorded mark to only one component. From the total \(Ns/\mathcal E\) prospective marks in §3, at most \(Q D^{O(1)}\) are lost to exceptional \(K\)'s, singleton vertical components, or non-real components with finitely many real points (intersect with their conjugates). This is power-small: (4)–(5) give \(Ns/Q\ge R/(\mathcal E r)\gtrsim n^{\delta_0}/\mathcal E\).
+
+For one repeated physical real component \(C\), fix any \(H_0\) whose \(G_{H_0}\) contains it. For **every** marked vertex on \(C\) (even if marked under a different \(H\)), except for the \(D^{O(1)}\) leading-coefficient exceptions of \(H_0\), generic \(t\) implies that \(y_K\) is a root of \(F_{H_0}(K,Y,h)\). Generic \(h\) then implies \(E_K\mid F_{H_0}(K,Y,Z)\). Hence every one of the chosen \(\ge r/\mathcal E\) actual \(Y_K\)-points, with its uniquely determined \(w\), lies on
+\[
+ F_{H_0}\bigl(f(y)+f(z)+f(w),Y(y,z),Z(y,z)\bigr)=0 .
+\]
+The displayed polynomial is nonzero: the linear coordinate change is invertible and the \(K\) substitution is injective over \(\mathbb C(y,z)\) since \(f(w)\) is transcendental there. The grid bound supplies at most \(D^{O(1)}n^2\) true triples. Each triple belongs to only one true \(K\). This proves the needed repeated-component cap \(V\le \mathcal E n^2/r\). All steps are elementary resultants, Bézout and real generic choices on finite sets; the earlier [coefficient-field variant](https://github.com/Su-long-ai/math/blob/fadd11e044eecda60bb0912417e1dd0131d18b5d/notes/support-astra63-two-crossings-quarter-excess.md#2-good-factorizations-and-coefficient-charts) remains an alternative.
 
 ## 3. Selecting actual witnesses in both planes
 
@@ -58,7 +62,7 @@ Argue by contradiction with weighted hit mass \(\ge T n^{-\epsilon}\) and \(D\le
         T/(\mathcal E n^4)\le R\le Ln^2,\qquad Q\le LT/R^2 .
  \tag{4}
 \]
-The lower cutoff for \(R\) follows from \(\sum r_H\le n^4\). For each \(H\), fix one anchor \(x\). The remaining three roots have true total \(K=H-f(x)\); write \(r_K^{(3)}\) for their ambient multiplicity and \(Y_K\subset A^2\) for the actual \((y,z)\) projections. The last root is determined, so \(|Y_K|=r_K^{(3)}\le Ln\). Anchors with \(r_K^{(3)}<n^{\delta_0/2}\) cost at most \(Q n^{1+\delta_0/2}\). For each \(H\) the exceptional chart-specialization anchors of §2 cost at most \(D^{O(1)}Ln\). Both losses are power-small compared with \(T/(\mathcal E R)\) by (4) and sufficiently small \(\epsilon\).
+The lower cutoff for \(R\) follows from \(\sum r_H\le n^4\). For each \(H\), fix one anchor \(x\). The remaining three roots have true total \(K=H-f(x)\); write \(r_K^{(3)}\) for their ambient multiplicity and \(Y_K\subset A^2\) for the actual \((y,z)\) projections. The last root is determined, so \(|Y_K|=r_K^{(3)}\le Ln\). Anchors with \(r_K^{(3)}<n^{\delta_0/2}\) cost at most \(Q n^{1+\delta_0/2}\). For each \(H\) the exceptional leading-coefficient anchors of §2 cost at most \(D^{O(1)}Ln\). Both losses are power-small compared with \(T/(\mathcal E R)\) by (4) and sufficiently small \(\epsilon\).
 
 Let \(s_K\) be the number of true anchors \(x\) with \(K+f(x)\) in this \(H\)-dyad. It is at most \(n\); they yield different \(H\). Note
 \[
@@ -92,7 +96,7 @@ Thus
 \]
 cannot be a fixed power bigger than the small losses. Indeed \(Nr\ge T/(\mathcal E R s)\ge n^{2+\delta_0}/\mathcal E\) pays the first term, \(r\ge n^{\delta_0/2}\) pays \(N\), while the repeated correction divided by \(Nr\) has square \(n^3/(Nr^2)\ll L/B_1\), because \(r\le Ln\).
 
-**The coefficient plane.** Use the \(N\) vertices \((K,\ell(\mathbf c(E_K)))\). For each relevant \(H\), use its at most \(D\) plane charts from §2. A hit is recorded only when the chosen \(E_K\) actually occurs at some true anchor \(x\) with \(H-K=f(x)\); choose one incident chart if necessary. This gives \(Ns/\mathcal E\) marks. Two different \(K,K'\) marked under the same \(H\) determine the nonzero true difference \(f(x)-f(x')\); this gives the same \(L\) pair-codegree. A repeated projected chart represents the same full chart, so §2 and the richness of the selected \(E_K\) give \(V\le\mathcal E n^2/r\). Thus (2) gives
+**The root-marker plane.** Use the \(N\) vertices \((K,U_K)\) and the at most \(D^{O(1)}\) components per \(H\) from §2. Record a hit only when the chosen \(E_K\) actually occurs at some true anchor \(x\) with \(H-K=f(x)\), assigning it to a single component. This gives \(Ns/\mathcal E\) marks after the stated cleanup. Two different \(K,K'\) marked under the same \(H\) determine the nonzero true difference \(f(x)-f(x')\); this gives the same \(L\) pair-codegree. Section §2 gives \(V\le\mathcal E n^2/r\) for repeated components. Thus (2) gives
 \[
  Ns/\mathcal E\ \ll\ L D^{O(1)}
    \left(N+Q+N^{2/3}Q^{2/3}+\sqrt{N (\mathcal E n^2/r) Q}\right).
@@ -112,8 +116,12 @@ But (4)–(5) give the exact exponent combination
        \ \ge\ \frac{T^4}{\mathcal E\,n^{21}}
        \ \ge\ \frac{n^{4\delta_0-1}}{\mathcal E}.
 \]
-Since \(4\delta_0-1>0\), sufficiently small fixed \(\epsilon\) contradicts (6)–(7). This proves the candidate estimate (1), including intermediate and low \(R\), once the indicated uniform algebraic charts and planar bookkeeping have been independently checked.
+Since \(4\delta_0-1>0\), sufficiently small fixed \(\epsilon\) contradicts (6)–(7). This proves the candidate estimate (1), including intermediate and low \(R\).
 
 ## Scope
 
 This is a true-H-only surface avoidance bound. It may replace the weaker true-H boundary estimate in the three-dimensional native partition/Walsh argument, leaving that argument's separate native-prime scale inequalities unchanged. It does not give arbitrary independently assigned late-\(x\) plane curves, dispose of the \(\delta\le1/4\) range, force an original early secant menu, or prove the scalar eighth-moment bound. The exponent \(1/4\) enters the product above; lowering it would require additional information linking the two planar geometries, not a smaller crossing constant.
+
+## Verification
+
+The mathematics child independently recomputed the exponent product and the uniform geometry, and contributed the elementary resultant chart in §2. The [GitHub Actions run 49132334792](https://github.com/Su-long-ai/math/actions/runs/49132334792), [job 151138102554](https://github.com/Su-long-ai/math/actions/runs/49132334792/job/151138102554) at `796ef6a9`, ran the exact finite calibration for the coefficient-field version: native cubes on \([1,14]\), actual binary-difference bounds, nonlinear factor chart, repeated chart with actual anchors, exceptional specialization, and the dyadic exponent identities. These tests do not establish a uniform incidence estimate and do not prove the unrestricted eighth-moment conjecture.
