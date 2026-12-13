@@ -15,8 +15,8 @@ jobs:
       fail-fast: false
       matrix:
         flags:
-          - "--branch ratio-pos"
-          - "--branch ratio-neg"
+          - "--branch unmixed-r8 --mod 101"
+          - "--branch unmixed-r8 --mod 103"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
