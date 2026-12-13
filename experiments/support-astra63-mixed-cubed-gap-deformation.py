@@ -2,7 +2,8 @@
 """Finite exact regression for mixed cubed-gap arithmetic, not a scalar bound."""
 
 from collections import Counter
-from itertools import product
+from itertools import product, permutations
+from math import prod
 
 
 def score(f, x):
@@ -148,6 +149,95 @@ def two_slot_checks():
     return tests
 
 
+
+def det4(rows):
+    total = 0
+    for perm in permutations(range(4)):
+        sign = (-1)**sum(perm[i]>perm[j] for i in range(4) for j in range(i+1,4))
+        total += sign*prod(rows[i][perm[i]] for i in range(4))
+    return total
+
+
+def cyclo5_norm(u):
+    # Columns of multiplication by sum u_i*zeta_5^i.
+    cols = []
+    for j in range(4):
+        v = [0]*7
+        for i, a in enumerate(u):
+            v[i+j] = a
+        for t in (6,5,4):
+            for k in range(t-4,t):
+                v[k] -= v[t]
+        cols.append(v[:4])
+    return det4(list(zip(*cols)))
+
+
+def val(x,p):
+    assert x
+    j = 0
+    while x%p == 0:
+        x//=p
+        j+=1
+    return j
+
+
+def norm_checks():
+    checks = 0
+    for p in (3,7,13,17,23):
+        for u in product(range(-2,3), repeat=4):
+            if not any(u):
+                continue
+            base = cyclo5_norm(u)
+            assert base and base%p != 0
+            for j in (0,1,2):
+                U = [p**j*x for x in u]
+                P = cyclo5_norm(U)**2
+                assert val(P,p)==8*j and P//(p**(8*j))==base*base
+                # Exact numerator-class lift filter for three neighboring depths.
+                for depth in (max(1,8*j),8*j+1,8*j+2):
+                    v = val(P,p)
+                    if v < depth-1:
+                        char = 0
+                    else:
+                        z = (P//p**(depth-1))%p
+                        char = 0 if not z else (1 if pow(z,(p-1)//2,p)==1 else -1)
+                    assert char == (1 if depth==8*j+1 else 0)
+                    checks += 1
+    return checks
+
+
+def deepen_two_slots():
+    checks = 0
+    for q in (7,13,19):
+        c3 = min(set(range(1,q))-{pow(a,3,q) for a in range(1,q)})
+        c2 = min(set(range(1,q))-{pow(a,2,q) for a in range(1,q)})
+        xs = [-q-1,-1,0,q,q+1,2*q-1]
+        for f in ((1,0,-5,1),(2,-3,7,1)):
+            states = binary_book(xs,f)
+            for P,Q,w in states:
+                x,y,z,v = P
+                xx,yy,zz,vv = Q
+                u1,u2 = x-xx,y-yy
+                matched = (u1%q==0 and u2%q==0)
+                matched2 = (u1%q**2==0 and u2%q**2==0)
+                for degree,c in ((2,-c2),(3,c3)):
+                    D=u1**degree+c*u2**degree
+                    assert (D%q**degree==0)==matched
+                    assert (D%q**(degree+1)==0)==matched2
+                    checks+=1
+                d1 = (3*f[0]*x*x+2*f[1]*x+f[2])%q
+                d2 = (3*f[0]*y*y+2*f[1]*y+f[2])%q
+                if d1 and d2:
+                    t1,t2=(x+z)%q,(y+v)%q
+                    l1,l2=(-2*t1*pow(d1,-1,q))%q,(2*c2*t2*pow(d2,-1,q))%q
+                    b=(t1*t1-c2*t2*t2)%q
+                    D=u1*u1-c2*u2*u2+q*(l1*(z-zz)+l2*(v-vv))+q*q*b
+                    assert (D%q**2==0)==matched
+                    assert (D%q**3==0)==(matched and (u1//q)%q==t1 and (u2//q)%q==t2)
+                    checks+=1
+    return checks
+
+
 def main():
     cases = [
         ([-7,-3,-1,0,2,6,8], (1,0,0,0)),
@@ -169,6 +259,8 @@ def main():
     print(f"additional composite full-grid checks: {composite}")
     print(f"bank divisibility and exact fourth-fold collision checks: {frequency}")
     print(f"anisotropic two-slot and projective checks: {two_slot_checks()}")
+    print(f"deepened quadratic/cubic raw-lift checks: {deepen_two_slots()}")
+    print(f"inert norm valuation and primitive bank tests: {norm_checks()}")
     print("Scope: finite arithmetic; unrestricted scalar central bound is open.")
 
 
