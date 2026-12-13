@@ -263,6 +263,49 @@ def genuine_path_peeling():
     return len(EE), min(counts.values())
 
 
+
+def honest_digit_entropy():
+    from math import log
+    from collections import defaultdict
+    def H(c):
+        t = sum(c.values())
+        return -sum((v/t)*log(v/t) for v in c.values() if v)
+    def digit_laws(values, p, j, high=None):
+        cs = defaultdict(Counter)
+        b = p**j
+        for v in values:
+            tag = v % b if high is None else (v//high,v%b)
+            cs[tag][v//b % p] += 1
+        return cs
+    def Ent_digit(values, p, j):
+        C = digit_laws(values,p,j)
+        return sum(sum(c.values())*H(c) for c in C.values())/len(values)
+    def d(c1,c2,p):
+        out = Counter()
+        for x,cx in c1.items():
+            for y,cy in c2.items():
+                out[(x+y)%p] += cx*cy
+        return H(out)-(H(c1)+H(c2))/2
+    n = 0
+    for p in (2,3,5,7):
+        Y=[p**3+3,p**3+4,5,16,25,28,53,61,93,100,110]
+        for Z in (Y,[p*y for y in Y], [2,4,31,43,71,81,112,160]):
+            delta = H(Counter(x+y for x,y in product(Y,Z)))-(H(Counter(Y))+H(Counter(Z)))/2
+            lower = sum(sum(sum(c.values())*sum(b.values())*d(c,b,p)
+                            for c,b in product(digit_laws(Y,p,j).values(),
+                                               digit_laws(Z,p,j).values()))/(len(Y)*len(Z))
+                        for j in range(12))
+            assert -1e-12 <= lower <= delta+1e-12,(p, delta, lower)
+            n += 1
+    raw = [1+9*j for j in (0,1,2,3,5,8,11,14,21,28,39)]
+    f = [x**3 for x in raw]
+    for j in range(2,11):
+        assert abs(Ent_digit(raw,3,j)-Ent_digit(f,3,j+1)) < 1e-10
+        n += 1
+    return n
+
+
+print("Honest fixed-base conditional entropy checks:", honest_digit_entropy())
 print("Exact true finite path peeling:", genuine_path_peeling())
 print("Quadratic mixed CRT real-label Gram:", quadratic_mixed_label_gram())
 print("Critical mixed arc: genuine roots and complete labels:", mixed_carry_obstruction())
