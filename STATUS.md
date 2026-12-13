@@ -1,5 +1,9 @@
 # STATUS
 
+## Proved old-prime receiver for unknown joint readings (scalar cut OPEN)
+
+[Unknown common third point](notes/support-astra63-unknown-common-double-swap-receiver.md) and [fixed polynomial relations](notes/support-astra63-old-prime-two-reading-fixed-curve.md): on the same true marked inventory \(W\), \(O(L(n^2\sqrt W+n^4))\) hits for any affine line per physical cell or bounded-degree relation missing at least one diagonal endpoint, for opposite secant orientations. At \(W\asymp n^{4+\delta}\) this saves \(\delta/2\) in the exponent. Two-sided pole analysis, including the rank-one pure case and both branches of a biquadratic curve, excludes curve products after priced physical deletions. There is a separate early-label extension under leading coefficient conditions. The theorem does not supply the relation or bound an isolated central phase. [Finite regression](https://github.com/Su-long-ai/math/actions/runs/49124107709/job/151111822887) passed (3,121 curvature jets); it is not the asymptotic proof.
+
 ## Proved centred chord exponent and arbitrary-stride true weighted obstruction (OPEN)
 
 [New estimate](checkpoints/original-long-adaptive-band.md): factor each nonzero gap as $hH$, split the step between the two factors, count either the integral quadratic norm values or the admissible steps and singular quadratic fibres. The resulting $U^{2/3}$ inventory, with no first-endpoint factor, gives an arbitrary real-stride bound when the exact ratio determinant vanishes. The actual oversized bank then supports **simultaneously** a positive lower transfer and a weighted upper excluding power-long bands even with a posteriori stride. [Finite regression](experiments/original_long_adaptive_band.py), [Actions 49123305418](https://github.com/Su-long-ai/math/actions/runs/49123305418/job/151109307060), checks 2,178 stridings, actual fifth-scale inputs and the weighted common-lag grid. The full arbitrary sparse bound is not implied.

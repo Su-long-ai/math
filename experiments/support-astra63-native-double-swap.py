@@ -164,6 +164,219 @@ def physical_scalar():
           "bad scalar square",old_bad_square,"by-scales majorant",by_scales)
 
 
+def swap_both(P):
+    a,b,c,d = P
+    return (b,a,d,c)
+
+
+def secant_ab(P,Y,k,p):
+    z = sum(g(x,k) for x in P)
+    inv3 = pow(3,-1,p)
+    A = (sum((x*x+k*inv3)*y for x,y in zip(P,Y))
+         +2*k*inv3*sum(P)-z) % p
+    C = (sum(x*y*y+2*k*inv3*y for x,y in zip(P,Y))
+         +k*inv3*sum(P)-z) % p
+    return A,(C-A) % p
+
+
+def ds_eliminant(P,Y,k,p,check=False):
+    a,b = secant_ab(P,Y,k,p)
+    ap,bp = secant_ab(swap_both(P),Y,k,p)
+    D = (ap*b-a*bp) % p
+    if check:
+        assert D == -ds_eliminant(Y,P,k,p) % p
+        assert (ap,bp) == secant_ab(P,swap_both(Y),k,p)
+        u,r,v,d = (tuple((W[i]+sg*W[i+1]) % p for i in (0,2))
+                   for W,sg in ((P,1),(P,-1),(Y,1),(Y,-1)))
+        ts = tuple(sum(g(P[j],k) for j in (i,i+1)) % p for i in (0,2))
+        inv3,inv4,inv6 = (pow(x,-1,p) for x in (3,4,6))
+        Ae = (sum(((ui**2+ri**2)*inv4+k*inv3)*vi
+                  for ui,ri,vi in zip(u,r,v))+2*k*inv3*sum(u)-sum(ts)) % p
+        Ce = (sum(ui*vi*vi*inv6+2*k*vi*inv3+ui*ti*inv3*pow(vi,-1,p)
+                  for ui,vi,ti in zip(u,v,ts))-sum(ts)) % p
+        assert D == sum(ri*di*(Ae*vi-ui*Ce)
+                        for ri,di,vi,ui in zip(r,d,v,u)) % p
+        for Xi,Wi,Ai,Bi in ((P,Y,a,b),(swap_both(P),Y,ap,bp)):
+            delta = tuple(y-x for x,y in zip(Xi,Wi))
+            assert 3*Ai % p == sum((3*x*x+k)*h for x,h in zip(Xi,delta)) % p
+            assert -3*Bi % p == sum(h**3 for h in delta) % p
+        if b and bp:
+            assert (D==0) == ((a*pow(b,-1,p)-ap*pow(bp,-1,p))%p==0)
+    return D
+
+
+def exceptional_ratios(p):
+    rs = {x for x in range(1,p) if (x*x-1)*(x**3+1) % p == 0}
+    # Finite checks of equation (4) on base-field q, not all extension q.
+    params=0
+    for w in (a for a in range(1,p) if (a**3-1)%p==0):
+        for q in range(1,p):
+            if (w*(q-2)*(w*pow(q,-1,p)-2)-1)%p:
+                continue
+            r=(q*q-2*q)%p
+            q1=w*pow(q,-1,p)%p
+            assert r*(q1*q1-2*q1)%p==1
+            assert w!=1 or q==1
+            rs.add(r)
+            params+=1
+    assert params<=6
+    return rs
+
+
+def unknown_equal_reading():
+    stats=Counter()
+    for p,k in ((13,0),(19,2),(31,6),(43,0),(59,2)):
+        by_t=defaultdict(list)
+        for a,b in product(range(p),repeat=2):
+            t=(g(a,k)+g(b,k))%p
+            if t and (a-b)%p and (a+b)%p:
+                by_t[t].append((a,b))
+        nonempty=list(by_t)
+        for _ in range(320):
+            t,s=rng.choices(nonempty,k=2)
+            P=rng.choice(by_t[t])+rng.choice(by_t[s])
+            Y=rng.choice(by_t[t])+rng.choice(by_t[s])
+            D=ds_eliminant(P,Y,k,p,True)
+            stats["arbitrary-true-residue-identities"]+=1
+            stats["equal-unknown-residue-slope"]+=D==0
+        stats["level-ratio-exceptions-in-base-field"]+=len(exceptional_ratios(p))
+        assert max(map(len,by_t.values()))<=3*p
+        units=[x for x in range(1,p) if (x*x+3)%p==0]
+        for _ in range(60 if units else 0):
+            b=rng.randrange(1,p)
+            U=2*b*units[0]%p
+            v1,v2=rng.randrange(1,p),rng.randrange(1,p)
+            d1,d2=rng.randrange(p),rng.randrange(p)
+            s=rng.randrange(1,p)
+            inv3,inv6=pow(3,-1,p),pow(6,-1,p)
+            head=((v1+U**2*v2*inv6)*(v1*d1+b*v2*d2)
+                  - U**2*b*d2*(v2*v2*inv6+s*inv3*pow(v2,-1,p)))%p
+            reduced=(v1*(v1-2*b*b*v2)*d1
+                     +b*(v1*v2+4*b*b*s*pow(v2,-1,p))*d2)%p
+            assert head==reduced
+            stats["offcorner-leading-polynomial"]+=1
+
+    # Exceptional z=0 carries a reduced product, not just a formal bad
+    # ratio. Its constant raw sum ratio is 2, not a scalar equivalence.
+    p,k,t,s,k0=197,0,1,196,2
+    bins=defaultdict(list)
+    for a,b in product(range(p),repeat=2):
+        if (a-b)%p and (a+b)%p:
+            bins[( (g(a,k)+g(b,k))%p, (a+b)%p )].append((a,b))
+    plate=[P+Y for v in range(1,p)
+           for P,Y in product(bins[t,v],bins[s,k0*v%p])]
+    assert len(plate)>50 and (k0**3*t-s)%p!=0
+    for P,Y in product(plate,repeat=2):
+        assert ds_eliminant(P,Y,k,p,True)==0
+        ab=[secant_ab(F,Y,k,p) for F in (P,swap_both(P))]
+        stats["exceptional-plate-genuine-nonendpoint"]+=all(
+            a and b and (a+b)%p for a,b in ab)
+    assert stats["exceptional-plate-genuine-nonendpoint"]>400
+
+    # Exact integer-level grouping retains the real repeated raw lifts.
+    p,k=17,2
+    A=list(range(1,20))+[22,25,29,41]
+    by_i=defaultdict(list)
+    ep=sum(v*v for v in Counter(a%p for a in A).values())
+    R=Counter((g(a,k)+g(b,k))%p for a,b in product(A,repeat=2))
+    B=Counter(g(a,k)+g(b,k) for a,b in product(A,repeat=2))
+    assert max(R.values())<=3*ep
+    for Q in product(A,repeat=4):
+        z=sum(g(q,k) for q in Q)
+        t=(g(Q[0],k)+g(Q[1],k))%p
+        by_i[z,t].append(Q)
+    assert all(len(qs)<=max(B.values())*R[t] for (z,t),qs in by_i.items())
+    clean=exceptional_ratios(p)
+    srcbad=0
+    for (z,t),qs in by_i.items():
+        s=(z-t)%p
+        if not(t and s) or s*pow(t,-1,p)%p in clean:
+            stats["physical-level-deletion-square"]+=len(qs)**2
+            continue
+        good=[Q for Q in qs if all((Q[j]-Q[j+1])%p for j in (0,2))]
+        srcbad+=(len(qs)-len(good))*len(qs)
+        for _ in range(min(2,len(good)//2)):
+            Q,Y=rng.sample(good,2)
+            assert sum(g(q,k) for q in Q)==sum(g(y,k) for y in Y)==z
+            D=ds_eliminant(Q,Y,k,p,True)
+            stats["physical-equal-integer-records"]+=1
+            stats["physical-equal-unknown-slope"]+=D==0
+    assert srcbad>0 and stats["physical-equal-integer-records"]>4000
+    stats["physical-repeated-residue-loss"]=srcbad
+    print("unknown shared slope",dict(stats),
+          "actual exceptional plate size",len(plate))
+
+
+
+def affine_reciprocal_plane():
+    checks = 0
+    for p in (7, 13, 19, 31, 37, 43, 61):
+        roots = [i for i in range(p) if (3*i*i+1) % p == 0]
+        assert len(roots) == 2
+        for beta, gamma, alpha in product(roots, roots, range(1,p)):
+            delta = 4*beta*gamma*pow(alpha,-1,p) % p
+            ratio = -3*alpha**3*pow(8*beta,-1,p) % p
+            assert ratio == alpha**2*pow(2*gamma*delta,-1,p) % p
+            reverse = 27*delta**6*pow(64,-1,p) % p
+            assert (reverse*ratio**2+1) % p == 0
+            if reverse == ratio:
+                assert (ratio**3+1) % p == 0
+            for u in range(1,p):
+                if (delta*u*u-6*gamma) % p:
+                    continue
+                for sign in (-1,1):
+                    r = sign*2*pow(delta*u,-1,p) % p
+                    assert (3*r*r+u*u) % p == 0
+                    if (-3-sign*beta*u**3) % p:
+                        continue
+                    assert (u**6+27) % p == 0
+                    assert (3*delta**3-8*gamma) % p == 0
+                    assert (3*alpha**3-8*beta) % p == 0
+                    assert ratio == p-1
+                    checks += 1
+        assert sum((4*(1-j**3)**2-3*(1-j*j)*(1-j**4)) % p == 0
+                   for j in range(p)) <= 6
+        for _ in range(100):
+            a, c, ax, cx = (rng.randrange(p) for _ in range(4))
+            if (a-c)*(ax-cx) % p == 0:
+                continue
+            h = a*pow(a-c,-1,p) % p
+            hx = ax*pow(ax-cx,-1,p) % p
+            for k in range(1,p):
+                assert (hx==k*h%p) == (((1-k)*a*ax+k*a*cx-ax*c)%p==0)
+    assert checks
+    print("opposite-corner reciprocal-plane identities", checks)
+
+
+def special_curvature():
+    # Formal power series (at 1/D=0) up to degree two, mod p.
+    # Multiply by D^-2 first and solve for the two secant readings.
+    count=0
+    for p in (7,13,19,31,37,43,61):
+        for _ in range(500):
+            U,V,S,a,w=(rng.randrange(p) for _ in range(5))
+            if not U*V: continue
+            vals=[]
+            for s in (-1,1):
+                n=[0,s*V*pow(2,-1,p),a+s*w]
+                d=[-U*pow(4,-1,p), n[1], n[2]-S]
+                f=[]
+                for k in range(3):
+                    f.append((n[k]-sum(d[j]*f[k-j] for j in range(1,k+1)))
+                             *pow(d[0],-1,p)%p)
+                vals.append(f)
+            assert (vals[0][1]+vals[1][1])%p==0
+            dx=(vals[1][1]-vals[0][1])%p
+            assert (dx*U+4*V)%p==0
+            dy=(vals[0][2]+vals[1][2])%p
+            assert (dy*2*V**2+dx**2*(V**2+a*U))%p==0
+            count+=1
+    print('special-corner curvature formal jets',count)
+
+
 if __name__ == "__main__":
     gen_native_geometry()
     physical_scalar()
+    unknown_equal_reading()
+    affine_reciprocal_plane()
+    special_curvature()
