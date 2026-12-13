@@ -270,3 +270,117 @@ essential. If the top-band hypothesis holds only on an
 arbitrary subset of the test characters, the positive
 averaging does not imply that this subset contains the
 correlations just obtained.
+
+## 5. Two real scales exclude large arbitrary top periods
+
+A second obstruction dispenses with the short-band assumption when
+the scalar top sections are periodic on the actual paired score
+labels. Use two fixed widths
+\(\Omega_1,\Omega_2\asymp Q^{3k-r}\) with
+\(\Omega_1/\Omega_2=\sqrt2\); real widths are allowed in the floor
+definition. Use the same finite block \(G(P)\) and the same cyclic
+target \(P^j\). Obtain (4) simultaneously in both charts by keeping
+the modal joint section carry. In additive notation write their
+finite scalar sections as \(\phi_i\), and their top scalar
+sections as \(\vartheta_i\), \(i=1,2\). Retain the same one-sided
+large root set \(X'\).
+
+Suppose that on every **actual paired score label**
+\(u_i(z)\), \(z\in Y'=2f(X')\), there are arbitrary maps
+\(F_i:\mathbb Z/m\to\mathbb Z/P^j\) with one common positive
+integer period \(m\) and errors in fixed subpower-size menus:
+\[
+    \vartheta_i(u_i(z))\in F_i(u_i(z)\bmod m)+E_i,\qquad |E_i|\le L.
+                                                                            \tag{5}
+\]
+The maps, errors, and period may all depend on \(P\). No
+polynomial or affine hypothesis is imposed. Then a fixed
+power strip
+\[
+                         m\le Q^{(r+j)/2-\epsilon}                          \tag{6}
+\]
+is impossible. In particular, when \(j=r\), even arbitrary
+periodicity on all but one of the \(r\) top digits is ruled out.
+A fit only on the original single-root labels, with no
+statement on their actual pair labels, is not the assumption.
+
+For this proof put \(u=u_1(z)\). We have
+\(u_2(z)=\lfloor\sqrt2\,u\rfloor+b\) with \(b\) in a fixed
+bounded integer set. For each \(a=u\bmod m\), write \(u=a+mv\).
+Then
+\[
+ \lfloor\sqrt2\,u\rfloor\bmod m
+       =\big\lfloor m\{\sqrt2\,v+\sqrt2\,a/m\}\big\rfloor .
+\]
+The allowed \(v\)'s lie in an interval of length \(O(Q^r/m)\).
+The elementary bound
+\(\|l\sqrt2\|\gg 1/|l|\) for nonzero integers \(l\)
+follows by rationalizing \(l\sqrt2-a'\) for the nearest integer
+\(a'\). Thus at most \(O(1+Q^r/m^2)\) inputs \(u\) give any
+specified pair of residues \((u_1(z),u_2(z))\bmod m\);
+the possible values of \(b\) cost only an absolute factor.
+
+Add the two root identities in each chart; their finite and
+top additive defects and the single integer floor carry only
+cost fixed menus. At one fixed finite label \(v=z\bmod G(P)\),
+subtract the chart identities. The actual pair of residues
+\((a,b)\) must satisfy \(F_1(a)-F_2(b)\in d(v)+E\), with one
+common \(|E|\le L\). On the other hand there are at least
+\(Q^k/L\) distinct actual pairs \((v,u_1(z))\) over \(Y'\):
+\(|Y'|\ge n^2/L\) by the true pair divisor bound, and the
+fixed-window projection at scale \(\Omega_1\) bounds the
+fibre by \(L\).
+
+Let \(J=\max(1,m^2/Q^r)\), and call an output of \(F_1\)
+popular if its fibre contains at least \(m/(J L^{C})\)
+residues. Take \(L\) to dominate all fixed losses above
+and \(C\) a sufficiently large absolute constant. There
+are at most \(J L^C\) popular outputs. For a fixed \(v,b\),
+the number of admissible \(a\)'s with a nonpopular
+output is at most \(L m/(J L^C)\).
+Multiplying by \(O(Q^h)\) finite labels, \(m\) choices of
+\(b\), and the spacing cap \(O(1+Q^r/m^2)\), gives
+\(O(Q^k/L^{C-1})\) nonpopular \((v,u)\)'s. Therefore at
+least \(Q^k/L\) distinct actual pair scores have
+\(\vartheta_1(u_1(z))\) belonging to a set of cardinality
+\(J L^{O(1)}\). Each such score comes from at least one
+true ordered pair. On every one of those pairs, the sum
+of the two *root* top phase labels
+\[
+                 b=\vartheta_1(u_1(f(x)))+\vartheta_1(u_1(f(y)))
+\]
+lies in a common menu of size \(J L^{O(1)}\), by the
+top additive defect and integer carry. This step uses
+(5) only at paired scores.
+
+Group those actual ordered pairs by \(b\). Within each group,
+keep a modal finite additive defect; the groups remain
+disjoint and retain total size \(\ge n^2/L\). Write \(N_b\)
+for their sizes and
+\[
+              P_b(\theta)=\sum_{(x,y)\ {\rm in\ group}\ b}
+                                      e(\theta(f(x)+f(y))).
+\]
+Within each group the cyclic target phase of the pair score
+equals the finite section phase of \(z\bmod G(P)\) times one
+fixed character-dependent constant. Apply the positive
+autocorrelation argument of §4 to this true pair stock. It
+gives \(P^{j-o(1)}\) different \(\alpha\), for each nonempty
+group, with \(|P_b(-\alpha/P^j+\nu/G(P))|\ge N_b/L\) for some
+\(\nu\). Yet
+\[
+         \sum_b\sum_{\alpha,\nu}
+              |P_b(-\alpha/P^j+\nu/G(P))|^2\ll L n^4 .
+\]
+Indeed orthogonality counts only pairs of true ordered pairs
+from the *same* disjoint group with equal score residue; it
+is bounded by the unweighted CRT fourth bank (3) at \(c=0\),
+\(\tau=0\). It follows that
+\(P^{j-o(1)}\sum_b N_b^2\ll L n^4\).
+Cauchy and the total retained pair stock require
+\(J L^{O(1)}\ge P^{j-o(1)}\), which (6) contradicts.
+
+This is an obstruction to short periodic scalar completions on
+two genuine real scales. Nothing here supplies (5) for the
+actual top sections; arbitrary small additive defect alone is
+not a periodicity hypothesis.
