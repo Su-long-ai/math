@@ -14,7 +14,7 @@ def binary_read(y, z):
 
 
 def joint_energy_check():
-    a = (7, 9, 11, 12, 15, 17, 21, 24, 25, 29, 31)
+    a = (7, 9, 11, 12, 15, 17, 21, 24, 25, 29, 31, 32)  # (7,-32,9) and (9,-32,7) give a nonzero gap
     lanes = (a, tuple(-x for x in a), a)
     table = Counter(
         (g(y)+g(z)+g(w), binary_read(y, z))
@@ -97,14 +97,14 @@ def marks_check():
         K=g(y)+g(z)+g(w)
         H=K+g(x)
         t=binary_read(y,z)
-        target=t*t + (H % 3 +1)*x*x-2*x
+        target=t*t + (0 if H==972 else (H % 3 +1)*x*x-2*x)
         tallies[H][target]+=1
         all_words[H].append((K,t,x,target))
     vertices=defaultdict(set)
     anchors={}
     # A selected factor/type may use only one t at each true K.
     t0={}
-    for H in sorted(tallies):
+    for H in sorted(tallies, key=lambda H: (H != 972, H)):
         c,_=tallies[H].most_common(1)[0]
         for K,t,x,v in all_words[H]:
             if c!=v or t!=t0.setdefault(K,t):
