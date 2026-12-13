@@ -76,11 +76,11 @@ power-small. This concerns the **score** words in \(2S\), not the
 separate raw-word energy or raw-flat bound. At no step is a congruence
 collision assumed to be an integer equality.
 
-## 2. The fixed-rank chart does not follow from cardinal low growth alone
+## 2. Even a sublogarithmic-rank chart does not follow from cardinal low growth alone
 
 Here is an artificial arithmetic set, not an example of genuine cubics.
-Let \(r=\lfloor\sqrt{\log n}\rfloor\), let \(L=\lfloor n^{2/r}\rfloor\),
-and \(B=L^2\). Use
+Let \(L=\max(3,\lfloor\log\log n\rfloor)\), put
+\(r=\lfloor 2\log n/\log L\rfloor\) and \(B=L^2\). Use
 \[
      Y=\left\{\sum_{i=0}^{r-1} a_iB^i:0\le a_i<L\right\}.
 \]
@@ -118,27 +118,29 @@ All genuine \(J\)-fold sums of the original digit vectors have digits
 at most \(J(L-1)<B\), so integer evaluation remains injective.
 Compression then proves (2).
 
-In particular \(Y_0\) cannot lie in a fixed-rank genuine generalized
-progression of cardinality at most \(n^{3+o(1)}\): tiling the expanded
-index box gives \(|J P|\le O(J)^d|P|\) for a rank \(d\) presentation
-even if the presentation is not proper. The same obstruction holds
-for bounded-rank modular digit progressions of nominal volume
-at most \(n^{3+o(1)}\) at any \(p=n^{\beta+o(1)}\), \(\beta>0\) fixed.
+In particular \(Y_0\) cannot lie in a genuine generalized progression
+of cardinality at most \(n^{3+o(1)}\) and rank
+\(d=o(\log n/\log\log\log n)\): tiling the expanded index box gives
+\(|J P|\le O(J)^d|P|\) even if the presentation is not proper, and
+\(d\log J=o(\log n)\). The same obstruction holds for modular digit
+progressions of this rank and nominal volume at most \(n^{3+o(1)}\),
+at any \(p=n^{\beta+o(1)}\), \(\beta>0\) fixed. This covers in
+particular **all ranks to which the current occupancy theorem in
+§1 gives a subpower loss**.
 For clarity this last fact does not invoke cubic occupancy. Use the
 joint congruence address in §1. Under \(J\)-fold addition the congruence
 is still fixed, with the affine offset multiplied by \(J\).
 The parameter box widens by \(J\), giving at most \((J+1)^d W\)
 integer address vectors. For each fixed one there are only
 \(O_D((J+1)^D)\) lifts in the digit box widened by \(J\).
-Thus there are at most \(O_{D,d}((J+1)^{D+d}W)\) different integer
+Thus there are at most \(O_D((J+1)^{D+d}W)\) different integer
 readings, whether or not the modular parameterization was proper.
-This contradicts (2) when \(W\le n^{3+o(1)}\) and the rank is
-fixed.
+This contradicts (2) within the stated rank range.
 
 **Unresolved input.** The original low-fold problem concerns
 \(Y=kf(A)\), not these arbitrary integer stocks. An extraction must
 use the true cubic condition or permit genuinely growing-rank
 charts and overcome their effect on occupancy. Low cardinal growth
 alone cannot justify replacing the actual score support by a
-bounded-rank affine chart. The unrestricted \(n^5\) eighth moment
+low-rank affine chart. The unrestricted \(n^5\) eighth moment
 is not proved by this receiver.
