@@ -38,3 +38,21 @@ In a genuine positive raw shell with |x|~M=n^(2+o(1)), distinct cubic scores hav
     |E∩I|≤n^(−2+o(1)) (n/R + O_f(n log(2M)/M²))
            ≤n^(−3+o(1)).
 For any such full bright section each physical lift band has base probability ≤n^(−1+o(1)); hence it must use n^(1−o(1)) bands in measure, not just a sparse pulse palette. This estimate is for one genuine high shell, not a claim that arbitrary cancellations across shells preserve the threshold. A useful next test is to extract an economical convex host from the combination of this high lift entropy, the cocycle range, and exact short-relation properness. Neither rank alone nor general genericity of jumps supplies it.
+
+
+High lift entropy alone still does not bound the volume of this *particular*
+cochain hull. Add a genuine staircase \(\lfloor L t\rfloor\), \(L\asymp n\),
+to the pulse function above and leave some nonzero pulse interval of
+length comparable to \(1/n^{o(1)}\). Take pulse heights in
+\([0,R/2]\) so that the sum remains a lift in \([0,R)\). For every
+lift label, its base mass within one specified pulse class is at most
+\(1/L\), hence total at most \((1+\#\text{pulses})/L=n^{-1+o(1)}\).
+The true cocycle palette lies in a fixed signed sum of pulse heights
+and the four staircase carries, so it is still of subpower size and
+small fixed-fold growth. With pulse heights forming a base-\(B\) chain
+and \(B+1\le2k\), the short-relations quotient contains the chain
+relations; its real projection in the chain direction has length
+comparable to \(R\), despite the high lift entropy. This is a warning
+against upper-bounding the entire hull, not an obstruction to a
+*dense trimmed* chart: on any fixed pulse interval the staircase is
+a single elementary floor chart.
