@@ -131,3 +131,38 @@ def coherent_mixed_graph(P, Q):
 
 
 print("synthetic injective mixed-label coherence (not cubic)",coherent_mixed_graph(25,1009))
+
+
+def actual_short_band_chord_test():
+    from collections import Counter
+    from cmath import exp
+    from math import tau
+    p, K = 5, 25
+    A = tuple(2000+x for x in (-41, -35, -26, -17, -6, -5, 1, 4, 9, 14, 25))
+    g=lambda x:x**3-2*x
+    W=Counter((g(x)-g(y))//p for x,y in product(A,repeat=2) if (x-y)%p==0)
+    assert W[0]==len(A) and len(W)>1
+    def phase(num,den):
+        return exp(1j*tau*(num%den)/den)
+    for Q in (101,103,107,109,113,127):
+        N=p*p*Q
+        for c in (1,2,13):
+            raw=lambda a:sum(v*phase(a*c*w,N) for w,v in W.items()).real
+            assert all(raw(a)>-1e-9 for a in range(-2*K,2*K))
+            sub=range(0,K,2)
+            lhs=sum(raw(a-b) for a,b in product(sub,repeat=2))
+            rhs=sum(raw(a-b) for a,b in product(range(K),repeat=2))
+            assert lhs <= rhs+1e-8
+            for w in W:
+                if not w: continue
+                U=(2*c*w+p*p)//(2*p*p)
+                assert abs(2*(c*w-p*p*U))<=p*p
+                k=(2*c*w+N)//(2*N)
+                for j in (0,1,2,3):
+                    if abs(c*w-k*N)*K <= (2**j)*N:
+                        assert abs(U-k*Q) <= (2**j)*Q/K+0.5+1e-9
+                        assert U-(U-k*Q)==k*Q
+    return len(A),sum(W.values()),len(W)
+
+
+print("actual short-band divisor/Gram arithmetic",actual_short_band_chord_test())
