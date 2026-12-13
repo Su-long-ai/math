@@ -124,6 +124,28 @@ def check_crossed_true_slots():
     return count
 
 
+
+def check_prescribed_row_kernel_density():
+    p,Q,r=3,5,3
+    P=p**r
+    D=P*p**3*Q
+    low=list(range(2,P,3))
+    support=[b+P*((b*b+2*b+4)%(p**3*Q)) for b in low]
+    assert len(set(t%(D//p**3) for t in support))==len(support)
+    count=0
+    for H in (support,support[::2]):
+        grid=D//p**3
+        coeff=[sum(e(t*j,grid) for t in H)/len(H) for j in range(grid)]
+        assert abs(sum(abs(x)**2 for x in coeff)-grid/len(H))<1e-8
+        for k in (1,2,3,4):
+            # Same true frequencies, with the promised finite alias factor.
+            lhs=sum(abs(sum(e(t*k*j,grid) for t in H)/len(H))**2
+                    for j in range(-grid//3,grid//3+1))
+            assert lhs<=(k+1)*grid/len(H)+1e-7
+            count+=1
+    return count
+
+
 def main():
     rng = Random(177365)
     counts = [0, 0, 0]
@@ -180,7 +202,7 @@ def main():
             box=sum(abs(sum(W[u,v]*W[u,v2].conjugate()
                             for u in range(p)))**2 for v,v2 in product(range(q),repeat=2))
             assert abs(X)**4 <= (p*q)**2*box+1e-3
-    print("PASS: exact carry branches (fully surviving, linear veto, quadratic completion) =",counts, "; joint physical slot/grid/lift checks =",check_joint_true_slots(), "; crossed true equal-level checks =",check_crossed_true_slots())
+    print("PASS: exact carry branches (fully surviving, linear veto, quadratic completion) =",counts, "; joint physical slot/grid/lift checks =",check_joint_true_slots(), "; crossed true equal-level checks =",check_crossed_true_slots(), "; prescribed cubic-kernel density checks =",check_prescribed_row_kernel_density())
 
 
 if __name__ == "__main__":

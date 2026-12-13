@@ -978,3 +978,128 @@ a receiver-compatible subbank if it can actually be found.
 The arbitrary higher numerator digits are still part of the
 true phases, and this is not an upper bound on the mixed
 crossed operator.
+
+
+If upper labels must separate by **individual** source roots, there
+is a stronger permutation convention. Use the whole independent
+\(B\times B\) in (*), with two independent seeds. For each actual
+\(P_2\) choose a permutation of the first physical bank and for
+each actual \(P_1\) choose a permutation of the second bank
+(the first bank includes its fixed \(-d_0\) translate).
+Average the signed trimmed octet numerator with
+\(\eta_1=\eta(P_2)\), \(\eta_2=\zeta(P_1)\) over both seeds.
+For each true source it is exactly the unadapted \(B\times B\)
+average, hence retains (*); it does not require each original
+pair to be positive after trimming. The two maps' upper numerator
+profiles now depend separately on one literal root each. At a
+fixed physical angle \(v\), summing the crossed targets first
+puts their row sums into separate univariate weights in the
+source variables. The remaining crossed source kernel in any
+fixed two raw classes is
+\[
+                 e\big(\eta(y) f(x)+\zeta(x) f(y)\big).
+\]
+One must not discard this true crossed factor as an arbitrary
+source weight when trying to use its cancellation. The reduction
+alone proves no power-saving bound on that kernel.
+
+## 14. A prescribed-modulus near-unit gap on each physical raw row
+
+The following preimage lemma is independent of the near-sixth
+model. Let \(1\le d_1\le M\) be a fixed integer, and let \(\mu\)
+be any probability on the real circle. Assume the pushed-forward
+probability \((d_1^3)_*\mu\) has squared density norm at most \(A_0\).
+In the discrete case assume that \(\mu\) is on a translate of
+a \(D\)-grid, \(d_1^3\mid D\) and \(D>2\operatorname{diam}(f([-M,M]))\)
+with \(D\) large enough to cover the bounded height case. Use the
+normalized squared density
+\((D/d_1^3)\sum_j \mu'_j{}^2\) of the actual pushed-forward
+probability \(\mu'\), including any aliased weights. In the
+continuous case ordinary squared density is meant.
+
+For every \(\xi>0\) there is a fixed \(u_{\xi,f}>0\) such that for
+every integer shift \(R\) and every fixed raw class \(b\bmod d_1\),
+\[
+ \#\{x\in[-M,M]\cap\mathbb Z:\ x\equiv b\bmod d_1,\
+                  |\widehat\mu(R+f(x))|\ge1-u_{\xi,f}\}
+                          \ \ll_{f,\xi}\ A_0 M^\xi .                \tag{10}
+\]
+There is **no additional factor \(d_1\)**. The proof chooses a
+chart for each actual queried row, so the bound is uniform over
+\(R\), \(b\), and the admissible measure without a union loss.
+
+Indeed call the displayed root set \(S\), align the phases of
+the \(R+f(x)\) coefficients, and condition on a set of \(\mu\)-mass
+at least \(1/2\) where the real part of the aligned sum is at
+least \((1-2u)|S|\). Recenter at one angle from that set. Just as
+in the [physical Fourier gap §1](../checkpoints/original-level-physical-fourier-gap.md#1-uniform-near-unit-preimages-in-every-translated-cubic-row),
+the resulting probability \(\mu_0\) is supported on actual angles
+where \(|F_S|\ge(1-8u)|S|\). Its cubically pushed-forward squared
+density is at most \(4A_0\) by domination; recentering is only a
+translation of that probability.
+
+Carry out the actual two-root [sampled convex chart](../checkpoints/original-all-sublog-rank-and-fixed-near-unit-width.md#2-sampling-the-original-high-set)
+with \(\mu_0\). Explicitly set \(H_0=\max(2,\operatorname{diam}
+f([-M,M]))\). At \(J=O(\log(3H_0)/\log(1/u))\) independent
+samples \(\theta_i\) the convex-lattice readings are
+\[
+   \mathcal P=\{t\in[-H_0,H_0]\cap\mathbb Z:
+           J^{-1}\sum_{i=1}^J\|t\theta_i\|^2\le C_1u\},
+\]
+for a large fixed constant \(C_1\). With probability close to
+one they capture at least half the true ordered score differences
+of \(S\), by the near-unit mean and Markov. For the cardinality
+estimate, **test only** the true values \(t=d_1^3 j\).
+For bounded \(k\le c/\sqrt u\), Parseval applied to
+\((d_1^3)_*\mu_0\) bounds the number of such \(j\) with
+\(|\widehat\mu_0(kd_1^3j)|>\sqrt u\) by \(O_u(A_0)\).
+On the grid, within \(|j|\le H_0/d_1^3\) each residue
+\(kj\bmod(D/d_1^3)\) has multiplicity \(O(k+1)\), so the same
+bound holds. For every other candidate the Fejér arc estimate
+and independent-sample tail in that proof exclude it from
+\(\mathcal P\) simultaneously with positive probability of
+success: the inclusion probability is at most
+\((C_2u^{1/4})^J\) and there are \(O(H_0)\) candidates.
+Consequently the chart may be chosen with
+\[
+                       |\mathcal P\cap d_1^3\mathbb Z|\ll_u A_0 .
+\]
+There is no need to furnish a cardinality bound on its other
+readings. One actual anchor from \(S\) then places at least
+\(|S|/2\) scores in a translate of this convex chart. All these
+roots have the same raw residue. Apply the proof of the
+[Hermite one-modulus theorem](../checkpoints/original-cubic-occupancy-hermite-physical-kernel.md)
+with its modulus set equal to \(d_1\): its final determinant is
+already on just **this** raw class, so the summation over
+\(d_1\) classes in that theorem is omitted. The hash costs the
+true \(O_u(A_0)\) kernel just counted; the chart rank is
+\(O(\log M/\log(1/u))\). Choosing \(u\) sufficiently small in terms
+of \(\xi,f\) makes the entropy-size rank overhead at most
+\(M^\xi\). This proves (10), after adjusting constants for
+bounded \(M\).
+
+In particular take the actual high bank \(\mu_B\) with one
+fine tooth per distinct low label in §§12–13, with
+\(C_0=p^3 Q\asymp n^2\). Since \(D/p^3=p^rQ\) is a multiple
+of \(p^r\), the cubically pushed-forward bank is still injective.
+It pays \(A_0\le\mathcal L Q\), not \(n^2\). For
+\(p=n^\beta,\ 1/2<\beta\le2/3\), write \(m\asymp n/p\).
+For any \(x\) in any given raw row, the near-unit entries with
+\(R=-f(x)\) in that row are therefore at most
+\(Q n^{\xi+o(1)}=o(m)\) at sufficiently small fixed \(\xi\).
+Across all rows the exceptional pair count is
+\(\ll nQ n^{\xi+o(1)}=o(n^2/p)\), with a fixed saving.
+One useful exact consequence for \(k\ge1\) is
+\[
+  \sum_s\sum_{x,y\equiv s(p)}
+       |\widehat\mu_B(f(x)-f(y))|^{2k}
+       \ll nQ n^{\xi+o(1)}
+                     +(1-u)^{2k}\sum_s |A_s|^2 .
+\]
+This controls the high Schur powers of the **same true bank**
+Gram, turning the constant gap into a power when \(k\) is a
+sufficient multiple of \(\log n\). It does not show that a
+single crossed adaptive retune has this power gap. In
+particular replacing one retune by a sum of this many
+independent ones needs a separate actual high-overlap theorem,
+which is not supplied by fixed-order low doubling.
