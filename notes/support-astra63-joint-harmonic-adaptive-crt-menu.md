@@ -4,7 +4,7 @@
 
 ## Statement
 
-Let \(X\subset[1,M]\cap\mathbb Z\), \(|X|=n\), \(M\le n^{C_0}\), and \(f\) be a fixed integral cubic. For \(0<\alpha,\beta\), write \(\kappa=\alpha+\beta<1\), and take distinct ordinary prime banks \(p\asymp n^\alpha,q\asymp n^\beta\). For almost all bank pairs one can take a common genuine subset \(X_0\) by deleting \(O(n^{1-\epsilon})\) roots, where \(\epsilon>0\) is small and all subpower factors can be absorbed into a smaller choice of \(\epsilon\). This deletion is independent of the following harmonic data. Fix a third modulus \(r\) and a list \(\mathcal M\subset(\mathbb Z/r\mathbb Z)^2\), possibly depending on \(X,p,q,r\), but selected before the external harmonics. Fix any complex \(|\omega(x)|\le1\) before those external harmonics. Let \(s\) exceed a sufficiently large constant multiple of \(1+M^3\), with the constant depending on \(f\). For independent uniform \(h,g\bmod s\) consider the supremum over \((u,v)\in\mathcal M\) and all complex \(|\phi|,|\psi|\le1\) of
+Let \(X\subset[1,M]\cap\mathbb Z\), \(|X|=n\), \(M\le n^{C_0}\), and \(f\) be a fixed integral cubic. For \(0<\alpha,\beta\), write \(\kappa=\alpha+\beta<1\), and take distinct ordinary prime banks \(p\asymp n^\alpha,q\asymp n^\beta\). Almost all bank pairs satisfy the conclusion directly on the whole original \(X\); no residue-degree pruning is needed. Fix a third modulus \(r\) and a list \(\mathcal M\subset(\mathbb Z/r\mathbb Z)^2\), possibly depending on \(X,p,q,r\), but selected before the external harmonics. Fix any complex \(|\omega(x)|\le1\) before those external harmonics. Let \(s\) exceed a sufficiently large constant multiple of \(1+M^3\), with the constant depending on \(f\). For independent uniform \(h,g\bmod s\) consider the supremum over \((u,v)\in\mathcal M\) and all complex \(|\phi|,|\psi|\le1\) of
 \[
  \left|\sum_{x\in X}\omega(x)\phi(x\bmod p)\psi(x\bmod q)
      e_s(h f(x)+g x)e_r(u f(x)+v x)\right|.
@@ -14,20 +14,19 @@ For every small fixed \(\eta>0\), the probability this is \(\ge n^{1-\eta}\) is
                \ll M^\epsilon |\mathcal M|\,n^{-3+2\kappa+8\eta+O(\epsilon)}
                                                                     \tag{1}
 \]
-outside a power-small exceptional proportion of the first two prime banks, with the exponent slack chosen below. Constants in the fixed height class can absorb the \(M^\epsilon\) factor. In particular any list of size at most \(n^{2-\kappa+o(1)}\) has power-small exceptional probability when \(8\eta<1-\kappa\), by reducing the trimming exponents. The external computations also work with Haar measure on the two real tori.
+outside a power-small exceptional proportion of the first two prime banks. Constants in the fixed height class can absorb the \(M^\epsilon\) factor. In particular any list of size at most \(n^{2-\kappa+o(1)}\) has power-small exceptional probability when \(8\eta<1-\kappa\), by reducing the prime-mean exponent allowance. The external computations also work with Haar measure on the two real tori.
 
-## Trimming and trace
+## Whole-stock trace and absolute repeated-edge cost
 
-Ordinary divisor averaging gives \(\sum_{x,y}1_{p\mid x-y}\ll n+n^{2+\epsilon}/p\) on typical primes; the identical two independent divisor averages give the bound \(n+n^{2+\epsilon}/(pq)\) for typical pairs. Delete roots in overlarge raw \(p\)- or \(q\)-fibres, and in overlarge \(pq\)-cells. The retained maximum degrees and parallel edge multiplicity are respectively
+Ordinary divisor averaging gives
 \[
- d_p\le n^{1-\alpha+2\epsilon},\qquad d_q\le n^{1-\beta+2\epsilon},
- \qquad \mu\le n^{1-\kappa+2\epsilon}.
+ E_p(X):=\sum_{x,y\in X}1_{p\mid x-y}\ll n+n^{2+\epsilon}/p
 \]
-Each deletion is bounded by its squared inventory divided by its threshold, so it loses \(O(n^{1-\epsilon})\) actual roots (one can independently set the exponents here to exceed \(\eta\)). Remove the bounded initial roots outside the eventual injective positive depressed tail. E.g. if \(f(x)=a x^3+b x^2+c x+d\) replace \(f\) by its negative if necessary and use the affine raw coordinate \(3a x+b>0\) for the algebraic divisor count only. Raw CRT degrees, physical phases and external readings still use the given \(x,f(x)\).
+on typical primes; the identical independent pair-divisor average gives \(E_{pq}(X)\ll n+n^{2+\epsilon}/(pq)\) for typical pairs. Indeed each nonzero difference contributes to only \(O_{C_0,\alpha,\beta}(1)\) primes per bank, including for a product of two distinct primes. The logarithmic prime-density factors are covered by a smaller exponent allowance before Markov. One may discard the bounded initial roots outside the eventual injective positive depressed tail at an additive \(O_f(1)\) loss in the original test. E.g. if \(f(x)=a x^3+b x^2+c x+d\) replace \(f\) by its negative if necessary and use the affine raw coordinate \(3a x+b>0\) for the algebraic divisor count only. Raw CRT rows, physical phases and external readings still use the original \(x,f(x)\).
 
-For fixed \(h,g,u,v\) form the \(p\times q\) matrix \(B\) by putting the sum of the exponential edge weights into each residue cell. The absolute test on the retained data is at most \(\sqrt{pq}\|B\|_{\rm op}\), and \(\|B\|_{\rm op}^4\le\operatorname{tr}((BB^*)^2)\). This trace is over cyclic four-edge walks with real parallel edges kept and alternating signs on their physical scores. An adjacent repeated physical edge, including at the seam, is immediate backtracking; its absolute inventory is \(O(n(d_p+d_q))\). With no adjacent repeat, a nonadjacent repeated physical edge forces all four edges to lie in the same parallel residue cell; these terms cost \(O(n\mu^2)\). The remaining proper walks have four distinct physical roots. They are at most \(n d_p d_q\mu\), by fixing the first edge, following the two successive row/column choices, and using the now prescribed closed corner.
+For fixed \(h,g,u,v\), form the \(p\times q\) matrix \(B\) by putting the sum of the exponential edge weights into each residue cell. The absolute test is at most \(\sqrt{pq}\|B\|_{\rm op}\), and \(\|B\|_{\rm op}^4\le\operatorname{tr}((BB^*)^2)\). This trace is over cyclic four-edge walks with parallel actual edges kept and alternating signs on their physical scores. Let \(C\) be the **unweighted** matrix with each cell's original physical multiplicity. The entire number of four-edge walks is \(\operatorname{tr}((CC^{\mathsf T})^2)\le\|C\|_{\rm F}^4=E_{pq}(X)^2\ll n^{4-2\kappa+2\epsilon}\). This Frobenius bound is why no maximum degree or maximum parallel occupancy is needed.
 
-In using (1) for arbitrary \(\eta<(1-\kappa)/8\), let the degree excess be \(O(\eta+\epsilon)\) if a whole-input uniform power margin is desired, or keep the displayed degree excess \(2\epsilon\) and take the stated test on \(X_0\). For the whole-input conclusion one can, for example, choose \(\eta,\epsilon\) fixed with \(\eta<\epsilon<(1-\kappa)/100\). This is enough for the claimed power saving in particular. The proper trace has absolute magnitude \(\gg n^{4-2\kappa-4\eta}\) whenever the test reaches \(n^{1-\eta}\), since the two discarded inventories are power-smaller there.
+An adjacent repeated physical edge, including at the seam, is immediate backtracking; its absolute inventory is \(O(E_p(X)+E_q(X))\) by summing squared degrees at the other vertex. With no adjacent repeat, a nonadjacent repeated physical edge forces all four edges to lie in one parallel residue cell. These terms cost \(O(\sum C_{ab}^3)\le O(E_{pq}(X)^{3/2})\). At \(8\eta<1-\kappa\) both are power-smaller than \(n^{4-2\kappa-4\eta}\). Thus the proper trace on walks with four distinct actual roots has absolute magnitude \(\gg n^{4-2\kappa-4\eta}\) whenever the whole-stock test reaches \(n^{1-\eta}\).
 
 ## Two actual defects, not nominal modular readings
 
@@ -45,8 +44,8 @@ The right side is fixed and nonzero: opposite signed roots with equal absolute v
 
 Averaging the squared proper trace over \(h,g\) first retains exactly pairs of walks with the same true \((D_1,D_f)\), since \(s\) exceeds the physical ranges. For each fixed \((u,v)\) the additional factors do not increase the absolute pair count. The average is at most
 \[
-        M^\epsilon n\cdot n d_p d_q\mu
-                       \le M^\epsilon n^{5-2\kappa+O(\epsilon)}.
+        M^\epsilon n\cdot E_{pq}(X)^2
+                       \ll M^\epsilon n^{5-2\kappa+O(\epsilon)}.
 \]
 Markov at squared threshold \(n^{8-4\kappa-8\eta}\), then the finite union over the given menu, proves (1). This bound did not restrict the two initial adaptive factors at all.
 
