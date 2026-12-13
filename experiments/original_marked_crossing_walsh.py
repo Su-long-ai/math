@@ -279,3 +279,77 @@ def jacobian_audit():
 
 hypersurface_audit()
 jacobian_audit()
+
+
+def two_crossings_audit():
+    # Audit the true labels before any algebraic pruning; no assumption
+    # about membership of a projected incidence in the full ternary list.
+    X=range(1,15)
+    c=lambda x:x**3
+    caps=Counter(c(u)-c(v) for u,v in product(X,repeat=2) if u!=v)
+    for a,b,e,d in ((1,1,1,1),(-1,1,-1,1),(1,-1,-1,-1)):
+        Y=defaultdict(list)
+        H=defaultdict(set)
+        raw=Counter()
+        for x,y,z,w in product(X,repeat=4):
+            raw[a*c(x)+b*c(y)+e*c(z)+d*c(w)]+=1
+        assert sum(v*v for v in raw.values())==1000514
+        for y,z,w in product(X,repeat=3):
+            if len({y,z,w})!=3:
+                continue
+            k=b*c(y)+e*c(z)+d*c(w)
+            Y[k].append((y,z,w))
+        pairs=Counter()
+        pairs2=Counter()
+        for k,words in Y.items():
+            assert len(words)==len({(y,z) for y,z,w in words})
+            for u,v in combinations(words,2):
+                y,z,w=u
+                j,l,m=v
+                diff=b*(c(y)-c(j))+e*(c(z)-c(l))
+                assert diff==d*(c(m)-c(w))
+                if diff:
+                    pairs[y,z,j,l,diff]+=1
+            for x in X:
+                H[k+a*c(x)].add(k)
+        assert all(v<=caps[gap] for (*_,gap),v in pairs.items())
+        for h,labels in H.items():
+            assert sum(len(Y[k]) for k in labels)<=raw[h]
+            for j,k in combinations(sorted(labels),2):
+                pairs2[j,k]+=1
+        assert all(v<=caps[k-j] for (j,k),v in pairs2.items())
+        print('PASS paired-root codes',(a,b,e,d),len(Y),len(H),
+              len(pairs),max(pairs.values()),len(pairs2),max(pairs2.values()))
+
+    # Ordered complex pair encoding at a generic finite t.
+    # Gaussian-integer roots include conjugate pairs and unrelated marks.
+    roots=[(x,y) for x,y in product(range(-5,6),range(-4,5))]
+    t=23
+    def U2(u,v):
+        x,y=u
+        z,w=v
+        return (x+z+t*(y-w),y+w+t*(z-x))
+    assert len({U2(u,v) for u,v in product(roots,repeat=2)})==len(roots)**2
+    for x,y in roots:
+        assert U2((x,y),(x,-y))==(2*(x+t*y),0)
+    # In logs: B1=Nr^3/n^4, B2=Ns^3/Q^2. At dyadic scale Nrs=T/R,
+    # Q=T/R^2, ignoring losses, obtain 5R+3s-T-4 = 2R+2T-13 + 3d_s.
+    checked=0
+    for delta in range(1,101):
+        T=500+delta
+        for R in range(100+delta,201):
+            for r in range(delta,101,5):
+                for s in range(T-R-300,101,7):
+                    N=T-R-r-s
+                    Q=T-2*R
+                    B1=N+3*r-400
+                    B2=N+3*s-2*Q
+                    assert B1+2*B2==5*R+3*s-T-400
+                    assert B1+2*B2>=2*R+2*T-1300>=4*delta-100
+                    if delta>25:
+                        assert max(B1,B2)>0
+                    checked+=1
+    print('PASS complex root-pair and log audit',len(roots)**2,checked)
+
+
+two_crossings_audit()

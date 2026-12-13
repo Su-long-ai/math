@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
   push:
     paths:
+      - 'checkpoints/original-two-crossings-real-paired-root.md'
       - 'checkpoints/original-three-slot-marked-boundary-and-jacobian.md'
       - 'checkpoints/original-marked-crossing-walsh.md'
       - 'experiments/original_marked_crossing_walsh.py'

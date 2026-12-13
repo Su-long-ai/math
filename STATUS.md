@@ -1,5 +1,9 @@
 # STATUS
 
+## Proved transfer / paired-root two-crossing improvement (OPEN)
+
+[Two true incidence geometries](checkpoints/original-two-crossings-real-paired-root.md). Independently reviewed the endpoint proof and substituted an elementary double resultant for the generic factor chart. The two marked crossing budgets control \(B_1=Nr^3/n^4,\ B_2=Ns^3/Q^2\), but under substantial capture \(B_1 B_2^2\ge T^4/n^{21+o(1)}\) at subpower losses, improving the three-coordinate excess range to \(\delta>1/4\). The proof allows signed true orientations. [GitHub Actions 49132817597](https://github.com/Su-long-ai/math/actions/runs/49132817597/job/151139671229): three true sign patterns at \(n=14,\ T=1,000,514\), 9,801 ordered complex-pair encodings, 409,119 exponent checks; these are finite audits only. It is a surface avoidance theorem, not \(T\ll M^\epsilon n^{21/4}\) or the requested \(n^5\).
+
 ## Proved large-excess transfer / three dimensions on the old marked ledger (OPEN)
 
 [Three physical slots and three secant parameters](checkpoints/original-three-slot-marked-boundary-and-jacobian.md). Labeled true completion curves pay the per-total partition boundary, a three-dimensional partition with the true mark divisor codegree then pays tests depending on \(p,t,H\) at unweighted square multiplicity. For \(\delta>1/2\), this yields full smooth triple density at a smaller auxiliary prime and a three-reading list bound, respecting all true lifts. [GitHub Actions 49130904764](https://github.com/Su-long-ai/math/actions/runs/49130904764/job/151133510396): both sign tests passed; exact Jacobian 7,675,056; \(n=14,\ T=1,000,514,\ p=11,\ q=7\) had 193418 true marks, 2136 regular witness hits, including 128 repeat lifts, observed maximum two distinct field targets per source and triple. This finite check is not an asymptotic estimate. The scalar cut remains open.
