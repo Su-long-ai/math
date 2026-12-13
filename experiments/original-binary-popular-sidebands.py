@@ -167,7 +167,95 @@ def raw_squared_psd():
                exact_rows=q, real_times=len(intervals), psd_value=round(lhs, 6)))
 
 
+
+def joint_sheared_gram():
+    """Literal cubic check of simultaneous two-gauge erasure, not an asymptotic test."""
+    from cmath import exp, pi
+    from fractions import Fraction as Fr
+
+    roots = list(range(2, 10))
+    scores = [2*x**3+x*x-3*x for x in roots]
+    binary = Counter(x+y for x, y in product(scores, repeat=2))
+    mass = Counter()
+    for d, e in product(binary, repeat=2):
+        mass[d-e] += binary[d]*binary[e]
+    scale = len(roots)**4
+    rho = {k: Fr(v, scale) for k, v in mass.items()}
+    assert sum(rho.values()) == 1
+    d1, d2, q = 7, 11, 13
+    denom = 198000
+    slope = Fr(-4, 3)
+    pitch = Fr(1, d1) + slope/denom
+    bins = 71*d1
+    old_a = [2, 5, 0, 4, 6, 1, 3]
+    other_g = [0, 9, 3, 1, 6, 4, 10]
+    top = [3, -2, 0, -4, 7, 9, 11]
+    xi = [Fr(b, q)+(t-slope*a)/denom
+          for b, (a, t) in enumerate(zip(old_a, top))]
+    theta1 = [z+a*pitch+Fr(1, 1051) for z, a in zip(xi, old_a)]
+    theta2 = [z+Fr(g, d2)+Fr(1, 3871) for z, g in zip(xi, other_g)]
+
+    def char(x):
+        return exp(2j*pi*float(x % 1))
+
+    def ft(prob, x):
+        return sum(float(v)*char(x*d) for d, v in prob.items())
+
+    def split_prob(label):
+        by = defaultdict(dict)
+        for k, p in rho.items():
+            by[label(k)][k] = p
+        totals = {j: sum(cell.values()) for j,cell in by.items()}
+        return by, totals
+
+    def reflected_mix(by, totals):
+        out = Counter()
+        for j, cell in by.items():
+            for d, e in product(cell, repeat=2):
+                out[d-e] += cell[d]*cell[e]/totals[j]
+        assert sum(out.values()) == 1
+        assert max(out.values()) <= len(by)*max(rho.values())
+        return out
+
+    by1, p1 = split_prob(lambda d: ((pitch*d) % 1)*bins//1)
+    by2, p2 = split_prob(lambda d: d%d2)
+    mu1, mu2 = reflected_mix(by1, p1), reflected_mix(by2, p2)
+    assert all(min((pitch*k)%1, (-pitch*k)%1) < Fr(1, bins) for k in mu1)
+    assert all(k%d2 == 0 for k in mu2)
+    for a in theta1 + theta2:
+        direct = abs(sum(char(a*x) for x in scores))**4/scale
+        assert abs(ft(rho, a)-direct) < 1e-11
+
+    signed_input = sum(ft(rho, a)*ft(rho, b)
+                       for a,b in zip(theta1, theta2))/len(xi)
+    quantized = sum(
+        ft(rho, b)*sum(float(p)*char((z+Fr(1,1051))*d+a*Fr(j,bins))
+                          for j, cell in by1.items() for d,p in cell.items())
+        for z,a,b in zip(xi,old_a,theta2)
+    )/len(xi)
+    assert abs(signed_input-quantized) <= 2*pi*d1/bins + 1e-11
+
+    # The two conditional Gram products factor only after the common-row
+    # Cauchy. This also checks that the bin weights remain probabilities.
+    out = sum(ft(mu1, b-c)*ft(mu2, b-c)
+              for b,c in product(xi,repeat=2))/len(xi)**2
+    alternative = 0.0
+    for b,c in product(xi,repeat=2):
+        delta = b-c
+        d1_term = sum(float(p1[j])*abs(ft(cell,delta)/float(p1[j]))**2
+                      for j,cell in by1.items())
+        d2_term = sum(float(p2[j])*abs(ft(cell,delta)/float(p2[j]))**2
+                      for j,cell in by2.items())
+        alternative += d1_term*d2_term/len(xi)**2
+    assert abs(out-alternative) < 1e-11
+    assert abs(quantized)**4 <= alternative + 1e-10
+    print(dict(joint_shear_rows=len(xi), true_rho_atoms=len(rho),
+               both_conditioned_supports=(len(mu1),len(mu2)),
+               joint_positive_gram=round(alternative,8)))
+
+
 if __name__ == "__main__":
+    joint_sheared_gram()
     raw_squared_psd()
     signed_bank_identity()
     common_deep_rectangle()
