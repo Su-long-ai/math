@@ -1,5 +1,19 @@
 # STATUS
 
+## Proved one common translation supply in the signed native ledger (scalar cut OPEN)
+
+[Same colour](checkpoints/original-native-one-common-color.md):
+a single score-injective chart preserves the winning angular correlation
+by independent thinning and controlled L^8 error. Pair the two real angles
+before squaring and test the colour Fourier series against arbitrary
+nonnegative positive-definite masks. Deleting zero lags and repeated
+roots costs Ln² per nonzero colour. This gives a universal difference-set
+test, >=T/(Ln^5) good shifts, additional arbitrary partition and modulus
+tests and an optional common raw direction. At n=p=53 the exact integer
+regression finds 75,824 proper ordered same-colour octets on genuine cubes;
+finite checks also exercise nonzero signed shifts and Fejer masks. This
+supplies a thinner decoded inventory, not its missing integer upper bound.
+
 ## Proved power version with arbitrary finite real carries (scalar OPEN)
 
 [Centered image second moment](checkpoints/original-native-centered-floor-sieve.md):

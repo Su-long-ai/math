@@ -1,3 +1,17 @@
+## Scalar cut / one common native score translation for all four true targets (OPEN)
+
+Read [the signed colour supply](checkpoints/original-native-one-common-color.md).
+Assume T>=n^(5+delta), H(d)>=T/n^o, polynomial height as usual.
+At almost all p~n fix a single score-injective subalphabet before d or
+any menu. A common nonzero score shift s (signs -,+,+,-) then **decodes all
+four actual targets** with proper signed stock >=T/(Lp^3), same d and p|v.
+For every E of size >=L n^4 p^2/T one such s is in E-E; in particular
+any direction admits one within n^(1-delta+o) positive steps (subpower
+near six). All colours together carry >=T/(Lp^2), not T/p or full T.
+Next: upper the genuine integer energy of these translated chords for
+one sufficient menu, or exploit their forced simultaneous colour supply.
+The scalar n^5 target is OPEN.
+
 ## Scalar cut / fixed-power exclusion of partial carried sheets (OPEN)
 
 [Centered floor sieve](checkpoints/original-native-centered-floor-sieve.md)
