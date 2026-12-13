@@ -1,0 +1,29 @@
+name: Class three rulers and true auxiliary readings
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-connected-ninth-fibre-cubic-colours.md'
+      - 'checkpoints/original-disconnected-binary-cubic-rulers.md'
+      - 'checkpoints/original-isolated-cubic-ruler-heads.md'
+      - 'checkpoints/original-multiaffine-ninth-fibre-line-lift.md'
+      - 'notes/support-astra63-dependent-ninth-fibre-cubic-tensors.md'
+      - 'checkpoints/original-cubic-triple-plane-or-one-connected-ninth.md'
+      - 'checkpoints/original-cubic-exactly-two-connected-ninths.md'
+      - 'notes/support-astra63-d3-mixed-three-connected-ninths.md'
+      - 'checkpoints/original-surface-threshold-to-auxiliary-three-readings.md'
+      - 'checkpoints/original-rational-potential-walk.md'
+      - 'notes/support-astra63-rational-variable-scale-receiver.md'
+      - 'checkpoints/original-twelfth-surface-avoidance.md'
+      - 'experiments/original_twelfth_surface.py'
+      - '.github/workflows/original-twelfth-surface.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_twelfth_surface.py
+      - run: python3 experiments/original_marked_crossing_walsh.py
