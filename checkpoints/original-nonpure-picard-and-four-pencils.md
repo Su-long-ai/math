@@ -135,7 +135,78 @@ the endpoint line's independent audit. Thus after the paid
 exceptions, every rich true ternary component is either a smooth
 plane cubic or has degree at least six.
 
-## 3. Transfer and independent scope check
+## 3. The four-active-raw-coefficient repair
+
+The original four-pencil note §1 cannot apply its two-coordinate
+parallel receiver directly to a four-active-coefficient **raw** row.
+Conservation of the cubic score does not allow subtracting a
+baseline times the raw sum. Rows with at most three active
+coefficients are already treated (make one of them the late head).
+Here is the separate actual-integer repair for all four nonzero,
+found by the main line and independently checked.
+
+Fix one supplied row per actual four-score \(H\). With head \(x\) write
+\(D_H\cdot(y,z,w)=\lambda_H-\eta_H x\), normalizing the first nonzero
+entry of \(D_H\) to one; all three entries and \(\eta_H\) are nonzero
+in this case. At a fixed actual ternary score \(K\), two distinct
+marked affine planes share at most three true positive-tail triples.
+Indeed their intersection is at most one line; if a line contains
+four distinct true points, it has a rational direction and is
+contained in the cubic. Its leading direction has either three
+nonzero entries, excluded by Fermat's degree-three theorem, or two
+opposite nonzero entries. The latter gives nonzero quadratic
+coefficient \(3a^2(y+z)\) for the two active coordinates (positive
+tail), also impossible; one active entry plainly cannot work.
+The same dyadic packing as in the prior two-crossing note consequently
+selects **one** rich actual plane per \(K\), retaining
+\(Nrs\gtrsim T/(\mathcal E R)\). Here \(r\) is ambient ternary
+multiplicity, \(s\) the number of actual heads for each of \(N\)
+selected distinct ternary scores at a dyad of true four-scores,
+\(Q\ll LT/R^2\) its number of distinct totals, and
+\(\mathcal E=n^{o(1)}\) with the ordinary adjustable small power losses.
+
+Group the planar coefficient crossing separately by the normalized
+direction \(D\), with \(N_D\) vertices and \(Q_D\) labels. The vertex
+\((K,t)\) uses the selected plane \(D\cdot(y,z,w)=t\); a label is the
+curve \((K,t)=(H-g(x),\lambda_H-\eta_H x)\). The nonzero true binary
+difference \(g(x)-g(x')=K'-K\) gives subpower pair codegree. For the
+repeated physical curve correction the polynomial
+\(K+g((\lambda_H-t)/\eta_H)-H\), evaluated on
+\((K,t)=(\sum g(u_i),D\cdot u)\), is nonzero because its cubic part
+has a mixed term. Thus the grid bound gives \(O(n^2)\) true ternary
+words on that chart, and hence at most \(O(\mathcal E n^2/r)\)
+rich vertices. Summing the linear and repeated-curve terms over
+\(D\) leaves their old bounds; for the repeated term use
+\(\sum_D\sqrt{N_DQ_D}\le\sqrt{NQ}\).
+
+There is a new norm bound for the genuinely two-dimensional term.
+For fixed \(D\), the ternary energy with both the same true score and the
+same \(D\cdot u\) is at most \(Ln^3\). By choosing a rational basis of the
+finitely many real coefficients and clearing denominators, this energy
+is an integral over \(\theta\) and a finite-dimensional torus of linear
+frequencies, with integrand \(\prod_{i=1}^3|F_i|^2\). Hölder bounds it
+by the geometric mean of the sixth moments of \(F_i\). Every coefficient
+vector is a nonzero integer vector, so its scalar frequency pushes Haar
+to Haar. It remains to bound the unweighted joint first-and-third
+moment: for a fixed positive raw sum \(s\) and cubic score, the product
+of the three pair sums is fixed and nonzero, by
+\(s^3-\sum u_i^3=3(u_1+u_2)(u_2+u_3)(u_3+u_1)\).
+Those three factors determine the roots and have only \(L\) ordered
+choices. The linear term \(\kappa s\) is already fixed. This proves
+the energy bound and \(N_D\ll\mathcal E n^3/r^2\).
+
+Therefore the crossing term is now
+\(\sum_D N_D^{2/3}Q_D^{2/3}\le(\mathcal E Nn^3/r^2)^{1/3}Q^{2/3}\).
+If it carried the original marked lower bound, it would force
+\(N^2r^2s^3/(n^3Q^2)\ll\mathcal E\). But that ratio is at least
+\(R^2s/(\mathcal E n^3)\gtrsim T^2/(\mathcal E n^{10})\), from the
+same dyadic inventory \(Nr\le n^3\) and
+\(R\gtrsim T/(\mathcal E n^4)\). This is a contradiction for every
+fixed excess exponent \(\delta>0\) when the losses are chosen small.
+No assertion that the old parallel identity handles all four
+coefficients is required.
+
+## 4. Transfer and independent scope check
 
 The four generic pencil classification uses only the cubic leading
 term and independence of elliptic directions, so it applies to
@@ -144,8 +215,7 @@ the sums of the two \(g\)-values per direction are constant and paid
 by the actual binary sum bound; the lower degree term cannot cancel
 an otherwise solitary order-three pole. In the coincident-line
 branch the resulting affine row is a constraint in the **raw** root
-coordinates, for which the four-pencil note's §1 already proves the
-general-cubic bound.
+coordinates, for which the general-cubic bound is the repaired argument of §3 above.
 
 Keep two different projections in the remaining branch. A generic
 degree-preserving birational space-curve projection is only used to
