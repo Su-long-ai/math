@@ -108,7 +108,31 @@ def links(S, data):
           len(mixed), complete_mixed)
 
 
+def marks(X):
+    S = [x**3 for x in X]
+    R = Counter(x+y for x,y in product(S,repeat=2))
+    ps = [1, 2, 3, 5]
+    box = Counter()
+    for y in {a+b for a,b in product(R,repeat=2)}:
+        for i, x in enumerate(S):
+            for j, xx in enumerate(S):
+                cols = [(k,R[y-x-c]*R[y-xx-c]) for k,c in enumerate(S)
+                        if R[y-x-c] and R[y-xx-c]]
+                for (k,u),(l,v) in product(cols,repeat=2):
+                    for p in ps:
+                        if (X[i]-X[j])%p:
+                            continue
+                        for q in ps:
+                            if (X[k]-X[l])%q == 0:
+                                box[p,q] += p*q*u*v
+    assert box[1,1] > 0
+    for p,q in product(ps,repeat=2):
+        assert box[p,q] >= max(box[p,1],box[1,q]) >= box[1,1]
+    print('PASS mark inequality including diagonals', len(box), box[1,1])
+
+
 if __name__ == "__main__":
+    marks([1,2,3,4,6,8,9])
     for S in ([j**3 for j in range(1,12)], [2*j**3+3*j*j-7*j+5 for j in range(3,13)]):
         links(S, counts(S))
     for n in (16, 24, 40):

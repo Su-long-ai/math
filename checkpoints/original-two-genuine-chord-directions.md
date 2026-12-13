@@ -206,6 +206,51 @@ requiring both properness and distinct unsigned axes. On \([1,40]\)
 there are 111,488 after those exclusions out of 142,064,824 original
 octets. These controls do not test a supposed super-fifth input.
 The powers in (2) are a lower supply, not the needed upper bound.
+
+## 6. Two independent true prime marks on the witness roots
+
+The following further argument from the analytic check gives
+simultaneous divisibility even on the **raw integer roots**
+witnessing the two score chords. Set \(D_0=Tg^{-2/3}\). For
+independent typical primes \(p\asymp P,\ q\asymp Q\) with
+\[
+ (P+Q)nT_6+PQn^4 \le n^{-\eta}D_0\qquad(\eta>0),
+\]
+there are at least \(D_0/(L P Q)\) proper different-axis octets as
+in §1 for which the raw root difference witnessing \(h\) is
+divisible by \(p\) and that witnessing \(k\) by \(q\).
+For \(T=n^{5+\delta+o(1)}\) and fixed \(\epsilon>0\) one may, for
+example, use both scales up to \(n^{1/6+5\delta/6-\epsilon}\). The
+marks can instead be on the two score chords. This is not a claim
+for two equal primes or for one preassigned prime of size \(n\).
+
+Use the complete link family \(G_y(a,c)=R(y-a-c)\) at all centres.
+Every rectangle in §1 lifts to such a link: choose \(a_1-a_2=h\)
+and \(c_1-c_2=k\), then \(y=z_{11}+a_1+c_1\). Hence this unmarked
+sum is at least \(D_0/L\). In its unrestricted rectangle sum insert
+the weight
+\[
+ p\,1_{a_1\equiv_* a_2\ (p)}\ q\,1_{c_1\equiv_* c_2\ (q)},
+\]
+where \(\equiv_*\) compares the actual raw preimages. This cannot
+decrease the sum: for fixed columns the row sum changes from
+\((\sum_a v_a)^2\) to \(p\sum_{i\bmod p}(\sum_{a\mapsto i}v_a)^2\)
+with \(v_a=G_y(a,c_1)G_y(a,c_2)\); apply Cauchy and then the same
+reasoning to columns, keeping nonnegative row weights.
+
+For equal row labels but unequal columns, average over \(q\).
+The nonzero integer difference has at most \(L\) prime factors, so
+the mean weighted cost is at most \(LP n T_6\), by §3. Similarly
+equal columns but unequal rows cost \(LQ n T_6\). Both equal cost
+\(LPQn^4\), since \(\sum_{y,a,c}G_y(a,c)^4\le L n^4\).
+On distinct rows and columns any improper output or repeated
+unsigned axis costs only a further \(L\) on average by independent
+divisor bounds on the two **nonzero** differences, using the
+multiplicity and costs in §§2 and 5. Markov thus removes all the
+bad weighted terms for a typical pair of primes. Divide by the
+weights and by the at-most-\(L\) lift multiplicity to conclude.
+The same proof applies to score residues.
+
 For a next test, examine the **same** original rectangles in which
 both integer differences between adjacent binary scores are actual
 nonzero one-root score differences. Estimate their count using
