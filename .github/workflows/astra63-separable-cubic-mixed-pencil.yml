@@ -1,0 +1,16 @@
+name: Astra separable cubic and mixed pencil exact checks
+on:
+  push:
+    branches: [research/astra63-analytic-upper]
+    paths:
+      - '.github/workflows/astra63-separable-cubic-mixed-pencil.yml'
+      - 'experiments/astra63_separable_quadratic_receiver.py'
+      - 'notes/support-astra63-separable-cubic-mixed-pencil.md'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/astra63_separable_quadratic_receiver.py
