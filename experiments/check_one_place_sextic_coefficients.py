@@ -256,12 +256,84 @@ def nonpure_curve(modulus=None):
         print("projected p-section degrees",[(k,fp(RR.as_expr().subs(p,k)).degree(a)) for k in range(5)],flush=True)
 
 
+def full_curve_factors():
+    p,q,a,b,xi,kr,kx,eq,K=scaled_nonpure_data()
+    integer=lambda f: s.Poly(f,q,p,a,domain=s.QQ).clear_denoms()[1].as_expr()
+    F=integer(eq)
+    V=integer(kx**3-xi*kr**3)
+    res=s.Poly(s.resultant(F,V,q),p,a,domain=s.QQ)
+    fac=res.factor_list()[1]
+    print("FULL unpruned projection factors",[(z.degree_list(),z.total_degree(),e) for z,e in fac],flush=True)
+    for z,e in fac:
+        if z.total_degree()<12:
+            print("FULL small factor",z.as_expr(),e,flush=True)
+    print("F leading q coefficient",s.factor(s.Poly(F,q).LC()),flush=True)
+    return fac
+
+
+def pure_boundary_point():
+    p,q,a,b,xi,kr,kx,eq,K=scaled_nonpure_data()
+    qs=s.solve(kr,q)[0]
+    guard=a*b*(1-12*p)
+    pp=[]
+    for f in (eq,kx):
+        num=s.fraction(s.factor(f.subs(q,qs)))[0]
+        pp.append(s.prod(g for g,j in s.factor_list(num)[1] if not s.gcd(g,guard).has(p,a)))
+    seq=s.subresultants(*pp,a)
+    poly=s.Poly(seq[-1],p,domain=s.QQ)
+    high=[g for g,j in poly.factor_list()[1] if g.degree()==20]
+    assert len(high)==1
+    mod=high[0].monic()
+    def norm(x):
+        return s.Poly(x,p,domain=s.QQ).rem(mod)
+    def mul(x,y):
+        return (x*y).rem(mod)
+    def ev(f, coords):
+        num,den=s.fraction(s.factor(f))
+        def part(P):
+            h=norm(0)
+            for exps,c in s.Poly(P,p,a,q,domain=s.QQ).terms():
+                v=norm(c*p**exps[0])
+                for z,e in zip(coords,exps[1:]):
+                    for i in range(e):
+                        v=mul(v,z)
+                h+=v
+            return h.rem(mod)
+        return mul(part(num),part(den).invert(mod))
+    tail=None
+    for polynomial in seq[::-1]:
+        w=s.Poly(polynomial,a)
+        reduced={k[0]:norm(c) for k,c in w.terms()}
+        reduced={k:c for k,c in reduced.items() if not c.is_zero}
+        if reduced:
+            tail=reduced
+            break
+    print("PURE DEGRE20 boundary specialized last subresultant degrees",sorted(tail),flush=True)
+    assert sorted(tail)==[0,1]
+    aa=mul(-tail[0],tail[1].invert(mod))
+    qq=ev(qs,(aa,norm(0)))
+    vals={name:ev(expr,(aa,qq)) for name,expr in (
+        ("kr",kr),("kx",kx),("eq",eq),("xi",xi),("K",K),("guard",guard),
+        ("cubic",(12*p-1)**3-72*a*(12*p-1)-1296*a**2),
+    )}
+    print("PURE DEGREE20 boundary zero tests",{k:v.is_zero for k,v in vals.items()},flush=True)
+    assert all(vals[k].is_zero for k in ("kr","kx","eq"))
+    assert all(not vals[k].is_zero for k in ("xi","K","guard","cubic"))
+    print("Certified actual irreducible degree20 pure boundary point with xi,K* nonzero.",flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mod", type=int, default=None)
-    ap.add_argument("--branch", choices=["zero", "unit", "all", "general", "reduced", "reduced-general", "scaled", "scaled-specials", "nonpure-curve"], default="all")
+    ap.add_argument("--branch", choices=["zero", "unit", "all", "general", "reduced", "reduced-general", "scaled", "scaled-specials", "nonpure-curve", "full-curve", "pure-boundary"], default="all")
     ap.add_argument("--method", choices=["f5b", "buchberger"], default="f5b")
     args = ap.parse_args()
+    if args.branch == "full-curve":
+        full_curve_factors()
+        return
+    if args.branch == "pure-boundary":
+        pure_boundary_point()
+        return
     if args.branch == "nonpure-curve":
         nonpure_curve(args.mod)
         return
