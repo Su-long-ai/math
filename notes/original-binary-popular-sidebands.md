@@ -504,3 +504,193 @@ both physical power-mean lower bounds, the common-deep rectangle,
 signed residue Parseval, and the raw-squared PSD comparison on
 literal cubic examples.
 It does not verify typical-prime asymptotics.
+
+
+## 6. A common sheared retuning excludes an edge-rich affine column-time law
+
+This conditional result compares two actual readings of the **same**
+bright graph. Unlike a separate positivity argument on the two charts,
+it supplies one positive double spectrum on their common real phases.
+The hypothesis is an affine law on an edge-rich part of a column list,
+not an assertion that this law follows from small additive defects.
+
+Continue the near-sixth setup \(M=n^{2+o(1)}\) with polynomial height,
+the fixed integer \(\Lambda\asymp M^3\), and \(H\asymp n\). A fixed-fold
+true score set is a set of values in \(jS-jS\) for fixed \(j\).
+For all the finitely many folds below, assume the usual bounds
+\(Ln^2\) globally and \(LnU\) for their actual symmetric short
+hosts of width \(O(\Lambda U/H)\), \(U\ge1\). As before, \(L=n^{o(1)}\)
+can increase. Take independent typical coprime \(D_1,D_2=n^{1+o(1)}\)
+and a separate prime \(q=n^{\beta+o(1)}\), \(\beta>0\) fixed.
+In the typicality choices \(D_1\) is first, then \(D_2\), then \(q\);
+the additional prechosen tests for \(D_2\) are specified below.
+Fixed prime powers of a prescribed exponent are also permissible
+for \(D_1,D_2\) using the corresponding divisor average.
+
+Suppose a fixed root indicator \(v\) and an actual graph of
+\(\ge qD_2/L\) pairs \((b,\gamma)\) have
+\[
+ \theta_{b,\gamma}=w+b/q+\gamma/D_2+
+       (A(b)+B(\gamma))/D_1+(T(b)+U(\gamma))/\Lambda,\qquad
+             |F_v(\theta_{b,\gamma})|\ge n/L.                 \tag{10}
+\]
+Here the finite labels \(A,B\) are represented in \([0,D_1)\);
+\(T,U\) are integers of magnitude \(O(H)\). These are literal
+real phases; a fixed native phase at a previously anchored
+coordinate belongs to \(w\). A chart with this shape is obtainable
+by the two-way box in the
+[common-flat construction](https://github.com/Su-long-ai/math/blob/bf27a685/checkpoints/original-common-flat-bright-rectangles.md),
+with output \(b,\gamma\) and complementary phase
+\((\beta_1/D_1,\tau/\Lambda)\). This does not assert the following
+extra hypothesis: suppose that on columns carrying \(\ge qD_2/L\)
+of the actual edges,
+\[
+                         U(\gamma)=s B(\gamma)+c_0             \tag{11}
+\]
+for one slope \(s\) and intercept \(c_0\). Then (10) is impossible.
+The same proof works with an error as small as the required
+subpower bright-amplitude tolerance in (11), if \(s\) is from
+a subpower prechosen list of bounded-height rational slopes.
+
+For fixed \(b\) and first finite output
+\(c=(A(b)+B(\gamma))\bmod D_1\), at most \(L\) actual bright
+\((\gamma,T(b)+U(\gamma))\) are possible. Indeed fourth-power
+Fejér in \(D_2\)-by-real time at the fixed other phases costs
+at most \(LD_2Hn^2\le Ln^4\), by the true short zero-fibre
+cap modulo \(D_2\). This assertion allows us to keep the same
+dense graph after transposing the two finite column readings.
+In particular, in (11) there are at least \(n/L\) distinct
+integer \(B(\gamma)\) on active columns. The integer \(U\)
+values and their range \(O(H)\) imply that \(s\) is rational with
+numerator and denominator at most \(L\) in magnitude: the
+denominator divides all differences of the \(B\)'s, and the
+span of these \(B\)'s is at least \(n/L\).
+Enlarge \(L\) to make the list of all such candidates subpower.
+
+Choose one fixed active column \(\gamma_0\) and one fixed
+first output \(c\) so that \(\ge q/L\) rows have both an
+actual bright edge at \(\gamma_0\) and an actual bright edge
+at \(c\). These need not be the same edge. Indeed if \(m_b\)
+is the active \(\gamma\)-degree then the active \(c\)-degree
+is at least \(m_b/L\); sum their products over \(b\) and average
+over the two anchors. Select an actual \(\gamma_b\) on the
+second edge. Fix one of the boundedly many carries in
+\(B(\gamma_b)=c-A(b)+jD_1\) by pigeonhole. The two genuine
+angles on these rows have the exact shared remainder
+\[
+ \xi_b=b/q+(T(b)-sA(b))/\Lambda,\quad
+ \theta_{1,b}=\xi_b+A(b)(1/D_1+s/\Lambda)+w_1,\quad
+ \theta_{2,b}=\xi_b+\gamma_b/D_2+w_2,                          \tag{12}
+\]
+where \(w_1,w_2\) do not depend on \(b\).
+To treat the tolerant version of (11), replace the two angles
+by the right sides in (12). The change in \(F_v\) is at most
+\(O_f(n)\) times the time error, so the same subpower bright
+lower survives if the tolerance was small enough beforehand.
+
+Let \(\rho\) be the probability on true four-slot differences
+whose Fourier transform is \(|F_v|^4/|X_v|^4\). This is a
+nonnegative measure because \(v\) is an indicator, and its
+transform is nonnegative at every real phase. The ordinary
+binary divisor bound, allowing the one possible exceptional
+flat score at cost \(O(n^2)\), gives \(\|\rho\|_\infty\le L/n^2\).
+Write \(m\ge q/L\) for the retained row count. The average
+of \(\widehat\rho(\theta_{1,b})\widehat\rho(\theta_{2,b})\)
+on these rows is at least \(1/L\). Expand with independent
+\(d,e\sim\rho\). Bin \((1/D_1+s/\Lambda)d\bmod1\) into intervals
+of width at most \(1/(D_1L^C)\), and bin \(e\bmod D_2\) exactly.
+Since \(A(b)<D_1\), replacing the first bin phase by its
+center costs \(O(L^{-C})\) uniformly. Choose \(C\) large enough.
+Within each pair of bins \((r,u)\) the two discarded row
+phases now form one unit scalar \(\lambda_b(r,u)\); the factor
+\(e(w_1d+w_2e)\) is independent of \(b\) and has modulus one.
+
+Cauchy first removes this latter factor and yields
+\[
+ \mathbb E_{r,u}\mathbb E_{d,e\mid r,u}
+       \left|m^{-1}\sum_b\lambda_b(r,u)e(\xi_b(d+e))\right|^2
+                                                        \ge1/L.
+\]
+In the expanded Gram, Cauchy on \((r,u,b,b')\) then removes
+the bin-dependent unit scalars. If \(\rho_{1,r},\rho_{2,u}\)
+are the two normalized conditional laws, the resulting lower is
+\[
+ \mathbb E_{r,u,b,b'}
+ \left|\widehat{\rho_{1,r}}(\xi_b-\xi_{b'})
+       \widehat{\rho_{2,u}}(\xi_b-\xi_{b'})\right|^2\ge1/L.
+\]
+The two bin labels are independent, so writing
+\(\mu_i\) for the bin-probability-weighted mixture of each
+conditional law convolved with its reflection, this gives
+\[
+     \mathbb E_{b,b'}\widehat{\mu_1*\mu_2}(\xi_b-\xi_{b'})
+                                                               \ge1/L. \tag{13}
+\]
+This is one joint lower at the **same** pure frequencies.
+It does not infer an intersection from two separate positive
+Gram averages. There are no adaptive phases remaining in
+either factor.
+
+Both \(\mu_i\) have atoms at most \(L/n\). For any bins of
+positive mass \(p_j\) and any \(k\), the contribution of
+bin \(j\) is
+\(p_j^{-1}\sum_{d,d-k\in j}\rho(d)\rho(d-k)\le\|\rho\|_\infty\).
+There are at most \(Ln\) bins in each case, so even very
+small bin masses need not be discarded. The second measure
+is supported on \(D_2\mathbb Z\). The first has support in the
+**prechosen** true shear strip
+\[
+ K_s=\{k\in W:\ \|(1/D_1+s/\Lambda) k\|
+                               \le 2/(D_1L^C)\},              \tag{14}
+\]
+where \(W\) is a symmetric fixed-fold enlargement, chosen
+independently of \(D_2\) and the chart. In a physical interval
+of width \(\Lambda/H\) the real term \(D_1sk/\Lambda\)
+varies by at most \(L\). Formula (14) thus permits only \(L\)
+residues of \(k\bmod D_1\) there; the true short zero-fibre
+bound gives \(L\) actual \(k\)'s per interval. The same proof
+works on bounded folds of \(K_s\), changing \(W\) and the strip
+width by fixed factors. In particular they have size at most
+\(Ln\). If \(|K_s|<n/L\) the atom bound and mass one already
+contradict (13).
+
+Before choosing \(D_2\), test simultaneously the subpower
+list of all such \(K_s\) of size at least \(n/L\).
+The plain physical divisor average gives
+\(|K_s\bmod D_2|\ge n/L\) for typical \(D_2\)
+on this list (enlarge its own allowed subpower losses).
+Add representatives of these classes to a single fibre in
+\(K_s+K_s\); the just-proved bound shows that every
+\(D_2\)-fibre has \(L\) elements. Thus
+\(\mu_1(D_2a+j\text{ for any }a)\le L/n\) for each residue \(j\).
+Together with the second support and its atom bound this
+gives \(\|\mu_1*\mu_2\|_\infty\le L/n^2\).
+
+Finally take \(q\) typical for the fixed symmetric short
+difference host of the bounded true support containing
+\(\mu_1*\mu_2\). On a full \(q\)-by-real chart the
+squared Fourier budget of this convolution is at most
+\[
+                      L\max(1,q/n).                          \tag{15}
+\]
+To verify it, use \(q\)-orthogonality and the absolute Gram
+bound for positive Fejér in the real numerator. Each physical
+interval of width \(O(\Lambda/H)\) in a fixed \(q\)-class
+contains at most \(L\max(1,n/q)\) true scores, by the short
+projection and translate bound. The support has total mass
+one and atom size \(L/n^2\), giving (15). Clearing the
+denominator of \(s\) and enlarging the real numerator range
+by a subpower leaves this budget unchanged at subpower precision:
+the Fejér short width can only become smaller, and the
+extra number of tested real modes is subpower.
+On the other hand (13) gives \(\ge q^2/L\) off-diagonal
+pairs (apart from \(O(q)\)) with transform at least \(1/L\).
+They include \(\ge q/L\) different actual \(q\)-differences,
+hence distinct grid points in (15). Since \(q\) is a power
+of \(n\), this is a contradiction.
+
+The hypothesis (11) is an actual edge-weighted line
+condition. It is not an automatic consequence of a small
+additive defect, a dimension bound, high ordinary energy,
+or separate short-fibre bounds on the two charts. Arbitrary
+digital column maps remain outside this argument.
