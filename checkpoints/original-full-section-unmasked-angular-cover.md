@@ -84,3 +84,22 @@ For each k its pointwise exponent has one more true signed additive defect than 
            F(θ1−α+ξ/D) overline(F(θ2−α+ξ/D)),
 
 with the same ξ in both factors. For each center α₀, averaging this over α=α₀+λ/q makes the left side E_k Σ_b w_{k,b}(θ1)overline(w_{k,b}(θ2)). In particular as a kernel in any finite list of θ, it dominates F(θ1)overline(F(θ2))/K in positive semidefinite order. The assertion follows by testing an arbitrary linear combination in θ and applying Cauchy to the b-sum for every k. This retains each actual θ1−θ2, but it is not a pointwise positive lower bound at that pair: positive semidefinite domination does not compare off-diagonal entries. Cross-term signs and sufficient charge on any specified real d remain unproved.
+
+## 6. Actual fixed-fold simultaneous returns; a near-unit long-fold threshold
+
+Use the same g, without assuming that a folded score is an original root. For any actual ordered r-tuple \mathbf x put y(\mathbf x)=Σ_j f(x_j). The true residual y−g(y mod D) is in a signed sum of r original residuals and r−1 additive defects, by telescoping. Therefore §§1 and 5 apply to the tuple ledger, for each fixed r, with a fixed enlarged true palette. In particular (for one auxiliary prime q_r separating that palette) any complex-valued tuple weighting produces a trigonometric polynomial P and obeys the uniform bound
+
+    |P(θ)|≤√(K_r) max_{ξ mod D,λ mod q_r}|P(θ−α+ξ/D+λ/q_r)|,
+
+at every center α. This follows by summing the rootwise reconstruction established in §5, not by an unsigned Parseval claim on arbitrary tuple weights.
+
+For θ_j actual bright angles, put d_j=θ_j−θ_1 and use the product P(t)=∏_jF(t+d_j), weighting each actual tuple by e(Σ_j d_j f(x_j)). The translation on all factors is the same. Since |F|≤n, if every original amplitude is ≥n/L, each new amplitude is ≥n/(L^r √K_r). Thus, assuming D≈n² and the fixed palettes n^o, for every center and every fixed tuple of true original n^(1−o(1)) bright angles one can simultaneously move every angle into a possibly weaker n^(1−o(1)) bright set, without changing any difference d_i−d_j.
+
+In particular, for EVERY real d∈E−E, E={|F|≥n/L} and L=n^o, use the captured actual pair with separation d. The set of t with |F(t)F(t+d)|≥n²/(L²√K_2) covers the circle after Dq_2 shifts. Therefore
+
+    H(d)=∫_0^1 |F(t) F(t+d)|^4 dt
+       ≥ n^8 / (Dq_2 L^8 K_2²) = n^(6−o(1)).
+
+Integration in d gives ∫H=T4²; under T4≤n^(2+o(1)) it follows that |E−E|≤n^(−2+o(1)). Under the near-six hypothesis T8≥n^(6−o(1)), choose a subpower L so that this E carries a fixed proportion of the eighth moment (use T4 to pay the complement), hence |E|≥n^(−2−o(1)). For fixed r, the product conclusion also gives for each α at least one common comb displacement σ such that |E∩(E'−σ)|/|E|≥(Dq_r)^(−1/r) for the specified weaker E': apply the union bound to the r-tuples from E, covered by the product of one of the Dq_r matching sets. In this statement common displacement exists for every α; one must not equate it to a preassigned σ, or infer a lower bound for d outside the genuine difference set E−E.
+
+There is a separate useful quantitative threshold if genuine growing-fold data become available. Use the unweighted word polynomial P(θ)=F(θ)^r with center θ=0 in the positive-coefficient argument, and let K_eff=n^(2r)/(Σ_b c_b²) be the actual effective defect size of that tuple ledger in (1). The weighted auxiliary-prime argument chooses q≈K_eff times polylog, and shows every center can be moved to an actual amplitude ≥n (2K_eff)^(-1/(2r)). Suppose D≤n^(2+o(1)), K_eff≤n^κ for a fixed κ<1 and r=C log n, C large depending on κ and the fixed near-unit threshold. Then this amplitude is ≥(1−u)n. The available near-unit n^(5+o(1)) bound makes the measure of that bright set at most n^(−3+o(1)), whereas Dq translates could not cover the whole circle. This forbids such a long-fold section under the stated bounds. Fixed-fold n^o palettes alone do not pay the required r≈log n or imply K_eff≤n^κ there.
