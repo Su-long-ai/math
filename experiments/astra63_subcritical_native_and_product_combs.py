@@ -2,7 +2,8 @@
 from collections import Counter, defaultdict
 from cmath import exp
 from itertools import product
-from math import pi
+from random import Random
+from math import cos, gcd, pi
 
 
 def e(t):
@@ -158,6 +159,47 @@ def mixed_q_tilt_identity():
     return cases
 
 
+
+def mixed_carry_obstruction():
+    rng = Random(20261213)
+    total, pure = 0, 0
+    for p, Q in ((11, 1), (17, 2), (23, 3), (29, 15)):
+        D, W = p**4 * Q, p**3 // 100
+        f = lambda x: 2*x**3 + 3*x*x + x + 7
+        df = lambda x: 6*x*x + 6*x + 1
+        stock = [(x, f(x) % D) for x in range(1, p**3 + 1) if gcd(df(x), p*Q) == 1]
+        best = (0, 0, {})
+        for _ in range(96):
+            u, a = rng.randrange(1, D), rng.randrange(D)
+            if gcd(u, D) != 1:
+                continue
+            keep = {}
+            for x, s in stock:
+                if (u*s-a) % D < W:
+                    keep.setdefault(s % (p*p), (x, s))
+            if len(keep) > len(best[2]):
+                best = u, a, keep
+        u, a, keep = best
+        assert len(keep) >= 3, (p, Q, len(keep))
+        assert len({x % (p*p) for x, _ in keep.values()}) == len(keep)
+        assert gcd(u, D) == 1 and all((u*s-a) % D < W for _, s in keep.values())
+        labels = set()
+        for j in range(p*Q + 1):
+            actual = (j*u) % D
+            s0 = actual * pow(Q, -1, p**4) % p**4
+            b0 = actual * pow(p**4, -1, Q) % Q if Q > 1 else 0
+            assert (Q*s0 + p**4*b0) % D == actual
+            if j < p*Q:
+                labels.add((s0 % p, b0))
+            value = sum(e((actual*s) % D / D) for _, s in keep.values())
+            assert abs(value) > 0.99 * len(keep)
+        assert len(labels) == p*Q
+        total += len(keep)
+        pure += p*Q
+    return total, pure
+
+
+print("Critical mixed arc: genuine roots and complete labels:", mixed_carry_obstruction())
 print("Actual mixed-Q tilted slope identities:", mixed_q_tilt_identity())
 print("Genuine marked octets at real d and mixed single-slot eta:", genuine_mixed_single_slot())
 print("Exact product-comb bottom cells:", direct_product_comb())
