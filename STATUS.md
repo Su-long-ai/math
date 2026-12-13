@@ -1,5 +1,9 @@
 # STATUS
 
+## Proved / true score with moving power classes (OPEN scalar target)
+
+[Fourth-scale collision theorem](checkpoints/original-rational-shift-power-labels.md): arbitrary \(U\)-bank, \(J\)-list capture \(\le L n^2\sqrt{D_0 U J T}\) on the genuine paired stock, by two visible rational orders or a surviving quadratic and uniform ideal divisors. Profile separation is crucial. This is not a universal early-menu supply. Finite signed, mixed and critical-dilation checks on [789cbf4d](https://github.com/Su-long-ai/math/actions/runs/49140266734/job/151163316107) passed, including \(n=14,T=1,000,514\); §1 and the profile/list proof were independently reviewed.
+
 ## Proved transfer / arbitrary four-slot quadrics and the next surface range (OPEN)
 
 [Integrated proof and scope](checkpoints/original-quadric-anchor-colours.md). Projective ternary restrictions give small palettes of coefficients on one common actual \(R\)-dyad. Mixed minors and translated products recover a missing anchor; the remaining rank-one off-diagonal case exposes \((x,x^2,x^3)\) on each true incidence and four distinct colours are decoded up to divisors. The bounded-divisor, double-cover and plane-head arguments reduce general cuts above \(\delta=1/9\) at critical height to these quadrics or paid strata. [GitHub Actions 49137089063](https://github.com/Su-long-ai/math/actions/runs/49137089063/job/151153247188) passed two \(n=14\) true ledgers (\(T=1,000,514\) and \(740,026\)), 57,120 ordered four-edge checks including 2,464 zero first differences, signed section and quartic checks, and the exponent ledger. These are finite diagnostics, not a proof of the algebraic geometry. The unconditional scalar \(n^5 M^\epsilon\) estimate remains open.
