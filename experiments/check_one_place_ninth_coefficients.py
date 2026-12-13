@@ -120,8 +120,23 @@ def rational_ratio(beta):
         print("p resultant factors",[(str(h) if h.degree()<=2 else ("degree",h.degree()),e)
                                     for h,e in ipp.factor()[1]],flush=True)
     if gg.is_constant():
-        ra,rb=A.resultant(B,"v"),A.resultant(B,"p")
-        print("A=B exceptional resultants",ra,rb,flush=True)
+        ra=A.resultant(B,"v")
+        aa=fmpz_poly([int(ra.to_dict().get((0,k),0)) for k in range(ra.total_degree()+1)])
+        print("A=B exceptional p factors",[(str(h) if h.degree()<=2 else ("degree",h.degree()),e)
+                                           for h,e in aa.factor()[1]],flush=True)
+        for coefficient in eq[1]:
+            raw=A.resultant(coefficient,"v")
+            if raw:
+                ap=fmpz_poly([int(raw.to_dict().get((0,k),0)) for k in range(raw.total_degree()+1)])
+                aa=aa.gcd(ap)
+        print("A=B with all coefficients of next equation vanishing, p guard",aa,flush=True)
+    def to_sym(f):
+        return sum(S.Integer(int(k))*v**m[0]*p**m[1] for m,k in f.terms())
+    for root in (S.Rational(beta,14), S.Rational(beta,2)):
+        xx=[S.Poly(to_sym(f0).subs(p,root),v,domain=S.QQ) for f0 in (f,g)]
+        dx=xx[0].gcd(xx[1])
+        print("candidate p",root,"v factors",S.factor(dx.as_expr()),
+              "ground roots",S.polys.polytools.ground_roots(dx.as_expr(),v),flush=True)
     lists=[as_intpoly(f.subs(q,0),(b1,p),ctx) for f in polys]
     sideguard=lists[3]*lists[4]*vv*(2*pp+beta)
     clean=[strip(f,sideguard) for f in lists[:3] if f]
@@ -130,8 +145,15 @@ def rational_ratio(beta):
         common=common.gcd(c)
     print("q=0,b1!=0 common polynomial",common,flush=True)
     if len(clean)>1 and common.is_constant():
-        print("q=0 first pair resultant degree",
-              clean[0].resultant(clean[1],"v").total_degree(),flush=True)
+        sr=clean[0].resultant(clean[1],"v")
+        print("q=0 first pair resultant factors",S.factor(to_sym(sr)),flush=True)
+        if sr:
+            for rt in S.polys.polytools.ground_roots(to_sym(sr),p):
+                xfs=[S.Poly(to_sym(f0).subs(p,rt),v,domain=S.QQ) for f0 in clean]
+                gx=xfs[0]
+                for h in xfs[1:]:
+                    gx=gx.gcd(h)
+                print("q=0 p",rt,"b1 gcd",S.factor(gx.as_expr()),flush=True)
 
 
 def unmixed_r8(modulus=None):
