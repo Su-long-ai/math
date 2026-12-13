@@ -17,6 +17,9 @@ assert {
     tuple(sorted(word)) for word in product(pairs, repeat=3)
     if sum(3*a+e for a,e in word) == 12
 } == {((0,0),(2,0),(2,0)), ((1,1),(1,1),(1,1))}
+for bi, bk, bl in product(range(3), repeat=3):
+    if bi+bk+bl == 3 and bi == 1 and bk <= 1 and bl in (0, 2):
+        assert (bi,bk,bl) == (1,0,2)
 for coeffs in product(range(4), repeat=4):
     valid = all(sum(a == b for a,b in (
         (coeffs[j], coeffs[k]) for j in range(4) for k in range(j+1,4)

@@ -87,9 +87,9 @@ bound in \(X_i,X_j,t\): distinct powers of \(x_i\) cannot identically
 cancel. The term \(\Pi^2 L_1\), restricted to \(t=0\), now forces
 \(L_1=0\) at that flex. Two clean heads furnish at least five of
 the flexes, spanning \(S=0\), hence \(L_1=cS\).
-The remaining class-nine \((1,1,1,1)\) cases with some \(c_i\ne0\)
-are **not** paid here. The all-zero case and \((1,1,1,3)\) are
-handled in §1a.
+The remaining class-nine \((1,1,1,1)\) case with four nonzero
+\(c_i\)'s is **not** paid here. The all-zero case and \((1,1,1,3)\)
+are handled in §1a and one through three nonzero coefficients in §1b.
 
 For the mixed class-ten order \((2,2,2,4)\) the top section is
 \(\Pi^2 X_4^2\) after scaling. At an order-two head, a stationary
@@ -212,6 +212,112 @@ factor times a cubic section equals a nonzero constant times
 \(D_j^2=X_i^4 X_\ell^4\) on \(E_j\). At the rational flex on
 \(E_j\) where \(X_k=0\), \(S=0\) but \(X_i X_\ell\ne0\).
 This is a contradiction and pays the all-zero class-nine case.
+
+
+## 1b. Nonzero stationary coefficients: only four active remain
+
+For all four order-one heads call \(i\) active if \(c_i\ne0\).
+If there are at least two, the top is \(P_9=\Pi S(S R_3+\lambda\Pi)\)
+by §1, with \(R_3=\sum c_i S_i\). A different active quartic
+gives a simple pole at a nonreal flex for every raw head other than
+itself, so every \(B_i\) is unramified over infinity.
+At an active head the stationary norm scalar has degree one.
+The normalized quartics both grow to degree four after the usual
+\(Y=x_i\widetilde Y\) substitution; the scaled norm factors
+have degree five. Their \(X_i\)-orders sum to two and their difference
+is divisible by \(X_i^{\deg\Delta_i/2}\) with \(\deg\Delta_i/2\ge2\).
+Each has order one. After removing \(X_i\), both degree-four
+leading factors restrict to \(D_i=S_i S\) on \(E_i\).
+If \(j\) is inactive, \(X_j\mid R_3\). At either nonreal flex
+of \(E_i\cap E_j\), \(R_3/X_j\) is nonzero (its coefficient is
+\(c_i X_k X_\ell\)) and \(S\ne0\). Thus \(P_9/X_i\) has
+exactly the double divisor \(E_j\) locally there. The two factors
+each have a simple zero on \(E_i\) at this point, so each contains
+\(E_j\) once globally. The first subleading norm term on \(E_j\)
+would give \(X_i P_8|_{E_j}=0\), as the top vanishes there and
+the original ambient deformation has no linear term. This
+contradicts the nonzero stationary normal at \(j\). Thus exactly
+two or three active heads are excluded.
+
+Suppose exactly one active at \(i\), coefficient \(c\).
+The order-five singularity test in §1 at its three rational
+flexes says \(L_1|E_i\) is proportional to \(S|E_i\), since the
+three flexes span that line. Hence
+\[
+ P_9 = X_i S_i^2\, Q,\qquad
+ Q=cS^2+\lambda X_i S+\eta X_i^2 .
+\]
+Use the genuine smaller norm factor (degree four) at any nonactive
+head \(j\ne i\), exactly as in §1a. For \(\eta\ne0\) the two
+planes in the factorization of \(Q\) miss the rational flex for
+both other nonactive heads \(k,\ell\). Taking either coordinate
+divisor \(E_k,E_\ell\) in that smaller factor is impossible:
+its rational boundary multiplicity would be one or two; one
+is a simple rational intersection and impossible by parity, and
+two gives the order-five forced singularity contrary to the
+top local order four. The nonreal contributions are even by
+conjugation, whether or not the planes visit them.
+Then the total boundary from \(E_i\) and the two planes is at
+most nine, insufficient. Thus \(\eta=0\).
+
+First let \(\lambda\ne0\). The section \(L_2=cS+\lambda X_i\)
+is geometrically integral on the Fermat surface. For a reducible
+plane section there must be a Fermat line; writing the line as
+two coordinate pairings with cube-root ratios shows that
+\(1+\lambda/c\) would be a cube root of unity. It is rational
+and different from one, impossible. At the rational flex of
+\(j\) with either of the other nonactive heads \(k,\ell\), it
+does not vanish. Local top there is a unit times
+\(u^2v^2(u+v)\), so the constraints of §1a apply unchanged:
+coordinate multiplicity and \(S\)-line multiplicity can only be
+\((0,0),(1,1),(2,0)\).
+The smaller factor uses zero or all three of the \(S\)-lines,
+since the other parts of the leading divisor are hyperplane
+sections. With all three lines it and the larger factor both
+contain \(E_k,E_\ell\), contrary to the nonzero \(P_8\) there.
+With no line, if \(L_2\) is absent the only option is \(X_k^2X_\ell^2\).
+That option is impossible by comparing \(P_8\) at \(P_{ji}\):
+it is nonzero from the smaller factor at \(j\) and zero from
+\(P_8|E_i\) proportional to \(D_i^2\). If \(L_2\) is present,
+the smaller factor must be \(X_i X_k^2 L_2\) or \(X_i X_\ell^2 L_2\),
+simply by degree and the even exponents at \(k,\ell\).
+Each of the three nonactive heads then misses exactly one
+other nonactive partner; the omission is reciprocal by comparing
+\(P_8\) at their rational flex, where \(L_2\ne0\). This is
+impossible on three vertices.
+
+Finally \(\lambda=0\), the case \(P_9=c X_i S_i^2 S^2\).
+At \(j\ne i\) a nonactive other coordinate exponent of one
+in the small factor is impossible: both leading factors
+would vanish on that head and pay by \(P_8\). Let \(a_i\le1\)
+and \(a_k,a_\ell\in\{0,2\}\) be the coordinate multiplicities,
+and let \(b_i,b_k,b_\ell\in\{0,1,2\}\) count the three
+\(S\)-lines (indexed by the rational flex on \(E_j\)) with
+multiplicity. Their sum is \(0,3\) or \(6\) by degree.
+If zero, the only possible factor is again the one missing
+the active head. If six, degree forces one of \(a_k,a_\ell=2\).
+There its boundary order is four, so the rational flex
+must again be singular in both true quartics: if smooth,
+its raw pole order is three, the other two flexes contribute
+evenly, and outside the triple the pole degree is four.
+At a singular fibre point with boundary order four its
+quadratic and cubic homogeneous local parts are divisible
+by \(t\). Therefore the degree-six part of the product times
+the fixed \(t\) is divisible by \(t^3\) after \(X_j=x_jt\).
+The original local top \(u^2v^2(u+v)^2\) contains \(u^2v^4\)
+and contradicts this as before.
+If the line multiplicities sum to three, degree forces
+\(a_i=1\), one other \(a_k=2\), and \(a_\ell=0\) after relabeling.
+Here \(b_i=1\): zero is odd and two gives boundary order three,
+hence a singular rational flex as before. Its degree-five
+term would be divisible by \(t^3\) though the local top
+\(u^2v(u+v)^2\) contains \(u^2v^3\).
+Also \(b_k\le1\) by the order-four test, and \(b_\ell=0\) or two
+by parity. Thus \(b_k=0,b_\ell=2\). Dividing the degree-four
+small factor by \(X_iX_k^2\) leaves an actual linear section
+with a doubled \(S\)-line, impossible. This pays the single
+active case. Only four active heads remain at class nine.
+
 
 ## 2. Stationary simple-top class ten and the exact norm dependence
 
@@ -576,8 +682,7 @@ stationary class-ten all-square-scalar exclusion and no other
 unpaid class.
 
 **Still open at this threshold:** moving class-ten boundaries,
-stationary nonsquare scalars, the class-nine residual with nonzero
-coefficients stated in §1, lower classes with twelfth heads, and unconditional supply of
+stationary nonsquare scalars, the class-nine four-active residual, lower classes with twelfth heads, and unconditional supply of
 any cut. The [regression](../experiments/original_d9_d10_stationary_twelfth.py) only checks the algebra of the finite
 reduction, not these missing cases and not the proof of lifting
 or specialization.
