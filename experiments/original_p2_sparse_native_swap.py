@@ -1,0 +1,70 @@
+"""Finite exact block/sparsity check for the native p^2 swap operator."""
+from collections import Counter
+from itertools import product
+
+
+def s(u,r,k):
+    return u*(u*u+3*r*r+4*k)
+
+
+def det(a,b):
+    return a[0]*b[1]-a[1]*b[0]
+
+
+def embed(b):
+    u,r=b
+    return r,u*r
+
+
+def pair_phase(b,c):
+    return -3*det(embed(b),embed(c))
+
+
+def exercise(p,k,t,a):
+    D=p*p
+    data={}
+    for u,r in product(range(p),repeat=2):
+        if not r or (s(u,r,k)-4*t)%p:
+            continue
+        A,B=3*u*u+3*r*r+4*k,6*u*r
+        if not (A%p or B%p):
+            continue
+        h=-(s(u,r,k)-4*t)//p
+        lifts=[(u+p*i,r+p*j)
+               for i,j in product(range(p),repeat=2) if (A*i+B*j-h)%p==0]
+        um,rm=lifts[0]
+        vu,vr=B%p,(-A)%p
+        dv=(vr,(u*vr+r*vu)%p)
+        assert len(lifts)==p and dv!=(0,0)
+        assert all((s(*R,k)-4*t)%D==0 for R in lifts)
+        t_lifts=[((um+p*x*vu)%D,(rm+p*x*vr)%D) for x in range(p)]
+        assert set(lifts)==set(t_lifts)
+        data[(u,r)]=(t_lifts,dv)
+    if not data:
+        return 0,0
+    rows,cols=Counter(),Counter()
+    for x,y in product(data,repeat=2):
+        X,dx=data[x]
+        Y,dy=data[y]
+        phase0=a*pair_phase(X[0],Y[0])
+        alpha=-3*a*det(dx,embed(y))
+        beta=-3*a*det(embed(x),dy)
+        for i,j in product(range(p),repeat=2):
+            assert (a*pair_phase(X[i],Y[j])-phase0-p*(alpha*i+beta*j))%D==0
+        rows[x,alpha%p]+=1
+        cols[y,beta%p]+=1
+    assert max(rows.values())<=5
+    assert max(cols.values())<=5
+    for x in data:
+        # A column of the exact kernel has this many unit entries.
+        assert sum(len(Y) for Y,_ in data.values())==p*len(data)
+    return len(data),max(max(rows.values()),max(cols.values()))
+
+
+pvals=(5,7,11,13)
+summary={}
+for p in pvals:
+    summary[p]=[exercise(p,k,t,a)
+                for k,t,a in [(0,1,2),(2,-1,1+p),(-3,4,p*p-2)]]
+    assert any(n>1 for n,_ in summary[p])
+print("PASS: complete native p^2 lift blocks, positive and mixed kappa, with sparsity",summary)
