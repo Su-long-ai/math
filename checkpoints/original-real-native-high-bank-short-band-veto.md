@@ -91,3 +91,28 @@ On the interval of \(j\)'s of length \(\asymp Z\), the \(k\)-th derivative of \(
 \(\lambda^{1/(k(k-1))}\), \(Z^{-1/(k(k-1))}\), and \(Z^{-2/(k(k-1))}\lambda^{-2/(k^2(k-1))}\), and even at \(\lambda=Z^{-2-o(1)}\) the last one saves a fixed power for \(k\ge3\). Erdős–Turán therefore gives a discrepancy bound \(O(Z^{-c})\) for every translated arc, including the center shift \(t_r W/P\). This calculation is on consecutive **integers** \(j\), so requires no prime exponential sum theorem.
 
 Integrating the dyadic upper envelope of (3) gives an average \(\ll 1/K+Z^{-c}\) on each progression. Sum over \(r\); by positivity pass to the prime dyad at only a logarithmic loss. No prime number theorem within any residue class is used. Average over the genuinely nonnegative \(\nu\), retaining the \(n\) diagonal, and use the exact same Gram majorization and subpower dyadic Markov as in §§1–2. Uniformity here means a uniform bound for **each table** (and a consequent exceptional set for that table), not one exceptional set valid for independently chosen entries at every prime. This removes a class of polynomial CRT slopes, not a general adaptive high-graph obstruction.
+
+
+## 4. Conditional short-band veto without the near-sixth low-fold model
+
+Let \(A\subset[-M,M]\) be arbitrary, \(M\le n^C\), and suppose the genuine bank under consideration has amplitudes \(V\) with \(V^4\ge n^{3+\delta}\), for a fixed \(\delta>0\). This includes the usual dominant-amplitude necessity at an eighth-moment excess, but does not itself supply a dense bank. Choose a fixed \(0<\beta<\min(\delta,1/2)\), take typical \(p\asymp n^\beta\), let \(P=p^r\) for a fixed integer \(r\) with \(1-\delta<r\beta<2-\beta\), and take typical primes \(Q\asymp n^2/p\). Then a band of \(P\) consecutive reduced numerators modulo \(P Q\) cannot contain \(P/n^{o(1)}\) genuine bank frequencies \(p\eta\) with one common real anchor \(\theta\). A fixed band stride of polynomial height is allowed as before. The proof is conditional on this band, with **no** near-sixth shape or score-support kernel invoked.
+
+Partition the real raw roots into predetermined dyadic shells \(|x|\asymp R\). Triangle and pigeonhole retain one shell \(A_R\) of size \(m\), and a subpower fraction of the high bank on which the genuine shell sum is at least \(V/L\). The shell may be selected after the primes: all the bounds below hold simultaneously for the \(O_C(\log n)\) preassigned shells. Necessarily \(R\gg m\ge V/L\), by the integer raw interval and the amplitude bound. By averaging divisors of each nonzero raw difference, independently of any spectral claim, on a typical \(p\) the true same-\(p\) chord measure \(\nu_R\) has mass at most \(Lm^2/p\). Here \(m\gg p\) throughout the relevant shells. Raw class Cauchy as in §1 now gives for the selected bank a genuine lower Gram \(V^4/(L p m^2)\).
+
+For the upper Fejér average there can be nonself small physical chords; do not remove these by an absolute root trim. For each nonzero true \(W=(f(x)-f(y))/p\) in the shell, the divisor argument in §2 applies up to the point where the offset interval can contain \(U=\operatorname{round}(dW/P)\) itself. The remaining geometric tail contributes at most
+\[
+                   O\!\left(\min(1,(P Q_0/(K |dW|))^2)\right).
+\]
+Indeed before this threshold the \(Q\)-dividend is nonzero; if the threshold is already exceeded at the first dyadic rung, the stated bound is simply one. In this true shell the number of nonself chords with \(|W|\le B\) is \(\ll_f m B/R^2\): the score-difference quadratic forces \(|x-y|/p\ll_f B/R^2\), and for each first raw root the second is at a nonzero integer step in this true \(p\)-class. Summing the positive tail over these actual chords in dyadic windows, with \(K=P\), costs \(L m Q_0/R^2\).
+
+The resulting upper Gram along the whole band, on a typical \(Q\), is
+\[
+                        L\left(m+\frac{m^2}{pP}+\frac{mQ_0}{R^2}\right).
+\]
+Here \(1/Q_0\) is absorbed by \(1/P\). The three terms divided by the lower \(V^4/(Lpm^2)\) are respectively at most
+\[
+          L n^{\beta-\delta},\qquad
+          L n^{1-\delta-r\beta},\qquad
+          L n^{-\delta}.
+\]
+For the last ratio use \(Q_0\asymp n^2/p\), \(R\gg m\) and \(m\le n\). All terms save a power, so the subpower positive Gram majorization for the dense band is impossible. This version separates a true arbitrary-excess observable from the unproved step of forcing its dense short-band geometry; it does not imply a global moment saving in the absence of that step.
