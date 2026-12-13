@@ -9,9 +9,9 @@ gives \(v_i=1\) for all heads and leading section \(\Pi=\prod X_i\).
 Use critical height \(M\le n^{2+o(1)}\) and fixed
 \(\delta>1/12\) as in the
 [actual ninth-fibre transfer](original-connected-ninth-fibre-cubic-colours.md).
-This note pays an independent binary projection (§5) and the dense
-proportional system (§§6–8). It does not assume or prove a source of
-such cuts.
+This note pays the fully multi-affine stratum: independent binary
+projections (§5) and dense or sparse proportional systems (§§6–9).
+It does not assume or prove a source of such cuts.
 
 ## 1. True projective coefficient lines
 
@@ -515,8 +515,214 @@ In particular no positivity of shifted reciprocal roots
 across the four slots was invoked. This pays the repeated
 pencil and completes the dense proportional subcase.
 
-**Scope.** Sparse proportional systems, non-multi-affine
-lower coefficients, and other class-four footprints are
-not settled here. This theoretical checkpoint changes no
-code, uses no finite calibration, and does not supply a
-cut or close the unrestricted eighth moment.
+## 9. Sparse proportional quartic systems
+
+Keep centered raw variables
+\(P=\prod X_i+\sum B_{ij}X_iX_j+\sum b_iX_i+c\)
+and suppose all disjoint augmented cross blocks have rank at
+most one. If any two nonzero mixed edges are disjoint, all
+three matching products are equal nonzero, forcing all six
+edges present, already treated. Otherwise the nonzero
+undirected edge graph is a star, a triangle, or empty.
+Any coordinate with no incident edge has zero \(b\) if
+there is a nonzero mixed edge: compare its row with one
+having a nonzero coefficient into the shared pair. In a
+star with at least two nonzero edges, the same comparison
+with another surviving leaf forces every leaf \(b\) to
+vanish (choose a nonzero center-to-leaf edge not ending in
+that head).
+
+### Stars
+
+Choose a center \(i\) such that only its linear coefficient
+may be nonzero. This covers all stars of size at least two,
+and an isolated single edge if at least one endpoint's
+linear coefficient is zero (use the other as center).
+At head \(i\), its normalized cubic in the other variables is
+\[
+ \prod_{j\ne i}X_j+\sum_{j\ne i}B_{ij}X_j+b_i+c/X_i .
+\]
+Its quadratic coefficients give the three true leaf shifts
+as static labels; after centering the same is true of the
+linear coefficients \(B_{ij}\). Take another head \(\ell\)
+leaving a nonzero \(B_{ij}\) with \(j\ne\ell\). Its
+normalized coefficient line, keeping the true center, has
+expression
+\[
+ X_iX_jX_k+B_{i\ell}X_i+
+       (B_{ij}X_iX_j+B_{ik}X_iX_k+b_iX_i+c)/X_\ell .
+\]
+The \(X_jX_k\) coefficient with \(x_i\) left raw gives the
+center shift \(U_i\) unchanged. After centering it, on the
+known line the point where the \(X_iX_j\) coefficient is zero
+is the formal \(1/X_\ell=0\) point. Calibrate the line
+direction by the fixed nonzero \(B_{ij}\) to recover \(b_i,c\).
+A single ordinary plus a projective palette is bounded by
+the same \(LJ_2^2\) cost, so the fixed bilinear-grid cut
+estimate pays every star of this type.
+
+### A triangle with one isolated vertex
+
+Let \(i\) be isolated, with \(b_i=0\). The proportional
+augmented minors on the other three vertices give nonzero
+loadings so that, after scaling their centered variables
+to \(Z_j,Z_k,Z_\ell\) and dividing by the top scale,
+\[
+                 P=X_i e_3(Z)+A e_2(Z)+B e_1(Z)+C,\qquad A\ne0 .
+\]
+At head \(i\) the normalized line has quadratic direction
+whose raw entries give the relative three loadings, just
+as in §6. At one triangle head \(j\) its normalized
+coefficient of the raw variable \(x_i\) is \(Z_kZ_\ell\)
+after conversion to these loading coordinates. It gives
+the other two triangle shifts, which calibrate the point on
+the first head's affine-chart line with formal \(1/X_i=0\),
+using any one of the fixed shifts and the nonzero quadratic
+drift there. Thus all three triangle shifts and the ratios
+\(\beta=B/A,\gamma=C/A\) follow. In the remaining two loaded
+variables, the second line has coefficient entries on
+\((Z_kZ_\ell,Z_k+Z_\ell,1)\), with \(x_i\) still raw,
+\[
+             (U_i+A w,\ A+B w,\ B+C w),\qquad w=1/Z_j .
+\]
+The constants \(A-\beta U_i\) and \(\beta A-\gamma U_i\)
+are read on this line. If \(\gamma\ne\beta^2\) they uniquely
+give \(A,U_i\), and the quartic is recovered from two line
+types as before.
+
+If \(\gamma=\beta^2\) and \(\beta\ne0\), use the true identity
+\[
+ P=(X_i-A/\beta)\prod_{u\ne i}Z_u
+                  +(A/\beta)\prod_{u\ne i}(Z_u+\beta).
+\]
+The first factor \(X_i-A/\beta=x_i-(A-\beta U_i)/\beta\)
+has a genuine root that is fixed for that level's profile.
+At a triangle head the two product terms in the remaining
+slots have independent affine forms in every variable,
+including the isolated slot whose second form is constant
+and thus has root at projective infinity. Their bilinear
+slice determinants and rank-one root evaluations give the
+fixed roots and coherent orientations exactly as in §7.
+Two **ordinary** palettes give all the fixed roots; the
+variable ratio of the two summands is harmless. Choose
+as the left pair two triangle slots (both factors in each
+are genuinely linear) and apply §8's quotient energy.
+The third triangle slot and the isolated slot are the
+right pair and need only the upper bound \(T\) on their
+score energy, which holds also for a linear instead of a
+fractional multiplicative reading on the isolated slot.
+Zeros of linear factors are paid separately as before.
+
+If \(\beta=0\) and \(\gamma=\beta^2\), the polynomial
+is \(e_3(Z)(X_i+A\sum 1/Z_u)\). Removing a triangle head
+gives a normalized cubic whose raw \(x_i\) coefficient is
+the product of the two remaining affine factors. Their
+zero shifts, and the centered linear coefficient ratios
+\(A/u_k,A/u_\ell\) after normalizing the cubic top in raw
+coordinates, give an ordinary static read of these two
+shifted reciprocal coefficients. Two ordinary palettes
+give the fixed profile. Now the exact row is raw \(x_i\)
+plus those three weighted reciprocals equal to an arbitrary
+per-level constant. Apply §8 with \(i\) as the raw affine
+head and the other three as the reciprocal triple. The
+chart is the simpler polynomial \(t=\tau_H-x_i\),
+\(K=H-g(x_i)\), and the same aggregate crossing applies.
+
+### A single edge with both endpoint linear coefficients nonzero
+
+Here
+\[
+ P=X_iX_jX_kX_\ell+B X_iX_j+b_iX_i+b_jX_j+c,\qquad b_i b_j\ne0 .
+\]
+If \(c\ne0\), put \(s_i=c/b_j,\ s_j=c/b_i\) and
+\(\tau=b_i/s_i-B=b_j/s_j-B\). Then
+\[
+ P=X_i X_j(X_kX_\ell-\tau)+(B+\tau)(X_i+s_j)(X_j+s_i).
+\]
+The second scalar is \(b_i b_j/c\ne0\) and may vary
+arbitrarily per \(H\). A head outside the edge, say \(k\),
+has a ternary sum of two products with independent linear
+factors in \(X_i,X_j\) and in \(X_\ell\) (where the second
+term is constant). Read the two physical roots in each
+endpoint slot by the bilinear determinants. Orient them
+by evaluating there: \(X_i=0\) leaves a term independent
+of \(X_\ell\), whereas \(X_i+s_j=0\) leaves a term with
+nonconstant linear factor in \(X_\ell\). This determines
+\(U_i,U_j,s_i,s_j\) with one ordinary palette. At head
+\(i\) the three quadratic coefficients give the surviving
+raw shifts without guesses and, after centering, the
+constant coefficient minus \(s_i\) times the \(X_j\)
+linear coefficient is \(b_i-s_i B=s_i\tau\). The
+ordinary list rule with that palette therefore gives at
+most \(LJ^3\) fixed profiles: if a genuine drifting
+coordinate is needed, the \(X_j\) linear coefficient
+\((B+b_j/X_i)\) is rational in the head with one pole.
+Its true graph, after inversion, is
+\(K=H-g(\text{constant}+b_j/(t-B))\); distinct labels
+and true pair codegrees are checked exactly as in §8.
+Thus the same simple-curve list bound holds for this read.
+
+The owner equation is a product-multiplicative constraint
+with left pair \(X_kX_\ell-\tau\) and right pair the two
+fixed fractional factors. For each fixed nonzero left
+reading the actual nonzero product \(X_kX_\ell\) is fixed,
+so the divisor bound and the rational multiplicative
+energy apply. Drop zero factors as before. The right
+joint energy is at most \(T\). Hence the \(\ll L nT^{3/4}\)
+mixed bound per profile also pays \(LJ^3\) profiles.
+
+If \(c=0\), the shifts and \(b_i,b_j\) are directly static
+on the two normalized endpoint cubics (read their quadratic
+coefficients and then their centered constants). The
+owner equation reads
+\[
+                   X_kX_\ell+b_i/X_j+b_j/X_i=-B_H .
+\]
+At head \(i\) the true ternary read uses a fixed profile
+\(t=X_kX_\ell+b_i/X_j\). It has at most \(L\) true triples
+for each \(t\) after discarding zero shifted roots.
+In fact clear the fixed denominators so the products lie
+in a fixed rational lattice. Any two admissible raw
+\(z,z'\) in the \(j\) slot (cleared \(X_j\)'s) then
+satisfy \(C(1/z-1/z')\in\mathbb Z\) for a fixed nonzero
+integer \(C\) of polynomial height. With \(z=d a,z'=d b\)
+and coprime signed \(a,b\), this implies \(ab\mid C\).
+Keeping one \(z\) fixed, divisor choices for \(a,b\) fix
+\(d,z'\). For each such \(z'\) the remaining nonzero
+product has \(L\) ordered pairs. Thus the joint ternary
+score/read energy is at most \(Ln^3\) trivially, and the
+same profile-aggregated reciprocal chart crossing in
+§8 at head \(i\) applies. No additive-energy property of
+the product set was assumed.
+
+### No edge
+
+All four centered shifts are fixed from the static
+quadratic coefficients on two ordinary head reads.
+If at least two \(b_i\) are nonzero, pick those heads.
+On either known projective coefficient line, in the
+centered chart there is a unique point where all
+linear coefficients vanish, the formal \(1/X_i=0\)
+point; its constant is \(b_i\). The two nonzero
+\(b_i\)'s calibrate the two line directions, revealing
+every coefficient and \(c\). The \(LJ_2^2\) palette
+payment applies as before.
+
+With exactly one active \(b_i\), the equation is
+\(\prod X_j/(X_i+\mu)=\tau_H\), where \(\mu=c/b_i\).
+At any other head the normalized centered constant to
+\(X_i\)-linear ratio gives this fixed \(\mu\), together
+with its three static surviving shifts. A second ordinary
+palette gives the fourth shift. Choose the left pair
+outside \(i\); its nonzero true product has divisor
+multiplicity, so the mixed score/multiplication estimate
+pays this quotient with at most \(LJ^2\) profiles.
+If no \(b_i\) is active, this is the ordinary four-factor
+product with arbitrary right side and the same argument
+is simpler.
+
+**Scope.** The note now pays all fully multi-affine quartic
+cuts with four geometrically connected ninth heads. Non-multi-affine
+lower coefficients, other class-four footprints, and supply
+remain separate. These are theoretical proofs with no new
+finite computation.
