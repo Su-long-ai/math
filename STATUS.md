@@ -1,5 +1,9 @@
 # STATUS
 
+## Proved large-excess transfer / three dimensions on the old marked ledger (OPEN)
+
+[Three physical slots and three secant parameters](checkpoints/original-three-slot-marked-boundary-and-jacobian.md). Labeled true completion curves pay the per-total partition boundary, a three-dimensional partition with the true mark divisor codegree then pays tests depending on \(p,t,H\) at unweighted square multiplicity. For \(\delta>1/2\), this yields full smooth triple density at a smaller auxiliary prime and a three-reading list bound, respecting all true lifts. [GitHub Actions 49130904764](https://github.com/Su-long-ai/math/actions/runs/49130904764/job/151133510396): both sign tests passed; exact Jacobian 7,675,056; \(n=14,\ T=1,000,514,\ p=11,\ q=7\) had 193418 true marks, 2136 regular witness hits, including 128 repeat lifts, observed maximum two distinct field targets per source and triple. This finite check is not an asymptotic estimate. The scalar cut remains open.
+
 ## Proved necessary structure / true-total-by-old-mark rectangles (OPEN)
 
 [Exact positive shared-mark matrices](checkpoints/original-shared-mark-rich-folios.md). Retaining the last **true** nonzero difference bounds the same-residue square by \(L(n^4+n^6/p^3)\). Weighted common gates before dyadic selection give complete rich rectangles, same displacement and opposite affine or fixed-curve receivers across distinct genuine totals. The improved \(\delta/2+1/6\) list exponent is at \(p\asymp n^{2/3}\), not \(p\asymp n\). [GitHub Actions 49130152625](https://github.com/Su-long-ai/math/actions/runs/49130152625/job/151131111149): on \(n=14,\ f=X^3,\ T=1,000,514,\ d=1/503,\ q=7\), the finite two-by-two owner tables (sample thresholds, before geometric gates) counted 119735, 45467, 19272 unordered rectangles at \(p=5,11,17\), with exact count and phased mass recomputed by columns. These checks do not prove a probe supply or scalar upper.

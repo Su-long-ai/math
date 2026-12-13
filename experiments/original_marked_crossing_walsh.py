@@ -163,3 +163,119 @@ tensor(5)
 tensor(7)
 true((1,2,3,5,7,8,10,13,14),2,-5,4,11,7)
 true(tuple(range(1,15)),1,0,0,11,5)
+
+
+
+def hypersurface_audit():
+    # The completion and mark are not generic planar incidences.
+    X=range(1,15)
+    cube=lambda x:x**3
+    primes=(5,7,11,13,17)
+    dif=Counter(cube(x)-cube(y) for x,y in product(X,repeat=2) if x!=y)
+    for signs in ((1,1,1,1),(1,-1,1,-1)):
+        H=defaultdict(list)
+        codes=Counter()
+        for x,y,z,w in product(X,repeat=4):
+            lev=sum(a*cube(t) for a,t in zip(signs,(x,y,z,w)))
+            H[lev].append((x,y,z,w))
+        assert sum(len(l)**2 for l in H.values())==1000514
+        total=0
+        mark_examples=0
+        for lev,roots in H.items():
+            # Physical projections inject; color into injective integer marks.
+            assert len({P[:3] for P in roots})==len(roots)
+            grouped=defaultdict(list)
+            colors=defaultdict(dict)
+            for x,y,z,w in roots:
+                if len({x,y,z,w})<4:
+                    continue
+                mark=signs[0]*cube(x)+signs[1]*cube(y)
+                grouped[mark].append((x,y,z))
+                colors[len(grouped[mark])][x,y,z]=mark
+            for l in colors.values():
+                assert len(set(l.values()))==len(l)
+                for P,Q in combinations(l,2):
+                    divs=[p for p in primes if (l[P]-l[Q])%p==0]
+                    assert l[P]!=l[Q] and (l[P]-l[Q])%prod(divs)==0
+                    mark_examples+=len(divs)
+            # Per (H,x) mark all true completions, stronger than restricting to a curve.
+            byx=defaultdict(list)
+            for x,y,z,w in roots:
+                if len({x,y,z,w})==4:
+                    byx[x].append((y,z,w))
+            for x,L in byx.items():
+                for (y,z,w),(r,s,t) in combinations(L,2):
+                    gap=signs[1]*(cube(y)-cube(r))+signs[2]*(cube(z)-cube(s))
+                    assert gap==signs[3]*(cube(t)-cube(w))
+                    if gap:
+                        codes[x,y,z,r,s,gap]+=1
+                        total+=1
+        assert all(k<=dif[gap] for (*_,gap),k in codes.items())
+        print('PASS three-coordinate label proof audits',signs,total,
+              len(codes),max(codes.values()),mark_examples)
+
+
+def jacobian_audit():
+    from itertools import permutations
+    perms=list(permutations(range(4)))
+    def det(rows):
+        return sum((-1)**sum(p[i]>p[j] for i,j in combinations(range(4),2))
+                   *prod(rows[j][p[j]] for j in range(4)) for p in perms)
+    cube=lambda x:x**3
+    def calculate(X,Y,kap3=0):
+        # Kappa = 3 * kap3; exact derivative and the line restrictions.
+        s=lambda P:sum(map(cube,P))+3*kap3*sum(P)
+        H=s(X)
+        assert H==s(Y)
+        pairs=[]
+        rows=[]
+        for x in (X,(X[1],X[0],X[2],X[3]),(X[0],X[1],X[3],X[2])):
+            a=sum((u*u+kap3)*v+2*kap3*u for u,v in zip(x,Y))-H
+            c=sum((v*v+kap3)*u+2*kap3*v for u,v in zip(x,Y))-H
+            rows.append(tuple(a*(2*u*v+2*kap3)-c*(u*u+kap3) for u,v in zip(x,Y)))
+            pairs.append((a,c))
+        rows.append(tuple(v*v+kap3 for v in Y))
+        return pairs,rows
+    X=(1,2,3,4)
+    Y=(2,3,4,1)
+    pairs,rows=calculate(X,Y)
+    assert pairs==[(-34,-26),(-37,-31),(-13,-11)]
+    assert rows==[(-110,-304,-582,144),(-172,-191,-609,200),
+                  (-41,-112,-240,21),(4,9,16,1)]
+    assert det(rows)%5==1
+    print('PASS Jacobian det',det(rows))
+    for kap3 in (-2,0,3,7):
+        a,j=calculate(X,Y,kap3)
+        for h in (-1,2,7):
+            Z=lambda V:sum(t**3+3*kap3*t for t in V)
+            for x,(u,v) in zip((X,(2,1,3,4),(1,2,4,3)),a):
+                assert Z(tuple((1-h)*s+h*t for s,t in zip(x,Y)))-Z(X)==3*h*(1-h)*((1-h)*u+h*v)
+    # Same true H, same old mark, actual residue lifts (no distinct-lift assumption).
+    p,q=11,7
+    levels=defaultdict(list)
+    for P in product(range(1,15),repeat=4):
+        levels[sum(map(cube,P)),(cube(P[0])+cube(P[1]))%p].append(P)
+    tested=good=dup=0
+    maxfiber=0
+    for L in levels.values():
+        for X in L:
+            seen=defaultdict(set)
+            for Y in L:
+                tested+=1
+                pairs,rows=calculate(X,Y)
+                if any((a*c*(a-c))%q==0 for a,c in pairs) or det(rows)%q==0:
+                    continue
+                sig=tuple(a*pow(a-c,-1,q)%q for a,c in pairs)
+                res=tuple(y%q for y in Y)
+                assert sum(map(cube,X))==sum(map(cube,Y))
+                dup+=int(res in seen[sig])
+                seen[sig].add(res)
+                maxfiber=max(maxfiber,len(seen[sig]))
+                good+=1
+    assert good>0 and 0<maxfiber<=24
+    print('PASS literal fifth-scale third readings n,p,q,old,regular,repeat,maxfiber',
+          14,p,q,tested,good,dup,maxfiber)
+
+
+hypersurface_audit()
+jacobian_audit()
