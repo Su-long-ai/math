@@ -322,12 +322,34 @@ def pure_boundary_point():
     print("Certified actual irreducible degree20 pure boundary point with xi,K* nonzero.",flush=True)
 
 
+def cubic_component():
+    p,q,a,b,xi,kr,kx,eq,K=scaled_nonpure_data()
+    v=s.Symbol("v")
+    sub={p:v*v/12,a:(v*v-1)*(v-1)/36}
+    FF=s.Poly(s.factor(eq.subs(sub)),q,domain=s.QQ.frac_field(v))
+    VV=s.Poly(s.factor((kx**3-xi*kr**3).subs(sub)),q,domain=s.QQ.frac_field(v))
+    H=FF.gcd(VV).monic()
+    print("CUBIC component q gcd",s.factor(H.as_expr()),flush=True)
+    if H.degree()==1:
+        Q=s.factor(-H.nth(0))
+        vls={name:s.factor(f.subs(sub).subs(q,Q)) for name,f in (("xi",xi),("kr",kr),("kx",kx),("K",K))}
+        for name,val in vls.items():
+            print("CUBIC component",name,val,flush=True)
+        if all(vls.values()):
+            Z=s.factor(vls["K"]**2/vls["kr"]**3)
+            aa,bb=s.fraction(Z)
+            print("CUBIC component rational K²/κ³ degree",max(s.degree(aa,v),s.degree(bb,v)),Z,flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mod", type=int, default=None)
-    ap.add_argument("--branch", choices=["zero", "unit", "all", "general", "reduced", "reduced-general", "scaled", "scaled-specials", "nonpure-curve", "full-curve", "pure-boundary"], default="all")
+    ap.add_argument("--branch", choices=["zero", "unit", "all", "general", "reduced", "reduced-general", "scaled", "scaled-specials", "nonpure-curve", "full-curve", "pure-boundary", "cubic-component"], default="all")
     ap.add_argument("--method", choices=["f5b", "buchberger"], default="f5b")
     args = ap.parse_args()
+    if args.branch == "cubic-component":
+        cubic_component()
+        return
     if args.branch == "full-curve":
         full_curve_factors()
         return
