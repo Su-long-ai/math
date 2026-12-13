@@ -9,9 +9,9 @@ gives \(v_i=1\) for all heads and leading section \(\Pi=\prod X_i\).
 Use critical height \(M\le n^{2+o(1)}\) and fixed
 \(\delta>1/12\) as in the
 [actual ninth-fibre transfer](original-connected-ninth-fibre-cubic-colours.md).
-This note pays the subcase where two head line types can be
-recovered by the independent binary projections of §5.
-It does not assume or prove a source of such cuts.
+This note pays an independent binary projection (§5) and the dense
+proportional system (§§6–8). It does not assume or prove a source of
+such cuts.
 
 ## 1. True projective coefficient lines
 
@@ -278,8 +278,245 @@ polynomials is \(LRn^2J_2^2\). Relative to \(T\), it is at most
 This is the required payment for the stated independent
 projection subcase.
 
-**Scope.** A proportional system of all six binary projections,
-non-multi-affine lower coefficients, and other class-four
-footprints are not settled here. This theoretical checkpoint
-changes no code, uses no finite calibration, and does not
-supply a cut or close the unrestricted eighth moment.
+## 6. The dense proportional quartic system
+
+Write the centered quartic, using its four raw cubic coefficients
+as shifts, as
+\[
+                   P=\prod_i X_i+\sum_{i<j}B_{ij}X_iX_j
+                              +\sum_i b_iX_i+c .
+\]
+For each pair \(i,\ell\) the two other slots \(j,k\) give the
+augmented cross block with rows \((B_{ij},B_{ik},b_i)\) and
+\((B_{\ell j},B_{\ell k},b_\ell)\). If any has rank two, §5
+applies, since the other binary polynomial \(A\) has a
+nonzero quadratic leading coefficient while these two are
+affine in the centered coordinates. Here assume all have
+rank at most one and **all six \(B_{ij}\ne0\)**.
+The usual equal-cross-products calculation gives nonzero
+rational loadings \(u_i\), a nonzero \(\eta\), and a \(\rho\)
+with \(B_{ij}=\eta u_i u_j,\ b_i=\rho u_i\). For example all
+three disjoint products \(B_{12}B_{34},B_{13}B_{24},
+B_{14}B_{23}\) agree. Setting one \(u_i=1\) then solves the
+others and \(\eta\) by ratios of three nonzero incident entries;
+the augmented-column minors make \(b_i/u_i\) constant.
+
+The physical projective line at one head, in the affine
+coefficient chart with its surviving triple coefficient one,
+has quadratic direction proportional to the three products
+\(u_j u_k\) for the three other raw slots; all are nonzero.
+Consequently two line types give the common loading ratios.
+Choose a common normalization and write \(V_j=u_jx_j\).
+The quadratic coordinates in the loaded line have the form
+\(s_j+A w\) (indexed by the omitted surviving slot \(j\)),
+where \(s_j\) are the four loaded translations, \(A\ne0\) is
+the normalized quadratic multiplier and \(w\) is a head
+parameter. Thus the static coordinate differences of the two
+overlapping lines give all shift differences \(s_j-s_k\).
+After translating the \(V_j\) by these known differences, call
+them \(W_j\); the complete polynomial is symmetric:
+\[
+                e_4(W)+q_3e_3(W)+q_2e_2(W)+q_1e_1(W)+q_0.
+\]
+In these coordinates the affine normalized head line, projecting
+onto the coefficients of \((e_2,e_1,1)\) in the three remaining
+slots, has formal affine intercept \((q_3,q_2,q_1)\) from the
+head at infinity and direction
+\((q_2-q_3^2,q_1-q_3q_2,q_0-q_3q_1)\).
+Its first direction is nonzero by \(A\ne0\). Write the line
+as \((z,\alpha z+\beta,\gamma z+\delta_0)\). The first
+direction ratio imposes
+\[
+       (\gamma-\beta-\alpha^2)q_3+\delta_0-\alpha\beta=0 .
+\]
+If the coefficient is nonzero this gives \(q_3\), then \(q_2,q_1\)
+by the intercept, and \(q_0\) by the third direction ratio.
+If it is zero and the constant is nonzero there is no
+such line. In the remaining case this is exactly
+\[
+ q_2=\alpha q_3+\beta,\quad
+ q_1=(\alpha^2+\beta)q_3+\alpha\beta,\quad
+ q_0=\alpha(\alpha^2+2\beta)q_3+(\alpha^2+\beta)\beta.
+\]
+The completed polynomial case is paid by the same two heavy
+line palettes and bilinear-grid argument as at the end of §5.
+In the remaining case, let \(r,s\) solve
+\(z^2-\alpha z-\beta=0\). If \(r\ne s\), the last displayed
+relations say that the polynomial is a linear combination
+of \(\prod_i(W_i+r)\) and \(\prod_i(W_i+s)\), with top
+coefficient one. If \(r=s\), it is
+\[
+              \prod_i(W_i+r)
+                  +(q_3-r)\sum_i\prod_{j\ne i}(W_j+r).
+\]
+These exceptional scalar-pencil cases use **ordinary** palettes,
+not the larger projective line palettes.
+
+## 7. Read two linear factors from an actual ternary cut
+
+In the distinct-root case an actual ternary section is
+a sum of two products of three affine linear forms; both
+coefficients are nonzero off at most two raw anchors per
+level, and the two forms in each raw slot are independent.
+The whole quartic cannot be a single product by irreducibility.
+For one of the three surviving raw variables, view this
+ternary form as a bilinear polynomial in the other two, with
+a \(2\)-by-\(2\) coefficient matrix depending on the given
+variable. Its determinant is a nonzero constant times the
+product of the two affine forms in that variable: it is the
+determinant of a sum of the two rank-one terms. The two measured
+roots are thus the true fixed roots, independent of the actual
+anchor. The labels match across surviving slots by evaluating
+at a root in one slot: its rank-one specialization gives
+the two factors from the other summand. Fix an ordering using
+a shared surviving slot. Two ordinary constant palettes
+therefore recover all four oriented pairs of raw roots, in
+degree at most two and of polynomial height over \(\mathbb Q\);
+no arbitrary algebraic input is needed. The height follows
+by the rational evaluation-minor argument and by solving
+these fixed-degree linear/quadratic coefficients.
+
+In the repeated case, off the analogous fixed exceptional
+anchors, write the normalized ternary form in each loaded
+root \(Z_j=W_j+r\) as
+\(Z_1Z_2Z_3+h(Z_1Z_2+Z_1Z_3+Z_2Z_3)\), with \(h\ne0\).
+Its same bilinear determinant is \(-h^2 Z_j^2\) up to the
+nonzero raw-scaling constants. Thus the doubled raw roots
+and then the ratios of the three inverse loadings (the
+quadratic coefficients in centered raw coordinates) are
+a static read. Two heads again give at most \(LJ^2\) fixed
+profile classes. The measured roots and loadings in this
+case are rational, since they are double roots and rational
+coefficient ratios. All exceptional anchors discarded in
+these reads cost \(Ln\) per true level.
+
+## 8. Pay the two scalar pencils
+
+In the distinct-root case the owner constraint is
+\(\prod_i \chi_i(x_i)=\tau_H\), with \(\tau_H\ne0\) arbitrary
+per true level and \(\chi_i(x)=(x-a_i)/(x-b_i)\) for the
+fixed oriented measured roots. Drop roots at zeros and poles
+at cost \(Ln\) per level. A fixed left pair quotient
+\(\chi_1(x_1)\chi_2(x_2)=v\ne1,0\) is a bilinear equation
+with nonzero mixed coefficient and determinant: the latter
+is \(v(a_1-b_1)(a_2-b_2)\) up to sign. Factor over the fixed
+quadratic field to get \(L\) pairs per genuine quotient.
+For completeness, clearing polynomial-height denominators
+gives an algebraic-integer product of polynomial height;
+its principal ideal has divisor-many prime ideal factors,
+and generators of any one ideal in polynomial height differ
+by units in an \(O(\log M)\) interval of the logarithmic
+embedding (uniform as the degree is at most two).
+The quotient \(v=1\) is a genuine nonzero affine row in
+these two roots and costs \(Ln\) owners per \(H\) by fixing
+the pair sum's partner with the true binary score cap.
+
+The rational multiplicative-character estimate used in
+[the three-linked-head proof](https://github.com/Su-long-ai/math/blob/9f942093/notes/support-astra63-dependent-ninth-fibre-cubic-tensors.md#6-an-isolated-top-ruler-and-three-linked-leaf-heads)
+extends uniformly to these quadratic numbers of polynomial
+height. To check it, split the multiplicative group into
+principal fractional ideals and units, choosing an abstract
+splitting of the free abelian ideal subgroup. For one ideal,
+the support coefficients of polynomial height differ by
+at most logarithmically many units, since the ratio has
+polynomial height; apply Cauchy to them at each unit character.
+Haar on all prime-ideal exponents pushes to Haar on its
+principal ideal subgroup. Separate prime ideals of norm
+\(\le(\log M)^{1/2}\), where at most \(M^{o(1)}\) exponent
+vectors occur. The total absolute exponent degree on the
+others is \(O(\log M/\log\log M)\); the same tensor circle
+Poisson \(L^4\) estimate gives \(M^{o(1)}\) loss.
+Consequently the left pair's true joint score-and-quotient
+energy is at most \(Ln^4\), even dropping the score, by
+its \(L^2\) norm from the pair divisor bound. The right
+pair's true joint energy is at most \(T\) by dropping the
+quotient. The mixed score/multiplication convolution and
+Cauchy in true \(H\), exactly as in
+[the two-isolated-head energy](original-isolated-cubic-ruler-heads.md#3-the-last-product-chart-exact-mixed-character-energy),
+give weighted cost \(LnT^{3/4}\) per profile, and \(LJ^2\)
+profiles still give a power saving.
+
+In the repeated case the owner constraint is a fixed-profile
+weighted reciprocal row
+\[
+              \sum_{i=1}^4 c_i/(x_i-\rho_i)=\tau_H,
+                      \qquad c_i\ne0 .
+\]
+It has joint ternary sixth moment at most \(Ln^3\), including
+arbitrary rational shifts of polynomial height. Here is the
+arithmetic check. By Hölder in the score and rational-additive
+characters reduce to one fixed weight and shift \(\rho\),
+with variables from the same signed raw set. Split that set
+by the sign of \(z=x-\rho\), also using Hölder or the triangle
+inequality in \(L^6\), and exclude zero. For a triple set
+\(s_1=\sum z_i,\ e_2=\sum_{i<j}z_i z_j,\ e_3=\prod z_i\).
+Its reciprocal sum is \(t=e_2/e_3\ne0\). Newton gives the
+true score identity
+\[
+        K=g(s_1+\rho)+2g(\rho)+3e_3-3(s_1+2\rho)e_2 .
+\]
+Clear the fixed denominators and scale the score with the
+cube of the same denominator, giving integral symmetric
+variables. Write \(t=a/b\) in lowest terms in these
+coordinates, so \(e_2=a d,\ e_3=b d\). The integer
+\(b-(s_1+2\rho)a\) divides the fixed numerator obtained by
+evaluating the cubic in \(s_1\) at \(s_0=b/a-2\rho\) and
+clearing \(a^3\). If that numerator is nonzero, true divisor
+choices fix \(s_1,d\) and the triple, at cost \(L\).
+Otherwise \(K=g(1/t-\rho)+2g(\rho)\) in original units.
+This is a nonzero bounded-degree polynomial restriction on
+the three raw roots after clearing their nonzero
+denominators: holding two generic variables fixed and
+sending the third to infinity makes \(K\) unbounded and
+the other side bounded. It has only \(O(n^2)\) grid triples.
+Each exceptional \((K,t)\) has at most \(Ln\) triples by
+the true binary cap on the same signed raw tail. This gives
+at most \(Ln^3\) energy from the exceptional tuples too.
+Nonzero rational weights merely push Haar on rational
+additive characters to itself; no order or sign of a
+weight is needed.
+
+For clarity the reciprocal-row incidence can use all profiles
+jointly and does not lose a pigeonhole factor cubed. At a
+fixed profile take one real chart per true \(H\):
+\[
+             (K,t)=(H-g(x),\,\tau_H-c_i/(x-\rho_i)).
+\]
+Distinct true levels give distinct curves, by comparing
+their pole \(\tau_H\) and constant \(H\) after rationally
+inverting the second coordinate. Two vertices at distinct
+\(K\)'s have \(L\) marked pair codegree by the actual nonzero
+binary difference cap, and no physical curve has two
+marked vertices at the same \(K\). Let \(P_0\le LJ^2\)
+be the number of profiles. Over their disjoint graphs use
+a common dyad for ternary multiplicity \(r\) and then
+vertex incident degree \(s\), retaining \(Nrs\ge T/(LR)\)
+over all profiles, with \(N=\sum_\Gamma N_\Gamma\).
+Each profile has \(N_\Gamma r^2\le Ln^3\) by the sixth
+moment, and \(Nr\le P_0 n^3\). The number of label curves
+summed over classes satisfies \(Q\le T/R^2\), because each
+true \(H\) has one profile. Marked planar crossing gives
+\[
+ Ns\le L\left(N+Q+
+                 (Nn^3/r^2)^{1/3}Q^{2/3}\right).
+\]
+The sum in the nonlinear term is obtained by Hölder from
+\(\sum_\Gamma N_\Gamma^{2/3}Q_\Gamma^{2/3}\).
+The linear terms are negligible: \(Q/(Ns)\le Lr/R\)
+with \(r\le Ln\) from the retained proper ternary score cap,
+and \(s\ge T/(LRP_0 n^3)\) is a power of \(n\) using
+\(J=1+n^{2/9-2\delta_T-w+o(1)}\).
+The nonlinear term contradicts
+\[
+       \frac{N^2 r^2 s^3}{n^3Q^2}
+           \ge\frac{T^2}{LP_0 n^{10}}\gg n^{6\delta-4/9}/L .
+\]
+In particular no positivity of shifted reciprocal roots
+across the four slots was invoked. This pays the repeated
+pencil and completes the dense proportional subcase.
+
+**Scope.** Sparse proportional systems, non-multi-affine
+lower coefficients, and other class-four footprints are
+not settled here. This theoretical checkpoint changes no
+code, uses no finite calibration, and does not supply a
+cut or close the unrestricted eighth moment.
