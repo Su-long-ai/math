@@ -1,0 +1,17 @@
+name: Joint smooth sideband symplectic receiver
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-joint-sideband-symplectic-receiver.md'
+      - 'experiments/original_joint_sideband_symplectic.py'
+      - '.github/workflows/original-joint-sideband-symplectic.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_joint_sideband_symplectic.py
