@@ -1,0 +1,17 @@
+name: Genuine mixed bright-graph additive-energy calibration
+on:
+  push:
+    paths:
+      - "checkpoints/original-joint-bright-frequency-graph.md"
+      - "experiments/original_joint_bright_frequency_graph.py"
+      - ".github/workflows/original-joint-bright-frequency-graph.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_joint_bright_frequency_graph.py
