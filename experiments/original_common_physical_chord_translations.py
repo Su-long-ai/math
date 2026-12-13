@@ -1,8 +1,9 @@
 """Finite integer checks of the simultaneous chord alphabet identities."""
 from collections import Counter, defaultdict
+from fractions import Fraction
 from functools import reduce
 from itertools import product
-from math import gcd
+from math import gcd, lcm
 from operator import mul
 from random import Random
 
@@ -318,6 +319,71 @@ def pure_growing_face_family():
     return len(checked),min(checked),max(checked)
 
 
+def frac_mod(x, M):
+    x = Fraction(x)
+    return x.numerator*pow(x.denominator,-1,M)%M
+
+
+def disjoint_lift_fifth_fixture():
+    checked=0
+    for p in (17,23,37,53,71,103):
+        for j in (4,5,6):
+            P=p**j
+            D=p*P
+            t=(0,3,10,6)
+            signs=(1,-1,1,-1)
+            xs=[1+p*z for z in t]
+            ys=[]
+            for x in xs:
+                y=1
+                for a in range(1,j+1):
+                    q=p**a
+                    diff=x**3-y**3-3*p
+                    assert diff%q==0
+                    y+=q*(diff//q*pow(3*y*y,-1,p)%p)
+                assert (x**3-y**3-3*p)%D==0
+                ys.append(y)
+            a0=[Fraction(x+y,2) for x,y in zip(xs,ys)]
+            b0=[sg*Fraction(x-y,2) for x,y,sg in zip(xs,ys,signs)]
+            b1=frac_mod(b0[0],D)+D
+            b3=frac_mod(b0[2],D)+D
+            b4=frac_mod(b0[3],D)-2*D
+            ratio=frac_mod(-b0[1]/b1,P)
+            root=p-1
+            for a in range(1,j):
+                q=p**a
+                diff=ratio-root*root
+                assert diff%q==0
+                root+=q*(diff//q*pow(2*root,-1,p)%p)
+            K=P+1
+            kn=2*K+(K*root-2*K)%P
+            k=Fraction(kn,K)
+            assert 2<=k<=3 and frac_mod(k,P)==root
+            b2=-b1*k*k
+            U=D+frac_mod(a0[0]-k*a0[1],P)
+            a3=50*D+frac_mod(a0[2],P)
+            a4=1000*D+frac_mod(a0[3],P)
+            V=-(b3*a3*a3+b4*a4*a4+sum(Fraction(z)**3 for z in (b1,b2,b3,b4))/3)/(b1*U)
+            aa=[(V+U)/2,(V-U)/(2*k),a3,a4]
+            bb=[b1,b2,b3,b4]
+            assert all(frac_mod(a-a00,P)==0 for a,a00 in zip(aa,a0))
+            assert all(frac_mod(Fraction(b)-b00,D)==0 for b,b00 in zip(bb,b0))
+            rr=[(a+sg*b,a-sg*b) for a,b,sg in zip(aa,bb,signs)]
+            L=lcm(*(Fraction(z).denominator for pair in rr for z in pair))
+            assert L%p
+            rooted=[(int(L*x),int(L*y)) for x,y in rr]
+            flat=[z for rr in rooted for z in rr]
+            assert min(flat)>0 and len(set(flat))==8 and len({z%p**2 for z in flat})==8
+            hs=[x**3-y**3 for x,y in rooted]
+            assert sum(h*sg for h,sg in zip(hs,signs))==0
+            assert len({h%D for h in hs})==1
+            digits=[(x-L)//p for x,y in rooted]
+            assert all((x-L)%p==0 and (y-L)%p==0 for x,y in rooted)
+            assert sum(z*sg for z,sg in zip(digits,signs))%p==L%p
+            checked+=1
+    return checked
+
+
 if __name__ == "__main__":
     rng = Random(0x64D8)
     for _ in range(60):
@@ -349,3 +415,5 @@ if __name__ == "__main__":
     print(f"{shapes} genuine infinite-family calibrations at p={p}, fixed cubic a=1,b={b},L={L}")
     number, least, greatest = pure_growing_face_family()
     print(f"{number} genuine pure-cube calibrations (depths 4–6) with growing primes {least}..{greatest}")
+    checked = disjoint_lift_fifth_fixture()
+    print(f"{checked} exact pure-cube faces with all eight raw residues distinct mod p²")
