@@ -1,0 +1,17 @@
+name: Native balanced score atlas
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-native-balanced-score-atlas.md'
+      - 'experiments/original_native_balanced_score_atlas.py'
+      - '.github/workflows/original-native-balanced-score-atlas.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_native_balanced_score_atlas.py
