@@ -4,7 +4,7 @@
 
 ## 1. Geometry forces a nonstationary elliptic boundary map
 
-For class five, a doubled ninth is impossible: \(3(5-v_i)=2\cdot9\) has no nonnegative \(v_i\). A ninth head \(u\) is therefore connected, with \(v_u=2\). By \(9d\le\sum_i b_i d_i\) the other three contributions must each be 12 (a doubled sextic or four planes) and \(v_i=1\) at those heads. There is no second ninth head. The infinity form is, up to nonzero scale,
+For class five, a doubled ninth is impossible: \(3(5-v_i)=2\cdot9\) has no nonnegative \(v_i\). A ninth head \(u\) is therefore connected, with \(v_u=2\). By \(9d\le\sum_i b_i d_i\) the other three contributions must each be 12 (a doubled sextic or four planes) and \(v_i=1\) at those heads. There is no second ninth head. Also there cannot be two four-plane heads: a degree-three connected plane component at one would map nonconstantly, by coordinate-pair independence, to the other's degree-four Stein base, giving a raw coordinate of degree at least four on a cubic curve. Thus at least two of the other heads are doubled sextics, and using either one in the next argument already pays the footprint; the quartic discussion is a separate useful height lemma. The infinity form is, up to nonzero scale,
 \[
                     X_u^2\prod_{i\ne u}X_i .
 \]
