@@ -1,0 +1,17 @@
+name: Common deep pure-q spectral rows and compact branches
+on:
+  push:
+    paths:
+      - "checkpoints/original-common-deep-lag-spectral-rows.md"
+      - "experiments/original_common_deep_lag_spectral_rows.py"
+      - ".github/workflows/original-common-deep-lag-spectral-rows.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_common_deep_lag_spectral_rows.py
