@@ -1,5 +1,20 @@
 # STATUS
 
+## Proved two-way projected spectral reduction and nested/tame chart theorem (OPEN)
+
+[Two flattenings](checkpoints/original-projected-high-vertical-equivalence.md)
+pay back the actual lower-row exponent for arbitrary sparse polynomial-
+height maps; full-exponent projected concentration reduces to a single
+subset with small vertical differences at every fixed order, with a
+converse on that subset. [Bracket stencils](checkpoints/original-bracket-vertical-stencils.md)
+supply fixed-order positive vertical exponent three and full-exponent
+projected spectrum ≤N^(−3+o(1)) on fixed-complexity nested real floors
+and height-bounded definable roundings, including all previous dense
+polynomial-digit charts. [Exact controls](https://github.com/Su-long-ai/math/actions/runs/49162513395/job/151234472305)
+include genuine n=14 rows: largest positive width 6, signed union 103,
+scalar T8=1000514. No unrestricted fixed-order supplier, nor a bound
+on the arbitrary middle scalar range.
+
 ## Proved fixed-order positive vertical expansion for full polynomial digit charts (OPEN)
 
 [Actual digit secants](checkpoints/original-full-digit-vertical-pairs.md)

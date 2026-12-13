@@ -1,3 +1,22 @@
+## Projected spectra, short-neighbour stencils and nested floors (OPEN)
+
+[Class theorem](checkpoints/original-bracket-vertical-stencils.md)
+and [general equivalence](checkpoints/original-projected-high-vertical-equivalence.md),
+research tip 295e8fa0, [true controls](https://github.com/Su-long-ai/math/actions/runs/49162513395/job/151234472305).
+Read the second note for arbitrary sparse inputs: a full-exponent
+projected high set of measure N^(-b-o(1)), allowing arbitrary maximizing
+quadratic phases, extracts one full-exponent subset with every fixed
+vertical defect set ≤N^(b+o(1)), and conversely a small positive-fibre
+condition gives the projected obstruction on that subset. No growing
+order is substituted in the conclusion. The first note proves fixed
+positive vertical 3−epsilon, projected full-exponent −3 and a fixed-order
+relative collision bound even for nested real bracket polynomials /
+polynomial-height tame rounded maps on full-exponent subsets of boxes.
+Supply via many arbitrary short line directions, exact polynomial AP
+partitions and actual nearest occupied successors. Next test which such
+stencils or other fixed-fold vertical expansion mechanisms are forced
+on a completely unparameterized set. No arbitrary scalar closure.
+
 ## Actual full-digit secants / positive vertical fibre at fixed order (OPEN)
 
 [Full digit-pair theorem](checkpoints/original-full-digit-vertical-pairs.md),
