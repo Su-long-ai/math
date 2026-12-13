@@ -136,3 +136,75 @@ the example without rejecting its individual high points. The
 [calibration](../experiments/astra63_subcritical_native_and_product_combs.py)
 checks actual selection, the corner phase, and the CRT bijection at
 finite sizes; small fixtures do not model the asymptotic row count.
+
+
+## A true eighth-moment separation for the smaller auxiliary products
+
+For pure cubes and \(p\equiv2\bmod 3\) the same construction can be chosen
+with the additional, **integer** bound
+\[
+                  T_8(X)\ll p^{8+o(1)}Q^7.                        \tag{A}
+\]
+In contrast the exact moment modulo \(D\) is \(\gg n^8/p^3\asymp n^6\)
+by the \(pQ\) genuine peaks. Thus if \(Q\le p^{1/7-\eta}\) for fixed
+\(\eta>0\), the true power gap is explicit; \(Q=1\) gives
+\(T_8\ll n^{16/3+o(1)}\). This uses the three-read mechanism of the
+[earlier adversarial endpoint](support-astra63-fourth-digit-asymptotic-modular-exact-separation.md),
+now allowing several distinct true lifts of each raw \(p\)-class and
+nonunit ratios for the later reads.
+
+Use the prior random construction, selecting roots in the balanced rows
+uniformly on the good outcomes, which together have probability \(1/L\)
+or more. A prescribed proper eight-word of actual distinct roots is
+retained, given its marks, with probability at most
+\[
+                        L(n/N_0)^8=LQ^8/p^4 ,
+\]
+using the corresponding hypergeometric bound even when several roots
+occupy one row. On the good outcomes, words entirely in one raw
+\(p\)-class cost at most \(O(\sum_r m_r^7)=p^{9/2+o(1)}\) by fixing
+seven roots.
+
+For all other true proper octets, choose two actual anchors from distinct
+raw \(p\)-classes and let \(u_0\) be their score difference, a unit modulo
+\(p^4\). It suffices to sum over the bounded number of possible anchor
+choices. For another root set \(t=(f(x)-f(x_1))/u_0\bmod p^4\), possibly
+nonunit. If the three actual scores can be marked, then the projected
+short reads after multiplication by \(U\) give
+\[
+   (r,s)\in \mathcal L_t=\{(r,s)\in\mathbb Z^2:s\equiv tr\bmod p^4\},
+       \qquad |r|,|s|\le W,\quad r\in(\mathbb Z/p^4)^\times.
+\]
+Reduction here from the **actual** \(D\) phase to \(p^4\) is only a
+necessary condition. The independent offset still contributes at most
+\(W/D\ll1/(pQ)\). If \(\mathcal L_t\) has minimum at least
+\(p^{1-\gamma}\), the square count is
+\(O(1+W/p^{1-\gamma}+W^2/p^4)=O(p^{2+\gamma})\), using the parallel
+lines of a shortest primitive vector. Thus a good triple is marked
+with probability \(O(p^{-3+\gamma}/Q)\). If no third root offers such a
+read, the small nonzero vector in each \(\mathcal L_t\) determines \(t\)
+by a ratio of two integers of absolute size \(<p^{1-\gamma}\); its
+first coordinate is nonzero and a unit. There are \(O(p^{2-2\gamma})\)
+values per target from the fixed true anchors. Each determines at most
+one actual target because the cube map is bijective modulo \(p^4\)
+on units and the actual roots are in \([1,p^3]\). Neither step needs
+\(t\) to be a unit.
+
+In the bad case choose four of the six remaining roots from those
+menus; the final signed binary score is nonzero on a proper word and
+its actual last two roots are determined up to divisor bounds. This
+gives at most \(p^{14-8\gamma+o(1)}\) words. Their anchor pair is marked
+with probability \(O(p^{-2}/Q)\), since the projected first difference
+is a uniform unit modulo \(p^4\) and must be short. In the good case
+there are at most \(M^{5+o(1)}=p^{15+o(1)}\) true words altogether by
+[Hua's ordinary eighth-moment estimate](https://www.math.purdue.edu/~twooley/publ/20140428pde.pdf#page=14).
+The expected retained proper contributions from these two cases are at
+most \(Lp^{8-8\gamma}Q^7\) and \(Lp^{8+\gamma}Q^7\), respectively.
+One may take \(\gamma=(\log p)^{-1/2}\); the short vector denominators
+remain \(<p\), and the square count constants are absolute. Condition on
+the good phase outcome, losing only \(L\), and use Markov also on the
+optional sampled collision tests. Finally repeated actual roots cost
+\(O(n T_6)\le O(n T_8^{3/4})\) by the usual signed integral comparison,
+so they add at most \(O(n^4)\) to the proper-word bound after absorption.
+This proves (A), with no inference from modular aliases to integer
+equalities.
