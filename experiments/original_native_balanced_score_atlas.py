@@ -45,7 +45,8 @@ def exhaustive():
             for x in roots.values():
                 expected[(x, (a*s) % p, (b*t) % p)] += (h-abs(s))*(h-abs(t))
     assert prob and prob == expected
-    ratios = {r*pow(t, -1, p) % p for r, t in product(range(-2, 3), repeat=2) if r*t}
+    ratios = {r*pow(t, -1, p) % p for r, t in product(range(-2*h, 2*h+1), repeat=2) if r*t}
+    assert 0 < len(ratios) < p-1
     for x, u, v in product(roots.values(), range(1, p), range(1, p)):
         if v*pow(u, -1, p) % p not in ratios:
             assert prob[(x, u, v)] > 0
