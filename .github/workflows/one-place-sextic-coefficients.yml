@@ -15,11 +15,9 @@ jobs:
       fail-fast: false
       matrix:
         flags:
-          - "--branch zero"
-          - "--branch unit"
-          - "--branch all --mod 101"
-          - "--branch general --mod 101"
-          - "--branch all"
+          - "--branch reduced"
+          - "--branch reduced --mod 101"
+          - "--branch reduced-general --mod 101"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
