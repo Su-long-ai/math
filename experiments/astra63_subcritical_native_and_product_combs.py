@@ -128,6 +128,37 @@ def genuine_mixed_single_slot():
     return sum(len(words)**2 for words in old_cells.values())
 
 
+
+def mixed_q_tilt_identity():
+    cases = 0
+    for p, Q in ((3, 5), (5, 7), (7, 11)):
+        S = [s for s in range(Q) if s != Q//2]
+        A = {s: (3*s*s+2*s+5) % (p*p) for s in S}
+        f = lambda x: 2*x*x*x + 3*x*x + x
+        for r, h, z, k in ((1, 1, 2, 0), (2, 1, 3, 1), (0, 1, 1, 0), (3, 0, 2, 1)):
+            delta = f(r+p*h)-f(r)
+            eps = f(z+p*k)-f(z)
+            if delta % Q == 0 or eps % Q == 0:
+                continue
+            def w(s, d):
+                return e(A[s]*d/p**3) if s in A else 0
+            lhs = 0j
+            for kap, mu, nu in product(range(Q), repeat=3):
+                # In the raw p-row fourth correlation, the two cross labels
+                # move by kap*eps and kap*delta, respectively.
+                lhs += (w((nu+kap*eps) % Q, delta)*w(nu, delta).conjugate()
+                        *w((mu+kap*delta) % Q, eps).conjugate()*w(mu, eps))/Q**3
+            rhs = 0.0
+            for lam in range(Q):
+                q1 = sum(w(s, delta)*e(-lam*delta*s/Q) for s in range(Q))/Q
+                q2 = sum(w(s, eps)*e(-lam*eps*s/Q) for s in range(Q))/Q
+                rhs += abs(q1*q2)**2
+            assert abs(lhs-rhs) < 1e-8, (p, Q, delta, eps, lhs, rhs)
+            cases += 1
+    return cases
+
+
+print("Actual mixed-Q tilted slope identities:", mixed_q_tilt_identity())
 print("Genuine marked octets at real d and mixed single-slot eta:", genuine_mixed_single_slot())
 print("Exact product-comb bottom cells:", direct_product_comb())
 print("Finite-field row identities and conditional Cauchy:", conditional_receiver())
