@@ -88,3 +88,75 @@ The [all-grid theorem](../checkpoints/original-critical-all-grids-and-raw-square
 A rational grid has a common rebase in (4). A dominant level can occupy \(1/L\) of all grid cosets with bright teeth without concentrating in a narrow interval of rebases. Replacing \(\theta_0\) by a different base for every sampled point invalidates the fixed coefficients in (2). Averaging an exact old comb instead of the full true circle admits aliases of the deformed scores: even if the old lag vanishes, \(D\) can divide \(h(G(x)-G(y))\) without the true quadratic difference being zero. Neither ring orthogonality nor the positive lower above erases those aliases. Thus the result is a real veto for one prescribed narrow comb (or a budgeted union), not a claimed global \(n^5\) inequality.
 
 [Finite regression](../experiments/support-astra63-quadratic-deformation-bank.py) tests the literal factor identity, exceptional bank multiplicities, finite quadratic-image Parseval, and real aperture stability. It is a diagnostic, not an asymptotic proof.
+
+## 4. Same old marked row: absolute source sum and a genuine nonzero lower
+
+Here \(M\le n^C\). Keep the same old prime \(p\), true row
+\[
+ i(P)=\big(\sum_{\nu=1}^4 f(P_\nu),\ f(P_1)+f(P_2)\bmod p\big),
+ \qquad W=\sum_i m_i^2,
+\]
+with \(m_i\) full row sizes. A typical \(p\asymp n\) has raw residue collision count \(\le Ln\), and \(T_4\le Ln^2\). Signs and a fixed true old displacement can be kept in arbitrary tables \(|w_{h,P,Q}|\le1\) on the matched actual records, independent of the angle \(\theta\); masks are permitted. In particular one may keep the original unit phase of a fixed old real displacement. Put
+\[
+ \mathcal A_h(\theta)=W^{-1}\sum_P
+   \left|\sum_{Q:i(Q)=i(P)} w_{h,P,Q}\,e\!\left(\theta\,\mathcal F_h(Q_1)\right)\right|.
+\]
+For \(\mathcal F_h=f+hG\), or for the pure probe \(\mathcal F_h=hG\) with \(h\ne0\) throughout the bank, one has
+\[
+  \int \mathbb E_{\mathcal H}\mathcal A_h^2\,d\mu
+   \ll L\left[\frac{n^4}{W}+
+       \frac{n^3}{W}\min\left\{\frac{\|\widehat\mu\|_1}{J},
+                  \frac{n\|\mu\|_2}{\sqrt J}\right\}\right].
+ \tag{5}
+\]
+Indeed source Cauchy with weights \(m_{i(P)}\) leaves the reciprocal multiplicity in its square. After taking absolute values of the integrated Fourier coefficients, summing \(P\) cancels it exactly. For two fixed first roots \(x,y\) of the targets in the squared row, the other first-block roots have one prescribed score difference modulo \(p\) and cost \(\ll Ln\): the relation on raw residues has degree at most three in each direction, and \(2v_r v_s\le v_r^2+v_s^2\) pays it by the raw collision count. The last two true binary scores have a prescribed **integer** difference and cost \(\le T_4\) by Cauchy on their representation counts. Thus each fixed \((x,y)\) costs at most \(Ln^3\) true same-row target pairs. Multiplying the generic and exceptional counts of §1 by this price proves (5). For the pure probe the nonzero frequency is just \(h(x-y)(\alpha(x+y)+\beta)\); choose all three signed factors of the prescribed integer. Zero frequencies for \(h\ne0\) have \(O(n)\) actual pairs per \(h\).
+
+For the original weight \(\mu\) in (1), \(H(d)\ge T/L\), \(T\ge n^{5+\delta}\), and \(W\ge T/p\), (5) gives a power saving for \(J\ge n^{2-2\delta+\epsilon}\). At \(T=n^{6-o(1)}\), every power-long bank suffices, without the critical-height low-fold hypothesis. This is a different deformation from literal translation, not a claim about a translated root lying in \(A\).
+
+There is a positive version of the narrow-comb argument for the **pure** probes on these same rows. Fix weights \(w_{P,Q}\), with
+\[
+        \left|\sum_{P,Q:i(P)=i(Q)}w_{P,Q}\right|\ge W/L .
+ \tag{6}
+\]
+The unsigned table qualifies immediately; an old signed table qualifies only if it has separately obtained this same-stock lower. Let \(q\ne p\) be a typical independent auxiliary prime at a fixed polynomial scale \(q\ll W/(n^4L_1)\), with \(q\nmid2\alpha\), where \(L_1\) can absorb subpower losses. Before the retunes delete matched records with \(2\alpha Q_1+\beta\equiv0\bmod q\). The unique possible exact zero raw root costs at most \(L\sqrt{W n^3}\): for this fixed root in both targets, the row calculation above gives square multiplicity \(\le Ln^3\), and Cauchy with the full rows gives the incoming count. All other critical residues cost \(o(W/L)\) for typical \(q\) by averaging the finitely many dyad divisors of each nonzero \(2\alpha Q_1+\beta\). Thus the remaining table retains (6) with an adjusted loss.
+
+For every fixed actual rebase \(\theta_0\), \(q\mid D\), and \(K\ge1\), use the pure probes with
+\[
+ h_{k,j}=(kq+j)D/q,\qquad 0\le k<K,\ 1\le j<q,\qquad
+ w_{h,P,Q}=w_{P,Q}e(-\theta_0 hG(Q_1)).
+\]
+On each actual point \(\theta=\theta_0+b/D+\xi\) with \(q\nmid b\), \(|\xi|\le1/(L'M^2DK)\), this bank satisfies
+\[
+                         \mathbb E_{k,j}\mathcal A_{h_{k,j}}(\theta)^2
+                                      \gg\frac1{L'q}.                         \tag{7}
+\]
+For the exact residue lower set \(\kappa=4\alpha\gamma-\beta^2\). The function \(\chi_q(4\alpha r-\kappa)\) is \(+1\) on every retained actual label \(r=G(Q_1)\bmod q\) by
+\(4\alpha G(x)-\kappa=(2\alpha x+\beta)^2\). Its Fourier expansion on the \(j\)-axis multiplied by \(b\) has zero constant and all other coefficients of magnitude \(q^{-1/2}\). Thus at zero perturbation the same signed combination of nonzero tests recovers the entire central target sum of **each** source. The normalized mean of their absolute values is at least a constant times \(q^{-1/2}\) times the central source sum \(\ge1/L\), by triangle inequality and (6). This does not require any row's signed residue distribution to be close to uniform.
+
+For the real error, let \(m_{i,r}\) count full row members at \(G(Q_1)\equiv r\bmod q\). Typical \(q\) also gives
+\(\sum_{i,r}m_{i,r}^2\ll L W/q+Ln^4\):
+nonzero *true* quadratic differences use divisor averaging before selecting \(q\), while equality of two such true values costs \(O(n)\) choices for the first roots, each priced \(Ln^3\). Use the series and normalized Parseval error in §2 for each source. The averaged \(\ell^2\) error of one row before the \(W^{-1}\) normalization is at most
+\(O(|\xi|M^2DK)(\sum_r m_{i,r}^2)^{1/2}\).
+The weighted source sum is bounded by Cauchy, since
+\(\sum_i m_i (\sum_r m_{i,r}^2)^{1/2}\le\sqrt{W}(\sum_{i,r}m_{i,r}^2)^{1/2}\).
+Consequently averaging in \(j\) and summing sources costs at most \(O(L|\xi|M^2DK/\sqrt q)\); the radius chosen in (7) leaves half the lower. Jensen now gives (7). The \(q^{-1/2}\) angular-radius loss from pointwise control is unnecessary. This keeps the same actual low-phase table, prime and displacement. Combining (7) with (5) only excludes sufficiently coherent **fixed-rebase narrow combs** of substantial true weight; it does not supply such weight. Exact comb averaging aliases already carry \(q\mid G(x)-G(y)\), at the scale of this positive lower.
+
+## 5. More than one coefficient: genuinely curved polynomial retunes
+
+Take \(\mathcal F_t(x)=f(x)+\lambda(t)x^2+\nu(t)x\) for integral polynomials of fixed degree and polynomial-height coefficients. Allow any bank of actual \(t\)'s up to \(M^B\) in absolute value, with distinct indices. Put
+\[
+ S(t)=(b+\lambda(t))^2-3a(c+\nu(t)),\qquad
+ d_0=\max\{2,\deg\lambda+1,\deg\nu\}.
+\]
+Suppose \(S\) is nonconstant. Both (2) and (5) continue with a factor
+\(M^{\max(1,B)/d_0+\epsilon}\) multiplying only the generic frequency-norm contribution. If \(\deg S=2\), this factor can instead be \(M^\epsilon\), with uniform constants. To see this, choose the signed raw gap \(u\mid d_*\) at any nonzero frequency and use the actual raw sum \(v\); the exact curve is
+\[
+       3av^2+4(b+\lambda(t))v+4(c+\nu(t))+a u^2=4d_*/u .
+ \tag{8}
+\]
+Completing the square gives
+\[
+ \big(3av+2(b+\lambda(t))\big)^2
+                    =4S(t)-3a^2u^2+12ad_*/u.
+\]
+The right side is not a square over \(\mathbb C[t]\) except for at most one constant shift of \(4S\): two distinct square polynomials cannot have nonzero constant difference unless both are constant. All exceptional frequencies with a square shift therefore lie on the **same** two raw-sum graphs over \(t\), and cost \(O(n)\) pairs for each actual \(t\), at all frequencies together. Zero frequencies are paid as before by the cubic degree. The generic curve (8) is absolutely irreducible and has degree \(d_0\) in the original physical \((t,v)\) box, without enlarging \(v\) by the possibly high-degree substitution. Apply the coefficient-uniform [Bombieri–Pila theorem, as stated by Pila](https://people.maths.ox.ac.uk/pila/alcurves.pdf), and the raw-gap divisor estimate already described. For the quadratic \(S\) case, completing its square gives a binary norm of nonzero target outside its unique discriminant-zero shift. At that shift the equation has at most two raw sums per parameter, whether or not the leading coefficient is a rational square, so it is paid in the exceptional board. For the varying quadratic norm, factor if split; otherwise the same divisor bound over bounded-degree number fields and unit-box estimate as in [the power-label argument](../checkpoints/original-rational-shift-power-labels.md#1-a-uniform-one-variable-lemma) applies with polynomial height. Ordinary translations are examples where \(S\) is constant, so this comparison must not be applied to them as if they were transverse curves.

@@ -90,6 +90,86 @@ def aperture():
             caps+=1
     print("finite signed derivative-comb and true aperture tests:",caps)
 
+
+def finite_rows():
+    from collections import defaultdict
+    books=0
+    calls=0
+    for roots,f,g,p,q,D in [
+        ((-5,-3,0,4,7,13),lambda x:x**3-2*x,lambda x:x*x+3*x+1,5,7,21),
+        ((-2,-1,1,5,14,24),lambda x:2*x**3+x*x+2,lambda x:2*x*x-x+3,7,11,55),
+        ((1,2,3,4,5,6),lambda x:x**3,lambda x:x*x,7,5,35)
+    ]:
+        by=defaultdict(list)
+        for P in product(roots,repeat=4):
+            by[sum(map(f,P)),(f(P[0])+f(P[1]))%p].append(P)
+        pairs=Counter(f(x)+f(y) for x,y in product(roots,repeat=2))
+        T4=sum(k*k for k in pairs.values())
+        B=sum(k*k for k in Counter(x%p for x in roots).values())
+        counts=Counter((P[0],Q[0]) for row in by.values() for P,Q in product(row,repeat=2))
+        assert max(counts.values())<=3*B*T4
+        vv=[g(x)%q for x in range(q)]
+        centre=[r for r in set(vv) if vv.count(r)==1]
+        assert len(centre)==1
+        critical=centre[0]
+        good=set(vv)-{critical}
+        chi=lambda r: (0 if r==critical else (1 if r in good else -1))
+        W=sum(len(row)**2 for row in by.values())
+        for a,k in product(range(1,q),[0,1,3]):
+            cj=[sum(chi(r)*phase(-a*j*r/q) for r in range(q))/q for j in range(q)]
+            assert abs(cj[0])<1.e-9
+            assert all(abs(abs(cj[j])-q**-0.5)<1.e-8 for j in range(1,q))
+            cs=0
+            columns=[0]*q
+            for row in by.values():
+                modes=[x for x in row if g(x[0])%q!=critical]
+                for P in row:
+                    V=[0j]*q
+                    for Q in modes:
+                        # A fixed old, non-aligned weight of each actual record.
+                        V[g(Q[0])%q]+=phase((f(P[1])+f(P[2])-f(Q[1])-f(Q[2]))/419)
+                    cs+=abs(sum(V))
+                    zz=[sum(z*phase(a*j*r/q) for r,z in enumerate(V)) for j in range(q)]
+                    assert abs(sum(c*Z for c,Z in zip(cj,zz))-sum(V))<1.e-8
+                    for j in range(1,q):
+                        columns[j]+=abs(zz[j])
+                    calls+=1
+            assert sum(columns[1:])/q/W+1.e-8>=cs/(q**0.5*W)
+            books+=1
+    print("old row Gauss recovery on fixed real weights:",books,calls)
+
+def curved_paths():
+    tests=0
+    exceptional=0
+    roots=range(-11,14)
+    for la,nu in [
+        (lambda t:t,lambda t:0),
+        (lambda t:t*t,lambda t:7*t+3),
+        (lambda t:3*t*t,lambda t:3*t**4+3*t*t)
+    ]:
+        for h in range(-13,19):
+            v_exception=set()
+            for x,y in product(roots,repeat=2):
+                if x==y: continue
+                a=1;b=0;c=0
+                u=x-y;v=x+y
+                L=la(h);N=nu(h)
+                F=lambda z:z**3+L*z*z+N*z
+                d=F(x)-F(y)
+                assert d%u==0
+                S=L*L-3*N
+                constant=-3*u*u+12*(d//u)
+                assert (3*v+2*L)**2==4*S+constant
+                if constant==0:
+                    v_exception.add(v)
+                    exceptional+=1
+                tests+=1
+            assert len(v_exception)<=2
+    assert exceptional
+    print("curved true deformations and one fixed square shift:",tests,exceptional)
+
 if __name__=="__main__":
     inventory()
     aperture()
+    finite_rows()
+    curved_paths()
