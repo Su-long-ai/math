@@ -127,3 +127,95 @@ def natural_scale_displaced():
                 assert (G/c)**2<=G**1.5+1e-8*max(1,G**1.5)
         print('PASS: natural displaced two-book split',d,round(Cstar,3),C,round(gap,4))
 natural_scale_displaced()
+
+
+
+def positive_marked_pair():
+    """(9)-(13): direct owners versus aggregated rows, at fifth scale."""
+    from collections import defaultdict
+    X=range(1,15)
+    p,q=17,5
+    chi=[e(Fraction(j,503)) for j in range(503)]
+    eta=[e(Fraction(j,q)) for j in range(q)]
+    score=[x**3 for x in X]
+    cells=defaultdict(list)
+    rH=Counter()
+    bv=defaultdict(complex)
+    for root in product(X,repeat=4):
+        a,b,c,d=[t**3 for t in root]
+        h=a+b+c+d
+        ph=chi[(a+c)%503]
+        bv[h]+=ph
+        rH[h]+=1
+        cells[h,(a+b)%p].append((root,ph))
+    T=sum(t*t for t in rH.values())
+    assert T==1000514 and T>=len(X)**5
+    omega={h:abs(t)**2 for h,t in bv.items()}
+    U=sum(omega.values())
+    r2=Counter(x-y for x,y in product(score,repeat=2))
+    m=sum(v*r2[-x]*chi[x%503] for x,v in r2.items())
+    equal(m,m.real)
+    m=m.real
+    other=defaultdict(complex)
+    for x,v in r2.items():
+        for y,w in r2.items():
+            other[x+y]+=v*w*chi[y%503]
+    equal(U,sum(abs(t)**2 for t in other.values()))
+    Cstar=U/m**2
+    C=p*max(1,round(Cstar/p))
+    assert max(omega.values())<=m*m+1e-6
+    raw=Counter()
+    marked=Counter()
+    tests=defaultdict(complex)
+    for (h,a),group in cells.items():
+        coeff=rH[h]/(rH[h]+p*len(group))
+        raw[h]+=coeff*len(group)**2
+        marked[h]+=coeff*abs(sum(t for _,t in group))**2
+        for P,w in group:
+            rot=(P[0]*P[1]+P[3]//q)%4
+            for Q,v in group:
+                f2=sum(P[i]*Q[(i+rot)%4]**2 for i in range(4))
+                for j in range(1,q):
+                    # Genuine quotient residue j, plus a source-chosen linear correction.
+                    tests[h,j]+=coeff*w*v.conjugate()*eta[(27*j*f2+P[1]*Q[3])%q]
+    bins=defaultdict(list)
+    for h in rH:
+        bins[h%C].append(h)
+        assert omega[h]/(2*p)<=marked[h]+1e-8
+        assert marked[h]<=raw[h]+1e-8<=rH[h]**2/p+2e-8
+    W={a:sum(rH[h]**2 for h in B) for a,B in bins.items()}
+    cap=sorted(W.values())[len(W)*9//10]
+    pos=old=bare=side=main=0
+    direct=via=0j
+    total_k=0
+    for a,B in bins.items():
+        if W[a]>cap:
+            continue
+        blocks=Counter()
+        for h in B:
+            blocks[(h//C)%q]+=marked[h]
+        for h in B:
+            for t in B:
+                if t==h:
+                    continue
+                assert (h-t)%C==0
+                k=(h-t)//C
+                side+=omega[h]*omega[t]
+                if k%q==0:
+                    continue
+                total_k+=1
+                pos+=omega[h]*omega[t]
+                old+=marked[h]*marked[t]
+                bare+=rH[h]**2*rH[t]**2/p**2
+                direct+=tests[h,k%q]*marked[t]
+            for j in range(1,q):
+                via+=tests[h,j]*blocks[(h//C-j)%q]
+            main+=max(abs(tests[h,j]) for j in range(1,q))*cap/p
+    equal(direct,via)
+    assert 0<pos<=side and old+1e-6>=pos/(4*p*p)
+    assert abs(via)<=main+1e-6 and old<=bare+1e-6<=cap*T/p**2+2e-6
+    print('PASS: positive marked clipped originals n,T,p,q,C,quotients,weight,probe',
+          len(X),T,p,q,C,total_k,round(old,3),round(abs(via),3))
+
+
+positive_marked_pair()

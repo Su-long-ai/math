@@ -125,3 +125,86 @@ One may impose a dispersion condition on the neighbor difference. Fix \(d\) befo
 To see this, the pushforward of \(\mu\) under multiplication by \(j\) is a probability with squared density norm at most \(C_*\), by Parseval (or fibre Jensen). For fixed \(H'\), use (4) with that probability and translate \(H'\); take the union over \(j\), and sum against \(\nu(H')\). The total excluded pair weight is \(\ll n^{\gamma'-\gamma}U^2\) before requiring a congruence. Each nonzero \(H-H'\) has only \(n^{o(1)}\) divisors by polynomial height on the original uncut transform; the interval has \(\gg_b C_*/\log C_*\) primes by the prime number theorem. Thus on average, the excluded distinct-neighbor weight at the requested modulus is \(o(m^2U)\). Markov twice, over the moduli and then over \(H\) with its true weight, proves the assertion. The list and \(d\) are fixed before \(C\); the unconditional (4)–(7) need no such order restriction.
 
 This supplies nonzero integer sidebands across a positive portion of the actual mass, and prevents them from all having nearly constant phases against the original wave. It still does not show a signed lower after a source-dependent modulation, nor does (3) give a saving on the whole nonzero family by itself. In particular the ordinary central Cauchy floor \(U^2/C\) is compatible with (6).
+
+
+## 6. The actual four-positive-root convention, and the *same* old prime on both pages
+
+In fact (3) need not lose even the number of auxiliary residues on the original book. One can keep the real displacement chosen **after** the balanced prime, insist on the original positive-sum orientation, and take the natural coarse modulus to be a multiple of this very prime. Here are the details.
+
+Use \(A\subset [1,M]\cap\mathbb Z,\ M\le n^{C_0},\ T=T_8\ge n^{5+\delta},\ 0<\delta\le1\), and \(L=n^{o(1)}\) (allowed to increase). Write
+\[
+ B(v)=F(v)^2F(v+d)^2,\quad |B|=G,\quad \omega(H)=|\widehat B(H)|^2,\quad
+ U=\int |B|^2\ge T/L .
+\]
+Suppose \(p\in[n,2n]\) is a typical prime as specified below, with \(d\) allowed to depend on \(p\). With ordered \(P\in A^4\), let \(H(P)=\sum f(P_j)\), \(s(P)=f(P_1)+f(P_3)\), \(a(P)=f(P_1)+f(P_2)\); thus
+\[
+ \widehat B(H)=\sum_{P:H(P)=H}e(ds(P)).
+\]
+This is the **positive** integer sum, not a signed lag that would have to be changed by exchanging coordinates with the other shore. In particular the mark below matches positions \(1,2\), and the real shift matches \(1,3\), throughout. Write \(r_H\) for the unweighted multiplicity, so \(\omega(H)\le\min(m^2,r_H^2)\) and \(\sum_H r_H^2=T\).
+
+The proofs of (4)–(7) hold with \(\omega\) in place of \(\nu\), allowing an arbitrarily small loss in the exponent since \(U\ge n^{5+\delta-o(1)}\). To verify this, divide \(B\), not \(G\), by the larger factor; the same squared-norm calculation holds. To upper bound its near-maximal coefficients, take \(\rho=B/m\) in (4). This is now a **complex** density of total variation one. The preimage proof still works: relative to the probability \(|\rho|\), insert the extra phase \(\rho/|\rho|\) in every slot at a given angle. It is common to all slots there and disappears in the absolute inner product at two good angles. Thus (7) supplies a weight \(\gg U\) of true centers and \(\gg m^2\) of distinct neighboring weight for each, for every \(C\le(1+b)C_*\). For this convention (1) uses \(B\) and the factor \(e(-Ha/D)\), with Fourier index \(-k\) in place of \(k\); reverse the shift in \(K\) as well. In (3) one uses \(I_B(\eta)=\int\overline{B(v)}B(v+\eta)\,dv\), which need not be real.
+
+Take now
+\[
+ C=pD_0,\qquad C_*\le pD_0\le (1+b)C_*,\qquad
+ B_j=\sum_{H\equiv j\bmod C}r_H^2.
+\]
+For almost all \(p\) as above, **each** choice of \(d\) with \(U\ge T/L\), then almost all integers (or primes) \(D_0\) in this interval, the following deletion is possible:
+\[
+ \mathcal E=\{(H,H'):\ H\ne H',\ H\equiv H'\pmod C,\ B_{H\bmod C}\le L_1m^2\},
+ \qquad
+ \sum_{\mathcal E}\omega(H)\omega(H')\gg m^2 U .                    \tag{9}
+\]
+Here \(L_1=n^{o(1)}\) is sufficiently large, and no near-unit neighbor exclusion (8) is needed. Indeed almost all \(p\) have
+\[
+ \sum_{H\ne H':\,p\mid H-H'}r_H^2r_{H'}^2\le LT^2/p
+\]
+by averaging the divisors of nonzero differences before choosing \(d\). Since \(C_*/p\ge n^{\delta-o(1)}\), averaging over \(D_0\) after \(p,d\), using divisors again, gives off-diagonal mass \(\le LT^2/C_*\le L Tm^2\) for almost all choices. For \(B_{H\bmod C}>L_1m^2\), either \(r_H^2>L_1m^2/2\), costing \(\le2T/L_1\) in \(\omega\) by counting and the individual cap \(m^2\), or the remaining class mass exceeds \(L_1m^2/2\), costing \(\le2LT/L_1\) by the off-diagonal bound. This discards \(o(U)\) in **center weight** for suitable \(L_1\), hence (9) by (7). Discarding entire classes keeps both directions clipped. No smallness of the discarded *product* weight is required.
+
+For \(i=(H,a\bmod p)\) write \(m_i\) for the number of owners in the cell and use the original [positive marked weight](original-marked-crossing-walsh.md)
+\[
+ \lambda_i=\frac{r_H}{r_H+p m_i},\qquad
+ \omega_p(H)=\sum_{i:\,H}\lambda_i
+                    \left|\sum_{P\in i} e(ds(P))\right|^2.
+\]
+For every \(H\) with \(r_H>0\), Cauchy and \(\lambda_i m_i\le r_H/p\) give
+\[
+ \frac{\omega(H)}{2p}\le\omega_p(H)
+       \le\sum_{i:\,H}\lambda_i m_i^2\le r_H^2/p .                 \tag{10}
+\]
+Use **the same** \(p,d\) and this weight on each page, including in all modulations below. For any fixed \(0<\beta\le\delta/16\) and almost every prime \(q\in[n^\beta,2n^\beta]\), let
+\[
+ \mathcal E_q=\{(H,H')\in\mathcal E:\ k=(H-H')/C\not\equiv0\bmod q\}.
+\]
+Averaging over \(q\) loses \(o(1)\) of the positive mass in (9), by divisors of \(k\ne0\) and Markov. Hence
+\[
+ \boxed{\displaystyle
+       \sum_{\mathcal E_q}\omega_p(H)\omega_p(H')\gg m^2 U/p^2,\qquad
+       \sum_{(H,H')\in\mathcal E_q}\frac{r_H^2r_{H'}^2}{p^2}
+                                \le L_1m^2 T/p^2.}                \tag{11}
+\]
+This uses actual octets twice, with the unaltered two within-page equations and the extra nonzero quotient across pages. It makes no assertion that \(H(d)\) is approximately \(T\) with a small relative error.
+
+## 7. No loss summing any number of sidebands or frequencies in a single adaptive probe
+
+Write \(P\sim_p Q\) for the within-page marked relation (equal integer \(H\), equal \(a\bmod p\)). Sum over \((P,Q;P',Q')\) with these two marked relations and \((H(P),H(P'))\in\mathcal E_q\), at weight \(\lambda_i\lambda_{i'}\). Keep any extra phases \(e(d(s(P)-s(Q)+s(P')-s(Q')))\). Write \(x_j=3a_fP_j+b_f,\ y_j=3a_fQ_j+b_f\) where \(a_f,b_f\) are the leading and quadratic coefficients of \(f\).
+
+Multiply each summand by
+\[
+ w(P,P',Q')\,v(Q,P',Q')\,
+ e_q\left(c(P,P',Q')\sum_j x_j y_{\sigma(j)}^2+
+                                \mathcal A(P,P',Q')\cdot y\right),       \tag{12}
+\]
+where \(|w|,|v|\le1\), \(c\in\mathbb F_q^\times\), \(\mathcal A\) is arbitrary and the permutation \(\sigma\) may depend on \(P,P',Q'\). The resulting sum is
+\[
+                     \ll L\,m^2T p^{-2} q^{-1/12}.                 \tag{13}
+\]
+In particular \(c\) may use the **actual** \(k\bmod q\), an arbitrary nonzero frequency depending on both totals, or any nonzero function of the entire second page and the first source. The real shift has not been replaced, and no factor \(q\) or \(R/C\) occurs.
+
+To prove this, for each \(H\) take the maximum absolute first-page sum \(M_H\) at that total over all admissible first-page tests, with the factor \(\lambda_i\) included. Then
+\[
+         \sum_H M_H\le L(T/p)q^{-1/12}
+\]
+by the [four-source smooth polarization theorem](original-smooth-polarization.md): choose a maximizing test separately at each \(H\), absorb \(\lambda_i\) into the source, and also align the output phases separately there. These are legal functions on the disjoint true source and target fibers. The typical \(p,q\) of that theorem are imposed along with the preceding typicality conditions; its weights are arbitrary and its good-prime sets are independent of \(d,C\). For each \(H\), the entire available absolute second-page weight is at most \(B_{H\bmod C}/p\le L_1m^2/p\) by clipping and (10). Multiplication and summation prove (13). Interchange of the two pages gives the symmetric statement. The proof uses a maximum before the second-page sum, not a triangle inequality over \(q\) copies of the *full* first page.
+
+For example one may test the actual residual \(S+\ell R\) in the linked theorem, with an arbitrary slope chosen from \(P,P',Q'\), multiplied by \(k\) and with an arbitrary such offset. A menu of \(J\) such equations, even with this extra page to inform it, captures at most \(LJ m^2T p^{-2}q^{-1/12}\) in absolute stock, by Fourier expansion of the zero test (use the unphased count, and (11) for its constant coefficient). This is a bound on supplied menus, not a proof that a menu exists. In particular the positive lower (11) is **before** (12). Power cancellation after *each* allowed modulation does not imply that lower is power-small. The missing assertion is a reason tied to the cubic stock that (11) must survive a useful nonconstant test, or a separate global upper. This is not a proof of the scalar cut.
