@@ -1,7 +1,7 @@
 # Critical-height copies can fake CRT rectangle energy through depth three per prime
 
-This is an obstruction to a **modular-only** receiver at depth four,
-not a counterexample to any claimed upper on **equal integer lags**.
+These are obstructions to **modular-only** receivers, not
+counterexamples to any claimed upper on **equal integer lags**.
 All roots and rectangles below are actual positive integers, with
 the same raw row/column marks as the fixed-prime rectangle route.
 
@@ -170,6 +170,32 @@ required caps: take a cap of order \(2n/\min(p,q)\); until
 and of columns are below cap, with \(\gg pq>n\) corresponding
 cells. The occupied base grid was already below cap.
 The fill cannot change the counted actual roots or their lags.
+
+In fact the showcased upper-right perturbation family has at most
+\(L\) rectangles per **exact** lag. If two members have the same
+true \(v\), their old perturbed-corner scores obey
+\(J(X)\equiv J(Y)\pmod{p^3q^3}\). By the displayed product
+identity, \(Y\equiv X\) or \(-X\) separately modulo each of \(p,q\).
+There are thus at most four old anchor cells, and a unique old
+root in each. For each fixed actual \(X\), \(v-J(X)\) is one fixed
+nonzero base lag; the three-factor cube identity gives at most
+\(L\) base rectangles by ordinary integer divisors. With both
+actual adjacent gaps and the diagonal sum specified the lower
+corner is uniquely determined. The exact squared inventory on
+this family is therefore at most \(L(RC)^2\), in contrast to
+(1). This is a quantitative integer-lift separation.
+
+At arbitrary polynomial height the same regular nonzero-carry
+construction extends to every fixed depth \(p^kq^\ell\).
+Use \(X_{r,s}=x_0+q^\ell r+p^k s\) with
+\(R,C\asymp n/\max(p,q)\), partition the upper/lower indices
+as above, and solve the same reflection equation modulo
+\(p^{k-1}\) instead of \(p^2\). The two old anchors now give
+\(q^\ell\mid X-Y\), \(p^{k-1}\mid X+Y+D\), and their base
+lag is divisible by \(p^kq^\ell\). This gives
+\(\gg n^{3-6\epsilon}\) proper modular pairs at
+polynomial height \(n^{O_{k,\ell}(1)}\), but does not upgrade
+the stated depth-six example at height \(M=n^2\).
 
 The example depends on the prescribed pair \(p,q\); it does
 not rule out an averaged lemma for many typical prime pairs
