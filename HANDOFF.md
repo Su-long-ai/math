@@ -1,3 +1,9 @@
+## Scalar cut / simultaneous old-prime positive sidebands (OPEN)
+
+[Uncut two-tooth theorem, §§4–7](checkpoints/original-smooth-two-tooth-nonzero-sidebands.md#4-the-natural-coarse-modulus-on-the-full-uncut-books-at-any-real-displacement). For every fixed excess and \(U=H(d)\ge T/L\), use \(m=\int|F|^2|F_d|^2,\ C_*=U/m^2\). A uniform near-unit Fourier gap forces a **positive fraction of the unmasked center weight** to have \(\gg m^2\) of distinct neighbors at **every** \(C\le(1+b)C_*\). This works even with \(B=F^2F_d^2\), so the integer labels are the original positive quartet totals. For typical old \(p\asymp n\), then any such \(d\), then typical \(C=pD_0\) just above \(C_*\), clip whole residue classes and keep two exact marked octets at that same \(p,d\). The nonzero quotient \(k=(H-H')/C\) is invertible at typical \(q\asymp n^\beta,\ 0<\beta\le\delta/16\); signed mass \(\gg m^2U/p^2\), but any nonzero first-page polarization even selected from the **entire** second page and true \(k\) is \(\ll L m^2 T p^{-2}q^{-1/12}\). No long-quotient or extra \(q\) summation cost. [CI 49126749772](https://github.com/Su-long-ai/math/actions/runs/49126749772) includes the \(n=14,T=1000514\) true stock.
+
+The positive sideband is *before* the nonlinear test. It is not a nonzero signed lower after modulation and does not remove the possible isolated central winner.
+
 ## Scalar cut / all fixed relations between opposite secant readings (OPEN)
 
 [§§9–10](notes/support-astra63-old-prime-two-reading-fixed-curve.md#9-completion-for-fixed-curves-through-both-diagonal-endpoints) now handle tests touching **both** diagonal endpoints. On the actual marked cells \(i=(z,t)\) at the old \(p\asymp n\), let \(W=\sum m_i^2\). For **any nonzero polynomial per cell** of total degree at most \(D\), the two regular opposite-orientation readings hit its zero set on at most

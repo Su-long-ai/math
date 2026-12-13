@@ -1,5 +1,9 @@
 # STATUS
 
+## Proved: uncut Fourier gap and exact double-stock receiver; scalar cut OPEN
+
+[Two-tooth sidebands](checkpoints/original-smooth-two-tooth-nonzero-sidebands.md): (4)–(7) force distinct weighted neighbors at and slightly above the natural modulus, without an amplitude cutoff. (9)–(13) preserve the actual two positive-sum books at the same native prime and real displacement, and allow the whole second book to select a nonzero first-book quadratic polarization, at \(q^{-1/12}\) saving for every fixed excess. The positive lower cannot be used as a modulated lower. Tested on [Actions](https://github.com/Su-long-ai/math/actions/runs/49126749772).
+
 ## Completed cellwise curve receiver, degree growing with the true stock (main scalar cut OPEN)
 
 [Old-prime two-reading theorem §§9–10](notes/support-astra63-old-prime-two-reading-fixed-curve.md): every nonzero polynomial test of total degree \(\le D\) fixed per exact marked cell has \(O_f(L D n^2\sqrt W+Ln^4)\) hits on the actual regular opposite-orientation secants, with all physical lifts. Both diagonal endpoints are allowed. This rules out significant capture by a cellwise list of total degree \(<n^{\delta/2-\epsilon}\) at \(W=n^{4+\delta+o(1)}\). The factor \(D\), rather than \(D^{3/2}\), follows by assigning a curve per edge. Independent checks of the pure corner and incidence steps; [finite regression](https://github.com/Su-long-ai/math/actions/runs/49125037515/job/151114748899) includes 209 simultaneous limits and 6,983 varying-curvature tests. No source-adaptive supply or global upper has been inferred.
