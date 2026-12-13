@@ -33,6 +33,8 @@ def data(prime=None, normal="beta"):
     elif normal=="none":
         be=cr=de=z
         xi=one
+    elif normal=="all":
+        xi=one
     else:
         raise ValueError(normal)
     A = [one,z]+[vars0[k] for k in ("a4","a3","a2","a1","a0")]+[z]*18
@@ -93,10 +95,11 @@ def data(prime=None, normal="beta"):
             eliminate(SF(j),{16:"kr",18:"kx",24:"K"}[j])
         else:
             fs.append(plug(SF(j)))
-    fs.append(plug(kx**3-xi*kr**3))
-    fs.append(plug(xi*vars0["inv"]-one))
-    if normal=="none":
-        fs=[p.compose(*[one if k=="xi" else v for k,v in vars0.items()]) for p in fs]
+    if normal in ("none","all"):
+        fs.append(plug(kx-kr))
+    else:
+        fs.append(plug(kx**3-xi*kr**3))
+        fs.append(plug(xi*vars0["inv"]-one))
     fs=[q for q in fs if q]
     labels=tuple(v for v in names if any(v not in p.unused_gens() for p in fs))
     print("case",normal,"mod",prime,"variables",labels,
@@ -109,13 +112,18 @@ def run():
     p.add_argument("--mod",type=int)
     p.add_argument("--normal",default="beta")
     p.add_argument("--out",default="/tmp/r8-ideal.sing")
+    p.add_argument("--algorithm",choices=("std","modStd","slimgb"),default="std")
     a=p.parse_args()
     names,fs,reads=data(a.mod,a.normal)
     equations=",".join(map(str,fs))
     with open(a.out,"w") as f:
         f.write(f"ring r={a.mod or 0},({','.join(names)}),dp;\n")
         f.write(f"ideal I={equations};\n")
-        f.write('option(prot); timer=1; ideal G=std(I);\n')
+        f.write('timer=1;\n')
+        if a.algorithm=='modStd':
+            f.write('LIB \"modstd.lib\"; ideal G=modStd(I,1);\n')
+        else:
+            f.write(f'ideal G={a.algorithm}(I);\n')
         f.write('"dimension";dim(G);"basis length";size(G);"vcount";vdim(G);\n')
         f.write('exit;\n')
 
