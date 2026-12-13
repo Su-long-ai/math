@@ -97,7 +97,35 @@ def common_deep_rectangle():
                same_true_rectangle_bases=sum(bank.values())))
 
 
+
+def signed_bank_identity():
+    from cmath import exp, pi
+    n = 11
+    ds = 42
+    x = list(range(3, n+3))
+    box = 110000
+    w = 1/123456
+    v = [1, 1j, 0, -1, -1j, .5, 1, 0, -1, 1j, 1]
+    c2 = defaultdict(complex)
+    for i,j in product(range(n), repeat=2):
+        c2[x[i]**3+x[j]**3] += v[i]*v[j]
+    for t in (-13, 0, 20):
+        arg = w+t/box
+        groups = defaultdict(complex)
+        for z,c in c2.items():
+            groups[z%ds] += c*exp(2j*pi*arg*z)
+        direct = sum(abs(sum(c*exp(2j*pi*(arg+a/ds)*z)
+                             for z,c in c2.items()))**2 for a in range(ds))
+        c4 = sum(c*b.conjugate()*exp(2j*pi*arg*(z-y))
+                 for z,c in c2.items() for y,b in c2.items() if not (z-y)%ds)
+        assert abs(c4-sum(abs(g)**2 for g in groups.values())) < 1e-7
+        assert abs(direct-c4*ds) < 1e-6
+        assert c4.real + 1e-7 >= abs(sum(groups.values()))**2/ds
+    print(dict(signed_native_modulus=ds, actual_pair_atoms=len(c2), real_modes=3))
+
+
 if __name__ == "__main__":
+    signed_bank_identity()
     common_deep_rectangle()
     check(range(2, 22), lambda x: x**3, 5, 7, 80)
     check([x for x in range(3, 40) if x%6 not in (0, 1)],

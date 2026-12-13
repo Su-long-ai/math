@@ -265,7 +265,94 @@ be aligned. The argument does not convert additive score cubes
 into cubes in the original raw roots, and cannot use the PTE
 cube identity on their roots.
 
+
+## 4. A signed, finite-phase-free roof in the reduced chart
+
+Take one fixed set of root weights \(v_x\), \(|v_x|\le1\), and
+\(F_v(\theta)=\sum_xv_x e(\theta f(x))\). Put
+\(c_h=\widehat{|F_v|^4}(h)\), the genuine signed coefficient of
+four raw slots, independent of the test angle. In the one-extra-prime
+case of §3 put \(B=m^{\zeta+o(1)}\), \(D'=RQq'=n^{2+o(1)}/B\),
+and \(K'=(Y-Y)\cap D'\mathbb Z\). Take a fixed
+\(\Lambda\asymp_f M^3\) larger than twice the full \(h\)-support
+diameter, and \(H\asymp \Lambda/\Omega=n^{1+o(1)}\).
+For any real offset \(w\), all actual tested points
+\[
+          w+a/D'+\tau/\Lambda,\quad a\bmod D',\quad |\tau|\le CH
+\]
+satisfy the physical bank bound, for every fixed \(s\ge4\),
+\[
+       \sum_{|\tau|\le CH}\sum_{a\bmod D'}
+               |F_v(w+a/D'+\tau/\Lambda)|^{2s}
+                    \le L n^{2s} H/B .                     \tag{6}
+\]
+In particular at most \(LH/B\) of these points can have
+amplitude \(n/n^{o(1)}\), for a specified subpower loss.
+The phase \(a/D'\) may equivalently be given by three coprime
+CRT coordinates of respective orders \(R,Q,q'\), each selected
+arbitrarily. The shared \(w\) and mask are not selected anew for
+each \(\tau\).
+
+Indeed with \(\sigma_z=\operatorname{coeff}_z(F_v^2)\), residue
+orthogonality gives a positive real function
+\[
+ \begin{split}
+ R_{D'}(\theta)
+   &= \sum_{h\in K'}c_h e(\theta h)
+     = \sum_{a\bmod D'}\left|\sum_{z\equiv a\,(\bmod D')}
+                                \sigma_z e(\theta z)\right|^2,\\
+ \sum_{a\bmod D'}|F_v(\theta+a/D')|^4&=D' R_{D'}(\theta).
+ \end{split}
+\]
+Every \(c_h\) is bounded by the unweighted \(C_4(h)\le Ln^2\).
+The higher short-window cap at the end of §3 says \(K'\) has
+at most \(L\) elements in any interval of width comparable to
+\(\Lambda/B\), with subpower variations harmless. Fejér
+majorization on \(|\tau|\le CH\), followed by the nonnegative
+absolute Gram bound, therefore gives
+\[
+ \sum_{|\tau|\le CH}|R_{D'}(w+\tau/\Lambda)|^2
+  \ \le\ L H\sum_{h\in K'}|c_h|^2
+  \ \le\ L H B n^4 .
+\]
+More explicitly, the kernel between \(h,h'\) is bounded by
+\(O_C(H(1+H|h-h'|/\Lambda)^{-2})\), by the fixed choice of
+\(\Lambda\). The number of \(h'\)'s in each consecutive interval
+of width \(\Lambda/B\) is \(O(L)\), and \(H\ge B/L\), so the
+row sum is \(O_C(LH)\). The offset contributes unit factors.
+At any \(\tau\) the second line of the exact identity is
+\(\le LD'B n^2\le Ln^4\). Bound the higher power by the square
+of this fourth-moment sum times \((Ln^4)^{s/2-2}\); the last
+two displays and \(D'B=n^{2+o(1)}\) give (6).
+
+There is also an actual signed **nonzero** layer at each such
+bright point. For any \(\theta\), residue Cauchy gives
+\(R_{D'}(\theta)\ge |F_v(\theta)|^4/D'\). At a bright \(\theta\)
+the lower is \(n^2 B/L\). Its exact \(h=0\) term is at most
+\(Ln^2\), and the terms with unweighted \(C_4(h)\) below a
+sufficiently small subpower threshold times \(n^2\) are negligible
+by \(|K'|\le LB\). The remaining real signed sum is still
+\(\ge n^2 B/L\). For these nonzero \(h\), the unweighted binary
+translation \(r_{Y-Y}(h)\ge n^2/L\) follows from the binary
+divisor multiplicities (the possible exceptional flat binary
+score contributes only \(O(Ln)\) away from \(h=0\)). Thus these
+same terms have large unweighted two-tooth stock by §1, while
+the signed probe here is only the fixed physical linear phase.
+In particular all three finite phases vanish on this signed
+layer exactly, not after an unsigned union bound.
+
+At \(B>1\) by a fixed power, (6) would contradict a densely
+populated native \(R\asymp H\) bright graph **in this reduced
+chart**. It does not assert the existence of that graph: the
+usual exact separated reading uses complementary finite factor
+of size about \(n\), not \(n/B\). With the smaller factor the
+direct chart has \(B\)-many genuine short residual readings,
+and partitioning into their modal values loses exactly the
+improvement in (6). This accounting leaves a true phase or
+cross-chart supply gap.
+
 The [finite regression](../experiments/original-binary-popular-sidebands.py)
 checks the exact nonzero Cauchy account, same-cell populations,
-and both physical power-mean lower bounds on literal cubic examples.
+both physical power-mean lower bounds, the common-deep rectangle,
+and signed residue Parseval on literal cubic examples.
 It does not verify typical-prime asymptotics.
