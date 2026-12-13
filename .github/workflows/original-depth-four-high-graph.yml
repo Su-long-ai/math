@@ -1,0 +1,17 @@
+name: True depth-four high graph and real high lags
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-depth-four-high-graph-and-true-lag-cubes.md'
+      - 'experiments/original_depth_four_high_graph.py'
+      - '.github/workflows/original-depth-four-high-graph.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_depth_four_high_graph.py
