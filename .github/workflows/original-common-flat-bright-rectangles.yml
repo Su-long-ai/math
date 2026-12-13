@@ -1,0 +1,17 @@
+name: Common native flat bright-chart rectangles
+on:
+  push:
+    paths:
+      - "checkpoints/original-common-flat-bright-rectangles.md"
+      - "experiments/original_common_flat_bright_rectangles.py"
+      - ".github/workflows/original-common-flat-bright-rectangles.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_common_flat_bright_rectangles.py
