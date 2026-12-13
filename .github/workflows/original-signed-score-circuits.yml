@@ -1,0 +1,20 @@
+name: Native signed score circuits
+on:
+  push:
+    paths:
+      - 'checkpoints/original-signed-score-circuits.md'
+      - 'experiments/original_signed_score_circuits.py'
+      - '.github/workflows/original-signed-score-circuits.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  finite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python experiments/original_signed_score_circuits.py
