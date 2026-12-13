@@ -4,7 +4,7 @@ This pays a geometrically rational subfamily of the supplied true-score quadric 
 \[
  S_K:\quad \phi(y)+\phi(z)+\phi(w)=K,\qquad \phi(t)=t^3+\kappa t,
 \]
-on the true positive monotone root tail of height \(O(M)\). Consider geometrically integral, rationally defined curves of class \(2H_{\rm hyp}\) on the smooth \(S_K\), cut by a quadric, in the setting of [the arithmetic Picard and four-pencil note](https://github.com/Su-long-ai/math/blob/10375209b849b4f5590a6196f03e6672e545a33a/checkpoints/original-nonpure-picard-and-four-pencils.md). The notation \(L=M^{o(1)}\) denotes subpower losses. All estimates concern actual integer points. In the pure case \(\kappa=0,\ K\ne0\), every genus-zero such curve costs \(L\) true points on the positive tail. In the nonpure case the same holds for genus zero with more than one infinity place. The remaining one-place nonpure fringe is specified below.
+on the true positive monotone root tail of height \(O(M)\). Consider geometrically integral, rationally defined curves of class \(2H_{\rm hyp}\) on the smooth \(S_K\), cut by a quadric, in the setting of [the arithmetic Picard and four-pencil note](https://github.com/Su-long-ai/math/blob/10375209b849b4f5590a6196f03e6672e545a33a/checkpoints/original-nonpure-picard-and-four-pencils.md). The notation \(L=M^{o(1)}\) denotes subpower losses. All estimates concern actual integer points. In the pure case \(\kappa=0,\ K\ne0\), every genus-zero such curve costs \(L\) true points on the positive tail. For every fixed nonpure cubic the same holds off an exceptional set of \(O_{f,\epsilon}(M^{3/20+\epsilon})\) actual ternary levels. Charging all true words at even those exceptional levels costs \(L n^4 M^{3/20+o(1)}\), below fifth scale at critical height.
 
 ## 1. Two or more infinity places
 
@@ -96,4 +96,42 @@ with \(\deg\mathcal R=20\). The primitive \(\mathcal R\) has unit leading coeffi
 \((a_0,q,\xi,K^\ast)=(1/36,0,0,0)\), contradicting \(\xi>0\).
 The exact checks, including the coefficient traces, exceptional gcds, modulus-11 certificate, and unique terminal rational lift, are reproducible in [the fixed script](https://github.com/Su-long-ai/math/blob/602ab31bee1777b0c39d8d81b5c7218eb42c78f4/experiments/check_one_place_sextic_coefficients.py#L100) and [the successful exact job](https://github.com/Su-long-ai/math/actions/runs/49136790092/job/151152277083). In contrast, direct untapered Groebner runs timed out and are not used as evidence.
 
-This eliminates one-place rational sextics in the pure case at the actual nonzero levels, completing the pure genus-zero fibre payment. The nonpure case with \(r=5,e=3,\beta\ne0\) is not decided here. Even in the pure case no statement about positive-genus irreducible quadric sections follows; the bounded supplied-surface problem needs these separately, and the unrestricted scalar even moment is still open.
+## 4. Nonpure \(\beta\ne0\): a high-degree exceptional-level map
+
+Keep the physical \(\kappa\ne0\) fixed. Along with the common rational scalar \(\sigma\) used to make \(\alpha=6\) (multiply physical coordinates by \(\sigma\)), use the same \(\beta\)-scaling as above. Rename the scaled depressed cubic parameter as \(s=\beta^{-1}\), put \(u=\sigma/\beta^5\), and denote the respective linear coefficients of \(R^\ast,X\) in the scaled (1) by \(k_R,k_X\). Then
+\[
+ k_R=\kappa u^2\ne0,\qquad k_X=k_Rs^2,\qquad
+                  \xi=s^6\ne0,\qquad K^\ast=K\,u^3.                         \tag{6}
+\]
+Use \(x\) for the scaled independent variable \(X\), \(p,q,a=a_0\) for the scaled coefficient variables (in formulas (4) the linear coefficient is now \(a(x)=-3x+a\), and \(b(x)=x+b_0\)). With \(k=x/4\), let
+\[
+\begin{split}
+ \mathscr P(x)&=E_2-\tfrac32 x C+3 k^2,\\
+ \mathscr Q(x)&=E_3+\xi x^3/4+\tfrac34 x C^2-\tfrac32 kxC+2 k^3.
+\end{split}
+\]
+The equations are \(\mathscr P=k_R\) and
+\(\mathscr Q=K^\ast+(k_R/4-k_X)x\). Solve in the very same order as in the pure case: coefficients \(4,3\) of \(\mathscr Q\) determine \(\gamma,\delta\), and \(2,1\) of \(\mathscr P\) determine \(b_0,\xi\). Thus \(k_R,k_X,K^\ast,\xi\) are explicit polynomials with fixed rational denominators in \((p,q,a)\), and the two equations for these three variables are
+\[
+                F=\mathscr Q_2=0,\qquad V=k_X^3-\xi k_R^3=0.                \tag{7}
+\]
+Here subscripts extract coefficients, after substitution. Clear constant rational denominators. The following are exact computations in the fixed scripts, not statistical tests:
+
+* In the exceptional slices \(1-12p=0,\ a=0,\ b_0=0\), the two equations have no rational solution complying with \(k_R\ne0\) and (6). The auxiliary univariate resultants have, apart from the already exceptional factor \(12p-1\), only factors of degrees \(6,6,17\), respectively, with no rational roots; the relevant \(12p-1\) lifts are also checked. [Exact jobs](https://github.com/Su-long-ai/math/actions/runs/49137133266/job/151153383420).
+* The **full unpruned** \(\operatorname{Res}_q(F,V)\) consists, up to scalar, of irreducible factors of degrees \(3\) and \(45\), each to power one. The degree-three factor is
+\[
+                 (12p-1)^3-72a(12p-1)-1296a^2 .
+\]
+The coefficient of \(q^2\) in the chosen cleared \(F\) is \(7776(12p-1)^2\), so projection is finite off that guard. The exact first nonconstant \(q\)-remainder is linear; after clearing denominators and removing common factors, its \(q\)-coefficient has bidegree \((27,16)\) in \((p,a)\). Its total degree is therefore at most \(43\), so it cannot vanish identically on the degree-\(45\) component. [Unpruned factorization](https://github.com/Su-long-ai/math/actions/runs/49137524719/job/151154665794) and [remainder degrees](https://github.com/Su-long-ai/math/actions/runs/49137217513/job/151153657127).
+* Off \(12p-1=0\) the cubic component is rationally parametrized by \(p=v^2/12,\ a=(v^2-1)(v-1)/36\). On it the generic \(q\)-gcd of (7) is \(q+v^3/108\). Substitution gives identically \(\xi=k_X=0\); (6) therefore excludes it except at finitely many exceptional specializations of the gcd. [Cubic-component check](https://github.com/Su-long-ai/math/actions/runs/49137524719/job/151154665545).
+* Over the exact degree-twenty number field defined by \(\mathcal R(p)\) from the pure computation, the first surviving specialized \(a\)-subresultant is linear. Its unique \(a\), together with the \(q\) read from \(k_R=0\), satisfies \(F=k_R=k_X=0\) with \(\xi,K^\ast,a b_0(1-12p)\) and the cubic projected factor all nonzero. [Exact number-field check](https://github.com/Su-long-ai/math/actions/runs/49137524719/job/151154665765).
+
+The last point really belongs to the unique dominant \((p,a,q)\) graph above the irreducible degree-\(45\) plane curve. Every local component of the two equations in affine three-space has dimension at least one; the projection at this point is finite since the leading \(q^2\) coefficient is a unit, while the other plane factor is nonzero. The nonzero generic linear remainder makes the dominant graph unique over \(\mathbf Q\). Its boundary point has residue degree exactly \(20\) over \(\mathbf Q\) (it contains \(p\) and the other coordinates lie in that field).
+
+Adjoin \(u,s\) as in (6) to any genuine component dominating this graph, and take its smooth projective normalization. The finite dominant map of curves has a point above that boundary point. There \(u^2=k_R/\kappa\) vanishes while \(K^\ast\) stays a unit. Thus the true \(K=K^\ast/u^3\) has a pole of residue degree at least \(20\) on each such irreducible \(\mathbf Q\)-component. In particular \(\deg(K)\ge20\). Components that do not dominate the graph project to the finitely many exceptional base points; at each of these the \(q\)-fibre is finite off the already removed guard, then \(u,s,K\) have finitely many possibilities too. Non-geometrically-integral components can contribute only finitely many rational points and are harmless as well. The full resultant, the separate guard checks and finiteness of the \(q\)-fibres are needed here: using only a pruned generic resultant would not justify these exclusions.
+
+Apply the single-anchor integer projection bound from [the bounded-divisor checkpoint](https://github.com/Su-long-ai/math/blob/10375209b849b4f5590a6196f03e6672e545a33a/checkpoints/original-bounded-four-head-surface-divisor.md#2-an-effective-integer-anchor-bound-for-the-stein-degree) to each fixed cover of the \(K\)-line. Indeed a rational point above an integer \(K\) supplies a rational root of a primitive-element polynomial, made monic and integral coordinatewise by multiplying the root by the leading coefficient; ignore the finitely many bad base values. With \(|K|\ll_f M^3\) and degree at least twenty this gives \(O_{f,\epsilon}(M^{3/20+\epsilon})\) actual integer levels. There is no reliance on a conjectural supply of rational points on the coefficient curve.
+
+At any such fixed actual \(K\), with at most \(Ln\) ternary roots, at most \(n\) choices of an actual head \(x\), and four-score weight \(r_{K+\phi(x)}\le Ln^2\), the original octet cost is at most \(Ln^4\). Thus all exceptional levels together cost \(L n^4 M^{3/20+o(1)}\), enough even if every old word at those levels is charged. This proves the genus-zero sextic payment for every fixed cubic at critical height. The exact computations are contained in the [fixed script](https://github.com/Su-long-ai/math/blob/2afc3638653a43689b7e51e49121d1a060114202/experiments/check_one_place_sextic_coefficients.py) and run on the authorized repository Actions; no finite sample is being substituted for the pole or covering argument.
+
+Positive-genus irreducible quadric sections, a supply of a surface prescribed by actual four-score, and the unrestricted scalar moment are all distinct open steps here.
