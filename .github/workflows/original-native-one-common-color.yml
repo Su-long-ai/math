@@ -1,0 +1,17 @@
+name: Exact native same-colour signed chords
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-native-one-common-color.md'
+      - 'experiments/original_native_one_common_color.py'
+      - '.github/workflows/original-native-one-common-color.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_native_one_common_color.py
