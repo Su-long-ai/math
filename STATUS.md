@@ -1,5 +1,9 @@
 # STATUS
 
+## Physical projection at polynomial moduli (PROVED); exact scalar cut still OPEN
+
+[Proof](checkpoints/original-polynomially-sampled-physical-projection.md): for $|2Y|\le n^{o(1)}|Y|$, polynomial height, $|Y|=n^{b+o(1)}$, $Q=n^{\beta+o(1)}$ and a prechosen scale-bounded degree-$h$ polynomial $G$, one has $|Y\bmod G(p)|=n^{\min(b,h\beta)+o(1)}$ at almost every prime or integer $p\asymp Q$. Primitive parts, repeated factors and ideal gcd losses are accounted for. The critical near-sixth digit model admits arbitrary fixed monic remainder blocks and a simultaneous most-significant block through half the precision. [Finite checks](experiments/original_polynomial_precision.py) are separate from the density theorem. This does not produce early secant candidates or control an arbitrary central excess.
+
 ## Proved necessary common-prime model, not a fifth-moment-exponent proof (OPEN)
 
 [Adjacent-modulus interpolation and digital charts](checkpoints/original-adjacent-moduli-and-common-field-stencils.md) transfer the optimal low-fold projection to every fixed-weight subproduct of one neighbouring stencil, with small common spacing. At $M=n^{2+o(1)}$ under $|j f(X)|\le n^{2+o(1)}$ for fixed $j$, all true score digits split on any full order-$k$ raw jet stencil, after a single subpower loss; multiplicities and integer carries are included. Both raw and pair-score word energies are $\le n^{2+o(1)}$. [Finite calibration](experiments/original_adjacent_stencil.py) includes two actual fifth-scale inputs and the synthetic rank warning. Next falsifier: gain rank on adjoining a genuine output digit to the tap columns under the simultaneous energy and carry constraints. No unrestricted bound is claimed.
