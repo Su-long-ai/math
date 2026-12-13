@@ -1,0 +1,17 @@
+name: Genuine low score digits and the raw gap gate
+on:
+  push:
+    paths:
+      - "checkpoints/original-low-score-digit-gap-gate.md"
+      - "experiments/original_low_score_digit_gap_gate.py"
+      - ".github/workflows/original-low-score-digit-gap-gate.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_low_score_digit_gap_gate.py

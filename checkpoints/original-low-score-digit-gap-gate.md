@@ -1,0 +1,74 @@
+# Genuine low digits and the dilute raw-gap gate for common-field charts
+
+**A necessary calculation in the near-sixth low-fold model, not a proof of the unrestricted moment.** The simple nonlinear chart examples store one (or more) genuine score digits as linear readings of the entire raw word. Such examples can pass the almost-diagonal **total** raw energy and the prescribed Hermite projection tests. They cannot pass the stronger physical estimate on the progression of raw gaps divisible by the native prime. This narrows the useful next falsifier: it must combine the actual charts strongly enough to recover a predominantly linear digit reading, or supply a genuinely nonlinear obstruction.
+
+We use the [simultaneous physical charts](https://github.com/Su-long-ai/math/blob/c036571aeff60ede54424db0a4e84d35f8c1ff71/checkpoints/original-polynomially-sampled-physical-projection.md) and the [all-grid gap bound](https://github.com/Su-long-ai/math/blob/main/checkpoints/original-critical-all-grids-and-raw-square-lifting.md) as inputs where indicated. Fix \(k\ge 4\), physical height \(M=P^{k+o(1)}\), \(n=P^{k/2+o(1)}\), and a native prime \(P\). Let \(R_x=(a_0,\ldots,a_{k-1})\) be the actual integer base-\(P\) word (ordinary or balanced, with constant carry choices); \(a_0\bmod P=x\bmod P\). Write \(L=P^{o(1)}\).
+
+## 1. A short affine menu cannot store even the first score digit
+
+Assume the physical gap estimate
+\[
+  \sum_{0<|j|\le K} m(Dj)^2 \le L\max(n,K),\qquad
+  m(h)=\#\{x,x+h\in X\}.
+\]
+If a subset \(X_*\) of size \(m\gg P\) satisfies
+\[
+     \ell(R_x)=F(a_0)+e_x\quad\bmod P,\qquad e_x\in E,\quad |E|=J,
+     \tag{1}
+\]
+where \(\ell\) is a fixed linear form independent of the first-coordinate form, then
+\[
+                  m\ll_k L P^{k/2-1/4}J^{1/2}.                 \tag{2}
+\]
+The function \(F\) may be entirely arbitrary. Constants, a bounded height factor and all subpower losses can be absorbed into \(L\).
+
+In fact at least \(m^2/P-m\) ordered distinct pairs in \(X_*\) have equal \(a_0\bmod P\). Their digit difference modulo \(P\) lies in the union of at most \(J^2\) parallel codimension-two affine spaces
+\[
+                v_0=0,\qquad \ell(v)\in E-E.
+\]
+A fixed vector \(v\bmod P\) determines at most \(O_k(1)\) physical differences \(h\): each actual digit difference has \(O(1)\) possible lifts in an interval of length \(O(P)\), and the sum of lifted digits times powers of \(P\) is the true difference. Thus at most \(O_k(J^2 P^{k-2})\) nonzero multiples of \(P\) support these pairs. Cauchy gives a lower bound \(\gg_k m^4/(J^2 P^k)\) for the nonzero raw-gap square sum on this progression. The assumed upper bound with \(D=P\), \(K=\lceil 2M/P\rceil\) is \(LP^{k-1}\), proving (2). More generally the proof only needs the asserted difference menu for \(m^2/(LP)\) pairs, not pointwise (1).
+
+For \(F(a_0)=f(a_0)\bmod P\), a reading proportional to the first coordinate is no exception when \(f\) is a fixed true cubic and \(P\) is large. Each error fixes a nonconstant cubic in \(a_0\), with at most three roots. If \(B_b=|X\cap(b+P\mathbb Z)|\), the all-grid estimate and Cauchy give
+\[
+     \sum_b B_b^2=n+\sum_{0<|j|\le 2M/P}m(Pj)\le LP^{k-1}
+                 \le Ln^2/P.
+\]
+The at most \(3J\) possible classes thus have total size at most \(Ln\sqrt{J/P}\). In particular no subpower menu of true affine readings (including proportional ones) fits the all-grid budget.
+
+The same conversion quantifies the Fourier test. For \(1\le r\le k/2\) fix a low prefix \(t=(a_0,\ldots,a_{r-1})\), and let \(A_t\) be its set of remaining digit vectors in \(\mathbb F_P^{k-r}\). Define \(B(\xi)=\sum_t|\sum_{u\in A_t}e_P(\xi\cdot u)|^2\). Its diagonal is exactly \(n\). All nonzero difference vectors for same-prefix pairs lift with bounded multiplicity to physical gaps divisible by \(P^r\), so by Plancherel
+\[
+          \sum_\xi |B(\xi)-n|^2 \ll_k L P^{2(k-r)}.            \tag{3}
+\]
+Thus at most \(L\) distinct Fourier modes can have \(B(\xi)-n\ge P^{k-r}/L\) (with an enlarged subpower \(L\)). A large cluster of such modes need not come from a pointwise affine graph.
+
+## 2. Two real score digits can pass the weaker tests
+
+Here is an explicit sampling procedure verifying that the total raw energy alone does not replace (2). Put \(k=2d\), \(d\ge4\). Uniformly list the \(P^d\) low digit words \(u=(a_0,\ldots,a_{d-1})\); delete the \(O_f(1)\) values \(a_0\) with \(f'(a_0)=0\bmod P\) if desired. In positions \(d,d+1\) place respectively
+\[
+       b_0=f(a_0)\bmod P,\qquad
+       b_1=\left(f'(a_0)a_1+\left\lfloor f(a_0)/P\right\rfloor\right)\bmod P.
+       \tag{4}
+\]
+Fill positions \(d+2,\ldots,2d-1\) independently uniformly for each word. Let \(x(u)\) be the corresponding physical integer. Formula (4) consists of the **first two actual base-\(P\) digits of \(f(x(u))\)**, not of a proxy score. Both are linear readings of the full raw word in every full Hermite chart. No statement about small growth of actual \(f(x(u))\) is made.
+
+*Total raw energy.* The two-coordinate graph \(B_2=(a_0,a_1,b_0,b_1)\) has additive energy \(O_f(P^4)\) over \(\mathbb F_P\), even if the carry function of \(a_0\) in (4) is changed arbitrarily. Fix the common \(a_0\)-sum \(s\). If \(3 a s+2b\ne0\) for \(f(T)=aT^3+bT^2+cT+e\), the common \(b_0\)-sum determines the unordered \(a_0\)-pair; for a distinct pair the two \(f'\) values differ and the common \(a_1\)-sum and \(b_1\)-sum determine the two \(a_1\)'s. The repeated-\(a_0\) cases cost \(O(P^4)\) in total by the common \(a_1\)-sum alone. For the single exceptional \(s\), the slopes within each \(a_0\)-pair agree. If the slopes of two compared pairs differ, their common \(a_1\)-sum is fixed, giving \(O(P^4)\) overall; if they agree there are \(O(1)\) matching \(a_0\)-pairs per \(a_0\), again giving \(O(P^4)\). The remaining low-coordinate sums contribute \(P^{3(d-2)}\) possible quadruples. Outside ordinary multiset diagonals, each remaining high-coordinate constraint on a quadruple costs \(1/P\) independently. Thus the expectation of full word energy is \(O_f(P^{2d})\). An actual additive equality differs from a vector equality by one of \(O_k(1)\) fixed carry vectors, each of which costs at most the vector energy by Cauchy. The real integer energy is therefore \(P^{2d+o(1)}\) for a joint good sample.
+
+*Maximum raw gap.* For any nonzero physical gap \(h\), \(h\bmod P^d\) is nonzero whenever a pair exists (the low word is unique). The candidate directed edges are a permutation \(u\mapsto u+h\bmod P^d\), splittable into three matchings. In one matching the high independent coordinates cost \(P^{-(d-2)}\) per edge, without even imposing the first two high-digit constraints. The mean is \(O(P^2)\). A binomial tail and a union bound over \(O(P^{2d})\) possible gaps give \(\max_{h\ne0}m(h)\ll P^2\log P\) with probability tending to one. For \(d\ge4\) this is at most \(P^{d/2+o(1)}\).
+
+*Hermite and real projections.* Prescribe any fixed finite collection of total-order-\(d\) profiles, allowing \(t\) genuine top coordinates as part of the profile. For \(t\le d-2\), the top coordinates fix \(t\) of the independent high digits. With \(e_0\) jets at zero, those jets just give the first \(e_0\) raw low digits. The remaining independent high columns at nonzero jets have rank \(\min(d-2-t,d-e_0-t)\): they are consecutive powers starting at \(T^{d+2}\), and this common factor is a unit at every nonzero node. Thus only \(\max(0,2-e_0)\) dimensions remain after these random variables.
+
+For \(e_0=0\), remove the rank of unused uniform low coordinates \(a_j\), \(j\ge2\), from this residual projection. The remaining one or two linear forms read \(B_2\). A nonzero form on \(B_2\) has fibres \(O_f(P)\): the \(a_1\)-slope is a constant plus a constant times \(f'(a_0)\); if identically zero, the form is a nonconstant polynomial in \(a_0\). Two independent forms have collision count \(O_f(P^2)\) whenever their \(2\times2\) coefficient matrix on \((a_1,b_1)\) is not identically zero. At rank two, compare two \(a_0\)'s and solve the two equations for their respective \(a_1\)'s except when \(f'(a_0)=f'(a_0')\), which gives only \(O_f(P)\) pairs and at most \(P\) choices each. At rank one, one nonconstant test on \(a_0\) alone restricts to \(O_f(P)\) pairs of \(a_0\)'s and the other gives \(O(P)\) choices of \(a_1,a_1'\) except for \(O_f(1)\) exceptional \(a_0\)-pairs. Rank zero would put the first raw coordinate in the span of the chosen projections; applying this to the monic product \(G(T)\) of the prescribed nonzero jet factors is a contradiction, because \(G(0)\ne0\) and no top coordinates of \(G\) are present.
+
+For \(e_0=1\), the only remaining form after fixing \(a_0\) must either read a free low coordinate or have a nonzero \((a_1,b_1)\) coefficient. Otherwise the coefficient of \(T^d\) would lie in the projection span with the first coordinate. Applying to \(T^tG(T)\), now with \(G\) including \(T\), contradicts this since \(\deg(T^tG)=d\). Such an \(a_1\) test is uniformly distributed except on \(O_f(1)\) fixed exceptional values of \(a_0\), which may be removed simultaneously. For \(e_0\ge2\) there is no residual. For \(t=d-1\) or \(d\), the projection exposes \(b_1\) or both \(b_0,b_1\); the possible extra scalar jet is supplied by \(a_0\) at zero or by \(a_2\) at a nonzero node. Removing the critical \(a_0\)'s as above makes these cases uniform up to a constant. In all cases two distinct inputs with the same deterministic residual agree on the random output coordinates with probability \(P^{-\mathrm{rank}}\). The expected collision count of each profile is \(O_{k,f}(P^d)\). Markov with a subpower threshold and a finite union bound give one joint good sample.
+
+**The model decisively fails the all-grid bound.** Its highest block encodes \(b_0=f(a_0)\bmod P\) linearly and independently of \(a_0\); (2) applies to the entire model. More explicitly, native same-\(a_0\) pairs have \(\gg P^{2d-1}\) weight, and all their gaps occupy \(O(P^{2d-2})\) true integers. They cost \(\gg P^{2d}\) on \(D=P,K=O(P^{2d-1})\), a power above the all-grid allowance. This is why the model is a warning about the weaker tests, not a counterexample to the conditional low-fold model or to the moment.
+
+For a smaller pure single-digit illustration, as independently observed by the PTE auxiliary, use \(k=4\) and \(R(T)=a+bT+b^2T^2+f(a)T^3\): its two-dimensional pair/jet projections have bounded fibres and its total raw energy is \(O(P^4)\), but the same \(D=P\) loss already excludes it.
+
+## 3. An exact integer divisibility test, and the remaining cost
+
+Suppose an actual score-digit decomposition uses true integer evaluation axes at \(k\) taps \(\lambda_j=A c_j\), with the \(c_j\) distinct and nonzero. An axis difference vanishes at all but its one tap, **as an exact integer evaluation**, not merely mod \(P-\lambda_j\). Monic integer polynomial division implies that its constant term is divisible by \(A^{k-1}\). Hence on one fixed affine translate of the sum of all these axis spaces, the genuine low score digit lies in one residue modulo \(A^{k-1}\). This remains true for Hermite axes by counting the multiplicities of the other jet blocks. If such exact decompositions existed on \(n/L\) true roots with \(A^{k-1}\) a fixed power of \(P\), the native raw residue Cauchy bound from §1 and the at-most-three fibres of \(f\bmod P\) would forbid them.
+
+For bounded taps this is not an asymptotic contradiction. Growing the taps cannot simply be inserted into the existing stencil proof: for degree \(r-1\) score words their true evaluation intervals may have length \(O(P A^{r-1})\). The cost of resolving the carries on all these intervals is larger than the \(A^{k-1}\) gain. Reversing the score word and using small rational taps instead reintroduces the same powers of \(A\) when clearing denominators. Pre-coloring by the true low digit modulo \(A^{k-1}\) pays for the gain and is circular. What remains is to obtain small-complexity true carry information without absorbing that gain, or to force a sparse affine reading by combining different degree, remainder and real blocks.
+
+The [finite exact runner](../experiments/original_low_score_digit_gap_gate.py) checks the carry-to-physical conversion and the two-digit separation on explicit samples. None of its tests proves the sample estimates asymptotically; those follow from the counting above.
