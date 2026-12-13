@@ -1,0 +1,17 @@
+name: Real displacement and chord difference combs
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-real-d-chord-combs.md'
+      - 'experiments/original_real_d_chord_combs.py'
+      - '.github/workflows/original-real-d-chord-combs.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_real_d_chord_combs.py
