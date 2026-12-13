@@ -1,0 +1,21 @@
+name: Astra subcritical native and product-comb calibrations
+
+on:
+  push:
+    branches:
+      - research/astra63-analytic-upper
+    paths:
+      - notes/support-astra63-subcritical-native-and-product-combs.md
+      - experiments/astra63_subcritical_native_and_product_combs.py
+      - .github/workflows/astra63-subcritical-native-and-product-combs.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  calibrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/astra63_subcritical_native_and_product_combs.py
