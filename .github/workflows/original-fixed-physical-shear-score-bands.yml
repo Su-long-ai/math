@@ -1,0 +1,17 @@
+name: Fixed physical shear and tilted score bands
+on:
+  push:
+    paths:
+      - "notes/original-fixed-physical-shear-score-bands.md"
+      - "experiments/original_fixed_physical_shear_score_bands.py"
+      - ".github/workflows/original-fixed-physical-shear-score-bands.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  shear-bands:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_fixed_physical_shear_score_bands.py
