@@ -1,0 +1,100 @@
+name: Macro carry finite calibration
+on:
+  push:
+    branches:
+      - research/astra63-secant-algebra
+    paths:
+      - '.github/workflows/astra63-macro-carry-calibration.yml'
+permissions:
+  contents: read
+jobs:
+  genuine-integer-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check true periodic-carry example
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from collections import Counter
+          from fractions import Fraction
+          from math import log, sqrt
+
+          def entropy(counter):
+              total = sum(counter.values())
+              return log(total)-sum(a*log(a) for a in counter.values() if a)/total
+
+          def triangular(j):
+              return [min(k+1,2*j-1-k) for k in range(2*j-1)]
+
+          def one_macro(l, j, test_slopes):
+              q=int(sqrt(l)); assert q*q==l
+              base=4*j+1
+              noise=triangular(j)
+              products=[(a,b,x*y) for a,x in enumerate(noise)
+                                    for b,y in enumerate(noise)]
+              grouped=[Counter() for _ in range(l)]
+              by_sum=[Counter() for _ in range(2*l-1)]
+              for t in range(l):
+                  for u in range(l):
+                      s=t+u
+                      a=s%l
+                      cq=(t%q+u%q)//q
+                      cl=s//l
+                      assert (t%q+u%q) == a%q+q*cq
+                      grouped[a][(cq,cl)]+=1
+                      by_sum[s][cq]+=1
+              hnoise=2*entropy(dict(enumerate(noise)))
+              avg=0.
+              for a, weights in enumerate(grouped):
+                  assert sum(weights.values())==l
+                  actual=Counter()
+                  for (cq,cl), w in weights.items():
+                      for ai,bi,z in products:
+                          actual[base*(a%q+q*(ai+cq))+bi+cl]+=w*z
+                  avg+=entropy(actual)/l
+              mutual=avg-hnoise
+              assert 0<=mutual<=8*log(4*j+4)/j
+              print(f'L={l} J={j} true I(T;Z)={mutual:.8f}')
+              if not test_slopes: return mutual
+
+              target=Counter({s:min(s+1,2*l-1-s) for s in range(2*l-1)})
+              for b in (Fraction(-1,2),Fraction(0),Fraction(1,7),
+                        Fraction(base//2),Fraction(base)-Fraction(1,2),
+                        Fraction(base),Fraction(base)+Fraction(1,2),
+                        Fraction(2*base)):
+                  intercept_counts=Counter()
+                  actual=Counter()
+                  conditional=0.
+                  for s, weights in enumerate(by_sum):
+                      a=base*(s%q)-(b*s).__floor__()
+                      intercept_counts[a]+=1
+                      local=Counter()
+                      for cq,w in weights.items():
+                          for ai,bi,z in products:
+                              local[a+base*q*(ai+cq)+bi]+=w*z
+                      actual.update(local)
+                      conditional+=target[s]*entropy(local)/(l*l)
+                  information=entropy(actual)-conditional
+                  assert max(intercept_counts.values())<=2*l//q+1
+                  assert information>0
+                  print(f'  slope {b}: true I(S;corrected tail)={information:.8f}')
+              return mutual
+
+          l=16; q=4; j=3; base=4*j+1
+          y={t+l*(base*(t%q+q*v)+u)
+             for t in range(l) for v in range(j) for u in range(j)}
+          assert len(y)==l*j*j
+          sums={0}
+          for k in range(1,5):
+              sums={s+t for s in sums for t in y}
+              assert len(sums)<=2*k**3*len(y)
+              print(f'actual {k}-fold cardinality: {len(sums)}')
+
+          previous=1.
+          for j in (4,12,32):
+              current=one_macro(64,j,False)
+              assert current<previous
+              previous=current
+          one_macro(256,8,True)
+          PY
