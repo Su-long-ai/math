@@ -1,3 +1,23 @@
+## Scalar cut / reuse actual moduli in all four chords (OPEN)
+
+[Physical partition theorem](checkpoints/original-reusable-raw-cubic-fibres.md),
+[exact checks](https://github.com/Su-long-ai/math/actions/runs/49172655714/job/151266837159).
+Assume \(H(d)\ge T/n^{o(1)},\ T=T_8\ge n^{5+\delta}\);
+\(\lambda=\sqrt T/n^2\). For **any** prescribed good prime
+\(p\le\lambda n^{-\eta}\), imposing \(p\) on all four true raw
+chords retains \(T/(p^3 n^{o(1)})\) signed mass in a size-dyad
+subcohort, not just \(T/p^4\), all eight roots distinct.
+Two different prescribed primes \(p,q\asymp\sqrt n\), one on
+each pair of chords, give \(T/(p^2q^2 n^{o(1)})\) with
+\(pq\mid v\ne0\) on the very lag carrying \(d\).
+More generally common shifts cost an lcm; a separate old
+\(\ell\asymp n\) can be retained within the stated budget. The
+[companion addendum](notes/support-astra63-proper-c6-true-translate-lift.md#both-books-four-distinct-auxiliary-primes)
+instead preserves four different auxiliary primes in an average
+with a large old mark. There is no assumption of bottom saturation
+in either signed result. Next test: upper an actual reusable
+two-factor ledger for some suitable modulus pair, not all of them.
+
 ## Scalar cut / one true chord, old mark and real displacement (OPEN)
 
 [Signed chord combs](checkpoints/original-real-d-chord-combs.md),

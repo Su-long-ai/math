@@ -1,5 +1,24 @@
 # STATUS
 
+## Non-averaged signed supply for prescribed physical partitions (OPEN)
+
+[Proved partition lower](checkpoints/original-reusable-raw-cubic-fibres.md)
+with a true integer lag, nonzero and all eight roots distinct.
+At a winning \(d\), let each book impose its own partition of
+root labels into \(P_i\) classes, refining score modulo \(g_i\)
+with at most \(R_i\) classes per residue. For
+\(m=\operatorname{lcm}(g_1,g_2,\ell)\), \(P_i\ll\lambda n^{-\eta}\),
+\(mR_1R_2\ll\lambda^2 n^{-\eta}\), the same physical phase on
+\(m\mid v\) survives at \(T/(m R_1R_2P_1P_2 n^{o(1)})\)
+in selected size cells. Use common aliases and **signed**
+single-coincidence deletion before the finite graph count.
+A [separate note](notes/support-astra63-proper-c6-true-translate-lift.md)
+also proves a proper translated six-cycle supply in the large
+sixth-energy regime and four independent actual-prime marks
+on a general winner in an averaged version. These are lower
+supplies, not early menus or a central upper.
+[Controls](https://github.com/Su-long-ai/math/actions/runs/49172655714/job/151266837159).
+
 ## Actual signed transverse chord and true-angle returns (OPEN)
 
 **Proved supply, not a closure.** [Two wave placements](checkpoints/original-real-d-chord-combs.md)
