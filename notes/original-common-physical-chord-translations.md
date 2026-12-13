@@ -275,3 +275,50 @@ The right side is an integer and is independent of the vertex modulo
 \(p\). This is a simultaneous chart for actual rooted chords, not
 a statement that the first digit \(t\bmod p\) itself is affine on
 the Boolean cube, nor that the true raw carry vanishes.
+
+
+**A genuine unit two-face is forbidden in the doubled raw chart.**
+Suppose \(p>3\), \(L_r=f'(r)\), \(d_0\), and
+\(6aL_r-8B_r^2\) are all units modulo \(p\), with \(a\) the leading
+coefficient. The last polynomial in \(r\) is nonzero with at most
+two exceptional residues for all large enough \(p\). In one true
+score parallelogram whose four scores are fixed modulo \(p^4\),
+assume both raw readings \(t_\omega,u_\omega\) are affine in the
+two Boolean variables **modulo \(p^3\)**. Let their respective
+increments be \(\alpha_i,\beta_i\). The preceding affine carry
+identity gives
+\[
+ \alpha_i\equiv\beta_i\pmod p,\qquad
+ \alpha_i-\beta_i\equiv-2B_r d_0 p\,\alpha_i/L_r\pmod{p^2}.
+\]
+The four true cubic scores must have zero second face as integers.
+Computing it modulo \(p^4\) on the hypothesized raw affine
+readings gives
+\[
+ \Delta_{12}c\equiv
+       p^3d_0\alpha_1\alpha_2(6a-8B_r^2/L_r)\pmod{p^4}.
+\]
+Indeed the linear parts cancel; the quadratic difference is
+\(2B_rp^2(\alpha_1\alpha_2-\beta_1\beta_2)\) and the cubic
+second difference modulo \(p\) after division by \(ap^3\) is
+\(6d_0\alpha_1\alpha_2\). This is a contradiction when both steps
+\(\alpha_i\) are units. The same argument includes a genuine
+score three-term progression with a repeated unit direction.
+
+Equivalently, at fixed \(c\bmod p^4\) unit Hensel gives the unique
+\(u\bmod p^3\) at each \(t\bmod p^3\), of the form
+\[
+ u=t-d_0+p(A t+B_0)+p^2(C_2t^2+C_1t+C_0)\pmod{p^3},\qquad
+ A=2B_r d_0/L_r,\quad C_2=d_0(3aL_r-4B_r^2)/L_r^2\pmod p.
+\]
+The leading coefficients come from the \(t\)-coefficient at order
+\(p\) and \(t^2\)-coefficient at order \(p^2\) in the true chord
+equation. The graph is consequently a linear normalization of
+\((t,\bar t^2)\) in \(\mathbb Z/p^3\times\mathbb F_p\).
+Adding this raw graph to the score alphabet costs up to \(p^4\)
+in pair projection. The score cube supplier above does not
+also supply affine readings in this raw graph with unit steps:
+a general pair-energy lower bound pays \(p^4\), whereas the
+raw faces with a vanishing direction modulo \(p\) may already
+absorb that lower bound. No missing relative equidistribution
+or exact raw linearity is assumed here.
