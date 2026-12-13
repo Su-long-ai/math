@@ -1,0 +1,17 @@
+name: Adjacent moduli and common digital stencils
+on:
+  push:
+    paths:
+      - "checkpoints/original-adjacent-moduli-and-common-field-stencils.md"
+      - "experiments/original_adjacent_stencil.py"
+      - ".github/workflows/original-adjacent-stencil.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_adjacent_stencil.py
