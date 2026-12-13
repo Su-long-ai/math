@@ -150,6 +150,69 @@ def exponent_ledger():
     return n_cases
 
 
+
+def nonpure_flex_and_four_nonzero():
+    flex_checks=0
+    for q in (-3,-2,0,2,3):
+        g=lambda v:v**3-3*q*q*v
+        for c,y,w in product(range(7,19),range(3,13),range(8,16)):
+            z=c-y
+            if z<3:
+                continue
+            K=2*g(Fraction(c,2))+g(q)
+            assert g(y)+g(z)+g(w)-K == (
+                3*c*(y-Fraction(c,2))**2+(w-q)**2*(w+2*q)
+            ) > 0
+            flex_checks+=1
+
+    # Exact joint (cubic score, nonzero weighted raw reading) sixth moments.
+    # Multiplication by each nonzero integer coefficient preserves the circle.
+    norms_checked=0
+    for k in (0,-7,-12,5):
+        A=range(3,15)
+        triples=list(product(A, repeat=3))
+        g=lambda v:v**3+k*v
+        joint=Counter((sum(map(g,w)),sum(w)) for w in triples)
+        assert max(joint.values())<=12  # a finite fixture, not a universal cap
+        sixth=sum(v*v for v in joint.values())
+        for a,b,c in ((1,2,3),(7,-2,1),(3,3,3),(-4,-7,3)):
+            other=Counter((sum(map(g,(x,y,z))),a*x+b*y+c*z)
+                          for x,y,z in triples)
+            assert sum(v*v for v in other.values())<=sixth
+            norms_checked+=1
+
+    # Distinct physical cubic charts: leading then quadratic then constant
+    # remembers eta, lambda, H, even for arbitrary rational signs/ratios.
+    seen=set()
+    for a,h,H in product((Fraction(-3,2),Fraction(-1),Fraction(1,3),Fraction(2)),
+                         (Fraction(-7,3),Fraction(0),Fraction(5)),range(7,12)):
+        k=-7
+        coeff=(1/a**3,-3*h/a**3,3*h*h/a**3+k/a,
+               H-h**3/a**3-k*h/a)
+        assert coeff not in seen
+        seen.add(coeff)
+        for e in (-2,0,3):
+            v=(h-e)/a
+            assert sum(b*e**(3-i) for i,b in enumerate(coeff))==H-v**3-k*v
+
+    # Corrected direction-crossing lower gain at every excess.
+    comparisons=0
+    for delta,R,s,r in product(
+        map(Fraction,("0.01","0.05","0.1","0.167")),
+        map(Fraction,("1.02","1.2","1.5","1.9")),
+        map(Fraction,("0.2","0.5","0.8","0.95","1.0")),
+        map(Fraction,("0.03","0.1","0.3","0.6"))):
+        T=5+delta
+        if R<T-4 or R+s<T-3:
+            continue
+        N=T-R-r-s
+        Q=T-2*R
+        gain=2*N+3*s+2*r-3-2*Q
+        assert gain==2*R+s-3 and gain>=2*delta
+        comparisons+=1
+    return flex_checks,norms_checked,len(seen),comparisons
+
+
 if __name__=='__main__':
     roots=range(2,15)
     checks=0
@@ -166,3 +229,5 @@ if __name__=='__main__':
     print("singular chart",tangent_cubic_normalization())
     print("genuine product & affine targets",product_and_affine_fixtures())
     print("dyad exponents",exponent_ledger(),"and total raw checks",checks)
+    print("nonpure flex, joint sixth, distinct charts, all-excess exponents",
+          nonpure_flex_and_four_nonzero())
