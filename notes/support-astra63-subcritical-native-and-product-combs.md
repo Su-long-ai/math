@@ -869,3 +869,112 @@ near-sixth model, the bound on the true \(p^3\)-kernel and the
 positive full-grid mean allow only \(\mathcal L\max(1,p^3/n^2)\)
 such high two-angle lags at that denominator, far fewer than \(p^2\).
 A receiving estimate must accept the actual full frequencies.
+
+
+## 13. Cross the true raw matches, keeping the two literal slot retunes
+
+In the preceding near-sixth model there is also a joint positive
+supply where the actual raw marks are **crossed** relative to the
+two retune slots. Take \(p\le n^{1-\epsilon}\) with its critical
+same-\(p\) chord cap, as above. Let \(B\) be a one-retune bank
+of size \(P/\mathcal L\), injective modulo \(P\), from §12:
+for each actual \(h\in B\), the true common anchors at \(0,d,h/D\)
+give, with \(Z(v)=|F(v+d)F(v)|^2\),
+\[
+               \int Z(v)|F(v+h/D)|^4\,dv\ge n^6/\mathcal L.
+\]
+All root sums here are on the same fixed alphabet. One may
+first trim its raw \(p\)-rows of load exceeding
+\(n p^{-1+\sigma}\), for a sufficiently small fixed
+\(0<\sigma<1/2\). The same-\(p\) raw cap pays only
+\(\mathcal L n/p^\sigma\) deleted roots, so the starting
+\(n/\mathcal L\) highs at \(0,d\) are retained; build \(B\)
+on that trimmed alphabet. Its actual score kernels are
+subsets of the original kernels.
+
+Let \(d_0\) be a \(D\)-grid value equal to \(d\) if \(d\) is
+already on that grid. For a general specified real \(d\), take
+the nearest such \(d_0\), and choose the fixed depth \(r\)
+large enough that \(D\gg M^3 n^c\) for some fixed \(c>0\).
+The point of \(d_0\) is only to keep the new retunes exactly on
+the fine grid; the original real \(d\) is never changed in the
+signed equation. For independently chosen \(h_1,h_2\in B\)
+set
+\[
+              \eta_1=h_1/D-d_0,\qquad \eta_2=h_2/D.
+\]
+When \(d=0\), or any exact chosen fine-grid \(d\), no additional
+depth or phase approximation is needed.
+
+Write \(F_s\) for the sum in raw class \(s\bmod p\), use the
+standard Hermitian pairing on its \(p\)-vector of values, and set
+\[
+ J(\eta_1,\eta_2)=\int Z(v)
+     \left|\sum_s F_s(v+d+\eta_1)\overline{F_s(v+\eta_2)}\right|^2\,dv .
+\]
+For \(v_h=(F_s(v+h/D))_s\) and \(A_v=\mathbb E_{h\in B}v_hv_h^*\),
+independence gives
+\[
+ \mathbb E_{h_1,h_2}|\langle v_{h_1},v_{h_2}\rangle|^2
+       =\operatorname{tr}(A_v^2)
+       \ge p^{-2}\big(\mathbb E_{h\in B}|F(v+h/D)|^2\big)^2.
+\]
+The inequality tests against the normalized all-ones vector.
+Undoing \(d-d_0\) in this inequality is valid at the level of
+this lower bound: each raw row changes by at most
+\(O_f(M^3|d-d_0|m_s)\) with \(m_s\) its load. Thus the original
+\(J\), before any modification, differs from the displayed
+comparison by \(O_f(\mathcal L M^3|d-d_0|n^6/p^2)\), by
+\(\sum m_s^2\ll\mathcal L n^2/p\) and \(\int Z\le T_4\).
+The high anchors and \(|F|^2\le n^2\) give
+\(\int Z\,\mathbb E_h|F(v+h/D)|^2\ge n^4/\mathcal L\).
+A second Cauchy with \(\int Z\le\mathcal L n^2\) proves
+\[
+                 \mathbb E_{h_1,h_2}J(\eta_1,\eta_2)
+                                \gg n^6/(\mathcal L p^2).          \tag{*}
+\]
+
+Expand the original \(J\), not its comparison with \(d_0\).
+One obtains genuine original octets, equal four-positive
+integer totals, with the two mark conditions
+\[
+              P_1\equiv Q_2,\qquad P_2\equiv Q_1 \pmod p,
+\]
+and with the original phase
+\(e(d[f(P_1)+f(P_3)-f(Q_1)-f(Q_3)])\). The two additional
+phases read the literal \(P_1-Q_1\) and \(P_2-Q_2\) score
+differences, **not** the two crossed raw matches. The old
+binary-score mark in \(1,2\) is again unchanged.
+Each \(J\) is bounded by \(\mathcal L n^6/p^2\) even in
+absolute stock: use the total actual same-\(p\) chord count
+on each crossed pair and the \(\mathcal L n^2\) cap for a
+fixed complementary true four-root difference. This also
+shows that crossed same-root terms cost \(\mathcal L n^5/p\)
+in absolute weight. Crossed marks whose raw classes \(s,t\)
+satisfy \(f(s)=f(t)\bmod p\) may be removed too. For each \(s\)
+there are at most three such \(t\), and the same load cap gives
+\(\sum_{s,t:f(s)=f(t)}m_s^2m_t^2
+\ll\mathcal L n^4/p^{3-2\sigma}\); multiply by the same
+complementary cap. Both deletions are power-small relative
+to (*) and leave nonzero crossed chords with distinct base
+score residues. There is no additional cell normalization
+hidden in this lower.
+
+It follows from (*) and the common upper that a
+\(1/\mathcal L\) fraction of the \(|B|^2\) actual pairs
+have a signed lower \(\gg n^6/(\mathcal L p^2)\) on this
+trimmed crossed ledger. They give that many different joint
+low labels because \(B\) is injective modulo \(P\) and the
+first label is translated by the fixed integer \(Dd_0\).
+Choose this or any nonempty subbank of its good full pairs.
+As noted by sparse_lifting, one can choose for each actual
+source **any permutation of that very subbank**. The average
+over one uniform shared pair index of the resulting adaptive
+sharp numerator remains exactly the subbank's average
+original numerator: apply the permutation separately after
+fixing each true source. Hence some seed retains the same
+lower, with no extra bank-density loss. This permits selecting
+a receiver-compatible subbank if it can actually be found.
+The arbitrary higher numerator digits are still part of the
+true phases, and this is not an upper bound on the mixed
+crossed operator.

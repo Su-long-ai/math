@@ -71,6 +71,59 @@ def check_joint_true_slots():
     return denom_count,len(bank),len(E)
 
 
+
+def check_crossed_true_slots():
+    p, D, d = 3, 3**4*5, Fraction(1,17)
+    d0=Fraction(round(d*D),D)
+    roots=range(1,9)
+    S=lambda x:x**3+2*x
+    rows=[[x for x in roots if x%p==r] for r in range(p)]
+    raw=[[(x,y) for x,y in product(R,repeat=2) if x!=y] for R in rows]
+    allpairs=Counter(S(x)-S(y) for x,y in product(roots,repeat=2))
+    def F(t,R=roots):
+        return sum(e(t.numerator*S(x),t.denominator) for x in R)
+    def conv():
+        C=Counter()
+        for x,u in allpairs.items():
+            for y,v in allpairs.items():
+                C[x+y]+=u*v*e(d.numerator*x,d.denominator)
+        return C
+    tail=conv()
+    size=1<<((4*max(map(S,roots))).bit_length())
+    count=0
+    for a,b in [(0,0),(1,2),(17,12),(73,54)]:
+        ta=d+Fraction(a,D)-d0
+        tb=Fraction(b,D)
+        total=0j
+        for r,t in product(range(p),repeat=2):
+            if r==t:
+                continue
+            for (x1,y2),(x2,y1) in product(raw[r],raw[t]):
+                z1,z2=S(x1)-S(y1),S(x2)-S(y2)
+                total+=tail[-z1-z2]*e(ta.numerator*z1,ta.denominator)*e(tb.numerator*z2,tb.denominator)
+        check=0j
+        for i in range(size):
+            v=Fraction(i,size)
+            w=[]
+            for r in range(p):
+                w.append(sum(e((v+ta).numerator*S(x),(v+ta).denominator)*
+                             e(-(v+tb).numerator*S(y),(v+tb).denominator)
+                             for x,y in raw[r]))
+            check+=(abs(sum(w))**2-sum(abs(x)**2 for x in w))*abs(F(v)*F(v+d))**2/size
+        assert abs(total-check)<1e-7
+        count+=1
+    t=Fraction(2,61)
+    vectors=[[F(t+Fraction(h,D),R) for R in rows] for h in (1,3,7,18)]
+    count+=len(vectors)**2
+    Gram=sum(abs(sum(x*y.conjugate() for x,y in zip(u,v)))**2
+             for u,v in product(vectors,repeat=2))/len(vectors)**2
+    mat=[[sum(v[r]*v[s].conjugate() for v in vectors)/len(vectors)
+          for s in range(p)] for r in range(p)]
+    assert abs(Gram-sum(abs(e)**2 for row in mat for e in row))<1e-9
+    assert Gram+1e-9 >= (sum(abs(sum(v))**2 for v in vectors)/len(vectors))**2/p**2
+    return count
+
+
 def main():
     rng = Random(177365)
     counts = [0, 0, 0]
@@ -127,7 +180,7 @@ def main():
             box=sum(abs(sum(W[u,v]*W[u,v2].conjugate()
                             for u in range(p)))**2 for v,v2 in product(range(q),repeat=2))
             assert abs(X)**4 <= (p*q)**2*box+1e-3
-    print("PASS: exact carry branches (fully surviving, linear veto, quadratic completion) =",counts, "; joint physical slot/grid/lift checks =",check_joint_true_slots())
+    print("PASS: exact carry branches (fully surviving, linear veto, quadratic completion) =",counts, "; joint physical slot/grid/lift checks =",check_joint_true_slots(), "; crossed true equal-level checks =",check_crossed_true_slots())
 
 
 if __name__ == "__main__":
