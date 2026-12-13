@@ -281,3 +281,23 @@ original weighted ledger uses its existing absolute cap and
 native geometry deletion budget. It is not a result for
 arbitrary rescaling after seeing an entire source, for the
 simultaneous two-block swap, or for \(\delta\le1/3\).
+
+
+## 4. Finite checks and the limit of the fixed-frequency theorem
+
+Arbitrary source-adaptive scaling is not covered. Multiplying the
+swap phase by \(1/r\) turns it into \(us-sv\); remove \(sv\) by a
+target-only weight. Smoothness and bounded projection fibres give a
+positive fraction of \(u\) and \(s\) values in some intervals of length
+\(H=\lfloor p^\rho\rfloor\) for any fixed \(\rho<1/2\): average over
+translates of the intervals, using the curve's \(\asymp p\) points.
+Centre the intervals by separate source and target phases; then
+the remaining bilinear phase is represented by integers of size
+\(O(H^2)=o(p)\), so no cancellation is forced at this entropy.
+This is a field-level counterexample for variable scaling, not an
+integer example contradicting the scalar eighth-moment conjecture.
+
+The [finite regression](../experiments/check_astra63_curve_translates.py)
+checks the actual elliptic feature equations, shifted intersections,
+the exact convolution-incidence identity, formal local branches and
+the field-only variable-scale obstruction. It is not the asymptotic proof.
