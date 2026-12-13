@@ -1,3 +1,7 @@
+## Scalar cut / neighbouring moduli and genuine common-field stencils (OPEN)
+
+At critical height and near-sixth low score growth, a *single* large set of genuine roots now admits simultaneous digital descriptions on arbitrarily many prescribed adjacent taps, for all full Hermite stencils of fixed order. The denominators are $P+B a_i$ with $P$ prime and common subpower $B$, not a prime tuple assumption. Interpolation on physical integers gives the product projection; balanced digits, small translated kernels and fixed quotient colors give exact vector decompositions on one prime field. All true score digits are in each tap-incidence column span, with simultaneous raw and two-score collision bounds. Counting relations alone is insufficient: a synthetic nonlinear graph secretly stores the cubic at the highest raw coefficient. See [proof and rank test](checkpoints/original-adjacent-moduli-and-common-field-stencils.md). This neither disproves the genuine model nor supplies a menu at general super-fifth excess.
+
 ## Scalar cut / a forced probe, below the receiving threshold (OPEN)
 
 [Nonzero full-swap supply](checkpoints/original-native-forced-probes-and-directional-spread.md)

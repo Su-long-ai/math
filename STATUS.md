@@ -1,5 +1,9 @@
 # STATUS
 
+## Proved necessary common-prime model, not a fifth-moment-exponent proof (OPEN)
+
+[Adjacent-modulus interpolation and digital charts](checkpoints/original-adjacent-moduli-and-common-field-stencils.md) transfer the optimal low-fold projection to every fixed-weight subproduct of one neighbouring stencil, with small common spacing. At $M=n^{2+o(1)}$ under $|j f(X)|\le n^{2+o(1)}$ for fixed $j$, all true score digits split on any full order-$k$ raw jet stencil, after a single subpower loss; multiplicities and integer carries are included. Both raw and pair-score word energies are $\le n^{2+o(1)}$. [Finite calibration](experiments/original_adjacent_stencil.py) includes two actual fifth-scale inputs and the synthetic rank warning. Next falsifier: gain rank on adjoining a genuine output digit to the tap columns under the simultaneous energy and carry constraints. No unrestricted bound is claimed.
+
 ## Proved: nonzero full-swap test at the square-root floor; short-cell improvement
 
 [Degree-five image](notes/support-astra63-forced-native-complete-swap.md),
