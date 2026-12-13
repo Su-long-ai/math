@@ -15,8 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         flags:
-          - "--branch reduced"
-          - "--branch reduced --mod 101"
+          - "--branch scaled"
           - "--branch reduced-general --mod 101"
     steps:
       - uses: actions/checkout@v4
