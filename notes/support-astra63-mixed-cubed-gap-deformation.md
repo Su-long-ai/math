@@ -134,3 +134,60 @@ The [exact program](../experiments/support-astra63-mixed-cubed-gap-deformation.p
 checks (1) in the cyclotomic ring on actual sparse root books, (2) using
 literal frequency divisibility, and the two homogeneous mixed frequency
 cases in (5). It does not test an original nonzero displacement lower.
+
+## 4. The two-slot anisotropic variant and its exact normalization floor
+
+Keep actual ordered pairs of roots \(P=(x_1,x_2), Q=(y_1,y_2)\) and put
+\(B_{PQ}=\sum_H r_2(H-f(x_1)-f(x_2))r_2(H-f(y_1)-f(y_2))\).
+Thus \(\sum B_{PQ}=T\), and \(\sum_P B_{PP}=n^2T_4\). Old phases and
+fixed pair masks can be included in \(B\) without changing the identity below.
+Take a prime \(q\equiv1\bmod3\) and a noncube \(c\), allow each true source
+\(P\) to give two actual field coefficients \(\ell_1,\ell_2\) and an
+actual field intercept \(b\), and test the deformation frequency
+\[
+D_{PQ}=u_1^3+c u_2^3+q(\ell_1\Delta_1+\ell_2\Delta_2)+q^2 b,
+\qquad
+u_i=x_i-y_i,\quad \Delta_i=f(x_i)-f(y_i).
+\]
+Modulo \(q\) the leading form is anisotropic, so \(q\mid D_{PQ}\) only if
+both real gaps are multiples of \(q\). On that stock \(q^2\mid D_{PQ}\)
+automatically and \(D_{PQ}/q^2\bmod q=b+\ell_1\Delta_1/q+\ell_2\Delta_2/q\).
+The exact primitive mean is therefore
+\[
+ \frac1{\varphi(q^3)}\sum_{\substack{a\bmod q^3\\q\nmid a}}
+        \sum_{P,Q} B_{PQ}e(aD_{PQ}/q^3)
+ =
+ \frac{q S_{\rm hit}-S_{\rm marked}}{q-1}, \tag{7}
+\]
+where \(S_{\rm marked}\) is the stock with \(q\mid u_1,u_2\), and
+\(S_{\rm hit}\) is the part with
+\(b+\ell_1\Delta_1/q+\ell_2\Delta_2/q=0\bmod q\).
+This is a primitive test on the same original roots, but (7) itself
+only measures a slope discrepancy. At \(s=0\) the positive unrestricted
+marked stock is at least \(T/q^2\), by partitioning the two ordered
+coordinates into \(q^2\) raw residue cells within each exact total and
+using Cauchy–Schwarz.
+
+For example if every marked single-root raw cell has at most \(m\)
+roots and \(m^2<q-1\), a source can choose a nonzero intercept that
+misses every actual target of its two marked cells. Then (7) is
+\(-S_{\rm marked}/(q-1)\), and even the exact pair diagonal receives
+\(-1/(q-1)\). This is a deliberately empty affine line, **not** a supply
+of an earlier valid intercept from the unmodified physical high set.
+An upper uniform in such intercepts cannot improve the \(1/q\) factor:
+on this actual tested support the primitive average is literally that
+constant. When \(b=0\), uniform projective directions \((\ell_1:\ell_2)\)
+give instead \(1\) at the zero vector and \(-1/(q^2-1)\) at every nonzero
+vector of the two lifted field gaps. The scaling loss is forced for
+any combination of nonzero two-dimensional field characters whose
+real part has one common negative floor on *all* nonzero vectors:
+total mean zero gives magnitude at most the value at zero divided by
+\(q^2-1\).
+
+At near-six size \(M\asymp n^2\), \(q=n^\beta\), typical cell occupancy
+\(m\le n^{1-\beta+o(1)}\), a naive early empty direction is only assured
+when \(\beta>2/3\). A genuine fixed proportional deficit of the hit
+stock below \(S_{\rm marked}/q\) would instead be visible above the full
+pair diagonal at \(\beta<2/3\). Under \(b=0\), uniform directions
+cost an extra \(q\) and cannot open that window. No such deficit of
+the actual weighted hit stock has been shown here.

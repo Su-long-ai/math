@@ -106,6 +106,48 @@ def score_frequency_checks(row, h):
     return tests
 
 
+
+def binary_book(xs, f):
+    states = [(x,y,score(f,x),score(f,y)) for x,y in product(xs, repeat=2)]
+    pair = Counter(z+w for _,_,z,w in states)
+    dlag = Counter()
+    for s,c in pair.items():
+        for t,d in pair.items():
+            dlag[s-t] += c*d
+    return [(P,Q,dlag[P[2]+P[3]-Q[2]-Q[3]])
+            for P,Q in product(states, repeat=2)]
+
+
+def two_slot_checks():
+    tests = 0
+    for q in (7,13,19):
+        cube = {pow(a,3,q) for a in range(1,q)}
+        c = min(set(range(1,q)) - cube)
+        xs = [-q-1,-1,0,q,q+1,2*q-1]
+        for f in ((1,0,-5,1),(2,-3,7,1)):
+            states = binary_book(xs,f)
+            marks = hits = mean_num = 0
+            for P,Q,w in states:
+                x,y,z,v = P
+                xx,yy,zz,vv = Q
+                a,b = x-xx,y-yy
+                k,l = (P[0]+P[3])%q,(2*P[1]-P[2])%q
+                d = (P[2]+P[3]+1)%q
+                F = a**3+c*b**3+q*(k*(z-zz)+l*(v-vv))+q*q*d
+                # Ramanujan primitive mean, multiplied by q-1.
+                mean_num += w*((q-1) if F%(q**3)==0 else (-1 if F%(q*q)==0 else 0))
+                if a%q==0 and b%q==0:
+                    marks += w
+                    xgap,ygap = (z-zz)//q,(v-vv)//q
+                    hits += w*((k*xgap+l*ygap+d)%q==0)
+                    dirs = [(1,t) for t in range(q)] + [(0,1)]
+                    count = sum((j*xgap+k*ygap)%q==0 for j,k in dirs)
+                    assert count == (q+1 if (xgap%q,ygap%q)==(0,0) else 1)
+                tests += 1
+            assert mean_num == q*hits-marks
+    return tests
+
+
 def main():
     cases = [
         ([-7,-3,-1,0,2,6,8], (1,0,0,0)),
@@ -126,6 +168,7 @@ def main():
     print(f"exact modular progression and full-grid checks: {progressions}")
     print(f"additional composite full-grid checks: {composite}")
     print(f"bank divisibility and exact fourth-fold collision checks: {frequency}")
+    print(f"anisotropic two-slot and projective checks: {two_slot_checks()}")
     print("Scope: finite arithmetic; unrestricted scalar central bound is open.")
 
 
