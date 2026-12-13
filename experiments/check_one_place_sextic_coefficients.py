@@ -167,12 +167,60 @@ def scaled_pure():
     print("Pure d!=0 rational obstruction: unique guard-surviving candidate has xi=0 and K=0.",flush=True)
 
 
+def scaled_nonpure_specials():
+    X,p,q,a0,b0,gam,delt,xi = s.symbols("X p q a0 b0 gam delt xi")
+    aa,bb,cc=-3*X+a0,X+b0,6*X**2+gam*X+delt
+    E2=-p*p*aa*aa/3-3*(X+q)*aa*bb-p*bb*bb
+    E3=aa**3*((X+q)**2-2*p**3/27)+p*(X+q)*aa**2*bb+2*p*p*aa*bb**2/3+(X+q)*bb**3
+    kk=X/4
+    P=s.Poly(s.expand(E2-3*X*cc/2+3*kk**2),X)
+    Q=s.Poly(s.expand(E3+xi*X**3/4+3*X*cc**2/4-kk*3*X*cc/2+2*kk**3),X)
+    g=s.solve(Q.nth(4),gam)[0]
+    dl=s.solve(Q.nth(3).subs(gam,g),delt)[0]
+    b=s.solve(P.nth(2).subs(gam,g),b0)[0]
+    xx=s.solve(P.nth(1).subs(delt,dl).subs(b0,b),xi)[0]
+    dl=s.factor(dl.subs(b0,b).subs(xi,xx))
+    kr=s.factor(P.nth(0).subs(b0,b))
+    kx=s.factor(kr/4-Q.nth(1).subs(gam,g).subs(delt,dl).subs(b0,b).subs(xi,xx))
+    eq=s.factor(Q.nth(2).subs(gam,g).subs(delt,dl).subs(b0,b).subs(xi,xx))
+    ll=s.factor(Q.nth(0).subs(b0,b))
+    cases=[
+        ("d=0",{p:s.Rational(1,12)},a0),
+        ("a0=0",{a0:0},p),
+        ("b0=0",{a0:(1-12*p)**2/72},p),
+    ]
+    for tag,sub,v in cases:
+        rr=[s.Poly(s.fraction(s.factor(f.subs(sub)))[0],v,q,domain=s.QQ).as_expr() for f in (eq,kx**3-xx*kr**3)]
+        k_guard=s.factor(kr.subs(sub))
+        # Removing any factor of k_R is allowed only for the nonpure branch.
+        rr=[s.prod(x for x,m in s.factor_list(f)[1] if not s.gcd(x,k_guard).has(v,q)) for f in rr]
+        Pq=s.Poly(s.resultant(*rr,q),v,domain=s.QQ)
+        print("NONSINGULAR SCALED SPECIAL",tag,"resultant factorization",s.factor_list(Pq.as_expr()),flush=True)
+        if Pq.is_zero:
+            print("degenerate resultant: manually separate factor",flush=True)
+            continue
+        for vr in s.polys.polytools.ground_roots(Pq):
+            qg=s.gcd(*(s.Poly(f.subs(v,vr),q,domain=s.QQ) for f in rr))
+            for qr in s.polys.polytools.ground_roots(qg):
+                rules={v:vr,q:qr}
+                KR=s.factor(k_guard.subs(rules))
+                if not KR:
+                    continue
+                U=s.factor(kx.subs(sub).subs(rules)/KR)
+                XIR=s.factor(xx.subs(sub).subs(rules))
+                K0=s.factor(ll.subs(sub).subs(rules))
+                print(tag,"RATIONAL SPECIAL",vr,qr,"kr",KR,"kx/kr",U,"xi",XIR,"K*",K0,flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mod", type=int, default=None)
-    ap.add_argument("--branch", choices=["zero", "unit", "all", "general", "reduced", "reduced-general", "scaled"], default="all")
+    ap.add_argument("--branch", choices=["zero", "unit", "all", "general", "reduced", "reduced-general", "scaled", "scaled-specials"], default="all")
     ap.add_argument("--method", choices=["f5b", "buchberger"], default="f5b")
     args = ap.parse_args()
+    if args.branch == "scaled-specials":
+        scaled_nonpure_specials()
+        return
     if args.branch == "scaled":
         scaled_pure()
         return
