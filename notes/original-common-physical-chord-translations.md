@@ -131,3 +131,147 @@ ordinary translation inside \(X\), or a nonzero phase on the original
 eighth-moment winner. Without one further true transfer the sharp
 scalar fifth-scale bound and the global near-six contradiction remain
 open.
+
+
+## 4. Deep product banks and simultaneous genuine cubes
+
+**Independent prime powers.** Write \(D=\prod_i p_i^{a_i}\), with
+\(a_i\) fixed and \(\sum_i a_i\beta_i<2\). The translated cap (2)
+still holds for almost all tuples. Induct on the existing good product
+\(R\). The same representative argument gives the cap \(Ln^2/R\)
+on every fibre of \(Y\) and of every fixed signed fold. Hence \(Y\)
+has at least \(R/L\) fibres of cardinality between \(n^2/(LR)\) and
+\(Ln^2/R\). After translating and dividing by \(R\), each is a
+polynomial-height integer set with subpower doubling: its doubled
+set comes from a single residue fibre of \(2Y\). Apply the
+[typical power projection theorem](../checkpoints/original-typical-prime-powers-by-physical-extrapolation.md)
+to each fibre and an independent new prime \(q\), using that
+\(q^a\ll n^2/R\) in exponent. Its exceptional proportion is uniform
+over all these fibres (otherwise select a violating sequence in that
+theorem). By Fubini and Markov, almost every new \(q\) has
+\(q^a/L\) projected values in at least \(R/L\) of the fibres.
+Coprimality with \(R\) gives \(|Y\bmod Rq^a|\ge Rq^a/L\).
+The per-tuple bounds of §§2–3 now apply unchanged. The number of
+tuples is only \(n^{\sum_i\beta_i-o(1)}\); across the bank the
+distinct-divisor count is accordingly
+\(n^{2-\sum_i(a_i-1)\beta_i-o(1)}\), not \(n^{2-o(1)}\).
+
+**Common actual cubes.** For every fixed dimension \(d\ge1\)
+and good \(D<n^{2-\epsilon}\), there are at least \(Q^d/L\)
+direction vectors \(\boldsymbol h=(h_1,\ldots,h_d)\in(D\mathbb Z)^d\)
+with no nontrivial \(\{-1,0,1\}\)-relation, such that every
+\(C_i\) contains an actual cube of these directions. In fact the
+same fixed integer offsets \(\tau_i\) work for at least \(Q/L\)
+basepoints \(c\) per vector:
+\[
+                    c-\tau_i+\sum_{j=1}^d\omega_j h_j\in C_i
+             \quad(\omega\in\{0,1\}^d,\ 1\le i\le k).
+\]
+We can require \(C_4(h_j)\ge n^2/L,\ C_8(h_j)\ge n^6/L\)
+for each direction; here \(C_{2j}(h)\) counts the true displacement
+\(h\) between two \(j\)-fold scores. When \(D<n^{1-\epsilon}\),
+we can in addition require each \(h_j=f(u_j)-f(v_j)\) on actual
+\(u_j,v_j\in X\). The Boolean cube argument below is from the
+secant-algebra branch (with the multiple-anchor extension).
+
+For each \(i\), choose one \(D\)-cell of \(C_i\) of size \(\ge Q/L\).
+The difference-vector map in §2 has an image of size
+\(\le(LQ)^{k-1}\), so some exact difference vector gives a true
+common intersection \(C=\bigcap_i(B_i+\tau_i)\) of size
+\(\ge Q/L\) in one \(D\)-cell. All folded sets and translated cell
+bounds below use a single fixed larger signed fold, e.g.
+\(6S-6S\), in place of \(Z\); the representative proof is unchanged.
+
+Take the fixed anchor alphabets \(Y=2S\) and
+\(J=\{u:C_4(u)\ge n^2/L_0\}\), with \(L_0\) large enough among
+subpower factors that \(|J|\ge n^2/L\). This follows from
+\(\sum_u C_4(u)=n^4\), \(C_4(u)\le Ln^2\), and support of size
+\(\le Ln^2\). To obtain the additional two-root assertion, also
+take \(S-s_0\) as an anchor alphabet. For each alphabet \(A\)
+let \(R_A(h)=r_{A-A}(h)\) and \(\Sigma_A=\sum_{D\mid h}R_A(h)\).
+For \(A=Y,J\), \(\Sigma_A\ge Q|A|/L\) by Cauchy in the
+\(D\)-cells; for \(A=S-s_0\) it is at least \(Q/L\).
+Write \(w(h)={\bf1}_{D\mid h}\prod_A R_A(h)\), \(N_w=\sum_h w(h)\).
+The all-cell Cauchy argument gives
+\[
+ \frac{\prod_A\Sigma_A}{(LQ)^{s-1}}
+     \le N_w\le \frac{L\prod_A\Sigma_A}{Q^{s-1}},
+ \qquad s=\#\{A\}.
+\]
+For the upper bound, use \(LQ\) possible shifts, \(R_A(h)\le|A|\)
+for \(Y,J\), and in the optional \(S-s_0\) case use
+\(R_{S-s_0}(h)\le L\) off zero. Its single zero term is harmless
+as \(Q\gg n^{1+\epsilon/2}\). With \(\nu=w/N_w\), this proves
+\(\nu(h)\le L/Q\) off zero and \(\nu(0)\le L/Q\) (or \(\le
+Ln/Q\) with the extra anchor).
+
+For any \(U\subset C\), insert \(U\) as one additional alphabet
+before making the cellwise Cauchy calculation. Its one cell gives
+\(|U|^2\) in the numerator, while the extra image factor is \(LQ\).
+After normalization,
+\(\sum_h\nu(h)r_{U-U}(h)\ge |U|^2/(LQ)\).
+With independent \(\nu\)-draws, let \(U_j\) be the set of bases
+whose whole \(j\)-cube lies in \(C\). Since
+\(U_{j+1}=U_j\cap(U_j-h_{j+1})\), Jensen gives
+\(\mathbb E|U_d|\ge Q/L\).
+It is harmless to delete any draw with \(R_Y(h)<|Y|/L'\) or
+\(R_J(h)<|J|/L'\), choosing a sufficiently large subpower factor
+\(L'\): the probability of such a draw is at most \(L/L'\) by
+the upper bounds on the other factors and the support of size \(LQ\).
+A nontrivial \(\{-1,0,1\}\)-relation between the directions costs
+at most \(O_d(\max_h\nu(h))\) by conditioning all but one draw;
+in particular the zero-return events are paid. Since
+\(|U_d|\le LQ\), the surviving expectation is still \(\ge Q/L\).
+The event \(|U_d|\ge Q/L\) after another subpower enlargement has
+probability at least \(1/L\). For nonzero directions, every tuple
+has probability \(\le(L/Q)^d\); hence there are at least \(Q^d/L\)
+different direction vectors.
+Finally \(R_Y(h)\le C_4(h)\) and
+\(C_8(h)=(C_4*C_4)(h)\ge(n^2/L_0)^2R_J(h)\).
+These are true Fourier coefficients in the integer score
+displacement, not estimates for the angular shift \(H\).
+
+**A simultaneous shallow raw chart inside these cubes.** In the
+critical height regime, keep \(p_i<n^{1/2-\epsilon}\) and assume
+\(a_i\ge3\). One may relabel each anchor chord by a chosen actual
+\((x,y)\) and make its \(r_i=x\bmod p_i=y\bmod p_i\) fixed
+throughout the cube for each axis. The quantitative sufficient
+condition is
+\[
+ P^{2^d}\le Q n^{-\epsilon},
+ \qquad P=\prod_i p_i ,
+\]
+with the stronger \(P^{2^d}\le (Q/n)n^{-\epsilon}\) if the
+two-root direction anchor is included. To see this, first restrict
+\(C_i\) to chords with \(p_i\nmid f'(x)\) and
+\(p_i^2\nmid x-y\). The discarded chords with \(p_i^2\mid x-y\)
+are \(\le Ln^2/p_i^2\) by the all-grid theorem. For most \(p_i\)
+there are at most \(Ln/p_i\) roots satisfying \(p_i\mid f'(x)\),
+by divisor averaging after omitting the fixed \(O_f(1)\) zeros of
+\(f'\); their total same-class pair count is \(\le Ln^2/p_i^2\), including the \(O_f(n)\) pairs touching a fixed exact zero.
+Choose a real chord for each remaining score. Colour the aligned
+intersection \(C\) by the \(k\) raw residues of its chosen chords.
+Retain a genuine colour fibre of size \(\ge Q/(LP)\).
+The Jensen lower bound weakens to \(Q/(LP^{2^d})\).
+The foregoing atom and deletion bounds, with thresholds weakened
+by a fixed power of \(P\) if needed, kill degeneracies under the
+displayed margins while preserving a nonzero expectation. In this
+shallow variant we do not claim subpower-optimal counts or
+subpower-relative \(C_4,C_8\) popularity after the colour cost.
+
+In such a cube each actual \(p_i\)-chord has \(x=r+p t,\ y=r+p u\),
+with the same \(r,p\) for that axis. Its exact score \(c_\omega\)
+is fixed modulo \(p^3\), since every \(h_j\) is. The linear coefficient
+\(L_r=f'(r)\) is a \(p\)-unit, so \(t-u\) has a fixed nonzero
+residue \(d_0\bmod p\). Write \(t-u=d_0+p v\),
+\(B_r=3\operatorname{lc}(f)r+[X^2]f\). The real integer
+Taylor expansion gives on every physical vertex the **same** affine
+carry test
+\[
+            L_r v + B_r d_0(2t-d_0)
+                 \equiv \frac{c_\omega/p-L_r d_0}{p}\pmod p.
+\]
+The right side is an integer and is independent of the vertex modulo
+\(p\). This is a simultaneous chart for actual rooted chords, not
+a statement that the first digit \(t\bmod p\) itself is affine on
+the Boolean cube, nor that the true raw carry vanishes.
