@@ -72,17 +72,46 @@ def groebner_report(fs, vs, modulus=None, method="f5b", label=""):
             print(label, "BASIS", g.as_expr(), flush=True)
 
 
+def reduced_branch(vs, eqs, kap, kz, modulus=None, method="f5b", pure=True):
+    p, q, a0, b0, beta = vs
+    d, inv, kinv = s.symbols("d inv kinv")
+    psub = p, (beta**2-d)/12
+    bsol = s.solve(eqs[1], b0)
+    assert len(bsol) == 1
+    ep = [s.factor(f.subs(b0, bsol[0]).subs(*psub)) for f in eqs+[kap,kz]]
+    print("reduced b0 =", s.factor(bsol[0].subs(*psub)), flush=True)
+    qp = s.Poly(ep[0], q)
+    assert qp.degree() == 1
+    assert s.expand(qp.nth(1)-d**2/48) == 0
+    qsol = s.factor(-qp.nth(0)/qp.nth(1))
+    print("reduced q for d!=0 =", qsol, flush=True)
+    # The exceptional d=0 branch needs its original q and no denominators in d.
+    special = [s.factor(f.subs(d, 0)) for f in (ep[:4] + ([ep[4]] if pure else []))]
+    for i, f in enumerate(special, 1):
+        print("d=0 eq", i, f, flush=True)
+    tag = "QQ" if modulus is None else f"FINITE F_{modulus}"
+    groebner_report(special, (q,a0,beta), modulus, method, tag + (" pure" if pure else " general") + " d=0")
+    ff = [s.Poly(s.fraction(s.factor(f.subs(q, qsol)))[0], a0,d,beta).as_expr()
+          for f in (ep[2:4] + ([ep[4]] if pure else []))]
+    for i, f in enumerate(ff, 1):
+        print("d!=0 eq", i, s.factor(f), flush=True)
+    G = [s.prod(g for g, j in s.factor_list(f)[1] if g != d) for f in ff] + [d*inv-1]
+    groebner_report(G, (inv,a0,d,beta), modulus, method, tag + (" pure" if pure else " general") + " d!=0")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mod", type=int, default=None)
-    ap.add_argument("--branch", choices=["zero", "unit", "all", "general"], default="all")
+    ap.add_argument("--branch", choices=["zero", "unit", "all", "general", "reduced", "reduced-general"], default="all")
     ap.add_argument("--method", choices=["f5b", "buchberger"], default="f5b")
     args = ap.parse_args()
-    vs, eqs, kap, _ = build()
+    vs, eqs, kap, kz = build()
     p, q, a0, b0, beta = vs
     inv = s.Symbol("inv")
     name = "QQ" if args.mod is None else f"FINITE F_{args.mod}"
-    if args.branch == "general":
+    if args.branch in ("reduced", "reduced-general"):
+        reduced_branch(vs, eqs, kap, kz, args.mod, args.method, pure=args.branch == "reduced")
+    elif args.branch == "general":
         groebner_report(eqs, vs, args.mod, args.method, name + " kappa free")
     elif args.branch == "zero":
         groebner_report([f.subs(beta, 0) for f in eqs+[kap]], vs[:-1], args.mod, args.method, name + " pure beta=0")
