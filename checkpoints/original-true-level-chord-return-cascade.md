@@ -1,0 +1,89 @@
+# A true same-level angular cascade on one-chord frequencies
+
+**Unconditional inequalities and a necessary lower-endpoint structure, not a scalar eighth-moment upper bound.** Both the sampled angles and the frequency labels below are physical. The returns are averaged over three independent genuine angles; no native-angle graph is presumed to be closed under addition. This complements the [fixed near-invariance veto](original-level-physical-fourier-gap.md); it supplies some additive returns, rules out too many in the lower-amplitude range, and leaves a gap between them for general excess.
+
+Let \(A\subset[-M,M]\cap\mathbb Z\), \(n=|A|\), \(M\le n^{C_*}\), and \(f\) be a fixed integral cubic. Write \(F(\theta)=\sum_{x\in A} e(f(x)\theta)\), \(T=T_8\), and assume \(T\ge n^{5+\delta}\), \(\delta>0\) fixed. Factors \(L\) are subpower in \(n\), and their value may grow a bounded number of times. By discarding \(|F|^4<T/(2T_4)\) and making a dyadic selection, there is an actual level \(E\) with
+\[
+ V\le |F(\theta)|<2V,\qquad |E|\asymp_L C^{-1},\qquad
+ C=V^8/T,\qquad V^4\ge T/(Ln^2).
+\]
+Put \(\mu=1_E/|E|\). Let \(R(d)=\#\{(x,y)\in A^2:f(x)-f(y)=d\}\) and \(\mathcal D=\{d\ne0:R(d)>0\}\). For \(d\ne0\), the nonzero integer \(x-y\) divides \(d\); after fixing it the remaining equation is quadratic. Thus \(R(d)\le L\), \(R(0)\le3n\), \(|\mathcal D|\le n^2\), and \(T_4=\sum_dR(d)^2\le Ln^2\). This argument does not require \(f\) to be injective on the input.
+
+## 1. Actual returns, with chord ancestry
+
+Use \(\widehat\mu(d)=\int e(-d\theta)\,d\mu(\theta)\), and define
+\[
+ B=\sum_{k\in\mathbb Z}|\widehat\mu(k)|^4,\quad
+ B_1=\sum_{d\in\mathcal D}|\widehat\mu(d)|^4,\quad
+ P=\Pr_{\theta_1,\theta_2,\theta_3\sim\mu}
+       [\theta_1+\theta_2-\theta_3\in E] .
+\]
+The angles are independent, and \(P=|E| B\) exactly, by convolution and Parseval. Let \(\xi(\theta)=(e(f(x)\theta))_{x\in A}\), \(G=\mathbb E_\mu\xi\xi^*\), and \(v=\mathbb E_\mu(\overline{F}/|F|)\xi\). The matrix inequality \(G\succeq vv^*\) is Cauchy–Schwarz against an arbitrary test vector. Also \(\sum_x v_x=\mathbb E_\mu|F|\ge V\). It follows that
+\[
+ \sum_{d}R(d)|\widehat\mu(d)|^2=\|G\|_{\mathrm{HS}}^2
+   \ge\|v\|_2^4\ge V^4/n^2.
+\]
+The zero term is \(O(n)\), power smaller under the stated lower bound on \(V\). Removing it and applying the divisor bound and Cauchy over the true \(\mathcal D\) gives
+\[
+ \sum_{d\in\mathcal D}|\widehat\mu(d)|^2\ge V^4/(Ln^2),\qquad
+ B\ge B_1\ge V^8/(Ln^6),\qquad
+ P\ge T/(Ln^6).                                                    \tag{1}
+\]
+Thus the same-level return probability is at least \(n^{2\delta}/L\) times the flat probability \(|E|\). In particular this statement is not an assumption of generic random behavior in the bank.
+
+## 2. Dispersion and a sharper self-consistent upper
+
+For any independent probability densities \(\mu_1,\mu_2\) with \(\|\mu_i\|_2^2\le LC\), any fixed real shift \(\alpha\), and either sign, expand the actual squared exponential sum. The zero term is \(O(n)\); the others are bounded by the divisor cap times \(\sum_k|\widehat{\mu_1}(k)\widehat{\mu_2}(k)|\), which is \(O(LC)\) by Parseval. Consequently
+\[
+ \mathbb E\big|F(\theta_1\pm\theta_2+\alpha)\big|^2\ll L(n+C),
+ \qquad
+ \Pr\big[|F(\theta_1\pm\theta_2+\alpha)|\ge V/L\big]
+       \ll L(n/V^2+V^6/T).                                         \tag{2}
+\]
+In particular throughout \(V^6\le T n^{-\eta}\) for fixed \(\eta>0\), the probability in (2) is power small, uniformly in the shift. The same statement holds for probability vectors on translates of a common \(D\)-grid with \(D\sum_j\mu_{i,j}^2\le LC\), provided \(D>2\operatorname{diam} f(A)\). This modulus makes the whole true difference interval inject into residues, including the zero term; then the same Parseval proof uses the discrete grid.
+
+For the same-level return a better upper results from integrating the third real angle before taking absolute values. With the transform convention above,
+\[
+ \begin{aligned}
+ |E|B
+ &\le V^{-2}\mathbb E|F(\theta_1+\theta_2-\theta_3)|^2\\
+ &=V^{-2}\left(R(0)+\operatorname{Re}\sum_{d\in\mathcal D}
+                   R(d)|\widehat\mu(d)|^2\widehat\mu(d)\right)\\
+ &\le (L/V^2)(n+\sqrt{C B_1}).
+ \end{aligned}                                                     \tag{3}
+\]
+The complex conjugate could equally be inserted in the sum, since \(R\) is even. Here \(\sum_{\mathcal D}|\widehat\mu|^2\le LC\) by Parseval. Since \(B_1\le B\), either the diagonal pays half the left or the square-root term does, giving
+\[
+                 B\ll L(nC/V^2+C^3/V^4).                           \tag{4}
+\]
+This is stronger than conditioning on the third angle in (2) at the lower endpoint.
+
+Suppose specifically \(T=n^{5+\delta+o(1)}\) and \(V^4\asymp_L T/n^2\). Then \(C\asymp_L n^{1+\delta}\), and (1), (4) become
+\[
+             n^{2\delta}/L\le B_1\le B\ll
+                              L(n^{(1+\delta)/2}+n^{2\delta}).
+\]
+For \(\delta>1/3\) the tag on genuine chords has the full order \(B_1\asymp_L B\asymp_L n^{2\delta}\). In this range (3) also forces
+\(\operatorname{Re}\sum_{\mathcal D}R(d)|\widehat\mu(d)|^2\widehat\mu(d)
+\gg C^{3/2}/(Ln)\), since \(V^2 B/C\) exceeds the zero term by a power. Put \(\sigma=\sqrt C/n\). There are at least \(n^2/L\) actual distinct \(d\in\mathcal D\) with
+\[
+              \operatorname{Re}\widehat\mu(d)\ge \sigma/L,\qquad
+              |\widehat\mu(d)|\le L\sigma.                          \tag{5}
+\]
+Indeed the absolute contribution of \(|\widehat\mu|\le\sigma/L'\) to the cubic sum is at most \(L C\sigma/L'\) by the second norm, and that of \(|\widehat\mu|>L'\sigma\) is at most \(L B_1/(L'\sigma)\ll L^2 C\sigma/L'\) by the fourth norm. On the middle band small real parts are similarly bounded by the second norm; with \(L'\) a sufficiently larger subpower, the remaining positive sum, and the per-term upper from \(R(d)\le L\), give (5). It is a polynomially small phase bias, not a near-unit phase claim.
+
+## 3. A positive original autocorrelation marked by one genuine chord
+
+Let \(C_4(d)=\widehat{|F|^4}(d)\ge0\) be the exact signed two-plus-two count, and \(H(t)=\int |F(\theta)|^4|F(\theta+t)|^4\,d\theta\). Its Fourier coefficients are \(C_4(d)^2\). The selected level gives \(T_6\ge T/(LV^2)\), while \(T_6=\sum_d R(d) C_4(d)\). The zero term is at most \(Ln^3\), again smaller by a power since \(V\le n\) and \(T\ge n^{5+\delta}\). Cauchy on \(\mathcal D\) yields
+\[
+            \sum_{d\in\mathcal D} C_4(d)^2
+                       \ge T^2/(Ln^2 V^4).                         \tag{6}
+\]
+In particular at the lower endpoint this is a subpower fraction of the whole actual \(T=H(0)\). To retain positivity, do not take an arbitrary hard frequency mask. The actual positive wave
+\[
+ \mathcal W(t)=(H*|F|^2)(t)
+             =\sum_{d} R(d)C_4(d)^2 e(dt)\ge0
+\]
+has constant term \(R(0)T_4^2\ll Ln^5\), and all of its nonzero frequencies come from the true single cubic differences \(f(x)-f(y)\). Its central value has the same lower bound (6), which exceeds the diagonal by a fixed power at the lower endpoint. Equivalently its Gram matrix on the actual roots is \((C_4(f(x)-f(y))^2)_{x,y}\), positive semidefinite by the nonnegative physical \(H\). The two-root ancestry therefore does not come at the cost of arbitrary signed Fourier multipliers.
+
+**Frontier.** A genuinely arithmetic bound \(\sum_{d\in\mathcal D}R(d)C_4(d)^2\ll L n^5\) would eliminate the excess at the lower endpoint. Formula (5) is another necessary weighted restriction in part of that range, but neither (5) nor the subpower density of its actual root-pair graph supplies a narrow phase menu. For general \(V\) the lower-return exponent in (1) does not exceed (2) or (4). The unsigned unrestricted moment remains open.
