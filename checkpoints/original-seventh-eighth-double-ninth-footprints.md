@@ -15,8 +15,8 @@ stock at critical height, not to arbitrary rational points.
 
 The relation \(3(d-v_i)=b_i d_i\) and \(\sum_i v_i\le d\) gives at
 least three double ninth heads at \(d=7\). If exactly three, the other
-has movable class four (a double sextic) or three (a single ninth or
-a triple plane). In the first case the infinity section is
+has movable class four (a double sextic or four planes) or three
+(a single ninth or a triple plane). In the first case the infinity section is
 \((\prod X_i)X_j^2 L\) with \(L\) linear; in the second it is
 \(c(\prod X_i)X_j^3\), where \(j\) is the exceptional head.
 Choose a double ninth head \(i\) with its first \(X_i\)-normal
