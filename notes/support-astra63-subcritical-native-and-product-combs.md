@@ -632,3 +632,92 @@ Choosing (28) supplies two **pure** simultaneous strong waves, with
 \]
 No inference of an upper for either wave or of an original octet
 receiving a nonzero useful phase has been made.
+
+### Arbitrarily many fixed orthogonal \(p\)-adic axes
+
+The exact rectangle assertion also admits a version with no polynomial
+completion at all. Fix integers \(a\ge3\), \(1\le j<a/2\), and a
+typical \(p\asymp n^{2/a}\). Put \(C=p^a\), take a fixed \(h>a\)
+large enough that \(p^h\) exceeds all actual alternating four-chord
+differences in absolute value, and set \(r=h-a\), \(\nu=a-j\),
+\(N=p^\nu\asymp n^2/p^j\). The true \(p^a\) kernel is subpower
+and the full \(p^h\) comb is exact. The mixed-cylinder lower gives
+\(p^r/\mathcal L\) genuine lower numerators \(b\bmod p^r\), with
+one chosen physical lag \((b+p^r d_b)/p^h\) each, and a common
+origin \(\vartheta\) for this many high retunes by averaging the
+popularity witnesses.
+
+Use raw \(p^j\)-marks, with original Cauchy lower
+\(|F|^2/p^j\), and remove the diagonal. If desired also remove
+raw \(p^{j+1}\) repeated pairs: when \(p^{j+1}\le n\) the true
+all-grid upper is \(n^{2+o(1)}/p^{j+1}\), otherwise it is
+\(n^{3/2+o(1)}/\sqrt{p^{j+1}}\). Both are power-smaller than
+\(N/\mathcal L\) for \(j<a/2\). The derivative-zero classes modulo
+\(p\) can be removed as before. Write \(t=\delta/p^j\) and
+let \(\mathbf u=(u_0,\ldots,u_{\nu-1})\in\mathbb F_p^\nu\) be
+the actual lower \(\nu\) digits of \(t\). Each true address
+has subpower many marked chords by the \(p^a\) kernel and the
+exact single-chord divisor bound.
+
+For **any partition** of the digit positions into \(I,J\), the
+arbitrary top phase \(e_{p^\nu}(d_b t)\) is separated between the
+two true address blocks \(\mathbf u_I,\mathbf u_J\). The box
+inequality (25) over these two product axes removes it, leaving
+\(e_{p^r}(b\,\Delta t/p^\nu)\), where \(\Delta t\) is divisible
+by \(p^\nu\) because the alternating sum of each address digit
+vanishes exactly. The box sum is nonnegative for every \(b\)
+after removing the top phase. Averaging over **all lower
+numerators** \(b\bmod p^r\) now gives exact orthogonality:
+\[
+      p^{-r}\sum_{b\bmod p^r} e_{p^r}(b\,\Delta t/p^\nu)
+      =1_{p^h\mid\Delta\delta}=1_{\Delta\delta=0}.
+\]
+Thus no Weil square-root is needed for existence of the chart.
+The preceding higher-degree retune form remains available if
+one specifically wants high signed waves on its polynomial
+labels. The exact full average proves, for each fixed partition,
+an actual two-block additive chart on \(N/\mathcal L\) records,
+and the greedy argument keeps a chart with a large signed wave
+on \(p^r/\mathcal L\) of the same original numerators.
+
+Apply this successively to the fixed partitions
+\(I=\{i\}\) for \(0\le i<\nu\), restricting to the previous
+retained true chart each time and keeping its signed lower. At
+the end there is a common dense address graph \(E_0\) and on it
+\(\delta=A_i(u_i)+B_i(\mathbf u_{-i})\) for every \(i\), with
+actual integer-valued functions. Here \(A_i(u_i)\) came from a
+fixed complementary anchor, so its first \(\nu\) normalized
+digits are constant except for \(u_i\). Set
+\[
+                   R(\mathbf u)=\delta-\sum_i A_i(u_i).
+\]
+It is constant on each component of the graph on \(E_0\) in
+which one may move by changing only one digit. This graph need
+not have one giant component automatically, but all sufficiently
+small components have small total mass. For components \(E_\alpha\)
+the coordinate-deleted projections \(\pi_{-i}E_\alpha\) are disjoint
+for each \(i\). By Loomis--Whitney and Hölder (or by counting
+finite boxes directly),
+\[
+         \sum_\alpha |E_\alpha|^{(\nu-1)/\nu}
+               \le p^{\nu-1}.
+\]
+For \(\nu=1\) the fibre assertion is immediate. For \(\nu\ge2\)
+the components with \(|E_\alpha|<N/\mathcal L^\nu\) therefore
+contain at most \(N/\mathcal L\) addresses. Choose the threshold
+with the appropriate multiplicity and signal losses, discard
+these small components, and select one of the subpower number
+of remaining components with a strong signed wave on many of
+the original \(b\)'s. This gives on one genuinely dense subset
+of the full \(p^\nu\)-product
+\[
+                \boxed{\quad \delta=\text{constant}+
+                                  \sum_{i=0}^{\nu-1} A_i(u_i)
+                                \quad\text{as true integers}. \quad}
+\]
+For its \(i\)-th axis, differences are divisible by \(p^{j+i}\)
+and are distinct at the next digit. The number of axes is any
+fixed permitted \(\nu\), not just two. This conclusion concerns
+chord scores; different addresses may use entirely different
+actual raw \(p^j\)-rows. It does not force a product of raw
+roots, a convex chart of the same volume, or a global saving.
