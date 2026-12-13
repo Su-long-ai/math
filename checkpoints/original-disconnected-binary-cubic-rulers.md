@@ -1,4 +1,4 @@
-# Two disconnected binary cubic rulers without distinct triples
+# Two disconnected binary cubic rulers
 
 **Conditional payment, not an unrestricted eighth-moment estimate.**
 Use the signed true-score transfer and fixed original \(R,T,Q_0\)
@@ -6,12 +6,12 @@ of the [connected degree-nine cubic note](original-connected-ninth-fibre-cubic-c
 This applies at the same critical height and \(\delta>1/12\),
 on a supplied class-three cut with four geometrically connected
 ninth-degree heads. Assume the graph of leading scale rulers
-splits the four heads into two pairs, and that there is no
-square-free triple in the top. An edge between two heads means
+splits the four heads into two pairs. An edge between two heads means
 that on their shared binary complement the top cubic is nonzero
 modulo the pure score. Hence all four pure cubic weights agree:
 there is no pure difference across the two blocks. Kill their
-common weight by the true score. The physical form is then
+common weight by the true score. We first assume that there is no
+square-free triple in the top. The physical form is then
 \[
  P_H=F_H(x,y)+G_H(u,v)+B_H(x,y;u,v)+c_H ,
  \quad
@@ -152,8 +152,91 @@ to \(T\) a fixed power small. Indeed
 \(n^2/\sqrt T=n^{-1/2-\delta_T/2}\). This pays the zero-constant
 exception without any menu for \(\lambda_H\).
 
-**Scope and validation.** The argument closes the \(2+2\)
-leading ruler case with no distinct triples in (1), including
-all lower terms. It does not claim all disconnected ruler
-graphs with distinct triples, disconnected ninth fibres,
-or the supply of a cut. No code or finite run is used.
+## 4. Nonzero square-free triples calibrate a coefficient drift
+
+Now add the four possible leading triple coefficients
+\[
+ \alpha_x yuv+\alpha_y xuv+\alpha_u xyv+\alpha_v xyu
+\]
+to (1). Both binary tops are still nonzero, and cross-block
+repeated terms and all pure differences still vanish, by the
+same disconnected ruler assumption. Put \(\lambda=F_*/G_*\).
+At head \(x\), normalize by \(G_*\) and retain only the six
+quadratic coefficient entries of the specialized ternary cut.
+These trace a genuine affine line when any displayed drift is
+nonzero. In that line the three drift entries on \(uv,y^2,yu\)
+are respectively
+\[
+       \alpha_y/G_*,\qquad
+       \lambda(A_{xy}/F_*),\qquad
+       \lambda(\alpha_v/F_*),
+\]
+and \(yv\) has drift \(\lambda(\alpha_u/F_*)\).
+Any of the quoted normalized coefficients without \(\lambda\)
+is a single-valued static leading coefficient at an appropriate
+other head: \(\alpha_y/G_*\) at head \(y\), a binary coefficient
+of \(F\) at a right head, and \(\alpha_v/F_*\) at head \(v\).
+Thus when the first drift and one scaled drift are nonzero,
+two static palettes followed by one application of the
+[coefficient-line palette](original-multiaffine-ninth-fibre-line-lift.md#3-a-small-palette-of-heavy-physical-lines)
+fix \(\lambda\) with at most \(LJ^2J_1\) choices via the ratio
+of the line direction coordinates. That application does not
+require the *whole* coefficient vector to be affine; the
+quadratic-coordinate subvector being affine and determined by
+the selected ternary curve is sufficient.
+
+One more static palette, at any right head, gives
+\(([y^2]P_2/F_*, A_{xy}/F_*)\), or the pair for the other
+orientation in \(F\) if \(A_{xy}=0\). Both are unchanged there:
+there is no squared cross-block top term affecting this raw
+diagonal. The target left head's known \(y^2\) coefficient after
+normalization is \(\lambda([y^2]P_2/F_*+(A_{xy}/F_*)x)\).
+With nonzero chosen repeated coefficient this recovers the
+head with at most \(LJ^3J_1\) choices.
+
+For the exponent check, up to subpower factors
+\(J=1+n^{2/9-2\delta_T-w}\) and
+\(J_1=1+n^{13/18-2\delta_T-3w/2}\), with
+\(s\ge n^{1-w-o(1)}\), \(s\ge n^{\delta_T-o(1)}\) on the
+same original dyad. When both powers are present the exponent
+of \(J^3J_1/s\) is at most
+\(7/18-8\delta_T-7w/2<0\); the term with only the \(J_1\)
+power and the term with only the \(J\) powers are smaller than
+one by the same comparisons. The floored constant term uses
+the bound \(s\ge n^{\delta_T-o(1)}\). So linear recovery gives
+the contradiction.
+
+The calibration succeeds if there is a nonzero triple
+coefficient on each block. If the nonzero \(\alpha\)'s are only
+on the left, two such \(\alpha\)'s also suffice, by choosing
+the nonzero repeated orientation of \(F\) and the corresponding
+focus. If exactly one is nonzero, name it \(\alpha_y\).
+The calibration still succeeds unless \(A_{xy}=0\), in which
+case \(F_3=b x^2y\) with \(b\ne0\). This is the only
+exception, up to swapping blocks.
+
+For that exception take focus \(x\), helper \(y\), shared
+right-pair quadratic coefficient \(Z=[uv]\) and linear
+coefficient \(L=[u]\), normalized by the common \(G_*\).
+Write their focus readouts as
+\[
+         Z=Z_0+a x,\qquad L=L_0+\beta_0 x,\qquad
+               a=\alpha_y/G_*\ne0 .
+\]
+There is no \(x^2u\) term. At helper \(y\), the constants
+\(a,Z_0,\beta_0\) are read unchanged: there are no \(yuv\)
+or \(xyu\) triples. The genuine reading
+\[
+       L-\frac{Z^2}{2a}
+        =\left(L_0-\frac{Z_0^2}{2a}\right)
+           +(\beta_0-Z_0)x-\frac{a}{2}x^2
+\]
+has nonzero quadratic coefficient and gives the fixed-shape
+four-edge contradiction with a single constant palette.
+This closes the two-component \(2+2\) case.
+
+**Scope and validation.** This proves the \(2+2\) leading ruler
+case, allowing arbitrary distinct triples and lower terms.
+It does not claim other disconnected ruler graphs,
+disconnected ninth fibres, or the supply of a cut.
+No code or finite run is used.
