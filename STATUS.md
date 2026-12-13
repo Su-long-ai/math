@@ -1,5 +1,9 @@
 # STATUS
 
+## Proved: any line per actual source in two opposite native readings; scalar cut OPEN
+
+[Proof](notes/support-astra63-arbitrary-source-opposite-affine.md) gives \(LJ n^2\sqrt W+Ln^4\) for \(J\) arbitrary source-adaptive lines, even if different integer lifts choose different equations and both endpoints are allowed. Includes an arbitrary guessed difference, not merely one algebraic over the ratio of source sums. Through-origin lines use a first correction and elliptic good reduction. [Regressions](https://github.com/Su-long-ai/math/actions/runs/49129074887). This is an exclusion, not a source-early supplier.
+
 ## Proved: same-native fixed-curve exclusion for all orientation pairs; scalar cut OPEN
 
 [Adjacent](notes/support-astra63-native-adjacent-fixed-curve.md) plus [opposite](notes/support-astra63-old-prime-two-reading-fixed-curve.md) gives all distinct pairs of within-block orientations, retaining the linear \(D\) dependence and original true levels. [Second note](notes/support-astra63-native-source-ratio-difference-receiver.md) proves the bounded-degree ratio-adaptive difference variant. [Actions](https://github.com/Su-long-ai/math/actions/runs/49127706029). Receivers only; no global menu or scalar upper.
