@@ -1,3 +1,19 @@
+## Scalar cut / a forced probe, below the receiving threshold (OPEN)
+
+[Nonzero full-swap supply](checkpoints/original-native-forced-probes-and-directional-spread.md)
+on the same native prime and real displacement for every fixed excess.
+The degree-five \(S_5\) image gives one common nonzero frequency
+and a bounded **source** multiplier with magnitude at least a constant
+times the original signed mass divided by \(\sqrt p\).
+This part is also present on the complete curve: subtracting the
+complete-curve mean annihilates this particular certificate.
+A directional fourth moment improves the denominator to \(L m^{3/4}\)
+at well-spread small cells with \(m\le p^{2/3}\) owners and subpower
+relative signed loss. The required small-cell capture is not general,
+and neither scale closes the original bound.
+[Checks](https://github.com/Su-long-ai/math/actions/runs/49116134387/job/151086710441)
+include two true proper ledgers and 100 separate short cells.
+
 ## Scalar cut / native fixed-frequency swap on the full ledger (OPEN)
 
 [A full two-root swap](checkpoints/original-full-swap-native-one-third.md)

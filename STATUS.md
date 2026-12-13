@@ -1,5 +1,15 @@
 # STATUS
 
+## Proved: nonzero full-swap test at the square-root floor; short-cell improvement
+
+[Degree-five image](notes/support-astra63-forced-native-complete-swap.md),
+[directional spread and complete-curve boundary](checkpoints/original-native-forced-probes-and-directional-spread.md),
+[CI](https://github.com/Su-long-ai/math/actions/runs/49116134387).
+The lower keeps one common nonzero frequency, with no new
+frequency-dependent target phase. It is too small for the existing
+upper; the missing step is an **above-background** test or a different
+global argument, not mere nonvanishing. **Scalar cut OPEN.**
+
 ## Proved: native one-block swap above one-third excess, without raw caps
 
 [Result](checkpoints/original-full-swap-native-one-third.md),
