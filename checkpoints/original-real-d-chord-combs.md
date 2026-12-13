@@ -246,7 +246,9 @@ by ordinary Cauchy. The new point is its placement on fine grids
 for the **chosen set**, without an amplitude approximation.
 
 Take \(Q=n^{1+\eta}/\rho\), or \(Q=n^{2+\eta}/\rho\) for the exact
-version, \(\eta>0\) fixed. For typical \(q\asymp Q\), every real
+version, \(\eta>0\) fixed. The exact version here assumes that \(E\)
+is a union of at most \(n^{C_2}\) intervals for a fixed \(C_2\);
+the smoothed version allows arbitrary measurable sets. For typical \(q\asymp Q\), every real
 \(\beta\) has at least \(n^\eta/L\) nonzero numerators with a
 \(t\) within \(n^\zeta/M^2\) of \(\beta+j/q\) (exact in the
 second version) satisfying
@@ -261,7 +263,7 @@ pairs at \(\theta,\theta+d\) and \(\theta+t,\theta+t+d\)
 at the originally specified levels. The choice of typical
 denominators here may depend on \(E\); for \(M=n^{2+o(1)}\) and
 \(\eta+\zeta<\delta\) the smoothed teeth from distinct primes
-are separated, since \(\rho\ge n^{-1+\delta}\).
+at a common \(\beta\) are separated, since \(\rho\ge n^{-1+\delta}\).
 
 Here are the estimates for the full positive comb. First, the
 noncentral terms for \(W_E\) cost at most \(Ln\mu/Q\) (exact:
@@ -269,12 +271,9 @@ noncentral terms for \(W_E\) cost at most \(Ln\mu/Q\) (exact:
 between a Fourier label of the mask and an actual witness chord.
 Use \(\sum_k|\widehat{1_E}(k)|^2=\mu\) and the \(O(n)\) witness
 choices in any length-\(O(M^2)\) window. **In the exact version**
-truncate that argument to \(|k|\le n^{C'}\) only if the mask has
-controlled Fourier tails. For a general measurable mask we instead
-use the following finite-complexity convention for the exact claim:
-\(E\) is a union of at most \(n^{C_2}\) intervals for some fixed
-\(C_2\), as is the case for ordinary level bands and finite
-intersections of translates. Then
+truncate that argument to \(|k|\le n^{C'}\) by the mask convention
+above (satisfied, in particular, by ordinary level bands and finite
+intersections of translates). Indeed
 \(|\widehat{1_E}(k)|\ll n^{C_2}/|k|\), and \(C'\) can be a
 sufficiently large fixed constant to make the tail negligible
 even after paying \(n^2\). The **smoothed** assertion works for
