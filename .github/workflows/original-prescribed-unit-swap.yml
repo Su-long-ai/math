@@ -1,0 +1,17 @@
+name: Prescribed primitive native two-digit swap
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-prescribed-unit-swap-by-exact-native-head-lifting.md'
+      - 'experiments/original_prescribed_unit_swap.py'
+      - '.github/workflows/original-prescribed-unit-swap.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_prescribed_unit_swap.py
