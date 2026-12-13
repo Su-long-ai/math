@@ -64,17 +64,25 @@ def true_vs_reduced():
     def mixed(Y,i,k,j,l):
         return Y[i,j]-Y[k,j]+Y[k,l]-Y[i,l]
     scores = Counter()
+    scaled = Counter()
     for m in (7,9,10,13,43,101):
         T = {(i,j):(i*j)%m for i,j in y}
         U = {(i,j):y[i,j]-T[i,j] for i,j in y}
+        scale = F(mixed(y,0,1,0,1),mixed(T,0,1,0,1))
+        assert scale != 0
+        W = {(i,j):y[i,j]-scale*T[i,j] for i,j in y}
         for i,k in permutations(range(h),2):
             for j,l in permutations(range(h),2):
                 good = mixed(y,i,k,j,l) == mixed(T,i,k,j,l)
                 assert good == (U[k,l] == U[k,j]+U[i,l]-U[i,j])
                 if good:
                     scores[m] += 1
+                scaled_good = mixed(y,i,k,j,l) == scale*mixed(T,i,k,j,l)
+                assert scaled_good == (W[k,l] == W[k,j]+W[i,l]-W[i,j])
+                scaled[m] += int(scaled_good)
     assert all(v < (h*(h-1))**2 for v in scores.values())
-    print("PASS true fifth-scale chart versus reduced products and anchor recovery",p,dict(scores))
+    assert len(scaled)==6 and all(4 <= v < (h*(h-1))**2 for v in scaled.values())
+    print("PASS true fifth-scale chart versus scaled reduced products and anchor recovery",p,dict(scaled))
 
 
 if __name__ == "__main__":
