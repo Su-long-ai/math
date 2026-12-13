@@ -2,6 +2,7 @@
 from collections import Counter, defaultdict
 from functools import reduce
 from itertools import product
+from math import gcd
 from operator import mul
 from random import Random
 
@@ -185,6 +186,48 @@ def raw_two_face_fixture():
     return curves, faces
 
 
+def genuine_fifth_face_family():
+    p = 7
+    a1, b1, a2, b2 = 15391, 12940, 11399, 1262
+    g1, g2 = a1-b1, a2-b2
+    t0, t1 = a1+b1, a2+b2
+    assert a1**3-b1**3 == a2**3-b2**3
+    AA = g2*t1-g1*t0
+    assert AA > 0 and AA % p and g1 % p and (g1-g2) % p == 0
+    assert (g1-g2) % p**2 and (t0+t1)%p == 0 and (t0-t1)%p
+    l0 = 2*g1
+    bbase = (g2-g1)//gcd(g2-g1,p*AA*l0)
+    Lbase = -p*bbase*AA*l0//(g2-g1)
+    assert bbase* p*AA*l0 == -(g2-g1)*Lbase
+    scale = next(j for j in range(1,p) if (3*j*Lbase-4*(j*bbase)**2)%p)
+    b, L = bbase*scale, Lbase*scale
+    assert L%p and b%p
+    f = lambda x: x**3+b*x*x+L*x
+    shapes = 0
+    for m in range(1,65):
+        l = l0+4*g1*p**4*m
+        u = p*p
+        d = AA*(l-l0)//(2*g1)
+        s = u+d
+        assert s*(l*t0+s)%u == 0
+        v = s*(l*t0+s)//u
+        mids = (v+u,l*t0+2*s,v-u)
+        assert (l*t0)**2+mids[0]**2 == mids[1]**2+mids[2]**2
+        assert all((t-l*t0)%p**2 == 0 and (t-l*g1)%2 == 0 for t in mids)
+        pairs = [(p*l*a2,p*l*b2)]+[(p*((t+l*g1)//2),p*((t-l*g1)//2)) for t in mids]
+        assert len(set(sum((list(z) for z in pairs),[]))) == 8
+        hrs = [f(x)-f(y) for x,y in pairs]
+        assert len({h%p**4 for h in hrs})==1 and hrs[0]+hrs[1]==hrs[2]+hrs[3]
+        ts = [x//p for x,y in pairs]
+        us = [y//p for x,y in pairs]
+        assert len({(t-u)%p for t,u in zip(ts,us)})==1 and (ts[0]-us[0])%p
+        assert (ts[2]-ts[0])%p and (ts[3]-ts[0])%p
+        assert (ts[0]+ts[1]-ts[2]-ts[3])%p
+        assert (us[0]+us[1]-us[2]-us[3])%p
+        shapes += 1
+    return p,b,L,shapes
+
+
 if __name__ == "__main__":
     rng = Random(0x64D8)
     for _ in range(60):
@@ -212,3 +255,5 @@ if __name__ == "__main__":
           f"{carries} true deep Taylor cube carries; {projected} mixed-power fibre checks")
     raw_curves, raw_faces = raw_two_face_fixture()
     print(f"{raw_curves} normalized true chord charts; {raw_faces} forbidden-unit face controls")
+    p, b, L, shapes = genuine_fifth_face_family()
+    print(f"{shapes} genuine infinite-family calibrations at p={p}, fixed cubic a=1,b={b},L={L}")
