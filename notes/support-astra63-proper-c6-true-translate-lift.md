@@ -65,3 +65,70 @@ The three displayed \(z\)'s must belong to the true \(Z=2S\); the three displaye
 At \(p=q=1\), counting ordered cycles by their exterior sextuple therefore forces at least \(\lambda^2/L\) actual anchor placements on average per allowed sextuple, counting zero for a sextuple that has no lift. In particular some proper sextuple has at least that many placements. If the marked exterior sextuples are counted only by the ambient \(T_6\), the stated average lower loses \(p^3q^3\), or \(k^5\) in the one-colour case. Any sharper averaging with a smaller marked exterior inventory would have to be justified separately.
 
 An upper of \(L n\) on the unmarked six-way actual intersection for each relevant proper exterior sextuple would contradict \(\lambda^2/n\ge n^\delta\), and would exclude this bottom branch without a typical-degree assumption. We do not establish that upper. A one-point bound for representations by three cubes, a generic uniformity statement modulo a prime, or an abstract result on three translates of an arbitrary Sidon sumset is not such a bound. This argument is a proved original-ledger supply, not a nonzero real angular phase transfer and not completion of the unrestricted eighth-moment problem.
+
+## Addendum: two distinct auxiliary raw marks on a genuine signed winner
+
+This is a separate signed supply on the original eight-root ledger, not a consequence of the six-cycle lift above. It needs no bottom-band assumption and does not identify a third-intersection parameter.
+
+Let \(A\) have \(n\) roots of polynomial height, with \(f\) injective on \(A\). Put \(F(\theta)=\sum_{x\in A}e(\theta f(x))\), \(G=|F|^4=\sum_v C_4(v)e(v\theta)\),
+\[
+ T=\int G^2,\qquad H(d)=\int G(\theta)G(\theta+d)\,d\theta,\qquad
+ \lambda=\sqrt T/n^2 .
+\]
+Assume \(T\ge n^{5+\delta}\) for a fixed \(\delta>0\), and let \(d\) be any *real* displacement for which \(H(d)\ge T/n^{o(1)}\). Let \(P\asymp\lambda n^{-\eta}\) with \(0<2\eta<\delta\). Take the old-prime dyad \(\ell\asymp Q\), with \(Q\ge4P\) and \(Q\le\lambda^2n^{-\eta}\). We claim that, for almost every prime \(\ell\) in this dyad, there is an auxiliary bank \(\mathcal P\subset[P,2P]\) of prime density \(1-o(1)\) (which can be chosen independently of \(\ell,d\)) such that
+\[
+ \frac1{|\mathcal P|^2}
+ \sum_{\substack{p,q\in\mathcal P\\ p\ne q}} pq\!
+ \sum_{\substack{\text{proper original octets}\\
+      \ell\mid v,\ v\ne0;\ p\mid x_1-y_1,\ q\mid x_2-y_2}}
+             e(-dv)\ \ge\ \frac{T}{\ell n^{o(1)}}.                 \tag{A1}
+\]
+Here the unshifted book is \(v=\sum_{i=1}^{2}(f(x_i)-f(y_i))\), and the shifted four roots have score \(-v\); “proper” means all eight actual roots are distinct. In particular, at least one *distinct* \(p,q\) has real signed mass \(\gg T/(\ell pq\,n^{o(1)})\) in this exact book. The sum is real by simultaneous signed reversal. For \(T=n^{5+\delta}\), the product \(pq\asymp n^{1+\delta-2\eta}\) is superlinear. There are no modular surrogate roots or reselection of \(d\).
+
+**Positive launch at either endpoint.** For \(p\in\mathcal P\), let
+\[
+ U_p(\theta)=\sum_{r\bmod p}\left|\sum_{x\in A,\ x\equiv r(p)}
+                  e(\theta f(x))\right|^2,\qquad V_p=U_p-n,\qquad
+ W=\underset{p\in\mathcal P}{\mathbb E}\ pV_p .
+\]
+By block Cauchy, \(W\ge |F|^2-2Pn\), pointwise. Also \(G_{\ell,d}=\ell^{-1}\sum_{j\bmod\ell}G(\theta+d+j/\ell)\ge G(\theta+d)/\ell\). Write \(T_4=\int G\ll n^{2+o(1)}\), and let \(b^2=H(d)/(4T_4)\). The \(G(\theta)G(\theta+d)\)-mass where \(|F(\theta)|^2<b\) is at most \(b^2T_4=H(d)/4\). The same holds at the shifted endpoint. Thus both endpoints may be kept high on at least half the original correlation; in particular \(b\ge n\lambda/n^{o(1)}\gg Pn\). On this part \(W^2\ge G(\theta)/4\); everywhere \(G_{\ell,d}W^2\ge0\). Consequently
+\[
+ \int G_{\ell,d}W^2\gg H(d)/\ell.                                 \tag{A2}
+\]
+No equality between \(H(d)\) and \(T\) was used. One can apply the identical argument with the two books interchanged (and reverse the phase convention accordingly).
+
+**The physical chords and their arithmetic.** Let \(r_p(u)\) count ordered actual pairs \(x\ne y\) with \(p\mid x-y\) and \(f(x)-f(y)=u\). These are the Fourier coefficients of \(V_p\), supported on \(p\mathbb Z\setminus\{0\}\). The nonzero genuine cubic chord multiplicity is \(n^{o(1)}\): its raw gap divides its nonzero score and each fixed raw gap leaves a nonzero quadratic in the starting root. Divisor averaging over the auxiliary dyad permits a density \(1-o(1)\) bank with
+\[
+ \|r_p\|_1\ll n^{2+o(1)}/P,\quad \|r_p\|_\infty\ll n^{o(1)},\quad
+ \|r_p*r_p\|_2^2\ll n^{6+o(1)}/P^3.                            \tag{A3}
+\]
+The last estimate is Young's inequality and the preceding two. All averages over a prime dyad of size \(D^{1-o(1)}\) use the elementary bound that any nonzero integer of polynomial height is divisible by at most \(n^{o(1)}\) primes in the dyad; no average over zero coefficients is implicit.
+
+Expand (A2) exactly as
+\[
+ \mathbb E_{p,q\in\mathcal P}pq
+     \sum_{\ell\mid v}C_4(v)(r_p*r_q)(v)e(-dv).                   \tag{A4}
+\]
+For a nonzero score \(u\), each underlying raw difference is nonzero and hence has bounded prime divisor multiplicity. In the \(v=0\) term of (A4) the two nonzero chord scores are opposite; the weighted auxiliary average is at most \(n^{o(1)}\) per pair of literal chords. The number of such pairs is at most \(n^{2+o(1)}\) by the small nonzero chord multiplicity. This removes the whole center at cost \(n^{4+o(1)}\). It removes its equal-prime subpart at the same bound, because center coefficients and auxiliary weights are nonnegative. The condition on \(Q\) makes this a fixed power smaller than \(H(d)/\ell\).
+
+**Remove equal auxiliary primes at nonzero \(v\).** For almost every \(\ell\asymp Q\) the following two bounds hold simultaneously:
+\[
+ \begin{split}
+  \mathbb E_{p\in\mathcal P}\sum_{\substack{v\ne0\\\ell p\mid v}}
+                  C_4(v)^2&\ll \frac{Tn^{o(1)}}{QP},\\
+  \mathbb E_{p\in\mathcal P}\sum_{\substack{v\ne0\\\ell\mid v}}
+                  (r_p*r_p)(v)^2&\ll\frac{n^{6+o(1)}}{QP^3}.
+ \end{split}                                                     \tag{A5}
+\]
+In the first line, first restrict to \(\sum_{v\ne0,\ell\mid v}C_4(v)^2\ll Tn^{o(1)}/Q\) by the old-prime divisor average, and then use the auxiliary divisor average. In the second, apply the old-prime divisor average to (A3), summed over the bank, and use Markov with a divergent subpower tolerance. Since \(p\ne\ell\), the condition \(\ell p\mid v\) agrees with the intersection. The \(p=q\) contribution of (A4), restricted to nonzero \(v\), in absolute value is at most \(Pn^{o(1)}\) times the geometric mean of the lines of (A5): putting two copies of each \(p\) in the average gives \(p^2/|\mathcal P|\ll Pn^{o(1)}\). The error is therefore
+\[
+   \ll\frac{n^{3+o(1)}\sqrt T}{QP},
+   \qquad
+   \frac{\text{error}}{T/Q}\ll n^{o(1)}\,\frac{n}{\lambda P}
+        \ll n^{-\delta+\eta+o(1)}.                              \tag{A6}
+\]
+No cancellation from these equal-prime terms is assumed.
+
+**Remove every repeated actual root.** Without a mark the total number of nonproper octets is \(O(nT_6)\), where \(T_6=\int |F|^6\): for opposite signs the equal slot cancels, and for the same sign one uses \(|F(2\theta)|\le n\) with the other six factors. At nonzero \(v\) the average old-prime mark costs \(n^{o(1)}/Q\), and the independent auxiliary weighted average costs at most \(n^{o(1)}\) for each literal octet whose two raw gaps are nonzero. Thus for almost every old prime the repeated-label removal costs \(\ll n^{1+o(1)}T_6/Q\); by \(T_6\le(T_4T)^{1/2}\) its ratio to \(T/Q\) is \(\ll 1/\lambda\) up to subpowers. At \(v=0\) all repeats were already included in the center bound. Now (A2), (A4), and the three absolute removals prove (A1). The exceptional old primes are independent of \(d\); all upper bounds used absolute values before inserting its phases.
+
+The same ledger at any \(d+j/\ell\) has exactly the same phases because \(\ell\mid v\); this does **not** assert that the unmarked \(H(d+j/\ell)\) is large. Nor can one replace a typical old prime by an arbitrary preselected prime. At \(T\asymp n^5\) the superlinear product and diagonal margins are unavailable, so this statement makes no endpoint claim. The missing receiver would have to use *both distinct auxiliary marks together* with the old balanced score relation: treating them as an early source menu throws away their \((pq)^{-1}\) density.
