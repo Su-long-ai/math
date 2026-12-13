@@ -1,3 +1,11 @@
+## Scalar cut / all fixed relations between opposite secant readings (OPEN)
+
+[§§9–10](notes/support-astra63-old-prime-two-reading-fixed-curve.md#9-completion-for-fixed-curves-through-both-diagonal-endpoints) now handle tests touching **both** diagonal endpoints. On the actual marked cells \(i=(z,t)\) at the old \(p\asymp n\), let \(W=\sum m_i^2\). For **any nonzero polynomial per cell** of total degree at most \(D\), the two regular opposite-orientation readings hit its zero set on at most
+\(O_f(LD n^2\sqrt W+Ln^4)\)
+true records. No prescribed slope or unique lifting is required. For \(W=n^{4+\delta+o(1)}\) this permits \(D\le n^{\delta/2-\epsilon}\). Proof: balance all poles, use free simultaneous corner ratios and the three true infinity divisors in the pure case, then assign each incident edge to a single component before weighted Cauchy. [CI 49125037515](https://github.com/Su-long-ai/math/actions/runs/49125037515) tests raw Laurent jets.
+
+This still requires one relation per cell, not an unrestricted equation per source. No supply of the relation from the moment excess. Source-only supply, adjacent crossings or a global true-angular upper remain open. The displaced-level Fourier gap follows below.
+
 ## Scalar cut / displaced true level banks and uniform Fourier gap (OPEN)
 
 For **any** fixed \(\delta>0\), suppose \(T\ge n^{5+\delta}\). On a true level of height \(V\), \(C=V^8/T\), the [joint level bank](checkpoints/original-truncated-level-native-angle-bank.md) supplies \(P/L\) different occupied low digits on a positive \(1/L\) fraction of the real fine-grid orbits. The true \(d\) in \(H(d)\ge T/L\) may be selected after the primes. Each tooth retains both true high scores, and the two dyadic heights are comparable up to \(L\). [Short-band exclusions](checkpoints/original-real-native-high-bank-short-band-veto.md) apply at their stated scales. No common shift follows from a partial permutation.

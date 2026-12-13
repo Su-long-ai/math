@@ -374,9 +374,118 @@ def special_curvature():
     print('special-corner curvature formal jets',count)
 
 
+def laurent_add(*xs):
+    y=defaultdict(int)
+    for x in xs:
+        for k,v in x.items():
+            y[k]+=v
+    return y
+
+
+def laurent_scale(c,x):
+    return {k:c*v for k,v in x.items()}
+
+
+def laurent_mul(x,y):
+    z=defaultdict(int)
+    for i,a in x.items():
+        for j,b in y.items():
+            z[i+j]+=a*b
+    return z
+
+
+def laurent_raw(u,r,p):
+    inv2=pow(2,-1,p)
+    return (laurent_scale(inv2,laurent_add(u,r)),
+            laurent_scale(inv2,laurent_add(u,laurent_scale(-1,r))))
+
+
+def formal_A(P,Y,z,k,p):
+    inv3=pow(3,-1,p)
+    acc={0:-z}
+    for a,b in zip(P,Y):
+        acc=laurent_add(acc,laurent_mul(
+            laurent_add(laurent_mul(a,a),{0:k*inv3}),b),
+            laurent_scale(2*k*inv3,a))
+    return defaultdict(int,{j:a%p for j,a in acc.items()})
+
+
+def whole_curve_corner_regression():
+    checks=Counter()
+    for p in (19,31,43,67):
+        zz=next(x for x in range(1,p) if (3*x*x+1)%p==0)
+        i3=pow(3,-1,p)
+        for _ in range(55):
+            t,s,U,V,rho=(rng.randrange(1,p) for j in range(5))
+            z=(t+s)%p
+            if not z:
+                continue
+            sign=rng.choice((1,-1))
+            zs,zt=zz,sign*zz
+            # Two independently ramified special+nonspecial ends with free
+            # ratio rho of original pole scales. Evaluate from raw A, not
+            # the already simplified rational l,l' limit.
+            P=laurent_raw({2:t*i3},{-1:2},p)+laurent_raw(
+                {-1:U},{-1:zs*U,2:2*s*i3*pow(zs*U*U%p,-1,p)},p)
+            Y=laurent_raw({2:t*i3*pow(rho*rho%p,-1,p)},{-1:2*rho},p)+laurent_raw(
+                {-1:V*rho},{-1:zt*V*rho,2:2*s*i3*pow(zt*V*V*rho*rho%p,-1,p)},p)
+            P0=P if sign==1 else swap_both(P)
+            P1=swap_both(P0)
+            a0,c0=formal_A(P0,Y,z,0,p),formal_A(Y,P0,z,0,p)
+            a1,c1=formal_A(P1,Y,z,0,p),formal_A(Y,P1,z,0,p)
+            assert not a0[-3] and not c0[-3] and a1[-3] and c1[-3]
+            x=(V*rho*pow(U,-1,p))%p
+            q=(V*pow(U,-1,p))%p
+            assert a1[-3]*x%p==c1[-3]
+            assert 3*a0[0]%p==((t*q*q+s)*pow(x*x%p,-1,p)
+                  +2*(t*sign*pow(q,-1,p)+s)*x-3*z)%p
+            assert 3*c0[0]%p==((t*pow(q*q%p,-1,p)+s)*x*x
+                  +2*(t*sign*q+s)*pow(x,-1,p)-3*z)%p
+            checks["same-offcorner-pure-two-shore-blowups"]+=1
+
+        for _ in range(60):
+            k=rng.randrange(p)
+            O=tuple(rng.randrange(p) for l in range(4))
+            u=(O[0]+O[1])%p,(O[2]+O[3])%p
+            r=(O[0]-O[1])%p,(O[2]-O[3])%p
+            t,s=tuple((g(O[j],k)+g(O[j+1],k))%p for j in (0,2))
+            z=(t+s)%p
+            aconst=(2*k*i3*sum(u)-z)%p
+            if not all((*u,*r,t,s,z,aconst)):
+                continue
+            tests=set()
+            for rho in range(1,p):
+                U=(u[0]+rho*rho*u[1])%p
+                V=(r[0]*u[0]+rho*r[1]*u[1])%p
+                if not (U and V):
+                    continue
+                P=tuple({0:x} for x in O)
+                Y=laurent_raw({2:4*t*i3},{-1:1},p)+laurent_raw(
+                    {2:4*s*i3*pow(rho*rho%p,-1,p)},{-1:rho},p)
+                a,a1=formal_A(P,Y,z,k,p),formal_A(swap_both(P),Y,z,k,p)
+                c,c1=formal_A(Y,P,z,k,p),formal_A(swap_both(Y),P,z,k,p)
+                de=laurent_mul(laurent_add(a,laurent_scale(-1,c)),
+                               laurent_add(a1,laurent_scale(-1,c1)))
+                aa,ac1,a1c = laurent_mul(a,a1),laurent_mul(a,c1),laurent_mul(a1,c)
+                sn=laurent_add(laurent_scale(2,aa),laurent_scale(-1,ac1),
+                               laurent_scale(-1,a1c))
+                dn=laurent_add(a1c,laurent_scale(-1,ac1))
+                assert not sn[-3]%p
+                curv=sn[-2]*de[-4]*pow(dn[-3]**2%p,-1,p)%p
+                expected=-pow(2,-1,p)*(1+aconst*U*pow(V*V%p,-1,p))%p
+                assert curv==expected
+                tests.add(curv)
+                checks["free-special-corner-curvatures"]+=1
+            assert len(tests)>=3
+    assert checks["same-offcorner-pure-two-shore-blowups"]>140
+    assert checks["free-special-corner-curvatures"]>2500
+    print("whole-curve regressions",dict(checks))
+
+
 if __name__ == "__main__":
     gen_native_geometry()
     physical_scalar()
     unknown_equal_reading()
     affine_reciprocal_plane()
     special_curvature()
+    whole_curve_corner_regression()

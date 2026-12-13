@@ -1,5 +1,9 @@
 # STATUS
 
+## Completed cellwise curve receiver, degree growing with the true stock (main scalar cut OPEN)
+
+[Old-prime two-reading theorem §§9–10](notes/support-astra63-old-prime-two-reading-fixed-curve.md): every nonzero polynomial test of total degree \(\le D\) fixed per exact marked cell has \(O_f(L D n^2\sqrt W+Ln^4)\) hits on the actual regular opposite-orientation secants, with all physical lifts. Both diagonal endpoints are allowed. This rules out significant capture by a cellwise list of total degree \(<n^{\delta/2-\epsilon}\) at \(W=n^{4+\delta+o(1)}\). The factor \(D\), rather than \(D^{3/2}\), follows by assigning a curve per edge. Independent checks of the pure corner and incidence steps; [finite regression](https://github.com/Su-long-ai/math/actions/runs/49125037515/job/151114748899) includes 209 simultaneous limits and 6,983 varying-curvature tests. No source-adaptive supply or global upper has been inferred.
+
 ## Proved at arbitrary fixed excess: real high banks and uniform physical near-unit exclusion (OPEN)
 
 [Actual common-angle supply](checkpoints/original-truncated-level-native-angle-bank.md) at the level-dependent coarse scale \(C=V^8/T\), uniform in large true correlations selected after the prime. [Short-band veto](checkpoints/original-real-native-high-bank-short-band-veto.md) excludes prescribed strides in its parameter ranges. [Stripping one physical slot](checkpoints/original-level-physical-fourier-gap.md) gives a power saving for the near-unit part of **every** normalized real averaging measure of density cost \(\le C n^\beta\) on **every** wave restricted to the true level, \(0\le\beta<\delta\). Full convolution loses a fixed fraction; the preceding argument does not force an impossible overlap from the supplied bank. No assertion that an isolated central value has been removed. [Actions 49124763122](https://github.com/Su-long-ai/math/actions/runs/49124763122) is a finite check.
