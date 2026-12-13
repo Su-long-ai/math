@@ -55,3 +55,45 @@ In the irreducible degree-\(m\) case, if \(H_t\) divides \(J_t\), the quotient i
 In the reflected case a common component off the pair plane means \(H'_t\mid J_t\). Its top form divides the degree-\(m\) pure-direction combination from \(G_1,G_2,G_3\). Modulo \(Q_{m-1}\), \(x^m=(-y)^m\), so a genuine \((x+y)^m\) term would imply that \(Q_{m-1}(x,1)\) divides \((x+1)^m-\text{constant}\). But the quotient would begin \(x+(m+1)\), comparing the top two coefficients \(1,-1\) of \(Q_{m-1}\); at degree \(m-2\) this gives \(-m\) instead of \(\binom m2\), impossible in sufficiently large characteristic. Thus the top quotient is proportional to \(x+y\). Subtract the corresponding fixed multiple \(\gamma H_t\). The remaining degree-\((m-1)\) leading form, if any, is a constant multiple of \(Q_{m-1}\). Yet this alternating form is not a linear combination of the three pure powers of degree \(m-1\): their nonzero mixed-coefficient ratio at consecutive indices \(1,2\) is \((m-2)/2\), whereas the alternating form's ratio is \(-1\). (Here \(m\ge4\).) Hence the remaining multiplier is zero. We again reduce to \(J_t=\gamma H_t\) and the same \(f'(t)\) obstruction. The exact carry \(K(t)\) did not enter any of these comparisons.
 
 Pay the bounded exceptional \(t\)-rows and any actual pair plane/graph by the collision budgets; Bézout handles the rest. This proves the claimed higher-degree conditional bound. It is not available for arbitrary near-additive one-variable sections without additional control on their fitted profiles.
+
+## 4. A strict degree-rise test, not merely a matched-degree test
+
+Let the maximum second-fit degree be \(m+r\), \(r>0\). If at least two first fits have degree \(m\), the receiver remains valid for
+\[
+                                  m>2r+2 .                               \tag{3}
+\]
+Indeed, in the generic geometrically irreducible \(H_t\) case all that would be needed for a common component is divisibility of the two highest binary forms. Such divisibility is impossible under (3) when the lower form uses at least two of the three pure directions.
+
+Here is a field proof of this last assertion. Dehomogenize the pure directions as \(T,1,T+1\) (permuting the three projective directions if necessary), and put
+\[
+ H=A T^m+B+C(T+1)^m,\qquad G=A'T^{m+r}+B'+C'(T+1)^{m+r}.
+\]
+Assume \(C\ne0\) and at least one of \(A,B\) is nonzero. If homogeneous divisibility holds, then \(G=L H\) for a nonzero polynomial \(L\) of degree at most \(r\), even when the leading dehomogenized coefficient of \(H\) cancels. For the operator
+\(\mathcal D_j=T(T+1)\frac{d}{dT}-jT\),
+\[
+ \mathcal D_mH=mAT^m-mBT,\qquad
+ \mathcal D_{m+r}G=L\mathcal D_mH+S H,\quad
+ S=T(T+1)L'-r T L,\quad \deg S\le r.
+\]
+It follows that \(C S(T)(T+1)^m\) is congruent to a polynomial of degree at most \(r+1\) modulo \(T^m\). Differentiate \(r+2\) times. The result factors as
+\((T+1)^{m-r-2}\) times a polynomial of degree at most \(r\), yet has a zero at \(0\) of order at least \(m-r-2>r\). Therefore it is zero and \(S=0\) in characteristic \(>m+r+2\). We get \(L=\ell(T+1)^r\), \(\ell\ne0\). The explicit two operator values now give
+\[
+ \big((m+r)A' T^r-mA L\big)T^{m-1}
+                       =(m+r)B'-mB L .
+\]
+Since \(r<m-1\), both sides vanish. As \(r>0\), this is impossible with at least one of \(A,B\) nonzero. Notice that \(K(t)\) and all lower fitted coefficients are absent from this argument.
+
+In the reflection case off the pair plane the top divisor is \(Q_{m-1}=(T^m-(-1)^m)/(T+1)\). A nonzero three-direction form of degree \(m+r\) cannot be divisible by this \(Q_{m-1}\) for \(0<r\le m-3\): on its roots replace \(T^{m+r}\) by \((-1)^mT^r\), multiply by \(T+1\), and reduce modulo \(T^m-(-1)^m\). If \(C'\ne0\), compare coefficients at degree \(r+2<m\). On the left the single relevant term has coefficient \(C'\binom{m+r+1}{r+2}\ne0\); on the right the quotient of degree at most \(r+1\) cannot contribute. If \(C'=0\), a degree \(r<m-1\) polynomial of the form \((-1)^m A'T^r+B'\) vanishes on all the \(m-1\) roots, forcing \(A'=B'=0\). Condition (3) lies in this range. Hence all reflection and nonreflection generic slices are again paid.
+
+There is also a partial one-maximal-slot extension. If only \(F_3\) has degree \(m\), use the Newton notation in §2: write the weighted leading \(a\)-degree as \(D\) and \(\epsilon_F=0\) or \(1\) for the constant-leading or affine-leading case, so \(a\sim c^\gamma\) with \(\gamma=(m-\epsilon_F)/D>1\). A common component forces the degree-\((m+r)\) head of \(J_t\) to use only the \(c\)-direction: modulo \(c=0\) and to first order in \(c\), a combination of the other two pure powers cannot vanish to order \(m\ge4\). The two lower \(G\)-slots have a nonzero weighted head of order \(\gamma E+\epsilon_G\), where \(E\) is their actual degree in \(a\) and \(\epsilon_G=0\) or \(1\) under the same leading cancellation rule. If those fits are both affine with the same slope, their order is at most one instead. As \(f'(t)L_1\) has order at most \(\gamma<m+r\), cancellation along the generic \(H_t\) branch requires the additional integer condition
+\[
+                   (m-\epsilon_F)(E-D)
+                           =D(r-\epsilon_G+\epsilon_F).                   \tag{4}
+\]
+If neither choice of \(\epsilon_G\) gives an integer \(E\) allowed by the lower degrees, the same receiver applies. Formula (4) is only a necessary condition for a surviving case, not a claim that it is sufficient.
+
+**Degree scale.** With the matched-degree hypotheses, the elementary proofs have polynomial degree loss. The non-dominant finite singular components are counted by degrees of the three fixed equations \(H,H_{x_1},H_{x_2}\) in \((t,x_1,x_2)\), at most \(O(m^3)\) in total. Their vertical components cost \(O(m^3)\) \(t\)-rows. The generic infinity and polynomial-graph losses have \(O(m)\) exceptional outputs or \(O(mP)\) pair labels, and Bézout contributes \(O(m^2P)\). Thus the schematic quantitative bound is
+\[
+                         P^{o(1)}\big(m^3P+\sqrt m\,P^{5/4}\big)
+\]
+under a sufficiently large characteristic bound \(P\gg m^3\) and the stated raw collision controls. In particular a matched fit degree at most \(P^{1/6-\delta}\) for fixed \(\delta>0\) is still strictly short of the critical \(P^{3/2-o(1)}\) physical stock. No low-defect argument here gives that fitted degree cap.
