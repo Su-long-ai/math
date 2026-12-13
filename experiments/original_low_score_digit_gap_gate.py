@@ -103,8 +103,74 @@ def axis_divisibility():
                 assert w[0] % (A**(len(ks)-1))==0
 
 
+def poly_mul(a,b,p):
+    v=[0]*(len(a)+len(b)-1)
+    for i,x in enumerate(a):
+        for j,y in enumerate(b):
+            v[i+j]=(v[i+j]+x*y)%p
+    return tuple(v)
+
+
+def modular_rank(rows,p):
+    rows=[list(r) for r in rows]
+    rank=0
+    for j in range(len(rows[0])):
+        i=next((i for i in range(rank,len(rows)) if rows[i][j]%p),None)
+        if i is None:
+            continue
+        rows[i],rows[rank]=rows[rank],rows[i]
+        norm=pow(rows[rank][j]%p,-1,p)
+        rows[rank]=[norm*x%p for x in rows[rank]]
+        for i in range(rank+1,len(rows)):
+            scale=rows[i][j]%p
+            rows[i]=[(x-scale*y)%p for x,y in zip(rows[i],rows[rank])]
+        rank+=1
+        if rank==len(rows):
+            break
+    return rank
+
+
+def rank_gate_calibrations():
+    p,k=71,6
+    # For these W0 rows divisibility by T and four generic roots
+    # annihilates the entire subspace. Thus h S in W0 implies S=0.
+    W0={0,2,3,4,5}
+    other=set(range(2*k-1))-W0
+    rng=Random(3890)
+    cases=0
+    for roots in (rng.sample(range(1,p),k-2) for _ in range(85)):
+        h=(0,1)
+        for a in roots:
+            h=poly_mul(h,(-a,1),p)
+        rows=[[h[r-j] if 0<=r-j<len(h) else 0 for j in range(k)]
+              for r in sorted(other)]
+        assert modular_rank(rows,p)==k
+        square=poly_mul(h,h,p)
+        j=next(x for x in sorted(other) if square[x])
+        s=tuple(rng.randrange(p) for _ in range(k))
+        for scale in (0,2,3,5):
+            y=tuple((a+scale*b)*pow(2,-1,p)%p for a,b in zip(s,h))
+            z=tuple((a-scale*b)*pow(2,-1,p)%p for a,b in zip(s,h))
+            y2,z2 = poly_mul(y,y,p),poly_mul(z,z,p)
+            s2=poly_mul(s,s,p)
+            lhs = (2*(y2[j]+z2[j])-s2[j])%p
+            assert lhs==(scale*scale*square[j])%p
+        cases+=1
+    # Non-power polynomial coefficient ranks decrease exactly by j each
+    # time j jet conditions are imposed at a generic available point.
+    d=3
+    for j in (3,4,5):
+        m=j*d-2
+        points=tuple(range(1,d+1))
+        rows=[[comb(e,b)*pow(a,e-b,p)%p if e>=b else 0
+               for e in range(m)] for a in points for b in range(j)]
+        assert modular_rank(rows,p)==m
+    print("finite coefficient/ray identities",cases)
+
+
 if __name__=="__main__":
     probe(lambda x:x**3,lambda x:3*x*x,5,4)
     probe(lambda x:2*x**3-5*x*x+4*x+7,lambda x:6*x*x-10*x+4,7,4)
     probe(lambda x:2*x**3-5*x*x+4*x+7,lambda x:6*x*x-10*x+4,11,3)
     axis_divisibility()
+    rank_gate_calibrations()

@@ -90,3 +90,44 @@ After that deletion, choose line membership on the \(r\) axes (subpower many cho
                         L P^{k-r+r/3}< P^{k/2-o(1)}
 \]
 by a fixed power for \(r>3k/4\), contradiction. In particular, a bounded- or subpower-degree genuine axis polynomial parametrization on all but fewer than a quarter of the axes suffices; no linearity assumption on its parameter is needed. It is not enough to fit just one scalar score coefficient by a nonlinear function while leaving the other genuine coefficients arbitrary.
+
+## 5. Bounded-degree readings of just the first digit cannot work across all stencils
+
+This is another **conditional** supply target. It does not require polynomial parametrizations of all score-word coefficients as in §4, but does require fits on the same retained roots across many stencils. Let \(k\ge6\) be even and \(D\ge2\) fixed. Suppose \(X_*\) consists of at least \(n/L\) actual roots in the same base \(P\) chart. Put \(t=R(0)\) and \(F(t)=f(t)\bmod P\). On a sufficiently large fixed set of distinct ordinary nodes \(\lambda\) suppose that, for every \(k\)-element subfamily \(J\),
+\[
+       F(t)=c_J+\sum_{\lambda\in J} h_{J\lambda}(R(\lambda))
+                       \qquad (R=R_x,\ x\in X_*),                 \tag{5}
+\]
+where \(h_{J\lambda}\) is a polynomial over \(\mathbb F_P\) of degree at most \(D\). A common subpower menu with one retained common selection also suffices. No restriction on the other score coefficients is needed. We show that (5) contradicts the physical all-grid bound.
+
+Use functions on \(X_*\), and filter by restrictions of raw polynomials of total degree at most \(j\) in the \(k\) digit coordinates. Denote by \(r_j\) the dimension of the span of the coefficients of \(R(T)^j\) modulo the filter at \(j-1\). For \(j(k-1)+1\) distinct nodes, the evaluations \(R(\lambda)^j\) span this same space, by Vandermonde.
+
+### Higher-degree small spans are impossible
+
+Suppose \(r_j\le k\) for some \(j\ge3\). Let \(W\subset \mathbb F_P[T]_{\le j(k-1)}\) be the subspace annihilated by the coefficient functionals implementing the relations, so \(\dim W=r_j\). The actual root words belong to the affine variety given by these equations after subtracting their lower-degree polynomial right hand sides. Its projective portion at infinity lies in the projectivized cone
+\[
+                       C_W=\{R:R(T)^j\in W\}.                    \tag{6}
+\]
+We claim \(\dim C_W\le (r_j+j-1)/j\) over the algebraic closure for \(P>j(k-1)\). A component of projective dimension \(s-1\) meets any \(s-1\) projective hyperplanes \(R(\alpha_i)=0\) in at least one nonzero word. Take the \(\alpha_i\) generic and distinct over the algebraic closure. The nonzero \(R^j\in W\) then vanishes at all \(\alpha_i\) to order at least \(j\). Generic \(j\)-jet evaluations on a polynomial subspace have rank \(\min(\dim W,j(s-1))\): at one ordinary point, independent polynomials have an echelon basis with distinct degrees and nonvanishing Wronskian in large characteristic, so the first \(j\) jets give the minimum rank; repeat on the remaining kernel and choose each point outside the next exceptional locus. Thus \(r_j>j(s-1)\), proving the assertion. Every positive-dimensional affine component has projective infinity of dimension one less than itself, so the affine variety also has dimension at most \(\lfloor(r_j+j-1)/j\rfloor\). Bounded-degree algebraic sets of this dimension have \(O_{k,D}(P^{\lfloor(r_j+j-1)/j\rfloor})\) points over \(\mathbb F_P\), by degree and generic projection (or the usual finite-field point bound in terms of degree). This is smaller than \(n/L\) by a fixed power when \(j\ge3\) and even \(k\ge6\).
+
+Hence all \(r_j\ge k+1\) for \(3\le j\le D\). Greedily select \(k+1\) nodes whose power-evaluation classes are independent in each of these quotient spaces. Whenever a span is not yet full, a dual functional vanishing on it and not on the total class span excludes at most \(j(k-1)\) nodes, by the degree of its polynomial in \(\lambda\). Thus \(k+1+(k-1)\sum_{j=2}^D j\) distinct nodes suffice to do this simultaneously for all required \(j\). Comparing (5) for the \(k+1\) leave-one-out subfamilies of this selection in the top quotient forces the class of \(F(t)\) to vanish, since the intersection of spans of proper subsets of an independent list is zero. The highest-degree term in each such representation can then be removed, and one descends to show that \(F(t)\) is a quadratic raw function on \(X_*\). If \(r_2\ge k+1\), select the nodes to be independent in the quadratic quotient as well; the final descent makes \(F(t)\) affine, impossible by §1. It remains to rule out \(r_2\le k\) with one genuine quadratic decoder, which also covers \(D=2\) by applying the same leave-one-out argument if \(r_2\ge k+1\).
+
+### The quadratic case uses physical same-first-digit gaps
+
+Let \(A\) be the coefficient functionals satisfying relations \(c(R^2)=L_c(R)\) on \(X_*\), where \(L_c\) is affine in the raw word, and write
+\[
+                         q(R^2)+L(R)=F(t).                       \tag{7}
+\]
+An affine \(F(t)\) is already forbidden, so \(q\notin A\). Let
+\(W_0=(A+\langle q\rangle)^\perp\subset\mathbb F_P[T]_{\le 2k-2}\), of dimension \(r_2-1\le k-1\). If \(\dim W_0=k-1\) and \(W_0\) is contained in the space of multiples of \(T\), the coefficient functional \([T^0]\) lies in \(A+\langle q\rangle\). Combining its relations and (7) gives a fixed affine raw form equal to \(t^2-c F(t)\). A form independent of the first coordinate violates §1, and a proportional form leaves \(O(1)\) possible \(t\)'s because \(t^2-c f(t)\) minus an affine linear function is never the zero polynomial for a genuine cubic (even if \(c=0\)). Thus the phase-space degeneracy cannot occur, so
+\[
+                         \dim (W_0\cap T\mathbb F_P[T])\le k-2.   \tag{8}
+\]
+
+For equal-\(t\) pairs, write \(H=R-R'\), \(S=R+R'\). The difference of squares is \(H S\), and the differences of the affine terms are linear in \(H\). Therefore the defining relation differences together with (7) make a linear system for \(S\), with homogeneous kernel \(\{U:H U\in W_0\}\). For generic \(H\) in the \(k-1\) dimensional hyperplane \(H(0)=0\), this kernel is zero: choose \(H=T\prod_{i=1}^{k-2}(T-\alpha_i)\) with generic distinct \(\alpha_i\ne0\), so (8) and generic evaluations annihilate every nonzero element of \(W_0\) divisible by \(H\). Multiplication by a nonzero polynomial is injective. A nonzero maximal minor of the linear system therefore vanishes for at most \(O_k(P^{k-2})\) raw gap words in that hyperplane. The exceptional set includes only polynomial information in the degree-\(k-1\) raw word, not physical quotient representatives.
+
+Modify \(q\) by a member of \(A\), adjusting \(L\) accordingly, so that \(q(H^2)\) is not identically zero on \(H(0)=0\); this is possible because only two independent coefficient functionals vanish on all squares in that hyperplane (coefficient indices \(0,1\)), while \(\dim A\ge k-1\). This adds only \(O_k(P^{k-2})\) exceptional raw gap words. For any other projective direction \(H\), the center \(S\) is unique if it exists and is unchanged on replacing \(H\) by \(\lambda H\): both the matrix and the right-hand side are homogeneous of degree one in \(H\). Apply (7) to \((S+\lambda H)/2\). Its first raw digit and thus its right hand side do not change with \(\lambda\), and its left hand side is a quadratic with leading coefficient \(q(H^2)/4\ne0\). There can be at most two nonzero \(\lambda\)'s. Since there are \(O_k(P^{k-2})\) projective directions in the hyperplane, all same-\(t\) raw gap words together occupy only \(O_k(P^{k-2})\) possibilities.
+
+Each such word has a bounded number of true physical lifts, all divisible by \(P\). But the at least \(P^{k-1-o(1)}\) ordered same-\(t\) pairs and the all-grid bound force at least \(P^{k-1-o(1)}\) distinct physical gaps by Cauchy. This contradicts the preceding support estimate, finishing the conditional proof. What remains is genuine bounded-degree (or a different sufficient) supply for the actual raw-tap functions in (5).
+
+The finite workflow also checks coefficient-kernel and projective-ray identities in a small explicit nonsingular quadratic control. It does not test the algebraic-dimension argument asymptotically or the missing actual function supply.
