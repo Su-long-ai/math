@@ -132,3 +132,30 @@ No cancellation from these equal-prime terms is assumed.
 **Remove every repeated actual root.** Without a mark the total number of nonproper octets is \(O(nT_6)\), where \(T_6=\int |F|^6\): for opposite signs the equal slot cancels, and for the same sign one uses \(|F(2\theta)|\le n\) with the other six factors. At nonzero \(v\) the average old-prime mark costs \(n^{o(1)}/Q\), and the independent auxiliary weighted average costs at most \(n^{o(1)}\) for each literal octet whose two raw gaps are nonzero. Thus for almost every old prime the repeated-label removal costs \(\ll n^{1+o(1)}T_6/Q\); by \(T_6\le(T_4T)^{1/2}\) its ratio to \(T/Q\) is \(\ll 1/\lambda\) up to subpowers. At \(v=0\) all repeats were already included in the center bound. Now (A2), (A4), and the three absolute removals prove (A1). The exceptional old primes are independent of \(d\); all upper bounds used absolute values before inserting its phases.
 
 The same ledger at any \(d+j/\ell\) has exactly the same phases because \(\ell\mid v\); this does **not** assert that the unmarked \(H(d+j/\ell)\) is large. Nor can one replace a typical old prime by an arbitrary preselected prime. At \(T\asymp n^5\) the superlinear product and diagonal margins are unavailable, so this statement makes no endpoint claim. The missing receiver would have to use *both distinct auxiliary marks together* with the old balanced score relation: treating them as an early source menu throws away their \((pq)^{-1}\) density.
+
+
+### Both books: four distinct auxiliary primes
+
+The same argument marks *all four* opposite literal chords, two in each book, with **four different** auxiliary primes of size \(P\). Partition the good auxiliary primes into two disjoint positive-density banks \(\mathcal P_1,\mathcal P_2\); for instance, use two nonoverlapping fixed relative subintervals in the dyad. Let \(W_i=\mathbb E_{p\in\mathcal P_i}pV_p\). Replace the nonnegative integrand in (A2) by
+\[
+ W_1(\theta)^2\,
+     \frac1\ell\sum_{j\bmod\ell}W_2(\theta+d+j/\ell)^2 .
+                                                                    \tag{A7}
+\]
+It is everywhere nonnegative. Keep the \(j=0\) summand on the above genuine two-endpoint high set. Each \(W_i^2\) is there at least \(G/4\) at its own angle, since both \(|F|^2\) are at least \(b\). Thus (A7) has integral \(\gg H(d)/\ell\).
+
+For \(i=1,2\), put \(b_i(v)=\mathbb E_{p,q\in\mathcal P_i}pq(r_p*r_q)(v)\). The integral is exactly \(\sum_{\ell\mid v}b_1(v)b_2(-v)e(-dv)\). Each fixed ordered four-root contribution in \(b_i(v)\) has two genuinely nonzero raw gaps, and independent auxiliary divisor averaging bounds their joint weight by a subpower. This gives, *coefficient by coefficient*,
+\[
+  0\le b_i(v)\le n^{o(1)} C_4(v),\qquad b_i(0)\ll n^{2+o(1)}.
+                                                                    \tag{A8}
+\]
+The second bound also follows directly from the opposite nonzero genuine chord score condition. Hence the \(v=0\) term costs at most \(n^{4+o(1)}\). Remove equal-prime choices on either side by applying (A5)–(A6), since the Fourier coefficient supplied by the other side, either before or after its equal-prime cut, is nonnegative and dominated by (A8). The two banks are disjoint, so a prime used in one book cannot recur in the other. Finally, each of the four weighted independent auxiliary marks costs only a subpower per fixed literal octet (all four gaps are nonzero); the same \(\ll n^{1+o(1)}T_6/Q\) typical-old-prime bound removes every repeated root at \(v\ne0\).
+
+It follows that on the same full-density old-prime bank and for the same \(d\), the normalized average over \((p_1,p_2)\in\mathcal P_1^2\), \((p_3,p_4)\in\mathcal P_2^2\), restricted to four different primes, of
+\[
+ (p_1p_2p_3p_4)
+ \sum_{\substack{\text{proper original octets},\ 0\ne v,\ \ell\mid v\\
+                  p_i\mid x_i-y_i\ (i=1,2,3,4)}} e(-dv)
+ \quad\text{is}\quad \gg T/(\ell n^{o(1)}),                         \tag{A9}
+\]
+where \(v=\sum_{i=1}^2(f(x_i)-f(y_i))\) and the other two chord scores sum to \(-v\). The four-prime product is \(\asymp\lambda^4n^{-4\eta}\ge n^{2+2\delta-4\eta}\), superquadratic when \(2\eta<\delta\). This compares to the **raw height** at critical \(M=n^{2+o(1)}\), but the four divisibilities are on different raw gaps: (A9) does not make their product divide a single actual integer. It also does not assert a pointwise receiver at every auxiliary tuple, nor any new \(n^5\) upper bound.
