@@ -1,0 +1,17 @@
+name: Exact common chord alphabet translations
+on:
+  push:
+    paths:
+      - "notes/original-common-physical-chord-translations.md"
+      - "experiments/original_common_physical_chord_translations.py"
+      - ".github/workflows/original-common-physical-chord-translations.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  true-shifts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_common_physical_chord_translations.py
