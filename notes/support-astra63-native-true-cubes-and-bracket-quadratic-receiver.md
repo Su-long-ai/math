@@ -318,3 +318,151 @@ This proof does not require the bracket-quadratic sieve of
 §1. It rules out any supplied bounded-complexity native
 generalized-polynomial sheet, but a large exact \(U^3\)
 inventory is not yet shown to supply one.
+
+## 5. A polylogarithmic upper for the exact native \(U^3\) inventory
+
+**Unconditional with polynomial root height; no low-fold hypothesis.**
+There is a constant \(c>0\) (for fixed height exponent and \(f\))
+such that
+\[
+ \#\{(x,a,b,c)\in\mathbb F_q^4:
+       \text{all cells occupied and }\Delta_a\Delta_b\Delta_cZ_x=0
+       \text{ over }\mathbb Z\}
+          \ll \frac{q^4}{(\log(3q))^c}.
+\]
+This is not a fixed-power upper. The exact equality formulation,
+not just a correlation of scalar phases, is important. Explicitly,
+for any vertex weights \(|w_x|\le1\), put
+\(F_\theta(x)=1_{\mathrm{occ}}(x)w_x e(\theta Z_x)\). With
+normalized counting measure on \(\mathbb F_q\), ordinary
+\(U^3\) orthogonality yields
+\[
+ \int_0^1\|F_\theta\|_{U^3(\mathbb F_q)}^8\,d\theta
+  =q^{-4}\!\!\sum_{\text{actual exact cubes}}\,
+       \prod_{\omega\in\{0,1\}^3}
+           \mathcal C^{|\omega|}w_{x+\omega\cdot(a,b,c)},
+\]
+where \(\mathcal C\) denotes conjugation. Even a bounded
+nonfactorized cube weight or an extra physical signed phase
+costs at most the very same unweighted count in absolute
+value. Properness, nonzero lag or other restrictions can be
+imposed by deletion. No weighted **structure inverse** is
+asserted: an assumed large weighted value merely certifies
+at least that many genuine exact unweighted cubes. The upper
+is uniform for every such single-valued alphabet and every
+sufficiently large good native prime, under the fixed height
+bound; “typical prime” or near-sixth hypotheses are not used.
+
+Write \(\delta\) for the normalized count. Apply
+[Manners' exact approximate-polynomial theorem, Definition 1.3.1
+and Theorem 1.3.3](https://arxiv.org/pdf/1811.00718) with degree two,
+domain \(\mathbb F_q\), and the actual partial real-valued function
+\(Z\). It gives exact agreement on at least \(\delta^{O(1)}q\) of
+the occupied arguments with a degree-two nil-polynomial
+\(F(r(x))\), of dimension \(D\ll\delta^{-O(1)}\) and complexity
+\(M_0\le\exp(\delta^{-O(1)})\). The quantitative prime threshold
+in this application is at most \(\exp(\delta^{-O(1)})\);
+see the degree-two bound and threshold in Theorem 4.1.1 and
+the degree-two specialization giving Theorem 1.3.3. Only
+\(q\) much larger than this will be used.
+
+Here are the needed coordinate and complexity details. In the
+notation of that paper, pull back \(r\bmod\Gamma\) to \(\mathbb Z\)
+and lift it to an actual polynomial \(G\)-valued map by
+Proposition C.17. In its proposed coordinates the first-layer
+functions are ordinary linear polynomials in \(x\), and the
+second-layer functions have degree at most two, by Propositions
+C.13–C.14. Proposition C.16 gives weighted-polynomial group
+operations of the same layer degrees. Canonical right reduction
+into the unit fundamental domain proceeds in **two** rounds,
+not a number of rounds proportional to \(D\): subtract all
+integer first-layer coordinates and then all integer second-layer
+coordinates, with the corresponding group corrections.
+This is the layer-by-layer construction in Proposition C.6.
+The true inverse-theorem lift \(r(x)\), which need not be
+canonical, is at bounded \(d_G\)-distance \(M_0\) from the identity.
+Proposition C.19 bounds its coordinates by \((DM_0)^{O(1)}\).
+By the polynomial group laws it differs from the canonical lift
+on the right by one of at most \((DM_0)^{O(D)}\) lattice elements.
+For any fixed choice of this lattice element the real output
+\(F\) is a polynomial of weighted degree two in the canonical
+coordinates (Propositions C.11 and C.13–C.14).
+
+For the quantitative progression partition used here the ranks
+are allowed to grow. First localize the at most \(D\) linear
+coordinates by simultaneous Dirichlet on a step
+\(d\le N^{1/4}\) on an interval of length \(N\): all transformed
+linear coefficients have fractional parts \(\ll N^{-c/D}\).
+Partition the residue progressions into blocks of lengths between
+\(N^{c/(2D)}\) and twice that length, reducing absolute \(c\)
+if needed. On each block every first floor is integer-affine
+plus one of two constant offsets. Refine each possible offset
+branch **separately on the whole block**. This costs at most
+\(2^D\) in total cover multiplicity but does not multiply the
+number of polynomials in a recurrence. The second-layer
+coordinate formulas on a first-offset branch are now ordinary
+polynomials of degree at most two. Localize their leading
+quadratic coefficients simultaneously using the explicit
+[Green–Tao quadratic recurrence, Proposition A.2](https://arxiv.org/pdf/math/0610604):
+for \(d\le N^{1/4}\) their errors are
+\(O(D N^{-c/D^2})\). Subdivide into blocks of length between
+\(N^{c'/(D+1)^2}\) and twice that length, for sufficiently
+small absolute \(c'\); on each block the noninteger
+quadratic leading remainder is uniformly small. Apply the
+linear Dirichlet step to the remaining linear polynomials
+inside these blocks. Thus the final progression lengths
+are at least \(q^\gamma\) with
+\(\gamma\ge c_1(1+D)^{-4}\), when
+\(\log q\ge C(1+D)^5\). The second offset branching costs
+at most another \(2^D\). Integer-coordinate corrections and
+the chosen lattice translate now give an exact polynomial
+score profile of degree at most two in each local integer
+parameter. The overall progression/profile family has
+total length at most \(q\exp(\delta^{-O(1)})\), including
+overlaps from these finite labels. The quadratic recurrence
+with its explicit dimension dependence avoids any assumption
+about the dependence of the implicit constant on a growing
+list in the general recurrence theorem.
+
+For completeness one can replace the fixed-\(\epsilon\)
+unequal-box input here by a uniform small determinant. On a
+progression of length \(K\ge q^\gamma\), either there are at most
+two true hits or interpolate the quadratic score profile \(A(t)\)
+at three of them. Its coefficient height is \(q^{O(1)}\) by
+the actual root heights, and the denominators are prime to
+the native \(q\). The profile is nonconstant (true scores are
+distinct), so \(f(Y)-A(t)\) is absolutely irreducible: it is
+monic in \(Y\) up to a fixed scalar, and a linear-in-\(Y\)
+factor would give a polynomial \(B(t)\) with
+\(f(B(t))=A(t)\), impossible since \(1\le\deg A\le2\).
+
+Clear denominators and use auxiliary primes \(r_0\asymp K^{3/5}\).
+Each nonsingular actual integral point has a nonzero partial
+derivative of logarithmic size \(O(\log q)\), so is smooth
+modulo a \(1-o(1)\) proportion of these primes, in the range
+of \(\delta\) used below. Singular points cost \(O(1)\).
+For a fixed smooth residue cell use the \(2k\) integral
+monomials \(t^iY^j\), \(0\le i<k\), \(j=0,1\), with
+\(k\asymp_{f,C}\log q/\log K\) and a sufficiently large fixed
+constant. A local integral one-variable implicit chart makes
+each evaluation determinant divisible by
+\(r_0^{k(2k-1)}\). The archimedean bound is
+\((2k)!\,K^{k(k-1)}q^{Ck}\), strictly less than that prime
+power. There is a nonzero auxiliary polynomial of \(Y\)-degree
+at most one in each cell with enough points; it is coprime to
+the cubic and gives \(O(k)\) points by Bézout. There are
+\(O(r_0)\) smooth residue cells. Averaging primes proves an
+upper \(O(kK^{3/5})\) per progression/profile, without a
+nonuniform small-\(\epsilon\) constant.
+
+Summing the upper via \(K^{3/5}\le K q^{-2\gamma/5}\) and
+the total cover length gives at most
+\[
+               \exp(\delta^{-O(1)})q^{\,1-c_2\delta^{O(1)}}
+\]
+true hits. If \(\delta\ge(\log q)^{-c_3}\) for a sufficiently
+small fixed \(c_3>0\), this contradicts the inverse theorem's
+\(\delta^{O(1)}q\) exact hits. This proves the polylogarithmic
+upper above. In particular the argument does **not** exclude a
+cube density such as \(\exp(-\sqrt{\log q})\); the synthetic
+obstruction of §2 is consistent with the quantitative range.
