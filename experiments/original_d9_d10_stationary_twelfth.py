@@ -32,11 +32,12 @@ assert S.expand(disc.nth(2) - (-2*d*d+4*k/3-2*k*M/3)) == 0
 assert S.expand(disc.nth(1) - 4*(d**3-H+k*d*(M-1))/3) == 0
 
 p = S.Poly(S.cancel(z**3*(g(z-s)+g(C/z-t)+B+g(s)+g(t))), z)
-assert p.as_expr() == z**6-3*s*z**5+(3*s*s+k)*z**4+B*z**3+(3*t*t+k)*C*z*z-3*t*C*C*z+C**3
+expected = z**6-3*s*z**5+(3*s*s+k)*z**4+B*z**3+(3*t*t+k)*C*z*z-3*t*C*C*z+C**3
+assert S.expand(p.as_expr()-expected) == 0
 square = S.Poly(S.expand((z**3-3*s*z*z/2-3*t*v*z/2+v**3)**2), z)
-assert S.expand(p.nth(4)-square.nth(4)) == (3*s*s+4*k+12*t*v)/4
-assert S.cancel((p.nth(2)-square.nth(2)).subs(C,v*v)/v**2) == (3*t*t+4*k+12*s*v)/4
-assert S.factor((3*s*s+4*k+12*t*v)-(3*t*t+4*k+12*s*v)) == 3*(s-t)*(s+t-4*v)
+assert S.expand(p.nth(4)-square.nth(4)-(3*s*s+4*k+12*t*v)/4) == 0
+assert S.cancel((p.nth(2)-square.nth(2)).subs(C,v*v)/v**2-(3*t*t+4*k+12*s*v)/4) == 0
+assert S.expand((3*s*s+4*k+12*t*v)-(3*t*t+4*k+12*s*v)-3*(s-t)*(s+t-4*v)) == 0
 w = S.symbols('w')
 assert S.div(g(w)-g(-t), w+t, w)[0] == w*w-w*t+t*t+k
 assert S.discriminant(w*w-w*t+t*t+k, w) == -3*t*t-4*k

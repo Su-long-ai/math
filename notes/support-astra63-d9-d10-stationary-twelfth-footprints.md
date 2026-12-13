@@ -464,6 +464,6 @@ unpaid class.
 **Still open at this threshold:** moving class-ten boundaries,
 stationary nonsquare scalars, the class-nine residuals stated in
 §1, lower classes with twelfth heads, and unconditional supply of
-any cut. The regression only checks the algebra of the finite
+any cut. The [regression](../experiments/original_d9_d10_stationary_twelfth.py) only checks the algebra of the finite
 reduction, not these missing cases and not the proof of lifting
 or specialization.
