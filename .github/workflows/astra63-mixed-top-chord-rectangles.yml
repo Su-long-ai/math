@@ -1,0 +1,17 @@
+name: Original mixed top-digit chord rectangles
+on:
+  push:
+    paths:
+      - "notes/support-astra63-subcritical-native-and-product-combs.md"
+      - "experiments/astra63_mixed_top_chord_rectangles.py"
+      - ".github/workflows/astra63-mixed-top-chord-rectangles.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/astra63_mixed_top_chord_rectangles.py

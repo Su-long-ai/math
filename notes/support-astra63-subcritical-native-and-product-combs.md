@@ -354,3 +354,140 @@ The estimate is a supplier of actual paths, not of a bound for the
 remaining scalar chord coefficients. The modular bank counterexample
 and the central coefficient in (19) are not suppressed merely by
 tensoring true high endpoints.
+
+## 11. A true separable chord graph forced by arbitrary mixed top digits
+
+**Proved near-sixth supply**, rather than a conditional test on a presumed
+affine chord chart. It concerns one common real angle and actual cubic
+differences, and does not by itself control the unrestricted scalar moment.
+
+Fix \(0<\varepsilon<1/4\), \(M=n^{2+o(1)}\), and the genuine near-sixth
+low-fold model. Select typical \(p\asymp n^{1-\varepsilon}\) and a
+conditionally typical distinct prime \(q\asymp n^2/p^2\). Put
+\(D_0=p^4q\), \(C=p^2q\) and \(N=pq\asymp n^2/p\).
+Use the mixed kernels of §6; the needed fixed-fold true difference
+kernels at \(C\) and \(D_0\) have subpower size. This is true for \(C\)
+by first taking a typical \(p^2\) kernel of the actual size
+\(n^{2+o(1)}/p^2\) as in §6, then selecting \(q\) on those actual
+fixed fibres. For \(D_0\) even typical \(p^4\) alone suffices.
+Any extra protective prime needed for common origins is a **global**
+grid refinement preserving this \(p^4q\) axis.
+
+Apply the mixed-popularity statement to the saturated subgroup of order
+\(C\) inside the subgroup of order \(D_0\). We obtain \(p^2/\mathcal L\)
+pairs of real lag labels \((b,c)\bmod p\), each with one chosen physical
+lag
+\[
+      \eta_{b,c}=\frac{b+pc+p^2 d_{b,c}+p^3 e_{b,c}}{p^4}
+                         +\frac{s_{b,c}}q\pmod1
+\]
+and at least \(|E'|/\mathcal L\) genuine origins on the same stock.
+All three upper labels may be arbitrary. Uniformly choose an intercept
+\(\mu\bmod p\) and an actual common origin \(\vartheta\) in \(E'\).
+For each fixed \(b\), averaging \(c=b^2+\mu\bmod p\) hits each of
+the \(p\) labels equally. It follows that some one pair
+\((\mu,\vartheta)\) has \(\ge p/\mathcal L\) values of \(b\) with
+\[
+               |F(\vartheta+\eta_{b,b^2+\mu})|\ge n/\mathcal L .
+                                                               \tag{24}
+\]
+No Cartesian selection of the upper digits, or one true \(q\)-numerator
+colour for all chosen labels, is needed.
+
+Remove the raw \(p^2\) repeated lifts and the \(O_f(1)\) raw
+\(p\)-residue classes where \(p\mid f'(x)\). The
+[all-grid estimates](../checkpoints/original-critical-all-grids-and-raw-square-lifting.md)
+give a power-small fraction removed: for the derivative classes use
+\(\sum_r n_r^2\le n^{2+o(1)}/p+n\), and for repeated \(p^2\) classes
+use \(n^{3/2+o(1)}/p\). Thus the same \(\vartheta\) and the same genuinely
+high labels survive (24). By Cauchy, the same-raw-\(p\) square at these
+angles is at least \(|F|^2/p\); the zero score gap costs \(O_f(n)\),
+which is power-smaller than \(N/\mathcal L\).
+
+For each nonzero marked true chord \(\delta=f(x)-f(y)=p t\), let
+\(u=t\bmod p,\ v=\delta\bmod q\). Use
+\(t=u+pz+p^2z'\pmod{p^3}\), with digits in \([0,p-1]\).
+Each cell \((u,v)\) contains at most \(\mathcal L\) actual chords:
+differences of its integer score labels are in the \(p^2q\) kernel,
+and each nonzero exact score difference has subpower many true
+ordered realizations. All its original weights, including the
+one fixed \(\vartheta\), remain on the true labels.
+
+For each \(b\) let \(W_b(u,v)\) sum the marked chord phases in its
+cell, omitting \(e_p(d_bu)e_q(s_bv)\) and with all upper lag digits
+understood to be those of (24). The \(p^3\) numerator digit is killed
+by the raw mark. The use of the **integer** \(b^2+\mu\) in place of
+its representative modulo \(p\) merely changes the arbitrary \(d_b\).
+The full nonzero marked signal at (24) is
+\[
+      V_b=\sum_{u,v}e_p(d_bu)e_q(s_bv)W_b(u,v)\gg N/\mathcal L .
+\]
+Ordinary two successive Cauchy inequalities give
+\[
+ |V_b|^4\le N^2
+ \sum_{u,u',v,v'}W_b(u,v)\overline{W_b(u,v')}
+                 \overline{W_b(u',v)}W_b(u',v').                   \tag{25}
+\]
+The box sum on the right is nonnegative for every \(b\), whether
+(24) holds or not. It is defined for all \(b\) without referring to
+a high-label mask, since \(W_b\) no longer depends on the arbitrary
+upper digits. A rectangular word of four original integer chords
+has exactly \(\Delta u=\Delta v=0\) in these alternating coordinates.
+Its entire remaining \(b\)-phase in (25) is
+\[
+         e_{p^2}(b\Delta z)\,
+           e_p\big((b^2+\mu)\Delta z+b\Delta z'\big).                \tag{26}
+\]
+For \(p\nmid\Delta z\), expand the first factor on standard \(b\)
+representatives in characters modulo \(p\); its Fourier \(\ell^1\)
+norm is \(O(\log p)\), from the geometric-progression formula.
+The second factor then has genuine nonzero quadratic coefficient,
+so the complete average is \(O(p^{-1/2}\log p)\). For
+\(p\mid\Delta z\), it is an exact linear average: zero except when
+\(\Delta z/p+\Delta z'\equiv0\pmod p\). The latter is precisely
+\(\Delta\delta\equiv0\pmod{p^4}\), and \(\Delta v=0\) already
+gives \(q\mid\Delta\delta\). This proves a **deep true-rectangle**
+rather than a menu for the arbitrary upper digits.
+
+The average lower bound in (25) is \(N^2/\mathcal L\) for the box
+sum itself. There are at most \(N^2\mathcal L\) possible rectangular
+words before phase cancellation (subpower changing), so the nonzero
+quadratic averages are power-smaller. Degenerate boxes \(u=u'\) or
+\(v=v'\) are also power-smaller. Hence at least \(N^2/\mathcal L\)
+genuine nondegenerate rectangular words have
+\(\Delta\delta\in K=(4S-4S)\cap p^4q\mathbb Z\).
+The possible errors are **actual integers** in a subpower list, not
+residues or discarded carries.
+
+Average over the at most \(N\mathcal L\) original marked chord
+choices for the first corner. Fix one actual anchor
+\((u_0,v_0,\delta_{00})\) with many rectangular completions;
+then fix the true error \(k\in K\) and the ordinals of the two
+other anchored-side chord labels in their respective physical
+cells (each at most \(\mathcal L\)). On at least \(N/\mathcal L\)
+different closing cells this produces
+\[
+     \boxed{\quad
+     \delta_{u,v}=A_u+B_v\ \text{as actual integers},\qquad
+     A_u=\delta_{u,v_0}+k,\quad
+     B_v=\delta_{u_0,v}-\delta_{00}.
+     \quad}                                                       \tag{27}
+\]
+For a given closing cell its score is now uniquely prescribed,
+and multiplicity of the actual raw pair costs only a subpower.
+The row anchors satisfy the common \(v_0\) residue, while
+\(B_v\in p^2\mathbb Z\), and all \(B_v\bmod q\) are distinct.
+Thus there are subpower-dense numbers of rows and columns in the
+full \(p\times q\) product. The normalized \(B_v/p^2\) have
+polynomial height \(O_f(M^3/p^2)\); no short real-width hypothesis
+has been inserted. Each edge still represents two true raw roots
+with the same \(p\)-residue and different \(p^2\)-residues. The
+common raw residue need **not** be determined by either of the
+axes in (27).
+
+The new supply is this actual additive product on many marked
+chords, not an inference of an additive product on the roots.
+Merely counting normalized \(B_v\) values gives \(\asymp_\mathcal L q\),
+exactly the available \(p^2\)-kernel size, and is not a contradiction.
+A proof that (27) forces an additional raw relation, a narrower
+actual physical support, or a power larger fixed fold remains open.
