@@ -384,3 +384,48 @@ This is an obstruction to short periodic scalar completions on
 two genuine real scales. Nothing here supplies (5) for the
 actual top sections; arbitrary small additive defect alone is
 not a periodicity hypothesis.
+
+### Root-only periodic fits transfer to the paired-score condition
+
+In §5 it suffices to have the fit on the **genuine single-root**
+top labels, with the top section's additive defect controlled on
+its whole cyclic domain as above. No divisibility of \(H\) by
+\(m\) is needed.
+
+Retain the usual same-sign high shell \(|x|\ge M/L\), losing only
+a subpower factor by the common-pitch low-shell bound. For a
+fixed top label at a width \(\Omega_i\), the derivative bound
+implies that its two raw roots differ by at most
+\(L\Omega_i/M^2\le LQ^{k-r}\). The all-grid square bound and
+Cauchy give at most \(LQ^{k-r}\) such ordered pairs across all
+top labels, including diagonals, because \(Q^{k-r}\ge n/L\).
+Thus the true root top-label set has at least \(Q^r/L\)
+distinct labels, a subpower density in the physical interval
+of length \(O(H)\).
+
+If the root-only fit holds, choose a most populated residue
+modulo \(m\), followed by a modal actual value of the section
+\(\vartheta_i\) in its error menu. It gives at least
+\(H/(mL)\) actual top integers in one residue class on which
+\(\vartheta_i\) is constant. Subtract an anchor from these
+integers. They now are multiples of \(m\) and the section
+takes only \(L\) values on them, by its additive defect.
+After division by \(m\) this is a subpower-dense subset of
+an interval of length \(O(H/m)\). Cover the interval of
+all physically relevant differences divided by \(m\) by
+\(L\) translates of this subset (sample random shifts in a
+fixed larger interval and use the union bound). Multiplying
+back, the additive defect shows that \(\vartheta_i\) takes
+only \(L\) values on all physically relevant multiples of
+\(m\). The evaluation is always modulo the actual cyclic
+group \(H\), even though the interval covering and the
+period labels are taken on integer representatives.
+
+For any actual paired-score top integer \(u\), write
+\(u=a+mk\) with \(0\le a<m\). The previous conclusion
+and one more additive defect show
+\(\vartheta_i(u)\in\vartheta_i(a)+E_i'\) for one
+common menu of size \(L\). This is (5), with an
+arbitrary new periodic lookup function. In particular the
+transfer does not assume that the original lookup function
+on root labels was itself approximately additive.
