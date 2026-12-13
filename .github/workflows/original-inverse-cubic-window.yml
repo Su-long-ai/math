@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'experiments/original_inverse_cubic_window.py'
+      - 'checkpoints/original-inverse-cubic-window-entropy-transport.md'
       - '.github/workflows/original-inverse-cubic-window.yml'
 permissions:
   contents: read
