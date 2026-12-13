@@ -1,0 +1,19 @@
+name: Original cubic native top-digit alias diagnostic
+on:
+  push:
+    paths:
+      - experiments/original_native_top_digit_alias.py
+      - .github/workflows/original-native-top-digit-alias.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  alias:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -u experiments/original_native_top_digit_alias.py
