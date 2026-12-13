@@ -22,7 +22,7 @@ def lag(v):
 
 
 def exhaustive():
-    p, h = 23, 2
+    p, h = 29, 2
     # One root in [p+1, 2p] for each score.  Count actual incidence
     # and compare with the score-step / origin count independently.
     roots = {x**3 % p: x for x in range(p+1, 2*p+1)}
