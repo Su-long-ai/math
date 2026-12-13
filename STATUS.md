@@ -1,5 +1,21 @@
 # STATUS
 
+## Proved complete critical-height supplied-cut exclusion above 1/12; unrestricted scalar OPEN
+
+[Twelfth surface avoidance](checkpoints/original-twelfth-surface-avoidance.md)
+closes the class-three remainder. This lowers the \(1/9\) threshold
+to \(1/12\) for any per-level three-slot polynomial of small power
+degree (also any nonredundant four-slot cut), on true weighted
+signed words at critical height. [The auxiliary decoder](checkpoints/original-surface-threshold-to-auxiliary-three-readings.md)
+keeps all its actual lift restrictions. [Direct character proof](checkpoints/original-rational-potential-walk.md)
+bounds even arbitrary low-collision rational product tags with a
+fixed complementary table and per-source lists on any old mark.
+[Actions](https://github.com/Su-long-ai/math/actions/runs/49144201872/job/151175899845)
+include 64 ruler graphs, 25,344 indirect recovery checks, signed
+rational decomposition, and exact fifth-scale old records.
+No geometric or multiplicative-potential supply from arbitrary
+original excess is proved.
+
 ## Proved full-circle discrepancy, deformation and concentration restrictions; scalar target OPEN
 
 [Grid census](checkpoints/original-comb-discrepancies-and-deformation-alias.md)

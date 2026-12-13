@@ -1,3 +1,26 @@
+## Scalar cut / every supplied surface above one twelfth (OPEN)
+
+[Main theorem and proof map](checkpoints/original-twelfth-surface-avoidance.md).
+At \(M\le n^{2+o(1)}\), fixed \(\delta>1/12\), \(T\ge n^{5+\delta}\),
+a nonredundant degree-\(\le n^c\) polynomial chosen independently
+per actual four-score captures at most \(O(Tn^{-c})\) true weighted
+mass for some \(c>0\). All mixed and connected cubic cases from the
+high-ninth and quartic transfers are now paid. In particular the
+[three-reading consequence](checkpoints/original-surface-threshold-to-auxiliary-three-readings.md)
+reaches this threshold, on original old marked rows and a sufficiently
+small second prime with no second mark.
+
+[Elementary multiplicative-potential proof](checkpoints/original-rational-potential-walk.md)
+also gives a same-old-mark product-list obstruction without a supplied
+surface, over arbitrary polynomial heights. [Calibration](https://github.com/Su-long-ai/math/actions/runs/49144201872/job/151175899845)
+checks all ruler graphs, indirect determinants, gcd cancellations,
+both signed \(n=14\) ledgers and the actual auxiliary Jacobian.
+The isolated witness-calibration error in the first run was a
+positive reciprocal-support count, corrected before integration.
+This is not a scalar \(n^5\) proof: neither a capturing surface nor
+an early short list is supplied. Next seek a global count or a genuine
+forcing mechanism, not a presumption of one of these forbidden cuts.
+
 ## Scalar cut / full-circle simultaneous vetoes (OPEN)
 
 [All denominator discrepancies and exact deformation alias](checkpoints/original-comb-discrepancies-and-deformation-alias.md).
