@@ -1,0 +1,19 @@
+name: Exact mixed cubed gap deformation
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/astra63-analytic-upper]
+    paths:
+      - 'experiments/support-astra63-mixed-cubed-gap-deformation.py'
+      - 'notes/support-astra63-mixed-cubed-gap-deformation.md'
+      - '.github/workflows/support-astra63-mixed-cubed-gap-deformation.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check true marked raw-gap formulas
+        run: python3 experiments/support-astra63-mixed-cubed-gap-deformation.py
