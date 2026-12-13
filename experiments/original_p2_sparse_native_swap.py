@@ -68,3 +68,50 @@ for p in pvals:
                 for k,t,a in [(0,1,2),(2,-1,1+p),(-3,4,p*p-2)]]
     assert any(n>1 for n,_ in summary[p])
 print("PASS: complete native p^2 lift blocks, positive and mixed kappa, with sparsity",summary)
+
+
+def exact_source_adaptive_retunes():
+    p, k = 5, -2
+    X = (-33, -27, -18, -11, -6, -1, 2, 4, 9, 11, 17, 24)
+    from collections import defaultdict
+    cells=defaultdict(list)
+    g=lambda x:x**3+k*x
+    for P in product(X,repeat=4):
+        slots=tuple(g(x) for x in P)
+        marks=tuple(h%p for h in slots[:2])
+        cells[sum(slots),marks].append((P,slots))
+    checked=aliases=nonzero=0
+    for (actual_z,marks),owners in cells.items():
+        for P,source in owners:
+            for Q,target in owners:
+                assert sum(source)==sum(target)==actual_z
+                b=(P[0]//p+1)%p
+                c=(P[1]//p+3)%p
+                num=b+p*c
+                deep_num=num+p*p*((b*b+c)%p)
+                for eps in (-1,0,1):
+                    src=(source[0]-marks[0]+eps*(source[1]-marks[1]))//p
+                    tgt=(target[0]-marks[0]+eps*(target[1]-marks[1]))//p
+                    literal_gap=source[0]-target[0]+eps*(source[1]-target[1])
+                    assert literal_gap==p*(src-tgt)
+                    assert (deep_num*literal_gap-p*num*(src-tgt))%(p**3)==0
+                    nonzero+=(src-tgt)%(p*p)!=0
+                    aliases+=((src-tgt)%(p*p)==0 and P[:2]!=Q[:2])
+                    checked+=1
+    assert nonzero
+    # Direct affine average on signed rows, not a positivity simulation.
+    bank={(b,c) for b,c in product(range(p),repeat=2) if (b*b+c)%3!=1}
+    rows=list(product(range(p-1),repeat=2))
+    def signed(r,b,c):
+        return complex((r[0]+b)*(r[1]-b-c), (r[0]-c)*(b-c))
+    average=sum(signed(r,b,c)
+                for d1,d2 in product(range(p),repeat=2) for r in rows
+                for b,c in [((2*r[0]+d1)%p,(3*r[1]+d2)%p)]
+                if (b,c) in bank)/(p*p)
+    expected=sum(signed(r,b,c) for r in rows for b,c in bank)/(p*p)
+    assert average==expected
+    return checked, nonzero, aliases
+
+
+print("PASS: actual z/slot-mark rank-two retunes, nonzero gaps and alias cases:",
+      exact_source_adaptive_retunes())

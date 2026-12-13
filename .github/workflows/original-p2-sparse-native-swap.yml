@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'checkpoints/original-p2-sparse-fourier-swap-operator.md'
+      - 'checkpoints/original-affine-sampling-and-true-p3-lift-retune.md'
       - 'experiments/original_p2_sparse_native_swap.py'
       - '.github/workflows/original-p2-sparse-native-swap.yml'
 permissions:
