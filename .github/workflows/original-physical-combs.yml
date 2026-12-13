@@ -1,0 +1,18 @@
+name: Original signed physical comb and rational cells
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'experiments/original_physical_combs.py'
+      - 'checkpoints/original-physical-combs.md'
+      - 'notes/support-astra63-absolute-frequency-blocks-and-broad-rational-cells.md'
+      - '.github/workflows/original-physical-combs.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_physical_combs.py

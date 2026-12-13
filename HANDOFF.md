@@ -1,3 +1,19 @@
+## All-centre rational grids preserve marked signals / true high pairs (OPEN)
+
+[Signed combs](checkpoints/original-physical-combs.md), research tip
+bc7033cc, [exact controls](https://github.com/Su-long-ai/math/actions/runs/49166370570/job/151246762705).
+On a critical shell M≈n², almost all old marks p≈n then almost all
+q≈M recover the whole central ledger even with arbitrary octet signs
+at absolute error n^(5+κ+o(1))/p, using Fourier width M² n^κ.
+Every displacement H(d)≥n^(5+δ) supplies n^(δ−κ−o(1)) actual bright
+pairs per such grid, within o(1/M²) of rational teeth, **for each**
+real grid centre. Separately q≈n^(3−δ+η) gives many exact teeth on
+arbitrary polynomial-height inputs. [Broad arcs](notes/support-astra63-absolute-frequency-blocks-and-broad-rational-cells.md)
+cover Dirichlet widths at all amplitudes below the critical bank
+up to the explicit diagonal. No arbitrary signed numerator is asserted
+large. Next price the selected numerators together at physical
+resolution: exact distinct differences need not be separated there.
+
 ## Bounded-order vertical witnesses even with dense digit interactions (OPEN)
 
 [Maximal shuffle](checkpoints/original-shuffle-vertical.md), research

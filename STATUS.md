@@ -1,5 +1,18 @@
 # STATUS
 
+## Proved signed comb replacement and exact translated high teeth (OPEN)
+
+[Uniform comb](checkpoints/original-physical-combs.md) gives an absolute
+off-centre error for every old octet weighting. With H(d)≥n^(5+δ),
+Q=n^(3−δ+η), 0<η<δ, each translated typical prime grid gives ≥n^(η−o(1))
+exact nonzero high pairs at unchanged d; the physical variant on M≈n²
+uses q≈M and very fine apertures. [Block estimates](notes/support-astra63-absolute-frequency-blocks-and-broad-rational-cells.md)
+keep arbitrary amplitude and retain the diagonal term.
+[Checks](https://github.com/Su-long-ai/math/actions/runs/49166370570/job/151246762705):
+all deleted menus on true marked finite combs and 1,156 distinct
+two-prime rational differences. No bound on mutual approximate
+difference energy or the original isolated winner follows.
+
 ## Proved power-many fixed-order defects for bounded-degree readouts (OPEN)
 
 [Macro-block grid and maximal shuffle](checkpoints/original-shuffle-vertical.md):
