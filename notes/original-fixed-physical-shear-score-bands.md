@@ -223,3 +223,50 @@ is known to give this Fourier condition. Arbitrary fast or
 prime-adaptive shear coefficients. The full Nyquist top band
 without a matching shear has exactly the extra capacity
 \(P^j\) already from the true integer zero-defect contribution.
+
+## 4. Finite score Wiener supply by positive defect averaging
+
+There is no need to assume small **finite** score Wiener norm if
+one has the uniform top-band hypothesis with \(\eta'\) small
+for all the nonzero test characters. This does not automatically
+localize the top factor.
+
+Write the finite section in additive form as
+\(\phi:\mathbb Z/G(P)\to\mathbb Z/P^j\), so that
+\(A_\alpha(v)=e_{P^j}(\alpha\phi(v))\), and take
+\(\delta(v,z)=\phi(v+z)-\phi(v)-\phi(z)\).
+The same defect menu of size \(L\) applies to all \(v,z\) and
+all \(\alpha\). Replace the finite phase by its cyclic
+autocorrelation
+\[
+ K_\alpha(v)=\mathbb E_z A_\alpha(v+z)\overline{A_\alpha(z)}
+       =A_\alpha(v)\mathbb E_z e_{P^j}(\alpha\delta(v,z)).
+\]
+Its Fourier coefficients are the nonnegative numbers
+\(\lvert\widehat A_\alpha(\nu)\rvert^2\); its Wiener norm is
+exactly one. For at least one defect value \(b\), the average
+over \(x\in X'\) and \(z\) of
+\(1_{\delta(f(x)\bmod G(P),z)=b}\) is at least \(1/L\).
+Multiply (4) by the correction from \(K_\alpha\), demodulate
+by \(c_\alpha e_{P^j}(\alpha b)\), cancel its target left-hand
+phase, sum over \(x\), and *then* average over \(\alpha\). By
+orthogonality the resulting mean is real and at least
+\(|X'|/L\). Every summand is bounded in absolute value by
+\(|X'|\), and the single zero test character contributes only
+\(|X'|/P^j\) to the mean. Thus \(P^{j-o(1)}\) nonzero
+\(\alpha\) have a correlation of magnitude at least \(n/L\)
+using \(K_\alpha\) in place of \(A_\alpha\). The band argument
+only needs that correlation, not pointwise equality, and so
+now works for a top Wiener bound \(P^{\eta'}\) with
+\(4\eta'<j\).
+
+One may likewise replace the top phase by a cyclic
+autocorrelation and apply the same argument with the *sum*
+of the two finite defect menus. This gives top Wiener norm
+one on the whole cyclic band, not on the shorter required
+physical band. A character of the top cyclic domain is
+unchanged by autocorrelation, so this distinction is
+essential. If the top-band hypothesis holds only on an
+arbitrary subset of the test characters, the positive
+averaging does not imply that this subset contains the
+correlations just obtained.
