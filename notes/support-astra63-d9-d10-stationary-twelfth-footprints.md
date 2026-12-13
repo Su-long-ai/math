@@ -398,6 +398,212 @@ already forces zero on each of the two curves, impossible for
 least two, this excludes the mixed class-ten order.
 
 
+
+## 1d. Class ten, all order two: every moving case
+
+The preceding mixed proof has an all-order-two analogue. A moving
+head with positive genus is a pencil for the same bound of at most
+two on the boundary line-bundle degree. Simple moving boundary
+zeros exclude ramification at every other head. We first pay an
+unramified *non-invariant* elliptic mover, so that the only potential
+ramified non-invariant mover is the sole moving head.
+
+**Unramified non-invariance.** Write again \(P_{10}=\Pi^2 Q_2\).
+Normalize the two leading factors at an unramified non-invariant
+head \(i\) to growth five, as in §1c. Each has \(X_i\)-order
+exactly one because its boundary value is a nonzero quartic.
+After removing that coordinate their product is \(S_i^2 Q_2\).
+In particular \(Q_2|E_i\ne0\), as is also immediate from a
+degree-two moving normal pencil. The bidegree \((2,2)\) equation
+in the two boundary parameters and its discriminant payment are
+as in §1c. Its two boundary vectors are the Fermat restrictions
+of the two degree-four factors, defining the pencil. In the
+middle coefficient it suffices that each squared boundary term
+is the unique term of lowest order at some point where the
+physical middle coefficient vanishes to greater order.
+Here the middle coefficient is \((P_9/X_i)|E_i\), divisible
+by each coordinate of \(S_i\).
+
+An additional simple-root test is helpful. If the generic
+boundary at the rational flex of \(X_j=0\) has a simple zero,
+then \(x_j\) is finite at that point. Its degree is odd:
+the nonreal conjugate pair contributes an even amount
+both to the total boundary degree and to the raw pole degree,
+and the rational simple point accounts for one boundary degree
+and no pole. The other poles contribute exactly their boundary
+orders. This contradicts the quadratic \(B_j\). In particular
+if both boundary vectors contain \(X_j\) and one stripped
+vector is nonzero at the rational flex, the pencil has
+such a simple zero there.
+
+Strip the coordinate factors other than \(X_i\) from the two
+degree-four sections before dividing the residual \(Q_2\).
+Their residual classes are integral multiples of the hyperplane
+class, and sections in classes zero, one and two are represented
+by polynomials; their equality in degree two is literal, not
+merely modulo Fermat. Thus residual either is all given to one
+factor or splits into two linear sections. This remains valid
+even if a quadratic section of the Fermat surface itself is
+geometrically reducible but its polynomial does not factor.
+
+* With no coordinate factor in \(Q_2\), if it all goes to one
+  factor, that factor has coordinate exponents \((0,1,1)\)
+  or \((0,0,2)\) up to order. The first has a balanced simple
+  coordinate at a rational flex of the complementary pure monomial.
+  In the second the complementary monomial's square is killed
+  at its zero-exponent group. The other square is killed unless
+  \(Q_2\) vanishes at both whole triples where its factor has
+  coordinate exponent zero. In that event \(Q_2|E_i\) is
+  proportional to the product of those two coordinates
+  (a ternary quadratic vanishing at a whole triple vanishes
+  on its coordinate line). The true generic boundary then
+  has a simple rational flex at one of those groups.
+* If each factor gets one non-coordinate linear section, the
+  coordinate exponents are either balanced \((1,1,1)\), or the
+  complementary permutations \((0,1,2)\) and \((2,1,0)\).
+  In the balanced case both residual linear forms must vanish
+  at all three rational flexes by the simple-root test. They
+  would therefore be proportional on \(E_i\), contradicting
+  non-invariance. In the asymmetric case the two squares are
+  killed at the respective zero-exponent groups, unless one
+  residual linear section vanishes at the whole group.
+  It would then be that coordinate on \(E_i\), and be nonzero
+  at the rational flex of the balanced group, again impossible.
+* For \(Q_2=X_e L\) with \(L\) non-coordinate, \(e\ne i\).
+  Neither of the two ordinary groups is balanced at one,
+  because the factor without \(L\) would give a simple
+  rational flex. The factor with \(L\) therefore has exponent
+  \(3\) at \(e\) and zero at both ordinary groups, or exponent
+  \(1\) at \(e\), with \(0,2\) at the ordinary groups.
+  In the first case both squares are killed (one linear
+  section cannot vanish at both whole ordinary triples).
+  In the second case both are killed unless \(L|E_i\) is
+  proportional to the low ordinary coordinate. Then the
+  rational flex of group \(e\) is simple in the generic pencil.
+* For \(Q_2=X_e^2\) no ordinary balanced group at one is possible,
+  and each of the two monomials has a zero exponent somewhere
+  the other is nonzero. For \(Q_2=X_eX_f\) with distinct \(e,f\)
+  neither equals \(i\), and the one ordinary group cannot
+  be balanced. The exponents at \(e,f\) on the smaller
+  ordinary side are \((1,3),(2,2),(3,1)\). The first and
+  last kill both squares using opposite zero exponents, and
+  the middle has a generic simple rational flex at one of
+  \(e,f\). Thus these cases are also paid.
+
+In all cases of killing both coefficients the same
+\((a x^2+b x+c)^2-d\) discriminant applies; the conclusion
+has not been inferred just from geometric branch symmetry.
+
+**Invariant movers.** After the preceding payment, if all
+boundary maps are invariant their nonzero ternary restrictions
+of \(Q_2\) are squares (at an invariant moving head the true
+linear pencil has square norm, and at a stationary one
+the norm scalar multiplies a square). Thus \(Q_2=\ell^2\).
+When \(\ell\) is a coordinate, every other head must move
+because \(S_i\ell\) would give a stationary simple triple.
+Their three top norms equal \(A=\Pi\ell\). The three-mover
+comparison of §1c works unchanged using the two complementary
+coordinate curves and rules this out. For non-coordinate
+\(\ell\), three invariant movers likewise suffice; leading
+factors must equal \(A\), since at each coordinate triple
+the common boundary \(S_i\ell\) has a simple zero somewhere
+and the summed coordinate multiplicity is two. If at most
+two move, there are at least two stationary heads and
+their boundary parity gives \(\ell=S\) by restricting to
+both coordinate planes. One moving head suffices for the
+following square descent.
+
+Write \(A=\Pi S\), \(P_9=2A R_4\) as before. Moving norm
+scalars are constant; after translating stationary coordinates
+their scalars are \(x_j^2+t_j\).
+For moving head \(i\) with boundary pencil \(x_i D_i+B_i\)
+the true first normal coefficient gives \(R_4|E_i=B_i\);
+for stationary \(j\), \(R_4|E_j=0\).
+Set \(P_0=A+R_4\). Then the leading residual \(R_8\)
+of \(P-P_0^2\) restricts to zero on moving \(E_i\)'s and
+\(t_jD_j^2\) on stationary \(E_j\)'s. These are physical normal
+coefficients, valid after translation as well; the \(A\)
+factor already vanishes on each coordinate plane, so the
+leading order-two normal pencil is unaffected by lower
+terms of the translated ambient equation.
+
+For an unramified moving head, write \(P=G_i^2-J_i^2\).
+It gives \(R_8|E_j=-X_i^{2m_i}U_i^2\) at any stationary
+\(j\ne i\), with \(m_i\ge2,\deg U_i\le2\).
+The order at either nonreal flex of \(E_i\cap E_j\) is at
+least four but \(D_j^2\) has order two. Hence every
+stationary \(t_j=0\). Then \(R_8\) vanishes on every
+coordinate curve, forcing \(U_i\) to be divisible by
+all three other coordinates, impossible. In particular
+\(R_8\) is divisible by \(A\) from the moving comparison.
+Any stationary head active at degree eight would then
+have its anti coefficient divisible by all three other
+coordinate divisors and \(S\), requiring degree at least
+four against the strict bound of three. Peel the common
+square and repeat. If the leading residual has even degree
+\(r\le6\), an active mover would need a half-square
+\(X_i^{m_i}U_i\) of degree at most three. Against another
+mover, the necessary double zeros on the two complementary
+coordinate curves already exclude \(\deg U_i\le1\).
+With a sole mover, compare it with two different stationary
+heads: simple triple zeros on the complementary curves
+force a linear \(U_i\) proportional to the compared coordinate
+in both cases, again impossible. A stationary active head
+now cannot survive the \(A\)-divisibility furnished by
+the strict mover, and all strict means another square peel.
+
+The sole invariant mover might itself ramify at infinity.
+Then it is the only mover, the others are unramified
+stationary, and its half-anti growth may a priori be \(9/2\).
+The leading degree-nine anti square compared against each
+stationary norm would have to contain \(A\) after localizing
+at that stationary coordinate; varying the head forces
+the anti coefficient to contain all three other coordinates
+and \(S\), impossible at degree at most three.
+Thus the growth is at most \(7/2\). This strict mover makes
+\(R_8\) divisible by \(A\) and all \(t_j\) zero as before.
+In descent, at odd residual degree only the ramified mover
+can be active, and the stationary norms force \(A\)-divisibility
+again; at even degree the mover is strict. The same degree
+contradiction closes this case.
+
+**Sole ramified non-invariant mover.** All other heads are
+stationary (another mover would exclude this ramification).
+Three nonzero stationary restrictions yield \(Q_2=\ell^2\)
+or a rank-three quadratic supported on their three coordinates:
+this follows from rank-one three-by-three restrictions,
+using the fourth diagonal if nonzero. In the exceptional
+rank-three case all three other diagonals are nonzero and
+each stationary restriction is a line missing the moving
+coordinate. Its pole parity is impossible. A coordinate
+square similarly violates a different stationary head's
+pole parity, so \(\ell=S\).
+The three stationary unramified norms give \(P_9=2\Pi S R_4\)
+and \(R_4|E_j\) proportional to \(D_j\) there, as in §2.
+The bidegree \((2,2)\) image of the ramified raw map and
+its other boundary pencil can be written with leading
+\(a x^2 s^2\), the common infinity value of the boundary
+parameter being \(s=0\). That parameter is unramified
+there: two elliptic involutions fixing the same point
+would agree. Consequently its middle coefficient
+\(x(A s^2+B s+C)\) has \(C\ne0\) because locally
+\(x\asymp s^{-2}\). Write the boundary pencil
+\(M+sN\), with \(M=S_i S|E_i\). Substitution \(s=-M/N\)
+gives the middle section \(A M^2-BMN+C N^2\).
+It equals \(2M R_4|E_i\) up to a nonzero scalar.
+Hence \(N\) vanishes at all nine flexes and is divisible
+by \(S_i\) on \(E_i\). At every rational flex the stationary
+head has \(R_4=0\), so the middle section has order at least
+three, forcing \(N\) to have order at least two there.
+The residual line \(N/S_i\) would vanish at all three
+rational flexes and be proportional to \(S\), contradicting
+the independence of the pencil. This pays the ramified case.
+
+Thus **every class-ten moving configuration is paid**.
+Only the stationary nonsquare scalar case of class ten is
+left in this note.
+
+
 ## 2. Stationary simple-top class ten and the exact norm dependence
 
 Assume the all-doubled-twelfth order \((2,2,2,2)\) and that all
@@ -760,8 +966,7 @@ rational branch at \(y=-r\), contradiction. This completes the
 stationary class-ten all-square-scalar exclusion and no other
 unpaid class.
 
-**Still open at this threshold:** moving class-ten boundaries,
-stationary nonsquare scalars, the class-nine four-active residual, lower classes with twelfth heads, and unconditional supply of
+**Still open at this threshold:** stationary class-ten nonsquare scalars, the class-nine four-active residual, lower classes with twelfth heads, and unconditional supply of
 any cut. The [regression](../experiments/original_d9_d10_stationary_twelfth.py) only checks the algebra of the finite
 reduction, not these missing cases and not the proof of lifting
 or specialization.
