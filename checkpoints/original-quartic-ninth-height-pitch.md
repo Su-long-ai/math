@@ -124,8 +124,17 @@ curve of degree \(d\) in a box of size \(M\) by
               O_{d,\epsilon}(M^{1/d+\epsilon}\|F_d\|^{-1/d^2}
                                       +M^\epsilon)
 \]
-for its primitive defining polynomial. Apply this to the
-actual plane image with \(d=9\). Including the at most
+for its primitive defining polynomial. For a fully primitive
+version of that remark, first make a bounded integer translate
+with nonzero (F_0), without changing the top norm or content.
+Choose a prime (B_0\asymp M) not dividing the polynomial-height
+integer (F_0), and homogenize to \(\sum_j B_0^j t^{d-j}F_j\).
+This form is primitive: for primes other than (B_0) scaling
+preserves the original content, and at (B_0) the constant piece
+is a unit. Proposition 1 of the same paper on the points
+\([u:v:B_0]\) gives the displayed estimate since the form's
+norm is at least (B_0^d\|F_d\|). Apply this to the actual
+plane image with \(d=9\). Including the at most
 three true lifts, the marked owner count per such anchor
 is at most
 \[
