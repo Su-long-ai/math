@@ -99,12 +99,67 @@ def reduced_branch(vs, eqs, kap, kz, modulus=None, method="f5b", pure=True):
     groebner_report(G, (inv,a0,d,beta), modulus, method, tag + (" pure" if pure else " general") + " d!=0")
 
 
+def scaled_pure():
+    """For real nonzero beta, xi=beta^(-6)>0 after x=beta^3 X."""
+    X, p, q, a0, b0, gam, delt, xi = s.symbols("X p q a0 b0 gam delt xi")
+    aa, bb, cc = -3*X+a0, X+b0, 6*X**2+gam*X+delt
+    E2 = -p*p*aa*aa/3 - 3*(X+q)*aa*bb - p*bb*bb
+    E3 = aa**3*((X+q)**2-2*p**3/27) + p*(X+q)*aa**2*bb + 2*p*p*aa*bb**2/3 + (X+q)*bb**3
+    # For the scaled identity R^3+(3X/4)*(cc+R)^2+xi*X^3/4=K.
+    kk = X/4
+    P = s.Poly(s.expand(E2-3*X*cc/2+3*kk**2), X)
+    Q = s.Poly(s.expand(E3+xi*X**3/4+3*X*cc**2/4-kk*3*X*cc/2+2*kk**3), X)
+    g = s.solve(Q.nth(4), gam)[0]
+    d = s.solve(Q.nth(3).subs(gam, g), delt)[0]
+    h = s.solve(P.nth(2).subs(gam, g), b0)[0]
+    n = s.solve(P.nth(1).subs(delt, d).subs(b0, h), xi)[0]
+    d = s.factor(d.subs(b0, h).subs(xi, n))
+    print("scaled beta=1, xi rational and positive. h=", h, "g=", g, "d=", d, "xi=", s.factor(n), flush=True)
+    knum = s.factor(P.nth(0).subs(b0,h))
+    R = [s.factor(Q.nth(j).subs(gam,g).subs(delt,d).subs(b0,h).subs(xi,n)) for j in (1,2)]
+    Kmod = s.factor(Q.nth(0).subs(b0,h))
+    print("scaled kappa zero numerator", knum, "scaled level =",Kmod, flush=True)
+    for label, sub in (("a0=0", {a0:0,p:0}), ("b0=0",{a0:s.Rational(1,72),p:0})):
+        rr = [s.Poly(s.fraction(s.factor(f.subs(sub)))[0],q,domain=s.QQ) for f in R]
+        gp = s.gcd(*rr)
+        print(label, "gcd", s.factor(gp.as_expr()), "rational roots", s.polys.polytools.ground_roots(gp), flush=True)
+    zq = s.solve(knum,q)[0]
+    rr = [s.Poly(s.fraction(s.factor(f.subs(q,zq)))[0],p,a0,domain=s.QQ) for f in R]
+    print("scaled q =", s.factor(zq), flush=True)
+    guard = a0*h*(1-12*p)
+    for i, f in enumerate(rr):
+        print("scaled reduced raw", i, s.factor(f.as_expr()), flush=True)
+    clean = []
+    for f in rr:
+        factors = s.factor_list(f.as_expr())[1]
+        clean.append(s.prod(g for g,j in factors if not s.gcd(g,guard).has(p,a0)))
+    res = s.Poly(s.resultant(*clean, a0),p,domain=s.QQ)
+    print("exact resultant factors (scaled, saturated elementary guards)", s.factor_list(res.as_expr()), flush=True)
+    if res.is_zero:
+        print("positive-dimensional resultant check unresolved", flush=True)
+        return
+    for pr in s.polys.polytools.ground_roots(res):
+        if pr == s.Rational(1,12):
+            continue
+        aeq = s.gcd(*(s.Poly(f.subs(p,pr),a0,domain=s.QQ) for f in clean))
+        for ar in s.polys.polytools.ground_roots(aeq):
+            if guard.subs({p:pr,a0:ar}) == 0:
+                continue
+            qr = s.factor(zq.subs({p:pr,a0:ar}))
+            xr = s.factor(n.subs({p:pr,a0:ar,q:qr}))
+            kr = s.factor(Kmod.subs({p:pr,a0:ar,q:qr}))
+            print("RATIONAL scaled candidate",pr,ar,qr,xr,kr,flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mod", type=int, default=None)
-    ap.add_argument("--branch", choices=["zero", "unit", "all", "general", "reduced", "reduced-general"], default="all")
+    ap.add_argument("--branch", choices=["zero", "unit", "all", "general", "reduced", "reduced-general", "scaled"], default="all")
     ap.add_argument("--method", choices=["f5b", "buchberger"], default="f5b")
     args = ap.parse_args()
+    if args.branch == "scaled":
+        scaled_pure()
+        return
     vs, eqs, kap, kz = build()
     p, q, a0, b0, beta = vs
     inv = s.Symbol("inv")
