@@ -429,3 +429,57 @@ common menu of size \(L\). This is (5), with an
 arbitrary new periodic lookup function. In particular the
 transfer does not assume that the original lookup function
 on root labels was itself approximately additive.
+
+## 6. A limit on short-shift contraction for the genuine section
+
+The canonical finite-translate construction of the top section
+in §3 has a stronger restriction than a general small-defect
+map. Fix an exponent \(0<\theta\le j\) and \(U=Q^{\theta+o(1)}\)
+in a fixed width range. On a typical prime, on **any** interval
+of \(U\) consecutive top labels, including an adaptively chosen
+center or a cyclically wrapped interval, the low component
+\(\vartheta\) of this genuine section takes at least \(U/L\)
+distinct values. The same is true after subtracting any
+prechosen shear \(cG(P)u\bmod P^j\) on the physical interval.
+There is no claim for a prime-adaptive shear.
+
+Indeed the missing-top-axis difference set has zero finite
+component. Each of its points has a genuine representative
+\(d=s_1-s_2\in Y-Y\) with \(G(P)\mid d\), low component
+\(d\bmod P^j\), and top component \(u(d)\bmod H\) up to
+one bounded floor carry. The section chooses each label from
+one of \(L\) fixed translates of this difference set. Color
+by that translate, the floor carry, and the cyclic wrap;
+the latter has only a bounded number of possibilities because
+the true \(d\)'s have bounded physical height relative to
+\(H\Omega\). Within one color distinct top labels have
+distinct true \(d\)'s, and differences of their representatives
+in the interval have real magnitude \(O(\Omega U)\).
+
+If two such representatives have the same proposed low
+read, their difference belongs to a zero or boundedly
+translated fibre at \(P^j G(P)\) of
+\[
+                Z_U=(2Y-2Y)\cap[-C\Omega U,C\Omega U].
+\]
+For the sheared read use the corresponding shear fibre of
+\(Z_U\); subtracting floors changes the shear by only a
+bounded number of fixed translates. The short all-grid
+estimate gives size and low doubling at scale \(Q^{h+\theta}\)
+because the normalized raw length is \(Q^{h+\theta}>n\).
+Ordinary polynomial projection, or the proof of §1 applied
+to this short host, is optimal and bounds each translated
+fibre by \(L\). In the latter application, the good-step
+joint labels do not need \(Q^{h+j}\) points: there are
+\(Q^{h+\theta}\) points, each real top fibre costs \(L\),
+and reducing the top word modulo the step's \(j\)-th power
+loses only \(L\) when \(\theta\le j\). Interpolation injects
+those representatives as before.
+
+This gives the stated small fibre cap for the top section
+itself. In particular merely shrinking the number of
+\(\vartheta(v)-cG(P)v\) values on a short shift interval
+cannot supply the Fourier gain for these canonical genuine
+sections. This does not exclude a different positive
+correlation test or genuine cancellation on the zero-defect
+bank.
