@@ -25,20 +25,29 @@ def correlation(out, poly, scale):
             out[v - w] += scale * a * b
 
 
-def fixture(roots, f, outer, middle, native, planted=()):
+def fixture(roots, f, outer, middle, native, planted=(), native_middle=False):
     nout, nmid = len(outer), len(middle)
     L, tags = {}, {}
     for p in outer + middle:
         L[p], tags[p] = blocks(roots, p)
     score = {x: f(x) for x in roots}
+    if native_middle:
+        assert middle == (native,) and native not in outer
+        middle_rows = defaultdict(list)
+        for x in roots:
+            middle_rows[x % native].append(x)
+        L[native] = dict(middle_rows)
+        tags[native] = {x: x % native for x in roots}
 
     def guarded(x, p, q):
         return sum(tags[q][y] == tags[q][x]
                    for y in L[p][tags[p][x]]) == 1
 
     def endpoint(x, p):
-        return sum((score[y] - score[x]) % native == 0
-                   for y in L[p][tags[p][x]]) == 1
+        row = L[p][tags[p][x]]
+        return (sum((score[y] - score[x]) % native == 0 for y in row) == 1
+                and (not native_middle
+                     or sum((y - x) % native == 0 for y in row) == 1))
 
     J = {(x, p): endpoint(x, p) for x in roots for p in outer}
     G = {(x, p, q): guarded(x, p, q)
@@ -69,6 +78,9 @@ def fixture(roots, f, outer, middle, native, planted=()):
     assert all(collapse[v] == nmid * outer_gaps[v] - rejected[v]
                for v in collapse.keys() | outer_gaps.keys())
     assert 0 not in outer_gaps and 0 not in rejected
+    if native_middle:
+        assert not rejected
+        assert collapse == outer_gaps
 
     for parity in (0, 1):
         def phase(v):
@@ -105,6 +117,9 @@ def fixture(roots, f, outer, middle, native, planted=()):
                             v = ab - dc
                             direct[v] += p * q * r
                             if v and v % native == 0 and len({a, b, c, d}) == 4:
+                                if native_middle:
+                                    assert (b - c) % native == 0
+                                    assert (score[a] - score[d]) % native == 0
                                 assert decode(a, c, p, q, r) == (b, d)
                                 assert decode(d, b, r, q, p) == (c, a)
                                 native_records[v].add(((a, b, c, d), (p, q, r)))
@@ -132,7 +147,8 @@ def fixture(roots, f, outer, middle, native, planted=()):
             assert 0 <= loss <= b**2 / (4 * K)
     certificate_count = sum(len(row) for row in native_records.values())
     assert sum(direct.values()) > 0 and certificate_count > 0
-    print(f"n={len(roots)} native={native} paths={sum(direct.values())} "
+    print(f"n={len(roots)} native={native} native-middle={native_middle} "
+          f"paths={sum(direct.values())} "
           f"marked-native-paths={certificate_count} proper-pairs={proper} "
           f"internal-guard-rejections={sum(rejected.values())} "
           f"endpoint-guard-rejections={sum(not keep for keep in J.values())}")
@@ -140,13 +156,15 @@ def fixture(roots, f, outer, middle, native, planted=()):
 
 
 def main():
+    planted = ((((1, 14, 31, 18), (13, 17, 13)),
+                ((21, 6, 23, 4), (5, 17, 19))),)
     a = fixture(tuple(range(1, 49)), lambda x: x**3 + 2*x,
-                (5, 13, 19), (7, 11, 17), 17,
-                planted=((((1, 14, 31, 18), (13, 17, 13)),
-                          ((21, 6, 23, 4), (5, 17, 19))),))
+                (5, 13, 19), (7, 11, 17), 17, planted)
+    c = fixture(tuple(range(1, 49)), lambda x: x**3 + 2*x,
+                (5, 13, 19), (17,), 17, planted, native_middle=True)
     b = fixture(tuple(range(1, 37)), lambda x: x**3,
                 (3, 5, 7), (11, 13), 19)
-    assert a >= 2 and a + b >= 2
+    assert a >= 2 and c >= 2 and a + b + c >= 4
     print("PASS: exact feature subtraction, native phase, forward/reverse CRT and clipping")
 
 

@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'notes/support-astra63-guarded-paths-original-native-phase-lag.md'
+      - 'notes/support-astra63-four-labels-native-middle.md'
       - 'experiments/original_native_phase_guarded_paths.py'
       - '.github/workflows/original-native-phase-guarded-paths.yml'
 permissions:
