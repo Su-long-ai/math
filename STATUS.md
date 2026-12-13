@@ -1,5 +1,17 @@
 # STATUS
 
+## Proved sharp positive cubic fibres for sparse readouts on legal paths (OPEN)
+
+[Sparse readout theorem](notes/support-astra63-sparse-interaction-boolean-vertical-fibres.md)
+and [constrained inputs](checkpoints/original-local-decoder.md)
+permit bounded alphabets, overlapping interactions with linear
+weighted dependency, arbitrarily large real gate values and subpower
+true errors. Fixed-order vertical exponent 3−epsilon and projected
+full-exponent bound −3 follow on this class. [Exact controls](https://github.com/Su-long-ai/math/actions/runs/49166608512/job/151247487222)
+include 377 legal words and 512 actual corrected outer boxes.
+No assertion of a suitable coding of arbitrary sparse inputs or of
+a fifth-power scalar bound for general middle amplitudes.
+
 ## Proved signed comb replacement and exact translated high teeth (OPEN)
 
 [Uniform comb](checkpoints/original-physical-combs.md) gives an absolute

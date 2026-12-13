@@ -1,3 +1,18 @@
+## Sharp sparse-interaction readouts with constrained legal paths (OPEN)
+
+[Language transfer](checkpoints/original-local-decoder.md), research
+tip e559076e, [exact controls](https://github.com/Su-long-ai/math/actions/runs/49166608512/job/151247487222).
+[Library and true repaired boxes](notes/support-astra63-sparse-interaction-boolean-vertical-fibres.md)
+give a positive fibre with N^(3−epsilon) true cubic readings at a
+fixed order, allowing overlapping real readout gates satisfying a
+linear weighted dependency budget. The input need not be the whole
+box: bounded-state path constraints and, more generally, constraint
+graphs with arbitrarily cheap bounded-component cuts are allowed.
+The readout graph need not have separators. This strengthens the
+shuffle theorem on this class; dense general readouts remain at
+the weaker power bound. Test whether any near-six actual core
+must admit a suitable full-exponent readout.
+
 ## All-centre rational grids preserve marked signals / true high pairs (OPEN)
 
 [Signed combs](checkpoints/original-physical-combs.md), research tip
