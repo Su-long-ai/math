@@ -149,3 +149,58 @@ At any old modulus \(p_0\), replace the unshifted head \(|F(v)|^4\) by
 After expanding, each record is a **true integer equal-score octet**, retaining the same old matching head \(t\) and the same physical \(d\). The only new factor is \(e(\eta[f(P_4)-f(Q_4)])\). Its source part can of course be left on the source; its genuine target part is an actual one-slot phase. The real signed aggregate is \(\gg n^6/(\mathcal L p_0)\), not a single Fourier coefficient supplied at this value divided by a square-root in the modulus. The same argument allows a finite list of independent shifts on the original slots when all relevant vertices have shared high origins. If such a shift occurs on the marked head, form its two-root product with the \(t\)-condition **after installing the two phase factors**; the same pointwise Cauchy remains exact. No artificial target literals have been introduced.
 
 This is not the bilinear two-block swap \(\Delta\). A natural RMS upper for the actual single-slot test is only critical. For instance \(p_0\asymp n\) typical, a nonzero integer chord lag \(\delta=f(P_4)-f(Q_4)\) has at most \(\mathcal L\) genuine ordered realizations; after fixing one, the remaining true equal-score (shifted by \(\delta\)) three-per-shore marked cells have squared-norm overlap at most \(W_6\ll\mathcal L n^3\). The latter uses that at an exact true three-score equality and matched marked binary head, the remaining actual single score pair matches modulo \(p_0\) and has \(O(\mathcal L n)\) choices; after choosing it, one binary pair fixes the other binary score, whose true multiplicity is subpower. Cauchy with a true score translation handles a specified \(\delta\). Summing actual absolute coefficient sizes costs at most \(W_8\ll\mathcal L n^5\). Hence the nonzero-lag coefficient \(\ell^2\) total is at most \(\mathcal L n^8\), and so is its mean square on any fine actual modulus with a subpower true alias cap (each class has at most subpower different integer lag labels by the fold kernel). The diagonal is at most \(O(n W_6)=O(\mathcal L n^4)\). Thus the RMS bound permits high true marked single-slot numerators at density \(\mathcal L/n^2\), which is precisely the supply scale. The paired swap polynomial is not created by this upper bound or by the retuning alone.
+
+
+## 8. Two-sided affine selection and the clean conditional quadratic receiver
+
+If every \((a_1,a_2)\) in a genuine bank \(\mathcal B\subset G_1\times G_2\) has a positive signed true aggregate \(\gg W/\mathcal L\) in the same original book, its high property can be recruited **before** choosing retunes separately at each word. Let \(\phi_1(P)\in G_1\) and \(\phi_2(Q)\in G_2\) be any fixed source-only and target-only maps. Choose \(\mu_1,\mu_2\) uniformly and independently in their groups. At a word \(P,Q\) choose
+\[
+         a_1=\phi_1(P)+\mu_1,\qquad a_2=\phi_2(Q)+\mu_2.
+\]
+Give weight zero if the pair is outside \(\mathcal B\). Each fixed true word sees the two uniform independent labels, so the expected signed aggregate is the sum of the original global signed aggregates over the bank, divided by \(|G_1||G_2|\). Some intercepts therefore retain a real part \(\gg W|\mathcal B|/(\mathcal L|G_1||G_2|)\). Intercepts can be chosen after any absolute deletions verified separately for each global choice. This argument does not assert that individual rows have a sign or a positive lower bound. If one has a genuine fixed-coordinate bank with upper digit profiles, the maps deliver precisely those profiles, not independent upper digits.
+
+Here is the relevance of genuinely fixing **two** p-digits per slot. Suppose there is a **pure** \(p^3\) bank on two independent retunes, with jointly dense label pairs \((a_1,a_2)\bmod p^2\); the top \(p^2\)-digit of each numerator may be arbitrary. Mark both retuned slots by same raw \(p\)-residue on their respective shores, using positive Cauchy for each genuine factor. For their two bases \(r_j\bmod p\), write \(L_j=f'(r_j)\), \(B_j=3a r_j+b\) for \(f(t)=a t^3+b t^2+ct+e\), and use ordinary normalized lifts \(u_j,v_j\) on source and target. Assume \(L_j,B_j\) are units. The top \(p^2\) numerator digit is irrelevant because each true within-slot score gap is divisible by \(p\). Choose a source lift \(u=u_2\) and a target lift \(v=v_1\) and set
+\[
+ a_1=\lambda_1u+\mu_1 \pmod{p^2},\qquad
+ a_2=\lambda_2v+\mu_2 \pmod{p^2},
+ \qquad \lambda_1 L_1=\lambda_2L_2\pmod{p^2}
+\]
+with unit \(\lambda_j\); the slopes can be prescribed after fixing the two raw bases, and the intercepts are the globally averaged labels as above. In the cross part of the true phase, the mixed terms from \(e_{p^2}(L_2 a_2 u-L_1a_1 v)\) cancel exactly. Terms with \(\mu_j\) are one-shore weights, as are the same-shore components of the original two score gaps. The only remaining kernel is
+\[
+                  e_p\big(\lambda_2 B_2\,v u^2
+                             -\lambda_1 B_1\,u v^2\big).
+\]
+Thus this conditional upper is a genuine parabola–parabola bilinear form with arbitrary separated weights. An arbitrary indicator of a joint high pair cut would invalidate this cancellation receiver. The genuine common-witness Gram weight below avoids such a joint cutoff.
+
+If the upper-digit lift term \(c(b)\) is arbitrary rather than prescribed, the mixed phase can instead contain arbitrary lower terms \(u C_2(v)-v C_1(u)\), which can cancel the displayed two quadratics. If the bank is mixed \(p^3Q\), the actual extra \(Q\)-character remains and can likewise not be discarded. In fact pure \(p^3\) has only \(O(\mathcal Lp^3/n^2)\) simultaneous high numerators under the fine kernel cap; this is much less than \(p^2/\mathcal L\) at the relevant prime scales. The point of the calculation is to isolate exact obstacles, not to propose the impossible pure dense bank as a conclusion.
+
+
+**Separable common-witness weighting solves the joint-mask issue.** Use a single bank indexed by \(\Omega\): for each present low label \(a\), choose an *individually* popular actual lag \(\eta_a\); set its indicator to zero on absent labels. With \(E'\) the fixed whole high-origin stock, put
+\[
+ J(a,b)=\mathbb E_{x\in E'}1_{E'}(x+\eta_a)1_{E'}(x+\eta_b).
+\]
+The raw two-retune integral is positive for *every* \(a,b\) and, by the exact fine comb, at least its unretuned scale divided by the two mark costs and a subpower factor, times \(J(a,b)\). The common-origin set is precisely the intersection measured by \(J\); no assumption of a Cartesian bank of popular pairs is made. Weight each global test by \(J(a,b)\) before averaging the two independent intercepts. This retains a real positive lower involving \(\mathbb E_{a,b}J(a,b)^2\). If a fraction \(\rho\) of labels are present with \(1/\mathcal L\) single-lag overlap, then
+\(\mathbb E_{a,b}J(a,b)^2\ge(\rho/\mathcal L)^4\) by Jensen twice (the two retunes use the same bank). After choosing the intercepts, the new weight on the actual word is
+\[
+ J(a_1(P),a_2(Q))=
+ \mathbb E_{x\in E'}1_{E'}(x+\eta_{a_1(P)})1_{E'}(x+\eta_{a_2(Q)}).
+\]
+For every fixed \(x\) the two factors are genuinely separated between the two true shores, so any upper for arbitrary bounded separated weights applies and one can then average in \(x\). If the available label density is only a fixed negative power rather than subpower, the displayed \(\rho^4\) cost must be paid.
+
+There is an exact alternative that **cancels** an extra coprime \(Q\)-phase but does not yet supply the required \(p\)-phase. Take \(Q\) prime and use the actual \(Q\)-numerator \(s\) itself as the label, writing the chosen physical lag modulo 1 as
+\(\eta_s=a(s)/p^3+s/Q\).
+Both needed witnesses use the identical \(E'\). Assign the retune labels by
+\[
+      s_1(P)=\kappa f(P_2)+\mu,\qquad
+      s_2(Q_{\rm word})=\kappa f(Q_1)+\nu\pmod Q .
+\]
+The cross \(Q\)-phase is
+\(\big(s_2 f(P_2)-s_1 f(Q_1)\big)/Q=(\nu f(P_2)-\mu f(Q_1))/Q\) modulo 1, so it factors into separated weights. The actual \(p^3\) numerator profile \(a(s)\) is now uncontrolled, rather than independently prescribed on the low \(p\)-digits. With raw marks as above and \(\kappa,\mu,\nu\) uniform, the fourth matrix correlation in the remaining cross kernel can be written exactly in terms of tilted-bank Fourier laws: for two true score chord differences \(\delta=f(P_2)-f(P'_2)\), \(\epsilon=f(Q_1)-f(Q'_1)\), both divisible by \(p\) and units modulo \(Q\), its expectation is
+\[
+ \sum_{\lambda\bmod Q}\Pi_\delta(\lambda)\Pi_\epsilon(\lambda),
+ \quad
+ \Pi_\delta(\lambda)=
+ \left|\mathbb E_{s\bmod Q}1_{\mathrm{bank}}(s)
+ e\!\left(a(s)\delta/p^3-\lambda s\delta/Q\right)\right|^2 .
+\]
+Indeed for each of the two variable pairs, the intercept average is the shift autocorrelation of the associated function of \(s\); the shift is \(\kappa\delta\) or \(\kappa\epsilon\). Fourier expansion and the \(\kappa\) average impose \(z\epsilon=z'\delta\), which parametrizes as \(z=\lambda\delta,z'=\lambda\epsilon\). Target-dependent high-digit weights are not claimed here. Pure Parseval is not enough to bound the slope concentration: one of the tilted directions is the actual supplied high frequency bank and can be concentrated.
