@@ -61,7 +61,57 @@ hence at most a bounded number of \(b\)'s. Squaring and summing
 the representation count, using total at most \(n^2\), proves
 (1).
 
-## 2. True score plus a variable multiplicative scale
+## 2. An elementary weighted even-moment bound for rationals
+
+More generally, for a fixed \(m\ge2\) and complex coefficients
+\(w_x\) supported on nonzero rationals of polynomial height,
+write \(\chi\) for the Haar-uniform character of their
+prime-exponent group (including sign). Then
+\[
+ \left\|\sum_x w_x\chi(x)\right\|_{2m}^{2m}
+                   \le M^{o(1)}\left(\sum_x|w_x|^2\right)^m.          \tag{3}
+\]
+This uses no Poisson hypercontractivity.
+
+To verify it, first consider a product \(\prod_{i=1}^m x_i=k\)
+and use the reduced signed numerators and positive denominators
+\(x_i=a_i/b_i\). In one fixed order on pairs \(i\ne j\), divide
+out \(u_{ij}\), the gcd of the remaining numerator of \(x_i\)
+and denominator of \(x_j\). Later divisions cannot create
+new gcds. At the end the residual \(a_i',b_i'\) have every
+numerator coprime to every denominator, so they split exactly
+the reduced numerator and denominator of \(k\). The number
+of these residual splittings is \(M^{o(1)}\).
+
+For fixed residuals, use absolute values of the coefficients.
+Extend the remaining sum to all \(u_{ij}\) for which each
+individual formula
+\[
+                x_i=\frac{a_i'\prod_{j\ne i}u_{ij}}
+                            {b_i'\prod_{j\ne i}u_{ji}}
+\]
+is a reduced supported rational; put its weight zero otherwise.
+Every variable \(u_{ij}\) occurs in exactly two weight arrays.
+Cauchy in that variable, with the others fixed, replaces those
+two arrays by their \(\ell^2\) marginals. Eliminate all variables
+in turn to bound the sum by the product of the \(\ell^2\) norms
+of the arrays. For an individual \(i\), fixing the reduced
+\(x_i\) and the residual factors determines the row and column
+products separately, with only \(M^{o(1)}\) factorizations
+into their fixed number of slots. Hence the squared norm
+of that array is at most \(M^{o(1)}\) times
+\(\sum_{x:\, a_i'\mid\operatorname{num}(x),\,b_i'\mid\operatorname{den}(x)}
+ |w_x|^2\).
+Squaring the product-count bound and applying Cauchy to its
+\(M^{o(1)}\) residual splittings gives an upper bound for the
+squared coefficient at \(k\). On summing over \(k\), each
+residual tuple fixes \(k\); one may drop the coprimality
+conditions and sum all divisibility choices. Each \(x\) occurs
+in only \(M^{o(1)}\) residual divisor pairs. This proves (3)
+by character orthogonality. The same proof allows different
+coefficient functions on the \(m\) slots.
+
+## 3. True score plus a variable multiplicative scale
 
 For a fixed \(V\), suppose an actual bipartite incidence graph
 uses left labels \(H\), right labels actual \(K\) with a fixed
@@ -78,10 +128,9 @@ a four-edge walk yields both
  \qquad
              g(a)+g(b)-H=g(c)+g(d)-H' .
 \]
-The proof's squared character norm at each actual additive
-angle is bounded by (1); no character-factorization of \(V\)
-itself is needed. The same polynomial-height Poisson
-hypercontractivity and the true score orthogonality then bound
+For each actual additive angle, (1) bounds the squared character
+norm of the pair sum, before (3) with \(m=2\) is applied to that
+sum and the label sum. The true score orthogonality then bounds
 the endpoint-walk count by \(M^{o(1)}n^2q\) for \(q\)
 left labels. A starting label and ordered colours recover the
 walk, since the true score fixes each next level. Thus with
@@ -91,7 +140,11 @@ walk, since the true score fixes each next level. Thus with
 It is enough for \(V\) to be fixed separately on each true palette
 class with controlled total number of classes. An arbitrary
 level-dependent rational function not captured by that palette
-does not satisfy this hypothesis.
+does not satisfy this hypothesis. In fact for this walk receiver
+alone, (3) with \(m=4\) on the one-root sum allows any fixed
+polynomial-height rational-valued map with (M^{o(1)}) roots
+per value: rational-function algebra was only needed for the
+stronger per-product count of §1.
 
 This is a conditional readout price, not a supply of a
 true rational function, an early secant menu, or the scalar
