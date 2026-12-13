@@ -1,0 +1,17 @@
+name: Exact one-parameter affine score decoder
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-native-raw-mesh-one-affine-parameter.md'
+      - 'experiments/original_native_raw_mesh_one_affine_parameter.py'
+      - '.github/workflows/original-native-raw-mesh-one-affine-parameter.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_native_raw_mesh_one_affine_parameter.py
