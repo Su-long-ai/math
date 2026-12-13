@@ -54,20 +54,17 @@ First, for typical actual integers \(w\asymp Q\), the set
 has cardinality \(Q^{h+j+o(1)}\). Before reducing \(u\), fixing both
 labels makes score differences belong to a fixed short window
 \(\lvert s-s'\rvert\le \Omega\) and to \(w^h\mathbb Z\).
-For \(Z=(Y-Y)\cap[-C_2\Omega,C_2\Omega]\), or the corresponding fixed
-larger signed fold when \(A\subset Y-Y\), the all-grid bound gives
-\(|Z|\le LQ^h\) and bounds \(2Z\) by \(LQ^h\). More precisely
-\(|2Z|\le L|Z|\) whenever \(|Z|=Q^{h+o(1)}\). If on a subsequence
-\(|Z|=Q^{b+o(1)}\) with \(b<h\), the same relative doubling follows
-by translating an occupied half-window \(Z'\subset Z\) of size at
-least \(|Z|/O(1)\) and applying the all-grid window cap at the
-actual scale if saturated. Alternatively, and without a saturation
-assumption, enlarge the fixed window slightly: when \(h>r\) the
-all-grid lower bound gives \(Q^{h-o(1)}\); when \(h=r\), inflate its
-width to a fixed \(Q^\epsilon\Omega\), use that lower bound and
-integer power projection with loss \(O(\epsilon)\), and then let
-\(\epsilon\downarrow0\). The largest-fibre argument thus gives
-\(|Z\cap w^h\mathbb Z|\le L\) in the fixed-loss sense, also at \(h=r\).
+Let \(Z\) be the corresponding fixed signed score fold
+intersected with \([-C_2\Omega,C_2\Omega]\). If \(h>r\), the
+all-grid upper and lower bounds give \(|Z|=Q^{h+o(1)}\) and
+\(|2Z|\le L|Z|\). Optimal integer power projection and the
+largest-fibre inequality then give \(|Z\cap w^h\mathbb Z|\le L\).
+At \(h=r\), apply the same argument to a larger fixed window of
+width \(Q^\epsilon\Omega\), where the all-grid lower bound is
+available. This costs at most \(Q^{O(\epsilon)+o(1)}\) in the
+fibre, and letting \(\epsilon\downarrow0\) gives the stated
+subpower bound in the fixed-loss sense. No lower bound at the
+exact raw scale \(n\) is needed.
 So the uncollapsed pair of labels has \(Q^{k-o(1)}\) images for \(Y\)
 and \(Q^{h+j-o(1)}\) for short \(A\). Reducing the top label loses
 at most \(Q^{r-j+o(1)}\) in the first case and \(L\) in the second.
@@ -203,20 +200,18 @@ For a preselected real band center \(\theta_0\), suppose that for
 top factor after removing the common shear can be expressed on
 the actual top labels in the form
 \[
- C_\alpha(u)e_{P^j}(\alpha cG(P)u)e(-\theta_0 u)
+ C_\alpha(u)e_{P^j}(-\alpha cG(P)u)e(-\theta_0 u)
        = \sum_{|\tau|\le T}a_{\alpha,\tau} e(\tau u/H)
-                            +O(L^{-1}_{\mathrm{err}}),
+                            +o(1),
  \qquad \sum_\tau |a_{\alpha,\tau}|\le P^{\eta'} .
 \]
-Here the uniform error is \(o(1)\). Use the chosen sign of \(c\)
-with (3) reversed if necessary; the shear theorem holds with
-both signs. Since \(\lvert u(s)-s/\Omega\rvert\le1\), changing the
+The error is uniform on the retained actual labels. Since \(\lvert u(s)-s/\Omega\rvert\le1\), changing the
 bounded frequency band to \(e(\tau s/\Xi)\) costs
 \(O(P^{\eta'} T/H)=O(P^{\eta'-j+o(1)})\). The common factor
 \(e(\theta_0 u)\) is one fixed weight, with no restriction on
 the center's size. Provided this error tends to zero, (4)
-therefore forces one of the frequencies in (3) for each such
-\(\alpha\) to have size \(\gg n/(L P^{\eta+\eta'})\).
+therefore forces one of the frequencies in (3) at first label
+\(-\alpha\) for each such \(\alpha\) to have size \(\gg n/(L P^{\eta+\eta'})\).
 Consequently the condition is impossible when
 \(\gamma>4(\eta+\eta')\). In particular there is no counting loss
 for an \(\alpha\)-dependent finite frequency or an arbitrary
