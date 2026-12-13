@@ -1,0 +1,20 @@
+name: Finite three-tap jet receiver calibration
+
+on:
+  push:
+    branches: [research/astra63-adversarial]
+    paths:
+      - experiments/check_astra63_three_tap_jet_receiver.py
+      - .github/workflows/astra63-three-tap-jet.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  three-tap-cubic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/check_astra63_three_tap_jet_receiver.py
