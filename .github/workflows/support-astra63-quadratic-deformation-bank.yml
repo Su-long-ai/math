@@ -1,0 +1,17 @@
+name: True quadratic deformation banks
+on:
+  push:
+    paths:
+      - "notes/support-astra63-quadratic-deformation-bank.md"
+      - "experiments/support-astra63-quadratic-deformation-bank.py"
+      - ".github/workflows/support-astra63-quadratic-deformation-bank.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/support-astra63-quadratic-deformation-bank.py
