@@ -3,13 +3,10 @@
 **Supplied divisors only.** At critical height \(M\le n^{2+o(1)}\)
 and fixed excess \(T\ge n^{5+\delta}\), \(\delta>1/12\), this
 pays a class-four true-score surface with all four heads
-geometrically connected of degree nine, whenever there is a
-repeated mixed cubic term, a pure cubic coefficient difference, or
-a nonzero lower diagonal. Together with
-[the fully multi-affine class-four payment](original-quartic-projective-ninth-lines.md)
-it covers this entire connected ninth footprint. It does not
-supply such a surface, cover the other class-four footprints,
-or bound the unrestricted scalar moment.
+geometrically connected of degree nine, with arbitrary lower terms.
+This short resultant argument avoids the coefficient-line case
+splits. It does not supply such a surface, cover the other
+class-four footprints, or bound the unrestricted scalar moment.
 
 Use signed depressed coordinates \(g(x)=x^3+\kappa x\) and the
 true weight transfer of [the four pencils](original-signed-four-pencils.md),
@@ -126,14 +123,14 @@ curve of degree \(d\) in a box of size \(M\) by
 \]
 for its primitive defining polynomial. For a fully primitive
 version of that remark, first make a bounded integer translate
-with nonzero (F_0), without changing the top norm or content.
-Choose a prime (B_0\asymp M) not dividing the polynomial-height
-integer (F_0), and homogenize to \(\sum_j B_0^j t^{d-j}F_j\).
-This form is primitive: for primes other than (B_0) scaling
-preserves the original content, and at (B_0) the constant piece
+with nonzero \(F_0\), without changing the top norm or content.
+Choose a prime \(B_0\asymp M\) not dividing the polynomial-height
+integer \(F_0\), and homogenize to \(\sum_j B_0^j t^{d-j}F_j\).
+This form is primitive: for primes other than \(B_0\) scaling
+preserves the original content, and at \(B_0\) the constant piece
 is a unit. Proposition 1 of the same paper on the points
 \([u:v:B_0]\) gives the displayed estimate since the form's
-norm is at least (B_0^d\|F_d\|). Apply this to the actual
+norm is at least \(B_0^d\|F_d\|\). Apply this to the actual
 plane image with \(d=9\). Including the at most
 three true lifts, the marked owner count per such anchor
 is at most
@@ -143,39 +140,51 @@ is at most
 \]
 
 Otherwise all four primitive top norms of this owner are
-at most \(B\). Whenever a head has some fixed nonzero
-coefficient \(V\) independent of its anchor, its full
-content \(d=d_i(x)\) divides \(V\). These divide
-polynomial-height integers, so there are only \(L\)
-possibilities. Formula (1) then constrains the actual
-\(x\) by
+at most \(B\). For each head, fix its global pure-cube
+gauge before evaluation at the head. After clearing only
+the fixed score denominators, let
+\(\widetilde Q_i(x;Y)\) denote the integer cut with the
+head still a variable. Its coefficient vector is a list
+of bounded-degree integer polynomials in \(x\). One of them
+is the affine polynomial \(\alpha x+U_i\) of (1)
+(up to a fixed global scale, which can be included in
+\(\alpha,U_i\)).
+
+Some other coefficient polynomial \(F_i(x)\) is not divisible
+by \(\alpha x+U_i\). Otherwise the full global polynomial
+\(\widetilde Q_i\) factors by \(x_i+U_i/\alpha\). On the
+ambient true score threefold it equals \(P_H\) up to the fixed
+scale, since the cube-gauge subtraction was a multiple of
+that score equation. The irreducible degree-twelve \(W_H\)
+would then be contained either in the vertical hyperplane
+or in the remaining polynomial factor of degree at most
+three. Neither contains \(W_H\): their intersections with
+the score cubic, when proper, have degree at most nine;
+the gauge and the nonzero leading quartic also exclude a
+remaining score-multiple factor (otherwise the entire cut
+is redundant). Thus the fixed integer
 \[
-             \alpha x+U_i\equiv0\pmod d,\qquad
-                       |\alpha x+U_i|\ll B d .
+                         \mathfrak R_i
+                      =\operatorname{Res}_x(\alpha x+U_i,F_i(x))
+                          \ne0
 \]
-For fixed \(d\) the first condition is either empty or
-one progression of integer step \(d/\gcd(d,\alpha)\).
-The second cuts that progression to length \(O(B)\)
-in its own progression coordinate: the interval length
-in \(x\) is \(O(Bd/|\alpha|)\) and
-\(\gcd(d,\alpha)\le|\alpha|\). This does not assume the raw
-interval itself was short.
+is of polynomial height. The full specialized content
+\(d=d_i(x)\) divides this integer by the integer Bézout
+identity for the resultant. It follows that \(d\) has
+only \(L\) possible values even if all stationary cubic
+and quadratic coefficients vanish.
 
-There are at least two heads with a usable \(V\), unless
-\(P_H\) has the fully multi-affine gauge:
-* A repeated mixed cubic term survives on the two heads
-  outside its support, and is unaffected by the pure-cube
-  gauge. A nonzero pure cubic coefficient difference
-  survives on the two heads outside that pair, as at least
-  one nonzero pure coefficient after the removed entry.
-* Otherwise all pure weights agree and can be removed by
-  the common score. If a lower raw diagonal \(X_j^2\)
-  is nonzero, that coefficient is unchanged at all three
-  other heads: the square-free cubic top cannot supply
-  an anchor-dependent correction at \(X_j^2\).
-
-Group by the choice of the two usable slots and delete a
-**different** head \(i\). Fix its true anchor and the
+For each such \(d\), the low top bound and (1) give
+\[
+                   \alpha x+U_i\equiv0\pmod d,\qquad
+                        |\alpha x+U_i|\ll Bd .
+\]
+These restrict \(x\) to one integer progression of step
+\(d/\gcd(d,\alpha)\) and length \(O(B)\) in its progression
+coordinate. The interval in \(x\) of length
+\(O(Bd/|\alpha|)\) contains at most \(O(B)\) such steps.
+All four heads give this exact restriction, so choose any two
+usable slots and delete a different head \(i\). Fix its true anchor and the
 actual desired ternary curve. Project to the two usable
 slots as in §1, and use each of their \(L\) possible
 progressions. Rescale both progression coordinates
