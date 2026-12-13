@@ -22,28 +22,28 @@ def H(pair,d):
     return sum(abs(z)**2 for z in acc.values())
 
 
-def coarse_counts(p,pair,m):
+def coarse_counts(p,pair,m,h=4):
     base={0}
     for _ in range(m):
         base={x+y for x in base for y in pair}
     # m is the number of binary pieces. Use actual sign-fold differences.
     grid=defaultdict(list)
-    D=p**4
+    D=p**h
     for z in base:
         grid[z%D].append(z)
     return len({a-b for A in grid.values() for a,b in product(A,repeat=2)})
 
 
-def actual_test(A,kap,p,theta,d):
+def actual_test(A,kap,p,theta,d,h=4):
     vals,pair=powers(A,kap)
-    N=p**4
+    N=p**h
     char=[pe(a/N) for a in range(N)]
     weight0=[pe(theta*z) for z in vals]
     weight1=[pe((theta+d)*z) for z in vals]
     F0=[sum(w*char[(a*z)%N] for w,z in zip(weight0,vals)) for a in range(N)]
     F1=[sum(w*char[(a*z)%N] for w,z in zip(weight1,vals)) for a in range(N)]
     G=[abs(x*y)**4 for x,y in zip(F0,F1)]
-    U=[sum(G[b::p])/p**3 for b in range(p)]
+    U=[sum(G[b::p])/p**(h-1) for b in range(p)]
     modes=[sum(U[b]*pe(-m*b/p) for b in range(p))/p for m in range(p)]
     assert abs(sum(abs(u)**2 for u in U)/p-sum(abs(v)**2 for v in modes))<1e-5*max(U)**2
     assert abs(sum(U)/p-modes[0])<1e-6*max(U)
@@ -68,7 +68,7 @@ def actual_test(A,kap,p,theta,d):
     diff=Counter((a-b)%N for a,b in product(E,repeat=2))
     assert all(sum(c for v,c in diff.items() if v%p==b)<=p for b in range(p))
     # Compare the true unfiltered continuous H and the actual whole finite comb.
-    L=coarse_counts(p,pair,2)
+    L=coarse_counts(p,pair,2,h)
     cases=[]
     for dd,k in diff.most_common(min(len(diff),4)):
         if not dd:
@@ -92,12 +92,51 @@ def actual_test(A,kap,p,theta,d):
     many=[abs(arrays[0][a]*arrays[1][a]*arrays[2][a]*arrays[3][a])**2 for a in range(N)]
     Eu=[max(range(b,N,p),key=lambda a:many[a]) for b in range(p)]
     assert len(set(a%p for a in Eu))==p and all(many[a]>0 for a in Eu)
-    print("depth-four true Gram",len(A),kap,p,"aliases",L,
+    print("native high graph true Gram",len(A),kap,p,h,"aliases",L,
           "Frobenius square",round(trace,2),"literal H cases",cases,
           "four-shift positive checks",len(Eu))
+
+
+
+def finite_joint_dual():
+    """Use the true positive H measure, not a product of independent score copies."""
+    vals,pair=powers(tuple(range(2,10)),2)
+    raw=Counter()
+    for u,v in product(pair,repeat=2):
+        raw[u-v]+=pair[u]*pair[v]
+    T=sum(m*m for m in raw.values())
+    assert abs(H(pair,0)-T)<1e-8
+    nu={x:m*m/T for x,m in raw.items()}
+
+    # Two genuine rational grids, with variable multiplicities in the first digit.
+    banks=[]
+    for p,h in [(3,5),(5,4)]:
+        D=p**h
+        bank=list(range(p))+[p+b for b in range(0,p,2)]
+        assert len(set(bank))==len(bank)
+        for t in [0,1,17,34,D//p-1]:
+            fourier=[sum(pe(a*(t+w*D//p)/D) for a in bank)/len(bank)
+                     for w in range(p)]
+            first=defaultdict(complex)
+            for a in bank:
+                first[a%p]+=pe(a*t/D)/len(bank)
+            lhs=sum(abs(v)**2 for v in fourier)
+            rhs=p*sum(abs(v)**2 for v in first.values())
+            assert abs(lhs-rhs)<1e-8
+        banks.append((D,bank))
+    (D,A),(E,B)=banks
+    joint=sum(H(pair,a/D+b/E)/T for a,b in product(A,B))/(len(A)*len(B))
+    byscore=sum(m*(sum(pe(a*x/D) for a in A)/len(A))
+                 *(sum(pe(b*x/E) for b in B)/len(B)) for x,m in nu.items())
+    assert abs(joint-byscore)<1e-9 and joint>0
+    print("literal joint dual measure",len(nu),"score gaps with mass",
+          len(A)*len(B),"true combined H tests",round(joint,9))
 
 
 if __name__=="__main__":
     actual_test(tuple(range(1,12)),0,5,1/17117,1/17143)
     actual_test((3,4,5,6,8,10,11,13,14),-8,5,2/22109,1/22123)
     actual_test(tuple(range(2,12)),4,7,1/24593,2/24631)
+
+    actual_test(tuple(range(1,9)),1,3,1/16763,1/16811,5)
+    finite_joint_dual()

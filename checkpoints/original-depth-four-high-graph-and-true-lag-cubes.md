@@ -99,3 +99,55 @@ For every fixed selected box, the same construction at one further typical prime
 One also has a common global lag bank at each prime \(p\): the set of \(\Delta\bmod p^4\) for which \(H(\Delta/p^4)\ge n^6/L_2\) has size at most \(L p\). Indeed \(\int H=T_4^2\le Ln^4\); its nonnegative Fourier coefficients are supported on \(2S-2S\), and exactly the fine kernel contributes on averaging \(\Delta\). Thus many simultaneous high \(p\)-branches share true high *lag* labels from the same small bank even if their high absolute numerator graphs are different. This does not by itself place one of those common labels in the early menu of a specified original secant or show that the unshifted signed center is already small.
 
 [Finite literal score and comb regression](../experiments/original_depth_four_high_graph.py).
+
+
+## 5. Arbitrarily small fixed scales and one common actual score alphabet
+
+The proof is not tied to four. For any **fixed** \(h\ge4\), take \(p\asymp n^{2/(h-1)}\), \(D=p^h\), and \(D_0=p^{h-1}\asymp n^2\). In every argument above the coarse central tooth and the count of surviving frequencies are unchanged; the fine candidate count \(D/n^2\) is still \(p\) up to subpower factors. This gives actual high graphs on arbitrarily small fixed positive power scales, with varying exponents \(h\), not a fixed-depth claim on those scales.
+
+Take \(r\) fixed independent primes \(p_i\) from any such finite list of scales, with \(D_i=p_i^{h_i}\). Fix deterministic subpower thresholds large enough for the finite construction uniformly in previously chosen anchors. Let \(\mathcal B_i\) be the **whole** real lag bank
+\[
+     \mathcal B_i=\{a\bmod D_i:H(a/D_i)\ge n^6/L_0\}.
+\]
+Each has at most \(L p_i\) entries by the fine \(H\)-comb. Remove the lower digits \(b\bmod p_i\) with more than \(L^C\) entries from this whole bank, with \(C\) sufficiently large after the previous losses are fixed. At most \(p_i/L^{C-1}\) digits are lost. At each extension of the actual joint cube the popular difference construction gives \(p_i/L\) different allowed digits and hence still that many choices from the pruned global bank. At the *final* actual joint anchor apply a further typical comb to all shifts, as in §4. Consequently there is a subset of \(\prod_i \mathcal B_i\), of cardinality at least \(\prod_i p_i/L\), for which
+\[
+                       H\!\left(\sum_i a_i/D_i\right)\ge n^6/L .       \tag{5}
+\]
+Every such tuple has the actual high-angle witnesses; (5) is not derived by treating individual lag values as if they add linearly.
+
+The banks in (5) may all be assumed to have small fixed-fold growth. To see this, let \(\nu(v)=C_4(v)^2/T_8\), where \(C_4(v)\) is the number of genuinely signed four-root score readings at exact integer \(v\). Then \(\widehat\nu=H/T_8\ge0\). On a still substantial portion of \(\mathcal B_i\) use the Gram of (2), now with nonnegative weights \(r(s)=\sum_{v\equiv s\bmod D_i}\nu(v)\) and input vector \(\sqrt r\). Its entries are the true \(H((a-a')/D_i)/T_8\), and all frequencies in that portion have large absolute inner product with this input. Trace, the fine \(H\)-comb and BSG return a part of size \(p_i/L\) and doubling at most \(L\). Iterate only while the remaining bank is large enough to intersect a subpower fraction of the edges of (5). At most \(L\) parts are extracted, with a harmless adjustment of \(L\), and the small remainder in each coordinate can be deleted without emptying (5). Choose one part per coordinate by pigeonhole over the \(L\) part combinations. Thus (5) remains true with subpower losses while each retained \(\mathcal B_i\) has \(p_i^{1+o(1)}\) fixed-fold growth and at most \(L\) elements per lower digit.
+
+Let \(\mu_i\) be uniform on these parts. Average the **actual nonnegative** \(H/T_8\) in (5), and use its positive Fourier measure:
+\[
+ \mathbb E_{a_i\sim\mu_i}\frac{H(\sum_i a_i/D_i)}{T_8}
+       =\sum_v\nu(v)\prod_i
+                         \mathbb E_{a_i\sim\mu_i} e(a_i v/D_i)
+       \ \ge L^{-1}.                                               \tag{6}
+\]
+It follows that there is \(\nu\)-mass at least \(1/L\) of **one and the same actual integer** \(v\) satisfying all dual tests
+\[
+         |\mathbb E_{\mu_i}e(a_i v/D_i)|\ge1/L .
+\]
+For each \(i\) the dual set \(\mathcal C_i\) here has only \(L\) top lifts over any fixed \(v_0\bmod p_i^{h_i-1}\). Indeed, writing \(v=v_0+p_i^{h_i-1}w\), exact Parseval over \(w\bmod p_i\) gives
+\[
+ \sum_w |\mathbb E_{\mu_i}e(a_i(v_0+p_i^{h_i-1}w)/D_i)|^2
+  =p_i\sum_{b\bmod p_i}\left|
+      \sum_{a_i\equiv b}\mu_i(a_i)e(a_i v_0/D_i)\right|^2\le L .
+\]
+This pays the upper digits without any assumption of pointwise root lifting. Since \(\|\nu\|_\infty\le L n^{-2}\), the common actual subset of signed scores has cardinality \(n^{2+o(1)}\) and inherits small fixed folds from the original time-side host. Also \(\max C_4\le L n^2\), so (6) concerns at least \(n^4/L\) actual ordered score words. Fix one true ordered triple of their endpoints. The fourth root gives at least \(n/L\) actual roots whose scores, after the **same** fixed literal signed translation in every coordinate, lie in all the \(\mathcal C_i\). None of the high-frequency rows was substituted for a raw Prouhet defect; the common score alphabet is the rigorous output of the product argument.
+
+## 6. Conditional dual convex compression and its limit
+
+There is a further precise compression if the corresponding high product banks have efficient convex addresses. For clarity suppose each \(\mathcal B_i\) has a chosen address in an integer box with \(r_i=o(\log n)\) sides of lengths \(U_{ij}\), total volume \(V_i\le L|\mathcal B_i|\), maps to the physical frequencies by integer strides \(v_{ij}\), and has a chosen common origin. Differences are read using the same strides; lifts need not be unique beyond choosing one address per actual frequency. Suppose additionally that the high product *difference* count from §4 is covered in these address banks: on at least \(\prod_i V_i/L\) actual address differences \((k_{ij})\), their true displacement \(\sum_{i,j}k_{ij}v_{ij}/D_i\) has \(H\ge n^6/L\). In one bank this hypothesis is automatic by the popular differences of §3; it is not asserted for every independently selected family of multi-prime banks.
+
+Apply product Fejér weights in each address difference with parameter \(2U_{ij}\). The positive weights on all the listed differences are at least \(e^{-O(\sum_i r_i)}/\prod_i V_i=n^{-o(1)}/\prod_i V_i\), so the same genuine \(\nu\) has mass at least \(1/L\) at
+\[
+               \prod_{i,j}\min(1,(U_{ij}\|v_{ij}v/D_i\|)^{-2})
+                            \ge 1/L .
+\]
+Use the normalized kernel \(\left|(2U_{ij})^{-1}\sum_{0\le k<2U_{ij}}e(kx)\right|^2\), bounded by \(\min(1,(4U_{ij}\|x\|)^{-2})\); this is why the test has no sign issue. The resulting budget is
+\(\sum_{i,j}\log_+(U_{ij}\|v_{ij}v/D_i\|)\le O(\log L)\).
+Dyadically round these logarithms up. There are at most
+\(\exp(O(\log L+\sum_i r_i))=n^{o(1)}\) possible budget compositions. One box retains subpower mass and has product of its angular widths at most \(L/\prod_i V_i\), capped at one coordinate at a time. This is a true small-volume **angular** box of the original score measure, not a claim about the number of real integer points or a claim that one coordinate already has power width for growing rank.
+
+For bounded rank a coordinate of any such single-prime box has power width; for general rank an efficient spectral cover and an actual lattice/CRT count on its dual remain separate missing steps. Counting volume alone is invalid for integer readings in the actual real height range. These statements give neither a closure of the near-sixth model nor a force of a nonzero old-secant numerator at the balanced \(p\asymp n\).
