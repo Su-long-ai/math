@@ -663,7 +663,7 @@ def actual_owner_lines():
     assert (T,W)==(1000514,193418)
     stats=Counter()
     def line(P):
-        return (sum(P)%p, (P[0]+P[2]*P[3])%p, 1)
+        return ((sum(P)+P[0]//p)%p, (P[0]+P[2]*P[3])%p, 1)
     for cell,group in targets.items():
         choices=defaultdict(set)
         for P in group:
@@ -689,7 +689,7 @@ def actual_owner_lines():
             stats["adaptive"]+=actual
             stats["lift-majorant"]+=major
             stats["multiple-equations"]+=len(eqs)>1
-    assert min(stats.values())>0
+    assert min(stats.values())>0, dict(stats)
     print("physical opposite lines n,T,W",len(X),T,W,dict(stats))
 
 
