@@ -15,8 +15,9 @@ jobs:
       fail-fast: false
       matrix:
         flags:
-          - "--branch nonpure-curve"
-          - "--branch nonpure-curve --mod 101"
+          - "--branch full-curve"
+          - "--branch pure-boundary"
+          - "--branch cubic-component"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
