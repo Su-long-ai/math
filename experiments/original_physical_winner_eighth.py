@@ -58,7 +58,10 @@ def check(A, f, exhaustive=False):
             signed[d] += ((3 * s + j + 1) % 3 - 1) * count * v
         supp += isqrt(count**2 * sum(v*v for v in coeffs))
     assert comb == Counter({d:v*v for d,v in c4.items()})
-    assert exact == t and row_sq == n*t and supp**2 <= n*t6*t
+    # r vanishes outside c3. The identity over *all integers* s
+    # includes a nonnegative tail of V_s^2 from those zero-weight s.
+    tail = sum(v*v for d, v in c4.items() for y in X if d-y not in c3)
+    assert exact == t and row_sq + tail == n*t and supp**2 <= n*t6*t
     assert all(abs(v) <= comb[d] for d, v in signed.items())
     J = sum(v * v for v in comb.values())
     assert J <= t4**2 * t
