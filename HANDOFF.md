@@ -1,3 +1,22 @@
+## Scalar cut / two actual integer chord axes (OPEN)
+
+New [two-axis supply](checkpoints/original-two-genuine-chord-directions.md)
+and [bottom-band note](notes/support-astra63-bottom-amplitude-true-chord-supply.md):
+on a shell, under \(T=T_8\ge n^{5+\delta}\) and
+\(T_6\ge n\sqrt T/n^{o(1)}\), at least
+\(T(\sqrt T/n^3)^{2/3} n^{-o(1)}\) original octets have both
+adjacent pair-score differences represented by true one-score
+chords. The eight roots and four witnesses can be made all
+distinct. Use both same-sign link dyads AND the mixed-sign genuine
+pair anchor; a uniform triple-height assumption would miss the
+last case. A common typical prime up to
+\(n^{(1+5\delta)/6-\epsilon}\) can mark both witness differences
+at the product cost; this is not the full native scale in general.
+[Actions control](https://github.com/Su-long-ai/math/actions/runs/49169889508/job/151257989296)
+includes proper 12-root lifts. Next: upper the actual joint stock,
+not two independent margins. No conclusion for \(T_8\) at higher
+amplitudes follows from the additional sixth-moment premise.
+
 ## Sharp sparse-interaction readouts with constrained legal paths (OPEN)
 
 [Language transfer](checkpoints/original-local-decoder.md), research

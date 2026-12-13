@@ -1,5 +1,20 @@
 # STATUS
 
+## Two genuine score-chord directions through mixed sixth tails (OPEN)
+
+**Proved under bottom saturation.** The
+[new supply](checkpoints/original-two-genuine-chord-directions.md)
+does not assume flat triple multiplicity. With \(T_8=n^{5+\delta+o(1)}\),
+\(\delta>0\), and \(T_6\ge n\sqrt{T_8}/n^{o(1)}\), it gives at
+least \(n^{14/3+4\delta/3-o(1)}\) original octets with two
+different unsigned axes witnessed by actual cubic root pairs,
+all twelve slots distinct. The proof uses a joint plus/minus
+triple dyad, true pair regularity, rectangular cycles and all
+three original octet readings. Independent or identical smaller
+prime marks survive weighted diagonal removal. This is a lower
+supply at one amplitude regime, **not** an upper for the stock or
+a predicted pair of secant parameters. [Exact regression](https://github.com/Su-long-ai/math/actions/runs/49169889508/job/151257989296).
+
 ## Proved sharp positive cubic fibres for sparse readouts on legal paths (OPEN)
 
 [Sparse readout theorem](notes/support-astra63-sparse-interaction-boolean-vertical-fibres.md)

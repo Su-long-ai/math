@@ -1,0 +1,18 @@
+name: Two true chord directions and mixed tails
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'notes/support-astra63-bottom-amplitude-true-chord-supply.md'
+      - 'checkpoints/original-two-genuine-chord-directions.md'
+      - 'experiments/original_two_chord_directions.py'
+      - '.github/workflows/original-two-chord-directions.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_two_chord_directions.py
