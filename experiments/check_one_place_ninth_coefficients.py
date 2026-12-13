@@ -1,0 +1,87 @@
+"""Degree-nine one-place r=7 trace/norm coefficient diagnostic.
+
+This branch is distinct from r=8 and from positive-genus ternary fibres.
+An algebraic dimension calculation is not claimed if the solver times out.
+"""
+
+import argparse
+import sympy as S
+
+
+def system(beta_in, do_special=False, scaled=False):
+    x,p,q,b0,b1,beta,xi,aa0,gam,delt,eta=S.symbols(
+        "x p q b0 b1 beta xi aa0 gam delt eta"
+    )
+    if beta_in is not None:
+        beta=S.Integer(beta_in)
+    if not scaled:
+        xi=S.Integer(1)
+    a=(p+beta)*x+aa0
+    b=-3*x*x+b1*x+b0
+    k=beta*beta*x/4
+    C=6*x**3+gam*x*x+delt*x+eta
+    W=x+q
+    E2=-p*p*a*a/3-3*W*a*b-p*b*b
+    E3=a**3*(W*W-2*p**3/27)+p*W*a*a*b+2*p*p*a*b*b/3+W*b**3
+    P=S.Poly(S.expand(E2-3*x*beta*C/2+3*k*k),x)
+    Q=S.Poly(S.expand(E3+xi*x**3/4+3*x*C*C/4-k*3*x*beta*C/2+2*k**3),x)
+    assert P.degree()<=3 and Q.degree()<=6
+    G=S.solve(Q.nth(6),gam)[0]
+    A0=S.solve(P.nth(3).subs(gam,G),aa0)[0]
+    assert S.expand(A0 + (2*p+beta)*(b1+3*q)/6)==0
+    D=S.solve(Q.nth(5).subs(gam,G).subs(aa0,A0),delt)[0]
+    PP=[S.factor(P.nth(j).subs(gam,G).subs(aa0,A0).subs(delt,D)) for j in (0,1,2)]
+    QQ=[S.factor(Q.nth(j).subs(gam,G).subs(aa0,A0).subs(delt,D)) for j in range(5)]
+    dag=2*p+beta
+    if do_special:
+        pd= -beta/2
+        PP=[S.factor(f.subs(p,pd)) for f in PP]
+        QQ=[S.factor(f.subs(p,pd)) for f in QQ]
+        pvar=(b0,q,b1)
+        if beta_in is None:
+            pvar+=(beta,)
+        if scaled:
+            pvar+=(xi,)
+        guard=xi if scaled else S.Integer(1)
+        constraints=[PP[2]]
+    else:
+        B=S.solve(PP[2],b0)[0]
+        print("b0 guard denominator",S.factor(S.denom(S.factor(B))),flush=True)
+        PP=[S.factor(f.subs(b0,B)) for f in PP]
+        QQ=[S.factor(f.subs(b0,B)) for f in QQ]
+        pvar=(p,q,b1)+((beta,) if beta_in is None else ())+((xi,) if scaled else ())
+        guard=dag*xi if scaled else dag
+        constraints=[]
+    T=S.solve(QQ[4],eta)[0]
+    QQ=[S.factor(f.subs(eta,T)) for f in QQ]
+    kr=PP[0]
+    kx=S.factor(kr*k.diff(x)-QQ[1])
+    constraints.extend((PP[1],QQ[2],QQ[3],kx**3-xi*kr**3 if scaled else kx-kr))
+    return pvar,guard,constraints,kr,QQ[0]
+
+
+def main():
+    p=S.Symbol("inv")
+    cmd=argparse.ArgumentParser()
+    cmd.add_argument("--branch",choices=["raw","pos","neg","zero"],required=True)
+    cmd.add_argument("--special",action="store_true")
+    cmd.add_argument("--mod",type=int)
+    args=cmd.parse_args()
+    beta={"raw":None,"pos":1,"neg":-1,"zero":0}[args.branch]
+    variables,guard,fs,kr,K=system(beta,args.special,args.branch in ("pos","neg"))
+    print("variables",variables,"guard",guard,flush=True)
+    for expr in fs:
+        print("equation factors",S.factor(expr),flush=True)
+    if guard!=1:
+        variables=(p,)+variables
+        fs=fs+[p*guard-1]
+    fs=[S.Poly(S.fraction(S.factor(f))[0],*variables).clear_denoms()[1].as_expr() for f in fs]
+    opts={"modulus":args.mod} if args.mod else {"domain":S.QQ}
+    G=S.groebner(fs,*variables,order="grevlex",method="f5b",**opts)
+    print("normal form size",len(G.polys),"dimension zero",G.is_zero_dimensional,
+          "unit ideal",len(G.polys)==1 and G.polys[0].as_expr()==1,flush=True)
+    if G.is_zero_dimensional and len(G.polys)<30:
+        print("lex projection",[g.as_expr() for g in G.fglm(order="lex").polys],flush=True)
+
+if __name__=="__main__":
+    main()
