@@ -16,7 +16,7 @@ jobs:
       matrix:
         flags:
           - "--branch scaled"
-          - "--branch reduced-general --mod 101"
+          - "--branch scaled-specials"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
