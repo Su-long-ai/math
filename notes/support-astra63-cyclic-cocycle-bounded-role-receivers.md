@@ -109,3 +109,33 @@ If the centers \(c_j\) are used, apply (3) to \(v_j-c_j\). On consecutive determ
 Finally the genuine score residues need not lie in the \(3/4\) good set by chance. For any given residue \(g\), averaging over \(h\) shows that both \(h,g+h\) are good with probability at least \(1/2\). Thus a single fixed good \(h\) works for a fixed positive fraction of the original roots. Use \(\phi(g)=\phi(g+h)-\phi(h)+D(g,h)\), with \(\phi(h)\) now fixed, and fix the good color of \(g+h\) and the genuine palette label \(D(g,h)\) at subpower cost. The retained characters have the same slopes with an extra fixed phase offset. The resulting core supplies exactly the chart from §1 with residual \(<1/100\) and is contradictory.
 
 Condition (4) includes, for example, defects that after one common real scaling have signed binary expansions with expected digit count \(o(\log n)\). Indeed a power \(2^i\) contributes at most one to the sum of the dyadic circular distances, and triangle inequality handles signed combinations. It also permits an \(o(\log n)\) set of arbitrarily bad levels or different errors at different roots. Small cardinalities alone are not proved to force (4), nor do large cumulative scalar costs rule out multi-character structure (as §4 emphasizes).
+
+
+## 6. The same genuine example can obstruct low cumulative scalar cost
+
+For the example in §4 one can also arrange that (4) is false for **every** dyadic ladder spanning the full normalized score range, even with independently chosen centers at every level. Choose \(c>2\eta\) in that construction. For the proof first replace the two grid-uniform indices by independent continuous \(x,y\) uniform in \([0,1)\). Their carry vectors can be coupled to the original grids \(g/N,h/N\) with failure probability \(O(10^r/N)=o(1)\): at position \(j\), perturbing each real input by \(1/N\) changes the fractional input by \(O(10^j/N)\) except within that distance of a wrap, and a carry can then change only within that distance of its threshold. Each bad interval has the corresponding Haar size. Thus characteristic functions of \(D\) change by \(o(1)\) uniformly at every test frequency.
+
+Write \(B_j\) for the carry of the two fractional tails at digit position \(j\). The sum of their independent decimal digits at that position forces \(B_j=0\) if at most eight, forces \(B_j=1\) if at least ten, and gives \(B_j=B_{j+1}\) if it is nine. The forced/not-forced flags are independent across positions, the forced values are fair and independent conditional on the flags. If both positions \(j-1,j\) are forced, the fairness bit \(B_j\) occurs in no other \(B_i\). Take either parity of \(j=1,\ldots,r\) to make the flag pairs disjoint. Conditioning on all flags, averaging the independent isolated fair bits, then averaging flags gives
+\[
+ \left|\mathbb E e(tD/W)\right|
+   \le \prod_{j\text{ in the chosen parity}}\bigl(1-\xi+
+                                \xi|\cos(\pi tA_j/W)|\bigr)+o(1),
+ \qquad \xi=(9/10)^2 .
+\]
+Consequently if the characteristic function has modulus at least \(1/2\), then
+\(\sum_{j=1}^r\|tA_j/W\|^2=O(1)\), applying both parities. For
+\(1/4\le t\le n^\eta\) this has probability at most \((C_2/\sqrt r)^r\) for the independent random \(A_j\)'s, by the same integer-to-continuous coupling and mesh as in §4 and the Euclidean \(r\)-ball volume. The union bound is \(n^{\eta-c/2+o(1)}=o(1)\). Thus the coefficients can be chosen so that throughout this band
+\[
+       \left|\mathbb E e(tD/W)\right|<1/2,\qquad
+                \inf_{b\in\mathbb R/\mathbb Z}\mathbb E\|tD/W-b\|\gg1 .
+\]
+The second inequality follows from \(1-\cos(2\pi u)\le 2\pi\|u\|\). Each dyadic chain ending at \(Q_J>\sup|\phi|\) and starting at a small constant spans this frequency band: indeed \(\mathbb E\phi\asymp rW\), because each displayed fractional character has order \(\gg N/10^r\). There are \(\gg_\eta\log n\) ladder levels with \(W/Q_j\) in the band. Therefore the cumulative centered mean cost is \(\gg_\eta\log n\), though the example itself has \(o(\log n)\) bounded character roles. This is an exact existence argument, not a failure of the cubic occupancy receiver.
+
+## 7. Compressing a furnished long list of roles under sparse signed weight representations
+
+Suppose in another model a list of genuine characters, perhaps much longer than \(\log n\), is already available:
+\(\phi(g)=\sum_{i=1}^R w_i\{\chi_i(g)\}\). Let the genuine subset-sum alphabet of the \(w_i\)'s have cardinal \(K\). Suppose \(w_i=\sum_{j=1}^r v_j C_{ji}\), with integer \(C_{ji}\), \(r\le\log_2 K\), and every column of \(C\) of \(\ell^1\)-norm at most \(B\). Then (1) holds exactly, with \(r\) true characters and at most \(K(2B+3)^r\) winding colors. In particular a uniform \(B=O(1)\) suffices for \(K=n^{o(1)}\).
+
+Here is the elementary floating argument. At a given \(g\) start with the fractional vector \(t_i=\{\chi_i(g)\}\). Preserve any row whose remaining floating coefficients have sum of absolute values \(>B\). There are strictly fewer such rows than floating variables by the column bound. Move in a nonzero real null direction of these rows, staying in the cube until a variable is integral, and iterate. Once a row ceases to be protected, its remaining possible change is at most \(B\), so the final zero-one vector \(\varepsilon\) satisfies \(\|Ct-C\varepsilon\|_\infty\le B\). The aggregate \((Ct)_j\bmod1\) is a genuine character. Since \(C\varepsilon\) is integral, the integer winding differs from \((C\varepsilon)_j\) by at most \(B+1\). The physical reading of \(C\varepsilon\) has only the original \(K\) genuine subset-sum choices. This gives the stated winding budget and no numerical approximation.
+
+Taking the \(v_j\)'s to be any maximal dissociated sublist always gives signed representations with entries in \(\{-1,0,1\}\) and \(r\le\log_2 K\). Without column sparsity, preserving all rows until only \(r\) fractional variables remain and then rounding gives the weaker \(K(2r+3)^r\). It is still subpower when \(\log(2K)\log\log(3K)=o(\log n)\). This section assumes the long character list and its weight subset-sum alphabet; it does not manufacture characters from an arbitrary small cocycle palette.
