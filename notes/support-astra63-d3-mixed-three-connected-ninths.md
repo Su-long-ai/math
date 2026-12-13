@@ -397,7 +397,7 @@ The constant coordinate at \(k\) is
 another head. Fix it in an extra palette and if necessary
 subtract \((F_k/m_k)Z\) to obtain the quadratic read in §1.
 If both \(B,E\) are zero and \(C\) is diagonal, use the
-[separable cubic receiver, §5](https://github.com/Su-long-ai/math/blob/8783403b93e6ea44b4465759f616ea31ae50745e/notes/support-astra63-separable-cubic-mixed-pencil.md#5-full-nonredundant-levelwise-separable-cubic-receiver).
+[separable cubic receiver, §5](https://github.com/Su-long-ai/math/blob/dcbd0295cba6caa834b753f93762413ee309dacd/notes/support-astra63-separable-cubic-mixed-pencil.md#5-full-nonredundant-levelwise-separable-cubic-receiver).
 
 If both \(B,E\) vanish but the graph of \(C\)'s mixed terms is
 nonempty and not the full triangle, a raw coefficient is
