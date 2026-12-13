@@ -147,9 +147,85 @@ actual raw differences to be divisible by \(q\). This statement
 does not follow for an arbitrary cubic or for a nonzero auxiliary
 colour.
 
+
+## 4. At the true centre \(d=0\), the zero fresh colour goes deeper
+
+The loss \(Ln^4/(pq)\) is not needed at \(d=0\). In fact for typical
+pairs the same exact \(q\)-zero inventory satisfies
+\[
+ \sum_{\substack{s\ne0\bmod pq\\q\mid s}}S_s(0)
+ \ \ge\ \frac{T_8(B)-Ln^4q^2}{16p^2q^3}
+             -L\left(\frac{n^2}{q}+\frac{n^4}{p q^2}\right).       \tag{4}
+\]
+Let \(U_q(t)=q^{-1}\sum_{k\bmod q}|F_B(t+k/q)|^2\), and let
+\(V_q(t)=U_q(t)-|B|\). These are real waves. The \(p\)-colour
+coefficients of \(V_q\), sampled over \(t+j/p\), are the literal
+\(q\)-divisible chord waves after removing the true diagonal;
+their zero \(p\)-colour vanishes by injectivity. Applying Parseval
+then Cauchy in the \(p\)-colour index, and retaining the diagonal
+in the resulting nonnegative square, gives
+\[
+       \sum_s\int|b_s|^4\ \ge\ p^{-2}\int|V_q|^4.
+\]
+If any \(q\)-tooth has \(|F_B(t+k/q)|^2\ge 2nq\), then
+\(U_q\ge2n\ge2|B|\), hence \(|V_q|^4\ge U_q^4/16\).
+In particular it is at least \(1/(16q^4)\) times the sum
+of the eighth powers on **all** those high teeth. Integrating over
+the original circle returns \(q\) times the high part of \(T_8(B)\).
+The discarded low part is at most \(Ln^4q^2\) by the fourth
+moment. Exact properness costs only the last term of (4), by §3.
+Since \(T_8(B)\ge T/L\), this proves a positive lower
+\(T/(L p^2q^3)\) at \(q\le n^{\delta-\epsilon}\), including
+\(q=n^{1-\epsilon}\) in the near-sixth case after allowing fixed
+power slack. Here \(\delta\le1+o(1)\) follows from the elementary
+fourth-moment bound. The improvement uses identical real angles
+and does not assert a signed analogue away from \(d=0\).
+
+## 5. True raw divisibility for every cubic, by auxiliary preimage thinning
+
+For arbitrary \(f\) at a good prime \(q\), one may pass to a genuinely
+retained \(C=C_{p,q}\subset B_p\), without weakening \(H_{B_p}(d)\)
+by more than a constant and an error \(o(T/L)\) at any winning
+shift. For each score residue modulo \(q\), independently choose
+one of its at most three raw residue preimages, each with
+probability \(1/3\), or leave it empty with the remaining
+probability. Retain all true roots in the chosen raw residue
+over that score residue. In the resulting alphabet, score
+\(q\)-divisibility implies raw \(q\)-divisibility identically,
+and the old \(p\)-decoder still works in the fixed \(B_p\).
+
+Here is the true-word justification for preserving the angular
+stock, not a monotonicity assertion. In the eighth integral of
+the centered error \(F_C-F_B/3\), an actual octet with a
+\(q\)-score residue appearing only once has expected coefficient
+zero. If there is no such singleton and also no pair of distinct
+actual roots with congruent scores modulo \(q\), each literal
+root occurs at least twice; only \(O(n^4)\) such octets exist.
+The remaining octets have a pair of distinct true scores
+congruent modulo \(q\). For a conditional typical \(q\), there
+are at most \(L T_8(B)/q\) of these by the polynomial-height
+divisor average on each already-true octet. The expected
+integrated eighth power of the centered error is thus at most
+\(L(n^4+T_8(B)/q)\). Choose one genuine retained alphabet with
+this bound. It is power-small relative to \(T\) at polynomial
+\(Q\) and fixed excess, so the telescoping Hölder estimate
+preserves the winning shift uniformly for this choice. No
+auxiliary chart is chosen in response to the real shift.
+
+Consequently (3) gives genuinely raw-\(q\)-divisible signed
+chord stock in its stated range for **every** cubic, and (4)
+gives it at \(d=0\) up to \(q\le n^{\delta-\epsilon}\).
+The same reasoning works with a fixed number of auxiliary
+prime factors: the product modulus has at most \(3^r\) raw
+preimages per score residue, and the conditional polynomial-scale
+divisor argument is unchanged. The retained alphabet is
+auxiliary-dependent even though the native \(p\)-decoder is not.
+
 **Boundary.** The zero-colour subtraction \(Ln^4/D\) in (1)
-is a real cost, so the near-\(n^2\) unrestricted CRT saturation
-does not imply the same scale with a prescribed zero fresh colour.
-None of (1)–(3) supplies a low-degree mixed relation in the
+is a real cost for arbitrary signed shifts. Section 4 removes it
+only at the true centre using a fourth power of a real wave.
+The near-\(n^2\) unrestricted CRT saturation does not imply the
+same fixed fresh colour away from that centre. None of the
+estimates supplies a low-degree mixed relation in the
 [balanced native score atlas](../checkpoints/original-native-balanced-score-atlas.md),
 nor proves an integer energy upper or the original scalar bound.
