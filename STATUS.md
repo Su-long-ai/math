@@ -1,5 +1,17 @@
 # STATUS
 
+## Proved native balanced arithmetic-table extraction (global scalar OPEN)
+
+[One chart, two actual rectangles](checkpoints/original-native-balanced-score-atlas.md):
+a prior common pair of scales in a proper prime score chart decodes
+both pairs of field corners. Equally weighted coverage followed by
+pointwise clipping and a primitive-ratio second moment transfers
+\(H(\tau)\ge T/n^{o(1)}\), \(T\ge n^{5+\delta}\), to
+\(T/(p^3 n^{o(1)})\) signed average over *disjoint* genuine
+equal nonzero mixed-lag pairs, \(p\asymp n\) typical. No claim of
+full original capture at those scales or of a cubic table upper.
+The artificial Sidon countermodel is not made of cubic scores.
+
 ## Non-averaged signed supply for prescribed physical partitions (OPEN)
 
 [Proved partition lower](checkpoints/original-reusable-raw-cubic-fibres.md)

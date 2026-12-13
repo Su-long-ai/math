@@ -1,3 +1,20 @@
+## Scalar cut / one proper balanced score atlas at the native prime (OPEN)
+
+[Balanced atlas](checkpoints/original-native-balanced-score-atlas.md):
+for every fixed excess \(T\ge n^{5+\delta}\), any winning real
+shift, and almost every \(p\asymp n\), obtain signed \(T/(Lp^3)\)
+in two disjoint rectangles of **one** proper \(h\times h\) chart
+\(f(x_{ij})\equiv c+\alpha i+\beta j\bmod p\),
+\(h=p^{1/2-o(1)}\), at most one actual root per cell.
+The two scales predict both missing field corners from each
+opposite pair. Actual mixed integer lifts must agree and be nonzero;
+raw alternating differences can both be required nonzero mod \(p\).
+The two additional prime costs are not erased by this decoder.
+Next test: bound average nonzero mixed-lift collisions by
+\(n^{2+o(1)}\), using true cubic arithmetic. Abstract Sidon tables
+can have \(n^3\). Branch c29cf480 Actions 49174602758, including
+a genuine full-interval fifth-scale check with \(p=509\).
+
 ## Scalar cut / reuse actual moduli in all four chords (OPEN)
 
 [Physical partition theorem](checkpoints/original-reusable-raw-cubic-fibres.md),
