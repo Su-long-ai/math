@@ -166,7 +166,7 @@ def vertical():
         assert len(E) == len(set(E.values()))
         # Find a largest simultaneous hit, not just an inclusion-maximal one.
         K, h = max((({e for e in E if all(z in a for z, a in zip(add(e, h), A))}, h)
-                    for h in product(range(-4, 5), repeat=3)), key=lambda t: len(t[0]))
+                    for h in product(range(-3*R, 3*R+1), range(-3*R, 3*R+1), range(-3, 4))), key=lambda t: len(t[0]))
         assert len(K) >= 2
         points = {project(add(e, h)) for e in K}
         assert points <= support and len(points) == len(K)
