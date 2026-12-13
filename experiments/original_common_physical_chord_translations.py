@@ -232,21 +232,49 @@ def is_prime(n):
     return n>=2 and all(n%d for d in range(2,1+int(n**0.5)))
 
 
+def nearest(a,b):
+    if b<0:
+        a,b=-a,-b
+    return (2*a+b)//(2*b)
+
+
+def taxi_lattice_point(k,p):
+    U,V=(p,0),(k,1)
+    norm=lambda x: x[0]*x[0]+x[1]*x[1]
+    while True:
+        if norm(U)>norm(V):
+            U,V=V,U
+        q=nearest(U[0]*V[0]+U[1]*V[1],norm(U))
+        if not q:
+            break
+        V=(V[0]-q*U[0],V[1]-q*U[1])
+    radius=max(map(abs,U+V))
+    X,Y=1000*radius,100*radius
+    det=U[0]*V[1]-U[1]*V[0]
+    a0=nearest(X*V[1]-Y*V[0],det)
+    b0=nearest(U[0]*Y-U[1]*X,det)
+    for i,j in product(range(-3,4),repeat=2):
+        A=(a0+i)*U[0]+(b0+j)*V[0]
+        B=(a0+i)*U[1]+(b0+j)*V[1]
+        w=13*A*A-19*B*B
+        if B>0 and 9*B<A<11*B and B%p and w%p**2:
+            assert (A-k*B)%p==0 and w%p==0
+            return A,B
+    raise AssertionError("local lattice fixture")
+
+
 def pure_growing_face_family():
     checked = []
     for p in range(103,860):
         if not is_prime(p) or p in (13,19):
             continue
-        roots = [a for a in range(p) if (13*a*a-19)%p==0]
+        roots = [k for k in range(p) if (13*k*k-19)%p==0 and (38-286*k)%p]
         if not roots:
             continue
-        k = roots[0]+p
-        if (13*k*k-19)%p**2==0:
-            k += p
-        w = 13*k*k-19
-        t = 38-286*k
-        assert p<=k<3*p and w%p==0 and w%p**2
-        y, v = 11*w+k*t, w+t
+        a,b=taxi_lattice_point(roots[0],p)
+        w=13*a*a-19*b*b
+        t=38*b-286*a
+        y,v=11*w+a*t,w+b*t
         assert 13*y*y-19*v*v==1554*w*w
         pair1=(13*w-y,19*w-v)
         pair2=(19*w+v,13*w+y)
@@ -254,38 +282,32 @@ def pure_growing_face_family():
         g1,g2=pair1[0]-pair1[1],pair2[0]-pair2[1]
         T0,T1=sum(pair1),sum(pair2)
         AA=g2*T1-g1*T0
-        if not (g1%p and AA%p and (T0-T1)%p):
-            continue
+        assert g1%p and AA%p and (T0-T1)%p and g1>3*w
         assert (g2-g1)%p==0 and (g2-g1)%p**2
+        W=(g2-g1)//p
+        C=2*W
+        l=T0*C*C
+        A0=T0*C
         for depth in (4,5,6):
-            b=depth-2
-            d0=(g2-g1)//p
-            R=(-AA*pow(d0,-1,p**(2*b)))%p**(2*b)+p**(2*b)
-            if R%2:
-                R+=p**(2*b)
-            r=2*g1*R
-            l=2*g1
-            d=AA+d0*R
-            assert d%(2*p**(2*b))==0 and d>0 and r%p and l%p
-            u=d//p**b
-            if u==l*g1:
-                R+=2*p**(2*b)
-                r=2*g1*R
-                d=AA+d0*R
-                u=d//p**b
+            lam=p**(depth-2)
+            d=-lam**2*C*C
+            u=lam*C*(A0+lam*C)
             s=u+d
-            v=(1+p**b)*(l*T0+s)
+            v=A0*A0
+            r=(2*g1*d-AA*l)//W
+            assert s==lam*C*A0 and s*(l*T0+s)==u*v
+            assert r*W==2*g1*d-AA*l and r%p and l%p
             mids=(v+u,l*T0+2*s,v-u)
             assert (l*T0)**2+mids[0]**2==mids[1]**2+mids[2]**2
-            assert all((T-l*T0)%p**b==0 and (T-l*g1)%2==0 for T in mids)
+            assert all((T-l*T0)%lam==0 and (T-l*g1)%2==0 for T in mids)
             pairs=[(r+p*l*pair2[0],r+p*l*pair2[1])]
             pairs += [(r+p*((T+l*g1)//2),r+p*((T-l*g1)//2)) for T in mids]
             flat=set(sum((list(pair) for pair in pairs),[]))
-            assert len(flat)==8 and min(flat)>0
-            hs=[x**3-y**3 for x,y in pairs]
+            assert len(flat)==8 and max(flat)<0
+            hs=[-x**3+y**3 for x,y in pairs]
             assert hs[0]+hs[1]==hs[2]+hs[3] and len({h%p**depth for h in hs})==1
-            ts=[(x-r)//p for x,y in pairs]
-            us=[(y-r)//p for x,y in pairs]
+            ts=[-(x-r)//p for x,y in pairs]
+            us=[-(y-r)//p for x,y in pairs]
             assert len({(t-u)%p for t,u in zip(ts,us)})==1 and (ts[0]-us[0])%p
             assert (ts[2]-ts[0])%p and (ts[3]-ts[0])%p
             assert (ts[0]+ts[1]-ts[2]-ts[3])%p and (us[0]+us[1]-us[2]-us[3])%p
