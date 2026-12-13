@@ -62,8 +62,16 @@ eliminating the third \(w\). Its projective center is the raw
 projection is finite and the curve's degree is the degree of
 the image times the generic map degree. Use the gauge in which
 \(w^3\) was removed; the score is monic of degree three in \(w\)
-and the cut has \(w\)-degree at most two. The map degree is
-at most two, hence is one since it divides nine. The affine
+and the cut has \(w\)-degree at most two. Remove the at most
+one anchor per level with \(\alpha x+U_i=0\), at cost \(Ln\).
+The coefficient of \(w\) is then nonzero of degree at most two
+in the two image coordinates (it contains their product).
+Initially projection degree is at most three by the monic
+score, hence the image has degree at least three. This cutoff
+prevents the nonzero \(w\)-coefficient from vanishing identically
+on the image; the generic fibre therefore really satisfies a
+nonzero polynomial of degree at most two over its function field.
+The map degree is then one since it divides nine. The affine
 plane image is geometrically integral degree nine. In any
 fibre there are at most three true raw lifts by the score.
 
