@@ -167,6 +167,104 @@ phase after another nonlinear adaptive test. In particular
 these estimates alone do not replace the fine \(Q\)-only
 Fejér accounting or bound the original isolated real winner.
 
+
+## 3. Common deeper directions and true cross-sideband cubes
+
+One can use the same \(d\)'s in genuine higher-order transfers. Write
+\(\Delta\) for the chosen old bank of size at least \(m/L\), and
+\(B_d\) as in (1). After freezing \(R,Q\), choose an independent
+typical prime \(q'\) at a dyad \(m/n^{o(1)}\), small enough that
+\(D'=Dq'\le \min_{d\in\Delta}|B_d|/4\). The conditional divisor
+average on pairs in the same \(D\)-class of \(Y\), with fibre cap
+\(Lm\), gives
+\[
+ |Y\bmod D'|\ge D'/L,\qquad
+                  |(Y-Y)\cap D'\mathbb Z|\le L.             \tag{4}
+\]
+This is the same fixed-native argument as in §1; \(Y,D\) are
+frozen before the extra prime. For each \(d\), use Cauchy on
+\(B_d\bmod D'\) and subtract the exact identical-score diagonal:
+\[
+ \sum_{h\in D'\mathbb Z\setminus\{0\}} r_{B_d-B_d}(h)
+                   \ge |B_d|^2/D'-|B_d|\ge n^2/L .
+\]
+Sum over \(d\in\Delta\); by (4) one common **nonzero** \(h\) has
+at least \(n^2/L\) genuine rectangle bases for each of at least
+\(m/L\) of the old \(d\)'s:
+\[
+                          y,\quad y+d,\quad y+h,\quad y+d+h\ \in Y .
+\]
+In particular \(h\) itself satisfies (1), and in this argument
+the two \(d\)-parallel copies are the same actual translation of
+the same original binary-score set. With any fixed number of
+successive independent \(q'\)'s, repeat on the corresponding
+cube-base sets in place of \(B_d\). The dyad is diminished by a
+subpower before the next prime to dominate the actual new base
+cardinality. A future prime can avoid the prime divisors of the
+bounded signed combinations of all earlier nonzero directions,
+apart from the identically zero combination; this ensures that
+the new \(h\) creates no repeated cube vertex.
+
+There is a simultaneous variant with **all** common deeper
+directions divisible by a single \(D'=Dq'\). Fix \(0<\zeta<1\),
+preselect \(q'_0=m^{1-\zeta+o(1)}\), and take typical
+\(q'\asymp q'_0\) after choosing \(D\). Use
+\(K'=(Y-Y)\cap D'\mathbb Z\), which now has size \(m^{\zeta+o(1)}\).
+The upper follows from the conditional projection in (4) with
+\(L m^\zeta\) in place of \(L\) for the kernel; the lower follows
+from \(\sum_{h\in K'}r_{Y-Y}(h)\ge |Y|^2/D'\) and
+\(r_{Y-Y}(h)\le |Y|\). For arbitrary \(A_0\subset Y\), the same
+Cauchy inequality without deleting the diagonal gives
+\[
+   {\mathbb E}_{h\in K'}|A_0\cap(A_0-h)|
+                         \ge |A_0|^2/(L n^2).                \tag{5}
+\]
+For each \(d\), start from \(A_0=B_d\), iteratively intersect with
+its shift by each independent uniform \(h_i\in K'\), and use Jensen
+in (5). For any fixed \(k\), the expectation of the final common
+base size is at least \(n^2/L\). Removing tuples with a nontrivial
+signed relation \(\sum_i\epsilon_i h_i=0\),
+\(\epsilon_i\in\{-1,0,1\}\), costs at most
+\(O_k(|Y|/|K'|)\): conditioning on the other choices fixes at
+most one value of a coordinate with nonzero coefficient. This is
+power-small. Sum over \(d\in\Delta\). A single \(k\)-tuple of
+common deep directions thus retains at least \(m/L\) old \(d\)'s,
+each with \(n^2/L\) bases, on the literal \((k+1)\)-cube
+\[
+                 y+\epsilon d+\sum_{i=1}^k\omega_i h_i\in Y
+            \qquad(\epsilon\in\{0,1\},\ \omega\in\{0,1\}^k).
+\]
+The optional finitely many \(d\)'s producing a repeated vertex
+can be discarded directly.
+
+In fact all these score cubes may be chosen to have their
+vertices separated by \(M^3/n^\gamma\) for every prescribed fixed
+\(\gamma>0\). To see this preselect the further symmetric short
+host of width \(O(M^2 R_0 Q_0 q'_0)\) before any prime selection.
+It has cardinality \(RQq'/L\) to \(L RQq'\), with low-fold
+bounds, by the same real-window argument as in §2. At the
+\(R\)-projection its fibres have size at most \(LQ_0q'_0\).
+Conditioning successively on typical \(Q\) and \(q'\) bounds
+the next fibres first by \(Lq'_0\) and then by \(L\), by the
+same collision average and translate argument. Consequently
+every real interval of width \(M^3/n^\gamma\) contains at most
+\(L(1+m^\zeta n^{-\gamma})\) members of \(K'\);
+the analogous bound for the old \(\Delta\) is
+\(L(1+m n^{-\gamma})\). For each signed combination involving
+an \(h_i\), conditioning on its other terms bounds the proportion
+of forbidden choices by a fixed power saving. The combinations
+involving \(d\) alone cost a fixed-power fraction of \(\Delta\).
+The preceding expectation and pigeonhole can be performed after
+these deletions.
+
+The deeper relations are exact and on the same old bank. They
+kill the two rational phases from \(R,Q\) on every cube edge,
+and additionally the new \(q'\)-phase on every deep edge.
+The residual **real** phases on the cubes are not asserted to
+be aligned. The argument does not convert additive score cubes
+into cubes in the original raw roots, and cannot use the PTE
+cube identity on their roots.
+
 The [finite regression](../experiments/original-binary-popular-sidebands.py)
 checks the exact nonzero Cauchy account, same-cell populations,
 and both physical power-mean lower bounds on literal cubic examples.

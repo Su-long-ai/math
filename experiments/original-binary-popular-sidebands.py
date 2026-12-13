@@ -57,7 +57,48 @@ def check(roots, f, r, q, width):
                max_short_cell=max(top_counts.values())))
 
 
+
+def common_deep_rectangle():
+    roots = list(range(2, 44))
+    scores = [x**3 for x in roots]
+    y = {a+b for a,b in product(scores, repeat=2)}
+    native, second, deep = 2, 3, 5
+    old = native * second
+    modulus = old * deep
+    ds = []
+    for a,b in product(scores, repeat=2):
+        d = b-a
+        if d <= 0 or d%old or d in ds:
+            continue
+        bd = {t for t in y if t+d in y}
+        if len(bd) > modulus:
+            ds.append(d)
+        if len(ds) == 14:
+            break
+    assert len(ds) == 14
+    common = defaultdict(Counter)
+    for d in ds:
+        bd = {t for t in y if t+d in y}
+        cells = defaultdict(list)
+        for t in bd:
+            cells[t % modulus].append(t)
+        nh = Counter(a-b for cell in cells.values()
+                     for a,b in product(cell, repeat=2) if a != b)
+        assert sum(nh.values()) == sum(len(cell)**2 for cell in cells.values())-len(bd)
+        assert modulus * (sum(nh.values()) + len(bd)) >= len(bd)**2
+        assert nh
+        for h,v in nh.items():
+            common[h][d] += v
+    h, bank = max(common.items(), key=lambda item: len(item[1]))
+    assert h and not h % modulus and len(bank)>=2
+    for d,number in bank.items():
+        assert number == sum(t+h in y and t+d in y and t+h+d in y for t in y)
+    print(dict(common_deep_direction=h, exact_old_shifts=len(bank),
+               same_true_rectangle_bases=sum(bank.values())))
+
+
 if __name__ == "__main__":
+    common_deep_rectangle()
     check(range(2, 22), lambda x: x**3, 5, 7, 80)
     check([x for x in range(3, 40) if x%6 not in (0, 1)],
           lambda x: 3*x**3-2*x*x+5*x-7, 5, 11, 15000)
