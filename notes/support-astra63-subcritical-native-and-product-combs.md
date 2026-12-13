@@ -491,3 +491,60 @@ Merely counting normalized \(B_v\) values gives \(\asymp_\mathcal L q\),
 exactly the available \(p^2\)-kernel size, and is not a contradiction.
 A proof that (27) forces an additional raw relation, a narrower
 actual physical support, or a power larger fixed fold remains open.
+
+### One separable chart retains a strong signed wave on many of the same labels
+
+This strengthening is useful when applying later separated analytic
+operators to (27). It avoids inferring sign from the rectangle count.
+Fix the original high labels \(\Omega\) in (24), with their actual
+\(\eta_b\) and one common \(\vartheta\). All estimates (25)--(26)
+hold for any fixed deletion of chord entries, with weights simply
+set to zero on deleted records. If the residual chords have
+\(\sum_{b\in\Omega}|V_b^{\rm rem}|\ge pN/\mathcal L\), Hölder gives
+the same box-average lower bound as in (25), so they contain a true
+chart (27) with at least \(N/\mathcal L\) records. Delete that chart
+and repeat until the residual summed signal is below one half of
+the initial lower bound. There are only a subpower number of
+steps because the initial stock has at most \(\mathcal L N\)
+true chords and all fixed-power thresholds in the box proof are
+subpower. By the triangle inequality, some one chart removed
+has \(\sum_{b\in\Omega}|V_b^{\rm chart}|\gg pN/\mathcal L\).
+Each test is \(O(\mathcal L N)\), so this chart is individually
+large at \(\gg p/\mathcal L\) original labels.
+
+On the chosen chart write the fixed entry coefficient as
+\(M_{uv}\), zero on inactive cells and including any multiplicity,
+with \(|M_{uv}|\le\mathcal L\). The factor \(e(\vartheta\delta)\)
+can be kept in the two phase vectors using (27). Thus, on these
+genuine labels, the chart signal is
+\[
+        \sum_{u,v}M_{uv}e((\vartheta+\eta_b)A_u)
+                          e((\vartheta+\eta_b)B_v).
+\]
+Keep only singular values of the \(p\)-by-\(q\) matrix \(M\)
+above \(\sqrt{pq}/\mathcal L\), choosing the threshold below
+the fixed retained signal bound after the two phase vectors are
+normalized. The removed operator has norm at most that threshold,
+and \(\|M\|_{\rm HS}\le\mathcal L\sqrt{pq}\) shows a subpower
+number of retained singular pairs. By the triangle inequality,
+some one singular pair has both correlations \(\gg1/\mathcal L\)
+with the unit phase vectors on \(\gg p/\mathcal L\) original
+labels. If \(x\) is its unit \(p\)-vector, deleting the entries
+with \(|x_u|>R/\sqrt p\) loses at most
+\(p^{-1/2}\sum_{|x_u|>R/\sqrt p}|x_u|\le1/R\) in such a correlation.
+Take \(R\) a sufficiently large subpower and likewise for the
+\(q\)-vector. Rescaling the resulting deterministic one-axis vectors
+gives \(|a_u|,|b_v|\le1\) and **simultaneously**
+\[
+ \left|\sum_u a_u e((\vartheta+\eta_b)A_u)\right|\gg p/\mathcal L,
+ \qquad
+ \left|\sum_v b_v e((\vartheta+\eta_b)B_v)\right|\gg q/\mathcal L              \tag{28}
+\]
+on those labels. This does not replace the actual joint edge mask by
+a product in any original count; (28) is a separate consequence
+of a genuinely large original chart wave. Since all \(A_u\) have
+the same residue modulo \(q\), the extra \(q\)-phase on the first
+wave is a common scalar. Since \(B_v\in p^2\mathbb Z\), both
+arbitrary upper \(p\)-digits disappear in the second wave. The
+remaining arbitrary \(q\)-digit of that second wave still cannot
+be discarded.
