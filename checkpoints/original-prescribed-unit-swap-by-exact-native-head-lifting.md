@@ -65,3 +65,50 @@ A branch with numerical \(a/p^4\) in a separately known high \(H\)-bank is **not
 ## Exact finite regression
 
 The companion [finite test](../experiments/original_prescribed_unit_swap.py) is run only by the repository's [GitHub Actions workflow](../.github/workflows/original-prescribed-unit-swap.yml). It enumerates actual full-score owners, retains native depth-two head marks, checks projected reading injectivity, queries the filter on good and bad words, and directly compares it with separable Fourier reconstruction at every chosen low-digit class. These are arithmetic and phase checks, not asymptotic evidence for closure.
+
+## 4. Balanced native book: any exact numerator, with one subpower tag
+
+This implication needs **no near-sixth low-fold assumption**. Let \(M\le n^C\) for fixed \(C\), \(T=T_8(A)\ge n^{5+\delta}\) for fixed \(\delta>0\), and \(H(d)\ge T/L_0\) for \(L_0=n^{o(1)}\). At almost every balanced \(p\asymp n\), use the original true integer total \(z\) and old head-score mark \(t\bmod p\). Fix **any prescribed exact swap angle** \(a/D\). Some subpower prime \(q\ne p\), one \(\lambda\bmod q\), and one fixed pair \(c\bmod p,c'\bmod q\) give
+\[
+ \left|\sum_{P\sim_p Q} w(P)u_0(Q)\,
+   e_D(aD_{\mathrm{swap}}(P,Q))e_p(cy(Q))
+   e_q(c'(y(Q)+\lambda y'(Q)))\right|
+                \ge {H(d)\over Lp\sqrt n}.                        \tag{4}
+\]
+The target weight \(u_0\) is the original physical-phase weight; only the two displayed global characters are added. The source multiplier has squared mean at most one over literal **head** roots, not necessarily modulus at most one per owner. The latter restriction gives the weaker \(H(d)/(Lpn)\). All \(a/D\) are allowed after choosing the good primes and tags. In the critical near-sixth low-fold setting with \(p\asymp n^{2/3}\) and the genuine older mark \(t\bmod p^2\), the same argument gives \(H(d)/(Lnp)\) and \(H(d)/(Ln^2)\), respectively. Here the full \(a/p^4\) may be chosen in the independently supplied true high bank.
+
+**Relative trimming, not a raw-root-count error.** For each \(x\), the sum of its nonself same-residue neighbours over the prime dyad is \(O_C(n)\), by counting prime divisors of each \(x-y\ne0\). Thus the proportion of primes where \(x\) lies in a residue class of load above \(B=n^{o(1)}\) is \(O_C(\log n/B)\). Write \(A_{{\rm bad},p}\) for the union of these classes. Expanding the genuine exact octet count and applying this estimate to even one endpoint of each word,
+\[
+     \mathbb E_p T_8(A_{{\rm bad},p}) \le O_C(\log n/B)\,T.
+\]
+Take \(B\) sufficiently large and subpower relative to \(L_0\). Markov with telescoping/Hölder,
+\[
+ |H_A(d)-H_{A\setminus A_{{\rm bad},p}}(d)|
+              \le 8 T^{7/8} T_8(A_{{\rm bad},p})^{1/8},
+\]
+retains \(H(d)/2\), uniformly even if the genuine displacement was chosen after \(p\). The raw residue square \(\sum_r m_r^2\le Ln\) follows by the same divider sum. The graph \(g(r)+g(s)=t\) has maximum degree three on each shore, so \(2m_r m_s\le m_r^2+m_s^2\) gives a uniform cap \(B_0=Ln\) on literal heads of old mark \(t\).
+
+On a typical \(p\) the actual unweighted matched square is \(W_p\le LT/p\): equal integer heads cost \(T_4^2\le Ln^4\); each nonzero integer head difference can mark only \(O_C(1)\) primes in the dyad. This is prior to choosing any auxiliary hash. The post-trim actual positive native square on original complex phase weights is at least \(H(d)/(2p)\) by Cauchy on the \(p\) mark classes in each true integer score cell.
+
+**Literal head tags, paid on actual words.** At fixed \(t\) and \(y\bmod p\) the target bucket has at most \(3B^2\) literal heads. Choose \(q\) from a dyad of subpower size \(Q_0\) much larger than \(B^2\log M\) times the subpower ratio bound \(W_p/(H(d)/p)\); choose \(\lambda\bmod q\) uniformly. For two different literal heads in the bucket only \(O(\log M/\log Q_0)\) primes divide both true root-coordinate differences. Otherwise their tags \(y+\lambda y'\bmod q\) agree for at most one \(\lambda\). Hence each literal head has alias probability \(O(B^2\log M/Q_0)\). Weight this probability by the actual old word incidences, totalling \(W_p\). For one global \(q,\lambda\), deleting all aliases on the target shore costs \(o(H(d)/p)\), regardless of the real signed phases. The two tags now identify literal target heads within each old \(t\).
+
+For the \(p^2\) critical variant, put \(m(t;r,s)=\#\{Q:t(Q)=t,\ y\equiv r,\ y'\equiv s\bmod p\}\). A collision uses two nonself raw \(p\)-chords with opposite normalized true scores \(\gamma=(g(y)-g(z))/p\bmod p\), or at least one literal self. The total nonself \(p\)-chord inventory is \(\le Ln^2/p\) by the raw all-grid bound; each \(\gamma\) has at most \(Ln^2/p^2\) choices by the typical score kernel and the binary divisor bound (nonself exact zero-score chords add \(O_f(1)\)). Therefore
+\[
+        \sum_{t,r,s}m(t;r,s)^2
+       \le L(n^4/p^3+n^3/p^2+n^2)\le Ln^2.
+\]
+For fixed \((t,r)\) there are at most three \(s\)'s, so the total alias-pair count for the \((t,y\bmod p)\) buckets is also at most \(Ln^2\). The same small \(q\) hash makes at most \(n^2/L'\) heads bad, with \(L'\) any needed subpower factor fixed first. Delete exact centered zero head score as in §1 and use \(B_0=Ln^2/p^2\) for the remaining heads. The bad head cost \((n^2/L')B_0 T_4\) is harmless relative to the original positive \(H(d)/p^2\). All deletions are on literal heads, not on a joint source/target phase relation.
+
+**Tag-only Fourier inversion.** Given the source head \(P\), at each tag \(\omega=(y\bmod p,(y+\lambda y')\bmod q)\) let \(Q_\omega\) be the unique retained literal target head with old mark \(t(P)\), when it exists. Set
+\[
+ I_P^{a}(\omega)=e_D(-aD_{\mathrm{swap}}(P,Q_\omega)),
+\]
+zero elsewhere. This cancels the prescribed exact phase on every retained word, and has modulus at most one even on bad words (already paid). The sum of the resulting true terms is \(\gg H(d)/p\) in the balanced book. In the \(\mathbb F_p\times\mathbb F_q\) Fourier expansion, the coefficient square sum is \(\le B_0/(pq)\), by Parseval, and each coefficient is also \(\le B_0/(pq)\). Set \(A_{c,c'}\) to the root-mean-square of the coefficients across literal source heads. Then \(\sum_{c,c'}A_{c,c'}\le\sqrt{B_0}\) by Cauchy. Picking a mode and normalizing by its \(A_{c,c'}\) proves (4); normalizing by the pointwise envelope yields the weaker bounded-coefficient version. The source/target stock can be the entire post-raw-trim old book, since any values on the unretained words are harmless. No hidden joint cutoff is used for the extracted signed test.
+
+This is a **square-root-of-head-width floor**, not a near-full swap signal. With arbitrary independent signs at literal target heads and freely aligned source rows, the same floor for any kernel follows from Khintchine; that is not genuine arithmetic supply. The restriction to two global field characters and the unchanged signed score stock are the distinctions in (4). No known nonzero-frequency upper bound used here is below this floor, and the RMS source multiplier cannot be assumed pointwise bounded. Neither near-sixth nor the unrestricted target is closed.
+
+## 5. Any fixed even depth; RMS using the original single tag
+
+In §§1–3 set \(h=2j\ge4\) fixed, \(p\asymp n^{2/(h-1)}\), and use the native head mark \(p^j\). The [raw all-grid estimate](original-critical-all-grids-and-raw-square-lifting.md) gives the true injection since \(p^j=n^{1+1/(2j-1)+o(1)}\); the typical score kernel gives \(B_0=Ln^2/p^j\). The largest geometric deletion remains \(Ln^4(n/p)\), smaller than \(H(d)/p^j\) by \(n^{1/(2j-1)-o(1)}\). The regular unit-Jacobian map lifts uniquely to \(p^j\), with the same target-only \(y\bmod p\) tag. This forces any prescribed half of the low numerator digits at these genuine even depths.
+
+With source-head RMS weights there is also the improved \(H(d)/(Lp^j\sqrt{B_0})=H(d)/(Ln p^{j/2})\) lower bound, retaining exactly the original single target character \(e_p(cy)\). Indeed within the prescribed frequency coset the coefficient square sum is \(|I_P|/p^{3j+1}\): the translated lifts in the filter are disjoint and each weighted by magnitude \(p^{-j}\). Cauchy over the \(p^{j+1}\) modes bounds the sum of the source-head RMS coefficient envelopes by \(\sqrt{B_0}/p^j\). At depth four this gives \(n^{13/3-o(1)}\). Unlike §4, this version does not force an arbitrary *complete* numerator; it leaves the upper half free.

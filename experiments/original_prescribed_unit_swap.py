@@ -107,3 +107,64 @@ counts = [exercise(p, k) for p, k in [(5, -2), (7, 5), (11, -3)]]
 assert all(sum(row[i] for row in counts) > 0 for i in range(3)), counts
 print("literal true-word counts (good, discarded, nontrivial upper digits):", counts)
 print("PASS: primitive and imprimitive prescribed digits, exact lift and signed Fourier reconstruction")
+
+
+def full_prescribed_tag_regression(p, q, depth, mark_power, k):
+    # These literal roots deliberately have raw and old-score aliases.
+    X = (-33, -22, -17, -9, -8, -3, 1, 2, 6, 7, 12, 19, 26, 34, 37)
+    D, mark = p**depth, p**mark_power
+    a, lam = D - 2, 2
+    hscore = {P: sum(score(x, k) for x in P) for P in product(X, repeat=2)}
+    cells = defaultdict(list)
+    buckets = defaultdict(list)
+    tag = lambda P: (P[0] % p, (P[0]+lam*P[1]) % q)
+    for P, s in hscore.items():
+        buckets[s % mark, *tag(P)].append(P)
+        for tail, tail_s in hscore.items():
+            cells[s + tail_s, s % mark].append((P, tail))
+    assert any(len(v) > 1 for v in buckets.values())
+    active = {k0: v[0] for k0, v in buckets.items() if len(v) == 1}
+    assert active
+    by_mark = defaultdict(dict)
+    for (t, y, z), Q in active.items():
+        by_mark[t][y, z] = Q
+    signed = defaultdict(complex)
+    native = Counter()
+    for (z, t), owners in cells.items():
+        for P, L in owners:
+            for Q, R in owners:
+                assert hscore[P] + hscore[L] == hscore[Q] + hscore[R] == z
+                assert hscore[P] % mark == hscore[Q] % mark == t
+                native[P, Q] += 1
+                signed[P, Q] += phase(3*(hscore[R]-hscore[L]), 113)
+    native_alias = sum(m for (P,Q), m in native.items()
+                       if (hscore[Q] % mark,*tag(Q)) not in active)
+    assert 0 < native_alias < sum(native.values())
+    expected = actual = 0j
+    for P, s in hscore.items():
+        t = s % mark
+        coeff = {(c,e): sum(phase(-a*swap(P,Q),D)*phase(-c*y,p)*phase(-e*z,q)
+                           for (y,z),Q in by_mark[t].items())/(p*q)
+                 for c in range(p) for e in range(q)}
+        parseval = sum(abs(v)**2 for v in coeff.values())
+        assert abs(parseval-len(by_mark[t])/(p*q)) < 1e-10
+        for (tt,y,z), Qs in buckets.items():
+            if tt != t:
+                continue
+            for Q in Qs:
+                if not native[P,Q]:
+                    continue
+                reconstructed = sum(v*phase(c*y,p)*phase(e*z,q)
+                                    for (c,e),v in coeff.items())
+                got = reconstructed*phase(a*swap(P,Q), D)
+                want = int((tt,y,z) in active)
+                assert abs(got-want) < 1e-10
+                actual += signed[P,Q]*got
+                expected += signed[P,Q]*want
+    assert abs(expected-actual) < 1e-6
+    return len(active), native_alias, sum(native.values())
+
+
+print("complete fixed numerator with unchanged signed words, old native and deep mark:",
+      full_prescribed_tag_regression(5, 7, 4, 1, -2),
+      full_prescribed_tag_regression(5, 7, 4, 2, -2))
