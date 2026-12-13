@@ -61,3 +61,36 @@ where the last step uses \(\alpha\delta=4\beta\gamma\). But (4) gives \((s/t)^2=
 Only the fixed finite \(s/t\) exceptions, singular levels, repeated raw residue and fixed scalar quadratics were removed, costing \(Ln^4\) as above and in §5 of the companion. On the remaining good open, uniform bounded bidegree of (2) gives bounded row-component degree; any good target curve can lie in only boundedly many good reduced source rows, else a product would exist. The identical bounded-degree graph, physical target multiplicity dyads and \(\sum_i m_i^2\ell_i\le E_p(A)^4\) from the companion apply. They yield \(Ln^2\sqrt W\), and any true signed sum with absolute weights \(\le1\) is bounded by this positive upper with the deletions.
 
 This does not directly permit a polynomial selected independently for every actual source, unbounded complexity, or relations passing a diagonal endpoint except the separately proved equality case. A significant true overcount captured by a small cellwise list of difference residues or polynomial curves would be excluded here, but no such capture follows from the eighth-moment excess by this argument.
+
+## 5. A nonconstant early source reading can adapt the relation
+
+Fix a bounded-degree rational function \(X\) on the first source binary curve, with a pole at **each** of its three infinities. A raw root or the raw binary difference is admissible. Their finite-value fibres are uniformly bounded; the same is true for any such fixed degree-bounded rational function. Allow
+\[
+                      \Phi_X(l,l')=\sum_{j,k}G_{jk}(X)\,l^j(l')^k                   \tag{5}
+\]
+with all degrees bounded. The functions of \(X\) may be rational before a common-denominator clearing, and may vary arbitrarily from old cell to old cell. Write \(D_X=\max_{j,k}\deg G_{jk}\). Require \(G_{00}\not\equiv0\) and
+\[
+               \sum_{j,k}[X^{D_X}]G_{jk}\ne0.                                      \tag{6}
+\]
+These hypotheses replace (1) for source-dependent data; for fixed source polynomials the same proof works with no dependence on \(X\). For instance \(l'-l=h(X)\) with a nonzero fixed bounded-degree rational \(h\) whose numerator degree is at least its denominator degree satisfies them. For constant zero use the equality companion. In the example, clear denominators: the constant coefficient is \(-{\rm num}(h)\), and the sum of leading coefficients is the nonzero leading coefficient of \(-{\rm num}(h)\). This allows a real early per-source variation, but not an arbitrary prescribed value for each actual source or a rational adaptation vanishing at infinity.
+
+Delete the source owners where \(X\) is not finite-defined or \(G_{00}(X)=0\); for each cell there are only boundedly many raw residue vectors in the first block to delete. Poles of any earlier common denominator can be omitted in the same way. Write \(m_{i,R}\) for the true first-block residue multiplicity in cell \(i\). Then
+\(\sum_{i,R}m_{i,R}^2\ll L E_p(A)^2 n^2\ll Ln^4\): match the two physical first-block pairs positionwise modulo \(p\), fix one complementary physical pair, and use the true binary divisor bound for the other at the required exact score. This does not drop the same true integer sum. Cauchy over old cells pays these deletions by \(Ln^2\sqrt W\). Field-geometric dichotomies requiring a zero or pole of \(X\) on an entire source curve are thereby paid: a constant finite value is allowed unless it is one of the finitely many failed coefficient or domain values. These \(X\)-dependent deletions may cost \(JLn^2\sqrt W\) for a list of \(J\) tests.
+
+For the proof, homogenize (5) as before. At a fixed good source the leading target term still has nonzero coefficient \(G_{00}(X)\), so every good target curve in a hypothetical product is balanced with both projections onto. **Start at the target corners**, not at arbitrary source poles where one might not control the relative coefficient orders. At a target special-special corner, its leading term forces the same relation \(u_1+J^2u_2=0\) on the source. The source first projection cannot be constant, for then \(u_2\) is constant, and the other source binary difference has only finitely many possibilities. At a source place over its first special infinity \(u_1\to0\); then \(u_2\to0\) forces the second block special as well, since its nonzero score forbids a finite affine point with \(u_2=0\). Pole orders agree. As \(X\to\infty\) there, normalize the source coefficients by \(X^{D_X}\); condition (6) gives a nonzero top source term \(A^a(A')^b\). The two-sided special-special argument again gives \((s/t)^2=1\).
+
+If there is no special-special target corner, its opposite offcorners force the two linear equations \(r_2=\alpha u_1+\beta u_2\), \(r_1=\gamma u_1+\delta u_2\) on the source with nonzero coefficients as in §3. **The source plane itself forces balanced poles.** A uniquely fastest nonspecial first-block pole would force \(r_2\) to have its pole order through \(\alpha u_1\); a fastest special first-block pole would force \(u_2\) through the equation for \(r_1\). The same argument with sides exchanged excludes a uniquely fastest second-block pole. A special-special pole is also impossible, as both sums would vanish while the differences diverged. It follows both projections are onto, with opposite offcorners, and at each the first source block is at infinity, so \(X\) has a pole. The normalized leading source limit from (6) now supplies the reciprocal plane on the target. The exact argument of §3 applies to these two planes and again leaves only \((s/t)^3=-1\) in the pure case. No coefficient interpolation at arbitrary source poles was assumed.
+
+All row and source containment equations have uniformly bounded degree after clearing the denominator of \(X\). Therefore the same physical collision/dyad argument proves \(O(Ln^2\sqrt W+Ln^4)\), or \(O(JLn^2\sqrt W+Ln^4)\) for a finite early list.
+
+## 6. Consequence for true angular reads
+
+For each cell let \(R_i(a)\) count good original records whose difference of actual readings is \(a\bmod p\). The nonadaptive fixed-curve result plus equality imply
+\(\sum_i\max_a R_i(a)\ll Ln^2\sqrt W+Ln^4\). Therefore on any original old-prime grid where \(\sum_{a\bmod p}H(d_i+a/p)\le K T\), even with an arbitrary cell-specific center \(d_i\), the average difference-angular transfer is bounded by
+\[
+ \frac{\sum_{i,a}R_i(a)H(d_i+a/p)}{TW}
+        \ll K L\big(n^2/\sqrt W+n^4/W\big).
+\]
+One can use any nonnegative grid readout of the same \(\ell^1\) norm. This is genuine anti-concentration for an unknown parameter displacement; it does not assert a transfer from, or upper bound on, an untouched central winner.
+
+The analytic upper line independently checked §3, including the pure rank-one and reciprocal sign/ratio calculation. Finite arithmetic tests are distinct from this product-curve proof.
