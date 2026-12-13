@@ -112,13 +112,52 @@ def rational_ratio(beta):
     print("q=0,b1!=0 generic gcd",S.factor(S.gcd(S.gcd(subf[0],subf[1]),subf[2])),flush=True)
 
 
+def unmixed_r8(modulus=None):
+    x,t,p,q,a,b0,c,origin=S.symbols("x t p q a b0 c origin")
+    b=-3*x+b0
+    kk=c*x/4
+    W=x+q
+    E2=-p*p*a*a/3-3*W*a*b-p*b*b
+    E3=a**3*(W*W-2*p**3/27)+p*W*a*a*b+2*p*p*a*b*b/3+W*b**3
+    PE=S.Poly(S.expand(E2+3*kk**2),x)
+    d=S.Rational(4,3)*PE.nth(2)
+    f=S.Rational(4,3)*PE.nth(1)
+    kap=PE.nth(0)
+    Q0=S.Poly(S.expand(E3+27*x**4+x**3/4+kap*x-kk*(kap+3*x*(d*x+f)/4)+2*kk**3),x)
+    assert Q0.degree()<=3
+    e,g,h=[-S.Rational(4,3)*Q0.nth(j) for j in (3,2,1)]
+    level=Q0.nth(0)
+    A=t**3-p*t-q
+    R=a*(t*t-2*p/3)+b.subs(x,A)*t-kk.subs(x,A)
+    val=S.Poly(S.expand(36*A**3+c*R*R+(d*A+f)*R+e*A*A+g*A+h),t)
+    assert val.degree()==9 and val.LC()==36
+    # Normalized parameter s=t_origin + a square; U is odd before passing down.
+    P=6*t**4
+    for exponent in (3,2,1,0):
+        cc=S.Poly((t-origin)*P*P,t).nth(exponent+5)
+        P += S.factor((val.nth(exponent+5)-cc)/12)*t**exponent
+    Q=S.Poly(S.expand(val.as_expr()-(t-origin)*P*P),t)
+    assert Q.degree()<=4
+    for k in range(5):
+        print("R8 low coefficient",k,S.factor(Q.nth(k)),flush=True)
+    print("R8 normalized kappa",S.factor(kap),"K",S.factor(level),flush=True)
+    pv=(p,q,a,b0,c,origin)
+    fs=[S.Poly(Q.nth(k),*pv).clear_denoms()[1].as_expr() for k in range(5)]
+    opts={"modulus":modulus} if modulus else {"domain":S.QQ}
+    G=S.groebner(fs,*pv,order="grevlex",method="f5b",**opts)
+    print("R8 unmixed diagnostic basis",len(G.polys),"zero dimensional",G.is_zero_dimensional,flush=True)
+
+
 def main():
     p=S.Symbol("inv")
     cmd=argparse.ArgumentParser()
-    cmd.add_argument("--branch",choices=["raw","pos","neg","zero","ratio-pos","ratio-neg"],required=True)
+    cmd.add_argument("--branch",choices=["raw","pos","neg","zero","ratio-pos","ratio-neg","unmixed-r8"],required=True)
     cmd.add_argument("--special",action="store_true")
     cmd.add_argument("--mod",type=int)
     args=cmd.parse_args()
+    if args.branch=="unmixed-r8":
+        unmixed_r8(args.mod)
+        return
     if args.branch.startswith("ratio-"):
         rational_ratio(1 if args.branch.endswith("pos") else -1)
         return
