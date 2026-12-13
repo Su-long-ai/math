@@ -100,3 +100,71 @@ Source Cauchy with weights \(m_{i(P)}\) therefore yields
           1_{\{\|\ell_P(q)(s(Q)-s(Q'))/q^m\|\le V/q^m\}}.                \tag{7}
 \]
 For the near differences \(|s(Q)-s(Q')|\le2V\), simply remove the indicator: summing all \(P\) in the row cancels \(m_{i(P)}^{-1}\), so precisely (3) pays this part. For all other terms apply (6) with the polynomial actually assigned to that \(P\), and average over \(q\) while all rows and all assignments are frozen. Once more the normalization sums to the original \(\mathcal W\); the non-near part is \(\ll q^{-c}\mathcal W\) at typical \(q\). This proves (1) in the stated extension. The residue of \(s(Q)\) itself need not concentrate, and there is no hypothesis that the source polynomials or the band centers are related across rows.
+
+
+## 5. Preset edge polynomials and exact high-coefficient aliases
+
+One can choose a different polynomial for **every matched actual edge** before the new prime. Fix
+\[
+          \Psi_{P,Q}(U)=\sum_{j<m} a_j(P,Q)U^j
+\]
+with integer, polynomial-height coefficients, but with no limit on the number of such choices on the full true book. Fix \(1\le j_*<m\) and \(V\le Q_0^{j_*-\epsilon}\) for a fixed \(\epsilon>0\). For typical new \(q\asymp Q_0\), let at most \(J\) intervals of width \(V\) per source test \(\Psi_{P,Q}(q)\bmod q^m\), with the usual arbitrary post-\(q\) choice of centers. Write the exact true coefficient alias count
+\[
+    \mathcal D_{j_*}=
+        \sum_P\frac1{m_{i(P)}}\#\{(Q,Q'):i(Q)=i(Q')=i(P),
+                                   a_{j_*}(P,Q)=a_{j_*}(P,Q')\}.
+\]
+Then the absolute hit count is at most
+\[
+              L\sqrt{ J\,\mathcal W\,(\mathcal D_{j_*}+q^{-c}\mathcal W)}.
+                                                                         \tag{8}
+\]
+In particular one may take \(a_{j_*}(P,Q)\) to be the actual binary score
+of \(Q\) in any pair of slots. At fixed \(P,Q,H\), equality of this
+coefficient gives only \(L\) choices for \(Q'\), so
+\(\mathcal D_{j_*}\le Ln^4\). The test then saves at any fixed excess for
+a sufficiently short \(J\)-list. The entire lower-digit polynomial can
+depend on the physical owners, independently for each edge.
+
+To prove (8), apply the source Cauchy of (7) with the phase numerator
+now the polynomial difference
+\(P_0(U)=\Psi_{P,Q}(U)-\Psi_{P,Q'}(U)\). If the indicated high coefficient
+differs, its scaled coefficient norm
+\(B_0=\max_j|a_j(P,Q)-a_j(P,Q')|Q_0^j\) satisfies \(B_0\ge V Q_0^\epsilon\).
+The two-case proof of (6) applies to **any** such \(P_0\):
+in its low-amplitude case \(Z=B_0/Q_0^m\le Q_0^\zeta\), the coefficient
+norm of \(P_0(Q_0s)-kQ_0^m s^m\) is \(\ge B_0\), without needing a common
+factor \(D\); choose \(\zeta<\epsilon/(2m)\) when summing over \(k\).
+In its high-amplitude case the exact same rational derivative
+polynomial has envelope \(Z/Q_0^k\). Thus nonalias pairs each cost
+a power-small fraction of the dyad in the interval test, and the
+remaining weight is no more than the displayed exact alias. No
+counting of possible polynomials, uniform over all assignments after
+the prime, is used.
+
+A complementary **shorter** assertion also permits a denominator
+depending on the full edge. Set
+\(\Psi_{P,Q}=N_{P,Q}/D_{P,Q}\) with bounded-degree integer polynomials
+of polynomial height, assigned before \(q\), and retain each tested
+edge only when its denominator evaluated at \(q\) is a unit modulo
+\(q\). Use widths \(V\le Q_0^{1-\epsilon}\). Two retained targets in
+one band must satisfy for some integer \(b\) with \(|b|\le V\)
+\[
+  q^m \mid
+  \big(N_{P,Q}D_{P,Q'}-N_{P,Q'}D_{P,Q}-bD_{P,Q}D_{P,Q'}\big)(q).
+\]
+Unless the first \(m\) coefficients of the polynomial on the right
+vanish exactly, this forces \(q\) to divide its first nonzero coefficient
+among those \(m\). Each fixed \(b\) outside that true-alias case has
+only divisor-many possible \(q\), and summing over the \(O(V+1)\)
+integers \(b\) saves a fixed power. The exact alias, when both constant
+denominators are nonzero, is that
+\(\Psi_{P,Q}(U)-\Psi_{P,Q'}(U)\equiv b\bmod U^m\) as formal rational
+series over \(\mathbf Q\), with that same bounded integer constant
+\(b\); if a constant denominator is zero, the corresponding edge
+could not have been retained. Use this exact alias count in place
+of \(\mathcal D_{j_*}\) in (8). This second proof is purely a divisor
+count and does not assert the broader polynomial width for rational
+retunes. Both versions require the physical coefficient or alias
+constraint to be available; neither manufactures it from a scalar
+eighth-moment excess.
