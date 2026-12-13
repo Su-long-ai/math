@@ -127,3 +127,21 @@ For each real \(\beta\), since \(\sum_j|\widehat\psi(j)|^4\ll\eta^3\), some **no
 In the near-six application take \(T\ge n^6/L\), \(H(d)\ge T/L\), \(T_4\le L n^2\), and typical \(q\asymp n^2/L^A\) with \(|D_q|\ll L n^2/q\), for a sufficiently large fixed \(A\). Then \(J_q(d)\ge H(d)-qT_4^2\gg H(d)\), and \(qT_4^2\ll\sqrt\eta\,H(d)\) for \(\eta\asymp q/(Ln^2)\). The lower forces a positive displaced \(J_q(d-j\beta)\) beyond the stationary term, since \(J_q\ge-qT_4^2\) pointwise. Also \(\|J_q\|_\infty\le q|D_q|T_4^2\le n^6L^{O(1)}\), so the Fourier tail can be removed at \(|j|\le L^{O_A(1)}\). This genuinely retunes the old true \(d\) with the same \(q\), rather than selecting another modular model.
 
 The elementary RMS upper \(\int|J_q|^2=q^2\sum_{0\ne v\in D_q}C_4(v)^4\), averaged by divisors over \(q\), gives \(LqT_4^2 T\) at most, exactly the same size (up to subpower) as the forced \(\eta H(d)^2\) near six. This remains a supply result. It does not by itself prove a saving or closure.
+
+## 7. Freeze one actual angular shore, or one actual source row
+
+The physical calculation in §6 can replace the outer fourth power by any one fixed nonnegative integrable real weight \(W(\theta+d)\). Put \(H^W(t)=\int |F(\theta)|^4W(\theta+t)\,d\theta\), so the centered progression sum \(J_q^W\) has the same nonzero physical frequencies \(v\in D_q\) with coefficients \(q C_4(v)\widehat W(-v)\), up to an immaterial Fourier sign convention. The stationary constant is \(q T_4\int W\). The real support in \(\xi\) and every preceding Parseval argument are unchanged: \(W\) affects the coefficients, not the actual score difference \(v\) entering the mark. In particular \(W\) may be the fourth power restricted to one **prechosen old real high-angle set**. Provided \(H^W(d)\) is sufficiently above the stationary threshold, the nonzero displaced signal retains that entire fixed angular shore.
+
+Integrating the \(\beta\)-dependent Parseval lower over the full real circle (every nonzero integer multiplication preserves Haar) also yields the actual, fixed-\(q\) consequence
+\[
+q^2\sum_{0\ne v\in D_q} C_4(v)^2|\widehat W(v)|^2
+ \gg \eta |J_q^W(d)|^2 .
+\]
+For near-six sizes, \(H^W(d)\ge n^6/L^{O(1)}\), \(\int W\le n^2L^{O(1)}\), \(|D_q|\le n^2L^{O(1)}/q\), and \(\eta\asymp q/(n^2L^{O(1)})\), these bounds force at least \(n^{2-o(1)}/q\) distinct real nonzero \(v\) with both \(C_4(v)\) and \(|\widehat W(v)|\ge n^{2-o(1)}\), on each good \(q\) separately. This is a reading of the same original angular mask. It is not a statement that both ends of the displaced high overlap are in that mask.
+
+The support principle is also pointwise on an actual source row: for any finite \(D\subset\mathbb Z\) and coefficients \(b_v\), smooth periodized \(\kappa\) of width \(\asymp\eta\) with \(\eta|D|\) sufficiently small, the function \(\sum_v b_ve(dv)\kappa(\xi-\beta v)\) has small support in \(\xi\). Taking \(\kappa\) to be the bump autocorrelation as above, one obtains a nonzero \(j\) such that
+\[
+\left|\sum_v b_v e((d-j\beta)v)\right|
+  \gg \sqrt\eta\,\left|\sum_v b_v e(dv)\right|.
+\]
+Here \(\beta\) can be prescribed *before inspecting the target* as any real function of that source. The index \(j\) can adapt to the row, and any uniform bound intended to use this must pay for that selection. For the direct binary-head Fourier matrix, the natural loss is already at the same square-root scale as this supply; the rowwise statement is not a resolution of that equality case.
