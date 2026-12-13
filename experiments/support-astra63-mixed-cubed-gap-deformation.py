@@ -238,6 +238,47 @@ def deepen_two_slots():
     return checks
 
 
+
+def leg(a,q):
+    x=pow(a%q,(q-1)//2,q)
+    return -1 if x==q-1 else x
+
+
+def natural_complete():
+    num=0
+    for q,f in product((5,7,11,13,17,19),((1,0,0,0),(1,3,-7,4),(2,-4,1,2))):
+        a,b,c,e=f
+        if 3*a%q==0:
+            continue
+        binary = Counter((score(f,x)+score(f,y))%q
+                         for x,y in product(range(q), repeat=2))
+        tail={d:sum(binary[z]*binary[(z+d)%q] for z in range(q)) for d in range(q)}
+        good=[(s,(3*a*s+2*b)%q, (a*s**3+2*b*s*s+4*c*s+8*e)%q)
+              for s in range(q) if (3*a*s+2*b)%q]
+        for gamma in range(q):
+            direct = exact_model = predicted = 0
+            for s,Bs,Ps in good:
+                for t,Bt,Pt in good:
+                    K=(Pt-Ps+gamma*(t-s)*Bs)%q
+                    packet=0
+                    for u in range(1,q):
+                        D=((Pt+Bt*u*u)*pow(4,-1,q))%q
+                        chi=leg((Bt*u*u+K)*Bs,q)
+                        packet+=chi
+                        for us in range(1,q):
+                            DP=((Ps+Bs*us*us)*pow(4,-1,q))%q
+                            exact_model+=chi*tail[(DP-D)%q]
+                    direct+=packet
+                    predicted+=q*(K==0)*leg(Bs*Bt,q)-leg(Bs*Bt,q)-leg(Bs*K,q)
+                    num+=1
+            assert direct==predicted
+            # The complete four-tail perturbation receives the source-u Gauss
+            # factor; no unsigned tail coefficient sum is used in this check.
+            assert abs(exact_model - q**3*(q-1)*direct) <= 24*q**5.5
+    return num
+
+
+
 def main():
     cases = [
         ([-7,-3,-1,0,2,6,8], (1,0,0,0)),
@@ -261,6 +302,7 @@ def main():
     print(f"anisotropic two-slot and projective checks: {two_slot_checks()}")
     print(f"deepened quadratic/cubic raw-lift checks: {deepen_two_slots()}")
     print(f"inert norm valuation and primitive bank tests: {norm_checks()}")
+    print(f"natural Legendre stationary complete model checks: {natural_complete()}")
     print("Scope: finite arithmetic; unrestricted scalar central bound is open.")
 
 
