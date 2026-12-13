@@ -254,7 +254,45 @@ def joint_sheared_gram():
                joint_positive_gram=round(alternative,8)))
 
 
+
+def nonlinear_column_derivatives():
+    """Finite carry/reflection check; Bézout's complex argument is separate."""
+    d1 = 37
+    q = 23
+    a = [(8*b+3)%d1 for b in range(q)]
+    t = [2*(b%7)-3 for b in range(q)]
+    curvature = 3
+    f = lambda x: curvature*x*x-7*x+10
+    max_per_menu = 0
+    distinct_nonzero_shifts = set()
+    for b, bp in product(range(q), repeat=2):
+        if a[b] == a[bp]:
+            continue
+        times = Counter()
+        for c in range(d1):
+            x = (c-a[b])%d1
+            y = (c-a[bp])%d1
+            j = (x-c+a[b])//d1
+            jp = (y-c+a[bp])//d1
+            tx = t[b]+f(x)
+            ty = t[bp]+f(y)
+            dx = a[bp]-a[b]+(j-jp)*d1
+            dy = tx-ty-t[b]+t[bp]
+            assert x-y == dx and dx
+            assert dy == f(x)-f(y)
+            assert dy == dx*(curvature*(x+y)-7)
+            times[j,jp,tx-ty] += 1
+            distinct_nonzero_shifts.add(dx)
+        assert times and max(times.values()) == 1
+        max_per_menu = max(max_per_menu, max(times.values()))
+    assert max_per_menu == 1
+    print(dict(curved_column_rows=q, literal_carries=2,
+               max_intersection_per_carried_derivative=max_per_menu,
+               tested_nonzero_horizontal_shifts=len(distinct_nonzero_shifts)))
+
+
 if __name__ == "__main__":
+    nonlinear_column_derivatives()
     joint_sheared_gram()
     raw_squared_psd()
     signed_bank_identity()
