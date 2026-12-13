@@ -1,0 +1,19 @@
+name: True truncated high-level spectral bank
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-truncated-level-native-angle-bank.md'
+      - 'checkpoints/original-real-native-high-bank-short-band-veto.md'
+      - 'checkpoints/original-level-physical-fourier-gap.md'
+      - 'experiments/original_truncated_level_bank.py'
+      - '.github/workflows/original-truncated-level-bank.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_truncated_level_bank.py
