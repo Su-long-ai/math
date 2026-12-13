@@ -83,3 +83,12 @@ pigeonhole the generator coordinates with mesh at most
 cannot occur on a positive fraction of these primes, even if its palette cardinality is much greater than \(\log P\).
 
 Critical small-fold arguments can give sections whose exact palettes have \(P^{o(1)}\) values. That fact alone does not give a Bohr cover of subpower cost, and regularization that yields amplitudes merely \(n^{1-o(1)}\) cannot be inserted in the fixed near-unit estimate. No unrestricted bound on the scalar eighth moment is asserted here.
+
+## 4. Real (unreduced) phase entropy is already large at one prime
+
+Let \({\cal D}^{\mathbb Z}_p\) instead be the **true integer** palette \(D_p(a,b)/p,\ C_p(x)/p\), without reducing modulo \(p\). Let \(B^{\rm real}_\tau\) be the number of boxes of the same side length needed to cover \((s d)_{d\in{\cal D}^{\mathbb Z}_p}\) as \(s\) ranges over the real torus. For this stronger cover hypothesis, one prime alone gives
+\[
+                   B^{\rm real}_\tau\gg_{f,\varepsilon}
+                                   \frac{n^3}{pM^\varepsilon}.              \tag{3}
+\]
+Indeed two independent uniform real parameters lie in the same assigned box with probability at least \(1/B^{\rm real}_\tau\). Their difference is uniform, so the continuous Bohr set \(\{s:\max_{d\in{\cal D}^{\mathbb Z}_p}\|sd\|\le\tau\}\) has that much measure. Take all \(\theta\) with \(p\theta\) in this set, still of the same measure, and apply §1 to \(\phi(a)=e(\theta v_p(a))\). The primitive numerator argument is not needed: every such \(\theta\) has one of its \(p\) shifts \(\theta-k/p\) in the fixed near-unit set. Thus the continuous Bohr measure is at most \(p\) times (1) of the cited near-unit theorem, proving (3). As noted above, the reduced palette modulo \(p\) can have low entropy while the unreduced integer palette does not; (1) concerns precisely that weaker, genuinely square-bank hypothesis.
