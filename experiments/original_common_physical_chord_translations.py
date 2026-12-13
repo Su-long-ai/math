@@ -61,6 +61,90 @@ def local_fixture(groups):
     assert shifts * len(images) >= prod(len(B) ** 2 for B in groups)
 
 
+def weighted_cube_fixture(X, D, anchored):
+    S = {x**3 for x in X}
+    order2 = Counter(a+b for a in S for b in S)
+    Y = set(order2)
+    C4 = Counter()
+    for a, b in product(Y, repeat=2):
+        C4[a-b] += order2[a]*order2[b]
+    heavy = {h for h, wt in C4.items() if wt >= 3}
+    lists = [Y, heavy]
+    if anchored:
+        lists.append({s-min(S) for s in S})
+    Hs = [Counter({h: u for h, u in diff_hist(A).items() if not h % D}) for A in lists]
+    W = {h: prod(H[h] for H in Hs) for h in set.intersection(*(set(H) for H in Hs))}
+    m = sum(W.values())
+    U = max(cells({a-b for a in S for b in S if a != b}, D), key=len)
+    grouped = [cells(A, D) for A in lists]
+    v = [U, *[B for bs in grouped for B in bs]]
+    cap = max(len({a-b for a in A for b in B}) for A in v for B in v)
+    coeff_num = prod(sum(H.values()) for H in Hs)
+    coeff_den = cap**len(lists)
+    lhs1 = sum(W[h] * sum(1 for u in U if u+h in U) for h in W)
+    assert lhs1*coeff_den >= len(U)**2*coeff_num
+    lhs2 = 0
+    for h in W:
+        V = {u for u in U if u+h in U}
+        local = sum(W[k] * sum(1 for u in V if u+k in V) for k in W)
+        lhs2 += W[h]*local
+        assert local*coeff_den >= len(V)**2*coeff_num
+    assert lhs2*m*coeff_den >= lhs1**2*coeff_num
+    return sum(h != 0 for h in W)
+
+
+def deep_actual_cube():
+    tested = 0
+    for coeffs in ((0, 0, 0, 1), (2, 3, -2, 1)):
+        f = lambda x: sum(a*x**j for j, a in enumerate(coeffs))
+        df = lambda x: sum(j*a*x**(j-1) for j, a in enumerate(coeffs) if j)
+        for p, q in ((2, 5), (5, 7), (7, 11)):
+            D = (p*q)**3
+            x = next(r for r in range(40) if df(r) % p and df(r) % q)
+            u, y = x+D, x+p*q
+            v = y+2*D
+            hs = (f(u)-f(x),f(y)-f(v))
+            c = f(x)-f(y)
+            assert all(h % D == 0 for h in hs)
+            vals = {c+i*hs[0]+j*hs[1] for i,j in product(range(2), repeat=2)}
+            assert len(vals) == 4
+            Xs = (x,u)
+            Ys = (y,v)
+            for pp in (p,q):
+                r = x % pp
+                a = coeffs[3]
+                br = 3*a*r+coeffs[2]
+                unit = df(r)
+                t0 = (x-r)//pp
+                u0 = (y-r)//pp
+                d0 = (t0-u0)%pp
+                rhs = (c//pp-unit*d0)//pp % pp
+                assert unit % pp and d0
+                for ab, cd in product(Xs, Ys):
+                    t, s = (ab-r)//pp, (cd-r)//pp
+                    j = (t-s-d0)//pp
+                    value = f(ab)-f(cd)
+                    assert value in vals and (value-c) % D == 0
+                    assert (t-s-d0) % pp == 0
+                    assert (unit*j+br*d0*(2*t-d0)) % pp == rhs
+                    assert (value//pp-unit*d0)//pp % pp == rhs
+                    tested += 1
+    return tested
+
+
+def product_fibre_fixture():
+    Y = {x**3+y**3 for x in range(-8, 10) for y in range(-9, 12)}
+    checks = 0
+    for p,q in ((2,3),(2,5),(3,5),(5,7)):
+        for h,a in product((1,2,3), repeat=2):
+            R, Q = p**h, q**a
+            roots = cells(Y,R)
+            quotient_spread = sum(len({((z-min(B))//R)%Q for z in B}) for B in roots)
+            assert quotient_spread == len({z%(R*Q) for z in Y})
+            checks += 1
+    return checks
+
+
 if __name__ == "__main__":
     rng = Random(0x64D8)
     for _ in range(60):
@@ -79,3 +163,10 @@ if __name__ == "__main__":
     assert count_nz > 0 and count_words > count_nz
     print(f"60 local Cauchy identities; {count_checks} actual joint bank/anchor checks; "
           f"{count_nz} nonzero shifts; {count_words} correlated score tuples")
+    cube_count = sum(weighted_cube_fixture(tuple(range(-m,m+1)), D, anchor)
+                     for m in (4,5,6) for D in (6,10) for anchor in (False,True))
+    carries = deep_actual_cube()
+    projected = product_fibre_fixture()
+    assert cube_count > 0 and carries > 0
+    print(f"12 weighted Jensen cube checks ({cube_count} nonzero weighted shifts); "
+          f"{carries} true deep Taylor cube carries; {projected} mixed-power fibre checks")
