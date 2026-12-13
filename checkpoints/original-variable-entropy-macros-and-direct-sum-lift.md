@@ -14,11 +14,13 @@ Write \(d=H(Z)-H(X)\ge0\) in nats. For a uniform set \(Y\) this is at most
 \[
  \iota_j=I(\operatorname{bit}_j(X);Z\mid X\bmod 2^j)
 \]
-are nonnegative and sum to \(d\), since \(H(Z\mid X)=H(X)\). Use a sufficiently
-small absolute threshold \(\eta>0\). Isolate every bit with \(\iota_j>\eta\).
-On each remaining run form consecutive maximal blocks of combined deficit
-at most \(\eta\). Each two adjacent such blocks on a run have combined
-deficit greater than \(\eta\); the isolated bits number at most \(d/\eta\).
+are nonnegative and sum to \(d\), since \(H(Z\mid X)=H(X)\). For each bit also write \(e_j=H(Z_j\mid Z_{<j})-H(X_j\mid X_{<j})\),
+where the subscript here means a single bit. Identity (2) below, first
+applied at bit width one, gives \(e_j\ge0\) and \(\sum e_j\le d\).
+Use a sufficiently small absolute threshold \(\eta>0\). Isolate every
+bit with \(e_j+\iota_j>\eta\). On each remaining run form consecutive
+maximal blocks of combined \(e_j+\iota_j\) deficit at most \(\eta\). Each two adjacent such blocks on a run have combined
+deficit greater than \(\eta\); the isolated bits number at most \(2d/\eta\).
 There are therefore \(r=O_\eta(1+d)\) blocks, with no upper bound needed on
 their physical widths.
 
@@ -48,7 +50,9 @@ averages. The stated sums telescope. One also has \(D_i\le I(X_i;Z\mid u)\):
 given \(u\), the lower output \(\zeta\) is independent of \(X_i\) and
 determines \(v\); then retain only the information in \(Z_i\).
 Both formulas retain the true integer channel; (2) loses only the last
-overflow bit.
+overflow bit. In particular at *any* contiguous block \(D_i+J_i=\sum e_j\)
+over its bit indices, and the chosen partition bounds both carry leakage
+and digit-deficit by \(\eta\) on each good block.
 
 ### Common subgroup in a whole macro
 
