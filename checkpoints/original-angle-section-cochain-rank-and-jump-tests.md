@@ -49,7 +49,10 @@ lift label, its base mass within one specified pulse class is at most
 \(1/L\), hence total at most \((1+\#\text{pulses})/L=n^{-1+o(1)}\).
 The true cocycle palette lies in a fixed signed sum of pulse heights
 and the four staircase carries, so it is still of subpower size and
-small fixed-fold growth. With pulse heights forming a base-\(B\) chain
+small fixed-fold growth. Choose all pulse locations inside \((0,1/(100L))\). For each pulse,
+one may take s away from them with t+s<1 and {Ls}<1/4, so the
+staircase contributes zero and its height actually occurs in the
+palette. With pulse heights forming a base-\(B\) chain
 and \(B+1\le2k\), the short-relations quotient contains the chain
 relations; its real projection in the chain direction has length
 comparable to \(R\), despite the high lift entropy. This is a warning
