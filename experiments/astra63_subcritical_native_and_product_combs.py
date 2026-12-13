@@ -199,6 +199,37 @@ def mixed_carry_obstruction():
     return total, pure
 
 
+
+def quadratic_mixed_label_gram():
+    cases = 0
+    for Q, P in ((3, 16), (5, 27), (15, 1296), (35, 16)):
+        A = {s:(7*s**3+5*s*s+2*s+11) % P for s in range(Q) if s % 7 != 3}
+        for x, xp, y, yp in ((4, 1, 5, 7), (9, 3, 4, 2), (6, 1, 6, 1),
+                             (4, 4, 5, 7), (2, 1, 4, 3), (4, 1, 9, 4)):
+            de, ep, cd = x-xp, y-yp, y+yp-x-xp
+            def f(s, d):
+                return e(d * (A[s]/P+s/Q)) if s in A else 0
+            def cor(h, d):
+                return sum(f((s+h)%Q,d)*f(s,d).conjugate() for s in range(Q))/Q
+            lhs = sum(cor(ep*(kap*(y+yp)+lam),de) *
+                      cor(de*(kap*(x+xp)+lam),ep).conjugate()
+                      for kap,lam in product(range(Q),repeat=2))/Q**2
+            pde = [abs(sum(f(s,de)*e(-j*s/Q) for s in range(Q))/Q)**2
+                   for j in range(Q)]
+            pep = [abs(sum(f(s,ep)*e(-j*s/Q) for s in range(Q))/Q)**2
+                   for j in range(Q)]
+            rhs = 0.
+            for j,k in product(range(Q),repeat=2):
+                if (ep*j-de*k) % Q == 0 and ep*j*cd % Q == 0:
+                    rhs += pde[j]*pep[k]
+            assert abs(lhs-rhs) < 1e-7, (Q, de, ep, cd, lhs, rhs)
+            if gcd(de*ep*cd,Q) == 1:
+                assert abs(rhs-pde[0]*pep[0]) < 1e-8
+            cases += 1
+    return cases
+
+
+print("Quadratic mixed CRT real-label Gram:", quadratic_mixed_label_gram())
 print("Critical mixed arc: genuine roots and complete labels:", mixed_carry_obstruction())
 print("Actual mixed-Q tilted slope identities:", mixed_q_tilt_identity())
 print("Genuine marked octets at real d and mixed single-slot eta:", genuine_mixed_single_slot())

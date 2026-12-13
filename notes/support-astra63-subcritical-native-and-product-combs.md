@@ -204,3 +204,84 @@ The cross \(Q\)-phase is
  e\!\left(a(s)\delta/p^3-\lambda s\delta/Q\right)\right|^2 .
 \]
 Indeed for each of the two variable pairs, the intercept average is the shift autocorrelation of the associated function of \(s\); the shift is \(\kappa\delta\) or \(\kappa\epsilon\). Fourier expansion and the \(\kappa\) average impose \(z\epsilon=z'\delta\), which parametrizes as \(z=\lambda\delta,z'=\lambda\epsilon\). Target-dependent high-digit weights are not claimed here. Pure Parseval is not enough to bound the slope concentration: one of the tilted directions is the actual supplied high frequency bank and can be concentrated.
+
+## 9. Several arbitrary auxiliary factors: quadratic cross-labels remove all off-axis slopes except true divisors
+
+This is an exact moment identity, not a replacement for a large-ledger
+estimate. Let \(Q=\prod q_i\) be any squarefree auxiliary product
+coprime to the fixed \(p\)-part. On the actual selected lag bank choose
+one \(\eta_s=a(s)/p^h+s/Q\) per present label \(s\bmod Q\), with
+arbitrary numerator profile, and write the label mask as \(m(s)\).
+For an actual integer score \(d\), use
+\[
+   w_d(s)=m(s)e(d\eta_s),\qquad
+   \widehat w_d(j)=\mathbb E_s w_d(s)e_Q(-js).
+\]
+For each shore let \(x,y\) denote the actual integer score of the slot
+retuned on the *opposite* shore. Take \(\kappa,\lambda,\mu,\nu\) independent
+uniform modulo \(Q\), and set
+\[
+  s_x=\kappa x^2+\lambda x+\mu,\qquad
+  s_y=\kappa y^2+\lambda y+\nu.
+\]
+The two-lag genuine positive lower and its separable common-witness
+mask in §8 still work: at each fixed original word the independent
+intercepts still sample two independent uniform labels. No claim is
+made that the upper profile \(a(s)\) becomes algebraic.
+
+Define
+\[
+ K(x,y)=m(s_x)m(s_y)\,e(x\eta_{s_y}-y\eta_{s_x}).
+\]
+For \(x,x',y,y'\), put \(\delta=x-x'\), \(\epsilon=y-y'\) and
+\(D_0=(y+y')-(x+x')\), all **true integers**. Then
+\[
+\begin{split}
+ &\mathbb E\, K(x,y)\overline{K(x',y)}
+                  \overline{K(x,y')}K(x',y')\\
+ &\quad=\sum_{\substack{j,k\bmod Q:\\
+             \epsilon j=\delta k,\, \epsilon j D_0=0\bmod Q}}
+           |\widehat w_\delta(j)|^2
+           |\widehat w_\epsilon(k)|^2 .                         \tag{19}
+\end{split}
+\]
+Indeed after averaging the intercepts this is the product of two
+autocorrelations at shifts
+\(\epsilon[\kappa(y+y')+\lambda]\) and
+\(\delta[\kappa(x+x')+\lambda]\), with the second autocorrelation
+conjugated. Their Fourier coefficients are the displayed nonnegative
+squares. Averaging \(\lambda\), then \(\kappa\), gives the two
+congruences. Thus the result is nonnegative even for a completely
+arbitrary actual \(p\)-numerator profile.
+
+In particular **both Fourier indices must be zero on each factor**
+\(q_i\nmid\delta\epsilon D_0\). At a factor where \(\delta,\epsilon\)
+are units and only \(D_0\) vanishes there, the old common-slope
+correlation survives. If exactly one of the two differences is
+zero, one of the indices is forced to be zero and the other is
+free; if both vanish there is no condition. For nonzero actual
+\(\delta,\epsilon,D_0\), the surviving auxiliary product always
+divides \(|\delta\epsilon D_0|\). This is a true divisor restriction,
+not a claim that the three differences are independent.
+
+For example if \(Q\) is a product of a fixed number of same-scale
+factors and small fixed auxiliary primes, the higher-dimensional
+slope-residual budget depends only on divisors of those **three**
+actual integer values. Formally if \(G\) is the product of good
+factors and \(B=Q/G\), then (19) is bounded by
+\[
+ \prod_{d\in\{\delta,\epsilon\}}
+   \mathbb E_{s_B}\left|\mathbb E_{s_G}m(s)e(d\eta_s)\right|^2,
+\]
+by discarding the remaining Fourier constraints and applying
+Parseval in the bad coordinates. In particular, if all factors are
+good, (19) is exactly the product of the **two zero-label-frequency
+coefficients** in absolute square. These coefficients are the actual
+univariate high-bank chord correlations, not arbitrary slope
+concentrations as in the affine version. They can genuinely be
+large; the [complete high bottom bank counterexample](support-astra63-critical-mixed-carry-obstruction.md)
+shows why free labels or raw injectivity alone do not price them.
+Controlling this scalar center on the same real near-six weighting,
+or paying the exact integer degeneracies with a saving, remains
+an additional problem. The regression tests good and bad factors,
+nonunit differences, and unconstrained \(a(s)\) on actual CRT grids.
