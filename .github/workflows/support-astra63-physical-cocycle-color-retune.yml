@@ -1,0 +1,20 @@
+name: Physical cyclic lifts and marked opposite colors
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/astra63-analytic-upper]
+    paths:
+      - 'experiments/support-astra63-physical-cocycle-color-retune.py'
+      - 'notes/support-astra63-physical-ap-cover-cocycle-chart.md'
+      - 'notes/support-astra63-common-shift-high-prime-bank.md'
+      - '.github/workflows/support-astra63-physical-cocycle-color-retune.yml'
+permissions:
+  contents: read
+jobs:
+  integer-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check cyclic defects and the signed physical color identity
+        run: python3 experiments/support-astra63-physical-cocycle-color-retune.py
