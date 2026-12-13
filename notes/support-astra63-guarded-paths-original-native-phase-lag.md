@@ -81,3 +81,25 @@ This is the exact matching of *two actual guarded paths* on their true phase lag
 The per-octet mark weight is subpower since each of the six edge differences is nonzero and each of their prime averages is subpower on that genuine integer. Also \(a_v\le K\). Without marks, all identified-root octets cost \(O(nT_6)\) (same-sign equality is bounded by \(|F(2\theta)|\le n\)). Divisor averaging on the retained nonzero \(v\) costs another \(1/Q\) for typical \(\ell\), so absolute pruning is power-small compared to \(H(d)/\ell\). Finally the local guard and the two actual neighbor blocks give uniqueness before reading the interior vertex. For the second path reorder or reverse signs consistently to view its unique interior target as determined by its two source neighbors. The phase \(e(-dv)\) is invariant under \(d\mapsto d+j/\ell\), but no high unweighted \(H\) is claimed at those translated points.
 
 The current missing step is a receiver for the **physical pair-sum fiber after the two uniquely read targets**, with the prime marks chosen only from the four source roots and the original native phase. The lower above preserves the original displacement but does not itself give an early prime menu. At a fifth-scale fixture \(\lambda\approx\sqrt n\), the simultaneous strict margins \(P^2\gg n\) and \(P\ll\lambda\) fail; there is no unconditional fifth-scale counting claim.
+
+
+## 4. Native phase reads the two path endpoints as well
+
+Assume additionally \(PQ\ge n^{1+\xi}\) for a fixed \(\xi>0\), as holds at \(Q\asymp\lambda\). One can require every outer edge endpoint \(x\) to be the unique retained root in its pair of labels
+\[
+          (\text{true }p\text{-block of }x,\ f(x)\bmod\ell).
+                                                                    \tag{8}
+\]
+Then the four source roots, the **six** actual auxiliary prime labels, and the retained original \(\ell\) determine all four integer target roots on the proper signed stock of (7). This is not uniqueness from the source roots and \(\ell\) alone.
+
+To establish (8), fix \(0<\varepsilon<\xi\) and, for each native \(\ell\), discard the roots \(x\) with more than \(n^{1+\varepsilon}/Q\) *other* roots in their score residue \(\bmod\ell\). For every fixed \(x\), the genuine nonzero integer score gaps and the divisor average give a discarded proportion \(n^{-\varepsilon+o(1)}\) of native primes. Expanding the unsigned eighth moment of the discarded alphabet and marking any one of its eight literal roots shows that the average of this discarded-set eighth moment is at most \(Tn^{-\varepsilon+o(1)}\). Markov, followed by Hölder on the two shifted fourfold books, therefore keeps \(H(d)-o(T/L_0)\) on the retained alphabet \(A_\ell\), uniformly in real \(d\), for typical \(\ell\).
+
+Keep the original fixed raw block partitions. For \(x\in A_\ell\), add the outer-feature mask \(J_x(p)\) that its \((p\text{-block},f(x)\bmod\ell)\) has just one actual root in \(A_\ell\). The potential rivals lie among at most \(n^{1+\varepsilon}/Q\) other roots in this residue. Their nonzero raw differences give, uniformly in the retained \(x\),
+\[
+       \mathbb E_{p\in\mathcal U}(1-J_x(p))
+                 \ll \beta,\qquad
+       \beta=n^{1+\varepsilon+o(1)}/(PQ)=o(1)
+\]
+by a fixed power. Put \(J_x(p)\) on the outer index in **both** \(a_x\) and \(B_x\), and work on \(A_\ell\). The feature identity (2) is unchanged and the guard estimate (1) still holds (it may keep the stronger uniqueness in all of \(A\) for interior vertices). Now \(X\) uses the indicator \(J_a(p)J_b(p)\) in addition to the \(p\)-block match. Its pointwise lower from class Cauchy and then bank Jensen is \(X\ge |F_b|^2/2-O(Pn)\), where \(F_b\) assigns weight \(\mathbb E_p J_x(p)\) to each retained root. The eighth moment of the change from this additional weight is at most \(\beta^8 T\), directly by the positive unsigned expansion and the uniform coefficient bound. Thus the main bright-set lower applies at the same real \(d\), using \(F_b\). All coefficient error upper bounds in (3)–(6), the clipping loss, and proper pruning are dominated by the corresponding coefficients and divisor costs from the **untrimmed** original \(A\). This is why the native dependent masks and alphabet do not invalidate the typical-prime step.
+
+On a book \(a^+-b^--c^+-d^-\), the given source roots \(a,c\) and first two marks determine \(b\) by its guarded physical \(p,q\) block intersection. Then the phase lag condition gives \(f(d)\equiv f(a)+f(c)-f(b)\pmod\ell\), and the third mark gives the actual outer block of \(d\) from \(c\). Guard (8) determines \(d\). Apply this independently to the oppositely oriented second genuine book. At a fixed mark tuple this yields a partial map on the actual source quadruples; reversing the orientations gives the analogous reverse map. Its existence does not estimate how many mark tuples each source can encounter.
