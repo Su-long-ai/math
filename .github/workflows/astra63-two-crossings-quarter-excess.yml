@@ -1,0 +1,17 @@
+name: Two crossings at quarter excess
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'notes/support-astra63-two-crossings-quarter-excess.md'
+      - 'experiments/astra63_two_crossings_quarter_excess.py'
+      - '.github/workflows/astra63-two-crossings-quarter-excess.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/astra63_two_crossings_quarter_excess.py
