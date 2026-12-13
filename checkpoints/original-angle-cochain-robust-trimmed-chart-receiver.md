@@ -64,3 +64,21 @@ addresses. The true integer readout is −ℓ·v/2. Thus under a fixed y the sup
 Summing over actual y and the n^o choices of box and parity bounds the normalized square amplitude on the chart by n^(5/3+o(1)). On the original bright base set it was n^(2−o(1)), contradiction. In particular a rank-one angular Bohr comb of normalized width n^(−2+o(1)) cannot contain a positive fraction of a genuine near-six bright section (the same conclusion also follows via true cubic congruence fibres when the width is exactly 1/R).
 
 The unchecked supply is precisely a trimmed, economical chart satisfying (1) with q=R, κ=1, sublog rank and n^o unit boxes on ≥n^−o base mass. The robust repair proves that once its coordinate palette and high-probability four-term identities are supplied, tiny misses do not force a q-dependent loss. It does not derive that palette chart from an arbitrary subpower list of true cocycle values.
+
+## 4. A fixed-probability obstruction to trivial relation events
+
+Suppose the four-label cocycle identity is merely equality of multisets of two *actual labels* on its two sides with probability ≥1−ε, for ε a sufficiently small absolute constant. Lift each actual label to its own unit vector. Then A(t)=(a_s(t)) is the probability vector of c(t,u) for uniform u, and Σ_s a_s(t)=1. The mean \(\ell^1\) error E||δA−z||₁ is O(ε). For **every** subset J of the labels the scalar e(Σ_{s∈J} a_s(t)) has complex BLR error O(ε), uniformly in |J|. Its recovered integer frequency m_J is additive on disjoint subsets by the product identity and orthogonality (only three O(√ε) errors at each identity). Consequently m_J=Σ_{s∈J}ℓ_s for singleton frequencies, and Σℓ_s=0.
+
+If ℓ_s=0 for all s, average over a random subset J:
+    E_J e(Σ_{s∈J} a_s(t)) = −∏_s cos(π a_s(t)).
+Its real part differs from 1 by at least c(1−max_s a_s(t))². Indeed if every a_s≤1/2 it is nonpositive; otherwise remove the unique negative cosine and bound the product by cos(π(1−max a_s)). Thus the conditional law of c(t,u) is near a mode in average total mass, losing O(√ε). By symmetry of c, the modes at independent t,u then agree except on O(√ε) probability. The global cocycle is near a single actual label, contrary to the Riesz–Sobolev 3/4 bound (or the elementary 5/6 bound).
+
+For nonzero ℓ_s, the Fourier estimate implies E a_s≥1/2−O(ε^(1/3)): a_s(t) agrees with the fractional part of ℓ_s t up to a circular error; discard a small interval at its endpoints and use the squared character error for the remainder. The exact sum of all a_s is one, so at most two ℓ_s are nonzero, and Σℓ_s=0 and the preceding exclusion force exactly two. Their actual cocycle labels carry mass ≥1−O(ε^(1/3)). If their difference is noninvertible mod R, reduction modulo a common prime puts nearly all mass on one residue, impossible. Otherwise apply the robust two-atom inverse of §2 and the genuine chart exclusion of §3. Thus a bright near-six angle section must contain a **fixed positive probability of genuinely nontrivial two-sum label relations** on Haar triples. The proof has no loss depending on the total palette cardinality. This gives a quantitative obstruction to ignoring all such relations as rare; it does not organize the frequently used relations into a small box.
+
+## 5. The fixed-exponent quotient of an exact lifted cochain
+
+In any exact lattice cochain A(t)=tv+w(t), w(t)∈Λ, reduce w modulo pΛ for a fixed integer p≥2. Its defect lies in the projection of the union of the original vector palette and one translate by v (the floor-t+s carry). Let Γ_p be its graph in T×(Λ/pΛ), with product of Haar on T and counting on the finite lattice quotient. The scalar p·Γ_p is T×{0}, since multiplication by p is onto the circle. Therefore
+    T×range(w mod pΛ) = Γ_p + p·Γ_p ⊂ (p+1)Γ_p.
+Each base point of the last set has at most the p-fold defect palette's size many values. In particular
+    |range(w mod pΛ)|≤(2K)^p = n^o
+for fixed p and fixed-fold subpower K. Hence one can retain subpower base mass in one genuine lattice coset and divide that coset modulus by p. This is not directly iterable without loss: the retained base domain is not full, and using growing p instead requires the genuine growing defect fold.
