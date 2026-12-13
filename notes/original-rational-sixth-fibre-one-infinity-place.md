@@ -20,11 +20,7 @@ For a single geometric infinity place it is rational, so choose it as the pole o
 \]
 give \(3r=12+e\), with \(0\le e<6,\ r<6\); \(A=0\) would leave a line. Thus \((r,e)=(4,0)\) or \((5,3)\).
 
-In the first case \(A>0\) is constant on any genuine positive-tail stock. The equation for \(R,U\) is a cubic of the shape
-\[
-                       \tfrac34 A U^2+R^3+\kappa R=\text{constant}.
-\]
-A nonsingular such elliptic curve does not admit a nonconstant map from \(\mathbf P^1\). In the singular case its right-hand adjustment is \((R-R_0)^2(R+2R_0)\) on the left; the repeated critical root \(R_0\) is bounded in terms of fixed \(\kappa\), and the equation has no point with \(R\) on the large positive tail. This argument includes the pure cubic.
+In the first case \(A\) is constant, so the whole curve lies in the plane \(y+z=A t\). Its true geometric degree is at most three as a component of that plane's section of the irreducible cubic surface, contradicting degree six. This also covers \(A=0\) without a sign requirement.
 
 In the second case the boundary divisor of the quadric on the fixed Fermat plane cubic is \(6P\) at the rational flex \(P=(1:-1:0)\). The linear form \(A\) has divisor \(3P\) on that cubic; hence the homogeneous quadratic top of the quadric section is proportional to \(A^2\), by injectivity of restriction in degree two. Its lower affine terms must have a nonzero coefficient of \(U\), since \(A^2\) has degree six and cannot cancel the remaining terms of degrees at most five without it. Therefore
 \[
