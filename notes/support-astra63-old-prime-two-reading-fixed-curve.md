@@ -246,3 +246,21 @@ On a pure Fermat binary cubic, the three linear forms \(y-\rho x\), \(\rho^3=-1\
 This is paid by the same genuine crossed binary convolution used for scalar deletion. For an actual reduced vector with both input coordinates nonzero the two scalars are in \(\mathbb F_p\). If one is zero, choose both scalars equal to the one fixed by the other coordinate for purposes of counting that record; both cannot be zero at nonzero level. Each ordered \((k_1,k_2)\) costs squared total \(\ll Ln^3\), using \(\|b_{k_1}*b_{k_2}\|_2^2\le\|b_{k_1}\|_1^2\|b_{k_2}\|_2^2\) on the true cross-pair score distributions of the prescribed receiver. There are \(O(1)\) scalars per marked cell and \(O(p)\) scalar pairs over all cells since \((k_2/k_1)^3=1\); hence the full exceptional square is \(\ll Ln^4\). Cauchy against \(W\) pays this deletion by \(Ln^2\sqrt W\). No raw multiplicity cap was introduced.
 
 This completes the fixed bounded-degree polynomial receiver on the original marked stock for both types of cubic. The expansion (9) and the fibre-bijection shortcut were independently derived in parallel by the coordinating line; the balance argument had independent partial derivations by the analytic upper line. Source-dependent curves through both diagonal endpoints and adjacent swaps are not included. The original unrestricted scalar eighth moment remains open.
+
+## 10. Quantitative degree loss and finite regression
+
+For a nonzero cellwise polynomial of reading degree at most \(D\ge1\), the displayed geometric obstructions and the discarded physical inventory are uniform in \(D\). The homogeneous pullback has degree \(O(D)\) in either set of four raw variables. A good row has \(O(D)\) curve components (the sum of their degrees is \(O(D)\)); two rows sharing no good component have at most \(O(D^2)\) common good residues by Bézout. Any particular target component can be carried by at most \(O(D^2)\) good source residues: the finitely many polynomial containment equations have degree \(O(D)\); choose one nonzero on the irreducible degree-nine source surface, then a generic linear combination of the remaining equations not identically zero on any positive-dimensional component of its zero curve meeting the good open. Such a combination exists by the no-product result, over the infinite algebraic closure. Bézout then bounds the isolated good points, regardless of components wholly outside that open. Consequently the graph of source pairs sharing a good target component has maximum degree \(O(D^3)\).
+
+With the actual old dyadic target residue notation \(h,R,U\) of the companion, the Cauchy term is now
+\[
+       O\big(hm_i\sqrt{R(D^2+D^3R\,\ell_i^{\rm src})}\big)
+           \ll D^{3/2}m_i^2
+                 (\sqrt{\ell_i^{\rm src}}+\sqrt{\ell_i^{\rm tgt}}).
+\]
+Thus the bound on original records is
+\[
+                            O(LD^{3/2}n^2\sqrt W+Ln^4).
+\]
+For \(W\asymp n^{4+\delta+o(1)}\), even degree \(D\le n^{\delta/3-\eta}\) saves a fixed power. No power dependence on coefficients is used. This remains cellwise, not an arbitrary separately adapted polynomial for each source.
+
+[GitHub Actions 49124707665, job 151113735624](https://github.com/Su-long-ai/math/actions/runs/49124707665/job/151113735624) passed at d10fb8d4fc4281e9e4c993e2476731454f320e58. The runner used raw Laurent expansions for 216 simultaneous pure offcorner graph checks and 7,393 freely varied special-corner curvature checks, in addition to the earlier exact physical marked ledger. Finite arithmetic only; the no-product and counting theorems are the arguments above.
