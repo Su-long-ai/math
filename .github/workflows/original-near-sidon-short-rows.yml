@@ -1,0 +1,17 @@
+name: Critical near-Sidon short rows
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-near-sidon-short-rows.md'
+      - 'experiments/original_near_sidon_short_rows.py'
+      - '.github/workflows/original-near-sidon-short-rows.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_near_sidon_short_rows.py
