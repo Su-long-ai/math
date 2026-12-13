@@ -1,3 +1,21 @@
+## Scalar cut / tensor-image inverse sieve for partial score sheets (OPEN)
+
+[Partial interaction sieve](checkpoints/original-native-partial-interaction-sieve.md):
+on any chart of side \(h\) with old-prime affine score residues,
+a fixed mixed polynomial interaction of total degree at most three
+plus arbitrary row and column offsets can hold on at most
+\(h^2\exp(-c\sqrt{\log h/\log\log h})\) actual cells.
+Arbitrary holes, real offsets, and nonpure cubics are allowed.
+A single-corner argument gives the same fractional bound for
+prescribing mixed lags by such a profile, even chosen per anchor.
+Use small-prime CRT images → collisions of the offset graph →
+a variable-degree characteristic polynomial → a uniform determinant
+and a native-prime rational-map veto. This excludes the bilinear
+Sidon counterfeit, **not** all repeated mixed differences.
+No inverse implication from \(h^{4+\eta}\) energy is proved.
+Branch b3b63fe3, Actions 49175554201; exact finite checks include
+the genuine \(p=509\) fifth-scale chart.
+
 ## Scalar cut / one proper balanced score atlas at the native prime (OPEN)
 
 [Balanced atlas](checkpoints/original-native-balanced-score-atlas.md):

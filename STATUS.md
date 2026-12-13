@@ -1,5 +1,17 @@
 # STATUS
 
+## Proved sparse occupancy of partial polynomial-interaction sheets (scalar OPEN)
+
+[Tensor-image sieve](checkpoints/original-native-partial-interaction-sieve.md):
+a cubic score table with affine native residues on sides of length
+\(h<p\) has at most
+\(h^2\exp(-c\sqrt{\log h/\log\log h})\) hits on any common
+nonseparable total-cubic interaction modulo arbitrary additive
+row/column offsets. The exact lift form excludes the synthetic
+dense bilinear example, not arbitrary low-energy or high-energy
+tables. Integral equal-lag energy at the \(h^4\) scale is still
+the missing bound in the balanced atlas.
+
 ## Proved native balanced arithmetic-table extraction (global scalar OPEN)
 
 [One chart, two actual rectangles](checkpoints/original-native-balanced-score-atlas.md):
