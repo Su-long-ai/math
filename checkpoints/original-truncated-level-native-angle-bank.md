@@ -56,3 +56,31 @@ These genuine reduced numerators can be selected after \(p,Q,\theta\), and their
 The argument distinguishes **bottom-digit density** from **ordinary short-band density**. There is no implication that many of the selected high \(j\)'s share the same real coarse cell or form a low-complexity true \(Q\)-graph. It also does not assert \(q\)-independent \(H\)-peaks or source-adaptive genuine nonlinear phase supply. The remaining structural step is to relate the supplied high graph to a receiver that tolerates its actual high digits, or to derive a stronger localization or incompatibility from the true cubic input.
 
 The [finite companion regression](../experiments/original_truncated_level_bank.py) checks the positive cutoff, exact discrete Parseval/grouping, and one common center on actual cubic samples; no asymptotic level supply is inferred from the test.
+
+
+## 4. Joint high bank at a real displacement selected after the primes
+
+The truncated-level method has a uniform-exact-\(d\) variant for \(H(d)\ge T/L_0\), where \(H(d)=\int |F(v)|^4|F(v+d)|^4\). Use soft dyadic cutoffs \(A(v)=|F(v)|^4\rho_{V_1}(|F(v)|)\), \(B(v)=|F(v)|^4\rho_{V_2}(|F(v)|)\), with \(\rho\in[0,1]\), support in \([V_i/2,2V_i]\), polynomial Lipschitz norm, and an overlapping partition of unity on the relevant amplitudes. By omitting either slot with amplitude fourth power below \(H(d)/(LT_4)\), and pigeonholing levels, the two levels may be selected with
+\[
+            H_{12}(d)=\int A(v)B(v+d)\,dv\ge H(d)/L,\qquad
+                       V_i^4\ge H(d)/(Ln^2).
+\]
+All possible dyadic pairs constitute a predetermined polylogarithmic menu. For each pair choose the coarse dyad
+\[
+                             pQ\asymp \max(V_1,V_2)^8/T .       \tag{2}
+\]
+The result is simultaneous for **all** real \(d\) whose selected pair has the stated substantial integral, at typical primes for the chosen pair's dyad. This is not a claim that the same \(Q\)-dyad works at every pair.
+
+Smooth \(A,B\) separately by the positive polynomial-height Fejér kernel to \(A_R,B_R\). The soft cutoffs and \(\|F'\|_\infty\ll nM^3\) give uniform \(n^{-A_0}\) approximation for large enough fixed \(R\) (use \(\int_{\mathbb T}\|u\|K_R(u)\,du\ll \log R/R\)). For \(g_d=A_R(v)B_R(v+d)\) the integral is \(H_{12}(d)+O(n^{-A_0+O(1)})\). If \(g_d\) is not negligibly small at a tooth, both terms there have magnitude at least \(V_i/3\) in their respective slots, simply by the cutoff support and uniform approximation.
+
+Jensen with the positive smoothing and grid Cauchy give pointwise
+\[
+  C_{C_0}g_d(v)
+   \le \big[C_{C_0}(A^2*K_R)(v)\big]^{1/2}
+        \big[C_{C_0}(B^2*K_R)(v+d)\big]^{1/2}.
+\]
+Taking the squared \(L^2\) norm and using Cauchy on the two factors yields a bound by the product of their respective \(L^2\) norms, **uniformly in \(d\)**. The typical-prime Parseval selection now concerns the two fixed functions \(A^2*K_R,B^2*K_R\), not a level mask that secretly depends on \(d\) and \(p\). Each has mean at most \(T\) and squared \(L^2\) norm at most \(L V_i^8 T\). Thus the product is \(\le L T^2\) by (2). As before fine squared norm is at most the coarse one by exact Fourier divisibility, even though the cutoff functions depend on the chosen real levels.
+
+Apply Paley–Zygmund and the same \(P\)-bin Cauchy to \(g_d\). The good-center quantities are invariant under shifting the center by one fine grid tooth: the mean is unchanged and this merely permutes the \(P\) coarse-bin values. Thus after choosing a good center, shift it to **one genuine bright tooth** of the common bank. The center itself then has the true high pair \(|F(\theta)|\ge V_1/3,\ |F(\theta+d)|\ge V_2/3\), and the \(P/L\) genuinely high lower digits have the same bounds at \((\theta+\eta,\theta+d+\eta)\). This makes a common true four-angle witness \(\{0,d,\eta,d+\eta\}\) relative to \(\theta\), without an assumption that the high graph itself is closed under additions.
+
+The [short-band veto](original-real-native-high-bank-short-band-veto.md#4-conditional-short-band-veto-without-the-near-sixth-low-fold-model) continues to apply using the higher-amplitude slot, because the physical small-chord tail ratio is then at most \(L C_0 n/\max(V_i)^4\le Ln^{-\delta}\) with (2). No inference that the true angular correlation integral of each new common shift is automatically near \(T\) is made here. A single joint high point and its selected dense lower-digit bank are weaker than that assertion; the near-sixth true score comb can sometimes supply the latter separately.

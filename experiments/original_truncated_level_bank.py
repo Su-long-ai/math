@@ -46,3 +46,33 @@ for i in range(N):
 assert good_centers
 print("PASS: literal cubic Fourier truncation, exact grid Parseval and common-center coarse control",
       len(A),T,good_centers)
+
+
+def joint_shift_uniform_check():
+    # Finite genuine levels on the same cubic sample: discrete Jensen/Cauchy.
+    A=[v**4 if 2.0<=v<4.5 else 0.0 for v in amplitudes]
+    B=[v**4 if 2.9<=v<6.0 else 0.0 for v in amplitudes]
+    smooth=lambda U:[sum(U[(i-j)%N]*kernel[j] for j in range(N))/N
+                     for i in range(N)]
+    ar,br=smooth(A),smooth(B)
+    ast,bst=smooth([v*v for v in A]),smooth([v*v for v in B])
+    def avg(U,i,m=C0):
+        return sum(U[(i+a*(N//m))%N] for a in range(m))/m
+    ats=[avg(ast,i) for i in range(N)]
+    bts=[avg(bst,i) for i in range(N)]
+    bound=(sum(x*x for x in ats)*sum(x*x for x in bts))**.5
+    for d in (0,3,8,29,71,N-1):
+        gd=[ar[i]*br[(i+d)%N] for i in range(N)]
+        vals=[avg(gd,i) for i in range(N)]
+        assert all(v*v<=ats[i]*bts[(i+d)%N]+1e-7*max(1,v*v)
+                   for i,v in enumerate(vals))
+        assert sum(v*v for v in vals)<=1.0000000001*bound
+        for start in (0,1,5,101):
+            def bs(i):
+                return sorted(avg(gd,(i+b*(N//D))%N) for b in range(P))
+            old,new=bs(start),bs((start+N//D)%N)
+            assert all(abs(x-y)<1e-8*max(1,abs(x)) for x,y in zip(old,new))
+    return 6
+
+print("PASS: uniform actual mixed phase bound and common-center fine-tooth invariance",
+      joint_shift_uniform_check())
