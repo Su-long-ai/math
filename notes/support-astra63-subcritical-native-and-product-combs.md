@@ -361,7 +361,7 @@ tensoring true high endpoints.
 affine chord chart. It concerns one common real angle and actual cubic
 differences, and does not by itself control the unrestricted scalar moment.
 
-Fix \(0<\varepsilon<1/4\), \(M=n^{2+o(1)}\), and the genuine near-sixth
+Fix \(0<\varepsilon<1/2\), \(M=n^{2+o(1)}\), and the genuine near-sixth
 low-fold model. Select typical \(p\asymp n^{1-\varepsilon}\) and a
 conditionally typical distinct prime \(q\asymp n^2/p^2\). Put
 \(D_0=p^4q\), \(C=p^2q\) and \(N=pq\asymp n^2/p\).
