@@ -1,5 +1,7 @@
 """Finite CRT checks for the mixed top-digit box in subcritical banks."""
 from cmath import exp, pi
+from collections import Counter
+from fractions import Fraction
 from itertools import product
 from random import Random
 
@@ -11,6 +13,62 @@ def e(a, q):
 def phase(p, q, b, mu, d, s, delta):
     a = b + p*(b*b+mu) + p*p*d
     return e(a*delta,p**4)*e(s*delta,q)
+
+
+
+def check_joint_true_slots():
+    p, D, d = 3, 3**5 * 5, Fraction(1,17)
+    roots = list(range(1,9))
+    score = {x: x**3+2*x for x in roots}
+    raw = Counter(score[x]-score[y] for x in roots for y in roots
+                  if x != y and (x-y)%p == 0)
+    allpairs = Counter(score[x]-score[y] for x in roots for y in roots)
+    size = 1 << ((4*max(score.values())).bit_length())
+    def fphase(t):
+        return sum(e(t.numerator*z,t.denominator) for z in score.values())
+    def vphase(t):
+        return sum(w*e(t.numerator*z,t.denominator) for z,w in raw.items())
+    def conv(S,T,shift,other):
+        C = Counter()
+        for a,x in S.items():
+            for b,y in T.items():
+                C[a+b] += x*y*e(shift.numerator*a,shift.denominator)*e(other.numerator*b,other.denominator)
+        return C
+    K = conv(allpairs,allpairs,d,Fraction(0))
+    denom_count = 0
+    for a,b in [(0,0),(1,2),(4,17),(73,932),(1159,111),(623,380),(25,44)]:
+        eta,zeta=Fraction(a,D),Fraction(b,D)
+        U=conv(raw,raw,d+eta,zeta)
+        exact=sum(w*K[-lag] for lag,w in U.items())
+        direct=sum(vphase(t+d+eta)*vphase(t+zeta)*abs(fphase(t+d)*fphase(t))**2/size
+                   for t in (Fraction(j,size) for j in range(size)))
+        assert abs(exact-direct)<1e-7
+        denom_count += 1
+    theta=Fraction(1,73)
+    choices={}
+    for a in range(D):
+        t=theta+Fraction(a,D)
+        if min(abs(fphase(t)),abs(fphase(t+d)))>2:
+            choices.setdefault(a%(p*p),a)
+    E=list(choices.values())
+    mult = Counter(((v-u)%D,(w-u)%D) for u,v,w in product(E,repeat=3))
+    assert sum(mult.values()) == len(E)**3 and all(
+        sum(c for (v,w),c in mult.items() if (v%(p*p),w%(p*p))==(a,b))<=len(E)
+        for a,b in product(range(p*p),repeat=2))
+    # Fubini on all physical source rows even with a full joint upper-label map.
+    bank={((v%(p*p))%p,(v%(p*p))//p,(w%(p*p))%p,(w%(p*p))//p):(v,w)
+          for v,w in mult}
+    rows=list(range(7))
+    expected=sum((row+1)*(v+3*w+17) for row in rows for v,w in bank.values())
+    combined=0
+    for mu in product(range(p),repeat=4):
+        for row in rows:
+            t=tuple((m+(k+1)*row)%p for k,m in enumerate(mu))
+            if t in bank:
+                v,w=bank[t]
+                combined += (row+1)*(v+3*w+17)
+    assert combined==expected
+    return denom_count,len(bank),len(E)
 
 
 def main():
@@ -69,7 +127,7 @@ def main():
             box=sum(abs(sum(W[u,v]*W[u,v2].conjugate()
                             for u in range(p)))**2 for v,v2 in product(range(q),repeat=2))
             assert abs(X)**4 <= (p*q)**2*box+1e-3
-    print("PASS: exact carry branches (fully surviving, linear veto, quadratic completion) =",counts)
+    print("PASS: exact carry branches (fully surviving, linear veto, quadratic completion) =",counts, "; joint physical slot/grid/lift checks =",check_joint_true_slots())
 
 
 if __name__ == "__main__":

@@ -721,3 +721,151 @@ fixed permitted \(\nu\), not just two. This conclusion concerns
 chord scores; different addresses may use entirely different
 actual raw \(p^j\)-rows. It does not force a product of raw
 roots, a convex chart of the same volume, or a global saving.
+
+
+## 12. Joint literal retunes, independent in the low digit blocks at one prime
+
+This is a **near-sixth low-fold** statement. Under the critical
+low-fold hypothesis, let a chosen coarse integer \(C_0\asymp n^2\)
+carry a factor \(p\), with \(n^\epsilon\le p\le n^{1-\epsilon}\).
+Fix \(r\ge1\), \(P=p^r\), and a fine modulus \(D=P C_0\).
+Assume the genuine coarse score kernels at \(C_0\) have at most
+\(\mathcal L\) distinct integer readings in each of the finitely
+many fixed folds being used. For example use typical pure \(p^a\)
+at \(p^a\asymp n^2\), or the mixed prime-power/independent-prime
+construction of §§4 and 11. The fine kernels obey the same bounds
+because \(C_0\mid D\). In the mixed case \(C_0=p^a Q\) with
+\((p,Q)=1\), multiplication by \(Q^{-1}\) identifies the input
+low numerator with the actual \(p^r\) block in the pure \(p\)
+component; its units are unchanged. No \(Q\)-numerator is frozen.
+
+Let \(\theta,\mathcal F\) be a fixed actual angle and a fixed finite
+list of real slots for which every \(|F(\theta+d)|\ge n/\mathcal L\)
+for \(d\in\mathcal F\). The list of slots may contain \(0,d\)
+at the prescribed real displacement \(d\).
+The exact coarse-comb argument gives \(P/\mathcal L\) true
+simultaneously high fine teeth with distinct labels modulo \(P\).
+For clarity, put \(G=\prod_{d\in\mathcal F}|F(\cdot+d)|^2\),
+padding the list to fixed length \(t\ge4\) if necessary. The
+coarse-bin sequence has at most \(\mathcal L\) genuine modes,
+is bounded by \(\mathcal L n^{2t-2}\), and has central value
+at least \(n^{2t-2}/\mathcal L\). Parseval, then Cauchy and the
+cap, give mean \(\ge n^{2t-2}/\mathcal L\). Deleting low teeth
+costs any desired further subpower ratio by bounding the product
+with one factor omitted by the positive fine comb and the
+ordinary \(T_{2t-2}\le\mathcal L n^{2t-4}\) upper. Choose one
+actual high tooth per remaining low label.
+
+The exact true-score Gram and BSG argument in [the depth-four
+high graph, §§1–2](../checkpoints/original-depth-four-high-graph-and-true-lag-cubes.md)
+uses only that \(D/n^2\asymp P\), not that \(P=p\). In detail, the
+pair-score weighted matrix \(K\) of that argument gives many
+differences with \(|F(\eta)|\ge n/\mathcal L\) from those teeth.
+The complete fine fourth mean bounds their ambient number by
+\(\mathcal L D/n^2\asymp\mathcal L P\), including all physical
+lifts. The Cauchy energy and BSG then leave a set \(E\) in the
+actual fine grid, still injective modulo \(P\), with
+\[
+        |E|\ge P/\mathcal L,\qquad |kE-lE|\le \mathcal L P
+                                                \quad(k,l\text{ fixed}).
+\]
+
+For any fixed \(m\) retunes, let
+\[
+      R(a_1,\ldots,a_m)
+        =\#\{u\in E:u+a_i\in E\ (1\le i\le m)\}
+\]
+with exact coordinates modulo \(D\). Its sum is \(|E|^{m+1}\)
+and its support has cardinality at most \(|E-E|^m\le(\mathcal L P)^m\).
+Discard values \(R<P/\mathcal L'\), taking the new subpower loss
+large enough; this deletes a small proportion. For any prescribed
+tuple \((a_1,\ldots,a_m)\bmod P\), the total number of true words
+in all its full residue lifts is at most \(|E|\), by injectivity
+of each \(u+a_i\) given \(u\) and the corresponding low label.
+It follows that \(\ge P^m/\mathcal L\) different low tuples have an
+exact full retune tuple with \(\ge P/\mathcal L\) common original
+anchors. The same lower remains after excluding zero or equal
+low digits at any fixed prime divisor of \(P\) of polynomial size:
+these take \(O(P^m/p)\) low tuples and hence only
+\(O(P^{m+1}/p)\) true words. Choose **one full tuple per low tuple**.
+Its higher digits may depend on the entire low tuple.
+
+For these selected full retunes \(\eta_i=a_i/D\), all the shifted
+slots \(d+\eta_i\), along with the old slots \(d\in\mathcal F\),
+are jointly high at the respective \(P/\mathcal L\) literal
+angles \(\theta+u/D\). For any fixed product of \(t\ge4\) squared
+\(F\)-moduli taken from these slots, the positive fine-mean upper
+\(\mathcal L\) times its ordinary real integral follows from the
+same genuine kernel: each coefficient is bounded by the
+positive integral. The selected true teeth supply the lower
+\[
+                          \int\prod_{\text{slots}}
+                              |F(v+d_{\rm slot})|^2\,dv
+                            \ge n^{2t-2}/\mathcal L .
+\]
+It is one simultaneous integral, not a conclusion pieced together
+from several individual two-angle integrals.
+
+### Two physical marks with the original shift slots left intact
+
+For \(m=r=2\), suppose in addition the true nonzero raw \(p\)-chord
+count is \(\ll\mathcal L n^2/p\), as in the critical all-grid
+bound. With \(U_p(v)=\sum_{s\bmod p}|\sum_{x\equiv s(p)}
+e(vf(x))|^2\), pointwise Cauchy gives \(U_p\ge|F|^2/p\).
+Use the positive real integral
+\[
+ \int U_p(v+d+\eta_1)U_p(v+\eta_2)\,
+                  |F(v+d)|^2|F(v)|^2\,dv
+                        \gg n^6/(\mathcal L p^2).
+\]
+Indeed the same fine mean sees all four actual slots at each
+common anchor. To remove the two same-root diagonals, write
+\(V_p=U_p-n\). At arbitrary shifts the integral of one \(U_p\)
+against the two unmarked squared \(F\)'s is
+\(\ll\mathcal L (n^4/p+n^3)\): for a nonzero marked chord fix its
+score and use the binary difference multiplicity cap \(O(\mathcal
+L n^2)\) for the four remaining terms (sum the bounded true binary
+chord representations and account for a single or double zero);
+the \(n\) diagonal marked roots cost at most \(nT_4\).
+Consequently replacing both \(U_p\)'s by \(V_p\)'s loses at most
+\(O(\mathcal L(n^5/p+n^4))=o(n^6/(\mathcal L p^2))\).
+An equality of two distinct physical roots with exceptional equal
+score can also be removed by restricting to the injective eventual
+range of the fixed cubic; the omitted bounded root set is
+unimportant in the critical extraction. One may alternatively
+assume this injectivity at the outset.
+
+The final signed integral is on actual original octets with
+\(\sum f(P_i)=\sum f(Q_i)\) exactly and with the two nonzero raw
+marks \(P_i\equiv Q_i\bmod p\) in slots \(i=1,2\).
+Its phase is precisely
+\[
+    e\!\left(d\,[f(P_1)+f(P_3)-f(Q_1)-f(Q_3)]
+        +\eta_1[f(P_1)-f(Q_1)]
+        +\eta_2[f(P_2)-f(Q_2)]\right).
+\]
+In particular the original shift still reads slots \(1,3\), and
+the raw marks imply the original binary-score mark modulo \(p\)
+in \(1,2\). Retunes do not enter the equality defining the ledger.
+
+A source-adaptive choice of the four low digits does not cause
+a \(p^4\) loss. For each actual source quartet choose arbitrary
+four functions of that quartet, with values in \(\mathbb F_p\),
+and add four common independent uniform intercepts. Evaluate the
+retuned signed expression row by row, omitting rows whose selected
+low tuple is outside the bank. For every source the chosen low
+tuple is uniform. Interchanging averages yields exactly \(p^{-4}\)
+times the sum of the complete signed integrals over the retained
+low tuples, hence \(\gg n^6/(\mathcal L p^2)\). At least one
+intercept vector attains this lower on the **same** physical
+stock. No rowwise sign or product structure of the bank was used.
+
+For \(1/2<\log_n p<2/3\) a convenient mixed scale is
+\(C_0=p^3Q\asymp n^2\), \(D=p^5Q\). The two additional retunes have
+a joint dense bank of four low \(p\)-digits, but generally retain
+both higher \(p\)-digits and the \(Q\)-numerator. This is not
+the same as two full banks at denominator \(p^3\): in the
+near-sixth model, the bound on the true \(p^3\)-kernel and the
+positive full-grid mean allow only \(\mathcal L\max(1,p^3/n^2)\)
+such high two-angle lags at that denominator, far fewer than \(p^2\).
+A receiving estimate must accept the actual full frequencies.
