@@ -87,6 +87,43 @@ def charts():
     print('PASS physical leading stencil', len(seen), 'words', wraps, 'wraps')
 
 
+
+def two_parameter():
+    # A dense two-parameter image in a three-coordinate proper subspace.
+    # h=(u^2+v^2,2uv,(u+v)^2), Jacobian 4(u^2-v^2).
+    # p as in the one-parameter search: force a 7-step actual non-axis line
+    # of values in the image, then test lifts along distinct field directions.
+    p, D, a, K, q = find()
+    squares = {i*i % p: i for i in range((p+1)//2)}
+    # For increments beta_s, fix v by taking (u-v)^2=1.
+    # Since (u+v)^2 may be odd, use (2u+2v)^2 instead via doubling.
+    # Canonical reps of the three homogeneous outputs are (2z+2,2z-2,4z).
+    slopes = []
+    controls = 0
+    for s in range(1, K+1):
+        z = 1+s*D
+        u, v = (squares[z]+1) % p, (squares[z]-1) % p
+        assert u*v % p != 0 and (u*u-v*v) % p != 0
+        h = ((u*u+v*v) % p, (2*u*v) % p, ((u+v)**2) % p)
+        assert h == (2*z+2, 2*z-2, 4*z)
+        # Gapped, sparse physical places, not a full interval of labels.
+        L = h[0]+p**2*h[1]+p**4*h[2]
+        slopes.append(L)
+        for dirs in [(1, 1, 1, 1, 1, 1), (1, 1, -1, -1, 1, 1)]:
+            base = sum(-h for h in dirs if h < 0)
+            delta = 0
+            for mask in range(64):
+                n = base+sum(h for i, h in enumerate(dirs) if mask >> i & 1)
+                x, y = n*u % p, n*v % p
+                root = ((x*x+y*y) % p)+p**2*((2*x*y) % p)+p**4*((x+y)**2 % p)
+                assert root == L*n*n
+                delta += (-1)**mask.bit_count()*root**3
+            assert delta == factorial(6)*L**3*prod(dirs)
+            controls += 1
+    assert len({b-a for a, b in zip(slopes, slopes[1:])}) == 1
+    print('PASS true multi-parameter leading plane', controls, 'cubes')
+
+
 def projection_controls():
     # Cancellation mod p need not mean physical collapse.
     for p in (71, 127, 257):
@@ -116,5 +153,6 @@ def fifth_scale():
 
 if __name__ == '__main__':
     charts()
+    two_parameter()
     projection_controls()
     fifth_scale()
