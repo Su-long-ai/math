@@ -1,5 +1,9 @@
 # STATUS
 
+## Proved necessary structure / true-total-by-old-mark rectangles (OPEN)
+
+[Exact positive shared-mark matrices](checkpoints/original-shared-mark-rich-folios.md). Retaining the last **true** nonzero difference bounds the same-residue square by \(L(n^4+n^6/p^3)\). Weighted common gates before dyadic selection give complete rich rectangles, same displacement and opposite affine or fixed-curve receivers across distinct genuine totals. The improved \(\delta/2+1/6\) list exponent is at \(p\asymp n^{2/3}\), not \(p\asymp n\). [GitHub Actions 49130152625](https://github.com/Su-long-ai/math/actions/runs/49130152625/job/151131111149): on \(n=14,\ f=X^3,\ T=1,000,514,\ d=1/503,\ q=7\), the finite two-by-two owner tables (sample thresholds, before geometric gates) counted 119735, 45467, 19272 unordered rectangles at \(p=5,11,17\), with exact count and phased mass recomputed by columns. These checks do not prove a probe supply or scalar upper.
+
 ## Proved: any line per actual source in two opposite native readings; scalar cut OPEN
 
 [Proof](notes/support-astra63-arbitrary-source-opposite-affine.md) gives \(LJ n^2\sqrt W+Ln^4\) for \(J\) arbitrary source-adaptive lines, even if different integer lifts choose different equations and both endpoints are allowed. Includes an arbitrary guessed difference, not merely one algebraic over the ratio of source sums. Through-origin lines use a first correction and elliptic good reduction. [Regressions](https://github.com/Su-long-ai/math/actions/runs/49129074887). This is an exclusion, not a source-early supplier.

@@ -219,3 +219,89 @@ def positive_marked_pair():
 
 
 positive_marked_pair()
+
+
+def shared_mark_rectangles():
+    """Positive true H, exact raw lift collisions, two-by-two rich tables."""
+    from collections import defaultdict
+    from itertools import combinations
+    X=range(1,15)
+    n=len(X)
+    chi=[e(Fraction(t,503)) for t in range(503)]
+    q=7
+    for p in (5,11,17):
+        by_cell=defaultdict(Counter)
+        phase=defaultdict(complex)
+        total=Counter()
+        bv=defaultdict(complex)
+        for root in product(X,repeat=4):
+            a,b,c,d=(x**3 for x in root)
+            H=a+b+c+d
+            key=H,(a+b)%p
+            ph=chi[(a+c)%503]
+            by_cell[key][tuple(x%p for x in root)]+=1
+            phase[key]+=ph
+            bv[H]+=ph
+            total[H]+=1
+        T=sum(v*v for v in total.values())
+        assert T==1000514 and T>n**5
+        raw=Counter(x%p for x in X)
+        E=sum(v*v for v in raw.values())
+        dif=Counter(x**3-y**3 for x,y in product(X,repeat=2)
+                    if x!=y and (x-y)%p==0)
+        cap=max(dif.values(),default=0)
+        lifts=sum(v*v for c in by_cell.values() for v in c.values())
+        assert n**4<=lifts<=n**4+4*cap*E**3
+        if p<n:
+            assert lifts>n**4
+        else:
+            assert lifts==n**4
+
+        rich=defaultdict(set)
+        alpha=Counter()
+        for key,c in by_cell.items():
+            H,t=key
+            r=total[H]
+            m=sum(c.values())
+            S=sum(v*v for v in c.values())
+            v=r/(r+p*m)*abs(phase[key])**2
+            alpha[key]=v
+            assert v<=r*m/p+1e-7 and m**2<=len(c)*S
+            # Fixed finite cuts only, no asymptotic assertion.
+            if S*2<=m*m and v*1000>=m*m and r<=p*m*20 and p*m<=r*20:
+                rich[H].add(t)
+        assert sum(alpha.values())+1e-6>=sum(abs(v)**2 for v in bv.values())/(2*p)
+        buckets=defaultdict(list)
+        for H,ts in rich.items():
+            if len(ts)>=2:
+                buckets[H%(2*p),total[H].bit_length()].append(H)
+        hits=other=0
+        mass=via=0
+        for B in buckets.values():
+            for H,H1 in combinations(B,2):
+                if (H-H1)%q==0:
+                    continue
+                assert (H-H1)%(2*p)==0 and (H-H1)//(2*p)%q!=0
+                ts=rich[H]&rich[H1]
+                for t,t1 in combinations(ts,2):
+                    hits+=1
+                    mass+=alpha[H,t]*alpha[H1,t]*alpha[H,t1]*alpha[H1,t1]
+            pairs=defaultdict(list)
+            for H in B:
+                for t,t1 in combinations(sorted(rich[H]),2):
+                    pairs[t,t1].append((H,alpha[H,t]*alpha[H,t1]))
+            for group in pairs.values():
+                counts=Counter()
+                weights=Counter()
+                for H,v in group:
+                    counts[H%q]+=1
+                    weights[H%q]+=v
+                other+=(len(group)**2-sum(v*v for v in counts.values()))//2
+                via+=(sum(weights.values())**2-sum(v*v for v in weights.values()))/2
+        assert hits==other and hits>0 and mass>0
+        equal(mass,via)
+        print("PASS: shared-mark fifth-scale n,p,q,E,lifts,rectangles,weight",
+              n,p,q,E,lifts,hits,round(mass,3))
+
+
+shared_mark_rectangles()
