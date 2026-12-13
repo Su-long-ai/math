@@ -1,3 +1,17 @@
+## Scalar cut / native fixed-frequency swap on the full ledger (OPEN)
+
+[A full two-root swap](checkpoints/original-full-swap-native-one-third.md)
+now admits signed power cancellation on the original \(p\asymp n\)
+matched owners when \(T\ge n^{5+\delta},\ \delta>1/3\).
+The nonzero frequency can vary by exact cell, not by owner.
+The proof extends the sharp plane incidence argument to translates
+of one irreducible nonlinear curve and pays the actual residue-pair
+collision square \(\le Ln^4\), with no global raw-lift cap.
+[Calibration](https://github.com/Su-long-ai/math/actions/runs/49114055456/job/151080188643)
+checks two true ledgers and a separate field-only failure of arbitrary
+scaling below half entropy. No nonzero frequency is forced and the
+unrestricted scalar theorem is open.
+
 ## Scalar cut / triple source intersections on the original cohort (OPEN)
 
 [Three source surfaces](checkpoints/original-triple-source-menus.md): no extra match at \(q\). On typical native \(p\asymp n\) and then typical independent \(q\asymp n^\gamma\), \(0<\gamma\le\delta/16\), a list of \(J\le q^\beta\) tests per actual source covers at most \(L(T/p)q^{-(2-3\beta)/7}\) of the original matched words, any fixed \(\beta<2/3\). These can be actual third parameters, orientations and arbitrary linear corrections. Cubing at a real target exposes a signed-minor nullvector test: characteristic-zero failure at rank three forces a shared complementary raw-sum ratio, priced by a definite norm; nonzero determinant values are averaged over auxiliary primes. [Checks](https://github.com/Su-long-ai/math/actions/runs/49040429734/job/150845281333) include fifth-scale true triples and finite geometric checks separately. This rules out broad menus under an excess; it does not supply one or rule out a surviving central signal.
