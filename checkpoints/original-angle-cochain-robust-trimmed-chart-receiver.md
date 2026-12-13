@@ -82,3 +82,24 @@ In any exact lattice cochain A(t)=tv+w(t), w(t)∈Λ, reduce w modulo pΛ for a 
 Each base point of the last set has at most the p-fold defect palette's size many values. In particular
     |range(w mod pΛ)|≤(2K)^p = n^o
 for fixed p and fixed-fold subpower K. Hence one can retain subpower base mass in one genuine lattice coset and divide that coset modulus by p. This is not directly iterable without loss: the retained base domain is not full, and using growing p instead requires the genuine growing defect fold.
+
+
+## 6. Robust sparse coordinates of arbitrary formal rank
+
+One can avoid a formal rank cost if the good lifts \(z\) lie in
+\(\{0,1\}^{K}\) with Hamming weight at most a fixed \(L\), with
+\(K=n^{o(1)}\), and the same high-probability true four-term identities
+hold. This is a conditional alternative to the small-box chart, not an
+assertion that any true palette admits such sparse labels.
+
+The projection coordinate BLR test for every subset has error \(O_L(\epsilon)\), independently of \(K\); the recovered frequency for a subset is exactly the sum of its singleton frequencies by multiplicativity on disjoint subsets. A signed subset is handled by one positive and one negative subset. Thus the rounded carry in §2 costs only \(O_L(\sqrt\epsilon)\), not \(O(\sqrt{K\epsilon})\). Each coordinate with nonzero winding has mean at least \(1/2-O_L(\epsilon^{1/3})\) as in §4. Since the coordinate sum of \(A\) is at most \(L\), there are \(O(L)\) nonzero winding coordinates.
+
+For clarity the simultaneous scalar rounding of the other coordinates has a dimension-free estimate. For a vector \(a\) of the zero-winding coordinates, \(0\le a_i\le1,\ \sum a_i\le L\), draw independent Bernoulli subset indicators \(\nu_i\) with parameter \(p_L>0\) sufficiently small depending only on \(L\). Write
+\[
+J(a)=\mathbb E_\nu |e(\nu\cdot a)-1|^2,\qquad
+\mathbb E_\nu e(\nu\cdot a)=\prod_i(1-p_L+p_Le(a_i)).
+\]
+Taking absolute values in the last product gives \(\sum_i d(a_i,\mathbb Z)^2\ll_L J(a)\): use
+\(|1-p+pe(a)|^2=1-4p(1-p)\sin^2(\pi a)\) and \(\sum_i\sin^2(\pi a_i)\ll L\). Also its argument in the branch near zero equals \(p_L\sum_i\sin(2\pi a_i)+O_L(\sum_i d(a_i,\mathbb Z)^2)\), by expansion of the logarithms, with no wrap since \(p_L L\) is small. When \(J(a)\) is small the argument has modulus \(O(\sqrt{J(a)})\). There are at most \(2L\) coordinates above \(1/2\), whose total distances from 1 are \(O_L(\sqrt{J(a)})\) by Cauchy. For the remaining coordinates, \(\sin(2\pi a_i)\gg a_i\) on \(0\le a_i\le1/4\), while the mass with \(1/4<a_i\le1/2\) is bounded by four times their sum of squares. Therefore \(\sum_i d(a_i,\mathbb Z)\ll_L\sqrt{J(a)}\), including large \(J(a)\) by the bound \(\sum a_i\le L\). Averaging \(J(A_{\rm zero}(t))=O_L(\epsilon)\) uses the subset Fourier tests. Together with the \(O(L)\) active coordinates this gives \(E\|e_t\|_1=O_L(\sqrt{\epsilon})\) in the nearest-integer rounding from §2.
+
+In the rounded-\(j\) argument, the integrated squared phase error from multiplying by the bounded-coefficient \((\nu_j-j\phi/q)\cdot e_t\) is bounded by \(O(E\|e_t\|_1)=O_L(\sqrt\epsilon)\), uniformly in \(j\). Thus the full average still gives exact physical-deck recovery on \(1-O_L(\sqrt\epsilon)\) mass after identifying the winding grade. On a nearly full subset the zero-coordinate rounded offsets are binary and have at most \(L\) ones: their integer sum is at most \(L+\|e_t\|_1<L+1\). Hence there are only \(\binom{K+L}{L}=n^{o(1)}\) possible offsets there. Fix one taking subpower mass. The remaining \(O(L)\) coordinates supply a bounded box, and the fixed offsets only add a fixed angular translate to the receiver of §3 (which does not affect cubic occupancy). Consequently any such near-six bright section is excluded for a sufficiently small error depending only on \(L\), independently of the formal rank \(K\). A sparse lift of this kind still needs to be supplied by the genuine relation network.
