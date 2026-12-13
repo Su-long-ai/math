@@ -1,0 +1,58 @@
+# True high-angle banks from a truncated level, above any fixed excess
+
+**Proved unconditional bank supply at the actual amplitude scale.** It uses a positive finite-bandwidth approximation to one true amplitude level, not a small-doubling hypothesis on the whole score set. It gives a dense projection to the native lower digits using a genuine common real center. It does **not** localize the actual teeth in a short real arithmetic band, make their higher digits interchangeable, or prove the sparse cubic eighth-moment bound.
+
+Let \(f\) be fixed, \(A\subset[-M,M]\) literal integers, \(M\le n^C\), \(n=|A|\), \(F(v)=\sum_{x\in A}e(v f(x))\), \(T=T_8(A)\ge n^{5+\delta}\) for fixed \(\delta>0\). All \(L\)'s below are subpower. The fourth moment is \(\le Ln^2\) by the binary cubic divisor bound. In the original circle, choose a dyadic \(V\) for which
+\[
+ G(v)=|F(v)|^8\,1_{\{V\le |F(v)|<2V\}},\qquad
+                  T_V=\int G\ge T/L .
+\]
+By first omitting \(|F|^4<T/(2T_4)\), which costs at most \(T/2\), one may assume \(V^4\gg T/T_4\), with fixed harmless constants at endpoints of dyadic bins. Thus \(V^4\gg T/(Ln^2)\) and \(V\le n\). Set
+\[
+       C_V=V^8/T_V,\qquad
+       n^{1+\delta-o(1)}\ll C_V\ll n^{3-\delta+o(1)} .
+\]
+Fix \(p\asymp n^\beta\) prime with \(0<\beta<\min(\delta,1/2)\) and a fixed integer \(r\ge1\); put \(P=p^r\). For almost all such primes \(p\), and almost all primes \(Q\asymp C_V/p\), put \(C_0=pQ\) and \(D=P C_0\). Then there is one **actual real center** \(\theta\), and at least \(P/L\) different \(b\bmod P\), such that for some \(j\bmod C_0\),
+\[
+                   \left|F\!\left(\theta+\frac{b+Pj}{D}\right)\right|
+                                       \ge V/2 .                \tag{1}
+\]
+All frequencies in (1) are genuine exact points of the circle; in particular the smoothing below does not force one to change the selected displacement.
+
+## 1. Positive polynomial-height cutoff and a divisor square mean
+
+The function \(G\) is bounded by \(O(V^8)\), has mass \(T_V\), and \(\|G\|_2^2\le O(V^8 T_V)\). Take \(g=G*K_R\) for the nonnegative normalized Fejér kernel, with \(R=n^{C_1}\) an integer and \(C_1\) a sufficiently large fixed constant depending only on \(C\) and \(f\). Then \(g\ge0\), its mass is unchanged, its squared norm is no larger than that of \(G\), and its Fourier support lies in \(|z|<R\).
+
+The smoothing can be chosen uniformly so that at any point with \(|F(v)|<V/2\), one has \(g(v)\le n^{-A_0}\) for any desired fixed \(A_0\). Indeed \(\|F'\|_\infty\ll_f nM^3\), so a true radius \(c_f V/(nM^3)\) around such a point misses the support of \(G\). The normalized Fejér tail outside radius \(\tau\) is \(O(1/(R\tau))\). A fixed sufficiently large \(C_1\) suffices since the input height is polynomial. This uses only a positive approximation for a local support implication, not an assumption that \(G\) is an exact low-frequency polynomial.
+
+For any modulus \(m\), write \(C_m g(v)=m^{-1}\sum_{a\bmod m}g(v+a/m)\). Exact Parseval gives
+\[
+          \|C_m g\|_2^2=T_V^2+
+                         \sum_{\substack{0\ne z\\m\mid z}}|\widehat g(z)|^2 .
+\]
+First average the nonzero coefficient sum over \(p\); each nonzero \(z\) of polynomial height has \(O(1)\) prime divisors in the fixed \(p\)-dyad. Then for a typical \(p\) average over the \(Q\)-dyad, which is at a fixed positive polynomial scale. Allowing subpower factors in the two Markov selections gives
+\[
+         \|C_{C_0}g\|_2^2\le T_V^2+
+               \frac{L}{pQ}\|g\|_2^2\le L T_V^2.
+\]
+No small support cardinality, small doubling, or cancellation of absolute Fourier weights is needed. The same upper holds for \(C_D\), since it keeps a subset of the same nonnegative squared coefficients.
+
+## 2. One common center and genuine occupied lower digits
+
+Let \(Z_b(\theta)= C_{C_0}g(\theta+b/D)\). Then
+\(C_Dg(\theta)=P^{-1}\sum_b Z_b(\theta)\). Its mean in \(\theta\) is \(T_V\); Paley–Zygmund using the squared bound above finds \(C_Dg\ge T_V/2\) on a set of measure \(\ge1/L\). Meanwhile
+\[
+           \int_{\mathbb T}\sum_b Z_b(\theta)^2\,d\theta
+                   =P\|C_{C_0}g\|_2^2\le L P T_V^2.
+\]
+Markov with an adjusted subpower loss therefore allows a choice of \(\theta\) on the high set for which \(\sum_b Z_b^2\le L P T_V^2\).
+
+Discard from each comb \(Z_b\) the individual teeth with \(|F|<V/2\), without moving any tooth. The trimmed part loses at most \(n^{-A_0}\) per normalized comb by the smoothing support implication; squared sums can only decrease since \(g\ge0\). The remaining total over \(b\) is then \(\gg P T_V\). Cauchy's inequality shows it is supported on \(\ge P/L\) different \(b\)'s, proving (1).
+
+## 3. What it does and does not feed
+
+These genuine reduced numerators can be selected after \(p,Q,\theta\), and their powers of \(V\) are the same for every selected root sum. Sending \(\eta=(b+Pj)/D\) to \(p\eta\) gives frequencies modulo \(P Q\) with the same distinct low \(b\) scale (multiplication by a unit in the low block merely relabels). The high band veto can be used at this **variable coarse size** \(C_V\): in its true-shell calculation the small-physical-chord tail ratio is \(pQ\,m^3/(R_{\rm shell}^2 V^4)\ll L n V^4/T_V\ll L n^{-\delta}\), since \(pQ\asymp V^8/T_V\). The diagonal and main kernel ratios are unchanged. Choose \(r\beta>1-\delta\) for a dense \(P\)-position short-band veto. This yields actual banks at arbitrary fixed excess and excludes their concentration in any one of the stated short arithmetic bands.
+
+The argument distinguishes **bottom-digit density** from **ordinary short-band density**. There is no implication that many of the selected high \(j\)'s share the same real coarse cell or form a low-complexity true \(Q\)-graph. It also does not assert \(q\)-independent \(H\)-peaks or source-adaptive genuine nonlinear phase supply. The remaining structural step is to relate the supplied high graph to a receiver that tolerates its actual high digits, or to derive a stronger localization or incompatibility from the true cubic input.
+
+The [finite companion regression](../experiments/original_truncated_level_bank.py) checks the positive cutoff, exact discrete Parseval/grouping, and one common center on actual cubic samples; no asymptotic level supply is inferred from the test.
