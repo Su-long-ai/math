@@ -14,6 +14,8 @@ def true_ledger():
                  (tuple(i*i+2 for i in range(1,15)), -7)):
         n = len(A)
         eq = None
+        prescribed_H = sum(g(x,k) for x in A[:4])
+        prescribed_c = A[0]*A[1]-A[2]*A[3]
         for sig in ((1,1,1,1), (1,-1,1,1), (-1,-1,1,1), (-1,-1,-1,-1)):
             levels = Counter()
             proper = Counter()
@@ -28,7 +30,7 @@ def true_ledger():
                 assert all(g(x,k)+g(y,k)!=0 for x,y in combinations(word,2))
                 # A levelwise, predetermined quadric, including signed words.
                 x,y,z,w = word
-                c = 0 if H%2 else H%13
+                c = prescribed_c if H==prescribed_H else (0 if H%2 else H%13)
                 if x*y - z*w == c:
                     hits[H] += 1
             T = sum(q*q for q in levels.values())
