@@ -286,9 +286,10 @@ def pure_growing_face_family():
         assert g1%p and AA%p and (T0-T1)%p and g1>3*w
         assert (g2-g1)%p==0 and (g2-g1)%p**2
         W=(g2-g1)//p
-        C=2*W
-        l=T0*C*C
-        A0=T0*C
+        base=2*W
+        l=T0*base*base
+        A0=T0*base
+        C=64*base  # fixed enlargement to reach strict common-shell signs at finite p
         for depth in (4,5,6):
             lam=p**(depth-2)
             d=-lam**2*C*C
