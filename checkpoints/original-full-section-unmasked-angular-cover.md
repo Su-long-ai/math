@@ -57,3 +57,30 @@ For D=d³ and an actual raw class x=r+dh, the same exact formula gives
     U(u)=g(du),
 
 where a,b are the cubic and quadratic coefficients and the last error is an allowed signed defect. The one-variable U convolution uses frequencies ξ mod d², so its pullback has e_{d³}(ξ(f(x)−f(r))) and a mask depending only on r mod d, not r mod d². This standalone truncated identity has no small menu for the source of ξ and no lower bound on two true nonzero returns. Removing the r-mask by full-section smoothing recovers (4) while restoring the entire D grid.
+
+## 5. Rootwise Fourier reconstruction and one common shift
+
+There is a stronger conclusion if q is chosen to distinguish all palette values, for example with the earlier divisor count at q≤K² log^O(1)(n). For each actual x define p_{x,b}≥0 by the pointwise identity
+
+    e(−αf(x))ρ_α(u_x)=Σ_b p_{x,b}e(αb),  Σ_b p_{x,b}=1,
+    u_x=f(x) mod D.
+
+For each center α set
+    d_λ=(1/q)Σ_{b∈P}e(−(α+λ/q)b).
+It follows by orthogonality that, simultaneously for every actual x,
+
+    e(αf(x))=Σ_{λ mod q} d_λ e(−λ f(x)/q)ρ_{α+λ/q}(u_x).
+
+Moreover Σ_λ|d_λ|≤√K by Cauchy and the injective q-projection of P. Thus the original cubic phase at every real center has an exact representation on X by residue characters of qD, with total absolute coefficient ≤√K. It also has a uniform ε-approximation on X with O(K ε^(−2)log(2n)) such characters by sampling the coefficient measure (sample its complex unit phase as well; Hoeffding and union bound). The dictionary is a dictionary in the *score*, not a low-dimensional convex chart in the raw roots or a short real Bohr translation. It gives a statement for all root weights without having to extract a different good section for each weight.
+
+For a common-frequency bilinear form, let k run in Z/DZ and define
+
+    C_θ(α;k)=Σ_x e((θ−α)f(x))ρ_α(u_x+k)overline(φ_α(k)).
+
+For each k its pointwise exponent has one more true signed additive defect than in (1), so a fixed palette can again be separated by a single auxiliary q. Its coefficients w_{k,b}(θ) sum to F(θ), as probability weights per actual x still sum to one. Fourier orthogonality in k gives the exact identity
+
+    E_k C_θ1(α;k) overline(C_θ2(α;k))
+       =Σ_{ξ mod D}|φhat_α(ξ)|^6
+           F(θ1−α+ξ/D) overline(F(θ2−α+ξ/D)),
+
+with the same ξ in both factors. For each center α₀, averaging this over α=α₀+λ/q makes the left side E_k Σ_b w_{k,b}(θ1)overline(w_{k,b}(θ2)). In particular as a kernel in any finite list of θ, it dominates F(θ1)overline(F(θ2))/K in positive semidefinite order. The assertion follows by testing an arbitrary linear combination in θ and applying Cauchy to the b-sum for every k. This retains each actual θ1−θ2, but it is not a pointwise positive lower bound at that pair: positive semidefinite domination does not compare off-diagonal entries. Cross-term signs and sufficient charge on any specified real d remain unproved.
