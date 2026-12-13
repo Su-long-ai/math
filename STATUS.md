@@ -1,5 +1,17 @@
 # STATUS
 
+## Proved power-many fixed-order defects for bounded-degree readouts (OPEN)
+
+[Macro-block grid and maximal shuffle](checkpoints/original-shuffle-vertical.md):
+arbitrary overlapping D-letter interactions with subpower alphabets
+and full-exponent truth force N^c different top defects at order
+2^(dD−1) for some fixed c>0. No coefficient sign assumption.
+[Exact controls](https://github.com/Su-long-ai/math/actions/runs/49165857046/job/151245108115)
+include two injective readouts on a genuine weight-six block grid:
+one top defect −90 and one cancelling to zero despite a three-edge
+matching. This is neither the sharp exponent d on that class nor a
+witness theorem for unparameterized sets.
+
 ## Proved sharp fixed-order vertical growth at arbitrary additive digit rank (OPEN)
 
 [Entropy partition](checkpoints/original-product-entropy.md) gives

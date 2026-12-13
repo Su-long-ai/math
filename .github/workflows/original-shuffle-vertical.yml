@@ -1,0 +1,17 @@
+name: Original signed shuffle and true block cube
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'experiments/original_shuffle_vertical.py'
+      - 'checkpoints/original-shuffle-vertical.md'
+      - '.github/workflows/original-shuffle-vertical.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_shuffle_vertical.py

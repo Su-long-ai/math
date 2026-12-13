@@ -1,3 +1,19 @@
+## Bounded-order vertical witnesses even with dense digit interactions (OPEN)
+
+[Maximal shuffle](checkpoints/original-shuffle-vertical.md), research
+tip f5d5bd29, [exact controls](https://github.com/Su-long-ai/math/actions/runs/49165857046/job/151245108115).
+For arbitrary overlapping tables of at most D digits each, subpower
+alphabet sizes and full-exponent true words, D_K contains at least
+N^c distinct values for some fixed c>0 at K=2^(dD−1). Includes real
+polynomials of fixed total degree on arbitrary-rank integer boxes.
+A genuine finite macro-block grid suffices: top terms of P^d cannot
+all cancel on sufficiently large matchings, by row-sign Ramsey and a
+maximal ordered shuffle. Small matchings allow degree reduction.
+A prime avoiding any short list of nonzero defects then turns this
+into a power count. Does not yet give the sharp exponent d or supply
+charts for arbitrary sparse inputs. Test local interactions for a
+stronger conclusion.
+
 ## Unbounded digit rank / true product entropy (OPEN)
 
 [Entropy partition](checkpoints/original-product-entropy.md), research
