@@ -51,9 +51,9 @@ Then their number is at least
 In particular when \(T=n^{5+\delta+o(1)}\) this is
 \(n^{14/3+4\delta/3-o(1)}\), above the fifth power if \(\delta>1/4\).
 For a substantial dyad at ordinary triple height \(\lambda L\) on
-**either** sign below, the stronger bound \(T/L\) holds. We do not
-demand the external witnesses of the two chords be disjoint from the
-octet. Each pair of witnesses costs at most \(L\) in multiplicity.
+**either** sign below, the stronger bound \(T/L\) holds. In fact one may impose that **all twelve roots** (including
+the four witnessing the two chords) are distinct. The choices
+of witnesses cost at most \(L\) in multiplicity.
 
 ## 2. A dyad of each sign from the very same sixth solutions
 
@@ -195,7 +195,21 @@ Both costs are \(o(Tg^{-2/3}/L)\) for any fixed losses absorbed in
 \(L\), since \(\lambda/g^{2/3}\) grows by a fixed power. Finally
 \(h=\pm k\) repeats an opposite corner score. Either repetition costs
 at most \(T_4^2\), by \(\sum R(z)^2=T_4\) and
-\(\sup_t(R*R)(t)\le T_4\). This proves (2).
+\(\sup_t(R*R)(t)\le T_4\). For the stronger twelve-root conclusion,
+choose witnesses \(a_1-a_2=h,\ c_1-c_2=k\), so that
+\(z_{ij}=y-a_i-c_j\) for a common \(y\).
+Alongside the original octet there are two more actual octets
+\[
+ z_{11}+a_1+c_1=z_{22}+a_2+c_2,\qquad
+ z_{12}+a_1+c_2=z_{21}+a_2+c_1.
+\]
+Every pair of the twelve slots occurs together in at least one of
+these three octets. Either new octet gives \(y\) and the four
+witness scores, hence both missing corner sums, with at most
+\(L\) remaining binary choices. The first octet also lifts with
+multiplicity at most \(L\), since both axes are nonzero. Thus
+any repeated slot in the entire twelve-root configuration costs
+\(O(LnT_6)\), not the crude \(O(Ln^5)\). This proves (2).
 
 [Finite controls](../experiments/original_two_chord_directions.py)
 check the two sign counts, the exact mixed ledger, actual output
@@ -245,7 +259,7 @@ The nonzero integer difference has at most \(L\) prime factors, so
 the mean weighted cost is at most \(LP n T_6\), by §3. Similarly
 equal columns but unequal rows cost \(LQ n T_6\). Both equal cost
 \(LPQn^4\), since \(\sum_{y,a,c}G_y(a,c)^4\le L n^4\).
-On distinct rows and columns any improper output or repeated
+On distinct rows and columns any improper twelve-root lift or repeated
 unsigned axis costs only a further \(L\) on average by independent
 divisor bounds on the two **nonzero** differences, using the
 multiplicity and costs in §§2 and 5. Markov thus removes all the

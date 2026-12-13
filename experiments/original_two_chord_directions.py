@@ -21,6 +21,12 @@ def counts(S):
     for i, j in combinations_with_replacement(range(n), 2):
         if i != j:
             pairs[S[i]+S[j]].append((1 << i) | (1 << j))
+    witness = defaultdict(list)
+    for i,x in enumerate(S):
+        for j,y in enumerate(S):
+            if i != j:
+                witness[x-y].append((x,y,(1 << i) | (1 << j)))
+    twelve = 0
     two = weighted = proper = repeated_axes = 0
     for z, m in R.items():
         steps = [v-z for v in R if v-z in D]
@@ -39,12 +45,16 @@ def counts(S):
             for a, b, c, d in product(pairs[z], pairs[z+h], pairs[z+k], pairs[s]):
                 if (a | b | c | d).bit_count() == 8:
                     proper += 16
+                    for (a1,a2,ma), (c1,c2,mc) in product(witness[h],witness[k]):
+                        assert z+a1+c1 == s+a2+c2 == z+h+a2+c1 == z+k+a1+c2
+                        if (a|b|c|d|ma|mc).bit_count() == 12:
+                            twelve += 16
     assert proper <= two <= T
     assert two <= weighted
     assert two-proper <= 28*n*T6 + repeated_axes
     assert repeated_axes <= 2*C[0]**2
     print('PASS n,T6,T8,two,weighted,proper-different-axes',
-          n, T6, T, two, weighted, proper)
+          n, T6, T, two, weighted, proper, '12-distinct lifts', twelve)
     return R, r, T6, T, weighted, proper
 
 
