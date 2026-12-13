@@ -33,7 +33,13 @@ centered indicator equals one at every actual target. This is not
 an assertion that the actual integer targets are uniformly distributed.
 The upper for a fixed nonzero frequency from the native transfer has
 a much weaker exponent than the lower in (1) would require to rule out
-the center.
+the center. In fact if \(\gamma_{P,a}\) denotes the average of
+\(e_p(a\Delta(P,R))\) over the complete smooth affine target curve,
+the exact expansion used there also gives
+\(C p^{-1/2}\sum_{a\ne0}\alpha(P,a)\gamma_{P,a}=1\)
+for every retained \(P\). Thus subtracting that complete-curve
+contribution makes the **weighted sum** of the residual probes zero;
+(1) alone cannot supply an above-background residual.
 
 ## 2. Improved first Fourier moment on a small actual cell
 
@@ -143,4 +149,8 @@ upper on the original scalar moment.
 [Finite calibration](../experiments/check_astra63_forced_swap_image.py)
 checks the exact Fourier identities on two proper integer ledgers,
 the field image gates, and the directional fourth-moment count on
-separate actual small cells. These are not an asymptotic proof.
+separate actual small cells. The tiny \(p=17\) check explicitly
+skips and counts 1,836 source occurrences with full image, for which
+the centered image multiplier is undefined. No such skipping is
+needed asymptotically after the displayed degree-five gates.
+These checks are not an asymptotic proof.
