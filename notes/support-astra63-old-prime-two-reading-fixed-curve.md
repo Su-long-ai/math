@@ -1,0 +1,63 @@
+# A fixed curve in two unknown double-swap readings is sparse on the native marks
+
+**Local receiver, not a source-menu supplier or resolution of the eighth moment.** Use the identical physical marked cells \(i=(z,t)\), with \(s=z-t\bmod p\), of the [unknown common double-swap receiver](support-astra63-unknown-common-double-swap-receiver.md), at \(p\asymp n\). Write \(W=\sum_i m_i^2\) and \(L=n^{o(1)}\) at polynomial height. Within each cell let \(\Phi_i\) be any fixed nonconstant polynomial in two secant parameters of bounded bidegree, with
+\[
+                             \Phi_i(0,0)\Phi_i(1,1)\ne0.          \tag{1}
+\]
+This can depend arbitrarily on the true cell and old prime, but must be fixed within the cell. The number of original marked records whose two actual readings \(l\) and \(l'\) in orientations \({\rm id},(12)(34)\) lie on \(\Phi_i(l,l')=0\) is at most
+\[
+                             O\big(Ln^2\sqrt W+Ln^4\big).
+\]
+A fixed list of \(J\) polynomials costs a factor \(J\) in the first term; the second pays a common geometric deletion. This includes \(l'-l=\eta\) for **every** fixed difference \(\eta\): for nonzero \(\eta\) use (1), and at zero use the previous cubic receiver. It also includes \(l+l'=1\) and every centered affine relation \(l'-\tfrac12=k(l-\tfrac12)\) with \(k\ne1\). Any fixed pair of opposite orientations, including \((12),(34)\), follows by swapping either shore within its binary levels. The polynomial need not be symmetric, irreducible, or inherited from an a priori model.
+
+## 1. Optical leading terms of the exact elimination
+
+As in the companion, \(Q_{P,l}=A+lB\), \(C=A+B\), so \(l=A/(A-C)\); write primes for source \(\tau P=(12)(34)P\). We continue to use \(P\)'s binary sums/differences \(u_j,r_j\) and \(Y\)'s \(v_j,d_j\). On \(E_t\times E_s\), \(C(P,Y)=A(Y,P)\); the same reversal interchanges \(A',C'\). The separate source/target degrees of \(A\) are \((2,1)\) and of \(C\) \((1,2)\), with constant true level in that cell. For bidegree \((a,b)\) homogenize the test:
+\[
+ (A-C)^a(A'-C')^b\,\Phi_i\!\left(\frac{A}{A-C},\frac{A'}{A'-C'}\right)=0. \tag{2}
+\]
+Bound its entire zero set. Its leading term in the source variables is
+\(\Phi_i(1,1)A_{\mathrm{top}}^a(A'_{\mathrm{top}})^b\); in target variables it is \(\Phi_i(0,0)(-C_{\mathrm{top}})^a(-C'_{\mathrm{top}})^b\). These top parts are statements after taking actual local leading coefficients of the relevant quadratic forms. They hold at a pole even if a particular factor vanishes, in which case that lowest necessary leading equation is zero; no division by that factor is used. In particular one can apply (2) to true rational data by clearing denominators first, instead of claiming all rational parameter residues are defined at exceptional primes.
+
+Besides the companion's finite-level/repetition gates, delete blocks with \(u^2+3r^2=0\) (and likewise in the target). This is at most two fixed raw scalar lines \(a^2-ab+b^2=0\) and costs \(LE_p(A)n^2\ll Ln^3\) physical owners by Cauchy in raw residue counts, hence \(Ln^4\) original marked pairs by \(m_i\le Ln\). If \(\kappa=0\) this deletion is redundant when the level is nonzero. For fixed good source, a one-sided pole, or the uniquely fastest pole, contributes to \(C,C'\) a quadratic leading coefficient whose product is nonzero. At the special binary infinity \(v\sim4t/(3d^2)\), both leading terms are \(u d^2/4\); at a nonspecial one with \(d/v\to\zeta,\ \zeta^2=-1/3\), their product is \(v^4(u^2+3r^2)/36\). So neither factor vanishes. By the top target term of (2), the row polynomial cannot be identically zero and both projections of every good affine row component are nonconstant and balanced at infinity. The top source term yields the same statement in reverse. These are the exact same projection properties as in the previous note; no extra lower-order secant calculation is needed.
+
+## 2. A special-special corner forbids all but finite ratios
+
+If a source curve in a hypothesized product has a special-special corner, scale its two raw differences as \(r_1\sim2H,\ r_2\sim2wH\), \(w\ne0\). The top source part of \(A\) and \(A'\) then agrees and is \(v_1+w^2v_2\). Thus the target lies in \(v_1+w^2v_2=0\). That equation disallows both offcorners with exactly one special binary infinity. Both target projections are onto; so it has a special-special corner. There write \(d_2\sim Jd_1\), giving \(J^2=-w^2s/t\). At this target corner the top parts of \(C,C'\) are \((u_1+J^2u_2)/4\). Therefore the source satisfies \(u_1+J^2u_2=0\). Return to its original corner where \(u_2/u_1\to s/(w^2t)\); this requires \((s/t)^2=1\). The same proof works starting on the target by exchanging \(\Phi_i(0,0)\) and \(\Phi_i(1,1)\) in the leading analysis. Hence outside the finite ratios neither curve has a special-special corner.
+
+## 3. Offcorners force incompatible linear planes
+
+The two source projections are onto with no special-special corner. Use a source corner with the first factor special and second nonspecial, scaled by \(r_1/2\sim H,\ r_2\sim RH,\ u_2\sim UH,\ u_1=O(H^{-2})\), \(R^2=-U^2/3\). The top source parts of \(A,A'\) are
+\[
+                    v_1+(U^2/6)v_2\ \pm\ (UR/2)d_2 .
+\]
+The irreducible target selects a vanishing one of these factors that is present in (2). It follows that \(d_2=\alpha v_1+\beta v_2\), with \(\beta/\alpha=U^2/6\) and \(\beta^2=-1/3\). The opposite source corner similarly yields \(d_1=\gamma v_1+\delta v_2\) with \(\gamma^2=-1/3\). All four coefficients are nonzero. Put \(h=v_1v_2\) on the target curve. The exact binary equations are now
+\[
+ \begin{pmatrix}
+ 4\kappa+6\gamma\delta h & 3\delta^2 h\\
+ 3\alpha^2 h & 4\kappa+6\alpha\beta h
+ \end{pmatrix}
+ \binom{v_1}{v_2}
+ =\binom{4t}{4s}.                                                 \tag{3}
+\]
+Here \(h\) is nonconstant: if it were a nonzero constant, the first row gives a nontrivial affine line (its second coefficient is nonzero) whose intersection with \(v_1v_2=h\) is finite; and \(h=0\) does not occur identically on a good curve.
+
+For \(\kappa\ne0\) the determinant of (3) is nonzero at \(h=0\), so scalar inversion in the rational function field of \(h\) gives \(h=N_1(h)N_2(h)/\det(h)^2\). This cannot be an identity because \(N_1(0)N_2(0)=256\kappa^2ts\ne0\). This does not assume that the \(h=0\) point is on the affine good curve; it compares polynomials at zero because \(h\) is nonconstant. For \(\kappa=0\), if the constant matrix after stripping \(h\) is invertible, \(v_1,v_2\) are constant multiples of \(1/h\), also impossible. In the rank-one case (3) forces
+\[
+                       \alpha\delta=4\beta\gamma,\qquad
+                       s/t=\frac{\alpha^2}{2\gamma\delta}
+                           =-\frac{3\alpha^3}{8\beta}.             \tag{4}
+\]
+
+Now a target corner with the first factor special exists. On it \(d_1/v_2\to\delta\) and \(d_2/v_2\to\beta\) by the two target linear equations. At this corner, used in reverse, the normalized raw leading coefficients are \(U'=2/\delta,\ R'=2\beta/\delta\). The source counterpart of the first linear equation thus has \(\beta'/\alpha'=(U')^2/6=2/(3\delta^2)\) and \((\beta')^2=-1/3\). Use the opposite target corner as well. The same necessary rank-one calculation for the original source gives
+\[
+             s/t=-3(\alpha')^3/(8\beta')
+                     =27\delta^6/64=64/(27\alpha^6),
+\]
+where the last step uses \(\alpha\delta=4\beta\gamma\). But (4) gives \((s/t)^2=-27\alpha^6/64\). Thus \((s/t)^3=-1\), a fixed finite level-ratio gate. This completes product exclusion for both pure and nonpure cubics; it is the ratio, not the actual coefficients of an adapted polynomial, that specifies the discarded cells.
+
+## 4. Counting on the original physical stock
+
+Only the fixed finite \(s/t\) exceptions, singular levels, repeated raw residue and fixed scalar quadratics were removed, costing \(Ln^4\) as above and in §5 of the companion. On the remaining good open, uniform bounded bidegree of (2) gives bounded row-component degree; any good target curve can lie in only boundedly many good reduced source rows, else a product would exist. The identical bounded-degree graph, physical target multiplicity dyads and \(\sum_i m_i^2\ell_i\le E_p(A)^4\) from the companion apply. They yield \(Ln^2\sqrt W\), and any true signed sum with absolute weights \(\le1\) is bounded by this positive upper with the deletions.
+
+This does not directly permit a polynomial selected independently for every actual source, unbounded complexity, or relations passing a diagonal endpoint except the separately proved equality case. A significant true overcount captured by a small cellwise list of difference residues or polynomial curves would be excluded here, but no such capture follows from the eighth-moment excess by this argument.
