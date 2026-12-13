@@ -1,5 +1,20 @@
 # STATUS
 
+## Proved common score translation and invertible affine mixing with a simultaneous raw divisor (OPEN)
+
+[Raw mesh and affine mixing](checkpoints/original-native-raw-mesh-one-affine-parameter.md):
+the positive test is inside each horizontal score class; the row
+wave excludes literal equalities before clipping. Averaging reciprocal
+centres costs just one candidate centre on an unequal-class contact.
+For q~n, p~n^alpha, alpha<delta, affine labels may be requested in
+differences of sets of size n^(1-delta+alpha+o); for fixed scale the
+centre is unrestricted, or for free scale the centre list need only
+have n^(1-delta+o) entries. The scale is global, not a per-octet
+free choice. True-cube finite calibrations at q=11,17,23,29,41 check
+the affine and inverse maps modulo pq, collisions and exact signed
+clipping. No global fifth-power inequality follows without a matching
+integer upper.
+
 ## Proved true raw CRT rectangle supply by clipping and a six-cycle estimate (OPEN)
 
 [Raw CRT rectangle proof](checkpoints/original-raw-crt-rectangle-hexagon.md):

@@ -1,3 +1,18 @@
+## Scalar cut / a unique affine two-source decoder on a simultaneous raw mesh, every fixed excess (OPEN)
+
+[One-parameter affine map](checkpoints/original-native-raw-mesh-one-affine-parameter.md).
+For any T>=n^(5+delta) keep the native q~n singleton chart, a second
+raw prime p<=n^(delta-eta) on all four horizontal chords, v divisible
+by pq, the actual same d and eight distinct roots. A common nontrivial
+invertible affine map of the two source scores in one book (inverse
+in the other) then recovers all four targets, on at least T/(L(pq)^3)
+signed stock with a bounded lag weight; at d=0 no weight needed.
+Any sufficiently large difference-set menu works for the parameter.
+A short centre menu is also possible if the single global scale may
+be chosen. These are thin decoded sets, not full-mass control. Next
+test their true two-book integer correlations across simultaneous raw
+meshes rather than substituting modular equalities. Main proof OPEN.
+
 ## Scalar cut / crossing two raw axes and paying the hexagon (OPEN)
 
 [True raw CRT rectangles](checkpoints/original-raw-crt-rectangle-hexagon.md)
