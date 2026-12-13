@@ -1,0 +1,17 @@
+name: True digit-pair stencils and vertical transfer
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'experiments/original_full_digit_vertical_pairs.py'
+      - 'checkpoints/original-full-digit-vertical-pairs.md'
+      - '.github/workflows/original-full-digit-vertical-pairs.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_full_digit_vertical_pairs.py

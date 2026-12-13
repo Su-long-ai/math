@@ -1,3 +1,21 @@
+## Actual full-digit secants / positive vertical fibre at fixed order (OPEN)
+
+[Full digit-pair theorem](checkpoints/original-full-digit-vertical-pairs.md),
+research tip b5dc0f36, [exact controls](https://github.com/Su-long-ai/math/actions/runs/49161337475/job/151230705191).
+No leading-image condition remains on the fixed-degree polynomial
+digit class over a fixed-dimensional prime-field index space. On any
+full-exponent set of distinct genuine roots of polynomial height, even
+with an outer polynomial in the digits, one positive fixed-order fold
+has at least N^(3-epsilon) different true cubic readings at **one** pair
+of exact lower moments. Order may depend on epsilon. Use §4 for actual
+pair supply via the separated-phase square and shifted-window count;
+§3 for descending translated lists of every coefficient, hence the
+whole secant; §2 for the full-lattice vertical transfer. This gives
+the scalar fifth-scale contribution on full-exponent amplitudes and a
+fixed saving from six on this class only. Next test real fractional
+polynomial stencils without finite-field orthogonality; arbitrary sparse
+input and the intermediate scalar band remain open.
+
 ## Scalar cut / rich cubic dilates on simultaneous polynomial digits (OPEN)
 
 [New proof](checkpoints/original-rich-cubic-dilates-and-many-polynomial-digits.md),

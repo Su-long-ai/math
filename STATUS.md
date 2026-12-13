@@ -1,5 +1,20 @@
 # STATUS
 
+## Proved fixed-order positive vertical expansion for full polynomial digit charts (OPEN)
+
+[Actual digit secants](checkpoints/original-full-digit-vertical-pairs.md)
+remove the top-image proviso of the previous supplier. At N=p^m, fixed
+degrees/counts, all dense-at-exponent polynomial digit charts with
+distinct true polynomial-height integer outputs have, for each fixed
+epsilon, one **positive** bounded-order fibre of both lower moments
+carrying ≥N^(3-epsilon) distinct cubic scores. A simultaneous shifted
+basis turns the entire vertical convex-box slice back into a genuine
+bounded signed fold; Ruzsa and bounded growth scales give a positive
+fibre. Exact finite controls [passed](https://github.com/Su-long-ai/math/actions/runs/49161337475/job/151230705191),
+including top-deficient pairs, descending vector stencils, denominator
+seven and the true n=30 fifth-scale sample. No unrestricted fixed-order
+supply or scalar eighth-moment completion.
+
 ## Rich cubic dilates and many genuine residue digits (scalar node OPEN)
 
 [Proof](checkpoints/original-rich-cubic-dilates-and-many-polynomial-digits.md):
