@@ -433,43 +433,54 @@ set of primes for which \(t\equiv0\bmod p\) at the chosen
 root; \(13k^2=19\) and \(286k=38\) have no common rational root.
 Consequently \(A_*\) is also a \(p\)-unit.
 
-Pick an even integer \(J\asymp p^4\) with
-\(d=A_*J+(g_2-g_1)/p\equiv0\bmod 2p^4\).
-It exists: \(A_*\) is a unit, \((g_2-g_1)/p\) is even, and
-one can first solve modulo \(p^4\) and then fix parity.
-Put \(l=2g_1J,\ u=p^2,\ s=u+d,\ v'=s(lT_0+s)/u\)
-and use the same three centres
-\((v'+u,lT_0+2s,v'-u)\). As before, replace the centre
-\(lT_0\) dyad by the second equal-score dyad scaled by \(l\).
-The resulting raw face has
+Fix any depth \(j\ge4\), set \(b=j-2,\ l=2g_1\), and choose
+an even integer \(R\asymp p^{2b}\) with
+\[
+                  d=A_*+\frac{g_2-g_1}{p}R\equiv0\bmod 2p^{2b}.
+\]
+It exists: \((g_2-g_1)/p\) is a unit, it and \(A_*\) are even,
+and one can first solve modulo \(p^{2b}\) and then fix parity.
+Put
+\[
+ r=2g_1R,\qquad u=d/p^b,\qquad s=u+d,\qquad
+                         v'=s(lT_0+s)/u=(1+p^b)(lT_0+s).
+\]
+Use the same three centres \((v'+u,lT_0+2s,v'-u)\) and replace
+the \(lT_0\) dyad by the second equal-cube-score dyad scaled by \(l\).
+The centres are even and congruent to \(lT_0\bmod p^b\). The
+resulting raw face has
 \(\Delta_1=(g_2-g_1)l,\ \Delta_3=0\), and
 \[
-       \Delta_2=A_*l^2-2g_1 l d=-2g_1\Delta_1/p .
+             \Delta_2=A_*l^2-2g_1 l d=-r\Delta_1/p .
 \]
-Now use the **pure cube** at every actual root \(x'=r+px\),
-with \(r=2g_1\). The actual cube face is zero by
+Now take the **pure cube** at every actual root \(x'=r+px\).
+The actual cube face is zero by
 \(p^3\Delta_3+3rp^2\Delta_2+3r^2p\Delta_1=0\).
-All four chord scores are fixed modulo \(p^4\); the
-centre congruence proves this for gap \(lg_1\), and the
-replacement differs by \(6r p^2g_1 l d\), which is also zero
-modulo \(p^4\). All chords are in the same raw class \(r\bmod p\);
-the shared normalized gap is a unit. The three unchanged vertices
-again have the same first-root residue in their normalized raw
-coordinate, and the replaced vertex has a different one.
-In particular the unit steps do not make this a raw-affine face.
+All four chord scores are fixed modulo \(p^j\); the centre
+congruence proves this for gap \(lg_1\), and the replacement
+differs by \(6r p^2g_1 l d\), also zero modulo \(p^j\).
+All chords are in the same unit raw class \(r\bmod p\);
+the shared normalized gap is a unit. The three unchanged
+first-root readings are the same modulo \(p\), whereas the
+replaced first root differs. The unit steps therefore do not
+make this a raw-affine face.
 
-Here \(l\asymp p^6,\ d\asymp p^8,\ v'\asymp p^{14}\), so the
-maximum actual height \(M\asymp p^{15}\). The eight actual roots
-are positive and distinct for all sufficiently large \(p\):
-the unchanged linear centre and the replaced roots have order
-\(p^9\) after the final dilation; in fact the unchanged centre
-\(lT_0+2s=(g_2/g_1)lT_1+O(p^2)\) has, for \(k\to\infty\),
-both endpoints separated by a constant times \(l k^2\)
-from each replaced endpoint (inspect the leading coefficients
-\(g_1:T_0:g_2:T_1=78:546:234:286\)). The two largest centres
-differ by \(2u\); since \(lg_1\gg u\), their four endpoints
-do not coincide. Adjoin the eight to \([1,\lfloor\sqrt M\rfloor]\).
-It follows by the same Hua and triangle argument that
-\(n\asymp\sqrt M,\ T_8=n^{5+o(1)},\ p\asymp n^{2/15}\).
+Here \(l\asymp p^2,\ r\asymp p^{2b+2},\ d\asymp p^{2b+1}\),
+and \(v'\asymp p^{3b+1}\); the maximum actual height is
+\(M\asymp p^{3j-4}\). The eight actual roots are positive and
+distinct for all sufficiently large \(p\). The unchanged linear
+centre exceeds the replaced centre by order \(p^{2b+1}\)
+before the final dilation, while both their gaps and the
+replaced centre are only order \(p^4\). The two largest centres
+differ by \(2u\); their four endpoints do not coincide when
+\(u\ne lg_1\), and at most one admissible \(R\) is excluded by
+that equality. Adjoin the eight to
+\([1,\lfloor\sqrt M\rfloor]\cap\mathbb Z\).
+The Hua and triangle argument gives
+\(n\asymp\sqrt M,\ T_8=n^{5+o(1)}\), with
+\[
+                              p\asymp n^{2/(3j-4)} .
+\]
+In particular at depth four, \(p\asymp n^{1/4}\).
 Only a local original face is calibrated; no real winner mass
 or availability of simultaneously affine raw readings is asserted.
