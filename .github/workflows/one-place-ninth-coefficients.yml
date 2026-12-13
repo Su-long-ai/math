@@ -15,11 +15,11 @@ jobs:
       fail-fast: false
       matrix:
         flags:
-          - "--branch raw --mod 101"
-          - "--branch raw --special --mod 101"
           - "--branch pos --mod 101"
           - "--branch neg --mod 101"
-          - "--branch zero"
+          - "--branch pos"
+          - "--branch pos --special"
+          - "--branch neg --special"
           - "--branch zero --special"
     steps:
       - uses: actions/checkout@v4
