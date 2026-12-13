@@ -94,6 +94,41 @@ def genuine_carry():
     return cases
 
 
+
+def genuine_mixed_single_slot():
+    S = [x**3+x for x in range(5)]
+    p0 = 7
+    d, eta = 3/19, 5/72
+    coeff = defaultdict(complex)
+    old_cells = defaultdict(list)
+    tuples = list(product(S, repeat=4))
+    for P in tuples:
+        old_cells[sum(P), (P[0]+P[1])%p0].append(P)
+    for words in old_cells.values():
+        for P, Q in product(words, repeat=2):
+            delta = P[3]-Q[3]
+            lag = P[2]+P[3]-Q[2]-Q[3]
+            coeff[delta] += e(d*lag)
+    exact = sum(c*e(eta*delta) for delta,c in coeff.items())
+    assert len([delta for delta,c in coeff.items() if delta and abs(c)>1e-6]) > 10
+    N = 4 * max(S) + 1
+    direct, unmarked = 0.0, 0.0
+    for j in range(N):
+        v = j/N
+        head = defaultdict(complex)
+        for x,y in product(S, repeat=2):
+            head[(x+y)%p0] += e(v*(x+y))
+        tail = (abs(sum(e((v+d)*x) for x in S))
+                * abs(sum(e((v+d+eta)*x) for x in S)))**2
+        direct += sum(abs(c)**2 for c in head.values())*tail/N
+        unmarked += abs(sum(e(v*x) for x in S))**4 * tail/N
+    assert abs(exact-direct) < 1e-6
+    assert direct >= unmarked/p0 - 1e-6
+    assert abs(exact.imag) < 1e-6 and exact.real>1
+    return sum(len(words)**2 for words in old_cells.values())
+
+
+print("Genuine marked octets at real d and mixed single-slot eta:", genuine_mixed_single_slot())
 print("Exact product-comb bottom cells:", direct_product_comb())
 print("Finite-field row identities and conditional Cauchy:", conditional_receiver())
 print("Exact p^4 Taylor carries:", genuine_carry())
