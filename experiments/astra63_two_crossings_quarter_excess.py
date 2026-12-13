@@ -21,7 +21,7 @@ assert sum(len(v) for v in trios.values()) == len(A)**3
 # Two branches of (Y-Z)^2-X; a factor defined over C(sqrt(X)), not C(X).
 # E_c=Y-Z-c, K=H-X^3, X=c^2.  H-indexed charts K+c^6=H
 # are distinct while the repeated chart c=K-K0 ignores H.
-K0 = 1325
+K0 = 189  # (1,5,4,6) and (6,5,4,1) share true H=406
 seen = defaultdict(set)
 shared = defaultdict(set)
 tested = 0
