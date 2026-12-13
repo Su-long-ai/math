@@ -257,32 +257,39 @@ def pure_growing_face_family():
         if not (g1%p and AA%p and (T0-T1)%p):
             continue
         assert (g2-g1)%p==0 and (g2-g1)%p**2
-        r = 2*g1
-        J = (-((g2-g1)//p)*pow(AA,-1,p**4))%p**4+p**4
-        if J%2:
-            J+=p**4
-        l = 2*g1*J
-        d = AA*J+(g2-g1)//p
-        assert J%2==0 and d%(2*p**4)==0 and l%p
-        u=p*p
-        s=u+d
-        assert s*(l*T0+s)%u==0
-        v=s*(l*T0+s)//u
-        mids=(v+u,l*T0+2*s,v-u)
-        assert (l*T0)**2+mids[0]**2==mids[1]**2+mids[2]**2
-        assert all((T-l*T0)%p**2==0 and (T-l*g1)%2==0 for T in mids)
-        pairs = [(r+p*l*x,r+p*l*y) for x,y in [pair2]]
-        pairs += [(r+p*((T+l*g1)//2),r+p*((T-l*g1)//2)) for T in mids]
-        flat=set(sum((list(pair) for pair in pairs),[]))
-        assert len(flat)==8 and min(flat)>0
-        hs=[x**3-y**3 for x,y in pairs]
-        assert hs[0]+hs[1]==hs[2]+hs[3] and len({h%p**4 for h in hs})==1
-        ts=[(x-r)//p for x,y in pairs]
-        us=[(y-r)//p for x,y in pairs]
-        assert len({(t-u)%p for t,u in zip(ts,us)})==1 and (ts[0]-us[0])%p
-        assert (ts[2]-ts[0])%p and (ts[3]-ts[0])%p
-        assert (ts[0]+ts[1]-ts[2]-ts[3])%p and (us[0]+us[1]-us[2]-us[3])%p
-        checked.append(p)
+        for depth in (4,5,6):
+            b=depth-2
+            d0=(g2-g1)//p
+            R=(-AA*pow(d0,-1,p**(2*b)))%p**(2*b)+p**(2*b)
+            if R%2:
+                R+=p**(2*b)
+            r=2*g1*R
+            l=2*g1
+            d=AA+d0*R
+            assert d%(2*p**(2*b))==0 and d>0 and r%p and l%p
+            u=d//p**b
+            if u==l*g1:
+                R+=2*p**(2*b)
+                r=2*g1*R
+                d=AA+d0*R
+                u=d//p**b
+            s=u+d
+            v=(1+p**b)*(l*T0+s)
+            mids=(v+u,l*T0+2*s,v-u)
+            assert (l*T0)**2+mids[0]**2==mids[1]**2+mids[2]**2
+            assert all((T-l*T0)%p**b==0 and (T-l*g1)%2==0 for T in mids)
+            pairs=[(r+p*l*pair2[0],r+p*l*pair2[1])]
+            pairs += [(r+p*((T+l*g1)//2),r+p*((T-l*g1)//2)) for T in mids]
+            flat=set(sum((list(pair) for pair in pairs),[]))
+            assert len(flat)==8 and min(flat)>0
+            hs=[x**3-y**3 for x,y in pairs]
+            assert hs[0]+hs[1]==hs[2]+hs[3] and len({h%p**depth for h in hs})==1
+            ts=[(x-r)//p for x,y in pairs]
+            us=[(y-r)//p for x,y in pairs]
+            assert len({(t-u)%p for t,u in zip(ts,us)})==1 and (ts[0]-us[0])%p
+            assert (ts[2]-ts[0])%p and (ts[3]-ts[0])%p
+            assert (ts[0]+ts[1]-ts[2]-ts[3])%p and (us[0]+us[1]-us[2]-us[3])%p
+            checked.append(p)
     assert checked
     return len(checked),min(checked),max(checked)
 
@@ -317,4 +324,4 @@ if __name__ == "__main__":
     p, b, L, shapes = genuine_fifth_face_family()
     print(f"{shapes} genuine infinite-family calibrations at p={p}, fixed cubic a=1,b={b},L={L}")
     number, least, greatest = pure_growing_face_family()
-    print(f"{number} genuine pure-cube calibrations with growing primes {least}..{greatest}")
+    print(f"{number} genuine pure-cube calibrations (depths 4–6) with growing primes {least}..{greatest}")
