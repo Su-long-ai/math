@@ -322,3 +322,82 @@ a general pair-energy lower bound pays \(p^4\), whereas the
 raw faces with a vanishing direction modulo \(p\) may already
 absorb that lower bound. No missing relative equidistribution
 or exact raw linearity is assumed here.
+
+
+### A genuine fifth-scale calibration of the missing raw implication
+
+The restriction on simultaneous raw affine readings cannot be inferred
+just from a true score cube, even with actual distinct roots and
+unit initial raw steps. Here is an infinite family for **one fixed**
+integral cubic. It is a fifth-scale calibration, not a counterexample
+to the desired upper bound or a positive-proportion near-six stock.
+
+The positive dyads \((15391,12940)\) and \((11399,1262)\) have
+the same difference of cubes. For an exact derivation use
+\(w=1281,\ y=-14129,\ v=-1541\) in
+\(13y^2-19v^2=1554w^2\), giving the equal sums of cubes
+\((13w+y)^3+(13w-y)^3=(19w+v)^3+(19w-v)^3\), then divide
+all roots by two and rearrange. Denote the gaps by \(g_1,g_2\)
+and doubled centres by \(T_0,T_1\), respectively. With \(p=7\),
+\(g_1\equiv g_2\ne0\pmod p\),
+\(T_1\equiv-T_0\not\equiv0\pmod p\), \(p\Vert(g_2-g_1)\), and
+\[
+                         A_*=g_2T_1-g_1T_0>0,\qquad p\nmid A_* .
+\]
+
+Set \(l_0=2g_1,\ l=l_0+4g_1p^4m\) for positive integers \(m\),
+and put
+\[
+ u=p^2,\quad d=A_*(l-l_0)/(2g_1),\quad s=u+d,\quad
+ v=s(lT_0+s)/u,
+ \qquad (R_1,R_2,R_3)=(v+u,lT_0+2s,v-u).
+\]
+The centres are integers of the correct parity for gap \(lg_1\),
+all congruent to \(lT_0\bmod p^2\), and satisfy
+\((lT_0)^2+R_1^2=R_2^2+R_3^2\). Select three actual dyads with
+gap \(lg_1\) and doubled centres \(R_1,R_2,R_3\). For the fourth,
+use the second taxicab dyad scaled by \(l\), in place of the
+first with centre \(lT_0\). The resulting signed raw moment
+differences are
+\[
+               \Delta_1=(g_2-g_1)l,\quad
+               \Delta_2=A_*l l_0,\quad \Delta_3=0 .
+\]
+The second identity uses \(lT_0+R_1-R_2-R_3=-2d\). Now multiply
+all eight roots by \(p\) and use the fixed cubic
+\[
+             f(x)=x^3+b x^2+Lx,\qquad
+                 L=-p b A_*l_0/(g_2-g_1).
+\]
+First choose \(b\) to clear the denominator, making \(L\) a
+\(p\)-unit; one can keep \(b\) a \(p\)-unit because
+\(p\Vert(g_2-g_1)\). A further \(p\)-unit multiplier of \(b,L\)
+can avoid \(3L-4b^2\equiv0\bmod p\).
+Then \(p^3\Delta_3+p^2b\Delta_2+pL\Delta_1=0\) is the true
+score face. All four scores agree modulo \(p^4\): this holds for
+the three unchanged gap dyads and the replaced gap dyad by the
+centre congruence, and replacing it changes the score by
+\(p^2b A_*l(l-l_0)\), divisible by \(p^4\).
+The two roots of each actual chord have raw class \(r=0\bmod p\)
+and common unit normalized gap modulo \(p\).
+The three unchanged first-root readings \(t=x/p\) agree modulo
+\(p\), whereas the replaced first root differs. Put the replaced
+vertex at \(00\), the \(R_1\) chord at \(11\), and the other two
+at \(10,01\); then both initial \(t\)-steps are \(p\)-units and
+the raw face is nonzero modulo \(p\). All eight actual roots are
+positive and distinct for large \(m\): the two quadratic-size
+centres differ by the fixed \(2u\) and avoid equality between
+opposite endpoints except possibly when \(lg_1=u\); the linear
+\(R_2\) centre has nonzero constant correction
+\(2u-A_*l_0/g_1\), and the replaced pair is purely linear in \(l\).
+
+The largest root is \(\asymp l^2\). Adjoin these eight roots to
+\([1,l]\cap\mathbb Z\). The full interval has scalar eighth moment
+\(l^{5+o(1)}\), by the cubic case of
+[Hua's lemma](https://www.math.purdue.edu/~twooley/2023ant/2023antnotes.pdf#page=17)
+and Cauchy on its fourfold score set of size \(O_f(l^3)\).
+Adding eight roots preserves both bounds (positivity of the
+count for the lower bound and the \(L^8\) triangle inequality for
+the upper bound). Thus the failure of raw affineness occurs on
+actual fifth-scale critical hosts without claiming that this
+tiny calibration carries their moment.
