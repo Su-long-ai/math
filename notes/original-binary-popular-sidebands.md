@@ -871,3 +871,84 @@ in the pair sum, and is negligible under (19)).
 Choose \(\eta\) below the strict gap in (19) to contradict
 the budget. This is only an improved receiver for a
 supplied affine patch.
+
+
+## 9. Derivative menus alone need not imply any bounded-degree curve
+
+This is an **abstract score-chart obstruction**, not an example of
+a genuinely bright cubic chart. It concerns only the last
+derivative-combinatorial conditions of §7. For each fixed
+degree bound \(d\) and each fixed \(\varepsilon>0\), these
+conditions are compatible with a column graph in which no
+degree-\(d\) nonzero polynomial vanishes on \(N^\varepsilon\)
+columns. In particular an inverse theorem using only those
+conditions would not suffice to close the cubic argument.
+
+Let \(B=\exp((\log N)^{1/2}+O(1))\) be an integer,
+\(r=\lfloor\log_B N\rfloor\), and \(L_0=B^r=N^{1-o(1)}\).
+Take a prime \(P\in[N,2N]\) and independent uniform
+\(w_0,\ldots,w_r\in\mathbb F_P\). For \(0\le x<L_0\) write
+\(d_j(x)\in[0,B)\) for the base-\(B\) digits, and define
+\[
+ V(x)=\text{integer representative of }
+      w_r+\sum_{j<r} w_j d_j(x)\quad (\bmod P).
+\]
+All integer \(V(x)+V(y)-V(x+y)\) with \(x+y<L_0\) lie in
+a palette of at most \(O(2^r)\) values. Indeed the ordinary
+binary carry-choice count in base \(B\) is \(2^{r-1}\) for
+addition of two inputs: the vector of digit differences is
+determined by the incoming and outgoing carries. Reduction
+to \(\mathbb F_P\) introduces at most three integer lifts.
+Choose finite row and column labels \(b,\gamma<L_0/4\)
+and set \(A(b)=b,\ B(\gamma)=\gamma,\ T(b)=V(b),\
+U(\gamma)=V(\gamma)\), with first output \(c=b+\gamma\)
+(no wrap in that output). This gives \(N^{2-o(1)}\) actual
+abstract edges. For every such edge \(\tau_b^c-V(c)\) is
+in the palette, so all true differences \(\tau_b^c-\tau_{b'}^c\)
+at the same \(c\) belong to **one** subpower-size difference
+palette, independently of \(b-b'\).
+These give derivative menus of total size \(qN^{o(1)}\)
+for \(q\asymp N\); even the real carries are literal integers.
+
+Here is a uniform proof of absence of a rich algebraic
+locus. For a fixed nonzero polynomial \(G(X,Y)\in\mathbb
+F_P[X,Y]\) of degree at most \(d\), discard at most \(d\)
+vertical exceptions \(x\) for which \(G(x,Y)\) vanishes
+identically. For any ordered \(k\)-tuple of remaining
+inputs, let \(s\) be the affine rank of their digit
+vectors over \(\mathbb F_P\). An affine basis of \(s+1\)
+vectors then has independent uniform \(V\) evaluations
+because of the extra uniform constant \(w_r\).
+Thus the tuple is incident to \(G\) with probability at
+most \((d/P)^{s+1}\). After choosing a basis among the
+tuple positions and its \(s+1\) inputs, each other digit
+vector has at most \(B^s\) choices: an affine \(s\)-plane
+has a projection to \(s\) of its coordinates that is
+injective on the plane. There are accordingly at most
+\(O_k(N^{s+1}B^{s(k-s-1)})\) tuples of this rank. Summing
+proves an upper bound \(B^{O(k^2)}O_{k,d}(1)=N^{o(1)}\)
+for the \(k\)-th moment of the incident count at this
+fixed polynomial. There are only
+\(P^{\binom{d+2}{2}}\) candidate polynomials. Markov with
+fixed \(k>\binom{d+2}{2}/\varepsilon+2/\varepsilon\)
+and a union bound show the asserted absence with
+probability tending to one. Vertical exceptions do not
+affect the stated power threshold.
+
+Finally any real or complex polynomial relation of
+degree at most \(d\) on specified integer points gives
+a rational relation, since the monomial evaluation
+matrix is integer. Scaling and removing the coefficient
+gcd gives a primitive integer polynomial, nonzero
+after reduction modulo \(P\). It is among the candidates
+just excluded. Thus the obstruction also rules out
+real or complex curves chosen adaptively after seeing
+the integer column graph.
+
+This construction has no assigned cubic root alphabet
+or positive original Fourier ledger. The true \(\mu\)
+representation and its relation to actual bright
+\(F_v\) in (17) are additional premises. The construction
+only rules out replacing those premises by the
+abstract derivative menus and the small additive-defect
+condition.
