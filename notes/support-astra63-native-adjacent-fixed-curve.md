@@ -8,7 +8,7 @@ including true repeated residue lifts without a raw cap. Here the standard cell 
 
 ## 1. Adjacency conventions and nonzero rows
 
-Work on \(E_t\times E_s\) for the depressed cubic \(g(x)=x^3+\kappa x\), over \(\overline{\mathbb F}_p\), \(p>5\). Continue to use \(u_i,r_i\) for the two sums and differences of source dyads, \(v_i,d_i\) for the target. Use fixed good levels \(t,s,t+s\ne0\), smooth binary cubics, and good points with \(u_i,r_i,v_i,d_i\ne0\), and \(u_i^2+3r_i^2,\ v_i^2+3d_i^2\ne0\). These are the same already-paid absolute exceptions as in the opposite relation. The field exclusion \(s=-t\) is included. The extra scalar and Fermat-equivalence deletions used below are also paid as in that note, with \(Ln^2\sqrt W\).
+Work on \(E_t\times E_s\) for the depressed cubic \(g(x)=x^3+\kappa x\), over \(\overline{\mathbb F}_p\), \(p>5\). Continue to use \(u_i,r_i\) for the two sums and differences of source dyads, \(v_i,d_i\) for the target. Use fixed good levels \(t,s,t+s\ne0\), smooth binary cubics, and good points with \(u_i,r_i,v_i,d_i\ne0\), and \(u_i^2+3r_i^2,\ v_i^2+3d_i^2\ne0\). These are the same already-paid absolute exceptions as in the opposite relation. Both fixed level ratios \(s=-t\) and \(s=t\) are excluded at the same absolute cost. The extra scalar and Fermat-equivalence deletions used below are also paid as in that note, with \(Ln^2\sqrt W\).
 
 Write \(A^{\mathrm{e}}_j,A^{\mathrm{o}}_j\) for the even and odd contributions under swapping source dyad \(j\), and likewise \(C\):
 \[
@@ -71,7 +71,7 @@ For pure cubics the double-cancelled orientation has finite \(A,C\) as in (9) of
          3A_c=(t+s/q^2)x^{-2}+2(t+sq)x-3(t+s),\qquad
          3C_c=(t+s q^2)x^2+2(t+s/q)x^{-1}-3(t+s).
 \]
-Its graph is not Möbius through the two endpoints by the coefficient of \(x\) in \(xA_c\), which is \(-3(t+s)\ne0\), whereas \(C_c\) has none. Both are nonzero and their ratio is not constant (comparison of the four nonconstant coefficients if they coincided). This contradicts the sign flip.
+The ratio is nonconstant since proportionality would mean equality by the common nonzero constant coefficient; that would force \(q=1,\ s=-t\) by the other four coefficients. If both quadratic-order coefficients \(t+s/q^2,\ t+s q^2\) are nonzero, the graph maps \(x=0\) to infinity and \(x=\infty\) to zero in its \(r_c\) coordinate. Thus a Möbius graph would have \(x A_c=\mathrm{const}\cdot C_c\), impossible by the nonzero \(x\) coefficient \(-3(t+s)\) on the left. If only the first quadratic-order coefficient vanishes, its companion \(t+s/q\) cannot vanish (else \(q=1,\ s=-t\)); then the graph maps both \(x=0,\infty\) to zero, so is not Möbius. The other single-zero case reverses this. Both quadratic-order coefficients could vanish only if \(q^4=1,\ s/t=\pm1\), already paid. Thus the two sign-switched graphs contradict the supposed product.
 
 If \(\kappa\ne0\), each cancelled NN block contributes
 \[
@@ -87,7 +87,18 @@ This follows by expanding \(r=\zeta u-2\kappa/(3\zeta u)+2t_j/(3\zeta u^2)+\cdot
  G(x)&=(1+b)-2(1+k)x+(1+k^2/b)x^2 .
 \end{split}
 \]
-Neither vanishes identically unless \(b=k=-1\). If one resulting graph were constant it could not be the irreducible relation through both diagonal endpoints. Otherwise the sign flip forces Möbius, so \(N\) is proportional to \(G\). Linear and constant coefficient comparison gives \((b-k)^2=0\) (if \(1+k=0\), the linear comparison gives \(1+b=0\)). When \(b=k=-1\), the two displayed \(\kappa\)-contributions cancel identically across the exact two lines; the remaining finite leading terms are the same pure formula with \(q=1\) (products of two correction terms involving \(\kappa\) tend to zero). This is again non-Möbius. For \(b=k\ne-1\), \(N=G\), so the graph is equality. But original equality on the product at its source special-special corner is impossible unless the leading \(U=v_1+w^2v_2\) vanishes identically: otherwise \(C_+-C_-\) leading difference is a nonzero multiple of \(v_1d_1\). Hence \(k=-1/w^2\); as \(w^2=s/(tb)\) and \(b=k\), this forces \(s=-t\), already excluded.
+Neither polynomial vanishes identically unless \(b=k=-1\). A constant graph cannot survive the orientation flip, as that would make its fixed coordinate equal to the coordinate freely varying after the flip. For a nonconstant graph the sign flip forces Möbius, and its map in \(r=1/x\) must be an involution. Consider the following possibilities.
+
+* If \(N(0)\ne0\) and \(G_2=[x^2]G\ne0\), the endpoints force \(N\) proportional to \(G\). Comparing constants and linear coefficients gives \((b-k)^2=0\): the comparison after clearing \(k(1+k)\) is \((k+b^2)(1+k)-k(1+b)^2=(b-k)^2\). If \(1+k=0\), its linear comparison forces \(1+b=0\), not this case. For \(b=k\) the resulting graph is equality.
+* If \(N(0)=0\), then \(k=-b^2\). Apart from \(b=-1\), cancel the common factor \((1+b)x\) to obtain
+\[
+                   r_c=\frac{-2+(1-b)x}{1-2(1-b)x+(1-b+b^2)x^2}.
+\]
+If the original \(G_2\ne0\), the denominator has degree two and cannot cancel: for \(b\ne1\) its value at the numerator root is \((1+b)^2/(1-b)^2\ne0\), and for \(b=1\) the numerator is constant. Reversal, which replaces \((b,k,x)\) by \((k,b,1/x)\) and reciprocates the ratios, treats the case \(G_2=0,\ N(0)\ne0\).
+* If both \(N(0)=G_2=0\) with \(b\ne-1\), then \(b^2-b+1=0,\ k=1-b\). In the variable \(r=1/x\), \(r_c=(-2r+k)/(r-2k)\). This nonscalar Möbius transformation has determinant \(3k\ne0\) and trace \(-2(1+k)\ne0\) (otherwise \(b=2\) would force characteristic three). So it is not an involution, contradicting the orientation flip.
+* When \(b=k=-1\), the two displayed \(\kappa\)-contributions cancel identically across the exact two lines; the remaining finite leading terms are the same pure formula with \(q=1\) (products of two correction terms involving \(\kappa\) tend to zero). This is again non-Möbius.
+
+The equality alternative \(b=k\ne-1\) is impossible: at the original source special-special corner it requires leading \(U=v_1+w^2v_2\) to vanish identically, because otherwise \(C_+-C_-\) at its leading level is a nonzero multiple of \(v_1d_1\), and the odd \(A\) contribution is lower order. Hence \(k=-1/w^2\); as \(w^2=s/(tb)\) and \(b=k\), this forces \(s=-t\), already excluded.
 
 ## 4. No special-special corners
 
@@ -107,4 +118,4 @@ In the nonpure case at these second-special corners, the cancelling first nonspe
 
 The exceptional row gates in §1, and the finite exclusions of scalar and Fermat equivalents, are paid exactly as in the opposite receiver, with the true integer four-sum and old binary score left untouched. After excluding products, use the single-assigned-component dyadic argument in [§10 of the opposite receiver](support-astra63-old-prime-two-reading-fixed-curve.md#10-uniform-degree-and-a-sharp-complexity-scale-for-the-list-bound), whose only inputs are nonzero rows of separate degree \(O(D)\) and the uniform degree-bounded source containment locus. It yields \(LD n^2\sqrt W+Ln^4\), also bounding all signed substock sums with weights of absolute value at most one.
 
-This is stronger information on the space of possible captured true counts, not a claim that any fixed polynomial curve captures the surplus of the original central moment. All reductions here concern the original matched binary shores and the specified genuine orientation reads. Passing to one of the other two adjacent pairs just permutes old dyad owners, not their real marks.
+This is stronger information on the space of possible captured true counts, not a claim that any fixed polynomial curve captures the surplus of the original central moment. All reductions here concern the original matched binary shores and the specified genuine orientation reads. Passing to any other adjacent pair just permutes old dyad owners, not their real marks.
