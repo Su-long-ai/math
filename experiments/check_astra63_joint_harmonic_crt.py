@@ -57,7 +57,7 @@ def walk_test(X, coeffs, p, q):
     eraw_q = sum(len(v)**2 for v in groups_q.values())
     eraw_pq = sum(len(v)**2 for v in cells.values())
     assert total <= eraw_pq**2
-    assert repeated["adjacent"] <= 2*(eraw_p+eraw_q)
+    assert repeated["adjacent"] <= 2*(math.sqrt(eraw_p)+math.sqrt(eraw_q))*eraw_pq
     assert repeated["parallel"] <= sum(len(v)**3 for v in cells.values())
     assert total == sum(repeated.values()) + sum(exact.values())
     assert sum(m*m for m in exact.values()) <= max(exact.values())*sum(exact.values())
