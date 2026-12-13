@@ -76,3 +76,44 @@ The RHS integral retains precisely these resonances. Truncate to \(|h_\ell|\le n
 It is essential not to call the three axes unconditionally independent. With equal three indices their product character is exactly \(e(h x/Q)\), often large. This remains true even if every individual and subproduct residue projection has full cardinality exponent. The test above gives **weak Fourier independence in the free outer axis**, against every adaptive function of one marked axis, while respecting this raw \(x/Q\) resonance.
 
 An arbitrary subset of size \(n^{1-o(1)}\) selected after all prime and residue readings may correlate with the same fixed modes at constant strength; (1) does not apply after that replacement. In a true CRT decomposition for \(0\le x<Q\) the raw carry is an explicit floor of the sum of the raw sawteeth and may be handled with suitable deterministic cutoffs. The score carry, or arbitrary high-frequency univariate sections of the true score residues, cannot be folded into the two bounded-complexity outer functions without further proof. In particular this does not supply a positive nonzero polarization signal at a specified central winner.
+
+
+## 3. A different estimate: two arbitrary axes and one independent cubic harmonic
+
+Here is a receiver that does not expand the possibly high-frequency functions on the two adaptive axes. Fix \(0<\alpha<\rho\), two distinct ordinary primes \(p,q\asymp n^\alpha\), and an independent third prime \(r\asymp n^\rho\). The CRT choice \((\alpha,\rho)=(3/5,4/5)\) gives \(pqr\asymp n^2\), but this product condition is not needed for the assertion below. Let \(f\) be the fixed cubic, with polynomial raw height; restrict to an injective integer tail, discarding the bounded complement. Let
+\[
+ U_{p,q,r}(h)=
+ \sup_{|\phi|,|\psi|\le1}\left|\frac1n\sum_{x\in X}
+     \omega_{p,q,r}(x)\phi(x\bmod p)\psi(x\bmod q)e_r(hf(x))\right|,
+ \qquad h\in\mathbb F_r .
+\]
+Each of \(\phi,\psi\) can change arbitrarily with \(h\) and the whole bank. The physical coefficient \(|\omega_{p,q,r}(x)|\le1\) is arbitrary after selecting the primes, but must stay fixed as \(h\) runs over \(\mathbb F_r\). It may include a centered true exponential \(e(\theta_{p,q,r}f(x))\) or any fixed gate on the third residue.
+
+Given a fixed small \(\varepsilon>0\), outside an \(O(n^{-c\varepsilon})\) fraction of the first two prime banks, uniformly in that physical coefficient,
+\[
+ \mathbb E_{r}\mathbb E_{h\bmod r} U_{p,q,r}(h)^4
+       \ll L\left(n^{\,3\alpha-2+O(\varepsilon)}
+                  +n^{\,\alpha-\rho+O(\varepsilon)}
+                  +n^{-c\varepsilon}\right).                              \tag{2}
+\]
+Thus for \(0<\alpha<\min(2/3,\rho)\), this is a fixed power saving (choose \(\varepsilon\) small). One can exclude \(h=0\) at no additional error other than the factor \(r/(r-1)\).
+
+**Exact trace count.** Typical ordinary primes satisfy
+\[
+ E_p(X),E_q(X)\ll L(n+n^2/p),
+ \qquad E_p(X)=\#\{x,y\in X:x\equiv y\bmod p\},
+\]
+up to any fixed \(n^\varepsilon\) Markov allowance, by applying a divisor bound to each nonzero physical difference. Delete raw residue classes with degree \(>d=n^{1-\alpha+2\varepsilon}\) from these two axes. This costs at most \(L n^{1-\varepsilon}\) roots in the indicated typical bank. The entire original normalized sum therefore incurs error at most \(L n^{-\varepsilon}\), uniformly in both tested factors. The retained roster depends on \(X,p,q\), not the independent prime or harmonic.
+
+On the retained roster, make a \(p\times q\) matrix \(B_h\) with an entry for each raw residue pair and with all its actual roots summed, using coefficients \(\omega_{p,q,r}(x)e_r(hf(x))\). No injectivity in the pair of raw residues is needed. The largest tested bilinear form is at most \(\sqrt{pq}\|B_h\|_{\mathrm{op}}\). Pointwise
+\[
+    \|B_h\|_{\mathrm{op}}^4
+         \le \operatorname{tr}((B_hB_h^*)^2).
+\]
+Expand the trace in physical roots, then average over \(h\) before taking absolute values. Its terms are the actual closed four-step raw CRT walks, with successive matching alternating between \(p\) and \(q\); the surviving walks satisfy
+\(\Delta=f(x_1)-f(x_2)+f(x_3)-f(x_4)\equiv0\bmod r\).
+Ignoring closure, the number of walks is at most \(nd^3\). If \(\Delta\ne0\) as an integer, independent prime averaging retains at most an \(L/r\) fraction, by polynomial height.
+
+If \(\Delta=0\) as an integer and \(x_1\ne x_2\), fix the first two adjacent roots in at most \(nd\) ways. The nonzero true difference \(f(x_4)-f(x_3)\) is fixed. Its number of ordered binary representations is at most \(L\): \(x_4-x_3\) is a signed divisor of it, and for each nonzero gap the equation in the other unknown is quadratic with a nonzero leading coefficient. If \(x_1=x_2\), injectivity gives \(x_3=x_4\); the walk forces one of the two raw residue matches between these physical roots, so again at most \(nd\) choices. Therefore the average trace is at most \(L(nd+nd^3/r)\). Multiplying by \((pq)^2/n^4\) actually gives first term \(n^{3\alpha-2+O(\varepsilon)}\), second \(n^{\alpha-\rho+O(\varepsilon)}\). In the range needed here use \(0<\alpha<2/3\), for which both save a fixed power. For \((3/5,4/5)\) both exponents are exactly \(-1/5\) before the small deletion losses.
+
+**Boundary and the missing third singular mode.** If one also permits an arbitrary third factor \(\chi(x\bmod r;h)\) depending on \(h\), this proof no longer applies. In particular, for a possible exact-score CRT model \(f(x)=v_p(x\bmod p)+v_q(x\bmod q)+v_r(x\bmod r)+\sigma(x)\), the insertion \(e_r(-h v_r(x\bmod r))\) changes the trace frequency to the alternating sum of \(f-v_r\). Along the very same alternating walk the \(v_p,v_q\) contributions cancel exactly, leaving the alternating sum of the small genuine carry \(\sigma\). That new sum need have no cubic-difference divisor bound at all. Thus (2) is a two-arbitrary-axis Fourier estimate, not a three-arbitrary-axis decoupling or a contradiction to a near-sixth model. It is also separate from the raw large sieve in (1) and from the true old-prime scalar-moment receivers.
