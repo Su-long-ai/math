@@ -1,7 +1,7 @@
-"""Finite exact checks for simultaneous polynomial digit stencils."""
+"""Finite controls for rich dilates, homogeneous score digits and cubes."""
 from collections import Counter
 from itertools import product
-from math import factorial, gcd, isqrt, prod
+from math import factorial, isqrt, prod
 
 
 def prime(n):
@@ -12,25 +12,11 @@ def ctr(a, p):
     return (a + p//2) % p - p//2
 
 
-def find():
-    # Make the line v+s*w of leading vectors visibly non-parallel.
-    # x(j)=[j^2]+p*[a*j^2], p=D*a+1, beta_s=1+sD.
-    # Then v=(1,a), w=(D,-1). Search only in Actions.
-    K = 7
-    for D in (256, 512, 1024):
-        for a in range(2501, 30000):
-            p = D*a+1
-            if not prime(p):
-                continue
-            w = D-p
-            b = 1+p*a
-            q = next((q for q in (5, 7, 11, 13, 17, 19, 23, 29, 31, 37)
-                      if w % q == 0 and b % q), None)
-            if q is None:
-                continue
-            if all(pow(1+D*s, (p-1)//2, p) == 1 for s in range(1, K+1)):
-                return p, D, a, K, q
-    raise AssertionError("no finite stencil")
+def parameters():
+    p, D, a, K = 1017857, 256, 3976, 7
+    assert prime(p) and p == D*a+1
+    assert all(pow(1+D*s, (p-1)//2, p) == 1 for s in range(1, K+1))
+    return p, D, a, K
 
 
 def square_root(a, p):
@@ -38,12 +24,8 @@ def square_root(a, p):
 
 
 def charts():
-    p, D, a, K, q = find()
+    p, D, a, K = parameters()
     b, w = 1+p*a, D-p
-    assert w % q == 0 and b % q
-    # q enters the leading (not constant) coefficient of the primitive line.
-    g = gcd(b, w)
-    assert (w//g) % q == 0 and gcd(b//g, q) == 1
     ms = []
     tests = 0
     for s in range(1, K+1):
@@ -52,7 +34,7 @@ def charts():
         t = square_root(z, p)
         L = b+w*s
         assert L == (1+s*D)+p*(a-s)
-        ms.append(abs(L)**3)
+        ms.append(L)
         for dirs in [(1, 1, 1, 1, 1, 1), (-1, 1, 1, 1, 2, -1),
                      (2, 2, 1, 1, 1, 1)]:
             base = sum(-h for h in dirs if h < 0)
@@ -70,22 +52,68 @@ def charts():
             assert df == 3*factorial(6)*L**3*prod(dirs)
             assert df % abs(L)**3 == 0 and df != 0
             tests += 1
-    print('PASS simultaneous true digits', (p, D, a, q), 'cubes', tests)
+    print('PASS simultaneous true digits', (p, D, a), 'cubes', tests)
 
-    # A product injection in which reductions and genuine gcd removal matter.
-    # Use the same line. Each coefficient is large but unique modulo q^3.
-    reps = [((k+1)**7 + 113)*q**3*ms[k % K]+k for k in range(9)]
-    seen = set()
-    wraps = 0
-    for x, y, z in product(reps, repeat=3):
-        values = [x+s*y+s*s*z for s in range(1, K+1)]
-        code = tuple(t % m for t, m in zip(values, ms))
-        wraps += sum(t >= m for t, m in zip(values, ms))
-        assert code not in seen
-        seen.add(code)
-    assert wraps > 0 and len(seen) == len(reps)**3
-    print('PASS physical leading stencil', len(seen), 'words', wraps, 'wraps')
+    return ms
 
+
+def short_basis(ws, R):
+    # Greedy maximal set without a nonzero relation of height 2R.
+    k = 2*R
+    basis, rels = [], {}
+    for w in ws:
+        hit = None
+        for v in product(range(-k, k+1), repeat=len(basis)):
+            delta = sum(b**3*j for b, j in zip(basis, v))
+            if delta % w**3 == 0 and 1 <= delta // w**3 <= k:
+                hit = (delta // w**3, v)
+                break
+        if hit:
+            rels[w] = hit
+        else:
+            basis.append(w)
+    for w in basis:
+        rels[w] = (1, tuple(int(b == w) for b in basis))
+    for w, (j, v) in rels.items():
+        read = sum(b**3*u for b, u in zip(basis, v))
+        assert 1 <= j <= k and read % j == 0 and read//j == w**3
+    words = {sum(b**3*t for b, t in zip(basis, v))
+             for v in product(range(-R, R+1), repeat=len(basis))}
+    assert len(words) == (2*R+1)**len(basis)
+    return len(basis), max(j for j, v in rels.values())
+
+
+def leading_basis(ws):
+    assert short_basis([2, 3, 1], 4)[1] > 1
+    # x -> x^3 on a seven-term arithmetic progression has fourth difference 0.
+    size, denom = short_basis(ws, 3)
+    assert size == 4 and denom >= 1
+    print('PASS short basis and integral sublattice', size, denom)
+
+
+def recurrence_carry():
+    # Actual sparse Veronese image, three formal coordinates on two parameters.
+    p, height = 109, 14
+    assert prime(p)
+    for d in (1, 2, 3):
+        slope = (1, p**2, p**5)
+        cohorts = {}
+        for u, v in product(range(p), repeat=2):
+            h = (u**d % p, (u**(d-1)*v) % p, v**d % p)
+            L = sum(a*b for a, b in zip(slope, h))
+            for t in range(1, p):
+                w = tuple(ctr(t**d*b, p) for b in h)
+                if max(map(abs, w)) > height:
+                    continue
+                c = tuple((t**d*b-a)//p for a, b in zip(w, h))
+                new = sum(a*b for a, b in zip(slope, w))
+                assert new == t**d*L-p*sum(a*b for a, b in zip(slope, c))
+                slot = cohorts.setdefault((t, c), {})
+                assert slot.setdefault(new, L) == L
+                break
+        assert len(cohorts) > 1
+        print('PASS real top carries', d, len(cohorts),
+              'largest injective group', max(map(len, cohorts.values())))
 
 
 def two_parameter():
@@ -93,10 +121,9 @@ def two_parameter():
     # h=(u^2+v^2,2uv,(u+v)^2), Jacobian 4(u^2-v^2).
     # p as in the one-parameter search: force a 7-step actual non-axis line
     # of values in the image, then test lifts along distinct field directions.
-    p, D, a, K, q = find()
+    p, D, a, K = parameters()
     squares = {i*i % p: i for i in range((p+1)//2)}
-    # For increments beta_s, fix v by taking (u-v)^2=1.
-    # Since (u+v)^2 may be odd, use (2u+2v)^2 instead via doubling.
+    # Use (u-v)^2=4 and (u+v)^2=4*beta_s.
     # Canonical reps of the three homogeneous outputs are (2z+2,2z-2,4z).
     slopes = []
     controls = 0
@@ -152,7 +179,8 @@ def fifth_scale():
 
 
 if __name__ == '__main__':
-    charts()
+    leading_basis(charts())
+    recurrence_carry()
     two_parameter()
     projection_controls()
     fifth_scale()

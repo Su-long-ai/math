@@ -1,4 +1,4 @@
-name: Cubic scalar simultaneous digit-leading stencils
+name: Cubic-rich integer dilates on simultaneous polynomial digits
 on:
   workflow_dispatch:
   push:
