@@ -1,3 +1,21 @@
+## Scalar cut / the quartic class removed (OPEN)
+
+[Quartic collapse](checkpoints/original-ninth-quartic-collapse.md)
+leaves **class three only** at the critical-height supplied-surface
+threshold \(\delta>1/12\). The low-height case in the connected
+quartic proof needs no coefficient exceptions: the content of the
+full head specialization divides a fixed nonzero resultant, since
+a common linear root would give a vertical component. Two actual
+short progressions and a projection away from a third slot then
+give the same \(LM^{1/12}\) cap as the large-height estimate.
+For a rational cubic base with three simple poles only a finite
+list of subfields of the fixed Fermat curve is needed.
+[Exact checks](https://github.com/Su-long-ai/math/actions/runs/49142279288/job/151169744460)
+cover content, progression pitch, multiplication norms, prime
+dilation and two signed true \(n=14\) ledgers. Next: separate
+the mixed and fully connected cubic heads. Neither the remaining
+surface nor any other early decoder is supplied by this argument.
+
 ## Scalar cut / the simultaneous branch grid (OPEN)
 
 [High ninth surface strata](checkpoints/original-high-ninth-surface-strata.md)

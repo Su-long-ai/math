@@ -1,5 +1,18 @@
 # STATUS
 
+## Proved quartic ninth collapse; scalar cut OPEN
+
+Under \(M\le n^{2+o(1)}\), \(T\ge n^{5+\delta}\), fixed
+\(\delta>1/12\), a supplied subpower-degree per-level cut
+capturing substantial weighted stock already yields a cubic
+class with at least one connected ninth head.
+[Transfer and proof map](checkpoints/original-ninth-quartic-collapse.md).
+This uses the primitive planar leading-resultant bound,
+a vertical-component obstruction to common content, and the
+finite Fermat pole fibres. [Calibration](https://github.com/Su-long-ai/math/actions/runs/49142279288/job/151169744460):
+1,317 short rows and 16,807 plane norm checks. This does not
+convert excess into a supplied cut or improve the scalar exponent.
+
 ## Proved high ninth surface exclusions; scalar target OPEN
 
 At critical height and \(\delta>1/12\), substantial **supplied**

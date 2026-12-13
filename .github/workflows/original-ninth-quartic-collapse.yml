@@ -1,0 +1,19 @@
+name: Quartic ninth collapse on signed true scores
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-quartic-ninth-height-pitch.md'
+      - 'notes/support-astra63-d4-zero-fixed-order-ninth-heads.md'
+      - 'checkpoints/original-ninth-quartic-collapse.md'
+      - 'experiments/original_ninth_quartic_collapse.py'
+      - '.github/workflows/original-ninth-quartic-collapse.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_ninth_quartic_collapse.py
