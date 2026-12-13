@@ -1,0 +1,17 @@
+name: Native partial interaction sieve
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-native-partial-interaction-sieve.md'
+      - 'experiments/original_native_partial_interaction_sieve.py'
+      - '.github/workflows/original-native-partial-interaction-sieve.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_native_partial_interaction_sieve.py
