@@ -1,0 +1,17 @@
+name: Exact shifted power labels on signed cubic pairs
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-rational-shift-power-labels.md'
+      - 'experiments/original_rational_shift_power_labels.py'
+      - '.github/workflows/original-rational-shift-power-labels.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_rational_shift_power_labels.py
