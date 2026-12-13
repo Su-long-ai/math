@@ -124,7 +124,51 @@ def signed_bank_identity():
     print(dict(signed_native_modulus=ds, actual_pair_atoms=len(c2), real_modes=3))
 
 
+
+def raw_squared_psd():
+    from cmath import exp, pi
+    n = 17
+    ds = 6
+    q = 5
+    hsize = 9
+    box = 110000
+    w = 1/98765
+    scores = [2*x**3-x*x+4*x for x in range(2, n+2)]
+    a = Counter(x-y for x,y in product(scores,repeat=2)
+                if x != y and not (x-y)%ds)
+    k = Counter()
+    for x,y in product(a, repeat=2):
+        k[x-y] += a[x]*a[y]
+    assert a and k[0] == sum(c*c for c in a.values())
+    assert sum(k.values()) == sum(a.values())**2
+    t_a = [0,3,-1,4,2]
+    z = {d: mult*sum(exp(2j*pi*(w+b/q+t_a[b]/box)*d) for b in range(q))
+         for d,mult in k.items()}
+    intervals = range(1-hsize,hsize)
+    schur = max(sum(abs(sum((1-abs(t)/hsize)*exp(2j*pi*t*(d-e)/box)
+                            for t in intervals)) for e in z) for d in z)
+    lhs = 0.0
+    for t in intervals:
+        real_rows = 0.0
+        for b in range(q):
+            angle = w+b/q+(t_a[b]+t)/box
+            groups = defaultdict(complex)
+            for s in scores:
+                groups[s%ds] += exp(2j*pi*angle*s)
+            direct = sum(abs(group)**2 for group in groups.values())
+            assert abs((direct-n)-sum(v*exp(2j*pi*angle*d) for d,v in a.items())) < 1e-8
+            row = (direct-n)**2
+            assert abs(row-sum(v*exp(2j*pi*angle*d) for d,v in k.items())) < 1e-7
+            real_rows += row
+        assert abs(real_rows-sum(v*exp(2j*pi*t*d/box) for d,v in z.items())) < 1e-6
+        lhs += (1-abs(t)/hsize)*real_rows**2
+    assert lhs <= schur*sum(abs(v)**2 for v in z.values())*(1+1e-10)
+    print(dict(raw_nonzero_labels=len(a), squared_gram_labels=len(k),
+               exact_rows=q, real_times=len(intervals), psd_value=round(lhs, 6)))
+
+
 if __name__ == "__main__":
+    raw_squared_psd()
     signed_bank_identity()
     common_deep_rectangle()
     check(range(2, 22), lambda x: x**3, 5, 7, 80)

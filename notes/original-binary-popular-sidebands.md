@@ -351,8 +351,156 @@ and partitioning into their modal values loses exactly the
 improvement in (6). This accounting leaves a true phase or
 cross-chart supply gap.
 
+
+## 5. A raw-chord spectral transfer via positive-semidefinite Fejér
+
+Here a separate chart uses a **subpower smaller** old product
+\(D=RE<n\) and no extra \(q'\). It is a way to recover actual raw
+ancestry in a real spectral transfer; it is not a replacement for
+the \(D'>n\) stock of the earlier sections. Use the model of §1,
+\(H\asymp n\), \(\Lambda\asymp_f M^3\),
+\(E=n^{o(1)}\) coprime to \(R\), \(q\asymp n/E\) a prime
+coprime to \(RE\), and
+\(R=n^{1+o(1)}\) typical at its own prime(-power) scale.
+Write \(U=n^2/D\). Require \(D\le n/L_0^{C_0}\), where \(L_0\)
+is the **individual amplitude-scale loss** stated next, and
+\(C_0\) is sufficiently large. This inequality is used before
+any density losses from the graph/rectangle and is not claimed
+to dominate them.
+
+Suppose a fixed nonnegative indicator mask \(v_x\) of at least
+\(n/L_0\) roots is used on a genuine chart. On \(qE/L\) edges of a
+row-column graph of literal labels \(b\bmod q,\gamma\bmod E\),
+suppose the actual angles and amplitudes are
+\[
+ w+\alpha_{b,\gamma}/R+b/q+\gamma/E+
+              (t_A(b)+t_B(\gamma))/\Lambda,\qquad |F_v|\ge n/L_0 .
+                                                               \tag{7}
+\]
+Fixed translates of the finite labels can be absorbed in \(w\);
+both \(t\)-lists have integer values of magnitude \(O(H)\).
+One source of this hypothesis is the actual anchored rectangle in
+[the common-flat chart](https://github.com/Su-long-ai/math/blob/bf27a685/checkpoints/original-common-flat-bright-rectangles.md).
+For use there, the scalar-section and fractional-bin amplitude
+losses can be set using the fixed complementary \(Eq\)-and-real
+projection, independent of a subpower choice to shrink \(R\).
+The projection to \(Eq\) of the short host still loses only a
+subpower when \(E\) is subpower: first ignore its congruence,
+then average over \(q\sim n/E\), losing at most \(E\).
+The subsequent anchored graph may lose powers of \(n/R\)
+in its **density**. All those factors are absorbed in \(L\),
+not in the hypothesis \(D\le n/L_0^{C_0}\).
+
+Define the actual nonzero raw chord coefficients
+\[
+ a_h=\#\{(x,y)\in X_v^2:f(x)-f(y)=h\},\quad
+       h\in D\mathbb Z\setminus\{0\},\qquad a_h=0\ \text{otherwise},
+ \qquad
+ k_d=\sum_h a_h a_{h-d}.
+\]
+Each raw chord comes from the same true mask as (7).
+No artificial sign assignment or equality of the two raw
+root differences is imposed. The \(k_d\)'s are the literal
+differences of two such nonself raw score chords. Then, for the
+probability \(\mu(d)=k_d^2/\sum_e k_e^2\), there are \(q^2/L\)
+different ordered off-diagonal row pairs \(b,b'\) with
+\[
+       \operatorname{Re}\widehat\mu\left(
+          (b-b')/q+(t_A(b)-t_A(b'))/\Lambda\right)\ge 1/L.    \tag{8}
+\]
+The stock \(\mu\) is fixed by \(R,E,v\) independently of \(q\)
+and of the selected chart angles. The \(d=0\) summand can be
+discarded. On the monotone shell the zero raw score has exactly
+\(|X_v|\) representations; without the shell at most \(3|X_v|\)
+would suffice for the following argument.
+
+To prove (8), the binary divisor estimate gives \(a_h\le L\)
+for each nonzero score difference; this is a count of genuine
+root pairs, not a claim that \(D\) divides the raw difference
+\(x-y\). The possible score differences lie in the true fixed-fold
+kernel \((S-S)\cap D\mathbb Z\), of size \(LU\): projection
+modulo the typical factor \(R\) alone gives this cap by the
+usual translate injection, with \(E\) subpower. Thus
+\(\sum_h a_h\le LU\).
+Residue Cauchy on \(S_v\) and the choice of small \(D\) give
+\(\sum a_h\ge U/L\). Bounded-fold kernel size and Cauchy therefore
+give
+\[
+ |\operatorname{supp} k|\le LU,\quad
+ \max k_d\le LU,\quad
+ U^3/L\le \sum_d k_d^2\le L U^3,\quad k_0^2\le L U^2.       \tag{9}
+\]
+Also any real interval of width comparable to \(\Lambda/H\)
+contains at most \(L n/R\) points of this kernel, still a
+subpower. For this, use differences into the predetermined
+short score host at width \(O(M^2 n)\) and project that host
+onto its \(R/L\) occupied native residues. There is **no**
+claim of an \(L_0\)-size cap independent of the shrinkage of
+\(R\); its subpower cost only enters the final \(L\).
+
+Let \(n_v=|X_v|\) and
+\[
+ P_b(t)=n_v+\sum_h a_h e((w+b/q+t/\Lambda)h)
+       =\sum_{c\bmod D}\left|\sum_{\substack{x\in X_v\\f(x)\equiv c\,(\bmod D)}}
+                  e((w+b/q+t/\Lambda)f(x))\right|^2 .
+\]
+For every bright vertex (7), the finite \(R,E\) components
+vanish on the score differences modulo \(D\), and residue
+Cauchy yields \(P_b(t_A(b)+t_B(\gamma))\ge n^2/(L_0^2 D)\).
+The small \(D\) margin implies that
+\[
+        Q_b(t)=|P_b(t_A(b)+t)-n_v|^2\ge U^2/L_0^C
+\]
+at that vertex. This square is nonnegative at **all** times,
+so removing zero from the raw contribution does not create
+an uncontrolled negative off-cell term. Its true coefficient
+at \(d\) is \(k_d e((w+b/q+t_A(b)/\Lambda)d)\).
+
+For fixed \(b,t\), only \(L\) distinct bright finite labels
+can count toward (7): their total fourth budget over native
+\((\alpha,\gamma)\) at the same \(b/q+t/\Lambda\) is
+\(D\sum_{h\in(2S-2S)\cap D\mathbb Z}c_h e(\theta h)\le Ln^4\),
+using \(|c_h|\le Ln^2\) and the same kernel-size cap.
+Consequently there are at least \(qE/L\) distinct incidences
+\((b,t_B(\gamma))\) with the squared lower. The column times
+take at most \(E\) values, so Cauchy gives a genuine weighted
+Fejér lower \(\gg q^2 E U^4/L\) for
+\(\sum_t w_H(t)|\sum_b Q_b(t)|^2\), using nonnegative triangular
+weights \(\asymp1\) on the tested \(O(H)\) times.
+
+Let \(K_F\) be the **positive semidefinite** Fejér Gram on
+the physical \(d\)-values in (9) for these weights, and
+\(V_{b,d}=k_d e((w+b/q+t_A(b)/\Lambda)d)\).
+The upper is \(\mathbf1^* V K_F V^*\mathbf1\).
+Its row sum in absolute value is at most \(LH\) by the
+real short-window occupancy just proved and summation of
+the decaying Fejér kernel. Therefore
+\[
+   0\le K_F\le LH I,\qquad
+   \sum_{b,b'}\sum_d k_d^2
+                  e(((b-b')/q+(t_A(b)-t_A(b'))/\Lambda)d)
+                 \ge q^2 E U^4/(LH).
+\]
+This matrix comparison does not demand that individual
+off-diagonal score terms be small or have a sign. The
+left divided by \(\sum k_d^2\) is at least \(q^2/L\) by
+(9) and \(EU/H\asymp n/R\ge1/L\).
+The removal of \(b=b'\) and of \(d=0\) costs a fixed power
+relative to this bound, using \(q=n^{1+o(1)}\) and (9).
+Averaging real parts, each at most one, proves (8).
+
+Thus the shared real spectral condition need not be
+supported only on arbitrary four-root lags: it can be
+obtained with two literal raw nonself chords in the same
+masked alphabet, at a below-\(n\) old modulus. This does
+not control the ratio of their raw differences or turn
+their difference into a **single** raw chord. It is not
+legitimate to apply centered one-chord progression
+bounds to \(\operatorname{supp}\mu\).
+
 The [finite regression](../experiments/original-binary-popular-sidebands.py)
 checks the exact nonzero Cauchy account, same-cell populations,
 both physical power-mean lower bounds, the common-deep rectangle,
-and signed residue Parseval on literal cubic examples.
+signed residue Parseval, and the raw-squared PSD comparison on
+literal cubic examples.
 It does not verify typical-prime asymptotics.
