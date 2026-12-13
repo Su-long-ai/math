@@ -41,6 +41,17 @@ def old(S,p):
     assert all(vdiag[v] == direct[v] and 0<=direct[v]<=unsigned[v] for v in C)
     assert sum(zero.values()) == C[0]**2
     assert all(p*direct[v]>=all_b[v]**2 for v in C)
+    # The anchored product B times J has a different wave but the
+    # same signed zero term and same old residue comparison.
+    anchored = Counter()
+    for term in bands.values():
+        for v,b in term.items():
+            for w in r:
+                if w:
+                    anchored[v-w] += b*term[w]*r[w]
+    for d in anchored:
+        assert anchored[d] == anchored[-d]
+    assert anchored[0] == sum(r[v]*direct[v] for v in C if v)
     # v=0 must be omitted before passing to the old prime: this
     # checks positivity for every individual v, including negative v.
     out = sum(r[v]*direct[v] for v in C if v)
@@ -97,4 +108,4 @@ if __name__=="__main__":
     for p in (1,3,5,7):
         old([j**3+2*j for j in range(3,10)],p)
     ten([j**3 for j in range(1,17)])
-    discrete_returns([j**3 for j in range(2,9)])
+    discrete_returns([j**3 for j in [1,2,3,5,7,8,11]])
