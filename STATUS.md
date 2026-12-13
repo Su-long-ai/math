@@ -1,5 +1,9 @@
 # STATUS
 
+## Proved native joint-swap incidence via full source and target cells (OPEN)
+
+[Native double-block receiver](notes/support-astra63-native-double-swap-modular-receiver.md) integrates the adversarial endpoint result at 3a8aa7a4, cross-checked by analytic upper, including true finite prefixes and the affine-parameter convention. Comparing affine equivalences of degree-five feature curves, then removing variable inter-block scalings by a true binary convolution, controls both proportional rays and exceptional common target curves. [Finite runner](experiments/support-astra63-native-double-swap.py), [Actions 49121713321](https://github.com/Su-long-ai/math/actions/runs/49121713321/job/151104307967), checked 59,554 varying rays, 2,157 finite plane fibres and 44,302 true original cells. No early reading or signed lower for this test follows.
+
 ## Proved maximal real-frequency estimate and a chart obstruction, not the scalar bound (OPEN)
 
 The [adaptive fourth checkpoint](checkpoints/original-adaptive-real-fourth.md) proves a weighted maximal fourth inequality with explicit true raw correlation cost for any input, then applies the all-grid bound in the critical model. The low real-frequency grid modes are summed by their actual off-diagonal variance, not by the ambient length; residues tensor over CRT. Newton gives a sixth moment allowing arbitrary quadratic retuning at the cubic modulus. A Gram argument covers high prime powers at near-maximal amplitude. [Finite check](experiments/original_adaptive_real_fourth.py), [Actions 49121440195](https://github.com/Su-long-ai/math/actions/runs/49121440195/job/151103430625), includes true $T_8=1000514,111545$, composite and prime-power cases, direct versus compressed adaptive maxima, and an overlarge mask control. No Fourier-cheap complementary reading has been supplied.
