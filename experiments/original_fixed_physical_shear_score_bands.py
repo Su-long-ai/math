@@ -48,13 +48,13 @@ for lam in (1, -2):
         for h in (1, 2, 3):
             gp = power([(origin - lam) // g0, step // g0], h)
             for j in (1, 2, 3):
-                lp = power([origin // g1, step // g1], j)
+                lp = power([origin, step], j)
                 for c in (-3, 1, 4):
                     W = [4, -2, 3, 1]
-                    J = add([c * g0**h * x for x in W], mul(lp, [2, 0, 1]))
+                    J = add([c * g0**h * x for x in W], mul(lp, [2 * g0**h, 0, g0**h]))
                     for V, WW in (
                         (mul(gp, J), W),
-                        (mul(gp, mul(lp, [2, 1])), mul(lp, [0] * h + [1, 3])),
+                        (mul(gp, mul(lp, [2 * g0**h, g0**h])), mul(lp, [0] * h + [1, 3])),
                         ([], mul(lp, [1, 2, 3])),
                     ):
                         for s in range(1, 18):
@@ -119,3 +119,27 @@ for p, h, j, c in ((5, 1, 1, 1), (7, 1, 2, -2), (5, 2, 1, 3), (11, 1, 1, -4)):
     rhs *= Pj * G
     assert abs(lhs - rhs) <= 1e-8 * max(1, abs(lhs))
     print(f"tilted Fejer moment exact by orthogonality: p={p}, h={h}, j={j}, c={c}")
+
+group, target = 7, 5
+phi = [0, 1, 4, 1, 3, 0, 4]
+sample = [0, 1, 4, 6]
+for wanted in range(target):
+    total = 0j
+    for t in range(target):
+        g = [turn(Fraction(t * z, target)) for z in phi]
+        coeffs = [
+            sum(g[x] * turn(Fraction(-nu * x, group)) for x in range(group)) / group
+            for nu in range(group)
+        ]
+        assert abs(sum(abs(z) ** 2 for z in coeffs) - 1) < 1e-9
+        for x in sample:
+            K = sum(g[(x + y) % group] * g[y].conjugate() for y in range(group)) / group
+            K_fourier = sum(abs(z)**2 * turn(Fraction(nu * x, group)) for nu, z in enumerate(coeffs))
+            assert abs(K - K_fourier) < 1e-9
+            total += turn(Fraction(-t * (phi[x] + wanted), target)) * K
+    count = sum(
+        (phi[(x + y) % group] - phi[x] - phi[y]) % target == wanted
+        for x in sample for y in range(group)
+    )
+    assert abs(total - target * count / group) < 1e-8
+print("cyclic autocorrelation Wiener 1 and signed defect averaging verified")
