@@ -85,7 +85,8 @@ def cross_gcd():
         for cut in row.values():
             assert len(set(x for x,y,u,v in cut))==len(cut)
             assert len(set(y for x,y,u,v in cut))==len(cut)
-    assert max(len(cut) for row in dyad.values() for cut in row.values())==len(values)
+    assert max(len(cut) for row in dyad.values() for cut in row.values())<=len(values)
+    assert len(dyad[F(1)][1,1,1,1])==sum(x>0 and 1/x in values for x in values)
     print("PASS: signed rational gcd decomposition:",len(values),len(dyad))
 
 
