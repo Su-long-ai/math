@@ -142,7 +142,7 @@ class with controlled total number of classes. An arbitrary
 level-dependent rational function not captured by that palette
 does not satisfy this hypothesis. In fact for this walk receiver
 alone, (3) with \(m=4\) on the one-root sum allows any fixed
-polynomial-height rational-valued map with (M^{o(1)}) roots
+polynomial-height rational-valued map with \(M^{o(1)}\) roots
 per value: rational-function algebra was only needed for the
 stronger per-product count of §1.
 
