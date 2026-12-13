@@ -1,3 +1,23 @@
+## Scalar cut / rich cubic dilates on simultaneous polynomial digits (OPEN)
+
+[New proof](checkpoints/original-rich-cubic-dilates-and-many-polynomial-digits.md),
+[finite regression](https://github.com/Su-long-ai/math/actions/runs/49158599261/job/151221913493).
+If all fixed signed folds of an integer stock have size at most
+\(N^{b+o(1)}\), at most \(N^{b/3+o(1)}\) distinct inputs of a fixed
+cubic can provide strides supporting separate \(N^{-o(1)}\)-dense
+translated lists of multiples in a power-long interval. This uses a
+short-relation basis and actual denominator sublattices, not a common
+good physical modulus. Applied to any fixed number of simultaneous
+degree-\(\le d\) residue digits on \(\mathbb F_p^m\), \(N=p^m\),
+the true leading integer image exponent \(\sigma\) forces \(b\ge3\sigma\)
+on every \(N^{1-o(1)}\)-index restriction. In particular standard
+digit places with full parameter-rank homogeneous map give the fifth
+scale over the entire \(N^{1-o(1)}\)-amplitude band and a fixed power
+saving on the full sixth-scale bound. Next test: can a real root
+section with arbitrary lifts, rather than fixed-degree digits, still
+supply power-long lists in more than \(N^{2/3+\eta}\) cubic directions?
+Neither this supply nor the unrestricted scalar eighth moment is proved.
+
 ## Scalar cut / true inverse cubic window transport (OPEN)
 
 Read [the window proof](checkpoints/original-inverse-cubic-window-entropy-transport.md).

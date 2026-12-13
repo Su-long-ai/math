@@ -1,0 +1,17 @@
+name: Cubic-rich integer dilates on simultaneous polynomial digits
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'experiments/original_many_digit_leading_stencils.py'
+      - '.github/workflows/original-many-digit-leading-stencils.yml'
+      - 'checkpoints/original-rich-cubic-dilates-and-many-polynomial-digits.md'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_many_digit_leading_stencils.py

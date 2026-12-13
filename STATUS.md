@@ -1,5 +1,16 @@
 # STATUS
 
+## Rich cubic dilates and many genuine residue digits (scalar node OPEN)
+
+[Proof](checkpoints/original-rich-cubic-dilates-and-many-polynomial-digits.md):
+a fixed-fold \(N^{b+o(1)}\) stock supports at most \(N^{b/3+o(1)}\)
+cubic directions of power-length dense physical dilates. On fixed
+multi-parameter polynomial-digit charts the actual top integer image
+\(N^{\sigma+o(1)}\) forces signed-fold exponent at least \(3\sigma\)
+after any subpower-density deletion. This includes thin Veronese
+images and simultaneous highest-degree digits; no arbitrary sparse
+root encoding or middle-amplitude fifth-scale bound follows.
+
 ## Proved — small coarse doubling forces cubic score growth (scalar OPEN)
 
 [Inverse cubic windows](checkpoints/original-inverse-cubic-window-entropy-transport.md):
