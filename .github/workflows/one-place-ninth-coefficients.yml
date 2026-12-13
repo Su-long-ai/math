@@ -1,0 +1,31 @@
+name: One-place rational ninth coefficient calibration
+on:
+  push:
+    paths:
+      - experiments/check_one_place_ninth_coefficients.py
+      - .github/workflows/one-place-ninth-coefficients.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  elimination:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    strategy:
+      fail-fast: false
+      matrix:
+        flags:
+          - "--branch raw --mod 101"
+          - "--branch raw --special --mod 101"
+          - "--branch pos --mod 101"
+          - "--branch neg --mod 101"
+          - "--branch zero"
+          - "--branch zero --special"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install sympy==1.13.3 python-flint==0.6.0
+      - name: Degree-nine trace, norm, and dimension diagnostic
+        run: timeout 140s python -u experiments/check_one_place_ninth_coefficients.py ${{ matrix.flags }}
