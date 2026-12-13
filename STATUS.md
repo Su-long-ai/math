@@ -1,5 +1,18 @@
 # STATUS
 
+## Proved true raw CRT rectangle supply by clipping and a six-cycle estimate (OPEN)
+
+[Raw CRT rectangle proof](checkpoints/original-raw-crt-rectangle-hexagon.md):
+first compare a rectangle with a full original book, then clip the
+nonzero-lag ratio at a uniform subpower multiple of pq. This preserves
+the signed winning real displacement with a bounded common weight,
+rather than claiming the unweighted signed sum. A six-cycle trace
+pays repeated roots even with multiple cell lifts. Unique cell lifts
+over superlinear products recover the four targets. A rational carry
+ratio receiver also applies. Main issue remains the equal-integer-lag
+upper. A true-cube regression with n=34 and p,q=7,5 found 1,328 proper
+same-lag pairs, 624 with both raw carries nonzero; finite checks only.
+
 ## Proved one common translation supply in the signed native ledger (scalar cut OPEN)
 
 [Same colour](checkpoints/original-native-one-common-color.md):

@@ -1,3 +1,16 @@
+## Scalar cut / crossing two raw axes and paying the hexagon (OPEN)
+
+[True raw CRT rectangles](checkpoints/original-raw-crt-rectangle-hexagon.md)
+force two rectangles at an identical nonzero integer lag, with all
+eight roots distinct, retaining T/(L(pq)^3) on a bounded lag mask
+at the same d (no mask needed at d=0). For p~P>=Q~q use P²Q below
+n^(1+delta) with PQ<=n, or P² and PQ² below it with PQ power-above n,
+all strict margins. In the latter range, feasible for delta>1/3,
+the four opposite source corners determine all targets by actual CRT.
+One can also delete zero raw carry and short preassigned hk/carry
+ratio lists per lag. This is a supply of a thin subset, not control
+of unmarked octets. The true two-book integer count is still OPEN.
+
 ## Scalar cut / one common native score translation for all four true targets (OPEN)
 
 Read [the signed colour supply](checkpoints/original-native-one-common-color.md).
