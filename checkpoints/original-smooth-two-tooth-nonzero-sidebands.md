@@ -63,3 +63,16 @@ Take any finite row test \(S_j(\eta)=\sum_H s_j(H)e(-H\eta)\), where the extra s
 is ordinary finite character orthogonality. In particular it can use a receiver uniform in the **actual real extra retune** \(\eta\) without paying the number of quotients \(|k|\lesssim R/C\). It leaves the full sum over the \(q-1\) nonzero residues \(j\). A saving \(q^{-c}\) for each individual residue with \(c<1\) cannot simply be summed against the lower (2), and neither (2) nor (3) licenses a signed lower after a nonlinear adaptive probe. The positive layer could have broadly spread nonzero residues. A joint receiver or genuine source-early concentration is still required.
 
 The [finite check](../experiments/original_smooth_two_tooth_sidebands.py) uses a literal cubic score alphabet, compares (1) with direct complex arithmetic, certifies (2) by integer convolution, and checks (3) with separate signed tests in every small-prime residue. It also distinguishes smoothing from the one-tooth variance term. These are finite identities, not numerical evidence that the asymptotic scalar cut is closed.
+
+
+## 4. Natural coarse scale using the one-slot physical gap
+
+The [level physical gap](original-level-physical-fourier-gap.md) sharpens (2) when \(G\) is the actual nonnegative weight supported on a true level \(E\) at any fixed scalar excess. Use \(\mu=G/m\), of density cost exactly \(C_*=U/m^2\), and use \(G\) as the supported wave. Then
+\[
+               m^{-2}\sum_H \nu(H)^2=\|\mu*G\|_2^2\le(1-c)U
+\]
+with fixed \(c>0\). Applying the exact residue-class Cauchy inequality once more gives
+\[
+             \mathcal R_C/m^2 \ge (C_*/C-1+c)\,U.                  \tag{4}
+\]
+Thus every \(C\) up to \((1+c/4)C_*\) (including the actual natural coarse scale, rather than a factor-four undersizing) has at least \(cU/2\) of normalized nonzero smooth mass. This can first be read for the supported continuous wave, where all \(\nu\) and squared sums converge absolutely. A sufficiently accurate positive finite-bandwidth approximation preserves the fixed margin: \(\nu_R\to \nu\) in \(\ell^1\) by Parseval and Cauchy, while \(m_R\to m,\ U_R\to U\). The small-prime typical deletion and finite character identity are then applied to that polynomial-height approximation. Formula (4) names no preferred nonzero residue or geometrically useful sign.
