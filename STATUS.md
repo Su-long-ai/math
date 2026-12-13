@@ -1,5 +1,9 @@
 # STATUS
 
+## Proved: same-native fixed-curve exclusion for all orientation pairs; scalar cut OPEN
+
+[Adjacent](notes/support-astra63-native-adjacent-fixed-curve.md) plus [opposite](notes/support-astra63-old-prime-two-reading-fixed-curve.md) gives all distinct pairs of within-block orientations, retaining the linear \(D\) dependence and original true levels. [Second note](notes/support-astra63-native-source-ratio-difference-receiver.md) proves the bounded-degree ratio-adaptive difference variant. [Actions](https://github.com/Su-long-ai/math/actions/runs/49127706029). Receivers only; no global menu or scalar upper.
+
 ## Proved: uncut Fourier gap and exact double-stock receiver; scalar cut OPEN
 
 [Two-tooth sidebands](checkpoints/original-smooth-two-tooth-nonzero-sidebands.md): (4)–(7) force distinct weighted neighbors at and slightly above the natural modulus, without an amplitude cutoff. (9)–(13) preserve the actual two positive-sum books at the same native prime and real displacement, and allow the whole second book to select a nonzero first-book quadratic polarization, at \(q^{-1/12}\) saving for every fixed excess. The positive lower cannot be used as a modulated lower. Tested on [Actions](https://github.com/Su-long-ai/math/actions/runs/49126749772).
