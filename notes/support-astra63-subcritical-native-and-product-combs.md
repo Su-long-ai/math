@@ -1103,3 +1103,133 @@ single crossed adaptive retune has this power gap. In
 particular replacing one retune by a sum of this many
 independent ones needs a separate actual high-overlap theorem,
 which is not supplied by fixed-order low doubling.
+
+
+## 15. Near-unit real cubic estimates survive arbitrary lower retuning
+
+There is a **vector** variant of §14 which does not treat
+source-dependent linear or quadratic real phases as an adversarial
+short-length progression. Let \(X\subset[-M,M]\cap\mathbb Z\)
+consist of actual roots in one congruence class modulo an
+integer \(1\le d_1\le M\). Let \(\omega\) be a probability law
+of real triples \((\gamma,\beta,\alpha)\) modulo one, allowing
+the first two coordinates to be arbitrary functions of the
+third. Assume that the marginal \((d_1^3)_*\alpha\) has squared
+density at most \(A_0\). In a discrete version use a translated
+\(\alpha\)-grid of size \(N\) divisible by \(d_1^3\) with
+\(N>2\operatorname{diam}f([-M,M])\) and normalized pushed-forward
+grid density, exactly as in §14.
+
+For fixed \(f\) of degree three and every \(\xi>0\), there is a
+fixed \(u=u(f,\xi)>0\) such that
+\[
+ \left|\sum_{x\in X} e(\alpha f(x)+\beta x^2+\gamma x)\right|
+                         \ge(1-u)|X|
+      \quad\text{for }\omega\text{-almost every triple}
+      \qquad\Longrightarrow\qquad
+                   |X|\ll_{f,\xi} A_0 M^\xi.                       \tag{11}
+\]
+A fixed positive lower bound on the good probability suffices
+by conditioning and the corresponding constant density loss.
+The two retunes must be common across roots **at each point**,
+but no other restriction on them or on their joint distribution
+is needed.
+
+For the proof replace the actual score difference in the sampled
+chart of §14 by the vector difference of
+\(\Phi(x)=(x,x^2,f(x))\). For \(m=|X|\) the true pair law on
+\(\Phi(x)-\Phi(y)\) has mean squared circle distance at most
+\(O(u)\) against \(\omega\), since the mean cosine is the square
+of the normalized physical sum. Independently sample
+\(J=O(\log M/\log(1/u))\) actual triples \(\vartheta_i\) and
+keep vector readings \(z\) of the correct physical height for
+which \(J^{-1}\sum_i\|\vartheta_i\cdot z\|^2\le C u\).
+As before some sample captures at least half the true pairs.
+These are precisely the integer readings of a convex address
+body in rank at most \(J+3\): the lattice is the graph of the
+linear readings with all integer lift coordinates, and the
+body bounds the three physical ranges and the norm of the
+nearest-lift readings.
+
+Only the readings of the form \(z=(0,0,d_1^3 j)\) in this
+body need counting. They see **only** the actual cubic marginal.
+For \(1\le k\le K(u)\) Parseval after \(d_1^3\) push-forward
+bounds the number of \(j\) with
+\(|\widehat\omega(kz)|>\sqrt u\) by \(O_u(A_0)\); in the grid
+version include the bounded alias multiplicity from the
+specified true height. For the others the Fejér arc bound and
+independent sampling exclude all of them at once with positive
+probability, exactly as in §14. Hence a single actual anchor
+places at least \(m/2\) roots in a translate of one sampled chart
+whose pure cubic kernel has \(O_u(A_0)\) distinct integer readings.
+
+Here is the required extension of the Hermite address argument.
+The three linear integer readings on the address lattice
+\(\Gamma\) are now \(\pi_1,\pi_2,\pi_3\), and the relevant
+lattice is
+\[
+ \Lambda=\{z\in\Gamma:\pi_1(z)=\pi_2(z)=0,\
+                                    d_1^3\mid\pi_3(z)\}.
+\]
+Use the same fixed-dilation ellipsoid cover and one hash
+coordinate as in [the Hermite argument, §§2–3](../checkpoints/original-cubic-occupancy-hermite-physical-kernel.md).
+In the short-vector bound the differences inside each little
+cell have their first two readings exactly zero and third
+reading a multiple of \(d_1^3\); hence the number of readings
+is the pure cubic kernel just counted. The multiplicity
+bound and the vertical choice use the kernel of **all three**
+readings. The random character is on \(\Lambda/Q\Lambda\)
+in its own rank, can still be extended to \(\Gamma\) by
+real linear extension from its span, and kills none of the
+nonzero short vectors; no full rank of \(\Lambda\) in
+\(\operatorname{span}\Gamma\) was needed. The resulting lifted
+lattice \(\Lambda'\) has the same absolute minimum bound
+and is full rank in its rational subspace
+\(\{\pi_1'=\pi_2'=0\}\) of the lifted ambient span.
+Only this subspace is used in short-dual sampling.
+
+In the retained single residue class write \(x=x_0+d_1 h\),
+and subtract the address of \(x_0\) from the chosen lifted
+addresses. Their vector readings are
+\[
+              F_2(h)+(0,0,a d_1^3 h^3),\qquad
+                    a=\operatorname{lc}(f),\quad \deg F_2\le2
+\]
+componentwise. There is a real linear map \(w\) with
+\(Y(h)=g_h-w F_2(h)\in\Lambda'\) at every actual root.
+Indeed the lattice of eligible quotient readings is
+\(\pi'(\Gamma')+\mathbb Z(0,0,d_1^3)\). For a lattice basis
+choose actual lifts in \(\Gamma'\) modulo the last generator,
+and extend linearly on its real span. This uses a genuine joint
+lattice section, not three assumed independently surjective
+coordinates. Every actual \(F_2(h)\) belongs to this lattice.
+One also sees from the third reading that \(h^3\) is in the real
+span of the coordinates of \(Y(h)\) and lower powers of \(h\).
+
+The short-dual Hermite polynomial powers now have integral
+coordinates on \(Y(h)\) in the subspace of \(\Lambda'\).
+Extend the duals orthogonally to evaluate them on \(g_h\),
+without increasing their norms. In the greedy integer
+determinant each correction \(wF_2(h)\) has degree at most two,
+and the cubic relation above eliminates the high raw monomials
+as before. This gives the same entropy-size rank overhead,
+on this one raw class only. If the dual space has zero
+dimension the cubic relation already permits at most three
+roots. Select \(u\) small enough to put \(J+4\) under the needed
+constant times \(\log M\); the cost is \(M^\xi\) times the
+pure cubic kernel bound, proving (11).
+
+For example with \(d_1=1\), a continuous set of cubic
+coefficients where some arbitrary linear and quadratic
+retunes attain the fixed near-unit level has measure
+\(\ll_{f,\xi} M^\xi/|X|\). This follows by taking its normalized
+marginal and an approximately maximizing measurable selection,
+shrinking the near-unit window by a fixed factor if necessary.
+In a true raw \(p\)-row one can also use the real phase
+\(\alpha=p^3\theta\) after Taylor normalization, since no
+condition is imposed on the induced lower retunes. The grid
+height condition is essential: a pure \(\mathbb F_p\) cubic
+coefficient on roots represented by \(0,\ldots,p-1\)
+does **not** meet it, since aliased cubic readings of height
+\(p^3\) cannot be counted with no loss. Nor is (11) an estimate
+for amplitude \(m/n^{o(1)}\); a fixed near-unit window was used.

@@ -146,6 +146,33 @@ def check_prescribed_row_kernel_density():
     return count
 
 
+
+def check_vector_pure_kernel():
+    d=5
+    x0=12
+    def f(x):
+        return 2*x**3-x*x-2*x
+    for h in range(-24,25,4):
+        x=x0+d*h
+        F2=(x-x0,x*x-x0*x0,f(x)-f(x0)-2*d**3*h**3)
+        lift=tuple(c//b for c,b in zip(F2,(2,4,4)))
+        assert tuple(n*b for n,b in zip(lift,(2,4,4)))==F2
+        g=((x-x0)//2,(x*x-x0*x0)//4,(f(x)-f(x0))//4)
+        z=tuple(a-b for a,b in zip(g,lift))
+        assert z[0]==z[1]==0 and 4*z[2] == 2*d**3*h**3
+    D=d**3*173
+    coefficients=[(Fraction(j*j,11),Fraction(j**3,13),Fraction(j*j+2*j,D))
+                  for j in range(1,40)]
+    count=0
+    for h in range(-50,51):
+        n=d**3*h
+        lhs=sum(e(t.numerator*n,t.denominator) for _,_,t in coefficients)
+        rhs=sum(e((t*d**3).numerator*h,(t*d**3).denominator) for _,_,t in coefficients)
+        assert abs(lhs-rhs)<1e-10
+        count+=1
+    return count
+
+
 def main():
     rng = Random(177365)
     counts = [0, 0, 0]
@@ -202,7 +229,7 @@ def main():
             box=sum(abs(sum(W[u,v]*W[u,v2].conjugate()
                             for u in range(p)))**2 for v,v2 in product(range(q),repeat=2))
             assert abs(X)**4 <= (p*q)**2*box+1e-3
-    print("PASS: exact carry branches (fully surviving, linear veto, quadratic completion) =",counts, "; joint physical slot/grid/lift checks =",check_joint_true_slots(), "; crossed true equal-level checks =",check_crossed_true_slots(), "; prescribed cubic-kernel density checks =",check_prescribed_row_kernel_density())
+    print("PASS: exact carry branches (fully surviving, linear veto, quadratic completion) =",counts, "; joint physical slot/grid/lift checks =",check_joint_true_slots(), "; crossed true equal-level checks =",check_crossed_true_slots(), "; prescribed cubic-kernel density checks =",check_prescribed_row_kernel_density(), "; vector retuning/kernel checks =",check_vector_pure_kernel())
 
 
 if __name__ == "__main__":
