@@ -54,9 +54,17 @@ def system(beta_in, do_special=False, scaled=False):
         constraints=[]
     T=S.solve(QQ[4],eta)[0]
     QQ=[S.factor(f.subs(eta,T)) for f in QQ]
+    PP=[S.factor(f.subs(eta,T)) for f in PP]
     kr=PP[0]
     kx=S.factor(kr*k.diff(x)-QQ[1])
     constraints.extend((PP[1],QQ[2],QQ[3],kx**3-xi*kr**3 if scaled else kx-kr))
+    if scaled:
+        xi_read=S.solve(QQ[3],xi)[0]
+        constraints=[S.factor(f.subs(xi,xi_read)) for f in constraints]
+        guard=S.fraction(S.factor(guard.subs(xi,xi_read)))[0]
+        pvar=tuple(v for v in pvar if v!=xi)
+        QQ=[S.factor(f.subs(xi,xi_read)) for f in QQ]
+        kr=S.factor(kr.subs(xi,xi_read))
     return pvar,guard,constraints,kr,QQ[0]
 
 
@@ -75,13 +83,18 @@ def main():
     if guard!=1:
         variables=(p,)+variables
         fs=fs+[p*guard-1]
-    fs=[S.Poly(S.fraction(S.factor(f))[0],*variables).clear_denoms()[1].as_expr() for f in fs]
+    assert not (set().union(*(f.free_symbols for f in fs))-set(variables))
+    fs=[S.Poly(S.fraction(S.factor(f))[0],*variables).clear_denoms()[1].as_expr() for f in fs if f!=0]
     opts={"modulus":args.mod} if args.mod else {"domain":S.QQ}
     G=S.groebner(fs,*variables,order="grevlex",method="f5b",**opts)
     print("normal form size",len(G.polys),"dimension zero",G.is_zero_dimensional,
           "unit ideal",len(G.polys)==1 and G.polys[0].as_expr()==1,flush=True)
     if G.is_zero_dimensional and len(G.polys)<30:
-        print("lex projection",[g.as_expr() for g in G.fglm(order="lex").polys],flush=True)
+        gl=G.fglm(order="lex")
+        print("lex projection degrees",[g.total_degree() for g in gl.polys],flush=True)
+        if not args.mod:
+            last=gl.polys[-1].as_expr()
+            print("univariate last factor",S.factor(last),"rational roots",S.polys.polytools.ground_roots(last),flush=True)
 
 if __name__=="__main__":
     main()
