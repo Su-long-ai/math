@@ -13,7 +13,7 @@ For each of its two ordered binary blocks put \(u=x_1+x_2,\ r=x_1-x_2\) relative
 \]
 for an arbitrary per-source \(c(P)\). Here “after the roots” may use the whole original data as an early choice, but cannot change within an individual source's target sum. No common coefficient between the two block levels or dependence on a second prime is required. A fixed finite early menu of \(J\) tests costs a factor \(J\).
 
-Without assuming any global residue cap, the total absolute count in (1) is
+On the positive tail the count is at most (LJ n^2\sqrt W+Ln^4) below. Restoring any finitely many excluded initial roots by the usual pre-mark Hölder estimate and exact-mark divisor average, the total absolute count in (1) is
 \[
                               \ll LJ n^2\sqrt W + L(T_8^{7/8}/p+n^4).            \tag{2}
 \]
@@ -75,3 +75,7 @@ Here \(hU\le m_i^2\ell_i^{\mathrm{tgt}}\). Summing dyads costs a logarithm, and 
 For fixed (1) as a reading (no adaptive change with the new Fourier variable) and fixed target weights, take a common \(b\bmod p\) in its additive character. One may choose bounded source weights separately for each \(b\). Jensen across actual sources with weight \(m_i/W\), then Parseval in \(b\) on each source's target reading, gives normalized squared RMS at most \(Ln^2/\sqrt W\): choose \(c(P)\) to be that source's largest absolute positive residue occupancy and use (2), with deletion also included in the count. This gives typical Fourier frequencies, not a bound on a proposed nonzero frequency, and it does not permit arbitrary target weights changing with \(b\).
 
 For the true secants in the two orientations \({\rm id},(12)(34)\), suppose both equations are tested at the **same** prescribed slope \(\lambda(P)\ne0\) modulo the old prime. Their difference is the sum of the two full swap terms \(3rs(\lambda(P)u+v)\). This is of form (1) with a shared diagonal. Thus a supplied early same-parameter test on the two exact secants has the power-small upper. It does not say that true unknown common parameters are rare **without** such a supplied value, and it does not transfer two different source-prescribed parameters by subtraction: that subtraction leaves an additional term with a raw-target linear coefficient. These distinctions are necessary for the main open problem.
+
+## Finite receipts and independent check
+
+[GitHub Actions run 49115666836, job 151085256521](https://github.com/Su-long-ai/math/actions/runs/49115666836/job/151085256521) passed on `cb62f82849c31dcc63351a14ffec60d199da37e5`. It checked 59,554 occupied rays with varying diagonal choices, 154 geometric equivalences, and 2,157 independent finite plane fibres (observed maximum ten). The explicitly deleted large pure scalar ray contained 100 distinct atoms. On actual integers the enumeration used 44,302 genuine integer-and-old-prime cells, twelve variable scalars, original marked square 1,630,788, and exceptional square 49,198 versus its by-scales majorant 56,502. The analytic-upper line independently audited §§2–5. The calibration is finite and does not certify a scalar eighth-moment bound.
