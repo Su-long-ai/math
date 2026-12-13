@@ -88,7 +88,7 @@ quadric sections. But in \(yzw L_i\) the nine odd points from
 six simple points remain. Neither divisor is even. Therefore the
 first normal ratio is nonconstant.
 
-As in the independent PTE line's quadratic-base reduction, blowing
+As in the [independent quadratic-base and raw-energy reduction](https://github.com/Su-long-ai/math/blob/c4aa383eca831d79a9bc15c30a990cf95d7010e1/notes/original-quadratic-double-anchor-and-four-head-divisors.md), blowing
 up \(B_i\) gives a curve birational to \(B_i\) lying in the strict
 transform of \(W\) with actual head function \(x=-C_i/A_i\).
 It maps dominantly to the smooth projective Stein base of degree
@@ -108,8 +108,8 @@ richness: at critical height a degree-six fibre has \(Ln^{1/3}\)
 true words by the affine curve bound; marked \(Ln^{1+\delta}\)
 words per relevant \(h\) thus force at least \(n^{2/3+\delta-o(1)}\)
 distinct true anchors, above the square-affine overlap threshold.
-The precise quadratic-profile proof is recorded separately by that
-line; the geometric reduction here is independent of its estimates.
+The cited quadratic-profile proof supplies this final arithmetic
+payment. The geometric reduction above did not use its estimates.
 
 ## 3. A \(d=2\) head with two plane components
 
