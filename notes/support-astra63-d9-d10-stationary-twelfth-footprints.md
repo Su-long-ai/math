@@ -97,8 +97,7 @@ quartic boundary would be \(S_iX_4\). Choose \(j\notin\{i,4\}\).
 Its three \(X_j\)-points are simple and \(x_j\) is finite there;
 its pole degree at all other points is \(12-3\), even if those
 points separate on normalization. This is odd, contradicting even
-degree over \(B_j\). Thus all three such heads are moving. We do
-not pay the moving case here.
+degree over \(B_j\). Thus all three such heads are moving. The moving case is paid in §1c.
 
 ## 1a. Class nine: the mixed orders and the stationary all-zero top
 
@@ -317,6 +316,86 @@ by parity. Thus \(b_k=0,b_\ell=2\). Dividing the degree-four
 small factor by \(X_iX_k^2\) leaves an actual linear section
 with a doubled \(S\)-line, impossible. This pays the single
 active case. Only four active heads remain at class nine.
+
+
+
+## 1c. Class ten: the mixed order is completely paid
+
+For \((2,2,2,4)\) let the exceptional head be 4. The leading
+section is \(A^2\) with \(A=\Pi X_4\). At an order-two head \(i\)
+a constant boundary is necessarily \(S_iX_4\), and for any other
+order-two head \(j\) the \(X_j\)-triple there is simple, giving odd
+degree \(12-3\) over the quadratic \(B_j\). Thus all three
+order-two heads move.
+
+The boundary map of an order-two head on \(E_i\) has line-bundle
+degree at most two: multiplication with its conjugate pulls back
+\(O(1,1)\) and its norm is the order-two normal pencil. After
+the genus-zero payment, any such moving map is a pencil.
+For genus one this is Riemann--Roch for degree at most two;
+in higher genus the only possibility is the hyperelliptic
+pencil (which here is the raw map). The moving part of a pencil
+on the smooth Fermat curve has simple generic zeros outside any
+given finite set: it is the generic fibre of the separable map
+after removing the base divisor. Hence a moving order-two head
+forces all *other* raw quadratic bases unramified over infinity,
+by the simple poles there. Because three heads move, all are
+unramified.
+
+Consider a non-invariant genus-one mover. Use the actual two
+degree-two maps and the bidegree \((2,2)\) equation from
+[the eighth-stratum proof](../checkpoints/original-d8-noninvariant-elliptic-boundary-divisors.md).
+Its two true leading scaled factors have degree five now.
+They each contain \(X_i\) and divide \(A^2\), so their
+boundary monomials after that factor have coordinate exponent
+sums \((2,2,4)\), and total degree four each.
+If these monomials coincide the two involutions coincide,
+contrary to non-invariance, exactly as in that proof.
+At a coordinate where one exponent is smaller, its squared
+boundary order is at most zero (if the sum is two) or at
+most two (if the sum is four). The middle coefficient in the
+order-two normal pencil, however, has exponent at least one
+or three respectively: \(P_9\) is divisible by
+\(\Pi X_4^2\) since all order-two heads have order at least two
+and the fourth has order four, and there is no linear ambient
+deformation at \(t=0\). The middle coefficient is
+\((P_9/X_i)|E_i\). Evaluating the binary pencil expansion via
+these vanishing orders forces the coefficient of the square of
+the smaller boundary term to be zero. Both directions occur
+because the monomials differ but have equal total degree.
+Thus both unwanted \(x s^2\) and \(x\) terms in the bidegree
+equation vanish, giving the same discriminant
+\((a x^2+b x+c)^2-d\), \(d\ne0\), and the same divisor payment.
+
+It remains that all three movers are invariant. Their normalized
+leading boundary pencil is linear in \(x_i\) with leading form
+\(S_iX_4\), and the norm scalar is constant. Therefore in the
+notation of (2) \(P=G_i^2-J_i^2\), with \(J_i=\sqrt{\Delta_i}L_i\)
+of growth at most five initially. The two leading norm factors
+are monomials, each with \(X_i\)-order one and both restricting
+to \(S_iX_4\) after removing \(X_i\); hence both are \(A\),
+and the growth of \(J_i\) is at most four. For any pair
+of moving heads \(i,h\) compare
+\[
+       (G_i+G_h)(G_i-G_h)=J_i^2-J_h^2 .
+\]
+At a common maximal growth above or equal to two, any nonzero leading
+square root is \(X_i^{m_i}U_i\), where \(m_i=\deg\Delta_i/2\ge2\).
+If the maximal growth is four, \(\deg U_i\le2\).
+On both \(E_j,E_4\) for the third moving head \(j\), the two
+leading squares agree, since \(G_i+G_h\) leads with \(2A\).
+Consequently \(U_i|_{E_e}\) (\(e=j,4\)) is a multiple of \(X_h^2\),
+or zero: it has at least a double zero at the three points
+\(X_h=0\) on that Fermat elliptic curve (if head \(h\) is strict
+the whole restriction is zero). The two multiples agree at
+\(E_j\cap E_4\) because \(X_h\) is nonzero. It follows that
+\(U_i\) belongs to the span of \(X_h^2\) and \(X_jX_4\).
+Comparing with the other mover instead forces it into the
+span of \(X_j^2\) and \(X_hX_4\), whose intersection is zero.
+At maximal growth three or two the same double-zero requirement
+already forces zero on each of the two curves, impossible for
+\(\deg U_i\le1\). Since the nonzero \(J_i\) have growth at
+least two, this excludes the mixed class-ten order.
 
 
 ## 2. Stationary simple-top class ten and the exact norm dependence
