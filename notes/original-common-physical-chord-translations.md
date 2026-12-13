@@ -401,3 +401,75 @@ count for the lower bound and the \(L^8\) triangle inequality for
 the upper bound). Thus the failure of raw affineness occurs on
 actual fifth-scale critical hosts without claiming that this
 tiny calibration carries their moment.
+
+
+### The calibration also exists for pure cubing and a growing prime
+
+Take arbitrarily large primes \(p\equiv1\bmod(4\cdot13\cdot19)\);
+there are infinitely many by Dirichlet, and quadratic reciprocity
+makes \(19/13\) a square modulo each of them. Choose \(p\le k<3p\)
+with \(p\Vert w=13k^2-19\) (move the root by \(p\) if needed).
+Put \(t=38-286k,\ y=11w+kt,\ v=w+t\). Then
+\[
+                          13y^2-19v^2=1554w^2
+\]
+by substituting the line \(y-11w=k(v-w)\).
+The positive dyads
+\[
+             (13w-y,\,19w-v),\qquad(19w+v,\,13w+y)
+\]
+therefore have the same difference of cubes, for large \(k\).
+Write \(g_1,g_2\) for their gaps and \(T_0,T_1\) for their doubled
+centres. Explicitly set
+\[
+    g_1=-16w+(1-k)t,\quad g_2=-4w+(1-k)t,\quad
+    T_0=20w-(k+1)t,\quad T_1=44w+(k+1)t,\quad
+    A_*=g_2T_1-g_1T_0 .
+\]
+Here \(g_i,T_j\asymp p^2\), \(A_*\asymp p^4\),
+\(p\Vert g_2-g_1\), \(g_1\equiv g_2\) is a unit, and \(T_0\equiv
+-T_1\ne0\bmod p\). The only extra exclusion is a fixed finite
+set of primes for which \(t\equiv0\bmod p\) at the chosen
+root; \(13k^2=19\) and \(286k=38\) have no common rational root.
+Consequently \(A_*\) is also a \(p\)-unit.
+
+Pick an even integer \(J\asymp p^4\) with
+\(d=A_*J+(g_2-g_1)/p\equiv0\bmod 2p^4\).
+It exists: \(A_*\) is a unit, \((g_2-g_1)/p\) is even, and
+one can first solve modulo \(p^4\) and then fix parity.
+Put \(l=2g_1J,\ u=p^2,\ s=u+d,\ v'=s(lT_0+s)/u\)
+and use the same three centres
+\((v'+u,lT_0+2s,v'-u)\). As before, replace the centre
+\(lT_0\) dyad by the second equal-score dyad scaled by \(l\).
+The resulting raw face has
+\(\Delta_1=(g_2-g_1)l,\ \Delta_3=0\), and
+\[
+       \Delta_2=A_*l^2-2g_1 l d=-2g_1\Delta_1/p .
+\]
+Now use the **pure cube** at every actual root \(x'=r+px\),
+with \(r=2g_1\). The actual cube face is zero by
+\(p^3\Delta_3+3rp^2\Delta_2+3r^2p\Delta_1=0\).
+All four chord scores are fixed modulo \(p^4\); the
+centre congruence proves this for gap \(lg_1\), and the
+replacement differs by \(6r p^2g_1 l d\), which is also zero
+modulo \(p^4\). All chords are in the same raw class \(r\bmod p\);
+the shared normalized gap is a unit. The three unchanged vertices
+again have the same first-root residue in their normalized raw
+coordinate, and the replaced vertex has a different one.
+In particular the unit steps do not make this a raw-affine face.
+
+Here \(l\asymp p^6,\ d\asymp p^8,\ v'\asymp p^{14}\), so the
+maximum actual height \(M\asymp p^{15}\). The eight actual roots
+are positive and distinct for all sufficiently large \(p\):
+the unchanged linear centre and the replaced roots have order
+\(p^9\) after the final dilation; in fact the unchanged centre
+\(lT_0+2s=(g_2/g_1)lT_1+O(p^2)\) has, for \(k\to\infty\),
+both endpoints separated by a constant times \(l k^2\)
+from each replaced endpoint (inspect the leading coefficients
+\(g_1:T_0:g_2:T_1=78:546:234:286\)). The two largest centres
+differ by \(2u\); since \(lg_1\gg u\), their four endpoints
+do not coincide. Adjoin the eight to \([1,\lfloor\sqrt M\rfloor]\).
+It follows by the same Hua and triangle argument that
+\(n\asymp\sqrt M,\ T_8=n^{5+o(1)},\ p\asymp n^{2/15}\).
+Only a local original face is calibrated; no real winner mass
+or availability of simultaneously affine raw readings is asserted.
