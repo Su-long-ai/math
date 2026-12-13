@@ -1,5 +1,6 @@
 """Finite fixtures for the weighted true divisor ledger and CRT lift."""
-from collections import Counter
+from cmath import exp
+from collections import Counter, deque
 from fractions import Fraction
 from itertools import combinations
 from math import comb, log, prod
@@ -88,6 +89,58 @@ def check_smooth_subproducts(roots, native):
     return count
 
 
+
+def check_true_bright_cycles():
+    D1, D2, d = 13, 17, Fraction(1, 43)
+    roots = [1, 2, 4, 5, 8, 10, 13, 15, 18]
+    def F(u):
+        return sum(exp(2j*3.141592653589793*float(u)*(x**3+2*x)) for x in roots)
+    cycles = 0
+    for theta in [Fraction(j, D1*D2*13) for j in range(13)]:
+        angles = {(a, b): (theta + Fraction(a, D1) + Fraction(b, D2)) % 1
+                  for a in range(D1) for b in range(D2)}
+        edges = {e for e, t in angles.items() if min(abs(F(t)), abs(F(t+d))) >= 2}
+        for a,b in list(edges):
+            if (a,b) not in edges:
+                continue
+            start, goal = (0,a), (1,b)
+            queue = deque([start])
+            parent = {start: None}
+            while queue and goal not in parent:
+                v = queue.popleft()
+                for x,y in edges:
+                    if (x,y) == (a,b):
+                        continue
+                    w = (1,y) if v == (0,x) else ((0,x) if v == (1,y) else None)
+                    if w is not None and w not in parent:
+                        parent[w] = v
+                        queue.append(w)
+            if goal not in parent:
+                continue
+            new = [(a,b)]
+            v = goal
+            while parent[v] is not None:
+                w = parent[v]
+                new.append((v[1],w[1]) if v[0] == 0 else (w[1],v[1]))
+                v = w
+            if len(new) > 10:
+                continue
+            assert 4 <= len(set(new)) == len(new) and len(new) % 2 == 0
+            changes = []
+            for one,two in zip(new, new[1:]+new[:1]):
+                delta = (angles[two] - angles[one]) % 1
+                assert delta.denominator in (D1,D2)
+                changes.append(delta)
+            assert all(x.denominator != y.denominator for x,y in zip(changes, changes[1:]+changes[:1]))
+            assert sum(changes) % 1 == 0
+            for q in (D1,D2):
+                assert sum(t for t in changes if t.denominator == q) % 1 == 0
+            edges.difference_update(new)
+            cycles += 1
+    assert cycles > 20
+    return cycles
+
+
 def main():
     rng = Random(31007)
     bank = primes(73)
@@ -116,7 +169,8 @@ def main():
     assert len(W) == q and sum(W.values()) == 1
     assert max(abs(w-Fraction(1,q)) for w in W.values()) < Fraction(1,200)
     subsets = sum(check_smooth_subproducts(range(-12, 15), d) for d in (1, 7, 7**2))
-    print(f"PASS: {pairs} original weighted integer pair records, {witnesses} actual CRT lifts, {subsets} smooth CRT subproduct ledgers")
+    cycles = check_true_bright_cycles()
+    print(f"PASS: {pairs} original weighted integer pair records, {witnesses} actual CRT lifts, {subsets} smooth CRT subproduct ledgers and {cycles} closed true bright cycles")
 
 
 if __name__ == "__main__":

@@ -222,3 +222,97 @@ already have small growth, one obtains a subpower terminal
 difference kernel by adding one representative per residue as
 before. This does not force full congruence-class saturation
 and cannot replace (5) where exact coverage is required.
+
+
+## 6. Paths and short closed CRT cycles on the same original true level
+
+Here is a support consequence stronger than one good center.
+Let \(G\ge0\) be a polynomial-height smoothed cutoff supported
+on the true joint high level up to a negligible uniform tail,
+with \(m=\int G\), \(C=\int G^2/m^2\), and
+\(\|G\|_\infty\le n^{o(1)}mC\). The two slots of the level are
+at \(v\) and \(v+d\), at **one fixed actual** \(d\).
+Let \(\mathcal D\) be a subpower-size set of actual moduli with
+\(D\ge Cn^\epsilon\) and
+\(\|C_DG-m\|_2^2\le m^2 n^{-\epsilon+o(1)}\) for every \(D\).
+For example use the subproducts in §5 in this size range.
+The positive smoothing and negligible true-level tail can be
+handled exactly as in the truncated bank; no true angle is
+replaced by a smoothed neighbor below.
+
+The \(G\)-mass of the bad set
+\(\mathcal B_D=\{|C_DG-m|>m/2\}\) is at most
+\[
+     \int_{\mathcal B_D} G
+        =\int_{\mathcal B_D} C_DG
+        \le 6 m^{-1}\|C_DG-m\|_2^2.                                \tag{7}
+\]
+The equality uses invariance under the whole \(1/D\) grid, and
+the inequality is pointwise on \(\mathcal B_D\). Hence the
+initial removal of all these bad sets and the negligible tail
+loses at most \(G\)-mass \(m n^{-\epsilon+o(1)}\). Denote its
+true complement support by \(E_0\).
+Inductively remove from \(E_j\) every \(v\) for which some
+\(C_D(G1_{E_j})(v)<m/4\), obtaining \(E_{j+1}\).
+If the removed-so-far mass is \(\delta_j m\), the new offending
+event for a given \(D\) inside \(E_j\) is contained in the
+grid-invariant event \(C_D(G1_{E_j^c})>m/4\).
+This event has Lebesgue measure at most \(4\delta_j\) by its mean.
+Integrating \(G\) on its intersection with \(\mathcal B_D^c\)
+equals integrating \(C_DG\) on that intersection, and costs at
+most \(6\delta_j m\). Thus
+\[
+                     \delta_{j+1}\le(1+6|\mathcal D|)\delta_j.
+\]
+For \(j\log(2+|\mathcal D|)=o(\log n)\) the removed mass is still
+power-small. From **any actual** \(v_0\in E_j\) and any next chosen
+\(D\), there are \(\gg D/(n^{o(1)}C)\) bright teeth \(v_0+a/D\)
+in \(E_{j-1}\). One can proceed through a sequence of \(j\)
+moduli, chosen even as a function of the previous true teeth.
+Every vertex witnesses the same \(d\), not a difference that
+has been chosen afresh between the two original slots.
+
+If one wishes each step to have primitive denominator \(D\),
+suppose its squarefree prime factors satisfy
+\(\sum_{q\mid D}1/q=o(1)\) and all \(D/q\) satisfy the good RMS
+condition, with \(n^{-\epsilon/2+o(1)}\) in place of
+\(n^{-\epsilon+o(1)}\) allowed for these auxiliary tests.
+Include the auxiliary bad sets in the initial deletion. From
+a retained vertex, teeth with a nonunit numerator have weighted
+mass at most
+\(\sum_{q\mid D}q^{-1}C_{D/q}G\le(3m/2)\sum_{q\mid D}1/q=o(m)\),
+in the normalized \(D\)-grid. This leaves the same count of
+primitive steps. This conclusion is about actual high angle
+paths, not their lower-bound autocorrelation at a fixed lag.
+
+There is also a simple **closed** version, not requiring an
+RMS selection. Suppose a literal bright set \(E\) has measure
+\(|E|\asymp_{n^{o(1)}} C^{-1}\) with \(1\le C\le n^{C_0}\);
+it can be the level in the preceding paragraphs. Fix any two
+different primes \(D_1,D_2\asymp Cn^\epsilon\).
+For a coset representative \(\theta\in[0,1/(D_1D_2))\) draw
+the bipartite graph whose \((a,b)\) edge is present exactly when
+\(\theta+a/D_1+b/D_2\in E\). A simple even cycle of length \(2r\)
+then consists of distinct true bright angles, with consecutive
+moves alternately nonzero modulo \(D_1\) and \(D_2\). They are
+primitive because the two moduli are prime. The cycle closes on
+the real circle, and the increments on each separate axis sum
+to zero on that axis, with the original \(d\) unchanged.
+
+In every coset, remove cycles of length at most \(2\ell\) greedily
+until none remain. The remaining graph has \(O_\ell(V^{1+1/\ell})\)
+edges on \(V=D_1+D_2\) vertices: otherwise prune to half the original
+average degree and a breadth-first tree of depth \(\ell\) contradicts
+girth \(>2\ell\). It follows just by integrating over the coset
+representative that the exceptional subset of \(E\) not covered
+by the chosen edge-disjoint true cycles has measure at most
+\[
+           O_\ell\big((D_1+D_2)^{1+1/\ell}/(D_1D_2)\big)
+                 \le |E|\,n^{-\epsilon+
+                                     (C_0+\epsilon)/\ell+o(1)} .
+\]
+Choose any fixed \(\ell>(C_0+\epsilon)/\epsilon\). This gives short
+alternating cycles through almost all genuine bright angles, at
+any amplitude level having the stated mass. It does not assert
+that a four-cycle exists at the same cost, or remove arbitrary
+complex phases on the original books.
