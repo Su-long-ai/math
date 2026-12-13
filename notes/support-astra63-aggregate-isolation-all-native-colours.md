@@ -12,7 +12,7 @@ For a nonzero native colour \(a\in\mathbb F_p^*\) let
                            e(\theta(f(x)-f(y))),
  \qquad |Z_a|^2=\sum_v C_a(v)e(\theta v).
 \]
-Thus \(C_a(v)\) counts pairs of literal \(a\)-coloured score chords at exact difference \(v\); each such book has two positive and two negative roots. For every real \(d\) with \(H(d)\ge T/L_0\), all but a power-small fraction of the \(p^2\) colour pairs \(a,b\) satisfy, on their proper original octets,
+Thus \(C_a(v)\) counts pairs of literal \(a\)-coloured score chords at exact difference \(v\); each such book has two positive and two negative roots. For every real \(d\) with \(H(d)\ge T/L_0\), there are two colour sets each missing only a power-small fraction of the \(p\) colours, and **every pair in their Cartesian product** satisfies, on its proper original octets,
 \[
  \Re\sum_{\substack{v\ne0,\ p\mid v\\
                   \text{two actual books of colours }a,b\\
@@ -44,12 +44,12 @@ At \(\theta\in E_d\), except for a fraction \(O(n^{-\gamma/2})\) of all pairs \(
  |Z_a(\theta)|\ge |F(\theta)|^2/(2p),\qquad
  |Z_b(\theta+d)|\ge |F(\theta+d)|^2/(2p)
 \]
-hold. Weighted Fubini on the original \(G(\theta)G(\theta+d)\) shows that for all but \(O(n^{-\gamma/4})p^2\) pairs, these inequalities hold on a subset of \(E_d\) carrying \((1-o(1))H(d)\). Since each \(|Z_a|^2\) has period \(1/p\), the disjoint \(p\) translates of that subset then prove
+hold. Apply weighted Fubini and Markov to each endpoint **separately**: delete the \(O(n^{-\gamma/4})p\) colours in each book for which its own bad set has too much \(G(\theta)G(\theta+d)\)-mass. For every pair in the product of the two remaining colour sets, both inequalities then hold on a subset of \(E_d\) carrying \((1-o(1))H(d)\). Since each \(|Z_a|^2\) has period \(1/p\), the disjoint \(p\) translates of that subset then prove
 \[
            \int |Z_a(\theta)|^2|Z_b(\theta+d)|^2\,d\theta
                            \gg H(d)/p^3.                       \tag{3}
 \]
-This is a statement about the original real displacement, not merely about an expected colour norm.
+This is a statement about the original real displacement, not merely about an expected colour norm. In particular almost every colour on the graph \(b=\Psi(a)\) of **any prescribed permutation** still has this property; notable cases are \(b=a\), \(b=-a\), and a fixed nonzero multiplicative rescaling.
 
 ## 2. Remove the center and every repeated physical root
 
