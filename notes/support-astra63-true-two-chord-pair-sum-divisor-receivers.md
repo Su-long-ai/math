@@ -153,6 +153,170 @@ relations genuinely use both actual axes and all true corner score
 differences. A congruence of these expressions at one old prime
 is not the exact equation and is not paid by this argument.
 
+## 4. Equality of the two actual one-block-swap secants, with no given parameter
+
+For any of the six pairs of corners, form two genuine four-root owners
+with the common *integer* score \(W\): append to each corner binary
+pair its own row and column witnesses, in that corresponding order.
+Consider the actual affine line from the first owner to the second,
+and the second line obtained by interchanging **only** the two corner
+roots in the target owner. Whenever both genuinely have finite third
+parameters, equality of those two parameters is a necessary condition
+for the polynomial condition proved below. The number of actual
+proper two-axis records with this equality is
+\[
+                                  \boxed{Ln^4}.                     \tag{5}
+\]
+The common value is entirely unknown; no early ratio or supplied
+equation is used in this section. This is the corresponding-role swap
+for a common-\(W\) recut; it is not the swap of both binary blocks
+or a statement of equality at a prime.
+
+### Physical parameter and its denominator
+
+Write \(P,Q\) for the two actual owners. With the parameter \(t\) on
+\(P+t(Q-P)\), let
+\[
+ A(P,Q)=\tfrac13\sum_{\nu=1}^4 g'(P_\nu)(Q_\nu-P_\nu),\qquad
+ C(P,Q)=A(Q,P).
+\]
+The coefficient of \(t^3\) in \(\sum g(P+t(Q-P))-W\) is \(3(A-C)\),
+by expanding at both ends and using the exact equality of their
+integer scores. If \(A-C\ne0\), its third parameter is
+\(\lambda=A/(A-C)\), by factoring \(3(A-C)t(t-1)(t-\lambda)\).
+It is nonendpoint and transverse precisely when \(\lambda\notin\{0,1\}\).
+This reads the actual affine third point, not an independent field
+choice. If \(A-C=0\), the line has no such finite third parameter
+(or is contained); we do not divide at that exception.
+
+In the following let \(A,C\) instead denote the **even** parts of
+these two polars under the target-corner swap. Write \(U,V\) for the
+source and target corner raw sums and \(r,r'\) for the raw differences.
+The corresponding two pairs of polar readings are
+\[
+ A_\pm=A\pm Urr'/2,\qquad C_\pm=C\pm Vrr'/2.
+\]
+Indeed the odd part of the binary \(\sum P_\nu^2Q_\nu\) is precisely
+\(Urr'/2\). With both finite parameters equal, cross-multiplication
+gives \(AV=CU\), since \(rr'\ne0\). Below we count this **larger**
+algebraic set without requiring denominator or endpoint exceptions
+to be reversible. If both denominators vanish, \(U=V\) follows
+by subtracting them, already paid by §2. If just one vanishes,
+one cannot claim a finite equality. If a line is contained, its two
+individual polars vanish; then \(AV=CU\) still holds on this larger
+set, and the same upper bound applies to that contained case.
+
+### An exact difference menu, before seeing either corner
+
+Let \(a_1,a_2\) and \(b_1,b_2\) denote the **two corresponding witness
+slots** of the chosen source and target owners in this paragraph
+(not the row/column notation in §1). Put
+\[
+ \eta_j=b_j-a_j,\qquad
+ P_0=\sum_j\eta_j^3,\quad Q_0=\sum_j a_j\eta_j^2,\quad
+ R_0=\sum_j(a_j^2+\kappa/3)\eta_j,\quad
+ h_0=\sum_j(g(b_j)-g(a_j))=3R_0+3Q_0+P_0.
+\]
+At least one \(\eta_j\) is nonzero, so \(Q_0>0\). Let \(Z\) be the
+source binary corner score. The target binary score equals \(Z-h_0\).
+Here \(h_0\ne0\) because the four corner scores are distinct. If one
+allows opposite unsigned axes, the \(h_0=0\) diagonal exception is
+still \(Ln^4\): the two opposite corner labels then coincide and
+the other two sum to twice that label, so the binary count is at
+most \(\sum_z R(z)^2 \sup (R*R)\le T_4^2\), with witness fibre \(L\).
+For adjacent corners \(h_0=0\) is a forbidden zero axis.
+
+The exact even polars are
+\[
+ \begin{aligned}
+ A&=U^2V/6+ZV/(3U)+2\kappa U/3-Z+R_0,\\
+ C&=V^2U/6+(Z-h_0)U/(3V)+2\kappa V/3-(Z-h_0)-R_0-2Q_0-P_0.
+ \end{aligned}
+\]
+The binary form follows from (1); the remaining polar is the true
+witness change, after subtracting its contribution at the same
+integer level. Put \(m=V-U\). Then \(AV=CU\), after multiplication
+by \(3UV\), is exactly
+\[
+             Zm^3=U(-P_0 U^2+3Q_0 mU-3R_0m^2).                     \tag{6}
+\]
+For \(m=0\) use the ratio-one case of §2.
+Otherwise write \(U=t u,V=t v,\ (u,v)=1\), and \(D=v-u\ne0\).
+Then \(t\mid4h_0\) by (1). Cancel \(t^3\) from (6) and reduce
+modulo \(D\). If \(P_0\ne0\), then \(D\mid P_0\) since \((u,D)=1\).
+If \(P_0=0\), cancel one \(D\) first to get \(D\mid3Q_0\ne0\);
+note \(3R_0\in\mathbb Z\). Thus \(m=tD\) has just \(L\) choices
+from the fixed witnesses. No slope or actual corner was fixed
+to get this integer menu.
+
+### The two conics and their exceptions
+
+Divide (6) by \(U\) and apply (1). The first corner must lie on
+\[
+        3r^2=-(1+4P_0/m^3)U^2+12Q_0 U/m^2-12 R_0/m-4\kappa.         \tag{7}
+\]
+Upon reversing, the second has the same equation with
+\[
+     (m,P_0,Q_0,R_0)\longmapsto
+            (-m,-P_0,Q_0+P_0,-R_0-2Q_0-P_0).
+\]
+If the leading coefficient is nonzero and the quadratic polynomial
+in (7) has nonzero discriminant, there are at most \(L\) actual
+solutions in polynomial height. For details, clear denominators
+to write \(L_0r^2=A_0U^2+B_0U+C_0\), \(A_0\ne0\), and use
+\[
+ (2A_0U+B_0)^2-4A_0L_0r^2=B_0^2-4A_0C_0\ne0.
+\]
+A square coefficient is paid by factoring; otherwise the ideal and
+unit count from §2 works uniformly, for real or imaginary quadratic
+fields. In the imaginary case the unit group has bounded order.
+It suffices that **one** of the two conics is nondegenerate, since
+that corner fixes \(W\) from (1) and the other corners then cost
+\(L\) by the true binary divisor bound.
+
+Up to a nonzero scalar, the first discriminant is
+\(\Delta=9Q_0^2-(m^3+4P_0)(3R_0+\kappa m)\).
+The second minus the first is
+\[
+                    -3(2Q_0+P_0)(m^3+P_0).
+\]
+Here \(2Q_0+P_0=\sum_j\eta_j^2(a_j+b_j)>0\).
+If both discriminants are zero, then \(m^3+\eta_1^3+\eta_2^3=0\).
+In an opposite-corner recut both witness changes are nonzero. Fix
+the first witness pair in \(n^2\) ways. For its nonzero \(\eta_1\),
+ordinary factorization of \(m^3+\eta_2^3=-\eta_1^3\) gives \(L\)
+possibilities for \((m,\eta_2)\). The other starting witness has
+\(n\) choices, so these exceptional quadruples and their \(m\)'s
+number at most \(Ln^3\). A nonzero conic in the two actual corner
+roots has at most \(O(n)\) grid points (fixing one coordinate,
+with the bounded wholly-zero slices accounted for). This gives
+the same \(Ln^4\) bound. In an adjacent recut one witness is unchanged,
+so this degeneracy gives \(m=-\eta\) for the other change. Equation
+(7) becomes \(r^2=(U+2a)^2\), with \(a\) the changing source witness.
+One corner root would equal \(-a\), outside the positive shell.
+
+Finally, if the common leading coefficient of the two conics is
+zero, then \(m^3=-4P_0\). In an adjacent recut this is impossible
+because it would give a rational cube root of \(4\). For opposite
+corners fix the first nonzero witness change by choosing its ordered
+pair in \(n^2\) ways. The equation \(m^3+4\eta_2^3=-4\eta_1^3\)
+has at most \(L\) solutions of the permitted height: in the fixed
+cubic field \(\mathbb Q(\sqrt[3]{4})\), the algebraic integer
+\(m+\sqrt[3]{4}\eta_2\) has that fixed nonzero norm. Ideals of this
+norm are at most \(\tau(|4\eta_1^3|)^3\); all archimedean absolute
+values are of polynomial height and reciprocal polynomial height.
+Generators of an ideal differ by units and the fixed field has
+unit rank one, so at most \(O(\log(3M))\) of them meet these bounds.
+Choose the other starting witness in at most \(n\) ways. This gives
+at most \(Ln^3\) exceptional witness-and-\(m\) assignments, and
+the resulting nonzero conic has at most \(O(n)\) original
+root pairs per assignment. Again this costs \(Ln^4\).
+
+This proves (5) for adjacent and opposite physical common-\(W\)
+recuts. It compares a pair of exact rational parameters on those
+records and makes no assertion that equality is supplied by bottom
+saturation or by modular matching.
+
 The output count is a receiver, not a structural decomposition.
 In the bottom-saturated lower supply the two chord directions
 are genuine, but no early monomial or reciprocal relation is known
