@@ -1,5 +1,9 @@
 # STATUS
 
+## Proved: actual winner strong eighth norm and uniform angular dispersion (scalar OPEN)
+
+[Physical winner](checkpoints/original-physical-winner-eighth-and-angular-dispersion.md): put \(K=\max_{X\subseteq A,\ X\ne\varnothing}T_8(X)/|X|^p,\ 4<p<8\). The actual four-slot response with arbitrary fixed tags of modulus at most one satisfies \(\int |H_W/T|^8\ll_p K(nT_6/T)^{8-p}\) on the real circle. This uses both the first budget and the square budget of the same three-slot rows. In the permitted hereditary model the mixed-amplitude convolution gap is a power \(\ll_p (J/C)^{1/4}(V/n)^{(p-4)/2}\). Independently every fixed-excess input has \(\sum C_4^4\ll T T_4^2\exp[-c\log n/\log\log n]\), by BSG, an integer lift, the separated-rank cover and [nonproper theta expansion](checkpoints/original-angular-convex-heat-expansion.md) (371c6e3c). [Actual returns](checkpoints/original-true-level-chord-return-cascade.md) (7a4d7681) and [asymmetric almost-period estimates](checkpoints/original-angular-return-stretched-log-veto.md) (e8600af7) retained. Independent review caught the need for \(D>16\operatorname{diam}f(A)\) on the sampled strong norm, now corrected and checked. [Exact regression](https://github.com/Su-long-ai/math/actions/runs/49148220729/job/151188805290) passed at c4c24c8c. A large response at one prescribed point does not violate a strong integral; unrestricted fifth-scale bound not proved.
+
 ## Proved complete critical-height supplied-cut exclusion above 1/12; unrestricted scalar OPEN
 
 [Twelfth surface avoidance](checkpoints/original-twelfth-surface-avoidance.md)
