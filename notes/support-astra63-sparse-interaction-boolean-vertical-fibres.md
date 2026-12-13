@@ -6,10 +6,14 @@ Let \(N=2^r\to\infty\) and let \(U\subset\{0,1\}^r\) have size
 \[
               x(u)=c+\sum_{j} f_j(u|_{S_j}) ,
 \]
-with true distinct values on \(U\). All gate readouts \(f_j\) have
-absolute value at most \(N^C\), for a fixed \(C\); any common constant
-is immaterial. Constant gates can be dropped. Write
-\(b_j=|\operatorname{im} f_j|\ge2\). Assume, for a fixed \(L_*\),
+where the genuine target \(x(u)\) takes true distinct integer
+values of absolute value at most \(N^C\) on \(U\), for a fixed \(C\).
+The gates may have **arbitrary real magnitudes**, and the displayed
+representation may even hold only up to a uniform additive error
+of size \(N^{o(1)}\) on \(U\); no bound is assumed on artificial
+readouts outside \(U\). Constant gates can be dropped. Write
+\(b_j=|\operatorname{im} f_j|\ge2\) for the nonconstant gates.
+Assume, for a fixed \(L_*\),
 \[
                     \sum_j |S_j|\log_2 b_j\le L_*r .                 \tag{1}
 \]
@@ -35,6 +39,16 @@ small extra exponent loss and a larger fixed fold, by
 This note gives no fixed-order guarantee for an unrestricted lookup
 table with arbitrary input dependence.
 
+To reduce the approximate real-gate version to the exact integer
+one, floor each gate and the common constant. The number of gates
+is \(O_{L_*}(r)\); hence the difference between the true readout
+and this integer decoder ranges over at most \(N^{o(1)}\) integers
+on \(U\). Fix one such value and include it in the common integer
+constant. The retained genuine set still has full exponent, and
+flooring can only shrink the gate alphabets. We work with this
+exact integer decoder below. A constant translation of all true
+values never affects a balanced defect.
+
 ## 1. The bounded-interaction library
 
 First suppose the graph on the \(r\) inputs that joins two inputs
@@ -43,9 +57,9 @@ fixed. For an input \(i\), let \(B_1[i]\) and \(B_2[i]\) be its
 closed radius-one and radius-two balls. Flipping \(u_i\) from zero
 to one changes the true output by an integer \(d_{i,\sigma}\),
 determined by the assignment \(\sigma\) on \(B_1[i]\setminus\{i\}\).
-These \(\le 2^\Delta r\) indexed numbers, with repeats kept, form
-the library \(\mathcal L\). Their heights are \(N^{O(1)}\), since
-there are \(O_{L_*}(r)\) nonconstant gates of the indicated height.
+These \(\le 2^\Delta r\) indexed integers, with repeats kept, form
+the library \(\mathcal L\). They may be arbitrarily large; the
+entropy comparison depends only on their labelled counts.
 For a fixed order of the raw bits, telescoping from the all-zero
 word gives
 \[
@@ -84,8 +98,32 @@ with independent binomials. In this proof entropies and
 relative entropy use natural logarithms. Given an ambient set
 \(R\), take \(E(R)=\{i:B_2[i]\subset R\}\) and write
 \(F(R)=H(\mu_{E(R)})\). It is increasing under inclusion
-and \(0\le F(R)\ll_C \log N\) for all sufficiently large \(N\)
-after the fixed bank length is chosen.
+and we need an entropy upper bound whose leading constant does
+not depend on the fixed bank length \(L\).
+For any deterministic \(R\), use one group of the slot construction
+in §3 with \(\ell=1\), and fill its complement by a common independent
+uniform background. The difference sum of its bounded number \(t\)
+of slot pairs has law \(Z-Z'\), \(Z,Z'\sim\mu_{E(R)}\) independent.
+Every word in this roster is marginally uniform on the whole cube.
+By the repair lemma in the first paragraph of §4, with probability
+\(1-o(1)\) each has a genuine word at distance \(o(r)\). For each
+repaired word its numerical correction comes from the fixed menu
+of at most \(N^{o(1)}\) labelled increments sums, as proved in §4,
+independently of their magnitudes. Thus on this event \(Z-Z'\)
+is a sum of a true integer in \([-2tN^C,2tN^C]\) and an element of
+a menu of at most \(N^{o(1)}\) corrections. Its complete support
+has at most \(N^{2t}\) elements because it is a sum of \(2t\)
+actual decoder values at words in the Boolean cube. Conditioning
+only for this entropy **upper** bound on the good-event indicator,
+\[
+         H(\mu_{E(R)})\le H(Z-Z')\le C\log N+o(\log N).
+\]
+The small error is uniform over \(R\) at each fixed \(L,\Delta\),
+since all the per-word repair probabilities and inner roster
+bounds are uniform. Here \(C\) can harmlessly be increased by one,
+so the coefficient implicit in \(F(R)\ll_C\log N\) really is
+independent of the bank length. This is where the height of the
+genuine readout, not of any gate or intermediate sum, is used.
 
 For a label \((i,\sigma)\), define its increment at \(R\) as
 the entropy gain on adding an independent
@@ -231,7 +269,10 @@ its **unconditional** \(V_j\)-atom has mass at most
 positive constant depending on \(a,C\). Indeed its complement
 contributes at most \((1-p)(1-2a)\log N\) to the entropy
 and the part itself at most \(p(C_2\log N-\log p)\) for
-a fixed \(C_2\) since the support is polynomially bounded.
+a fixed \(C_2\) since the support is polynomially bounded in
+**cardinality**: a step is a sum of a fixed number of artificial
+decoder values, each ranging over at most \(N\) possibilities.
+This argument does not use numerical height for artificial steps.
 Then (5) implies \(p\gg_{a,C_2}1\).
 After restriction the maximum atom is \(O_{a,C_2}(N^{-1+2a})\).
 The three chosen cores are still independent. This step
@@ -314,10 +355,19 @@ Independently of the box event the three differences in
 \(O_{a,C_2}(N^{-1+2a})\), by the core bound and convolution.
 Thus tuples with a zero difference cost \(O(N^{-1+2a})\)
 probability, negligible against \(\beta^8\).
-Each fixed nonzero value of (6) has only \(N^{o(1)}\)
-possible triples of **integer** steps by the divisor
-bound on the actual polynomial-height product. Therefore
-the probability of any one such value is at most
+On the good box event, each factor in (6) itself has polynomial
+**numerical** height. To see this, fix slots, signs and parameters
+in the other two groups. An outer change of one group's slot
+value is the difference of two artificial outputs whose *numerical*
+corrections coincide across the box for these fixed slots/signs.
+It is therefore also the difference of their two genuine outputs,
+of absolute value at most \(2N^C\). The factor is a bounded sum
+of these inner signed differences. Thus (6) is a polynomial-height
+integer on the good event, irrespective of its possible values on
+bad boxes. Each fixed nonzero such value has only \(N^{o(1)}\)
+possible triples of **integer** steps by the divisor bound.
+The *unconditional* core product still bounds the probability of
+any one such value by
 \(N^{-3+6a+o(1)}\). Dividing the box probability by
 this bound gives \(N^{3-6a-o(1)}\) different true values.
 All roster sizes are fixed, so all words can be padded
@@ -350,9 +400,10 @@ freeze their joint output pattern by pigeonhole, losing
 only \(2^{o(r)}\). Now the middle and very large gates
 are all **actual constants** on the retained genuine set.
 The remaining small gates alone give a decoder with
-interaction degree at most \(D L_*/\tau\), still integer
-and of polynomial height everywhere, and injective on
-this genuine set. Adding back the common constant cannot
+interaction degree at most \(D L_*/\tau\). Restore the frozen
+constant on this genuine set; the readout there is still
+integer, of polynomial height and injective. Adding back the
+common constant cannot
 change a cubic defect with both lower moments zero.
 At least \((1-3\tau)r\) bits remain, and their retained
 density is \(2^{-o(r)}\), hence full exponent relative to
@@ -368,6 +419,33 @@ single fixed \(D\) and so a single fixed interaction bound
 and order on a subsequence, a contradiction. Thus the
 sequence-dependent choice of cutoff in the proof does not
 weaken the theorem's uniform existence assertion.
+
+## 6. Bounded input alphabets
+
+The Boolean hypothesis can be replaced by independent uniform
+input coordinates with alphabet sizes between \(2\) and a fixed
+\(B\), and \(N\) the product of those sizes. At a center \(i\)
+use the local labels \((i,\sigma,a,b)\) for all neighbor states
+\(\sigma\) and all ordered pairs of center alphabet values, with
+integer increment equal to the difference of the two reads.
+For (3) keep a fixed reference letter in the second slot. The
+number of local labels per center is bounded in terms of \(B,\Delta\);
+choose \(J\) a common multiple of their possible counts, so every
+label appears the same number of times within that center's
+permuted multiset in each repetition. Within a slot, fairly
+swap the prescribed ordered pair into the plus/minus center
+values. Each slot and sign is still marginally uniform on its
+whole varying region. Given the permutations, the signed step
+law is now \(2Z_j\), instead of \(Z_j-Z'_j\), because the fixed
+mean \(\sum_{\sigma,a,b}d_{i,\sigma,a,b}\) cancels by swapping
+\(a,b\). This changes neither the entropy upper bound (use
+\(H(2Z_j)=H(Z_j)\)) nor the lower bound leading to the tail.
+The remaining coupling uses ordinary finite-alphabet Pinsker
+and Hamming distance; the repair menu has at most a different
+constant number of labeled options for each corrected coordinate.
+Fixing \(3\tau r\) coordinates loses at most \(3\tau r\log B\)
+of the logarithmic ambient size, absorbed by taking \(\tau\) small.
+All steps of the exact outer box and the divisor count are unchanged.
 
 **Scope and provenance.** This is a theoretical record, using
 the true-height and fixed-fold conventions of
