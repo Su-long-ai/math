@@ -97,4 +97,33 @@ There is an independent simple boundary if many more true folds stay small. Supp
 \]
 if \(C_u\) is sufficiently large, by the same exact \(2m\)-th moment and Cauchy--Schwarz using unweighted root coefficients. Full projection now forces \(\ge1/D\) near-unit measure, contradicting the [fixed near-unit window theorem](original-all-sublog-rank-and-fixed-near-unit-width.md) with height loss smaller than \(\eta/2\). Thus the fixed-fold low-growth model, if one tries to extend it through a logarithmic length with a fixed power gap below three, fails. The original fixed-fold hypotheses alone do not imply small support at that length.
 
+
+A weighted entropy version uses no exact alias exclusion. Let \(w\) be a probability on the true dyad readings \(2S\), with \(H(w)\ge(2-o(1))\log n\), and put \(\lambda_w=\sum_y w(y)^2\). In particular \(\lambda_w\ge n^{-2}\). For polynomially bounded \(m\ge2\), the true differences of \(w^{*m}\) have polynomial height; for primes \(D\) in a dyad \(n^{3-\eta}\) their nonzero alias mass is \(O(\log n/D)\) on average by divisor counting with the actual probability weights. The same holds for the true differences of \(w\). Since \(\|w^{*m}\|_2^2\ge\exp(-H(w^{*m}))\), whenever \(H(w^{*m})\le(3-2\eta)\log n\) and \(0<\eta<1/2\), a common good \(D\) gives, at every real \(s\),
+\[
+ {\mathbb E}_{b\bmod D}|\widehat w(s+b/D)|^{2m}
+           \ge\tfrac12\exp(-H(w^{*m})),\qquad
+ {\mathbb E}_{b\bmod D}|\widehat w(s+b/D)|^2
+           \le 2\lambda_w .
+\]
+Thus
+\[
+ \max_b |\widehat w(s+b/D)|
+       \ge \exp\!\left(-\frac{H(w^{*m})+\log\lambda_w+\log4}{2m-2}\right).
+                                                                    \tag{5}
+\]
+The near-unit theorem for this weighted dyad wave is the same sampling argument as for actual roots. If \(\widehat w\) is within a sufficiently small fixed \(u\) of unit modulus on a set \(E\), sample from the real set \(E\), and use \(w\times w\) for the law of a true dyad-score difference when constructing the convex phase chart. Markov captures, say, \(3/4\) of this weight in the whole chart, whose reading count is \(O_u(1/|E|)\) by exactly the same exceptional-integer Parseval calculation. One actual dyad anchor then leaves \(\ge3/4\) of the \(w\)-mass in a translate. For any fixed \(\epsilon'>0\), the atoms exceeding \(n^{-2+\epsilon'}\) have \(o(1)\) weight: otherwise the binary entropy decomposition on at most \(n^{2-\epsilon'}\) such labels and at most \(n^2\) total labels contradicts the entropy hypothesis. Thus the chart contains at least \(n^{2-\epsilon'}/2\) distinct real dyad readings. Choose one actual pair representing each reading and fix a common second slot in at least \(n^{1-\epsilon'}/2\) of them. The cubic occupancy theorem now bounds \(|E|\ll n^{-3+4\epsilon'}\) by choosing \(u\) and the occupancy loss sufficiently small. Take \(4\epsilon'<\eta\); then (5) and full coset projection prohibit
+\[
+ H(w^{*m})+\log\lambda_w+\log4
+                      \le (2m-2)\log(1/(1-u)).
+\]
+In particular a sufficiently diffuse dyad distribution must grow at least linearly in this entropy sense until it reaches the indicated third-scale threshold.
+
+If a high-entropy \(w\) has a few heavy atoms, remove those above \(n^{-2+\epsilon'}\) to obtain a normalized light distribution \(w_\ell\) of mass fraction \(p=1-o(1)\) before normalization. The entropy of its fixed-size convolution still compares to that of the original law without conditioning on the exponentially unlikely event that all draws are light: splitting the \(m\) i.i.d. draws into light and heavy, condition only on the binomial number \(J\) of light draws. Entropy grows under adding an independent variable, so
+\[
+ H(w^{*m})\ \ge\ {\mathbb E}_{J} H(w_\ell^{*J})
+      \ \ge\ (1-o(1))H(w_\ell^{*\lfloor m/2\rfloor}),
+\]
+for \(m\to\infty\), by monotonicity and \(\Pr[J\ge m/2]\to1\). This means a prospective entropy supplier through length \(C\log n\) can use high-entropy, not necessarily exactly flat, weights. The existing fixed-fold support bounds do not yet supply this entropy control through that growing length.
+
+
 **Next falsifiable test.** Use the full projection condition \(E_{\rm out}\cap(E_{\rm out}+d)\) for every actual \(d\in E_{\rm in}\), at many independent good grids, to either reduce the subpower angular almost-period cost or create an actual large common chart with the quantitative density needed by the physical Fourier gap. A large collection of different full projections is not yet an affine or low-rank chart.
