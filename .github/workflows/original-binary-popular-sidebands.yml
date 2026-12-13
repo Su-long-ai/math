@@ -1,0 +1,17 @@
+name: Genuine binary-score sidebands at one old modulus
+on:
+  push:
+    paths:
+      - "notes/original-binary-popular-sidebands.md"
+      - "experiments/original-binary-popular-sidebands.py"
+      - ".github/workflows/original-binary-popular-sidebands.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original-binary-popular-sidebands.py
