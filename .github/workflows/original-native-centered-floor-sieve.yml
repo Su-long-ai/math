@@ -1,0 +1,17 @@
+name: Native centered floor sieve
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-native-centered-floor-sieve.md'
+      - 'experiments/original_native_centered_floor_sieve.py'
+      - '.github/workflows/original-native-centered-floor-sieve.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_native_centered_floor_sieve.py

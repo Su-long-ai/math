@@ -1,5 +1,16 @@
 # STATUS
 
+## Proved power version with arbitrary finite real carries (scalar OPEN)
+
+[Centered image second moment](checkpoints/original-native-centered-floor-sieve.md):
+true native-score table hits on arbitrary row and column offsets
+plus mixed total-cubic terms and any fixed number \(r\) of floors
+cost \(O(h^{2-\eta_r})\), with any fixed \(\eta_0<1/14\)
+without floors. A fixed-power number of profiles per anchor is
+still negligible at full rectangle density. This is not an
+inverse theorem for mixed integer equalities and does not improve
+the unrestricted scalar exponent by itself.
+
 ## Proved sparse occupancy of partial polynomial-interaction sheets (scalar OPEN)
 
 [Tensor-image sieve](checkpoints/original-native-partial-interaction-sieve.md):

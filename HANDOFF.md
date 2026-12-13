@@ -1,3 +1,19 @@
+## Scalar cut / fixed-power exclusion of partial carried sheets (OPEN)
+
+[Centered floor sieve](checkpoints/original-native-centered-floor-sieve.md)
+upgrades the partial-table obstruction to a **fixed power**:
+\(O(h^{2-\eta_r})\) hits even with arbitrary row/column offsets,
+total-cubic interactions and \(r\) real floor terms, for any
+fixed \(r\). Without floors every \(\eta_0<1/14\) works. Thus
+also reduced products \([ij]_m\) at every modulus and adaptive
+profiles chosen at each anchor. Use a centered second moment of
+split-prime image tests, with the **same** smooth jitter in both
+tests; inverse Weyl eliminates one floor exactly on a subgraph.
+This is a fixed power for specified **sheets**, not for \(T_8\).
+Next test: transfer from genuine excess to structured coverage
+or price high energy lacking these profiles.
+Branch 9d98ea05, exact Actions 49176305230.
+
 ## Scalar cut / tensor-image inverse sieve for partial score sheets (OPEN)
 
 [Partial interaction sieve](checkpoints/original-native-partial-interaction-sieve.md):
