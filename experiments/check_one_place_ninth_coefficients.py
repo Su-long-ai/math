@@ -69,47 +69,69 @@ def system(beta_in, do_special=False, scaled=False):
 
 
 def rational_ratio(beta):
+    from flint import fmpz_mpoly_ctx, fmpz_poly
+
     vs,guard,fs,kr,K=system(beta,False,True)
     p,q,b1=vs
     v,u=S.symbols("v u")
     assert len(fs)==4 and fs[2]==0
+    ctx=fmpz_mpoly_ctx.get(("v","p"),"lex")
+    vv,pp=ctx.gens()
+    polys=(fs[0],fs[1],fs[3],guard,K)
+    def as_intpoly(expr, gens, ctx):
+        return ctx.from_dict({m:int(c) for m,c in
+            S.Poly(S.fraction(S.factor(expr))[0],*gens,domain=S.QQ)
+             .clear_denoms()[1].terms() if c})
     def pull(expr):
-        f=S.Poly(expr.subs(b1,v*q),q,domain=S.QQ.frac_field(p,v))
-        exps=[j[0] for j,c in f.terms()]
-        if not exps or (len(exps)==1 and f.is_zero):
-            return S.Integer(0)
-        parity=exps[0]%2
-        assert all(e%2==parity for e in exps)
-        return S.factor(sum(c*u**((j[0]-parity)//2) for j,c in f.terms()))
-    ds=[pull(f) for f in (fs[0],fs[1],fs[3],guard,K)]
-    print("ratio upper degrees in u V", [S.degree(f,u) for f in ds],flush=True)
-    E=S.Poly(ds[0],u,domain=S.QQ.frac_field(p,v))
-    assert E.degree()==1
-    aa,bb=E.nth(0),E.nth(1)
-    rhs=S.factor(-aa/bb)
-    guard0=S.fraction(S.factor((2*p+beta)*aa*bb))[0]
-    guard1=S.fraction(S.factor(ds[3].subs(u,rhs)))[0]
-    guardK=S.fraction(S.factor(ds[4].subs(u,rhs)))[0]
-    print("ratio exceptional A,B gcd",S.factor(S.gcd(S.fraction(S.factor(aa))[0],S.fraction(S.factor(bb))[0])),flush=True)
-    for x in (guard0,guard1,guardK):
-        print("ratio guard factors",S.factor(x),flush=True)
-    eq=[S.fraction(S.factor(f.subs(u,rhs)))[0] for f in ds[1:3]]
-    guardtotal=guard0*guard1*guardK
-    fact=[]
-    for f in eq:
-        ff=S.factor_list(f)[1]
-        print("ratio unpruned factors",[(S.Poly(g,p,v).degree_list(),e) for g,e in ff],flush=True)
-        fact.append(S.prod(g for g,e in ff if not S.gcd(g,guardtotal).has(p,v)))
-    common=S.gcd(*fact)
-    print("ratio residual gcd",S.factor(common),flush=True)
-    if not common.has(p,v):
-        pp=S.Poly(S.resultant(*fact,v),p,domain=S.QQ)
-        print("ratio residual exact resultant degree",pp.degree(),"identically zero",pp.is_zero,flush=True)
-    subfs=[S.factor(f.subs(q,0)) for f in (fs[0],fs[1],fs[3],guard,K)]
-    subfs=[S.Poly(S.fraction(f)[0],b1,p,domain=S.QQ) for f in subfs]
-    g0=S.prod(f.as_expr() for f in subfs[3:])*b1*(2*p+beta)
-    subf=[S.prod(g for g,e in S.factor_list(f.as_expr())[1] if not S.gcd(g,g0).has(b1,p)) for f in subfs[:3]]
-    print("q=0,b1!=0 generic gcd",S.factor(S.gcd(S.gcd(subf[0],subf[1]),subf[2])),flush=True)
+        num=S.fraction(S.factor(expr))[0]
+        f=S.Poly(num.subs(b1,v*q),q,p,v,domain=S.QQ).clear_denoms()[1]
+        terms=f.terms()
+        parity=terms[0][0][0]%2
+        assert all(e[0]%2==parity for e,c in terms)
+        d=max((e[0]-parity)//2 for e,c in terms)
+        coeff=[{} for _ in range(d+1)]
+        for (j,h,k),c in terms:
+            coeff[(j-parity)//2][(k,h)] = int(c)
+        return [ctx.from_dict(cc) for cc in coeff]
+    eq=list(map(pull,polys))
+    print("ratio degrees", [len(f)-1 for f in eq],flush=True)
+    A,B=eq[0]
+    gg=A.gcd(B)
+    print("A,B gcd before guards",gg,flush=True)
+    def homog(cs):
+        d=len(cs)-1
+        return sum(c*(-A)**j*B**(d-j) for j,c in enumerate(cs))
+    eq2,eq3,guard2,kg=map(homog,eq[1:])
+    good=(2*pp+beta)*A*B*guard2*kg
+    def strip(f,g):
+        assert f and g
+        while True:
+            d=f.gcd(g)
+            if d.is_constant():
+                return f
+            f=f//d
+    f,g=strip(eq2,good),strip(eq3,good)
+    com=f.gcd(g)
+    print("ratio pruned degrees",f.total_degree(),g.total_degree(),"gcd",com,flush=True)
+    if com.is_constant() and not f.is_constant() and not g.is_constant():
+        rr=f.resultant(g,"v")
+        assert not rr.is_zero()
+        ipp=fmpz_poly([int(rr.to_dict().get((0,k),0)) for k in range(rr.total_degree()+1)])
+        print("p resultant factors",[(str(h) if h.degree()<=2 else ("degree",h.degree()),e)
+                                    for h,e in ipp.factor()[1]],flush=True)
+    if gg.is_constant():
+        ra,rb=A.resultant(B,"v"),A.resultant(B,"p")
+        print("A=B exceptional resultants",ra,rb,flush=True)
+    lists=[as_intpoly(f.subs(q,0),(b1,p),ctx) for f in polys]
+    sideguard=lists[3]*lists[4]*vv*(2*pp+beta)
+    clean=[strip(f,sideguard) for f in lists[:3] if f]
+    common=clean[0]
+    for c in clean[1:]:
+        common=common.gcd(c)
+    print("q=0,b1!=0 common polynomial",common,flush=True)
+    if len(clean)>1 and common.is_constant():
+        print("q=0 first pair resultant degree",
+              clean[0].resultant(clean[1],"v").total_degree(),flush=True)
 
 
 def unmixed_r8(modulus=None):
