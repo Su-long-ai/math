@@ -176,7 +176,53 @@ def coarse_vertical_controls():
         assert adaptive*adaptive <= budget*b_t*a_t
     print(f"coarse score width, exact lower fibres and weighted interval bounds: {checks} checks")
 
+
+def modular_coarse_controls():
+    """Check signed full vectors and torsion-lower projections remain distinct."""
+    roots = (-29, -18, -4, 1, 5, 9, 19, 31)
+
+    def f(x):
+        return 3*x**3 - 7*x*x + 5*x - 31
+
+    tested = 0
+    for t, d, ratio in product((3, 4), (1, 2, 3), (1, 5)):
+        D = d**3
+        W = ratio*D
+        full = Counter()
+        fibres = {}
+        f_caps = set()
+        for word in product(roots, repeat=t):
+            u = sum(word)
+            v = sum(x*x//D for x in word)
+            exact_square = sum(x*x for x in word)
+            score = sum(map(f, word))
+            q = sum(f(x)//W for x in word)
+            r = sum(f(x)%D for x in word)
+            full[u,v,q,r] += 1
+            row = fibres.setdefault((u,v,r%D), Counter())
+            row[score] += 1
+            assert score% D == r% D
+            assert 0 <= exact_square-D*v <= t*(D-1)
+            assert 0 <= score-W*q <= t*(W-1)
+            if v == 0:
+                f_caps.add(score)
+        expected = sum(a*b for row in fibres.values()
+                       for (v1,a), (v2,b) in product(row.items(), repeat=2)
+                       if abs(v1-v2) <= W)
+        a_t = sum(c*c for c in full.values())
+        # O(t) coarse shifts and O(t) actual residue-sum shifts in one coset.
+        assert expected <= (2*t+3)*(2*t+1)*a_t
+        b_t = sum(sum(c.values())**2 for c in fibres.values())
+        mod_returns = Counter()
+        for (u,v,q,r), count in full.items():
+            mod_returns[u,v,r%D] += count
+        assert b_t == sum(c*c for c in mod_returns.values())
+        tested += len(fibres)
+    print(f"true modular bridge score/remainder versus lower return: {tested} fibres")
+
+
 if __name__ == "__main__":
     synthetic_controls()
     true_cube_controls()
     coarse_vertical_controls()
+    modular_coarse_controls()
