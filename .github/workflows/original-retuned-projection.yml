@@ -1,0 +1,17 @@
+name: Retuned quadratic menus and below-constant spectrum
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-below-constant-retuned-quadratic-menu.md'
+      - 'experiments/original_retuned_projection.py'
+      - '.github/workflows/original-retuned-projection.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_retuned_projection.py
