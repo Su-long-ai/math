@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - 'experiments/original_true_vector_curve.py'
+      - 'notes/original-true-vector-sextic.md'
+      - 'notes/original-sextic-leading-height.md'
+      - 'checkpoints/original-marked-one-orientation-vector.md'
       - '.github/workflows/original-true-vector-curve.yml'
 permissions:
   contents: read
