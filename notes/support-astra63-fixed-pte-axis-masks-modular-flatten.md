@@ -1,7 +1,7 @@
 # Fixed PTE: true-axis masks, prime-grid flattening, and the remaining real quadratic offset
 
 2026-12-14. Independent support branch for L-goldbach-cut-5b31165ddb202c44682a5942.
-These are **obstruction consequences** of fixed-order no-PTE, not an unrestricted cubic mean value or fixed-order PTE theorem. All masks and bank elements in §§1–4 are on actual integral tuples. The countermodel in §5 is explicitly **not** made of cubic-root moments. Finite regression is not claimed in this note.
+These are **obstruction consequences** of fixed-order no-PTE, not an unrestricted cubic mean value or fixed-order PTE theorem. All masks and bank elements in §§1–4 are on actual integral tuples. The countermodel in §5 is explicitly **not** made of cubic-root moments. Finite controls, when present, are labeled separately.
 
 ## 1. Finite-order convention and the exact weighted dual statement
 
@@ -132,3 +132,7 @@ One separate exact texture variant does not need any degree or smoothness. If \(
 Indeed the arbitrary texture is exactly fixed for a given \(t\); an off-diagonal pair survives the \(j\)-sum only when \(q\mid f(x)-f(y)\). Thus typical large-prime periodic textures are separately excluded by divisor averaging, even if the number of pieces is very large. The formula does not assert this for arbitrary real drifts appended to the periodic profile.
 
 Both versions use actual cubic structure missed by the synthetic model. The open supply issue is to obtain a real ridge or jointly usable texture from the genuine masked spectrum, as opposed to a completely unconstrained matching of the residual \(\beta\)-cells.
+
+## Finite controls (separate from theorems)
+
+[GitHub Actions job 151312268077](https://github.com/Su-long-ai/math/actions/runs/49186797314/job/151312268077) at workflow head `9dfb519e08b785fc4d43191f98fa686485b180ac` ran `experiments/astra63_fixed_pte_axis_controls.py`. The nine-point synthetic model has 79,459 distinct signed four-fold vectors; its unweighted-multiset exact and mod-503 comparison both give 495, and its minimum sampled ridge amplitude is 8.9906482 over 258 samples (out of 9). In the genuine eight-root cubic control, the true fourth-order PTE defect is 33,930; periodic textures at q=17,41,83 match the direct numeric averages against exact alias caps of 16,8,10 respectively, and four prescribed affine profiles have maximum mean square 8.0001605. These checks are finite arithmetic/numerical calibrations; the universal quantifiers in the receivers depend on their proofs.
