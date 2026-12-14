@@ -1,0 +1,21 @@
+name: Fixed PTE physical axis and periodic controls
+on:
+  push:
+    branches:
+      - 'research/astra63-secant-algebra'
+    paths:
+      - 'notes/support-astra63-fixed-pte-axis-masks-modular-flatten.md'
+      - 'experiments/astra63_fixed_pte_axis_controls.py'
+      - '.github/workflows/astra63-fixed-pte-axis-mask-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/astra63_fixed_pte_axis_controls.py
