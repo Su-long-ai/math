@@ -1,0 +1,17 @@
+name: Parabolic mixed first-book decoder
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'experiments/original_parabolic_mixed_decoder.py'
+      - 'checkpoints/original-parabolic-mixed-decoder.md'
+      - '.github/workflows/original-parabolic-mixed-decoder.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_parabolic_mixed_decoder.py

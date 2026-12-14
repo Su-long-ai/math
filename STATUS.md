@@ -1,5 +1,21 @@
 # STATUS
 
+## Proved: nonlinear mixed first-book decoders (scalar cut OPEN)
+
+[Parabolic digit test](checkpoints/original-parabolic-mixed-decoder.md)
+and [integer controls](experiments/original_parabolic_mixed_decoder.py),
+2026-12-14. One old-prime chart, potentially different chirps on
+the two actual chords: for any chirp probability \(\mu\) the proper
+signed mixed lower is \(T/(Lq^2)-Ln^3r\sum\mu^2\), \(r\asymp\sqrt q\).
+Thus any sufficiently large preselected chirp list works, with
+only \(n^{\max(1-2\delta,0)+o(1)}\) candidate pairs at the threshold;
+a singleton suffices above half excess. A separate all-excess
+variant with a smaller score prime and extra raw CRT tests
+recovers true roots in the full alphabet. Both fix only one
+book and decode the second by the binary divisor bound; both
+give a chart with signed \(T/n^{2+o(1)}\). Not an upper for
+its actual inventory and not a proof of the unrestricted theorem.
+
 ## Proved full-scale two-square CRT supplier with eight pairwise distinct labels (OPEN)
 
 [Eight-prime proof](checkpoints/original-eight-distinct-crt-cuts.md):

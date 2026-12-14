@@ -1,3 +1,22 @@
+## Scalar cut / parabolic first-book decoder (OPEN)
+
+[Preassigned nonlinear decoder](checkpoints/original-parabolic-mixed-decoder.md)
+(2026-12-14). At a typical old \(q\asymp n\) and the original
+winning real displacement, use any affine score coordinates,
+\(r\asymp\sqrt q,\ r^2\ge q\) odd prime and any fixed-even-degree
+polynomial \(P\). With digits \(i+rj\) the horizontal colours
+are \(j-P(i)-hi\). For \(T\ge n^{5+\delta}\), any list of
+\(J\ge L'n^5 r/T\) chirps supplies one ordered pair yielding
+\(T/(Lq^2)\) proper signed stock. Only \(J^2\) candidate labels;
+for \(\delta>1/2\) prescribe a single chirp. The first two true
+outputs use the two carries and one polynomial equation; the rest
+use an ordinary integer binary sum. For every excess a smaller
+\(q\asymp n^\beta,\ \beta<\min(1,4\delta,2(1+\delta)/3)\)
+allows a fixed chirp with four global raw prime labels and
+original-alphabet singleton lifts. Both selected maps keep
+\(T/n^{2+o(1)}\), not full mass. Next: upper-bound actual binary
+intersections on a chosen chart; the scalar estimate is OPEN.
+
 ## Scalar cut / full-scale proper stock with eight distinct raw primes (OPEN)
 
 [Eight independent cuts and four CRT lifts](checkpoints/original-eight-distinct-crt-cuts.md).
