@@ -1,0 +1,19 @@
+name: Astra63 global Sidon native hash
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/astra63-analytic-upper
+    paths:
+      - '.github/workflows/support-astra63-global-sidon-native-hash.yml'
+      - 'experiments/support_astra63_global_sidon_native_hash.py'
+      - 'notes/support-astra63-global-sidon-native-square-and-convolution-lower.md'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/support_astra63_global_sidon_native_hash.py
