@@ -116,6 +116,67 @@ def true_cube_controls():
     print(f"genuine fourth-order delta {delta}; 4 true affine ridge means, max {best:.7f}")
 
 
+
+def coarse_vertical_controls():
+    """Theorem 10: audit exact widths and source-wise weighted caps only."""
+    roots = (-29, -18, -4, 1, 5, 9, 19, 31)
+    multiplicity = (3, 2, 1, 4, 2, 3, 2, 1)
+
+    def f(x):
+        return 3*x**3 - 7*x*x + 5*x - 31
+
+    def word_fibres(values, t):
+        # Preserve full ordered positive probability weights.
+        tab = Counter({(0, 0, 0): 1})
+        for _ in range(t):
+            new_tab = Counter()
+            for (h, q, v), weight in tab.items():
+                for x, c, a in zip(roots, multiplicity, values):
+                    new_tab[h+x, q+x*x, v+c] += weight*a
+            tab = new_tab
+        fibres = {}
+        for (h, q, v), weight in tab.items():
+            fibres.setdefault((h, q), Counter())[v] = weight
+        return fibres
+
+    checks = 0
+    for t, width in product((3, 4, 5), (1, 27, 140, 2100)):
+        real = word_fibres(tuple(map(f, roots)), t)
+        coarse = word_fibres(tuple(f(x)//width for x in roots), t)
+        assert real.keys() == coarse.keys()
+        real_delta = Counter()
+        for label, fibre in real.items():
+            assert sum(fibre.values()) == sum(coarse[label].values())
+            for (v1, a), (v2, b) in product(fibre.items(), repeat=2):
+                real_delta[v1-v2] += a*b
+        a_t = sum(c*c for row in coarse.values() for c in row.values())
+        b_t = sum(sum(row.values())**2 for row in coarse.values())
+        # Coarse collisions imply equal lower and |real difference| <= t W.
+        assert a_t <= sum(c for v, c in real_delta.items() if abs(v) <= t*width)
+        budget = 2*t+3
+        adaptive = 0
+        for label, fibre in real.items():
+            cr = coarse[label]
+            c_row = sum(c*c for c in cr.values())
+            total = sum(fibre.values())
+            diff = Counter()
+            for (v1, a), (v2, b) in product(fibre.items(), repeat=2):
+                diff[v1-v2] += a*b
+            # One W-sized interval per true fixed lower fibre, arbitrary shift.
+            fixed = max(sum(v for s,v in diff.items() if d <= s <= d+width) for d in diff)
+            assert fixed <= budget*c_row
+            # Interval may also depend on the full source word (even stronger).
+            target = max(sum(v for s,v in fibre.items() if d <= s <= d+width) for d in fibre)
+            adaptive += total*target
+            assert target*target <= budget*c_row
+            # Individual floor carries for a genuine word are in [0, t(W-1)].
+            for v in fibre:
+                assert any(0 <= v - width*c <= t*(width-1) for c in cr)
+            checks += 1
+        assert adaptive*adaptive <= budget*b_t*a_t
+    print(f"coarse score width, exact lower fibres and weighted interval bounds: {checks} checks")
+
 if __name__ == "__main__":
     synthetic_controls()
     true_cube_controls()
+    coarse_vertical_controls()
