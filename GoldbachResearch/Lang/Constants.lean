@@ -42,7 +42,8 @@ theorem ReflectsQ.no_new_constants (h : ReflectsQ K) (x : K) (hx : IsAlgebraic �
     Finset.mem_insert_of_mem (Finset.mem_image_of_mem q hm)
   have hz := (hy (q (y 0)) hq).mp (by simp [q])
   refine ⟨y 0, ?_⟩
-  simpa [q, sub_eq_zero, eq_comm] using hz
+  symm
+  simpa [q, sub_eq_zero] using hz
 
 #print axioms ReflectsQ.no_new_constants
 

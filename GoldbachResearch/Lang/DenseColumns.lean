@@ -66,7 +66,7 @@ theorem DenseColumns.prime {a : ℕ → σ → K} {S : Set ℕ} (h : DenseColumn
     obtain ⟨i, hi⟩ := hS.nonempty
     have h1 : (1 : MvPolynomial σ K) ∈ vanishingIdeal K (a '' S) := by simp [ht]
     have he := (mem_seq_vanishingIdeal a S 1).mp h1 i hi
-    simpa using he
+    simp at he
   · intro p q hpq
     by_contra hn
     have hp : p ∉ vanishingIdeal K (a '' S) := fun h => hn (Or.inl h)
@@ -94,7 +94,10 @@ theorem vanishing_strictly_below_point {a : ℕ → σ → K} {S : Set ℕ}
     ∃ x : σ → K, vanishingIdeal K (a '' S) < vanishingIdeal K {x} := by
   classical
   obtain ⟨i, hi⟩ := hS.nonempty
-  obtain ⟨j, hj, hji⟩ := hS.exists_ne i
+  have hdiff : ∃ j ∈ S, j ≠ i := by
+    by_contra! h
+    exact hS ((Set.finite_singleton i).subset (fun j hj => h j hj))
+  obtain ⟨j, hj, hji⟩ := hdiff
   have hd : a j ≠ a i := hinj.ne hji
   obtain ⟨k, hk⟩ := Function.ne_iff.mp hd
   refine ⟨a i, lt_of_le_not_ge (vanishingIdeal_anti_mono
