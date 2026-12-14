@@ -37,7 +37,7 @@ private theorem langFibreBound {α β : Type*} [DecidableEq β]
       Finset.card_eq_sum_card_fiberwise (f := g) (s := s) (t := t)
         (fun x hx => hm x hx)
     _ ≤ ∑ _y ∈ t, C := Finset.sum_le_sum hf
-    _ = t.card * C := by simp [nsmul_eq_mul]
+    _ = t.card * C := by simp
 
 /-- Two prefix fibre bounds plus singleton control pay the entire eighth moment. -/
 theorem card_eighth_le_good_bad (A : Finset ℕ) (f : ℕ → ℤ)

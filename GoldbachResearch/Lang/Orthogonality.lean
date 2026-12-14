@@ -92,7 +92,7 @@ private theorem langOrtho_integral (k : ℤ) :
       mul_ne_zero hkc (mul_ne_zero (mul_ne_zero (by norm_num) hp) Complex.I_ne_zero)
     have htop : Complex.exp (langOrthoCoeff k) = 1 :=
       Complex.exp_int_mul_two_pi_mul_I k
-    simp only [langOrthoChar, if_neg hk]
+    simp only [langOrthoChar, ite_eq_right hk]
     rw [integral_exp_mul_complex hc]
     simp [htop]
 

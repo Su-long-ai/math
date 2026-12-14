@@ -7,7 +7,7 @@ open scoped NNRat
 namespace GoldbachResearch.Lang
 
 private def natIntEmb : ℕ ↪ ℤ :=
-  ⟨fun x => (x : ℤ), Int.ofNat.inj⟩
+  ⟨fun x => (x : ℤ), by intro x y h; exact Int.ofNat.inj h⟩
 
 theorem triple_exception_grid (A : Finset ℕ) (H : MvPolynomial (Fin 3) ℤ)
     (hH : H ≠ 0) :
@@ -57,9 +57,9 @@ theorem triple_exception_grid (A : Finset ℕ) (H : MvPolynomial (Fin 3) ℤ)
 
 theorem cubic_single_fiber (A : Finset ℕ) (f : Polynomial ℤ)
     (hf : f.natDegree = 3) (N : ℤ) :
-    (A.filter fun x => f.eval (x : ℤ) = N).card ≤ 3 := by
+    (A.filter fun x : ℕ => f.eval (x : ℤ) = N).card ≤ 3 := by
   classical
-  let S := A.filter fun x => f.eval (x : ℤ) = N
+  let S := A.filter fun x : ℕ => f.eval (x : ℤ) = N
   have hf0 : f ≠ 0 := by intro h; simp [h] at hf
   have hd : 0 < f.degree := by
     rw [Polynomial.degree_eq_natDegree hf0, hf]

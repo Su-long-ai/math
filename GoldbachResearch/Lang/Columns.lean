@@ -52,7 +52,7 @@ theorem bounded_L_translates (d D : ℕ) (C : Fin 3 → Fin D → ℤ) :
     _ ≤ ((Q^d : ℕ) : ℤ) + (s i : ℤ) * ((Q^d : ℕ) : ℤ) := add_le_add hx' hL
     _ ≤ ((Q^d : ℕ) : ℤ) + ((∑ j : Fin 3, s j : ℕ) : ℤ) * ((Q^d : ℕ) : ℤ) :=
       add_le_add le_rfl (mul_le_mul_of_nonneg_right hsz (Int.natCast_nonneg _))
-    _ = _ := by simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_one, add_mul, one_mul]
+    _ = _ := by simp only [Nat.cast_mul, Nat.cast_add, add_mul, one_mul]
 
 end
 

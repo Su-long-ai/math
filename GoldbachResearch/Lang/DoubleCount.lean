@@ -24,7 +24,6 @@ theorem lift_double_count {α β γ : Type} [DecidableEq α] [DecidableEq β]
       ext z
       rcases z with ⟨y,u⟩
       simp only [W, Finset.mem_filter, Finset.mem_product, Finset.mem_singleton]
-      change (((y ∈ X ∧ u ∈ U) ∧ ok y u) ∧ y = x) ↔ y = x ∧ u ∈ U ∧ ok x u
       constructor
       · rintro ⟨⟨⟨_, hu⟩, hok⟩, hy⟩
         subst y
