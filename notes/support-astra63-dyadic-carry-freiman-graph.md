@@ -30,9 +30,10 @@ a box \(T=\prod_{i=1}^r[0,2^{\ell_i})\cap\mathbb Z^r\), and
 \]
 The readout \(b(s)\) is the list of the actual digits in these
 blocks, each interpreted as an unsigned integer. It is injective
-on \(B_k\). If two \(k\)-term words from \(B_k\), repetitions
-allowed, have equal sums of \(b(s)\) as vectors over the integers,
-then the two true integer sums of \(s\) are equal.
+on \(B_k\), and is a true Freiman \(k\)-isomorphism onto its
+image: for two \(k\)-term words, repetitions allowed, their
+address sums agree as integer vectors if and only if their
+true integer score sums agree.
 
 If a probability law \(\mu\) is supported on integers in the
 same range, the initial modal graph exists with
@@ -140,7 +141,7 @@ For fixed nonnegative \(t,u\), an actual reading
 \(w=\sum_{j\le t}s_j-\sum_{i\le u}s_i\) leaves only
 \(O((t+u+1)^2)\) choices for each **signed address sum**.
 In fact for a given digit block of width \(B_i=2^{\ell_i}\)
-starting at  place \(2^{m_i}\), the signed sum of the low
+starting at place \(2^{m_i}\), the signed sum of the low
 remainders divided by \(2^{m_i}\) has carry among
 \(O(t+u+1)\) integers; that determines the address sum modulo
 \(B_i\) from \(w\). Lifting from this modulus to
@@ -165,6 +166,20 @@ The number of colours is \((3K)^{O_k(1)}\). A signed
 \(k+k\) word entirely in that colour has every phase within
 \(1/8\) of an integer; hence its true vertical difference
 vanishes when the lower address sums agree.
+
+For the converse, make one more colouring of the integer
+set. For each block \([m_i,m_i+\ell_i)\), split both its unsigned
+lower-prefix value \(s\bmod 2^{m_i}\) and its block value
+\(b_i(s)\) into \(O(k)\) consecutive subintervals, each of relative
+width less than \(1/(4k)\) (use singleton pieces for tiny moduli).
+Retain one colour, costing \((Ck)^{O(r)}\). In a balanced
+\(k+k\) score equality within one colour the signed sum of lower
+prefixes is a multiple of \(2^{m_i}\) of absolute value smaller
+than \(2^{m_i}\), hence zero. Reducing the equality to the next
+block then makes the signed block sum a multiple of
+\(2^{\ell_i}\); its absolute value is smaller than that, too.
+Thus each actual address sum is equal. The earlier vertical
+colouring has already proved the other direction.
 
 ## 4. Boundaries for the cubic question
 
