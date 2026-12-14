@@ -1,3 +1,17 @@
+## Scalar cut / the vector prime projection law (OPEN)
+
+[Full rational profile](notes/original-vector-projection-profile.md)
+(2026-12-14): a polynomial-height integer set with subpower doubling
+projects at a typical common prime to the minimum over rational
+subspaces \(V\) of \(p^{\dim V}|A/V|\), up to subpower factors.
+[At true integer raw zero](checkpoints/original-vector-projection-profile.md)
+the joint square and cubic residues thus nearly fill the plane
+for arbitrary critical-height roots and typical \(p\) up to \(n^2\),
+at sufficiently large fixed order for each loss. A congruence at
+the square coordinate is not an integer equality. Neither
+prime powers in higher dimension nor the scalar octet upper are
+settled here.
+
 ## Scalar cut / vector prime flags and doubly pinned tables (OPEN)
 
 [Vector prime growth](notes/original-prime-vector-flag.md)

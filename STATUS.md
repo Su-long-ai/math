@@ -1,5 +1,20 @@
 # STATUS
 
+## Proved: simultaneous square/cubic projection on a true raw fibre
+
+[Prime profile and its proof](notes/original-vector-projection-profile.md)
+· [raw-zero application](checkpoints/original-vector-projection-profile.md).
+With height \(n^{2+\mu+o(1)}\), \(0\le\mu<1/2\), at
+\(p=n^{\beta+o(1)}\) we obtain lower exponent
+\(\min(2\beta,2-\mu+\beta,4-\mu)\) up to arbitrary fixed losses
+for the joint pair of residues. The exceptional prime count then
+saves a fixed power. This also handles a linear combination selected
+after the prime in the full-projection range.
+The [exact audit](experiments/original_vector_projection_profile.py)
+checks the fibre split, scalar thinning, simultaneous slopes, a
+fifth-scale dilation and the carry obstruction to integer lifting.
+There is no new upper bound at the original eighth moment.
+
 ## Proved: the product of prime counts, and genuine square displacements at two zeros
 
 [All-coordinate translation and zero estimate](notes/original-prime-vector-flag.md)

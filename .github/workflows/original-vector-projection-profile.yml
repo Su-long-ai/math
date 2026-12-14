@@ -1,0 +1,18 @@
+name: Vector prime projection profile
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'notes/original-vector-projection-profile.md'
+      - 'checkpoints/original-vector-projection-profile.md'
+      - 'experiments/original_vector_projection_profile.py'
+      - '.github/workflows/original-vector-projection-profile.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_vector_projection_profile.py
