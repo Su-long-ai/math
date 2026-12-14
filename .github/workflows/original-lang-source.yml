@@ -40,7 +40,7 @@ jobs:
             /lean/OAI/LinearAlgebra/Determinant/
             /lean/OAI/MeasureTheory/WeakLimit.lean
             /lean/OAI/ModelTheory/Ultraproduct.lean
-            /lean/OAI/RingTheory/AdditivePolynomial/
+            /lean/OAI/RingTheory/AdditivePolynomial.lean
             /lean/OAI/RingTheory/HenselianPair/
             /lean/lean-toolchain
       - name: Check source pin and isolate the Lean inputs
@@ -49,6 +49,7 @@ jobs:
           cmp lean-toolchain ../../pinned/lean/lean-toolchain
           cp -R ../../pinned/lean/OAI .
           test "$(git hash-object OAI/NumberTheory/Vojta/Statements.lean)" = 66e0824620ed978f2444a17512698bf6621b6fd3
+          test -f OAI/RingTheory/AdditivePolynomial.lean
           test -z "$(find OAI -name '*.olean' -print -quit)"
           df -h .
       - name: Install elan
