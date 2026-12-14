@@ -112,7 +112,7 @@ def cusp(p):
     assert len(set(x)) == p-1 and max(x) <= p*p
     assert all((r**3-s)%(p*p)==0 for r,s in zip(x,z))
     h = Counter(a-b for a,b in product(z,repeat=2))
-    assert max(m for a,m in h.items() if a)!=0
+    assert h[0]==p-1
     assert max(m for a,m in h.items() if a)<=4
     assert max(Counter(a+b for a,b in product(z,repeat=2)).values())<=6
     c = Counter()
@@ -137,7 +137,7 @@ def cusp(p):
 
 
 def main():
-    cases = [lambda i:i**3,lambda i:2*i**3-5*i**2+i+4]
+    cases = [lambda i:i**3,lambda i:2*i**3-4*i**2+i+4]
     checks=0
     for f in cases:
         x=tuple(range(1,8))
