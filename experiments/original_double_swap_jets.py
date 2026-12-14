@@ -167,24 +167,24 @@ def uniform(A,B,p,rank=37):
     piv={}
     for a,b in zip(A,B):
         z=list(a)+list(b)
-        for j in range(n):
-            if not z[j]:
-                continue
-            if j not in piv:
-                z=scalevec(z,pow(z[j],-1,p),p)
-                for i in piv:
-                    d=piv[i][j]
-                    if d:
-                        piv[i]=[(x-d*y)%p for x,y in zip(piv[i],z)]
-                piv[j]=z
-                break
+        for j,row in piv.items():
             d=z[j]
-            z=[(x-d*y)%p for x,y in zip(z,piv[j])]
+            if d:
+                z=[(x-d*y)%p for x,y in zip(z,row)]
+        j=next((k for k in range(n) if z[k]),None)
+        if j is not None:
+            z=scalevec(z,pow(z[j],-1,p),p)
+            for i in piv:
+                d=piv[i][j]
+                if d:
+                    piv[i]=[(x-d*y)%p for x,y in zip(piv[i],z)]
+            piv[j]=z
         if len(piv)==rank:
             break
     if len(piv)<rank:
         return False
     ind=list(piv)
+    assert all(piv[i][j]==int(i==j) for i in ind for j in ind)
     H=[[piv[i][n+j] for j in ind] for i in ind]
     free=[j for j in range(n) if j not in piv]
     span={}
