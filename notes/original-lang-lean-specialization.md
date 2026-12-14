@@ -108,6 +108,13 @@ nonzero in any characteristic-zero field. Thus $z=x=y=0$, as needed.
 This does not use an ordering on an algebraic closure.
 [Transversality.lean](../GoldbachResearch/Lang/Transversality.lean)
 checks the column identities including the directional derivative test.
+[Rank.lean](../GoldbachResearch/Lang/Rank.lean) applies them to arbitrary
+support: vanishing of all normalized partials forces the three readings
+to vanish. At a nonzero projective pivot of that locus, three other
+columns are active, and the remaining differential has zero left kernel.
+Indeed if two column numbers accounted for all the other active slots,
+a quadratic vanishing there but not at the pivot would contradict the
+three vanishing readings.
 
 [Charts.lean](../GoldbachResearch/Lang/Charts.lean) checks the ordinary
 blow-up substitutions of §2.2 for all weights, the last chart and

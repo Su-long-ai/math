@@ -22,5 +22,5 @@ import GoldbachResearch.RationalSexticProjective
 import GoldbachResearch.PinnedThreeRootAlgebra
 
 import GoldbachResearch.Lang.RealHeight
-import GoldbachResearch.Lang.Transversality
+import GoldbachResearch.Lang.Rank
 import GoldbachResearch.Lang.Charts
