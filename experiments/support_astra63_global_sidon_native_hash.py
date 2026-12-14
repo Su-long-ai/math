@@ -150,6 +150,82 @@ def check_moments(coeff, records, primes, mod):
     )
 
 
+def choose_tensor_hash(words, primes, modulus, phi, seed):
+    """Choose a finite specimen with the independent coordinate coefficients."""
+    rng = Random(seed)
+    features = [
+        tuple(z // (2 * ELL) for z in w) + tuple(z % (2 * ELL) for z in w)
+        for w in words
+    ]
+    lift_scale = 128 * RANK * ELL
+    inner = 16 * ELL
+    coeff, intermediate = [], []
+    for _ in range(64):
+        high = [modulus * lift_scale * RADIX**i for i in range(RANK)]
+        coeff = [inner*h + rng.randrange(modulus) for h in high]
+        coeff += [h + rng.randrange(modulus) for h in high]
+        intermediate = [
+            sum(c * x for c, x in zip(coeff, label)) for label in features
+        ]
+        if collision_edges(intermediate, primes) <= 2 * len(words):
+            break
+    else:
+        raise AssertionError("Tensor hash fixture failed")
+    inv_cube = pow(3, -1, phi)
+    candidates = []
+    for _ in range(32):
+        offset = rng.randrange(modulus)
+        valid = []
+        for word, value in zip(features, intermediate):
+            score = value + offset
+            if any(score % q == 0 for q in primes):
+                continue
+            root = pow(score, inv_cube, modulus)
+            if 10 * root >= modulus:
+                valid.append((root, score, word))
+        if len(valid) > len(candidates):
+            candidates = valid
+    assert len(candidates) >= len(words) // 2
+    used = [set() for _ in primes]
+    retained = []
+    for root, score, word in candidates:
+        residues = [root % q for q in primes]
+        if any(res in seen for res, seen in zip(residues, used)):
+            continue
+        for res, seen in zip(residues, used):
+            seen.add(res)
+        retained.append((root, score, word))
+    assert len(retained) >= len(words) // 4
+    return coeff, retained[:48]
+
+
+def true_and_modular_eighth(records, modulus):
+    actual = [x**3 for x, _, _ in records]
+    artificial = [y for _, y, _ in records]
+    truths = Counter(x + y for x in actual for y in actual)
+    true4 = Counter()
+    for x, dx in truths.items():
+        for y, dy in truths.items():
+            true4[x + y] += dx * dy
+    artificial2 = Counter(x + y for x in artificial for y in artificial)
+    artificial4 = Counter()
+    native4 = Counter()
+    for x, dx in artificial2.items():
+        for y, dy in artificial2.items():
+            artificial4[x + y] += dx * dy
+            native4[(x + y) % modulus] += dx * dy
+    true_native4 = Counter()
+    for value, count in true4.items():
+        true_native4[value % modulus] += count
+    assert true_native4 == native4
+    true_t8 = sum(v*v for v in true4.values())
+    artificial_t8 = sum(v*v for v in artificial4.values())
+    grid_t8 = sum(v*v for v in native4.values())
+    assert grid_t8 >= max(true_t8, artificial_t8)
+    print(f"NATIVE equals on every residue mod={modulus} true={true_t8} "
+          f"synthetic={artificial_t8} modular={grid_t8}")
+
+
 def main():
     assert all((t**3 + t + 1) % ELL for t in range(ELL))
     assert P % 3 == Q % 3 == 2
@@ -162,6 +238,9 @@ def main():
     for primes, modulus, base, phi, seed in native_cases:
         coeff, records = choose_roots(words, primes, modulus, base, phi, seed)
         check_moments(coeff, records, primes, modulus)
+        coeff, records = choose_tensor_hash(words, primes, modulus, phi, seed+100)
+        check_moments(coeff, records, primes, modulus)
+        true_and_modular_eighth(records, modulus)
 
 
 if __name__ == "__main__":
