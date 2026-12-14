@@ -12,7 +12,7 @@ open MvPolynomial
 
 variable {K σ : Type*} [Field K]
 
-theorem mem_seq_vanishingIdeal (a : ℕ → σ → K) (S : Set ℕ) (p : MvPolynomial σ K) :
+theorem mem_seq_vanishingIdeal {ι : Type*} (a : ι → σ → K) (S : Set ι) (p : MvPolynomial σ K) :
     p ∈ vanishingIdeal K (a '' S) ↔ ∀ i ∈ S, eval (a i) p = 0 := by
   rw [mem_vanishingIdeal_iff]
   constructor

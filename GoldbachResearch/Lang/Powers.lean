@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import GoldbachResearch.Lang.BaseChange
 
 /-! Density of rational tuples on finite Cartesian powers of the selected piece. -/
 
@@ -79,6 +79,31 @@ theorem eval_zero_on_block_closure {K ι σ : Type*} [Field K] [Fintype ι]
       simpa only [he] using hh
   exact H Finset.univ x (fun j _ => hx j) (fun j hj => False.elim (hj (Finset.mem_univ j)))
 
+/-- Check density over arbitrary field extensions, for every finite power.
+The assumed zeros need only be tested on the original K-valued points. -/
+theorem powers_after_extension {K L ι σ : Type*} [Field K] [Field L] [Algebra K L] [Fintype ι]
+    (B : Set (σ → K)) (p : MvPolynomial (ι × σ) L)
+    (hp : ∀ a : ι → σ → K, (∀ i, a i ∈ B) →
+      eval (fun q : ι × σ => algebraMap K L (a q.1 q.2)) p = 0)
+    (x : ι → σ → L)
+    (hx : ∀ i, x i ∈ zeroLocus L
+      (Ideal.map (MvPolynomial.map (algebraMap K L)) (vanishingIdeal K B))) :
+    eval (fun q : ι × σ => x q.1 q.2) p = 0 := by
+  let e : (σ → K) → σ → L := fun z j => algebraMap K L (z j)
+  have he : Ideal.map (MvPolynomial.map (algebraMap K L)) (vanishingIdeal K B) =
+      vanishingIdeal L (e '' B) := by
+    simpa only [Set.image_id, id_eq, e] using vanishing_base_change id B L
+  refine eval_zero_on_block_closure (e '' B) p ?_ x ?_
+  · intro a ha
+    have hw : ∀ i, ∃ z ∈ B, e z = a i := ha
+    choose z hz heq using hw
+    rw [show a = fun i => e (z i) from funext (fun i => (heq i).symm)]
+    exact hp z hz
+  · intro i
+    rw [← he]
+    exact hx i
+
 #print axioms eval_zero_on_block_closure
+#print axioms powers_after_extension
 
 end GoldbachResearch.Lang

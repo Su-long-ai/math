@@ -79,6 +79,7 @@ theorem fermatGraph_injective (f : Polynomial ℤ) (hf : f.natDegree = 3)
   let j : Fin D := ⟨0, hD⟩
   let u : Fin D → ℚ := fun k => if k = j then t else 0
   refine ⟨u, ?_⟩
+  dsimp only
   rw [eval_graphPoly]
   apply Finset.sum_congr rfl
   intro i _

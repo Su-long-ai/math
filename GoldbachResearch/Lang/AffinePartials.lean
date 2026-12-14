@@ -18,7 +18,8 @@ theorem eval_chain_fixed_base (P : GraphRing D) (v : Fin 3 → K) (u : Fin D →
       ∑ j : Fin D, aeval (Sum.elim v u) (pderiv (Sum.inr j) P) * δ (u j) := by
   classical
   induction P using MvPolynomial.induction_on with
-  | C a => simp [pderiv_C]
+  | C a => simp only [aeval_C, Derivation.map_algebraMap, pderiv_C, map_zero, zero_mul,
+      Finset.sum_const_zero]
   | add p q hp hq =>
     simp only [map_add, add_mul, Finset.sum_add_distrib, hp, hq]
   | mul_X p j hp =>

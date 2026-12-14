@@ -64,7 +64,8 @@ private theorem split_polynomial (b : Module.Basis ι K L) (p : MvPolynomial σ 
       rw [hq t ht, Finset.sum_mul]
       simp only [map_mul, map_X, mul_assoc]
 
-theorem vanishing_base_change (a : ℕ → σ → K) (S : Set ℕ) (L : Type*) [Field L] [Algebra K L] :
+theorem vanishing_base_change (a : ι → σ → K) (S : Set ι)
+    (L : Type*) [Field L] [Algebra K L] :
     Ideal.map (MvPolynomial.map (algebraMap K L)) (vanishingIdeal K (a '' S)) =
       vanishingIdeal L ((fun i j => algebraMap K L (a i j)) '' S) := by
   classical
