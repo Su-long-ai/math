@@ -1,5 +1,21 @@
 # STATUS
 
+## Proved: fourth-scale coincidence without fixing the common parameter (OPEN scalar cut)
+
+For [one adjacent exchange](checkpoints/original-adjacent-coincidence-fourth-scale.md)
+the entire genuine nonendpoint equal-reading branch costs
+\(M^{o(1)} n^4\) on internally distinct exchanged pairs, for
+all integral cubics. The exceptional discriminant and linear
+branches are separately paid. The [gap-polynomial theorem](notes/support-astra63-true-chord-polynomial-affine-fibres.md)
+also permits arbitrary real row coefficients by exact feature
+compression; a scalar defect depending only on the four gaps need
+not be polynomial. [Gap ledger](experiments/astra63_true_chord_polynomial_fibres.py)
+and [adjacency ledger](experiments/original_true_adjacent_common.py)
+test actual words, including positive-tail examples and two
+different degeneracies. Divisor averaging at a **new** prime
+does not yield a second saving at the same prime; the unrestricted
+eighth moment remains open.
+
 ## Proved: full-source true lists of length n at critical height (OPEN scalar cut)
 
 The [positive-recut integer receiver](notes/original-sextic-leading-height.md)

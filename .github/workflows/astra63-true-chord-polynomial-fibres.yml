@@ -1,0 +1,20 @@
+name: True chords and common adjacent secants
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'notes/support-astra63-true-chord-polynomial-affine-fibres.md'
+      - 'experiments/astra63_true_chord_polynomial_fibres.py'
+      - 'checkpoints/original-adjacent-coincidence-fourth-scale.md'
+      - 'experiments/original_true_adjacent_common.py'
+      - '.github/workflows/astra63-true-chord-polynomial-fibres.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/astra63_true_chord_polynomial_fibres.py
+      - run: python3 experiments/original_true_adjacent_common.py

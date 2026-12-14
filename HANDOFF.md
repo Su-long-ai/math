@@ -1,3 +1,17 @@
+## Scalar cut / genuine chord rows and adjacent coincidences (OPEN)
+
+[Exact gap-polynomial fibres](notes/support-astra63-true-chord-polynomial-affine-fibres.md)
+(2026-12-14): a fixed full nonlinear row of the four true gaps
+costs \(M^{o(1)}n^4\), even with an arbitrary score defect chosen
+from those gaps. A row chosen after two specified endpoint roots
+still costs the fifth scale. Separately,
+[the same third parameter on two adjacent true secants](checkpoints/original-adjacent-coincidence-fourth-scale.md)
+costs \(M^{o(1)}n^4\) on internally distinct exchanged pairs,
+without naming the common parameter first. This uses a divisor
+for the denominator and two coupled binary norm tests. Next test:
+unequal projective readings or agreement only at the native
+marked prime; a true coincidence is not forced by either.
+
 ## Scalar cut / an entire index for two genuine coordinates (OPEN)
 
 [Height of the true sextic](notes/original-sextic-leading-height.md)
