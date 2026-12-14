@@ -1,5 +1,20 @@
 # STATUS
 
+## Proved: variable plane-curve tests in the full positive matching (OPEN scalar cut)
+
+[Full-source graph](notes/original-source-plane-curve-jets.md):
+one arbitrary bounded-degree polynomial test on the two actual
+polar readings per source costs \(M^{o(1)}n^{5/2}\sqrt{T_8}\),
+without a coefficient-height bound. The first or second correction
+at two nonreal infinity directions forces two cubic equations
+on a second source sharing a real surface. The
+[degree-seven rank ledger](experiments/original_source_curve_jet.py)
+certifies all 60 ternary systems after a common plane section
+and checks nonlinear levels on two genuine fifth-scale alphabets.
+The consequent moving-prime estimate excludes concentrated
+readings relative to the full excess; a short coverage theorem
+or a price for the remaining stock is still absent.
+
 ## Proved: head-dependent curves on the two true pencils (OPEN scalar cut)
 
 [Dyad lemma](notes/original-dyad-curve-resultant.md): on a nonzero

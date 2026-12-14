@@ -1,3 +1,18 @@
+## Scalar cut / true plane curves after all four positive sources (OPEN)
+
+[Full-source curve jets](notes/original-source-plane-curve-jets.md)
+(2026-12-14): the bound \(W\lesssim n^{5/2}\sqrt{T_8}\)
+now holds for an arbitrary bounded-degree curve in one orientation's
+two true polar coordinates, named separately after **all four
+positive sources**. A shared real target surface forces two
+infinitesimal tests on the other source: only \(O(n)\) partners
+survive per good source. Sixty projective rank certificates check
+the required open set. A moving-prime corollary compares to the
+full stock, not a thinner marked subinventory. This would pay
+the fifth scale by absorption given subpower coverage; it does
+not produce such coverage. Next: compare two full-source
+orientations with unequal projective readings.
+
 ## Scalar cut / an arbitrary projective relation after a mixed head (OPEN)
 
 [Collapsed dyad](notes/original-dyad-curve-resultant.md)
