@@ -198,3 +198,100 @@ small-fold behaviour plus near-Sidon score multiplicities.
 A remaining upper must use specifically that the true
 integer scores come from one fixed cubic, not only those
 score-set budgets.
+
+## 4. Early one-book translations with arbitrary difference-set menus
+
+This is a **linear** receiver/supply, separate from the parabolic map.
+It works at any fixed excess. Keep the same old \(q\), the same
+genuine \(B\), and the same winning real \(d\).
+For a nonzero old score colour \(s\), let \(\mathcal D_s\) consist
+of all actual ordered chords with score gap \(g\equiv s\bmod q\)
+and put \(b_s(\theta)=\sum_{e\in\mathcal D_s}e(\theta g(e))\).
+Let \(K_s(d)\) denote the proper signed mixed count in which both
+chords in the first book have this one colour and the second book
+is ordinary, with the same nonzero actual lag \(v\). The last two
+target roots of the ordinary book are decoded by the same true
+integer binary sum. The first two use the shared score translation
+\(s\) and the old score-injective \(B\).
+
+Let \(w\ge0\) on \(\mathbb F_q\) have nonnegative Fourier coefficients
+and \(w(0)=1\), and put \(W=\sum_s w(s)\). Then if
+\[
+            W\ge L'\frac{n^2q}{\sqrt T}
+                  \le n^{(1-\delta)/2+o(1)} \quad\text{for the threshold at }q\asymp n
+\]
+with sufficient subpower slack, one has
+\[
+           \sum_{s\ne0} w(s)K_s(d)\ \ge\ \frac{WT}{Lq^2}.           \tag{2}
+\]
+Indeed the weighted sum of the \(b_s\)'s, including zero colour,
+is real and at least \((W/q)|F_B|^2\) by keeping the zero Fourier
+frequency of \(w\). Remove \(b_0=|B|\). On true high teeth
+\(|F_B|^2\ge2nq/W\), weighted Cauchy gives
+\(\sum_{s\ne0}w(s)|b_s|^2\ge W|F_B|^4/(4q^2)\).
+Integrate against the positive ordinary \(G_B(\theta+d)\).
+The lost part of \(H_B(d)\) is at most
+\(L(nq/W)^2 n^2\) by the fourth moment, paid by the threshold.
+
+At each nonzero \(s\) the true chords are a partial matching in
+each orientation. For zero lag the number of first books is
+at most \(Ln\), so the ordinary lag-zero partners cost
+\(\le Ln^3\) together. Internal crossed repeats require two
+chords incident at the repeated root (choose it in \(n\) ways, then
+both chords are fixed), costing \(\le Ln^3\) including partners.
+Same-head/tail repeats imply \(v=0\). There are at most \(n^2\)
+first books in a colour, and at any nonzero actual lag the repeated
+or cross-contact ordinary partners cost only \(Ln\) per first book.
+Thus per-colour deletion is \(\le Ln^3\), total \(\le Ln^3W\),
+smaller than (2) at every fixed excess.
+
+Take \(w=r_{E-E}/|E|\) on any prescribed difference set of sufficient
+mass \(|E|=W\). Some nonzero \(s\in E-E\) then gives
+\(K_s(d)\ge T/(Lq^2)\). In particular for every \(u\ne0\bmod q\)
+the interval dilation \(E=u[1,W]\) provides a shared translation
+\(ku\) with \(0<|k|\le W\) (in the nontrivial range \(W<q\)).
+Neither a specified singleton below threshold nor a translate
+of this difference menu is asserted.
+
+## 5. A second early translation on that already selected book
+
+Fix the good \(s\) of §4. Anchor each chord of colour \(s\) by its
+first root \(x\); its mate \(y\) is uniquely determined in \(B\).
+For a new nonnegative positive-definite weight \(w_2\) on
+\(\mathbb F_q\), \(w_2(0)=1\), \(W_2=\sum_t w_2(t)\), insert
+\(w_2(t)\) on \(t=z_x-z_{x'}\) between the two first-book anchors.
+Pointwise Fourier expansion gives
+\[
+ \sum_{e_x,e_{x'}\in\mathcal D_s}
+      w_2(z_x-z_{x'}) e\bigl(\theta(g(e_x)-g(e_{x'}))\bigr)
+                 \ge (W_2/q)|b_s(\theta)|^2
+\]
+by keeping the zero-frequency nonnegative square. Integration
+against the same \(G_B(\theta+d)\) therefore pays at least
+\(W_2 K_s(d)/q\) up to an error \(Ln^3 W_2/q\) from the
+already-deleted patterns in \(K_s(d)\).
+
+For any fixed \(t\), one true anchor determines the four old
+score residues, hence at most \(n\) possible first books. The
+translations \(t=0,s,-s\) are the only internal repetition
+possibilities (delete each at cost \(\le Ln^3\), using
+\(0\le w_2(t)\le1\)). Exact zero lag across all \(t\) costs
+\(\le Ln^3\) by the matching and literal gap bound. At all
+other lags cross-book and ordinary internal contacts cost
+only \(Ln^2 W_2\). Consequently if
+\[
+                      W_2\ge L'\frac{n^6}{T},
+\]
+the proper weighted stock is \(\ge W_2 T/(Lq^3)\).
+With \(w_2=r_{E_2-E_2}/|E_2|\), this supplies one
+\(t\in E_2-E_2\) with \(t\ne0,s,-s\) and proper signed
+stock \(T/(Lq^3)\). The two menu sets \(E,E_2\) may be
+preassigned independently (or the latter chosen once \(s\)
+is known), all on the same old alphabet \(B\) and at the
+same physical real \(d\). In the near-sixth regime both menus
+are subpower. The first book is now a true \(q\)-residue
+rectangle with the two actual prescribed translations and
+the uniquely lifted four old scores; its exact mixed integer
+lag may still vary with its anchor. The second book remains
+ordinary. This does not give a large repeated-lag score cube,
+or give a second mixed-lag upper.
