@@ -90,3 +90,45 @@ Nevertheless for every real \(\gamma\in[0,1]\), take \(\alpha=0\) and \(\beta=-\
 ## Next falsifiable step
 
 Use the actual cubic origin of the two bank sections in §3 to rule out the base-\(Q\) type of carry encoding in §5. In concrete terms, seek a power saving for the \(\beta\)-offset count after simultaneously taking the \(K_0,K_\infty,B\) masks at the same real \(\gamma\), or exhibit true same-\((u,b)\) distinct-\(z\) words directly. The modular result is already at the sharp exponent in the synthetic model, so merely re-averaging complete prime grids with generic small-growth hypotheses cannot be credited as that step.
+## 6. Genuine cubic rejection along rational lower-coefficient ridges
+
+This is an unconditional **receiver for prescribed real charts**, valid for any height, not a statement that the no-PTE maximizers admit such charts. In particular it rejects the affine mechanism of §5 as an explanation on genuine polynomial roots.
+
+Suppose distinct roots of \(X\) have spacing at least \(d_0>0\). Let \(I\subset\mathbb R\) be an interval of length \(\ell>0\), and let \(\alpha(\gamma),\beta(\gamma)\) be real rational functions of \(\gamma\) of degree at most a fixed \(D\); reduction modulo 1 makes no difference at integral roots. Denote \(\mathcal T=\ell(nd_0)^3\). There is \(c_D>0\) such that
+\[
+ \ell^{-1}\int_I |F_1(\alpha(\gamma),\beta(\gamma),\gamma)|^2\,d\gamma
+ \ll_{D,f} n+n^2(1+\mathcal T)^{-c_D}.
+\]
+The coefficients of the rational functions are arbitrary real numbers; constants do not depend on their heights, or on poles that meet \(I\).
+
+Here are details to guard uniformity. Normalize \(\gamma=\gamma_0+\ell t\), \(0\le t\le1\), and write the two lower coefficients \(A(t)/E(t),C(t)/E(t)\), with \(A,C,E\) of bounded degree and \(\max_{[0,1]}|E|=1\). For a pair of roots the phase numerator is
+\[
+ W(t)=(\gamma_0+\ell t)E(t)\Delta f+A(t)\Delta x+C(t)\Delta x^2 .
+\]
+In the finite dimensional polynomial coefficient norm, the distance of \(tE\) to the scalar span of \(E\) is bounded below uniformly over all such \(E\): the normalized set is compact, and \(tE\) is not a constant multiple of any nonzero \(E\). Select a norm-one real linear functional \(\Lambda\) annihilating \(E\) with \(\Lambda(tE)\ge c_D\). For the whole chart, the same \(\Lambda\) makes
+\[
+ \Lambda(W)=\ell\Lambda(tE)(g(x)-g(y)),\qquad
+ g=f+\frac{\Lambda(A)}{\ell\Lambda(tE)}X
+       +\frac{\Lambda(C)}{\ell\Lambda(tE)}X^2.
+\]
+The symbol \(X\) in this polynomial formula is the polynomial variable; \(g\) retains the fixed cubic leading coefficient.
+
+The derivative numerator \(W'E-WE'\) has coefficient norm at least \(c_D\,\mathrm{dist}(W,\mathbb R E)\). To verify this uniformly, otherwise take unit norm remainders orthogonal to the span of \(E\) and a converging subsequence of these and of \(E\). The limiting derivative numerator is zero, so the limiting rational quotient is constant and its unit numerator is in \(\mathbb R E\), impossible by orthogonality. A degree-\(O_D(1)\) real polynomial with coefficient norm \(\gg_D J=|\Lambda(W)|\) has sublevel set where its absolute value is \(\le J^{1/2}\) of length \(O_D(J^{-c_D})\) for \(J\ge2\). One elementary proof selects degree-plus-one separated points in the sublevel set and uses Lagrange interpolation to upper bound the coefficient norm. On its complement, \(|(W/E)'|\ge J^{1/2}\) since \(|E|\le1\); poles and the zeros of the second derivative numerator cut it into \(O_D(1)\) intervals on which the derivative is monotone. The first-derivative integration bound on each yields
+\[
+ \left|\int_0^1 e(W/E)\,dt\right|
+       \ll_D (1+\ell|g(x)-g(y)|)^{-c_D}.
+\]
+The rational functions may be assigned arbitrary values at the finitely many poles.
+
+For any real lower coefficients of \(g\), the preimage of an interval of length \(H\) under this fixed-leading cubic is a union of at most three intervals of total length \(O_f(H^{1/3})\). Each connected interval length satisfies this bound by interpolating at four equally spaced points of the interval, since their third divided difference is the fixed leading coefficient. Thus for each \(x\) there are \(O_f(1+H^{1/3}/d_0)\) roots with \(|g(x)-g(y)|\le H\). When \(\mathcal T>1\), take \(H=(nd_0)^3/\sqrt{\mathcal T}\). The close pairs contribute \(O_f(n+n^2\mathcal T^{-1/6})\), and all others contribute \(O_D(n^2\mathcal T^{-c_D/2})\). This proves the receiver without an assumption on near-unit amplitude or on integer lower coefficients.
+
+For example, a set of real \(\gamma\)'s on which there is a near-\(n\) winning profile cannot be covered by rational pieces of bounded degree on intervals of length at least \((nd_0)^{-3}n^\eta\), with total interval length \(n^{o(1)}\), for any fixed \(\eta>0\). This follows by Chebyshev for a small fixed amplitude exponent, or by a slow diagonal. Also allow real frequency approximation with \(M|\alpha-\alpha_{\rm chart}|+M^2|\beta-\beta_{\rm chart}|=o(n^{-\epsilon})\) for the target amplitude \(n^{1-\epsilon}\): the pointwise error in \(F_1\) is then \(o(n^{1-\epsilon})\). At critical height the independent true raw-spacing thinning \(d_0\ge n^{1-o(1)}\), when available, permits intervals as short as \(n^{-6+\eta}\). Shorter pieces can be discarded whenever their **total** length is power-small.
+
+One separate exact texture variant does not need any degree or smoothness. If \(\alpha(\gamma)=A(\{q\gamma\})\), \(\beta(\gamma)=C(\{q\gamma\})\) for arbitrary measurable functions and any positive integer \(q\), orthogonality after \(\gamma=(j+t)/q\) gives
+\[
+ \int_0^1 |F_1(\alpha(\gamma),\beta(\gamma),\gamma)|^2d\gamma
+   \le \#\{(x,y):f(x)\equiv f(y)\pmod q\}.
+\]
+Indeed the arbitrary texture is exactly fixed for a given \(t\); an off-diagonal pair survives the \(j\)-sum only when \(q\mid f(x)-f(y)\). Thus typical large-prime periodic textures are separately excluded by divisor averaging, even if the number of pieces is very large. The formula does not assert this for arbitrary real drifts appended to the periodic profile.
+
+Both versions use actual cubic structure missed by the synthetic model. The open supply issue is to obtain a real ridge or jointly usable texture from the genuine masked spectrum, as opposed to a completely unconstrained matching of the residual \(\beta\)-cells.
