@@ -88,7 +88,14 @@ dividing all coordinates of any nonzero restricted triple shows
 that on a further full-exponent subset a congruence of the raw
 word sums modulo \(q\) forces equality of **all three** integer
 sums, including the raw one. Primes for this thinning can be
-chosen different from \(q\).
+chosen different from \(q\). Thus the surviving residues
+\(A=Y'\bmod q\subset\mathbb F_q\) have size \(q^{1/6+o(1)}\) and \(|6A|\ge q^{1-o(1)}\).
+Both \(x^2\) and \(x^3\) are Freiman homomorphisms on \(A\)
+through every fixed order: a modular equality of equal-length
+sums forces both another equality of square sums and another of
+cube sums. In particular \(A\) is a genuine \(B_3\) set, by the
+first three Newton identities in characteristic \(>3\): the
+three power sums determine the multiset of three roots.
 
 ## 3. Why the endpoint test is about genuine roots
 

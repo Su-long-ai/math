@@ -87,6 +87,23 @@ def thin(q, modular):
     return modular, len(defects), ell, max(map(len, cells.values()))
 
 
+def endpoint(q, A):
+    # Finite model of the exact implication, not of the density quantifiers.
+    table = {}
+    for triple in product(A, repeat=3):
+        key = sum(triple) % q
+        s = tuple(sum(x**j for x in triple) % q for j in (1, 2, 3))
+        a, b, c = s
+        e2 = (a*a-b)*pow(2, -1, q) % q
+        e3 = (c-a*b+a*e2)*pow(3, -1, q) % q
+        assert all((x**3-a*x*x+e2*x-e3) % q == 0 for x in triple)
+        if key in table:
+            old, u = table[key]
+            assert u == s and old == sorted(triple)
+        table[key] = sorted(triple), s
+    return q, len(A), len(table)
+
+
 def tangent_box(q):
     R = isqrt(q)
     A = list(product(range(R), repeat=3))
@@ -118,5 +135,6 @@ if __name__ == "__main__":
     print("PASS genuine jet + one/two/alias", [test_jet(q, *coef)
           for q in (5, 7, 11, 13) for coef in [(1, 0, 0), (-2, 3, -5)]])
     print("PASS exact thinning", [thin(11, m) for m in [False, True]])
+    print("PASS Newton endpoint", endpoint(257, [0, 1, 4, 16, 64]))
     print("PASS tangent box", [tangent_box(q) for q in [53, 101, 211]])
     print("PASS true fifth", fifth(15))
