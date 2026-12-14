@@ -1,5 +1,21 @@
 # STATUS
 
+## Proved: a local two-coordinate kernel and a real double-root count
+
+[Local alphabets](notes/original-real-jet-rows.md)
+· [mixed thresholds](checkpoints/original-real-jet-rows.md)
+· [finite tests](experiments/original_real_jet_rows.py).
+In the minimal joint critical model the two higher readings
+at fixed integer raw, prescribed residues modulo \(q^h\),
+and real widths \(M^2/T,M^3/T\), cost at most
+\(n^{o(1)}\max(1,n^2/(Tq^h))^2\) at a typical prime, \(h=2,3\),
+up to \(T=n^{1+o(1)}\). Pricing stationary real roots of the
+jet polynomial separately retains the sharp row laws for
+\(d=\log_n(qR)\in(2/3,6/7]\),
+\(0<\log_n R\le\min(3d-2,2/5)\) at fixed exponents.
+Neither a general excess-to-model reduction nor a contradiction
+from these necessary row laws is asserted.
+
 ## Proved: one common jet inventory and the two critical residue splits
 
 [Jet argument](notes/original-jet-critical-rows.md)

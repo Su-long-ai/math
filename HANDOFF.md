@@ -1,3 +1,17 @@
+## Scalar cut / simultaneous real and prime jets (OPEN)
+
+[The two-place test](checkpoints/original-real-jet-rows.md)
+(2026-12-14) keeps the sharp \(4/5\) and \(6/7\) thresholds
+after cutting the actual roots by both intervals and residues.
+At \(q=R=n^{2/5+o(1)}\), the typical rescaled row has
+\(m=n^{1/5+o(1)}\) roots and nearly \(m^6\) integer six-sums,
+yet after thinning every short raw relation preserves the
+other two moments. At \(q\asymp n^{4/7},R\asymp n^{2/7}\)
+a joint address of one residue and one real bin determines
+all three true readings. Both are necessary conditions in
+the minimal joint branch of the critical low-fold model;
+no exclusion of that branch or scalar closure is claimed.
+
 ## Scalar cut / exact relations on the forced sparse rows (OPEN)
 
 [True jets](notes/original-jet-critical-rows.md) (2026-12-14):
