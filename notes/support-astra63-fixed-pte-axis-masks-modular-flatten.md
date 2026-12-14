@@ -136,3 +136,39 @@ Both versions use actual cubic structure missed by the synthetic model. The open
 ## Finite controls (separate from theorems)
 
 [GitHub Actions job 151312268077](https://github.com/Su-long-ai/math/actions/runs/49186797314/job/151312268077) at workflow head `9dfb519e08b785fc4d43191f98fa686485b180ac` ran `experiments/astra63_fixed_pte_axis_controls.py`. The nine-point synthetic model has 79,459 distinct signed four-fold vectors; its unweighted-multiset exact and mod-503 comparison both give 495, and its minimum sampled ridge amplitude is 8.9906482 over 258 samples (out of 9). In the genuine eight-root cubic control, the true fourth-order PTE defect is 33,930; periodic textures at q=17,41,83 match the direct numeric averages against exact alias caps of 16,8,10 respectively, and four prescribed affine profiles have maximum mean square 8.0001605. These checks are finite arithmetic/numerical calibrations; the universal quantifiers in the receivers depend on their proofs.
+
+## 7. A single carrier with drift, and low-rank carrier resonances
+
+Write \(d_0\) for raw spacing as in §6. Integer-affine drift can be added to the texture if it uses a single integral carrier \(q\):
+\[
+ \alpha(\gamma)=a\gamma+A(\{q\gamma\}),\qquad
+ \beta(\gamma)=b\gamma+C(\{q\gamma\}),\qquad a,b\in\mathbb Z.
+\]
+For small \(q\le(nd_0)^3 n^{-2\eta}\), with \(A,C\) bounded-degree piecewise rational and a bounded number of pieces, apply §6 on each period/piece. The pieces shorter than \((nd_0)^{-3}n^\eta\) have total length \(O(n^{-\eta})\); all others have the power-scale energy saving. Pure affine drift is already §6.
+
+For large \(q\ge(M/n)^3 n^{\eta}\), \(A,C\) can instead be arbitrary measurable: subdivide into \(q\) periods and project onto
+\[
+ q\mid g(x)-g(y),\qquad   g=f+aX+bX^2.
+\]
+A uniform **genuine polynomial** bound for every value fibre is \(q^{o(1)}(1+M/q^{1/3})\) for polynomial-height \(q\), with no height dependence on \(a,b\). For \(p^e\parallel q\), factor \(g-c\) in an algebraic closure of \(\mathbb Q_p\). Since its leading coefficient is the fixed leading coefficient \(a_f\) of \(f\), some one of its three roots has distance from any solution \(x\) of valuation at least \((e-v_p(a_f))/3\). Each of the at most three clusters is contained in a single integral residue class modulo \(p^{\max(0,\lceil(e-v_p(a_f))/3\rceil)}\), by the ultrametric inequality. CRT gives at most \(3^{\omega(q)}\) classes modulo a divisor at least \((q/|a_f|)^{1/3}\). If \(q\) has unbounded height, either it has a prime factor \(p>\max(M,|a_f|)\), giving at most three roots on \([1,M]\), or select a divisor of \(q\) between the asserted lower threshold and that threshold times \(\max(M,|a_f|)\) using successive prime factors. This reduces the upper bound to polynomial height; \(\Gamma\)-frequency periods need not themselves have polynomial height. Thus both regimes use a power-saving mean square. At critical height with the genuine spacing \(d_0\ge n^{1-o(1)}\) they overlap substantially.
+
+A further rigorous extension allows several possibly enormous carriers when their physical-score resonance lattice has rank at most one. Suppose
+\[
+ \alpha(\gamma)=a\gamma+\sum_{j=1}^r a_j\{k_j\gamma\},\qquad
+ \beta(\gamma)=b\gamma+\sum_{j=1}^r b_j\{k_j\gamma\},
+ \quad a,b,k_j\in\mathbb Z,\quad k_j\ne0 ,
+\]
+with \(r\) fixed. Modulo integer phases, subtract integers from \(a_j,b_j\) and put them into \(a,b\), leaving the former in \([-1/2,1/2]\). Choose \(L_*=M^2 n^{2\eta}\) rounded upward (increasing its fixed constant if needed). Put \(g=f+aX+bX^2\) and assume that the short resonance set
+\[
+ \{m\in\mathbb Z^r:\ |m_j|\le L_*,\
+            |m\mathbin{\cdot}k|\le \operatorname{diam}g(X)\}
+\]
+is contained in \(\mathbb Z v\) for one primitive integer vector \(v\), or consists only of zero. This is a property of the prescribed real chart, **not** a consequence of no-PTE.
+
+To prove the extension, for a pair \(x,y\) write its periodic texture as \(H_{xy}(\theta)=\prod_j e((a_j\Delta x+b_j\Delta x^2)\{\theta_j\})\). Fejér-truncate in every variable to \(|m_j|\le L_*\). The normalized Fejér convolution is pointwise bounded by 1. For one factor with \(|\xi|\ll M^2\), its Fourier coefficient is bounded by \(\min(1,1/|m-\xi|)\), with the value at \(m=\xi\) interpreted by continuity. Splitting the squared error at \(|m|\asymp M^2\) bounds the \(L^2\) truncation error by \(O(M^2/L_*+L_*^{-1/2})\). Along \(\theta_j=k_j\gamma\) each individual marginal is uniform, so replacing the product changes the integrated full squared sum by \(O_r(n^2(M^2/L_*+L_*^{-1/2}))\), uniformly in the pair.
+
+Each surviving term of the truncated integral satisfies \(m\cdot k=-\Delta g\), hence is in \(\mathbb Z v\). Therefore Haar averaging the truncated texture on the kernel of \(v\cdot\theta:\mathbb T^r\to\mathbb T\) does not change the integrated moment. Fejér convolution itself is a positive, pair-independent average of torus shifts. On the fibre \(v\cdot\theta=\tau\), fix all but one coordinate \(i\) with \(v_i\ne0\) and choose uniformly one of the \(|v_i|\) values
+\[
+ \theta_i=\frac{\tau-\sum_{j\ne i}v_j\theta_j+l}{v_i}\pmod1.
+\]
+Substitute \(\tau=\{(v\cdot k)\gamma\}\) and fix the Fejér shifts. The resulting original phases have just one integral carrier \(v\cdot k\), both textures are piecewise affine with \(O(1)\) pieces since \(1/|v_i|\le1\), and the ordinary drifts are still the integers \(a,b\). Summing over pairs now gives a positive average of the one-carrier squared sums just bounded. If \(v\cdot k=0\), the conditional phases are constants plus the drift, and mere integer orthogonality gives \(O_f(n)\) since each exact \(g\)-value has at most three roots. If the short resonance set consists only of zero, use this latter observation directly. This proves the extension with a uniform power saving in the overlapping-regime case above. There is no proof here for several independent *short* resonances, or that actual winners admit a bracket-linear description at all.
