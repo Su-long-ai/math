@@ -1,3 +1,21 @@
+## Scalar cut / bounded-order true vertical return (OPEN)
+
+[Condition on the same actual walk returning](checkpoints/original-return-bridge-bounded-pte.md)
+(2026-12-14). Put \(L=\log n,\ E=L/\log L\). For every fixed
+\(A,B>0\), every set of \(n\) roots in \([-M,M]\) with
+\(M\le n^2 e^{BE}\) has **one actual row** of a fixed order
+\(t=t(A,B)\), with equal first two power sums and at least \(e^{AE}\)
+distinct third sums. The ratio of the true triple collision count
+to the lower collision count can be made \(\le e^{-AE}\) at that
+order. At \(t=\lfloor L^\alpha\rfloor\), any fixed \(0<\alpha\le1\),
+the ratio is \(\le n^{-c\alpha}\) for \(M\le n^{2+o(1)}\). There
+are weighted and separated-width versions. The true return bridge
+keeps the final lower law in a small-doubling argument without
+raising a coverage loss to the number of blocks. This does not yet
+pay general \(m^4\)-height residue rows or give a fixed-order power.
+Next test initial collision flattening versus the lower law on those
+rows. No unrestricted eighth-moment conclusion.
+
 ## Scalar cut / four true chords on the zero raw fibre (OPEN)
 
 [Joint and projected expansion](checkpoints/original-zero-raw-four-chords.md)

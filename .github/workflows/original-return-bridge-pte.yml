@@ -1,0 +1,17 @@
+name: Original bridge-conditioned true PTE rows
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-return-bridge-bounded-pte.md'
+      - 'experiments/original_return_bridge_pte.py'
+      - '.github/workflows/original-return-bridge-pte.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_return_bridge_pte.py

@@ -1,5 +1,19 @@
 # STATUS
 
+## Proved: fixed-order PTE at quantitative critical height; scalar n⁵ OPEN (2026-12-14)
+
+[Proof and true finite checks](checkpoints/original-return-bridge-bounded-pte.md).
+For any fixed \(A,B\), height at most \(n^2\exp(B\log n/\log\log n)\)
+and sufficiently large **fixed** \(t\), the probability that two
+genuine \(t\)-words have equal third sums conditional on equal
+first and second sums is at most \(\exp(-A\log n/\log\log n)\).
+Also valid for atom-capped weights and for third sums within
+\(W\le n^{3-\eta}\) under a stated local mass hypothesis.
+Any fixed positive logarithmic power of the order gives a power
+saving at \(M=n^{2+o(1)}\). Input: Schippa v3, Theorem 1.7;
+return-conditioned cross-scale packing; full vertical convex
+occupancy. This is not a fixed-order power at arbitrary height.
+
 ## Proved: critical zero-raw vertical expansion; scalar n⁵ OPEN (2026-12-14)
 
 [Proof and exact controls](checkpoints/original-zero-raw-four-chords.md).
