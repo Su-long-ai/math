@@ -131,7 +131,7 @@ def coarse_vertical_controls():
         for _ in range(t):
             new_tab = Counter()
             for (h, q, v), weight in tab.items():
-                for x, c, a in zip(roots, multiplicity, values):
+                for x, a, c in zip(roots, multiplicity, values):
                     new_tab[h+x, q+x*x, v+c] += weight*a
             tab = new_tab
         fibres = {}
