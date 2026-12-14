@@ -116,15 +116,21 @@ smallest multiplicities. If the two remaining weights have nonzero
 sum, the last two equations determine their base points in at most
 two ways: elimination produces a quadratic with leading coefficient
 \(w_j(w_j+w_k)/w_k\) in \(r_j\). If that sum vanishes, the four
-weights split into two cancelling pairs. In each pair the raw
-multiplicities agree since \(m_u=m_{-u}\); prescribe one from each,
-leaving the two *positive* weights unknown. The cost in both cases
+weights split into two cancelling pairs. Prescribe one from each,
+leaving either the two positive or the two negative weights unknown.
+The two products of prescribed multiplicities are complementary;
+choose the smaller of them. The cost in both cases
 is at most \(2\prod_i\sqrt{m_{u_i}}\). Finally the weighted fourth
 moment on \(u^3\) with coefficients \(\sqrt{m_u}\) is
 \(\lesssim(\sum m_u)^2\le n^4\): the zero difference contributes
 at most this square, and every nonzero cube difference has subpower
 multiplicity, so Cauchy suffices. This proves (3), including
-\(\kappa\ne0\), negative gaps, and repeated roots. The diagonal
+\(\kappa\ne0\), negative gaps, and repeated roots. The argument in fact gives
+\(\|G_{{\rm joint},S}\|_4^4\lesssim (|S|n)^2\)
+for a single-source subset \(S\): count the oriented gaps from
+\(S\times X\), use the same complementary-product choice without
+assuming symmetry, and bound the diagonal term by \(|S|\).
+The diagonal
 pairings show the fourth scale cannot be lowered in general.
 
 For \(I_p\), keep \(h\) an **exact integer** test but reduce both

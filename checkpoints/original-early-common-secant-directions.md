@@ -88,6 +88,23 @@ by enumerating the positions. A bounded marking of the original
 octets can be retained by absolute value; neither proof estimates
 a marked fourth norm by cancelling signs.
 
+## A true-height consequence
+
+This paragraph is over \(\mathbb Q\), **not** about choosing a small
+integer representative for a field element. Suppose a reduced
+projective direction \([a:b]\), testing \(bA_{\rm tot}-aB_{\rm tot}=0\),
+has height at least \(H\). Then there are just
+\(O_f(J)\), \(J=1+M^3/H\), possible true vectors
+\((A_{\rm tot},B_{\rm tot})=j(a,b)\).
+For a one-source class of size \(m\), each vector costs
+\(\lesssim (mn)^{1/2}n^3\) by the restricted (3) of the note and
+Hölder on the two label coordinates. Summing over classes gives
+\(\lesssim J n^{9/2}\). For a two-source class of size \(m\),
+(7) and Cauchy give \(\lesssim n^3\sqrt m\) per vector, or
+\(\lesssim J n^5\) in total with no limit on the number of directions.
+This is an alternative to (1)–(2) useful when the named projective
+height is large, not a bound on how often heights are large.
+
 ## Missing supply and falsifiable next test
 
 In the [native two-reading cell](original-two-true-secant-readings-fifth-scale-decoder.md)
