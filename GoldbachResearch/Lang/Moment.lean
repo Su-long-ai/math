@@ -49,6 +49,8 @@ theorem UniformGraph.lifts {f : Polynomial ℤ} (h : UniformGraph f) (d : ℕ) (
       refine Prod.ext ?_ he
       funext i
       apply Int.ofNat.inj
+      change (z.1 i : ℤ) = (w.1 i : ℤ)
+      change z.2 = w.2 at he
       rw [recover z hz, recover w hw, he]
     rw [← Finset.card_image_of_injOn hinj]
     refine le_trans (hunif N v _ ?_) h₁
@@ -74,7 +76,7 @@ theorem eighth_of_uniform_graph (f : Polynomial ℤ) (hf : f.natDegree = 3)
     ∃ C : ℝ, 0 < C ∧ ∀ M : ℕ, 1 ≤ M → ∀ A ⊆ Finset.Icc 1 M,
       (∫ θ in (0 : ℝ)..1,
         ‖∑ x ∈ A, Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (θ : ℂ) *
-          (f.eval (x : ℤ) : ℂ))‖ ^ 8) ≤ C * (M : ℝ)^ε * (A.card : ℝ)^5 := by
+          ((f.eval (x : ℤ) : ℤ) : ℂ))‖ ^ 8) ≤ C * (M : ℝ)^ε * (A.card : ℝ)^5 := by
   obtain ⟨C, hc, hbound⟩ := scalar_octets_of_uniform_graph f hf h ε hε
   refine ⟨C, hc, ?_⟩
   intro M hM A hA

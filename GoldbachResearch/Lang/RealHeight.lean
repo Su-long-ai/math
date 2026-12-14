@@ -21,7 +21,7 @@ theorem sparse_cubic_eighth (f : Polynomial ℤ) (hf : f.natDegree = 3)
       (∀ x ∈ A, 1 ≤ x ∧ (x : ℝ) ≤ M) →
       (∫ θ in (0 : ℝ)..1,
         ‖∑ x ∈ A, Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (θ : ℂ) *
-          (f.eval x : ℂ))‖ ^ 8) ≤ C * M^ε * (A.card : ℝ)^5 := by
+          ((f.eval x : ℤ) : ℂ))‖ ^ 8) ≤ C * M^ε * (A.card : ℝ)^5 := by
   obtain ⟨C, hC, hbound⟩ := eighth_of_uniform_graph f hf h ε hε
   refine ⟨C, hC, ?_⟩
   intro M hM A hA
@@ -44,9 +44,9 @@ theorem sparse_cubic_eighth (f : Polynomial ℤ) (hf : f.natDegree = 3)
   have hcard : B.card = A.card := Finset.card_image_of_injOn hinj
   have heq (θ : ℝ) :
       (∑ x ∈ A, Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (θ : ℂ) *
-        (f.eval x : ℂ))) =
+        ((f.eval x : ℤ) : ℂ))) =
       ∑ b ∈ B, Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (θ : ℂ) *
-        (f.eval (b : ℤ) : ℂ)) := by
+        ((f.eval (b : ℤ) : ℤ) : ℂ)) := by
     rw [show B = A.image Int.toNat from rfl, Finset.sum_image hinj]
     apply Finset.sum_congr rfl
     intro x hax
