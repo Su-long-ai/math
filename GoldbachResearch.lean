@@ -20,3 +20,7 @@ import GoldbachResearch.TripleSecantAlgebra
 import GoldbachResearch.AdelicSpacingAlgebra
 import GoldbachResearch.RationalSexticProjective
 import GoldbachResearch.PinnedThreeRootAlgebra
+
+import GoldbachResearch.Lang.Arithmetic
+import GoldbachResearch.Lang.DoubleCount
+import GoldbachResearch.Lang.Grid
