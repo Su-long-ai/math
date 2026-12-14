@@ -138,7 +138,13 @@ def main():
         if len(X)==9:
             assert len(W)==119369
             Y=tuple(9*x for x in X)
-            assert len(octets(Y,f))==len(W)
+            dilated=octets(Y,f)
+            assert len(dilated)==len(W)
+            # Force a genuine collision of distinct rational directions
+            # modulo a prime: the square-sum column vanishes at 3.
+            witness=sieve(dilated,[3,5,7])
+            assert witness[2]>0 and witness[3]>=witness[2]
+            print("positive determinant debit after dilation",witness)
         for p in [5,11,13]:
             cases(X,f,W,p)
     print("PASS: genuine witnesses, moving determinants, paired slots, levels and gauges")
