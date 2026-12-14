@@ -172,3 +172,33 @@ Each surviving term of the truncated integral satisfies \(m\cdot k=-\Delta g\), 
  \theta_i=\frac{\tau-\sum_{j\ne i}v_j\theta_j+l}{v_i}\pmod1.
 \]
 Substitute \(\tau=\{(v\cdot k)\gamma\}\) and fix the Fejér shifts. The resulting original phases have just one integral carrier \(v\cdot k\), both textures are piecewise affine with \(O(1)\) pieces since \(1/|v_i|\le1\), and the ordinary drifts are still the integers \(a,b\). Summing over pairs now gives a positive average of the one-carrier squared sums just bounded. If \(v\cdot k=0\), the conditional phases are constants plus the drift, and mere integer orthogonality gives \(O_f(n)\) since each exact \(g\)-value has at most three roots. If the short resonance set consists only of zero, use this latter observation directly. This proves the extension with a uniform power saving in the overlapping-regime case above. There is no proof here for several independent *short* resonances, or that actual winners admit a bracket-linear description at all.
+
+## 8. Weighted-mask separation forces approximation by the actual peak jets
+
+This reinforces §2: one may choose the coefficients of a true bank mask *after choosing a test \(\gamma_*\)*, with no change in the true Fourier support. It uses different exponent budgets for counting peak cells and amplifying a mask.
+
+Assume the critical height and no-PTE as above. For any fixed real \(\gamma_*\), cover the slice
+\[
+ \mathcal H(\gamma_*)=\{(\alpha,\beta):|F_1(\alpha,\beta,\gamma_*)|\ge n^{1-\eta}\}
+\]
+by rectangular cells of radii \(c n^{-\eta}/M,c n^{-\eta}/M^2\) with \(c\) small fixed. The peak-cell count is \(O(n^{14\eta+o(1)})\): away from boundary overlaps, a selected cell meeting \(\mathcal H\) contains a concentric comparable physical neighbourhood on which \(|F_1|\ge n^{1-\eta}/2\), by the two derivative bounds. Count these disjoint after passing to fixed cosets of the lattice, and use the equality of the \(L^{12}\) slice to \(J_{6,3}\le n^{6+o(1)}\). The exponent includes \(12\eta\) from the threshold and \(2\eta\) from the area shrink. Fix a center \(\theta_i=(\alpha_i,\beta_i,\gamma_*)\) for each selected cell.
+
+For any finite bank \(E\) in fixed \(S_j\), put the normalized counting \(L^2(E)\) inner product on its phase vectors. Let \(\mathcal W\) be the complex span of the full two-variable jets at those centers of any fixed total order below \(t\):
+\[
+  \left[u^r b^d e(\pm\theta_i\cdot(u,b,z))\right]_{(u,b,z)\in E},
+  \qquad r,d\ge0,\quad r+d<t.
+\]
+Use whichever of the two consistent signs makes these the Riesz evaluation-jet vectors for the phase sum \(P\) chosen below; using both only weakens the assertion. For any prescribed \(A>0\), one can choose \(s,t\) fixed depending on \(\eta,A\) and the height exponent, and require no-PTE only through the resulting fixed order, so that
+\[
+ \mathrm{dist}_{L^2(E)}(1,\mathcal W)\ll n^{-A}.
+\]
+There is no requirement on the Gram conditioning of the very close peak centers.
+
+Indeed if \(\rho\) is this distance and is nonzero, choose a unit coefficient vector orthogonal to the entire jet span with value \(\rho\) at the origin, by orthogonal projection of 1 to \(\mathcal W^\perp\). The resulting trigonometric polynomial \(P\) with frequencies in \(E\) has coefficient \(\ell^1\) norm at most 1 and all the chosen jets vanish. Its real value modulus at the origin is \(\rho\). At \(\gamma=0\), the physical rectangle of radii \(c\rho/M,c\rho/M^2\) has both \(|P|\ge\rho/2\) and \(|F_1|\ge n/2\) for \(c\) sufficiently small depending on the fixed bank fold. Consequently
+\[
+ \int_{\alpha,\beta}|F_1|^{2s}|P|^2\big|_{\gamma=0}
+   \gg_{s,j} n^{2s}\rho^4/M^3.
+\]
+At \(\gamma_*\), the complement of the high cells contributes at most \(n^{2s-2s\eta}\). Inside each cell Taylor expansion about its center (with \(\ell^1\le1\) and genuine \(u,b\)-heights \(O_j(M),O_j(M^2)\)) gives \(|P|\ll_{j,t} n^{-t\eta}\); even integrating over all of these cells costs at most \(O_{j,t}(n^{2s-2t\eta})\) in total. The two integrals are **exactly equal** by §2, now using the signed coefficients of \(P\) and the support \(E-E\). Choose \(s,t>(3C+4A)/(2\eta)\) with a fixed margin. Here \(s\) was not used to count the cells. This yields the distance bound with only \(n^{14\eta+o(1)}\) available centers and a fixed number of jets per center.
+
+With the §3 distinct direct product \(E=P=A_1+B+A_3\), average the approximate equality over its independent \(u\) and central-axis \(B\) factors. Their averaging operator is an \(L^2\) contraction. The remaining polynomial factors are fixed-degree polynomials in \(b_3(z)\), since a surviving factor \((b_1(u)+b_3(z)+b)^d\) expands by the ordinary binomial identity. Thus for each real \(\gamma_*\), the full vector \(z\mapsto e(-\gamma_* z)\) on the chosen true \(Z\) is within \(O(n^{-A})\) of the span of the \(n^{14\eta+o(1)}\) prescribed high-\(\beta\) modes on \(z\mapsto b_3(z)\), together with bounded-order polynomial jets. Sign convention can be reversed throughout. This is a forced approximate interpolation statement on the entire true transversal. It places no bound on the coefficients in an ill-conditioned basis, so it is not a claimed Wiener-norm estimate for that **sparse** span. The full-support Wiener estimate in §1 has a different proof and scope. In particular, selecting a real \(\gamma_*\) for which this sparse span cannot approximate its score phase with polynomial accuracy remains open; avoiding each subspace merely exactly would not suffice.
