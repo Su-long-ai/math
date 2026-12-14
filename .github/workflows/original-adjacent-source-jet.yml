@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'experiments/original_adjacent_source_jet.py'
+      - 'notes/original-full-source-adjacent-curves.md'
       - '.github/workflows/original-adjacent-source-jet.yml'
 permissions:
   contents: read

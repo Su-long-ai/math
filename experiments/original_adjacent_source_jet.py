@@ -95,8 +95,7 @@ def verify(P,c,p,plus,minus,debug):
             return False
     if len({dot(L,v)%p for v in minus}) != 6:
         return False
-    bank = [(2,3,5), (7,11,13), (17,19,23), (29,31,37),
-            (41,43,47), (53,59,61)]
+    bank = [(2,3,5), (7,11,13)]
     needed = {(i,j,k) for i,j in combinations(range(6),2) for k in range(4)}
     covered = {}
     for h in bank:
@@ -116,21 +115,57 @@ def verify(P,c,p,plus,minus,debug):
     return not needed
 
 
-def search(c):
-    count = 0
-    for p in [307,151,313,433,601,739,997,1291]:
-        for x,y,plus,minus in positions(p):
-            for a in range(2,9):
-                P=(a,p+1-a,x,y)
-                if verify(P,c,p,plus,minus,count<3):
-                    return
-                count += 1
-                if count>20:
-                    raise AssertionError("no certificate")
-    raise AssertionError("no split pencil")
+def fixed(c):
+    p = 433
+    P = (2+c,432-c,10,23)
+    plus, minus = next((U,V) for x,y,U,V in positions(p) if (x,y)==(10,23))
+    assert verify(P,c,p,plus,minus,True)
+
+
+def physical(n,c):
+    rows = defaultdict(list)
+    for P in product(range(1,n+1),repeat=4):
+        rows[sum(x**3+3*c*x for x in P)].append(P)
+    T = kept = const = conv = 0
+    for D,members in rows.items():
+        T += len(members)**2
+        for P in members:
+            d = P[0]-P[1]
+            if not d:
+                continue
+            S = P[0]+P[1]
+            count = Counter()
+            for Y in members:
+                L = sum((x*x+c)*(y-x) for x,y in zip(P,Y))
+                Q = sum(x*y*y-(x*x-c)*y-c*x for x,y in zip(P,Y))
+                h = Y[0]-Y[1]
+                U = Y[0]+Y[1]
+                Lp = L-d*h*S
+                Qp = Q-d*h*(U-S)
+                assert sum((y-x)**3 for x,y in zip(P,Y)) == -3*Q
+                assert sum((y-x)**3 for x,y in zip((P[1],P[0],*P[2:]),Y)) == -3*Qp
+                assert Q*Lp-Qp*L == d*h*((U-S)*Lp-S*Qp)
+                if not L*Lp or Q*Lp==Qp*L:
+                    continue
+                kept += 1
+                # A source-adaptive projective relation: choose most
+                # frequent nonzero difference in the reciprocal chart.
+                from math import gcd
+                a,b = Q*Lp-Qp*L,L*Lp
+                z = gcd(a,b)*(1 if b>0 else -1)
+                count[a//z,b//z] += 1
+                if len(set(P+Y))==8:
+                    conv += 1
+            if count:
+                const += max(count.values())
+    assert T >= kept >= const > 0 and conv > 0
+    print("PASS true adjacent",n,c,"T,n5,unequal,menu,eight distinct",
+          T,n**5,kept,const,conv,flush=True)
 
 
 if __name__ == "__main__":
-    search(0)
-    search(1)
+    fixed(0)
+    fixed(1)
     print("PASS both adjacent plus jet configurations")
+    physical(12,0)
+    physical(12,1)
