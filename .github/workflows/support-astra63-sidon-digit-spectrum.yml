@@ -1,0 +1,19 @@
+name: Analytic Sidon digit spectrum countermodel
+on:
+  push:
+    branches:
+      - research/astra63-analytic-upper
+    paths:
+      - ".github/workflows/support-astra63-sidon-digit-spectrum.yml"
+      - "experiments/support_astra63_sidon_digit_spectrum.py"
+      - "notes/support-astra63-sidon-digit-projected-spectrum-countermodel.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-finite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/support_astra63_sidon_digit_spectrum.py
