@@ -1,3 +1,21 @@
+## Scalar cut / true second jet at every fixed prime-product scale (OPEN)
+
+[Common powers on unequal primes](notes/original-unequal-jet-kernels.md)
+(2026-12-14) remove the score low-fold assumption for the
+mixed theorem with preassigned tests, for **any fixed**
+list of prime exponents summing to \(4/5\). With critical
+height, minimal joint growth and second-scale raw growth, the
+typical row at product exponent \(\beta\) has deep inventory
+exponent \((6-7\beta)_+\). At \(6/7\) one raw residue thus
+determines all three integer readings up to subpower ambiguity.
+[All moving planes](notes/original-deep-row-balance.md)
+also have the balanced bound at prescribed accuracy on fine
+fixed meshes. [The actual defect sets](checkpoints/original-deep-row-balance.md)
+for smaller fresh moduli generate the exact congruence lattice
+and their convex hulls contain every six-letter difference.
+There is no contradiction yet for these sparse rows; the
+unrestricted scalar eighth moment remains open.
+
 ## Scalar cut / mixed true rows and common deep charts (OPEN)
 
 [Mixed true rows](notes/original-mixed-row-transversality.md)

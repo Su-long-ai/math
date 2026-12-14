@@ -1,5 +1,25 @@
 # STATUS
 
+## Proved under minimal joint and full raw growth: the exact second-jet exponent
+
+[Unequal powers](notes/original-unequal-jet-kernels.md)
+· [moving subspaces](notes/original-deep-row-balance.md)
+· [terminal rows](checkpoints/original-deep-row-balance.md)
+· [finite ledgers](experiments/original_deep_row_balance.py).
+At critical height and arbitrary fixed product exponent list
+with sum \(0<\beta<1\), the true triple inventory divisible
+by \(Q^2\) within a typical residue row modulo \(Q\) has
+exponent \((6-7\beta)_+\) at every fixed order at least six.
+Below \(6/7\) its plane and line bounds reach two-thirds and
+one-third of that exponent at any prescribed loss by choosing
+a sufficiently fine fixed mesh. At \(6/7\) the raw modular
+test has a weighted diagonal estimate through twelve factors.
+The mixed projected zero count on \(d\) typical rows under
+\(d\) preassigned equations has exponent at most
+\(d(4-5\beta)_+\). These conclusions need no upper on scalar
+score folds. They do not imply an estimate for arbitrary
+mixed rows with a single equation.
+
 ## Proved under minimal joint growth: mixed rows and deep true coordinates
 
 [Mixed integer fibres](notes/original-mixed-row-transversality.md)
