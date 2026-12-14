@@ -276,9 +276,107 @@ def shallow_chord_carry_controls():
     print(f"shallow chord pooling and exact same-r p² carry: {checked} checks")
 
 
+def quantitative_chord_start_controls():
+    """Finite readback controls for §80; not a test of asymptotic constants."""
+    from fractions import Fraction
+    from math import isqrt
+
+    controls = 0
+    for roots in ((-7, -3, 1, 4, 9), (3, 6, 8, 11, 18, 25), (0, 2, 4, 6, 8)):
+        def f(x):
+            return 3*x**3-5*x*x+7*x+18
+
+        n = len(roots)
+        atoms = tuple((x, f(x)) for x in roots)
+        folds = [Counter({(0, 0): 1})]
+        for j in range(1, 17):
+            result = Counter()
+            for (u, v), freq in folds[-1].items():
+                for x, y in atoms:
+                    result[u+x, v+y] += freq
+            assert sum(result.values()) == n**j
+            folds.append(result)
+
+        probabilities = [
+            Fraction(sum(c*c for c in ftab.values()), n**(2*j))
+            for j, ftab in enumerate(folds)
+        ]
+        for j in range(1, 16):
+            assert probabilities[j+1] <= probabilities[j]
+            assert probabilities[j]**2 <= probabilities[j-1]*probabilities[j+1]
+            if 2*j <= 16:
+                mass = Fraction(max(folds[2*j].values()), n**(2*j))
+                assert mass <= probabilities[j]
+            controls += 1
+        for u in range(1, 5):
+            # Additive energy of the *weighted* 2u positive-fold law.
+            lhs = Fraction(sum(c*c for c in folds[4*u].values()), n**(8*u))
+            rho = lhs / probabilities[u]
+            assert 0 < rho <= 1
+            assert lhs == probabilities[4*u]
+            raw = Counter()
+            for (x, _), count in folds[4*u].items():
+                raw[x] += count
+            assert sum(c*c for c in raw.values()) >= sum(c*c for c in folds[4*u].values())
+            controls += 1
+
+        G = {(x-y, f(x)-f(y)) for x,y in product(roots, repeat=2) if x>y}
+        G2 = {(h+k, v+w) for (h,v),(k,w) in product(G, repeat=2)}
+        Z4 = {v-w for (h,v),(k,w) in product(G2, repeat=2) if h==k}
+        G3 = {(h+k, v+w) for (h,v),(k,w) in product(G2, G)}
+        G3mG2 = {(h-k, v-w) for (h,v),(k,w) in product(G3, G2)}
+        E5 = {(h-k, v-w) for (h,v),(k,w) in product(folds[5], repeat=2)}
+        assert G3mG2 <= E5
+        distinct_h = {h for h,_ in G}
+        assert len(G3mG2) >= len(distinct_h)*len(Z4)
+        controls += 2
+
+        # At γ=b/4 and α=a/4 the Gaussian-integer arithmetic is exact:
+        # Cauchy on *actual raw fold rows*, not the projected support
+        # after discarding the vertical or the weights.
+        unit = ((1,0), (0,1), (-1,0), (0,-1))
+        for j, b in product((2,3), range(4)):
+            rows = {}
+            for word in product(range(n), repeat=j):
+                h = sum(atoms[i][0] for i in word)
+                v = sum(atoms[i][1] for i in word)
+                r, s = unit[(b*v+sum(word)) % 4]
+                ar, ai = rows.get(h,(0,0))
+                rows[h] = ar+r, ai+s
+            joint_energy = sum(r*r+s*s for r,s in rows.values())
+            for a in range(4):
+                zr, zi = 0,0
+                for h,(r,s) in rows.items():
+                    yr, yi = unit[a*h % 4]
+                    zr += r*yr-s*yi
+                    zi += r*yi+s*yr
+                assert zr*zr+zi*zi <= len(rows)*joint_energy
+                controls += 1
+
+    # Check the manipulation of the abstract recurrence using exact
+    # rationals; these are illustrative scale values, not fitted constants.
+    for U in (32,128,512):
+        E = U**4
+        L = U*E
+        C = 5
+        theta = Fraction(C,C+1)
+        d = 3*L
+        J = 0
+        while theta**J*L > E:
+            step = (C*E+C*d)/(C+1)
+            assert step == theta*d + theta*E
+            d = step
+            J += 1
+        assert d <= (3+C)*E
+        assert isqrt(U**4) == U**2
+        controls += 1
+    print(f"quantitative joint start: {controls} exact moment, support, and Cauchy checks")
+
+
 if __name__ == "__main__":
     synthetic_controls()
     true_cube_controls()
     coarse_vertical_controls()
     modular_coarse_controls()
     shallow_chord_carry_controls()
+    quantitative_chord_start_controls()
