@@ -26,3 +26,5 @@ import GoldbachResearch.Lang.Partials
 import GoldbachResearch.Lang.Charts
 
 import GoldbachResearch.Lang.Vertical
+import GoldbachResearch.Lang.FermatMatrix
+import GoldbachResearch.Lang.AffinePartials

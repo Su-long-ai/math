@@ -21,8 +21,8 @@ theorem exists_nonsingular_extending_rows {K : Type*} [Field K] {m r : ℕ}
   have hst : Set.range v ⊆ Set.range v ∪ B := Set.subset_union_left
   have ht : ⊤ ≤ Submodule.span K (Set.range v ∪ B) := by rw [hspan]
   let b := Module.Basis.extendLe hs hst ht
-  letI : Finite (hs.extend hst) := Module.Finite.finite_basis b
-  letI : Fintype (hs.extend hst) := Fintype.ofFinite _
+  let : Finite (hs.extend hst) := Module.Finite.finite_basis b
+  let : Fintype (hs.extend hst) := Fintype.ofFinite _
   have hcard : Fintype.card (hs.extend hst) = m :=
     (Module.finrank_eq_card_basis b).symm.trans (by simp)
   let e := Fintype.equivFinOfCardEq hcard
