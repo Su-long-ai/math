@@ -198,3 +198,27 @@ missing \(p^3\) through those fake vertical directions. That
 alignment, or an occupation argument using only actual modular
 kernels, is the next test. The unrestricted cubic target remains
 open.
+
+
+A concrete example cautions against affine extension in the **given**
+coordinates. Fix bounded-order \(k\), choose a badly approximable real
+\(\alpha\), and let \(U\) be the \(a\in[1,N]\) for which
+\(\{\alpha a\}\) lies in a fixed interval of length \(1/(10k)\).
+This has positive asymptotic density by irrational equidistribution.
+Set \(s(a)=a+Q\lfloor\alpha a\rfloor\), with a power of two
+\(Q>4kN\). The lower digit readout \(s\bmod Q=a\) is a two-way
+Freiman \(k\)-isomorphism: comparing \(k\)-term words with equal
+\(a\)-sum makes the floor-sum difference an integer of absolute
+value less than 1; comparing equal \(s\)-sums makes the \(a\)-sum
+difference a multiple of \(Q\) of absolute value less than \(Q\).
+Yet no affine line in \((a,\lfloor\alpha a\rfloor)\) contains
+more than \(O_\alpha(\sqrt N)\) points. A line through two such
+points has slope \(b/c\) in least terms, spacing at least \(c\)
+between abscissae, and contained \(a\)'s lie in an interval of
+length \(O(1/|\alpha-b/c|)=O_\alpha(c^2)\), by bad approximation
+and the bounded floor error. Take the smaller of \(O(c+1)\)
+and \(O(N/c+1)\). This example already has a rank-two actual
+convex strip via its two integer coordinates. It shows why an
+extra actual winding coordinate can be necessary; it is not an
+obstruction to a rank-efficient convex model or to the conjectured
+cubic bound.
