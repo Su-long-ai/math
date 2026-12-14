@@ -8,12 +8,12 @@ Let \(\ell\) be an odd prime, \(\ell\to\infty\), take \(r=\lfloor \ell^2/(\log\e
 \[
         Z_i(z)=2\ell u_i(z)+v_i(z)\in[0,2\ell^2).
 \]
-Choose a power of two \(B\) between \(64r\ell^2\) and \(128r\ell^2\). The actual score is
+Choose a power of two \(B\) between \(64\ell^2\log\ell\) and \(128\ell^2\log\ell\). The actual score is
 \[
          Y(z)=b_0+\sum_{i=1}^r C_i Z_i(z),\qquad
          C_i=H B^{i-1}+a_i,\quad 0\le a_i<H,
 \]
-where \(H\) and the integer offset \(b_0\) are chosen below. Since \(C_{i+1}/C_i\ge B/2\), a nonzero relation with each coefficient of size \(O(k\ell^2)\), for any fixed \(k\), cannot vanish: its highest nonzero term dominates all lower ones. This also holds uniformly for \(k\le r\) with, for example, coefficient bound \(16k\ell^2\) by the stated choice of \(B\). This is a true integer statement, not something imposed only modulo a prime.
+where \(H\) and the integer offset \(b_0\) are chosen below. Since \(C_{i+1}/C_i\ge B/2\), a nonzero relation with each coefficient of size \(O(k\ell^2)\), for any fixed \(k\), cannot vanish: its highest nonzero term dominates all lower ones. This also holds uniformly for \(k\le\log\ell\) with, for example, coefficient bound \(16k\ell^2\). The range only needs to cover fixed (k); the growing-order entropy bound below does not use any injectivity of the readout. In particular \(B^r=N^{2+o(1)}\). This is a true integer statement, not something imposed only modulo a prime.
 
 In a two-sum or a two-difference equality the inner radix \(2\ell\) separately recovers the lower digit equality and the higher digit equality: the difference of two lower two-sums (or differences) has absolute value at most \(2\ell-2\). Reducing the two recovered lists of digits modulo \(\ell\) gives respectively equal field sums and squares, or equal field differences and square differences. The field sum and square sum determine the unordered pair, because the characteristic is odd. A nonzero field difference and the square difference determine the ordered pair. If the field difference is zero then the two labels are identical, so their whole integer score gap is zero as well. Thus each true integer two-sum has at most two ordered representations, and each nonzero integer difference has at most one.
 
