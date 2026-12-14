@@ -1,3 +1,17 @@
+## Scalar cut / an arbitrary projective relation after a mixed head (OPEN)
+
+[Collapsed dyad](notes/original-dyad-curve-resultant.md)
+(2026-12-14): at fixed nonzero true dyad score, an arbitrary
+bounded-degree curve on its two true polar readings contains
+\(\lesssim n\) records. This gives
+[an arbitrary relation between two adjacent real secant readings](checkpoints/original-true-adjacent-curve-menu.md)
+chosen separately after two complete chords for \(\lesssim n^5\).
+At a moving prime, with bidegree \((d,e)\), the extra bank term
+is \(\lesssim T_8/m^{1/((d+1)(e+1))}\) for \(m\) primes. No
+inverse forcing the relation is proved. Next: test curve choices
+after the four actual positive sources in the original matching,
+where the collapsed-dyad coordinates are different.
+
 ## Scalar cut / genuine chord rows and adjacent coincidences (OPEN)
 
 [Exact gap-polynomial fibres](notes/support-astra63-true-chord-polynomial-affine-fibres.md)

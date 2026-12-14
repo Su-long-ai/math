@@ -1,5 +1,21 @@
 # STATUS
 
+## Proved: head-dependent curves on the two true pencils (OPEN scalar cut)
+
+[Dyad lemma](notes/original-dyad-curve-resultant.md): on a nonzero
+fixed true two-chord score, every nonzero bounded-degree polynomial
+in the linear and leading cubic readings costs \(M^{o(1)} n\).
+The single-chord boundary is separated by a cube obstruction
+or radial divisors before the nonzero resultant is used. Hence
+[arbitrary curves chosen per mixed head](checkpoints/original-true-adjacent-curve-menu.md)
+in the adjacent projective pair cost \(M^{o(1)}n^5\), even when
+the two readings differ. At a moving prime we have a determinant
+average, not a second saving at one prescribed prime. The
+[finite ledger](experiments/original_dyad_curve_resultant.py)
+checks radial, zero-resultant and unequal-pencil records, including
+268432 eight-distinct words on the positive interval \(1,\ldots,19\).
+This is neither a coverage assertion nor the unrestricted bound.
+
 ## Proved: fourth-scale coincidence without fixing the common parameter (OPEN scalar cut)
 
 For [one adjacent exchange](checkpoints/original-adjacent-coincidence-fourth-scale.md)
