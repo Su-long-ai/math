@@ -1,5 +1,23 @@
 # STATUS
 
+## Proved: balanced true-octet return test (scalar cut OPEN)
+
+[Positive square comparison](notes/original-balanced-octet-return-operator.md):
+on an indicator extremal alphabet, a walk of \(O_p(s\log(2+s\log n))\)
+independent **matched** octets has return at most
+\(e^{O_p(s)}\) times that of independent \(s\)-word pairs in any
+fixed finitely generated abelian reading group. The same moment upper
+holds for bounded markings on entire octets fixed through the average.
+The weighted norm extremizer gives a distinct constant-one variant.
+[Consequences](checkpoints/original-balanced-winner-tests.md):
+at \(T=n^{6-\gamma+o(1)}\) real subpower-high responses have measure
+at most \(n^{-2-\gamma+o(1)}\); almost every native grid admits only
+subpower many such teeth on every coset, not necessarily zero.
+A two-digit calibration explains why cubic congruence to depth two
+and bounded binary multiplicities alone do not eliminate an isolated
+winner. [Exact regression](experiments/original_balanced_winner_walk.py)
+includes genuine cubic octets and an \(n=9,\ T=119369\) dilation.
+
 ## Proved: short growing order at a deep scalar modulus (OPEN scalar cut)
 
 [Mixed quadratic menus](checkpoints/original-slow-order-mixed-quadratic-menus.md)

@@ -1,3 +1,18 @@
+## Scalar cut / balanced octets compared to independent words (OPEN)
+
+[Return operator](notes/original-balanced-octet-return-operator.md) and
+[winner tests](checkpoints/original-balanced-winner-tests.md)
+(2026-12-14). On an indicator ratio maximizer, the normalized response
+\(W_c\) of the **actual** matched octets with any fixed bounded marking
+has an even \(O(\log\log n)\)-order moment \(\ll T/n^8\) at the
+true scalar displacement. On every coset of a finite grid replace
+the right side by its independent four-word modular collision, including
+the center. The same operator handles extra root readings and positive
+square tests. A prime-square model matches actual cube phases at all
+grid points but loses the true integer equality and has an isolated
+winner at sixth scale. Next test: keep that equality while retuning
+lower phases. No unrestricted fifth-power claim.
+
 ## Scalar cut / disjoint true rows at a power of log-log order (OPEN)
 
 [Slow mixed grids](checkpoints/original-slow-order-mixed-quadratic-menus.md)

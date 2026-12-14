@@ -1,0 +1,18 @@
+name: True balanced octet return comparisons
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'notes/original-balanced-octet-return-operator.md'
+      - 'checkpoints/original-balanced-winner-tests.md'
+      - 'experiments/original_balanced_winner_walk.py'
+      - '.github/workflows/original-balanced-winner-walk.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_balanced_winner_walk.py
