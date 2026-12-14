@@ -371,6 +371,60 @@ def quantitative_chord_start_controls():
     print(f"quantitative joint start: {controls} exact moment, support, and Cauchy checks")
 
 
+def fixed_joint_shift_controls():
+    """Exact six-word after same integer translation / rational x² tilt."""
+    roots = (-6, -1, 0, 4, 11)
+    N = len(roots)
+    a, b, c, d = 3,-5,7,18
+    k = 6
+
+    def f(x):
+        return a*x**3+b*x*x+c*x+d
+
+    tab = Counter({(0,0,0):1})
+    for _ in range(k):
+        new = Counter()
+        for (h,j,v), w in tab.items():
+            for x in roots:
+                new[h+x,j+x*x,v+f(x)] += w
+        tab = new
+    assert sum(tab.values()) == N**k
+    lower = {}
+    for (h,j,v),w in tab.items():
+        lower.setdefault(h,[]).append((j,v,w))
+    true_defects = Counter()
+    for row in lower.values():
+        for (j,v,w),(j1,v1,w1) in product(row, repeat=2):
+            true_defects[j-j1,v-v1] += w*w1
+    exact = true_defects[0,0]
+    assert max(true_defects.values()) == exact
+    applied = 0
+    for t in (-85,-4,-1,0,1,6,21,238):
+        pairs = Counter()
+        roots1 = [x+t for x in roots]
+        for word in combinations_with_replacement(roots1, k):
+            # Use the actual ordered multiplicity, not an equal-weight multiset.
+            from math import factorial, prod
+            mult = factorial(k)//prod(factorial(m) for m in Counter(word).values())
+            pairs[sum(word),sum(map(f,word))] += mult
+        no_tilt = sum(w for (j,v),w in true_defects.items() if v+3*a*t*j==0)
+        assert no_tilt == sum(v*v for v in pairs.values())
+        applied += no_tilt-exact
+    assert applied <= sum(true_defects.values())-exact
+    checks = 8
+    for u,v in ((1,2),(1,39),(-3,89),(39,1111),(-17,165),(999,1001)):
+        tilted = Counter()
+        for (h,j,w),c1 in tab.items():
+            tilted[h,u*j+v*w] += c1
+        actual = sum(z*z for z in tilted.values())
+        eligible = {(j,w) for j,w in true_defects if u*j+v*w==0}
+        assert sum(true_defects[s] for s in eligible) == actual
+        assert all(j%v == 0 for j,_ in eligible)
+        assert actual <= (1+2*k*max(x*x for x in roots)//v)*exact
+        checks += 1
+    print(f"fixed-six translation and reduced rational tilt: {checks} exact controls")
+
+
 if __name__ == "__main__":
     synthetic_controls()
     true_cube_controls()
@@ -378,3 +432,4 @@ if __name__ == "__main__":
     modular_coarse_controls()
     shallow_chord_carry_controls()
     quantitative_chord_start_controls()
+    fixed_joint_shift_controls()
