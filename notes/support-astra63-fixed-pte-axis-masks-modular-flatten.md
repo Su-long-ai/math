@@ -227,3 +227,137 @@ If the inverse image of a complex linear subspace \(W\) projects infinitely ofte
 As a function of \(x\), this is a degree-three polynomial with nonzero leading coefficient. At most three members of \(X\) have any one order. Taking one coordinate function of each distinct order gives at least \(n/3\) linearly independent functions on that curve: in any nonzero constant linear combination, the smallest-order term is unique and cannot cancel. Coordinate functions of a vector in \(W\) span a space of dimension at most \(\dim W\), a contradiction.
 
 This exact algebraic argument allows arbitrary complex \(W\) and doesn't require a ridge shape. It does **not** give a lower bound at polynomial numerical precision for the distance from the toric phase surface to \(W\), or exclude a union of many short approximate components projecting onto the whole unit \(w\)-circle. Existing §8 separation only gives arbitrary fixed \(n^{-A}\) precision under arbitrarily large fixed no-PTE orders, not exact inclusion. A quantitative tube theorem at this scale (or a low-complexity chart extracted from the resulting tube) would be a new sufficient step.
+
+
+## 10. Critical-height separated vertical defects by coarse cubic decoupling
+
+This section proves actual fixed-order separation in a long **integer**
+vertical fibre, not a result for the scalar eighth moment. Let
+\(X\subset[-M,M]\cap\mathbb Z\), \(n=|X|\), \(L=\log n\),
+\(E=L/\log L\), and let \(f\) be a fixed integral cubic. Write
+\(\Gamma(x)=(x,x^2,f(x))\) and
+\[
+   D_j=\{v\in\mathbb Z:(0,0,v)\in j\Gamma(X)-j\Gamma(X)\}.
+\]
+For \(1\le W\le n^{3-\eta}\), let \(B\) be an upper bound on the
+number of roots in any interval of length \(C_f W^{1/3}\), where the
+constant may be increased by an absolute factor. Assume that \(M\) has
+polynomial height and
+\[
+                         BM\le n^2 \exp(C E).                     \tag{21}
+\]
+In particular, critical height \(M\le n^2\exp(O(E))\) with root
+spacing \(n^{1-o(1)}\) satisfies this for \(W\le n^{3-\eta}\).
+For every fixed \(A,\eta>0\), under (21) there is a fixed
+\(K=K(A,\eta,C,f)\) such that \(D_K\) cannot be covered by
+\(\exp(AE)\) intervals of length \(W\). In particular there are
+at least \(\exp(AE)\) pairwise \(W\)-separated true cubic defects
+after increasing \(A\) by a fixed amount. The quantifier on \(K\)
+is important; this does not say that a fixed \(K\) supplies
+\(n^c\) different defects.
+
+**Coarse decoupling.** Put \(g(x)=\lfloor f(x)/W\rfloor\), taking \(W\)
+integral harmlessly, and \(G(x)=(x,x^2,g(x))\).
+Coincidence of six \(G\)-scores on each side forces the two
+lower exact equalities and \(|\Delta f|\le6W\).
+On these two lower equalities \(\Delta f=a_f\Delta x^3\).
+The approximate sixth collision count for these three
+constraints is
+\[
+    \ll_f n^6 B^3 \exp(O_f(\log M/\log\log(3M))).                  \tag{22}
+\]
+Here are the real thickening details. Use the real curve
+\((u,u^2,u^3)\), translating and rescaling the integer interval,
+on scale \(u=x/(O(M))\). In its Fourier sum multiply by a common
+product of three smooth one-dimensional spatial bumps;
+choose their Fourier transforms nonnegative, smooth and compactly
+supported about zero. The twelfth power of each bump then has
+nonnegative Fourier transform, and it is bounded below in a fixed
+neighborhood of zero after normalization. Take the first two Fourier
+widths much smaller than \(M^{-3}\); take the third of order
+\(W/M^3\), with a constant large enough to count \(|\Delta f|\le6W\).
+The normalized weighted twelfth integral therefore dominates the
+approximate collision count. Each original atom thickened in this
+way belongs to its usual anisotropic cubic cap of parameter
+length \(\delta\asymp_f W^{1/3}/M\): the directed third derivative is
+exactly vertical, and the first two tiny widths do not interfere.
+If \(\delta\) is bounded below one uses the trivial single-cap
+version. Schippa's [Theorem 1.7](https://arxiv.org/html/2302.10884#S1.SS2)
+costs \(\exp(O(\log(3M)/\log\log(3M)))\) in the resulting twelfth
+moment. The formulation with cap-supported summands, or a fixed
+overlap of translated grids, gives the usual \(\ell^2\) sum of
+the individual cap \(L^{12}\) norms.
+
+A cap with \(m_I\) roots has normalized twelfth integral at most
+the sixfold collision count keeping just the exact two lower
+equalities: the first two bump transforms vanish at all nonzero
+integer-frequency differences, and the vertical transform is bounded.
+For triples with given sum and square sum, subtract the mean to obtain
+a fixed Eisenstein binary norm; there are \(M^{o(1)}\)
+representations, quantitatively \(\exp(O(\log(3M)/\log\log(3M)))\)
+by the divisor bound (the zero norm gives at most one triple).
+Consequently the cap's sixfold quadratic collision count is at most
+\(m_I^6\) times its threefold count, hence at most \(m_I^9\)
+times this explicit factor. Its squared \(L^{12}\) norm is
+thus \(\ll m_I^{3/2}\exp(O(E))\) times the common bump normalization.
+Sum using \(\sum_I m_I^{3/2}\le B^{1/2}n\) to give (22). For
+\(B=O(1)\) one can instead use the cap triangle inequality.
+Cauchy now implies \(|6G(X)|\ge n^6 B^{-3}\exp(-O_f(E))\).
+
+**An interval cover is a palette even when its centres are far
+apart.** Suppose \(D_K\) has a cover by \(\exp(AE)\) intervals of
+length \(W\). For each \(j\le K\) and each fixed real integer
+pair \(u,v\), pick one actual \(j\)-word in the fibre at \(u,v\)
+if there is one. The score differences from that representative
+are in \(D_K\), by padding with identical roots. Dividing
+by \(W\) and rounding individual terms changes a \(j\)-word
+by at most \(j\). Thus every lower fibre of \(jG(X)\) has
+size at most \(O_j(\exp(AE))\), independently of the locations
+of the cover intervals. There are \(O_j(M^3)\) lower pairs.
+Combined with (21) and (22), the total cardinality ratio
+\[
+            \frac{|K G(X)|}{|6G(X)|}\le \exp(O_{A,C,f}(E))
+\]
+when \(K\) is fixed. Choose \(K=6\cdot2^R\). Pigeonholing on
+dyadic folds supplies \(S=jG(X)\), \(6\le j<K\), with
+doubling \(\exp(O_{A,C,f}(E/R))\).
+
+Raghavan's [Theorem 1.4](https://arxiv.org/html/2512.11217) covers
+\(S\) by \(n^{O_{A,C,f}(1/R)}\) translates of one convex progression
+\(P=\lambda(\Lambda\cap C_0)\) in the torsion-free group \(\mathbb Z^3\).
+It has rank \(O_{A,C,f}((\log n)/R)\) and size at most
+\(n^{O_{A,C,f}(1/R)}|S|\). In one translate put a transversal \(S_0\)
+with at most one point per first-two reading. It has
+\(|S_0|\ge |S|n^{-O_{A,C,f}(1/R)}\): take a largest intersecting
+copy and apply the fibre cap just proved. Distinct vertical
+third readings in any constant dilation of \(C_0\), added
+to this transversal, give disjoint points in a larger constant
+dilation of \(P\). Such a dilation has at most \(O(1)^r|P|\)
+physical points, with no properness requirement: partition
+the lattice addresses modulo a fixed integer larger than twice
+the dilation, and divide each resulting difference by that
+integer inside the original body. The coarse exact vertical
+reading size is therefore \(n^{O_{A,C,f}(1/R)}\).
+
+Another translate of the same \(P\) contains at least
+\(n^{1-O_{A,C,f}(1/R)}\) actual \(G(x)\)'s, since translating
+\(G(X)\) by one fixed \((j-1)\)-word puts it in \(S\).
+To recover the true cubic readings, add one more integer
+address coordinate \(e_x=f(x)-Wg(x)\in[0,W)\), and read the
+last coordinate as \(W\lambda_3+e\). The lower maps do not
+involve \(e\); the exact vertical size of this enlarged convex
+host is at most \(O(W)n^{O_{A,C,f}(1/R)}\).
+Apply [exact vertical occupancy](../checkpoints/original-vertical-convex-occupancy-projected-cubic-spectrum.md)
+with its \(M^\epsilon D^{1/3}\) bound, taking \(\epsilon\) small
+in terms of \(\eta\) and \(R\) a sufficiently large constant
+in terms of the fixed parameters. The chart cannot contain
+\(n^{1-O(1/R)}\) roots since \(W\le n^{3-\eta}\). This proves
+the claimed separated-defect statement.
+
+**Limits.** The exact integer first and second readings in this
+argument are never rounded. Rounding them would enlarge the
+actual PTE fibres by different carries and (22) would no longer
+yield a genuine vertical statement. If (21) fails for \(W\) and
+the original spacing, the approximate VMVT loss \(B^3\) cannot
+simply be erased: for an interval of roots the transverse
+resolution \(W\) does remove genuine configuration volume.
