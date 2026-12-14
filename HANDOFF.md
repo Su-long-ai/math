@@ -1,3 +1,32 @@
+## Scalar cut / single generic fibre (2026-12-14)
+
+[Proof](notes/original-cubic-lang-global-argument.md)
+· [geometric piece](notes/original-lang-generic-sequence.md)
+· [checks and boundary](checkpoints/original-lang-generic-sequence.md).
+
+**Prior upstream coverage.** On 2026-12-13, before the argument recorded
+here, @canmeng-fu supplied
+[PolynomialTripleCollisions](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/15638e9f764de930ec15a9dc857ec208f84beb09)
+and [PolynomialEighthMomentSupport](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/f76345278f2028c348f3374ab0b32317ebcc6a33/lean/Conjectures/Goldbach/PolynomialEighthMomentSupport.lean#L56-L64).
+The latter already includes the arbitrary sparse cubic estimate:
+the exponent is five in degree three. This is a different public
+theorem identifier, not evidence of the administrative status of the
+specific cut. Our general-type route is an alternative proof, not a
+claim of priority.
+
+Lean now constructs a positive-dimensional geometrically integral
+piece of **one** generic fibre from failure of the rational open.
+The common translates and level, independent base coordinates, both
+affine gradient checks, arbitrary scalar extensions and density on
+every finite power are proved, not assumed. Excluding that piece
+by the [paper argument](notes/original-lang-family-generic.md) suffices
+for the literal unrestricted eighth moment; no uniform counting
+hypothesis remains at this interface. The projective and birational
+geometry and the application of the fibre-power theorem remain on
+paper. See [source audit](notes/original-lang-interface-audit.md)
+for the recent weak Lang input. No upstream submission or end-to-end
+Lean acceptance is implied.
+
 ## Scalar cut / rebuilt weak Lang and direct octet proof (2026-12-14)
 
 [Proof map](notes/original-lang-lean-specialization.md)

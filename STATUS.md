@@ -1,5 +1,30 @@
 # STATUS
 
+## Sparse cubic cut: one generic fibre, 2026-12-14
+
+[Main argument](notes/original-cubic-lang-global-argument.md)
+· [single piece](notes/original-lang-generic-sequence.md)
+· [Lean boundary](checkpoints/original-lang-generic-sequence.md).
+
+**Prior upstream coverage.** On 2026-12-13, before the argument recorded
+here, @canmeng-fu supplied
+[PolynomialTripleCollisions](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/15638e9f764de930ec15a9dc857ec208f84beb09)
+and [PolynomialEighthMomentSupport](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/f76345278f2028c348f3374ab0b32317ebcc6a33/lean/Conjectures/Goldbach/PolynomialEighthMomentSupport.lean#L56-L64).
+The latter already includes the arbitrary sparse cubic estimate:
+the exponent is five in degree three. This is a different public
+theorem identifier, not evidence of the administrative status of the
+specific cut. Our general-type route is an alternative proof, not a
+claim of priority.
+
+The full $T_8\ll_{f,\epsilon} M^\epsilon |A|^5$ is proved on paper
+with the cited results. The formal reduction now takes as input only
+the exclusion of a single geometric configuration for the explicit
+columns $(1,h,h^2)$ at each degree. Failure of a uniform open, without
+any height cutoff, constructs such a configuration in Lean. The
+nonexistence proof still uses paper algebraic geometry, separate from
+the already rebuilt source of weak rational non-density. This is not a
+complete machine proof, an upstream acceptance, or ordinary Goldbach.
+
 ## Sparse cubic cut: source-backed input, two checked endpoints, 2026-12-14
 
 [Direct count](notes/original-lang-lean-specialization.md)
