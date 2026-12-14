@@ -53,6 +53,20 @@ $$
 This does not divide by $n$, and $2\le N\le2M$ even for
 $1\le M<2$. This proves the claim including the empty set.
 
+## A genuine fifth-scale check
+
+Take $f(x)=x^3$, $M=n^2$ and $A=\{n,2n,\ldots,n^2\}$, $n\ge1$.
+Dividing each four-term score by $n^3$ leaves at most $4n^3$
+possible values. Their representation counts sum to $n^4$, so
+Cauchy–Schwarz and integer orthogonality give
+$T_8\ge (n^4)^2/(4n^3)=n^5/4$. No fixed power below five can
+replace five for **all** $\epsilon>0$, even at this sparse height.
+This is a check on the full moment, not a lower bound on the
+filtered cut. The earlier [exact regression](../experiments/original_cubic_lang_global_argument.py)
+[ran on Actions](https://github.com/Su-long-ai/math/actions/runs/49394769179/job/152028241269)
+at $n=7,13,23,41$, with $T_8=159105513$ at $41$. The finite checks
+are not the proof of either asymptotic bound.
+
 ## What the cited theorem does
 
 The difficult input above is a theorem, not a heuristic that
