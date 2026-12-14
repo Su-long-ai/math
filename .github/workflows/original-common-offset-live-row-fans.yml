@@ -1,0 +1,18 @@
+name: Exact offset and two nested sets of row readings
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'notes/original-common-offset-live-row-fans.md'
+      - 'checkpoints/original-common-offset-live-row-fans.md'
+      - 'experiments/original_common_offset_live_row_fans.py'
+      - '.github/workflows/original-common-offset-live-row-fans.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_common_offset_live_row_fans.py
