@@ -52,16 +52,16 @@ def gap_classes(roots, anchors):
     return out
 
 
-def quadratic_certificate(us, columns, kappa, seen):
+def quadratic_certificate(us, columns, kappa, seen, defect=0):
     """Count using the sign-dependent binary elimination from the proof."""
     active = [i for i, u in enumerate(us) if u]
     k = len(active)
-    rhs = -sum(u**3 + 4 * kappa * u for u in us)
+    rhs = 4 * defect - sum(u**3 + 4 * kappa * u for u in us)
     a = [3 * u for u in us]
     size = list(map(len, columns))
     z_factor = prod(size[i] for i in range(4) if not a[i])
     if not k:
-        return z_factor
+        return z_factor if not rhs else 0
     if k == 1:
         i = active[0]
         choices = [z for z in columns[i] if a[i] * z * z == rhs]
@@ -163,6 +163,48 @@ def report_case(roots, kappa, anchors, seen, readers):
     return sum(inventory.values())
 
 
+def variable_defect_control(seen):
+    # The defect is not constant and not separable across the gaps.
+    # It is independent of the unobserved midpoints.
+    roots = tuple(range(-2, 3))
+    kappa = -1
+    columns = gap_classes(roots, {})
+
+    def defect(us):
+        return sum(g(u, kappa) for u in us) + us[0] * us[1] * us[2]
+
+    words = [(x, sum(g(a, kappa) for a in x)) for x in product(roots, repeat=4)]
+    inventory = Counter()
+    for x, sx in words:
+        for y, sy in words:
+            us = tuple(a - b for a, b in zip(x, y))
+            if sx - sy == defect(us):
+                inventory[us] += 1
+    rec = Counter()
+    for us in product(*(d.keys() for d in columns)):
+        count = quadratic_certificate(
+            us, [d[u] for d, u in zip(columns, us)], kappa, seen, defect=defect(us)
+        )
+        if count:
+            rec[us] = count
+    assert inventory == rec
+    assert len({defect(us) for us in inventory}) > 4
+    late_menu = {(u, c) for u in inventory for c in (defect(u), defect(u) + 1)}
+    menu_words = 0
+    for x, sx in words:
+        for y, sy in words:
+            us = tuple(a - b for a, b in zip(x, y))
+            menu_words += (us, sx - sy) in late_menu
+    reconstructed_menu = sum(
+        quadratic_certificate(us, [d[u] for d, u in zip(columns, us)],
+                              kappa, seen, defect=c)
+        for us, c in late_menu
+    )
+    assert menu_words == reconstructed_menu and menu_words >= sum(inventory.values())
+    print(f"exact gap-dependent defect: {sum(inventory.values())} words "
+          f"with {len({defect(us) for us in inventory})} distinct true defects")
+
+
 def main():
     seen = set()
     total = 0
@@ -181,6 +223,7 @@ def main():
         adaptable = tuple((coeffs, a * salt) for coeffs, a in READERS)
         total += report_case(roots, kappa, anchors, seen, adaptable)
         q += 1
+    variable_defect_control(seen)
     assert {"balanced definite allocation", "split zero residual with 2 active",
             "split zero residual with 3 active", "split zero residual with 4 active"} <= seen
     print(f"PASS: {q} exact inventories, {total} true octets, {len(seen)} sign/zero cases")

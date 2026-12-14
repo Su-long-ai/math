@@ -11,6 +11,12 @@ nonzero rational coefficients \(a_i\), and any rational level \(c\),
  \sum_i[f(x_i)-f(y_i)]=0,\quad \sum_i a_iR_i(x_i-y_i)=c\right\}
  \ll_{f,D,C,\epsilon} (2M)^\epsilon n^4.                 \tag{1}
 \]
+More generally the zero score defect in (1) may be replaced by
+\(\Delta(u_1,u_2,u_3,u_4)\), an arbitrary integer rule evaluated on
+the four **true gaps before their midpoints are seen**. The same
+bound holds for every such rule, with no regularity requirement.
+A menu of at most \(J\) true defects for each gap vector costs a
+factor \(J\), by ordering each menu and applying the rule bound.
 No height bound on the rational \(a_i,c\) is needed. Either endpoint
 may be pinned in each of \(s\) different prescribed chords. The
 bound on each fixed anchor tuple is \(L n^{4-s/2}\), with
@@ -45,7 +51,12 @@ true with either endpoint pinned. The original equality is
 \[
  3\sum_i u_i z_i^2=-\sum_i (u_i^3+4\kappa u_i).          \tag{2}
 \]
-Zero gaps contribute no terms to (2) and are treated separately.
+For a chosen defect rule, the right side just acquires
+\(4\Delta(u_1,\dots,u_4)\) in depressed coordinates. Its size is
+automatically \(M^{O_f(1)}\) whenever there is a credited word. The
+proof below depends only on the right side being fixed once the
+true gaps are fixed. Zero gaps contribute no terms to (2) and are
+treated separately.
 For any set \(I\) of two, three, or four nonzero gaps, we claim that
 the number of choices of their \(z_i\)'s satisfying (2) is
 \[
@@ -144,8 +155,9 @@ pins are active, the total exponent is
 \(4-s+t/2\le4-s/2\). Summing the finitely many patterns proves (1)
 and the anchor assertion.
 
-For comparison, one can permit **zero** coefficients \(a_i\) in the
-unanchored claim at the weaker absolute scale \(Ln^5\), if at least
+For comparison, in the original zero-score case one can permit
+**zero** coefficients \(a_i\) in the unanchored claim at the weaker
+absolute scale \(Ln^5\), if at least
 one coefficient is nonzero. With one nonzero coefficient the raw
 gap has \(O_D(1)\) options and there are at most \(n\) choices for
 that chord, while the complementary six-score coefficient is at
@@ -191,6 +203,7 @@ second saving at the **same** prime that already marked a stock.
 
 [Finite regression](../experiments/astra63_true_chord_polynomial_fibres.py)
 checks the exact quadratic identity, the sign cases and zero
-residuals, source anchoring, disparate slot polynomials, and the
+residuals, gap-dependent exact defects, source anchoring, disparate
+slot polynomials, and the
 difference between the real and the modular readout in small actual
 cubic alphabets. It is not the asymptotic proof.
