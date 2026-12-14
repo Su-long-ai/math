@@ -1,3 +1,18 @@
+## Scalar cut / full-scale proper stock with eight distinct raw primes (OPEN)
+
+[Eight independent cuts and four CRT lifts](checkpoints/original-eight-distinct-crt-cuts.md).
+Every fixed excess now supplies T/L DISTINCT true eight-root records
+(two squares with one prime per edge, eight different primes).
+Each vertex is a singleton in the entire original raw alphabet modulo
+its two incident primes. All four targets follow from the positives
+and the eight names. Take P,Q power-below sqrt(T)/n² with PQ
+power-above n. The same signed displacement survives; an extra
+lag prime ell costs ell if ell Q² is power-below T/n^4.
+The full scale is after summing over the names, not for one tuple.
+Missing: restrict admissible name tuples before seeing the targets,
+or upper-bound the linked exact integer equalities across names.
+Main proof OPEN.
+
 ## Scalar cut / two true head cuts; near-six gives n^(4−o) in one source chart (OPEN)
 
 [Independently marked heads](checkpoints/original-independent-head-cuts.md)

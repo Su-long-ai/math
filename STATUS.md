@@ -1,5 +1,20 @@
 # STATUS
 
+## Proved full-scale two-square CRT supplier with eight pairwise distinct labels (OPEN)
+
+[Eight-prime proof](checkpoints/original-eight-distinct-crt-cuts.md):
+the horizontal prime average goes inside a square on two vertical
+raw residues. Simultaneous singleton deletion uses the same alphabet
+at both ends of that chord. Clip only after averaging. A fresh
+four-slot recut pays equal-prime pairs even between different books;
+restore any old lag mark on the original nonzero v. At zero shift
+the normalized lower counts at least T/L different root octets with
+no extra lag prime. At arbitrary winning d a deduplicated weight
+level suffices. Exact tests include a genuine eight-root integer
+witness with eight different edge primes and 35-digit nonzero lag.
+A single name tuple has only T/(LP^4Q^4) guaranteed stock, not T/L;
+there is no early small-menu theorem here.
+
 ## Proved independent head-prime decoder at every fixed excess (OPEN)
 
 [Raw two-head charts](checkpoints/original-independent-head-cuts.md):
