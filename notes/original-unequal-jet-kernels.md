@@ -162,7 +162,9 @@ at most \(j w_+\), **even chosen after all primes**.
 Indeed at each step use \(k=u/\theta\) before saturation.
 The \(p^k\) kernel is subpower by (5) with zero prior errors,
 and the class argument gives exactly \(j u'\) for \(u'\ge0\).
-If the step crosses zero just use that same kernel as an upper.
+If \(0<u<h\theta\), the \(p^h\) kernel is contained in the
+\(p^{u/\theta}\) kernel; if \(u=0\) the parent is already
+subpower. Neither case requires the class argument at \(k<h\).
 This starts with exact initial caps. At \(4/5\) any even
 number of equal steps has this property.
 
