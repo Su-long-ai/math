@@ -36,6 +36,13 @@ physical chords** for any fixed \(\eta'>0\) before forming \(G\).
 The proof does not permit arbitrary thinning to a subpower fraction
 of the chords; thinning the original set of roots is different.
 
+One can also take a partition of \(X\) into at most
+\(n^{o(1)}M/H\) classes with all within-class differences in
+\(d[-H,H]\) (integer multiples of \(d\)), and **only** admit
+chords within classes. Both parts of (1), including the deletion
+option, still hold. This covers simultaneous short intervals and
+residues with further subpower refinements.
+
 In particular for \(M=n^{2+o(1)}\), \(d=1,\ H=2M\), if
 \(V=\{(x,f(x)):x\in X\}\), then
 \[
@@ -110,6 +117,13 @@ As \(D\le H/R\), some surviving \(D\) has
 \]
 selecting one actual chord per participating \(k\in{\cal K}\)
 for this one \(D\). In particular \(k\mid g_k\).
+In the partition variant, instead split each given class by the
+residue of \((x-x_0)/d\bmod k\) for a representative \(x_0\)
+of that class. There are at most \(LMk/H\) cells, so the lower
+bounds on the number of pairs lose at most \(L\). In particular
+the diagonal remains negligible, and (4) still holds with
+changing \(L\).
+
 No assumption about the distribution of *large* divisors of
 individual raw gaps was used: the small factors \(k\) were
 forced first, and the complementary \(D\)'s came out of the count.
@@ -277,7 +291,71 @@ Choose \(s\) large in terms of the height and dimension bounds as
 well. This proves (9) by orthogonality. The affine, not quadratic,
 restriction on the lower maps is essential to this application.
 
-## 6. Calibration and next test
+## 6. A varying number of freely retuned classes
+
+Still at critical height, take the partition version above and
+\(H\ge n^{1+\eta}\) with fixed \(\eta>0\); the partition is fixed
+before seeing the angle. Write \(X_i\) for its nonempty classes.
+For fixed \(|w_x|\le1\) we have
+\[
+ \boxed{\quad
+ \left|\left\{\gamma:\ \sup_{\alpha\in\mathbb T}
+       \sum_i\left|\sum_{x\in X_i}w_x e(\alpha x+\gamma f(x))\right|
+                    \ge n^{1-o(1)}\right\}\right|
+                      \le H^{-1} n^{o(1)} .\quad}                   \tag{10}
+\]
+All the class phases and the **common** linear phase can be
+chosen after seeing \(\gamma\). For example one can retune
+arbitrary phases on all residues modulo \(d\le n^{1-\eta}\)
+at cost \(d\,n^{-2+o(1)}\) by taking \(H=2M/d\), reducing the
+fixed margin slightly if needed. Using a separate formal basis
+vector for each class in (7) would not prove this: the collision
+exponents of that lower reading need not have bounded supremum.
+
+Instead draw \(x\) uniformly and then draw \(y\) uniformly in
+its class, including the diagonal. Let \(\mu\) be the probability
+law of \((x-y,f(x)-f(y))\). For every \(\epsilon>0\) and all
+sufficiently large fixed \(s\),
+\[
+                  \|\mu^{*s}\|_2^2\le H^{-2}n^\epsilon .            \tag{11}
+\]
+Otherwise pass to a subsequence with \(H=n^{\lambda+o(1)}\)
+and fixed-order collision exponents of supremum at most
+\(2\lambda-\epsilon\). As in (8), flattening supplies a host
+of size at most \(H^2 n^{-\epsilon+o(1)}\), doubling \(n^{o(1)}\),
+with some translate carrying \(\ge n^{-o(1)}\) of \(\mu\).
+The same level argument works for probabilities, not just uniform
+index weights: after extracting a heavy dyadic level and applying
+Balog–Szemerédi–Gowers, condition on all but one independent draw
+by averaging. Only polynomial joint height is needed here.
+
+For each class fix a base \(y_i\) maximizing the number of
+its \(x\)'s landing in this translate. Altogether at least
+\(n^{1-o(1)}\) roots survive, by the exact weight \(1/(n|X_i|)\)
+of a pair in class \(i\). Every genuine within-class chord on
+these survivors is in the difference of the host with itself.
+The partition variant of (1) on the survivors, still at critical
+height and with a fixed positive margin in \(H\), now forces a
+fixed fold of the host to have size at least \(H^2 n^{-o(1)}\).
+This contradicts Plünnecke–Ruzsa and proves (11).
+
+Finally, on the set in (10), weighted Cauchy gives for some
+\(\alpha\)
+\[
+ J(\alpha,\gamma)=\frac1n\sum_i\frac1{|X_i|}
+     \left|\sum_{x\in X_i}w_x e(\alpha x+\gamma f(x))\right|^2
+                       \ge n^{-o(1)} .
+\]
+As a polynomial in the linear phase, \(J^s\) uses only
+\(2\lfloor sH\rfloor+1\) possible frequencies, all multiples
+of \(d\). By Cauchy and Parseval,
+\(\int |J|^{2s}\,d\alpha\ge n^{-o(1)}/H\) on that set.
+The double integral is bounded by (11), since each weighted
+coefficient is dominated by the corresponding true probability
+before convolution. Letting \(\epsilon\) be arbitrarily small
+proves (10).
+
+## 7. Calibration and next test
 
 For \(f=x^3,\ X=t[1,n]\) with \(1\le t\le n\), the scalar eighth
 moment is at least \(n^5/4\) by Cauchy on four-term sums. Scaling

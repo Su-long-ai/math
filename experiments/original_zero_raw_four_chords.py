@@ -4,7 +4,7 @@ No finite cardinality threshold here is used as an asymptotic result.
 """
 from collections import Counter, defaultdict
 from itertools import product, combinations_with_replacement
-from math import isqrt
+from math import isqrt, lcm
 
 
 def primes(P):
@@ -111,6 +111,42 @@ def moments(A):
     return T,J
 
 
+def classes(A,d,H):
+    # Exact class-averaged chord probability (denominator n*l),
+    # dominated weighted convolutions and the one-base-per-class step.
+    cells = defaultdict(list)
+    for x in A:
+        cells[x%(d),x//(d*H)].append(x)
+    l = lcm(*(len(T) for T in cells.values()))
+    W = Counter()
+    pm = Counter()
+    for T in cells.values():
+        for x,y in product(T,repeat=2):
+            g = (x-y,x**3-y**3)
+            assert g[0]%d==0 and abs(g[0])<=d*H
+            W[g] += l//len(T)
+            pm[g] += (-1)**((x*x+y*y)%2)*(l//len(T))
+    assert sum(W.values())==len(A)*l
+    true = Counter()
+    weighted = Counter()
+    for i,j in product(W,repeat=2):
+        h,v = i[0]+j[0],i[1]+j[1]
+        true[h,v] += W[i]*W[j]
+        weighted[h,v] += pm[i]*pm[j]
+    assert all(abs(weighted[g])<=true[g] for g in true)
+    assert len({h for h,v in true})<=4*H+1
+    for mod in (2,3,5,7):
+        host = {(h,v) for h,v in W if (h-v)%mod==0}
+        DD = {(h-j,v-u) for h,v in host for j,u in host}
+        count = 0
+        for T in cells.values():
+            S = max(([x for x in T if (x-y,x**3-y**3) in host] for y in T),key=len)
+            count += len(S)
+            assert all((x-y,x**3-y**3) in DD for x,y in product(S,repeat=2))
+        assert count*l>=sum(W[g] for g in host)
+    print('CLASS',len(cells),len(A),len(W),len(true))
+
+
 n = 13
 I = tuple(range(1,n+1))
 X = tuple(n*x for x in I)
@@ -121,6 +157,8 @@ Z,_,_ = proof_tables(I,(1,0,0),1,n,2)
 Q,_,r = proof_tables(X,(1,0,0),n,n,2)
 assert Q=={n**3*z for z in Z}
 Y = (-39,-21,-18,-11,-6,-4,-2,-1,0,1,2,4,6,11,18,21,39)
+classes(I,3,8)
+classes(Y,2,9)
 for abc in [(1,0,-1),(-5,7,2),(3,-9,-271)]:
     proof_tables(Y,abc,2,22,2,{(6,-2),(2,0)})
 # Select actual chords among five candidates. D=1 is clear because
