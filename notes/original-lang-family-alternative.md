@@ -75,8 +75,10 @@ factorization $W\dashrightarrow S'$ is a morphism on a dense open $W^0$.
 Its graph is locally closed in $Y\times_T S'$ (use the separatedness of
 $S'\to S$). Each rational point of $W^0$ above $s$ lifts to a rational
 $s'$ above $s$ and there are uniformly boundedly many such lifts of $s$.
-The resulting generic fibre is geometrically integral by regularity of
-the new function-field extension. This is a preparatory change, not an
+Multiply the new constant by the degree of the cover. The new base is
+geometrically integral since $\mathbb Q$ is algebraically closed in
+$\mathbb Q(W)$ and hence in the intermediate field. The resulting generic
+fibre is geometrically integral by regularity of the new extension. This is a preparatory change, not an
 induction at the same dimension. Relabel this graph and its base $W,S$.
 
 Let $V$ be its relative projective closure in $Y\times_T S$. After shrinking,
@@ -117,7 +119,8 @@ integrality, smoothness and bigness hold over $K$ by base change and
 descent (for bigness use dimensions of sections). By input 2, the image
 of rational points where the map is defined is not dense, even allowing
 $K$-points. The indeterminacy locus and the inverse image of the proper
-closed exceptional set leave a nonempty open. In particular rational
+closed set containing all $K$-points (the exceptional set plus the finite
+remainder) leave a nonempty open. In particular rational
 points of the fibre power are not dense over $\mathbb Q$: density of
 $\mathbb Q$-points persists under field extension, by expanding any
 vanishing polynomial in a basis over $\mathbb Q$ of the span of its
@@ -134,12 +137,15 @@ on their unique components dominating $S$, shrinking away other components.
 Lemma 2.2, the proper closure of rational tuples in $V^{\,l}_S$ gives
 over the generic point of $S$ a multihomogeneous form in $l$ blocks
 of $D+1$ coordinates, vanishing on this closure but not identically
-on the fibre power. Clear denominators and shrink $S$ for specialization:
+on the fibre power. For instance, use the Segre embedding and pull back a
+homogeneous equation. Clear denominators, remove the images of vertical
+components after taking closures and shrink $S$ for specialization:
 vanishing holds on the closure and nonvanishing somewhere on each
 fibre power holds by constructibility. For every remaining rational $s$,
 the specialized form kills $W_s(\mathbb Q)^l$. If no nonzero class of
 any block degree modulo the ideal of $V_s$ vanished on $W_s(\mathbb Q)$,
-the evaluations on those points would span each block dual and their
+the evaluations at rational homogeneous representatives of those points
+would span each block dual and their
 products would span the tensor dual. That would kill the specialized
 form modulo the product ideal, a contradiction. Thus there is a form
 $G_s$ over $\mathbb Q$ of bounded degree vanishing on $W_s(\mathbb Q)$
