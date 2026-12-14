@@ -20,6 +20,7 @@ def readingPoly (K : Type*) [Field K] (d D : ℕ) (i : Fin 3) : MvPolynomial (Fi
 def leadingPoly (K : Type*) [Field K] (d D : ℕ) : MvPolynomial (Fin D) K :=
   ∑ i : Fin 3, (readingPoly K d D i)^3
 
+omit [CharZero K] in
 theorem eval_readingPoly (d : ℕ) (u : Fin D → K) (i : Fin 3) :
     eval u (readingPoly K d D i) =
       ∑ j : Fin D, (u j)^d * fermatColumn K (j.val+1) i := by
@@ -48,7 +49,7 @@ theorem eval_partial_leading (d : ℕ) (u : Fin D → K) (j : Fin D) :
   apply Finset.sum_congr rfl
   intro i _
   norm_num
-  <;> ring
+  ring
 
 /-- In the hyperplane at infinity the gradient of the leading form is zero
 if and only if all three readings vanish. -/

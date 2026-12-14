@@ -60,7 +60,7 @@ theorem RationalGraphOpen.uniform {f : Polynomial ℤ} (h : RationalGraphOpen f)
   constructor
   · exact (cast_level f d _ C v w).trans (congrArg (fun x : ℤ => (x : ℚ)) he)
   · have ht : Sum.elim (fun i => (v i : ℚ)) (toQ w) =
-        (fun i => (Sum.elim v w i : ℚ)) := by
+        (fun i => ((Sum.elim v w i : ℤ) : ℚ)) := by
       funext i
       cases i <;> rfl
     rw [ht]

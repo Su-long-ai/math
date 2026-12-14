@@ -23,7 +23,7 @@ theorem exists_int_poly_nonzero_eval {σ : Type*}
     intro hz
     apply hb0
     apply IsFractionRing.injective ℤ ℚ
-    simpa [a] using hz
+    simp [a] at hz
   have hC : MvPolynomial.C a * p ∈
       Set.range (MvPolynomial.map (σ := σ) (algebraMap ℤ ℚ)) := by
     apply MvPolynomial.mem_range_map_iff_coeffs_subset.mpr
