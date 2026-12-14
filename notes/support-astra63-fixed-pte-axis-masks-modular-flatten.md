@@ -467,3 +467,116 @@ to the order \(n^2\) by just widening the square bucket
 would give caps of raw length \(n^{4/3}\), not \(n\).
 Nor do the equal coarse square reads give true equality
 of raw squares. These are separate gaps.
+
+
+## 12. A necessary projected condition for the many-residue chord bridge
+
+Here \(p\asymp n^{2/3}\), \(m\asymp \sqrt p\), and the true roots
+in each retained class are \(x=r+pt\), with \(T_r\) of size
+\(m p^{o(1)}\) and distinct residues \(t\bmod p\). We use
+only the genuine non-diagonal ordered chords in these classes,
+so the number of letters is \(H=p^{2+o(1)}\). The spacing and
+dominance assumptions that select such classes are separate.
+Keeping \(x=y\) would immediately give
+\(a_6\ge (p/n)^{12}=n^{-4}\) from twelve zero letters alone.
+
+Normalize the full chord letter as
+\[
+   V(x,y)=\frac1p(x-y,x^2-y^2,f(x)-f(y)).
+\]
+Writing \(h=(x-y)/p\) and \(u_2=(x^2-y^2)/p,u_3=(f(x)-f(y))/p\),
+one has the real identity
+\[
+       4h u_3=3a u_2^2+a p^2 h^4+4bhu_2+4c h^2
+\]
+for \(f(x)=a x^3+b x^2+c x+e\). Modulo \(p\), the
+nonzero chord \(V\) is \(h(1,2r,f'(r))\).
+Use arbitrary fixed modulus-one root weights, which can encode
+an actual base angle or a fixed tuple of lower \(p\)-adic
+frequency digits. The unresolved full-order estimate is
+\(a_k\le n^{-6+\epsilon}\) for some fixed \(k\); the lemma
+below is only for the shallow field of coefficients, not for
+the original integral.
+
+**Shallow modular menu.** For \(j=(j_1,j_2,j_3)\in\mathbb F_p^3\),
+write \(L_j(r)=j_1+2rj_2+f'(r)j_3\); these are distinct degree
+at most two polynomials for \(p\nmid6a\). If
+\[
+ S_r(\ell)=\sum_{t\in T_r} w_{r,t}e_p(\ell t),
+ \quad B_r(\ell)=|S_r(\ell)|^2-|T_r|,
+ \quad g(j)=H^{-1}\sum_r B_r(L_j(r)),
+\]
+then the exact \(\ell^2\) bound for the row list is
+\[
+       \sum_{\ell\in\mathbb F_p}|B_r(\ell)|^2
+                \le p\,E_+(T_r\bmod p).
+\]
+This follows by subtracting the diagonal, or directly by
+expanding the Fourier transform of the genuinely nonzero
+difference law and taking absolute values in each collision.
+Without further information,
+\(\sum_r E_+(T_r\bmod p)\le p^{5/2+o(1)}\).
+
+Suppose \(|g(j)|\ge p^{-\tau}\). Because \(|B_r|\le p^{1+o(1)}\)
+and \(H=p^{2+o(1)}\), its polynomial hits at least
+\(p^{1-\tau-o(1)}\) row entries of magnitude
+\(\ge p^{1-\tau-o(1)}\). The total list size is at most
+\(p^{3/2+2\tau+o(1)}\) by the row \(\ell^2\) bound.
+Write \(J\) for the number of qualifying polynomials,
+\(I\) for their selected incidences, and \(P_0\) for the
+total list size. Two polynomials meet in at most two
+positions. Cauchy therefore gives \(I^2\le P_0(I+2J^2)\).
+For fixed \(\tau<1/8\), the squared incidence requirement per
+polynomial is larger by a power than \(P_0\); hence
+\(J\le p^{1/2+3\tau+o(1)}\).
+It follows that, for arbitrary fixed \(\epsilon>0\), a
+sufficiently high fixed even absolute moment on this shallow
+grid is at most \(p^{-5/2+\epsilon}\).
+
+If instead
+\(\sum_r E_+(T_r\bmod p)\le p^{2+o(1)}\),
+the same argument replaces total list size by \(p^{1+2\tau+o(1)}\)
+and gives \(J\le p^{3\tau+o(1)}\) for fixed \(\tau<1/4\).
+It then yields shallow moments \(p^{-3+\epsilon}\). This
+assumption is not supplied by multiplicity bounds on the
+**real** unprojected \(h\)'s. Also, even the stronger shallow
+result alone is only \(n^{-2+o(1)}\), not the \(n^{-6+o(1)}\)
+needed in the full chord bridge. At deep precision it applies
+to the high-digit extensions of a given lower digit tuple with
+arbitrary fixed weights; it does not assert that a high child
+has a high parent.
+
+**Exact unresolved carry count.** Let \(F(\theta)=\sum_{x\in X}e(\theta x)\).
+For a fixed odd \(p\), the desired energy is the count of actual
+quadruples with all four in the same raw residue and
+\(\Delta S_1=0\bmod p^2\). Equivalently,
+\[
+ \sum_r E_+(T_r\bmod p)
+ =p^{-4}\sum_{a\bmod p^2}
+       \left|\sum_{b\bmod p}
+       F((a+bp)/p^2)F((a-bp)/p^2)\right|^2 .
+\]
+To verify the pooled formula, a collision of pair sums modulo
+\(p^2\) between two within-row pairs already matches their raw
+rows: their residues are half their pair-sum residue because
+\(p\) is odd. Expand each pair restriction modulo \(p\).
+Applying Cauchy over \(b\) and using global fourth moments
+loses a factor \(p\) from the desired average scale. The missing
+information is true **bilinear** cancellation at a common \(a\),
+not a generic estimate for separately changing frequencies.
+
+A bad quadruple also gives true differences
+\(\Delta S_1=p^2 j,\Delta S_2=p^2z,\Delta S_f=p^2w\).
+Expanding its actual same-residue words gives the exact
+constraint
+\[
+            w\equiv (3ar+b)z+(c-3ar^2)j\pmod p.
+\]
+For \(j\not\equiv0\bmod p\) this gives at most two possible
+\(r\)'s for fixed genuine \(j,z,w\); for \(j=0\bmod p\)
+and \(z\) a unit it gives one when \(p\nmid3a\).
+This can distinguish rich two-dimensional \((j,w)\)
+fibres along their true \(z\) reading, but it does not
+bound multiplicity within one row. In particular the
+typical small \(p^2\) score kernel is not by itself a
+proof of the displayed row energy assumption.
