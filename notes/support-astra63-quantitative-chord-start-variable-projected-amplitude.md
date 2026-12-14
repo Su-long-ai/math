@@ -262,3 +262,67 @@ neither arbitrary quadratic compensation nor the main
 scalar eighth moment follows. The two bridge coordinates,
 and the appended square coordinate, are all genuine
 integer readings.
+
+## 4. Fixed-six starts for actual translated or tilted alphabets
+
+These are independently useful restrictions where the growing order
+can be avoided. They do **not** interchange a nearby score with an
+exact score of the original cubic.
+
+Let \(q^{\rm full}_6(u_1,u_2,u_3)\) be the law of the true
+six-against-six differences \((\Delta x,\Delta x^2,\Delta f)\).
+It has maximum at its origin, by Cauchy for two copies of the
+same positive word. At \(M\le n^{2+o(1)}\), Schippa's
+[quantitative cubic decoupling](../checkpoints/original-return-bridge-bounded-pte.md#3-quantitative-start-including-coarse-third-readings)
+gives
+\[
+                  \|q^{\rm full}_6\|_\infty\le n^{-6}e^{O_f(E)} ,
+\]
+because exact equality of the three readings is equivalent to
+equality of the first three power sums. Write \(b_6=\Pr(\Delta x=0)\).
+
+* **Integer translations.** Define \(a_6(t)=\Pr(\Delta x=0,
+  \Delta f(X+t)=0)\) with each original root translated by the
+  same integer \(t\), but the polynomial \(f\) unchanged.
+  Exactly on \(\Delta x=0\) the new score defect is
+  \(\Delta f+3at\Delta x^2\). Each nonzero square defect is counted
+  for at most one \(t\). Thus for every nonempty finite \(I\subset
+  \mathbb Z\),
+  \[
+    \sum_{t\in I}\big(a_6(t)-q^{\rm full}_6(0,0,0)\big)\le b_6 .
+  \]
+  If \(b_6\le n^{-2}e^{O(E)}\), a family of \(n^2\) distinct
+  translations has mean at most \(n^{-4}e^{O(E)}\), and for every
+  fixed \(\eta>0\) its fraction above \(n^{-4+\eta}\) is at most
+  \(n^{-\eta+o(1)}\). An ordinary raw fourth collision cap
+  \(b_2\le n^{-2}e^{O(E)}\) suffices for this hypothesis.
+  This result leaves the original \(t=0\) free to be exceptional.
+
+* **Deterministic large-denominator tilt.** For reduced
+  \(\lambda=u/v\), \(v>0\), the return for the pair
+  \((x,f(x)+\lambda x^2)\) is a sum over
+  \(\Delta x=0,\ v\mid\Delta x^2,\ 
+  v\Delta f=-u\Delta x^2\). There is one physical third defect
+  for each permitted second defect. Since
+  \(|\Delta x^2|\le12M^2\), it is at most
+  \[
+                 (1+24M^2/v)n^{-6}e^{O_f(E)}.
+  \]
+  Hence \(v\ge n^2\) gives exponent four, and for
+  \(v\ge n^{2+\eta}\) there is a fixed power improvement at
+  critical height (until the full return floor). This uses
+  neither raw spread nor a typical denominator. Setting a
+  sequence of nonzero tilts arbitrarily close to zero does
+  not establish the old exact collision bound: old words with
+  nonzero square defect move to nonzero score, regardless
+  of the real distance they move.
+
+As a calibration, \(X=n[1,n]\) at height \(n^2\) and
+\(f(x)=x^3\) has at most \(O_k(n^4)\) distinct positive
+\(k\)-fold joint readings after undoing the two dilations.
+So \(a_k\ge c_k n^{-4}\) for every fixed \(k\). The unrestricted
+joint target cannot demand a strictly larger saving exponent
+than four. A possible strengthening would instead pay
+\(t=0\) after imposing true raw spread, or prove its exact
+fixed-order \(n^{-4}e^{O(E)}\) starting bound
+without such a condition.
