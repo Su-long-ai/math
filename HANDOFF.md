@@ -1,3 +1,17 @@
+## Scalar cut / prime translations improve the height range (OPEN)
+
+[Prime translations on a saturated table](notes/original-prime-translation-chords.md)
+(2026-12-14): integer pairs divisible by distinct primes in
+\([R,2R]\), with polynomial height and subpower line cap, have
+fixed-fold signed growth to their squared cardinality within any
+fixed power. Apply to genuine chord tables: at height \(n^{2+\mu}\),
+\(\mu<1/2\), both square and cubic readings over exact raw zero have
+fixed-fold support at least \(n^{2-2\mu-\epsilon}\). For hereditary
+excess the [absolute joint return](checkpoints/original-prime-translation-chords.md)
+now works for \(\mu<\delta/2\), not just \(\mu<\delta/4\).
+The order may depend on the loss. No unconditional fixed-power
+scalar saving; the square-root table boundary remains a test.
+
 ## Scalar cut / absolute joint returns below the critical scales (OPEN)
 
 [Hereditary excess and the square vertical](notes/original-excess-joint-returns.md)

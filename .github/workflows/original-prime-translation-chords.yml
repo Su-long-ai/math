@@ -1,0 +1,18 @@
+name: Prime translations on genuine chords
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'notes/original-prime-translation-chords.md'
+      - 'checkpoints/original-prime-translation-chords.md'
+      - 'experiments/original_prime_translation_chords.py'
+      - '.github/workflows/original-prime-translation-chords.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_prime_translation_chords.py

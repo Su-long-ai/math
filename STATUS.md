@@ -1,5 +1,19 @@
 # STATUS
 
+## Proved: prime-marked signed growth and an extended height range (scalar cut OPEN)
+
+[Prime translation lemma](notes/original-prime-translation-chords.md):
+sample from \(V+B\), not \(V\); every target has one translate per
+prime and all such translates use the same saturated host. At
+\(M\le n^{2+\mu+o(1)}\), \(0\le\mu<1/2\), the penalty on the
+true joint raw-plus-cubic support is now \(2\mu\) at sufficiently
+large fixed order. [Hereditary return consequences](checkpoints/original-prime-translation-chords.md)
+extend to \(2\mu<\delta\) with the stated coarse mass requirement.
+The [finite audit](experiments/original_prime_translation_chords.py)
+checks prime matches, interpolation divisibility, parallel rows,
+the common-sum exclusion and genuine fifth-scale dilation;
+it does not assert the asymptotics numerically.
+
 ## Proved under hereditary excess: absolute two- and three-coordinate returns (OPEN scalar cut)
 
 The [new joint bounds](notes/original-excess-joint-returns.md)
