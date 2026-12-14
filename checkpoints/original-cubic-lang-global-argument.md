@@ -35,3 +35,25 @@ failure of the properness or rational-point hypothesis at the pinned
 external interface. A large individual exceptional fibre does not refute
 the argument. Recheck those steps independently before changing any
 project-wide or external acceptance status.
+
+## Review record
+
+Four separate mathematical reads of the [fixed draft](https://github.com/Su-long-ai/math/commit/248b6e4e25ab860aae02cb11a2dcb73c8cc5b7a3)
+reported no blocking issue. The independent checks covered:
+
+1. the spanning/transversality test, relative Jacobian, successive
+   ordinary blow-ups including the last chart, adjunction and bigness;
+2. the order of quantifiers in the family theorem, its fibre-power
+   input and bounded-degree descent, and extraction of one fixed $H$;
+3. sign, zero and repeated-value cases of the integer factorization,
+   the use of $A$ rather than a full interval, and mixed contributions;
+4. both specializations to WBL, including why the formal exceptional
+   set is proper, and the scope of the independent external kernel
+   report. The arithmetic papers were used as cited inputs, not
+   re-proved or independently refereed by that review.
+
+Subsequent edits to those two notes clarify provenance and links only.
+[Finite regression on the draft](https://github.com/Su-long-ai/math/actions/runs/49394534461)
+also passed; a three-fold repeated score was then added as an extra
+check. The mathematical reviews and the executable checks have distinct
+scopes.

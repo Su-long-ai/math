@@ -6,7 +6,7 @@
 $\mathrm{WBL}_{\mathbb Q}\Rightarrow T_6\ll_{f,\epsilon} M^\epsilon n^3
 \Rightarrow T_8\ll_{f,\epsilon} M^\epsilon n^5$. Below are two ways to
 supply this first input using a recent external preprint. They are not
-two independent proofs of the preprint. We identify the precise published
+two independent proofs of the preprint. We identify the precise publicly released
 files, distinguish the original authors' claims from the independent
 replay report, and check the quantifiers of the implications. Neither
 our finite regression nor that replay formalizes this whole argument.
@@ -57,7 +57,8 @@ The source [scope statement](https://github.com/openai/math/blob/0a7d702ba75db81
 links to *challenge* files. The [configuration](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/TruncatedVojta.json)
 names the actual solution module. In that module:
 
-* [Main, Theorem C](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Vojta/Main.lean#L97-L122)
+* [Main, Theorem A](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Vojta/Main.lean#L44-L65)
+  gives the truncated inequality. [Main, Theorem C](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Vojta/Main.lean#L97-L122)
   counts morphisms over the base field, not geometric points of an
   unrelated field. For the identity extension the source is
   $\operatorname{Spec}\mathbb Q$ and the required range is in the
@@ -70,7 +71,8 @@ names the actual solution module. In that module:
   assert closedness and non-universality of that very same $E$.
   These fields are [proved](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Vojta/Comparison/Projective.lean#L91-L104)
   via [the exceptional-locus result](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Vojta/Geometry/HeightAndFiniteness.lean#L23-L42),
-  not new hypotheses about $X$.
+  not new hypotheses about $X$. The setup is in the solution module,
+  not one of the seven separately targeted comparison theorems.
 * [Resolution, general type and pair](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Vojta/Statements.lean#L308-L341)
   use the birational definition. For $X$ as above use the identity,
   [empty-boundary facts](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Vojta/Statements.lean#L440-L450),

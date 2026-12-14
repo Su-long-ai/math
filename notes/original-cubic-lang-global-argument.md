@@ -40,8 +40,8 @@ their [companion paper, Theorems 1.4–1.5 and §5](https://hexagonmath.org/pdf/
 already addresses sparse sets and weights under WBL. We spell out the
 inhomogeneous, one-phase case. In particular, control of a *joint*
 linear/cubic moment on a two-dimensional torus would not control its
-restriction to the required line. A [full-box bound for polynomials with
-lower terms](https://hexagonmath.org/pdf/2612.01280v2) is also not a sparse
+restriction to the required line. The [Chow–Dietmann full-box bound for polynomials with
+lower terms, Theorem 1.1](https://hexagonmath.org/pdf/2612.01280v1#page=2) is also not a sparse
 estimate.
 
 ## 2. The fixed exceptional polynomial
