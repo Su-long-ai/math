@@ -221,8 +221,64 @@ def modular_coarse_controls():
     print(f"true modular bridge score/remainder versus lower return: {tested} fibres")
 
 
+
+def shallow_chord_carry_controls():
+    """Finite checks for exact same-row pooling and the shallow Fourier list input."""
+    a_f, b_f, c_f = 3, -5, 7
+    def f(x):
+        return a_f*x**3+b_f*x*x+c_f*x+18
+
+    checked = 0
+    for p in (17, 23, 31):
+        modulus = p*p
+        rows = {}
+        for r in range(p):
+            rows[r] = tuple(((k*k+3*k+r) % p) + p*((r+3*k) % p)
+                            for k in (0,1,2,3))
+        roots = [r+p*t for r,vals in rows.items() for t in vals]
+        global_pairs = Counter()
+        correct = 0
+        for r, ts in rows.items():
+            assert len({t%p for t in ts}) == len(ts)
+            pairs = Counter((s+t)%p for s,t in product(ts, repeat=2))
+            correct += sum(c*c for c in pairs.values())
+            pair_list = []
+            for s,t in product(ts, repeat=2):
+                x,y=r+p*s,r+p*t
+                S1,S2,Sf=x+y,x*x+y*y,f(x)+f(y)
+                global_pairs[S1%modulus] += 1
+                pair_list.append((S1,S2,Sf))
+            for T,S in product(pair_list, repeat=2):
+                u,v,w=(ra-la for ra,la in zip(T,S))
+                if not u%modulus:
+                    assert not v%modulus and not w%modulus
+                    j,z,score=u//modulus,v//modulus,w//modulus
+                    assert (score-(3*a_f*r+b_f)*z-(c_f-3*a_f*r*r)*j)%p==0
+                    checked += 1
+            phase = {t:e((r+t*t)/(17*p)) for t in ts}
+            fourier = [
+                abs(sum(phase[t]*e(k*(t%p)/p) for t in ts))**2-len(ts)
+                for k in range(p)
+            ]
+            signed = {}
+            for t,s in product(ts, repeat=2):
+                if t!=s:
+                    h=(t-s)%p
+                    signed[h]=signed.get(h,0j)+phase[t]*phase[s].conjugate()
+            exact = p*sum(abs(v)**2 for v in signed.values())
+            assert abs(sum(v*v for v in fourier)-exact)<1e-7
+            assert exact<=p*sum(c*c for c in pairs.values())+1e-7
+        assert correct == sum(c*c for c in global_pairs.values())
+        values = [sum(e((a*x)%modulus/modulus) for x in roots) for a in range(modulus)]
+        pooled = sum(abs(sum(values[(a+b*p)%modulus]*values[(a-b*p)%modulus]
+                             for b in range(p)))**2 for a in range(modulus))/(p**4)
+        assert abs(pooled-correct)<1e-6
+    print(f"shallow chord pooling and exact same-r p² carry: {checked} checks")
+
+
 if __name__ == "__main__":
     synthetic_controls()
     true_cube_controls()
     coarse_vertical_controls()
     modular_coarse_controls()
+    shallow_chord_carry_controls()
