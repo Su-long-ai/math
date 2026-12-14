@@ -1,3 +1,17 @@
+## Scalar cut / exact relations on the forced sparse rows (OPEN)
+
+[True jets](notes/original-jet-critical-rows.md) (2026-12-14):
+in the critical near-sixth low-fold model, either some fixed
+joint moment support exceeds the sixth scale by a power (forcing
+power-many cubic readings over both integer zeros), or
+[typical rows](checkpoints/original-jet-critical-rows.md)
+at \(q\asymp n^{4/5}\) have nearly full sixfold raw support
+and, after subpower thinning, raw additive relations preserve
+squares and cubes exactly. At \(q\asymp n^{6/7}\) even a
+modular raw equality forces the three integer equalities.
+The common \(q^2\) stock and \(q^3\) aliases are counted on the
+same true words. No contradiction or scalar upper is claimed.
+
 ## Scalar cut / the vector prime projection law (OPEN)
 
 [Full rational profile](notes/original-vector-projection-profile.md)

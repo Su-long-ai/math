@@ -1,5 +1,21 @@
 # STATUS
 
+## Proved: one common jet inventory and the two critical residue splits
+
+[Jet argument](notes/original-jet-critical-rows.md)
+· [saturated rows and thinning](checkpoints/original-jet-critical-rows.md).
+Under minimal joint growth in the critical low-fold model, at
+\(q=n^{\beta+o(1)}\), \(2/3\le\beta\le6/7\), the actual
+rescaled rows carrying almost every root have joint growth
+\(m^{6+o(1)}\), \(m=n^{1-\beta+o(1)}\), already at six letters
+and at every larger fixed order. The two thresholds \(4/5\)
+and \(6/7\) concern exact and modular raw equalities respectively.
+The [finite audit](experiments/original_jet_critical_rows.py)
+covers the exceptional alias, the two possible row roots, true
+integer thinning, Newton recovery, a synthetic tangent box and
+a fifth-scale calibration. The sparse Freiman endpoint and the
+unrestricted scalar theorem remain open.
+
 ## Proved: simultaneous square/cubic projection on a true raw fibre
 
 [Prime profile and its proof](notes/original-vector-projection-profile.md)
