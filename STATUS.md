@@ -1,5 +1,23 @@
 # STATUS
 
+## Proved: three-coordinate profile at every fixed prime power
+
+[Profile and moving planes](notes/original-three-prime-powers.md)
+· [graph lemma](notes/original-dilation-graphs.md)
+· [algebraic argument](notes/original-dilation-two-scalars.md)
+· [true cubic application](checkpoints/original-three-prime-powers.md)
+· [finite checks](experiments/original_three_prime_powers.py).
+For polynomial-height low-doubling alphabets in three integer
+coordinates, typical fixed prime powers attain
+\(\min_V p^{h\dim V}|A/V|\) up to subpower factors, over
+rational subspaces including zero and the full space.
+For cubic roots with \(|s_0 X|\ge n^{\alpha-o(1)}\),
+\(1\le\alpha\le2\), positive high fixed folds give exponent
+\(\min(3\lambda,2\lambda+\alpha,\lambda+3,6)\) at any
+fixed small loss, or at least
+\(\min(\alpha,\lambda)+2\min(2,\lambda)\) at critical height.
+The integer zero-fibre and scalar energy conclusions do not follow.
+
 ## Proved: the planar prime-power profile and true local joint residues
 
 [Profile](notes/original-planar-prime-powers.md)

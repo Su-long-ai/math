@@ -1,0 +1,20 @@
+name: Typical powers in three coordinates
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'notes/original-dilation-graphs.md'
+      - 'notes/original-dilation-two-scalars.md'
+      - 'notes/original-three-prime-powers.md'
+      - 'checkpoints/original-three-prime-powers.md'
+      - 'experiments/original_three_prime_powers.py'
+      - '.github/workflows/original-three-prime-powers.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_three_prime_powers.py

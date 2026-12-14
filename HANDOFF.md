@@ -1,3 +1,20 @@
+## Scalar cut / simultaneous occupancy for all three moments (OPEN)
+
+[The common-power test](checkpoints/original-three-prime-powers.md)
+(2026-12-14) works at **arbitrary polynomial height**. For positive
+words of a sufficiently large fixed order and almost every
+\(p^h=n^{\lambda+o(1)}\) at a fixed prime scale and fixed power,
+the joint raw, square and score support has lower exponent
+\(\sum_{j=1}^3 \min(j,\lambda)\) up to arbitrary fixed loss.
+Intervals are sharp. With full second-scale raw growth and
+\(M\le n^{2+o(1)}\), all three attain joint exponent six
+already modulo \(p^2\), \(p\asymp n\).
+[Three-coordinate profile](notes/original-three-prime-powers.md)
+· [dilation graphs](notes/original-dilation-graphs.md)
+· [two scalar actions](notes/original-dilation-two-scalars.md).
+This is support on the same words, not control of their
+multiplicities or the original scalar eighth moment.
+
 ## Scalar cut / true joint residue pairs at every fixed prime power (OPEN)
 
 [The paired power test](checkpoints/original-planar-prime-powers.md)
