@@ -278,3 +278,34 @@ use a slow diagonal in \(k\) for each fixed \(R\). This still
 only gives separable **scores** with arbitrary one-group
 functions. It gives neither a dense product of actual raw
 roots nor cubes in a small true convex progression.
+
+
+## 6. Causal variant at polynomial height
+
+For \(\log K=o(J)\) there is also a causal version at cost
+\(\exp(o(J))\), though not asserted at a polynomial factor in \(K\).
+At each DET position predict the bit by its most likely value
+conditional on its actual lower prefix. By (2) the total
+expected number of prediction errors is \(O(D)\). If \(E\) is
+the vector of all these error flags, padding by zeros at the
+read positions,
+\[
+ H(E)\le J\,h_{\rm bin}\big(\mathbb E|E|/J\big)
+          \ll D\log(2J/D)=o(J)
+\]
+when \(D=o(J)\) (with the zero case immediate). Retain one most
+probable **whole error vector**, of mass at least
+\(\exp(-H(E))\), instead of choosing separate modes by full
+address. Then equality of all earlier read bits implies equality
+of the entire earlier score prefix: proceed by induction using
+the fixed error flag at every DET bit. This construction keeps
+the exact finite-order splitting after the same kernel and
+no-wrap colours. For the balanced product, use consecutive
+groups of read bits from low to high. A single-group perturbation
+of an anchor then changes its actual score by a multiple of
+\(2^{m_i}\), where \(m_i\) is the lowest bit of that group. Later
+factors do not change earlier prefixes. This gives an actual
+ordered hierarchy of dyadic divisibility, not a bound on how far
+the early factors can wind in their higher digits. In a
+polynomial-height near-sixth sequence with true heavy-layer
+entropy near \(2\log n\), the extra cost is \(n^{o(1)}\).
