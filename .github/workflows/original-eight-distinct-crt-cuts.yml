@@ -1,0 +1,17 @@
+name: Original eight different raw CRT cuts
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-eight-distinct-crt-cuts.md'
+      - 'experiments/original_eight_distinct_crt_cuts.py'
+      - '.github/workflows/original-eight-distinct-crt-cuts.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_eight_distinct_crt_cuts.py
