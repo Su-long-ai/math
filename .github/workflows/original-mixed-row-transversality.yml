@@ -1,0 +1,19 @@
+name: Mixed row projections and deep directions
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'notes/original-mixed-row-transversality.md'
+      - 'notes/original-deep-row-lines.md'
+      - 'checkpoints/original-mixed-row-transversality.md'
+      - 'experiments/original_mixed_row_transversality.py'
+      - '.github/workflows/original-mixed-row-transversality.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_mixed_row_transversality.py

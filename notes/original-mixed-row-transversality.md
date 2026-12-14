@@ -36,7 +36,7 @@ For \(d\in\{1,2,3\}\) take a fixed rational linear map
 \(\pi:\mathbb Q^3\to\mathbb Q^d\) of rank \(d\).
 Its kernel may depend on \(X\) and, **in sampling 2 only**,
 even on \(Q\), but must be chosen before the row labels.
-Multiply outputs by a fixed common denominator if needed.
+For the given map, clear an integer common denominator if needed.
 
 With probability \(1-o(1)\), each sampled row has
 \(m^{1+o(1)}\) roots. For any \(d\) sampled slots one has

@@ -124,6 +124,72 @@ individual base triple still satisfies its own exact jet
 where \(\Delta x^j\) denotes a difference of sums of powers.
 The first digits alone do not determine the higher ones.
 
+## 3. Simultaneous true changes of coordinates in the deeper kernel
+
+Here are two further consequences, using the *same* good base
+triple. For all but \(o(n)\) target roots, adding their row
+\(s\) to the list makes (3) of the mixed theorem valid for
+every three among the four, and the raw test valid separately
+on all four. This follows by the finite union bound and Markov
+on the conditional bad-root probability. We can also ask for
+the same property at all fixed orders by a slow diagonal.
+
+Use (2) with \(a=2,d=3\), and divide the entire representation
+by \(Q^2\). On a subcollection of \(A_s(6)=B^{(2)}_{s,6}/Q^2\)
+of size \(N^{1-o(1)}\), we get an actual identity
+\[
+              z_0=e_s+z_1+z_2+z_3,\qquad
+              z_i\in A_{r_i}(12),                                   \tag{4}
+\]
+with one fixed translation. Here \(B^{(2)}_{s,6}\) means the
+second-kernel stock of row \(s\), and \(e_s\) is integral.
+Choose one representation per target. Each individual \(z_i\)
+has at most \(L\) preimages: subtract two such identities at
+the same \(z_i\), and apply the mixed zero bound to the other
+three rows. The same is true for the raw coordinate of each
+\(z_i\), by the scalar raw test.
+
+In fact thin once more at subpower cost. For each of the four
+rows the possible nonzero triple defects at zero raw form a
+subpower stock at bounded order. For every three of the four
+rows, so do all nonzero tuples of triples with signed total
+zero, by the mixed theorem (change signs using symmetry).
+Keep the common factors \(Q^2\) divided out everywhere.
+Choose a prime of subpower size avoiding the gcd of the entries
+of every such nonzero vector or tuple, and fix the residues
+of **all four triples** at this prime by pigeonholing.
+This is possible even at sufficiently slowly increasing order:
+the entries have polynomial height, each gcd forbids only
+\(O(\log m)\) primes, and there are fixed order multipliers
+from (4). For an equal-length raw relation in any one of the
+four slots, its triple defect is now exactly zero by the first
+test. Relation (4) then gives a signed zero among the other
+three defects, each of which must vanish by the second test.
+Thus on the retained collection, of size \(N^{1-o(1)}\),
+**all four raw readings correspond bijectively and preserve
+short equal-length sums in both directions**. This is not a
+claim of linear extension outside that collection.
+
+One can see the size of these changes of coordinates across
+many rows. Fix one anchor in (4) for each such target row
+and subtract it. The nonzero raw differences \(h\) in slot
+zero lie in a common interval of length \(L N\). There are
+\(N^{1-o(1)}\) choices per row. Discard nonunits modulo \(Q\),
+costing at most \(\sum_{p\mid Q}O(1+L N/p)\), negligible on
+the fixed power scales. There are \(Q^{1-o(1)}\) eligible
+target rows: their total root mass and the squared-size bound
+give this by Cauchy. Hence there is **one unit \(h\)** with
+\(Q^{1-o(1)}\) target rows. Write the three base raw
+differences as \(b_1,b_2,b_3\), with \(b_3=h-b_1-b_2\).
+Each fixed pair \((b_1,b_2)\) determines at most \(L\) actual
+target triples by the raw tests on the base rows and (4)
+after subtraction. The jet (6) of the mixed proof then gives
+at most \(2^J\) rows per triple, because \(h\) is a unit.
+Thus \(N^{2-o(1)}\) distinct pairs occur in the true two-axis
+box of side at most \(L N\). This is full exponent, not
+density one, and no independence between the two axes and
+the target row is asserted.
+
 **Boundary and next test.** Subpower ambiguity applies to
 a prescribed *total* and the appropriate coordinates, not to
 the first digit \(h_i\bmod Q\). Each true base row has a
