@@ -1,0 +1,19 @@
+name: Typical planar prime powers
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'notes/original-planar-prime-powers.md'
+      - 'notes/original-planar-prime-powers-lift.md'
+      - 'checkpoints/original-planar-prime-powers.md'
+      - 'experiments/original_planar_prime_powers.py'
+      - '.github/workflows/original-planar-prime-powers.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_planar_prime_powers.py

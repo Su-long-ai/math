@@ -1,5 +1,21 @@
 # STATUS
 
+## Proved: the planar prime-power profile and true local joint residues
+
+[Profile](notes/original-planar-prime-powers.md)
+· [lifting proof](notes/original-planar-prime-powers-lift.md)
+· [application](checkpoints/original-planar-prime-powers.md)
+· [finite arithmetic](experiments/original_planar_prime_powers.py).
+The typical \(p^h\) image of a polynomial-height planar
+low-doubling alphabet has size up to subpower
+\(\min(|A|,p^{2h},p^h\min_{V\ {\rm line}}|A/V|)\).
+At height \(n^{2+\mu+o(1)}\), \(0\le\mu<1/2\), window
+\(T=n^{\tau+o(1)}\), \(0\le\tau\le1-2\mu\), prime exponent
+\(\beta\), the resulting genuine raw-zero pair lower exponent
+is \(\min(2h\beta,2-\mu-\tau+h\beta,4-\mu-2\tau)\) at fixed
+arbitrarily small loss. No scalar low-fold hypothesis or asymptotic
+claim from the regression. No proof of the original upper bound.
+
 ## Proved: a local two-coordinate kernel and a real double-root count
 
 [Local alphabets](notes/original-real-jet-rows.md)

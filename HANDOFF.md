@@ -1,3 +1,17 @@
+## Scalar cut / true joint residue pairs at every fixed prime power (OPEN)
+
+[The paired power test](checkpoints/original-planar-prime-powers.md)
+(2026-12-14) now answers the simultaneous lifting question
+from the single-prime checkpoint. At critical height, for
+**arbitrary** input and almost all \(p\asymp n\), a sufficiently
+large fixed order gives \(n^{4-\epsilon}\) genuine pairs of
+square and score residues modulo \(p^2\) at exact raw zero.
+The proof also keeps a real window \(T\) up to \(n\).
+[Planar profile](notes/original-planar-prime-powers.md)
+· [moving line lift and uniform fixed-loss argument](notes/original-planar-prime-powers-lift.md).
+The square congruence is not an integer zero; the scalar
+eighth moment remains open.
+
 ## Scalar cut / simultaneous real and prime jets (OPEN)
 
 [The two-place test](checkpoints/original-real-jet-rows.md)
