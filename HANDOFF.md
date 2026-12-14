@@ -1,3 +1,22 @@
+## Scalar cut / common exact offset and genuinely aligned rows (OPEN)
+
+[Two-level menus](notes/original-common-offset-live-row-fans.md)
+(2026-12-14) work at *any* fixed power excess and polynomial
+height, on one dominant real band selected before the prime.
+For amplitudes \(V=n^{1-\tau+o(1)}\), take \(q\) typical of size
+\(n^{1-2\tau-\sigma}\), \(0<4\sigma<\delta\). On a single
+exactly offset \(q^5\)-grid, fix any constant number of rows
+on each side of the real shift, with generic derivatives.
+There are at least \(n^{\delta+2\tau-3\sigma-o(1)}\) different
+true cubic readings, **each** with as many common lower
+readings, using the same actual top lift on all the rows.
+Their sums have positive projections of size \(\gg V/q\)
+onto the actual full directions. A fourth-power comparison
+using the original moment controls the top multiplicity and
+the row squared mass without a low-growth hypothesis.
+[Localized and two-angle test](checkpoints/original-common-offset-live-row-fans.md):
+an upper excluding this simultaneous coherence is still missing.
+
 ## Scalar cut / true prime-power aperture and two-digit matching (OPEN)
 
 [Short aliases](notes/original-true-cubic-carry-apertures.md)

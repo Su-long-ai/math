@@ -1,5 +1,24 @@
 # STATUS
 
+## Proved at any fixed excess: actual phase alignment and nested common readings
+
+[Proof](notes/original-common-offset-live-row-fans.md)
+· [localization and chord test](checkpoints/original-common-offset-live-row-fans.md)
+· [finite ledger](experiments/original_common_offset_live_row_fans.py).
+With \(T_8=n^{5+\delta+o(1)}, H(d)\ge T_8/n^{o(1)}\) and the
+dominant two endpoints of size \(V=n^{1-\tau+o(1)}\), put
+\(q\asymp n^{1-2\tau-\sigma},\ 0<4\sigma<\delta\).
+On one true offset of the \(q^5\)-grid at least
+\(n^{2+\delta-2\tau-5\sigma-o(1)}\) different leading/secondary
+addresses have a common lift for fixed generic rows on both
+sides. Each level has size at least
+\(n^{\delta+2\tau-3\sigma-o(1)}\), with the leading count
+improved by \(n^\sigma\) at critical height. True aligned
+amplitudes are \(V/q\) up to subpowers; the top-digit
+multiplicity is subpower. This is a necessary supply, not a
+matching in the two leading digits separately and not an
+upper on the scalar moment.
+
 ## Proved at any fixed excess: true power combs and live row digits
 
 [Gram and signed aperture](notes/original-true-cubic-carry-apertures.md)
