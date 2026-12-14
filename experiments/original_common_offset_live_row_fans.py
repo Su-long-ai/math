@@ -145,7 +145,23 @@ def packed_raw():
     assert sum(v*v for v in total.values()) <= max(total.values())*sum(total.values())
     direct = sum(C[z]*D[z] for C, D in product(indiv, repeat=2) for z in C)
     assert direct == sum(v*v for v in total.values())
-    print("PASS exact nonzero raw packing", len(X), len(total), direct)
+    def convolution(c):
+        out = Counter()
+        for x, vx in c.items():
+            for y, vy in c.items():
+                out[x+y] += vx*vy
+        return out
+
+    C2 = Counter(f(x)-f(y) for x in X for y in X)
+    assert total[0] == 0 and all(v <= C2[z] for z, v in total.items())
+    # Each nonzero difference in this fixture has < (5*7)^3 span,
+    # so it is charged at most once even before averaging over primes.
+    assert max(X)-min(X) < (5*7)**3
+    fourth = sum(v*v for v in convolution(total).values())
+    eighth = sum(v*v for v in convolution(C2).values())
+    assert 0 < fourth <= eighth
+    print("PASS exact nonzero raw packing", len(X), len(total), direct,
+          "fourth dominated by actual eighth", fourth, eighth)
 
 
 if __name__ == "__main__":

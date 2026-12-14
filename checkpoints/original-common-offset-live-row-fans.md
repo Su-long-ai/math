@@ -91,7 +91,7 @@ therefore translated, not independently prescribable.
 To check the assertion, take \(0<\zeta<\epsilon/10\) and
 increase the cutoff on \(R_q\) to \(n^{1+\rho+\zeta}\).
 For almost every prime the discarded measure is at most
-\(\mu n^{-\zeta/2}\), by (9) of the common-offset theorem
+\(\mu n^{-\zeta/2}\), by the averaged bounds in §2 of the common-offset theorem
 and Markov. By (4), each of the prescribed product boxes has
 measure \(\gg\mu n^{-(j+2)\gamma}\) inside the original band;
 compare the normalized bumps with their suprema.

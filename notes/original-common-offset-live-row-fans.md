@@ -41,7 +41,7 @@ Fix \(0<4\sigma<\delta\), put
 \[
  \beta=1-2\tau-\sigma,\quad Q=n^\beta,\quad
  \rho=\max\left(0,\min\left\{C-3\beta,\
-      (C-2-\delta)/2+2\sigma,\ (1-\delta)/2-2\tau+\sigma\right\}\right).
+      (C-2-\delta)/2+2\sigma,\ \sigma\right\}\right).
                                                                     \tag{2}
 \]
 Then \(\beta>1/2,\ \beta>2\tau\), and \(\rho=0\) for
@@ -96,11 +96,11 @@ different \(h\)'s with all of the following properties.
 At **critical** height \(C=2\), take \(j=2\) to get one true
 offset on the \(q^5\)-grid and at least
 \(n^{\delta-2\sigma-o(1)}\) different leading readings.
-At **every polynomial height** one can instead take \(j=3\):
-by the last term of (2), (6) then gives at least
-\(n^{(1+3\delta)/2-4\sigma-o(1)}\) readings on the \(q^6\)-grid.
-Those are three-digit numbers, not necessarily three individually
-large digit sets.
+At **every polynomial height** the same \(j=2\) gives at least
+\(n^{\delta-3\sigma-o(1)}\) readings on that \(q^5\)-grid.
+The pair \(r,s\) can even be kept fixed on a set of offsets
+of measure at least \(n^{\delta-2\sigma-\rho-o(1)}/q^2\),
+allowing the individual menus to vary with the offset.
 
 To see the significance of the two levels, write \(x=r+qy\).
 After removing its constant the row phase on the first side is
@@ -170,8 +170,22 @@ of the individual norms.
 Integrate against \(1_\Omega\) and apply Cauchy. Dividing
 the two error bounds by \(n\sqrt\mu\) gives exponents
 \((C-2-\delta)/2+2\sigma\) and
-\((1-\delta)/2-2\tau+\sigma\). Together with the pointwise
-bound this gives
+\((1-\delta)/2-2\tau+\sigma\). The second is at least
+\(\sigma\), and we can get \(\sigma\) itself at **all heights**:
+write \(b_z\) for the coefficients of \(\mathbb E_q(R_q-|X^*|)\).
+Then \(b_0=0\), and for every other \(z\), each ordered chord
+is present for only \(O(1)\) primes. Hence
+\(0\le b_z\le L C_2(z)/Q\), with \(C_2(z)\) the coefficient of
+\(|F|^2\). Expanding a fourth power with these nonnegative
+coefficients gives
+\[
+  \|\mathbb E_q(R_q-|X^*|)\|_4^4\le L T/Q^4,\qquad
+  \frac{1}{\mu}\int_\Omega\mathbb E_q(R_q-|X^*|)
+       \le L(T/\mu)^{1/4}/Q\le L V^2/Q\le L n^{1+\sigma}.
+\]
+This compares with the *actual* moment, not the conjectural
+one. Together with the pointwise and second-moment bounds
+this gives
 \[
              \mathbb E_q \int_\Omega R_q\le L n^{1+\rho}\mu.
 \]
@@ -287,6 +301,23 @@ lift for a common reading works. Since
 (14) gives both secondary bounds. Finally average in \(h\):
 one fixed pair works on at least \(p_*^2/L\) times (13),
 which gives (6).
+
+For the offset-measure addendum put \(N(u)\) equal to the
+number of all retained triples in \(\Omega_q\) at that offset
+before dyadic pruning. Restrict to offsets with
+\(N(u)\ge q^{j+3}\mu/4\), preserving at least half of the
+integral of \(N\). Use the largest triple-count dyad at each
+such \(u\), breaking ties by the first index. The same
+discard of small \(B_h\)'s costs at most half the chosen dyad.
+Thus (13) still holds with \(q^{j+3}\mu\) replaced in its
+derivation by \(N(u)\), and (14) is unchanged. Integrating
+the expected number of qualifying heads of a random pair
+over \(u\) therefore gives the lower (6) on that integral.
+All selections are measurable, since the band is measurable
+and the choices are finite. Fix a pair attaining this bound.
+The head count is at most \(q^j\), so the offsets attaining
+at least half the lower bound have at least the asserted
+measure, absorbing constants into \(L\).
 
 [Localized version and remaining test](../checkpoints/original-common-offset-live-row-fans.md)
 · [finite genuine arithmetic](../experiments/original_common_offset_live_row_fans.py).
