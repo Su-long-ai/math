@@ -364,3 +364,106 @@ yield a genuine vertical statement. If (21) fails for \(W\) and
 the original spacing, the approximate VMVT loss \(B^3\) cannot
 simply be erased: for an interval of roots the transverse
 resolution \(W\) does remove genuine configuration volume.
+
+
+## 11. Localized modular bridge on the full raw alphabet
+
+This is a further conditional interface, not a way to turn an
+unrestricted scalar excess into true PTE. Applied to the return-bridge
+argument in the main checkpoint, it preserves **exactly** a given
+score residue among two words at the same true raw total. It
+does not preserve the exact raw square total.
+
+Use uniform weights or any root law with atoms \(\le1/n\),
+take \(M\le n^{2+o(1)}\), and suppose the actual roots are
+\(n^{1-o(1)}\)-separated. Fix \(\eta>0\), take a cube modulus
+\(D=d^3\le n^{1-\eta}\), and let \(W\) be a positive multiple
+of \(D\) at most \(n^{1-\eta}D^{2/3}\). One can also test
+the special case \(\Delta f=0\) with **no** score rounding.
+Put
+\[
+ V(x)=\bigl(x,\lfloor x^2/D\rfloor,\lfloor f(x)/W\rfloor,
+                  f(x)\bmod D\bigr)\in\mathbb Z^4
+\]
+with least nonnegative residue as the last integer component, and
+lower homomorphism \(\pi(u,v,w,r)=(u,v,r\bmod D)\).
+For two \(t\)-words the probability of \(|\Delta f|\le W\)
+conditional on equal \(\pi\)-readings is at most
+\(O(t^2)a_t/b_t\), in the notation of the return bridge.
+Indeed the first two exact integer differences are zero;
+the last coordinate can only differ by \(O(t)\) actual
+multiples of \(D\), and the third can only differ by \(O(t)\)
+integers. Every specific full-vector atom costs at most its
+return atom \(a_t\) (Fourier nonnegativity).
+The unrounded test uses \(V=(x,\lfloor x^2/D\rfloor,f(x))\)
+and \(\pi(u,v,w)=(u,v,w\bmod D)\) instead and has no \(t^2\)
+loss when testing \(\Delta f=0\).
+
+For either form \(b_t\gg(t^2M^3)^{-1}\), since the lower
+support is of size \(O((tM)(1+tM^2/D)D)\).
+At order six a full return implies \(\Delta x=0\),
+\(|\Delta x^2|\ll D\) and \(|\Delta f|\ll W\) (or
+\(\Delta f=0\) without rounding). Thus
+\[
+           |\Delta x^3|\ll_f W+D.
+\]
+On the ordinary normalized real cubic curve, thickening can
+use the common Fourier radius
+\(O_f(D/M^2+(W+D)/M^3)\); the first entry of the
+tested score difference is zero. The real anisotropic
+\(\delta\)-cap with \(\delta\asymp_f(D/M^2+(W+D)/M^3)^{1/3}\)
+covers all the individual Fourier bumps, as in §10.
+Its raw length is \(O_f((DM+W+D)^{1/3})\).
+This is a fixed power below the given root spacing, since
+\(D\le n^{1-\eta}\), \(W\le n^{1-\eta}D^{2/3}\), and
+\(M\le n^{2+o(1)}\). Schippa gives
+\(a_6\le n^{-6}\exp(O_{f,\eta}(E))\) by the common bump
+triangle inequality. Therefore the start of the return bridge
+costs only \(O(E)+3\log^+(M/n^2)\).
+
+In the entire return/packing portion one still works in the
+torsion-free full group \(\mathbb Z^4\) (or \(\mathbb Z^3\)
+without rounding). Only the lower projection has finite torsion.
+The compact-dual argument for the separated-rank cover works
+in any fixed integer dimension by taking that many tiny
+independent axis frequencies to recover the integer coordinates.
+All usage of \(\pi\) in the bridge is either its homomorphism
+property, the largest projected return atom, or disjoint physical
+translates by different projected labels. No Freiman
+theorem for unbounded torsion is required.
+
+For the final chart add integer addresses for the true
+remainder \(x^2-D\lfloor x^2/D\rfloor\) and, if rounding,
+for \(e=f(x)-W\lfloor f(x)/W\rfloor\). Intersect the address
+lattice with the relation that \(e\) modulo \(D\) equals
+the last readout modulo \(D\); all genuine address differences
+satisfy this. On the true zero-lower slice \(x=x^2=0\),
+the coarse square read is among \(O(1)\) true integers.
+Moreover a third reading divisible by \(D=d^3\) has
+last readout zero mod \(D\). For each of these \(O(1)\)
+coarse square choices, the appropriate coset of
+\(\ker\pi\) is bounded by the same disjoint-translates packing
+that bounds the zero kernel: the translates by representatives
+of distinct projected labels remain disjoint. Thus the
+cubic divisible vertical cardinality is at most
+\(O(1+W/D)\) times the packing bound, with \(O(1)\)
+in the unrounded test. The factor \(1+W/D\), rather
+than \(W\), uses the genuine lattice congruence.
+Now use **the first** exact-vertical occupancy estimate
+\( |X'|\ll d D_d \exp(o(\log n))\), not its unrestricted
+cube-root version. Since \(d(1+W/D)\ll n^{1-\eta}\)
+(up to changing the fixed gap by a constant), and the rank
+and packing losses can be taken smaller than that gap,
+the final contradiction in the return bridge is unchanged.
+This yields the same fixed-order \(\exp(-AE)\) and
+logarithmic-power \(n^{-c_\alpha}\) relative estimates under
+their respective height hypotheses as in that checkpoint.
+
+The conclusion does not exclude the real cubic low-fold
+model: here \(D\le n^{1-\eta}\), where a typical low-fold
+set can still have roughly \(n^2/D\) true score aliases, far
+larger than the relative power saved. Raising the modulus
+to the order \(n^2\) by just widening the square bucket
+would give caps of raw length \(n^{4/3}\), not \(n\).
+Nor do the equal coarse square reads give true equality
+of raw squares. These are separate gaps.
