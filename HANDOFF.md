@@ -1,3 +1,18 @@
+## Scalar cut / both target blocks exchanged (OPEN)
+
+[Full-source double swap](notes/original-full-source-double-swap-curves.md)
+(2026-12-14): the two-reading graph bound now covers **any two**
+of the four original orientations, including opposite ones.
+After removing anti-only moving fibres, two different orbits
+force sextic tests for the same tangent at both labels. A
+degree-13 rank certificate tolerates, rather than denies, the
+universal anti line. The genuine old-prime weighted price is
+still \(\lesssim(T_8/p)d^{2/3}\sqrt J K^{-1/6}\) at a typical
+\(p\asymp n\), \(K=T_8/n^5\ge1\), for characteristic-zero
+degree-\(d\) tests with \(J\) shared target tags. No supply or
+arbitrary same-prime modular lift follows. Next: use physical
+growth to attack excess without assuming such a short cover.
+
 ## Scalar cut / the genuine old marked inventory (OPEN)
 
 [Actual curves on the native ledger](checkpoints/original-old-mark-actual-curve-graph.md)

@@ -1,5 +1,18 @@
 # STATUS
 
+## Proved: any two of the original four physical orientations (OPEN scalar cut)
+
+The [opposite pair](notes/original-full-source-double-swap-curves.md)
+now joins the adjacent pairs for true arbitrary per-positive-source
+bounded-degree correspondences. The bound is
+\(\lesssim n^{5/2}\sqrt{T_8}\), with the same
+[marked and displacement-preserving version](checkpoints/original-old-mark-actual-curve-graph.md).
+The [whole-pencil check](experiments/original_double_swap_jets.py)
+has 80 projective certificates over algebraic slopes via a
+37-dimensional span, both anti-only identities and positive
+eighth-moment samples. These estimate test hits and do not
+force them, so they do not settle the scalar upper.
+
 ## Proved: source-specific characteristic-zero tests at the same old mark (OPEN scalar cut)
 
 [Calibrated physical crossings](checkpoints/original-old-mark-actual-curve-graph.md)
