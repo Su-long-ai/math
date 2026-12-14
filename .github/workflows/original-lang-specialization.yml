@@ -39,5 +39,5 @@ jobs:
       - name: Check specialization with the two inputs explicit
         run: |
           lake env lean WeakLang.lean | tee report.txt
-          grep -q 'weakBL_Q_closed.*depends on axioms' report.txt
+          grep -F "'OAI.NumberTheory.Vojta.weakBL_Q_closed' depends on axioms: [propext, Classical.choice, Quot.sound]" report.txt
           if grep -Eq 'sorryAx|declaration uses .sorry.' report.txt; then exit 1; fi

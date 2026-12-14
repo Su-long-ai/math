@@ -23,9 +23,9 @@ theorem weakBL_Q_finite_off
       Set.Finite {x : sp ℚ ⟶ X |
         x ≫ π = spMap (algebraMap ℚ ℚ) ∧ Set.range x ⊆ Zᶜ} := by
   classical
-  haveI : IsIntegral X := GeometricallyIntegral.isIntegral_of_subsingleton π
+  have : IsIntegral X := GeometricallyIntegral.isIntegral_of_subsingleton π
   let p := h.projective π hp
-  haveI : IsProper π := p.proper
+  have : IsProper π := p.proper
   let lf := (h.variety π).log (inferInstance : Smooth π)
   have hne : (∅ : Set X) ≠ Set.univ := Set.empty_ne_univ
   have hi : Birat (𝟙 X) := by
@@ -62,7 +62,7 @@ theorem weakBL_Q_closed
     ∃ Z : Set X, IsClosed Z ∧ Z ≠ Set.univ ∧
       ∀ x : sp ℚ ⟶ X, x ≫ π = spMap (algebraMap ℚ ℚ) → Set.range x ⊆ Z := by
   classical
-  haveI : IsIntegral X := GeometricallyIntegral.isIntegral_of_subsingleton π
+  have : IsIntegral X := GeometricallyIntegral.isIntegral_of_subsingleton π
   obtain ⟨Z, hclosed, hproper, hfin⟩ := weakBL_Q_finite_off h hC X π hp hdim K hK hb
   let B : Set (sp ℚ ⟶ X) := {x |
     x ≫ π = spMap (algebraMap ℚ ℚ) ∧ Set.range x ⊆ Zᶜ}
@@ -72,15 +72,15 @@ theorem weakBL_Q_closed
     exact Scheme.Spec.map_id _
   have hcr (x : sp ℚ ⟶ X) (hx : x ≫ π = spMap (algebraMap ℚ ℚ)) :
       IsClosed (Set.range x) := by
-    haveI : IsClosedImmersion x := isClosedImmersion_of_comp_eq_id π x (hx.trans hid)
+    have : IsClosedImmersion x := isClosedImmersion_of_comp_eq_id π x (hx.trans hid)
     exact x.isClosedEmbedding.isClosed_range
   have hpr (x : sp ℚ ⟶ X) : Set.range x ≠ Set.univ := by
     intro hu
-    haveI : Subsingleton X := ⟨fun a b => by
+    have : Subsingleton X := ⟨fun a b => by
       obtain ⟨s, hs⟩ : a ∈ Set.range x := by rw [hu]; exact Set.mem_univ _
       obtain ⟨t, ht⟩ : b ∈ Set.range x := by rw [hu]; exact Set.mem_univ _
       exact hs.symm.trans ((congrArg (fun y : sp ℚ => x y) (Subsingleton.elim s t)).trans ht)⟩
-    haveI : Subsingleton (TopologicalSpace.IrreducibleCloseds X) := ⟨fun S T => by
+    have : Subsingleton (TopologicalSpace.IrreducibleCloseds X) := ⟨fun S T => by
       apply TopologicalSpace.IrreducibleCloseds.ext
       ext a
       constructor
