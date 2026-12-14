@@ -17,5 +17,7 @@ dominance from positive dimension. Avoid it in
 [DenseColumns](GoldbachResearch/Lang/DenseColumns.lean),
 [BaseChange](GoldbachResearch/Lang/BaseChange.lean).
 The first geometric reduction passed [Lean](https://github.com/Su-long-ai/math/actions/runs/49402981122).
-Next check the explicit [piece](GoldbachResearch/Lang/DominantPiece.lean)
-and test the level derivation on arbitrary field extensions in CI.
+The [explicit piece and level derivative passed](https://github.com/Su-long-ai/math/actions/runs/49404584838).
+See [the checkpoint](checkpoints/original-lang-generic-sequence.md)
+for priority and proof boundaries. Next independently rebuild the
+earlier upstream integral theorem against the exact requested statement.
