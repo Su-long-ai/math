@@ -1,0 +1,92 @@
+# Fixed PTE: true-axis masks, prime-grid flattening, and the remaining real quadratic offset
+
+2026-12-14. Independent support branch for L-goldbach-cut-5b31165ddb202c44682a5942.
+These are **obstruction consequences** of fixed-order no-PTE, not an unrestricted cubic mean value or fixed-order PTE theorem. All masks and bank elements in §§1–4 are on actual integral tuples. The countermodel in §5 is explicitly **not** made of cubic-root moments. Finite regression is not claimed in this note.
+
+## 1. Finite-order convention and the exact weighted dual statement
+
+Write \(e(t)=\exp(2\pi i t)\), \(V(x)=(x,x^2,f(x))\), where \(f\) is a fixed integer cubic, and \(S_j=j(V(X)-V(X))\). A bank in \(S_j\) has a genuine \(j\)-against-\(j\) signed word for each element. Assume no fixed-order vertical witness through some \(K\): \(S_K\cap\{(0,0,z):z\ne0\}=\varnothing\). All statements use only the indicated finite orders, since words pad with identical terms. If all fixed orders fail along a sequence, any fixed choice here is legitimate. Whenever using injectivity of \(\pi_{12}\) on \(S_j\), require \(2j\le K\), not merely \(j\le K\).
+
+For arbitrary complex weights \(w_x\), define
+\[
+ F_w(\alpha,\beta,\gamma)=\sum_{x\in X}w_x e(\alpha x+\beta x^2+\gamma f(x)).
+\]
+For \(s\le K\), its \(L^{2s}\) norm in \((\alpha,\beta)\) is **identical at every real \(\gamma\)**: every term of the moment with exact lower score zero has exact third score zero. This holds for all weights, not just the unweighted polynomial. Put \(D_s=|s\pi_{12}V(X)|\ll_s M^3\). Expanding \(F_w^s\), Cauchy in its \(D_s\) true lower Fourier coefficients gives
+\[
+ \sup_{\alpha,\beta}|F_w(\alpha,\beta,0)|\le
+ D_s^{1/(2s)}\sup_{\alpha,\beta}|F_w(\alpha,\beta,\gamma)|.
+\]
+Replacing \(w_x\) by \(w_xe(-\gamma f(x))\) gives the reversed comparison. More precisely the vector \((e(\gamma f(x)))_{x\in X}\) is in \(D_s^{1/(2s)}\) times the absolutely convex hull of the lower atom vectors \((e(\alpha x+\beta x^2))_x\), by support-function separation in \(\mathbb C^X\) viewed as a real vector space. Thus each entire cubic phase on the actual alphabet has an **exact** complex-measure representation by real lower twists with total variation at most \(D_s^{1/(2s)}\). Finite dimensional compactness supplies a finite atomic representation if desired. It is **not** a representation by linear twists alone or by prescribed rational lower twists.
+
+## 2. Any finite family of true bank masks is simultaneously compulsory
+
+Let \(E_i\) be any nonempty finite banks in fixed \(S_{j_i}\); put \(G_i(\theta)=|E_i|^{-1}\sum_{v\in E_i}e(\theta\cdot v)\). For fixed \(s,t_i\), if \(s+2\sum_i t_i j_i\le K\), then
+\[
+ \int_{\mathbb T^2}|F_1(\alpha,\beta,\gamma)|^{2s}
+             \prod_i |G_i(\alpha,\beta,\gamma)|^{2t_i}\,d\alpha\,d\beta
+\]
+is exactly independent of real \(\gamma\). Expanding the masks adds only actual signed words, of order at most \(2\sum_i t_i j_i\). A term surviving lower orthogonality therefore has third score zero on the enlarged **true** word. No artificial periodic wrap is inserted. This proof works for signed masks too, though positivity is used next.
+
+At \(\gamma=0\) the physical box \(|\alpha|\le c/M,\ |\beta|\le c/M^2\), for a sufficiently small constant depending only on the fixed orders, gives a lower bound \(\gg n^{2s}/M^3\). On that box every normalized bank sum has modulus at least \(1/2\) and \(|F_1|\ge n/2\). Hence for any fixed \(\epsilon>0\), taking \(s,t_i\) large fixed in terms of the height exponent and \(\epsilon\), every \(\gamma\) has a **common** point with \(|F_1|\ge n^{1-\epsilon}\) and all \(|G_i|\ge n^{-\epsilon}\). Otherwise the product is everywhere at most \(n^{2s-2\min(s,t_i)\epsilon}\), smaller than the positive lower. This argument requires neither an upper bound for the full moment nor large original individual \(\gamma\)-slices in these banks. It supplies a constraint, not a small absolute list of permissible \(\beta\)'s.
+
+## 3. Critical true product chart and the size of its central axis
+
+Now assume the near-six low-fold model \(M=n^{2+o(1)}\), \(|j f(X)|\le n^{2+o(1)}\) at each fixed \(j\). Use the cubic weighted Vinogradov estimate in the form \(J_{s,3}(X)\ll_\varepsilon M^\varepsilon n^{2s-6}\), \(s\ge6\) fixed; replacing \(x^3\) by a fixed cubic \(f\) does not change the exact moment equations after the first two are fixed. This is the weighted interval theorem applied to the sparse coefficients \(1_X\), followed by the trivial \(n^{2s-12}\) padding in the integrand. See [Wooley's nested efficient congruencing](https://arxiv.org/abs/1708.01220). For each exact vector \(v\), its signed coefficient \(R_s(v)\) is at most \(J_{s,3}(X)\) by the absolute Fourier coefficient bound for the nonnegative polynomial \(|F_1|^{2s}\).
+
+Consequently at any fixed \(s\ge6\) the following **physical** banks are large:
+* \(K_0=S_s\cap\{z=0\}\) has at least \(n^{4-o(1)}\) elements, by Cauchy over the actual cubic total, costing only \(|s f(X)|\).
+* \(K_\infty=S_s\cap\{u=0\}\) has at least \(n^{4-o(1)}\) elements, by Cauchy over the actual first sum, costing only \(O_s(M)\).
+* \(B_s=\{b:(0,b,0)\in S_s\}\) has at least \(n^{2-o(1)}\) elements, by Cauchy over the two labels \((u,z)\) jointly, costing at most \(O_s(M)|s f(X)|\).
+
+The quotient \(\pi_{13}S_j\) has at most \(n^{4+o(1)}\) elements. Suppose it reaches \(n^{4-o(1)}\) at a fixed order. This is an explicit hypothesis for the chart and modular conclusions here; it is provided if both genuine axis transversals in the \((x,f(x))\) comparison are available. For each such \((u,z)\) fix one actual \(b\); then adding the entire \(B_r\) in a fixed fold of the true graph gives
+\[
+ |\pi_{13}S_j|\,|B_r|\le |S_{j+r}|\ll_{j+r} M^3=n^{6+o(1)}.
+\]
+This uses \(\pi_{12}\)-injectivity of the actual graph, so \(2(j+r)\le K\) is needed. It implies \(|B_r|\le n^{2+o(1)}\) for every fixed \(r\) in scope. In particular each fixed equal-\((u,z)\) fibre has differences in such a true bank, and size at most \(n^{2+o(1)}\).
+
+Select one representative from each first-coordinate fibre of \(K_0\), and one representative from each third-coordinate fibre of \(K_\infty\). The preceding bound shows that the genuine transversals
+\[
+ A_1=\{(u,b_1(u),0):u\in U\},\qquad
+ A_3=\{(0,b_3(z),z):z\in Z\}
+\]
+each have at least \(n^{2-o(1)}\) choices. With \(B=B_s\) written on the second axis, \(P=A_1+B+A_3\) is a literal direct product of size \(n^{6-o(1)}\); the first and third labels recover the two representatives and then the second recovers \(B\). Its \((u,b)\) projection is also injective by no-PTE. Hence \(B+b_3(Z)\) alone is direct and has \(n^{4-o(1)}\) physical second coordinates in an interval of length \(O_s(M^2)\).
+
+Since \(P+V(X)\) is inside a fixed graph fold with \(O_s(M^3)\) elements, average the actual \((p,x)\) pairs over their sum. **One common real integral translate** \(t-P\) contains at least \(n^{1-o(1)}\) original \(V(x)\)'s, giving
+\[
+ x^2=t_2-b_1(t_1-x)-b_3(t_3-f(x))-b_x,\qquad b_x\in B.
+\]
+For arbitrary fixed equal-sum signed folds of the \(u\)-labels of \(A_1\) (or the \(z\)-labels of \(A_3\)), the corresponding \(b_i\) defect belongs to the appropriate actual \(B_r\), since both the first and third coordinates cancel. This is a shared real two-bank chart, not an assertion that either section is affine. The selected raw roots have density only \(n^{-5+o(1)}\) in the entire parameter product.
+
+## 4. Strong weighted modular flatten from the same kernels
+
+Under §3, let \(p\asymp Q=n^{\lambda}\), fixed \(0<\lambda\le2\), be typical in a prime interval. Divisor averaging on \(B_{2s}\) and \(\pi_3 S_s\), both of size at most \(n^{2+o(1)}\) and polynomial height, gives
+\[
+ |B_{2s}\cap p\mathbb Z|,\quad |\pi_3 S_s\cap p\mathbb Z|
+       \ \ll n^{2-\lambda+o(1)}.
+\]
+Indeed each nonzero integer is divisible by only \(O_{\lambda}(1)\) primes in the interval. Allow a subpower Markov loss to get a common typical set of primes. The first coordinate allows \(O_s(1+M/p)\) genuine multiples. For fixed real first and third values \(u,z\), any two second coordinates of \(S_s\) have their difference in \(B_{2s}\); if both are multiples of \(p\), the resulting fibre is bounded by the displayed true kernel. Therefore
+\[
+ |S_s\cap (p\mathbb Z)^3|\ll n^{3(2-\lambda)+o(1)},\qquad
+ J^{\bmod p}_{s,3}(X)\ll n^{2s+o(1)}p^{-3}.
+\]
+The modular moment bound follows by summing \(R_s(v)\) over these true aliases, each at most \(n^{2s-6+o(1)}\). Applying arbitrary unit-bounded fixed real offset weights preserves the upper bound, since coefficient magnitudes are bounded by the unweighted counts. Thus at **every** real offset \(\theta_0\in\mathbb T^3\), its full \(p^3\)-grid contains at most \(n^{2s\epsilon+o(1)}\) samples with \(|F_1|\ge n^{1-\epsilon}\). This is a full-grid result, not an upper for a \(\beta\)-adaptive supremum.
+
+If \(p\asymp n^{2+\eta}\) with fixed \(\eta>0\), then for almost all such primes neither true kernel has any nonzero multiple: the union of its prime divisors has size at most \(n^{2+o(1)}\) against \(n^{2+\eta+o(1)}\) primes. Also \(p>2sM\). The only full alias is now the exact zero vector, and for every offset the averaged weighted moment is the exact weighted integer moment. This is an exact modular cubature, not an exact interpolation of arbitrary real phases.
+
+The barrier is quantitative even at \(p\asymp M\): \(\alpha\) offsets in a \(1/p\) cell require only subpower many \(1/M\) subcells (up to tolerance), while \(\beta\) offsets require \(M^2/p=n^{2+o(1)}\), the same order as the number of output \(\gamma\) samples. Do not multiply the per-offset bound and claim a power saving.
+
+## 5. A synthetic chart saturating the real-offset loophole
+
+Let \(L=n^2\), \(Q/L\to\infty\) subpolynomially, and take \(n\) triples \((u_i,r_i,z_i)\) with \(u_i,z_i\) independent random injections into \([L]\) and \(r_i\) independent uniform in \([L]\). Set
+\[
+ V_i=(u_i,r_i+Qz_i,z_i).
+\]
+For any fixed order, once \(Q\) dominates that order times \(L\), equality of the second score implies equality of the third, since the signed \(r\)-difference is smaller than \(Q\). The real score-fold support is \(O_s(L)\); raw first and real \((u,z)\) folds have the expected near-maximum capacities \(n^{2-o(1)}\) and \(n^{4-o(1)}\), respectively, at sufficiently large fixed orders on a suitable deterministic sequence.
+
+Here is a simultaneous verification of the claims by the probabilistic method. For a nonpermutation tuple collision, some distinct index has nonzero signed multiplicity. Reveal all other sampled labels in each independent coordinate. Each of the three real coordinate equations fixes at most one remaining label in that coordinate. Its probability is at most \(1/(L-n)\) for an injected label and at most \(1/L\) for \(r\). The fixed-order full moment expectation is \(O_s(n^s+n^{2s}/L^3)\); the analogous \((u,z)\) estimate is \(O_s(n^s+n^{2s}/L^2)\), and the raw first estimate is \(O_s(n^s+n^{2s}/L)\). Markov, followed by slow diagonalization (or just a finite union bound for the finitely many uses), gives these with a subpower loss. The cardinal lower bounds follow by Cauchy; raw two-fold energy is \(n^{2+o(1)}\). The full graph has exactly the support and moment upper exponents used in §§2–4, including the physical axis bounds and the typical complete prime-grid flattening. Scaling \(z_i\) by \(L^2\) retains all the exact collision and support claims and puts its physical height at the usual cubic scale.
+
+Nevertheless for every real \(\gamma\in[0,1]\), take \(\alpha=0\) and \(\beta=-\gamma/Q\). Then the exponential sum at these real frequencies is \(\sum_i e(-\gamma r_i/Q)=(1-o(1))n\) in modulus. For score scaled by \(L^2\) take \(\beta=-\{L^2\gamma\}/Q\) instead. The interval of moving quadratic offsets has length \(1/Q=n^{-2-o(1)}\), still \(n^{2-o(1)}\) cells on the physical \(1/M^2\) scale. Hence even a near-perfect standard-modulus grid bound cannot resolve the continuum by itself. This example violates the genuine equations \(b=x^2,\ z=f(x)\); it is not a candidate counterexample to the fixed-order PTE problem or the stated eighth-moment theorem.
+
+## Next falsifiable step
+
+Use the actual cubic origin of the two bank sections in §3 to rule out the base-\(Q\) type of carry encoding in §5. In concrete terms, seek a power saving for the \(\beta\)-offset count after simultaneously taking the \(K_0,K_\infty,B\) masks at the same real \(\gamma\), or exhibit true same-\((u,b)\) distinct-\(z\) words directly. The modular result is already at the sharp exponent in the synthetic model, so merely re-averaging complete prime grids with generic small-growth hypotheses cannot be credited as that step.
