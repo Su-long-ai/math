@@ -1,3 +1,22 @@
+## Scalar cut / fixed-power projected saving below constant amplitude (OPEN)
+
+[Retuned quadratic menus](checkpoints/original-below-constant-retuned-quadratic-menu.md)
+(2026-12-14). For \(M\le n^{2+o(1)}\), \(0<\alpha\le1\) fixed,
+the leading angles allowing amplitude
+\(\ge n\exp(-(\log n)^{1-\alpha})\) have measure at most
+\(n^{-2-c\alpha}\) **even with an arbitrary angle-dependent linear
+phase**. A quadratic phase from the \(q\)-grid can simultaneously
+be retuned for almost all \(q\) at each scale through \(n^2\),
+including almost all native primes; a typical real progression of
+that many phases works too. The exceptional grids are uniform over
+bounded weights. At order \(\lfloor(\log n)^\rho\rfloor\), true words
+with the same raw sum and square residue at a good modulus give a
+power saving for the conditional close-score probability even after
+also imposing an arbitrary scalar residue of modulus \(n^{2+c'\rho}\)
+for small \(c'>0\). Not fixed order and not a fixed power-small
+normalized amplitude. Next test growth between fixed and these
+orders in a near-sixth model. The scalar eighth moment stays open.
+
 ## Scalar cut / disjoint words with a genuine modular tag (OPEN)
 
 [One mixed row](checkpoints/original-mixed-real-modular-disjoint-pte.md)

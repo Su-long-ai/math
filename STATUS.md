@@ -1,5 +1,25 @@
 # STATUS
 
+## Proved: projected spectrum beats exponent two with retuned lower phases (OPEN scalar cut)
+
+[Below-constant spectrum](checkpoints/original-below-constant-retuned-quadratic-menu.md):
+power \(n^{-2-c\alpha}\) at normalized threshold
+\(\exp(-(\log n)^{1-\alpha})\), at critical height, with continuous
+linear compensation and a typical quadratic grid of size up to
+\(n^2\); power \(n^{-c\alpha}\) for unrestricted quadratic compensation.
+One fixed-order lower flattening on a subset enjoying inherited
+amplitude gives an upper bound for the **final** projected return
+of the original selection. The return bridge then controls all
+translated chart fibres, with a true square-coordinate lift.
+Consequently at length \(\lfloor(\log n)^\rho\rfloor\) the score
+collision probability conditional on equal raw sum and equal
+square residue on a good grid is at most \(n^{-2-c'\rho}\).
+A further scalar congruence of modulus \(D\) and a score window of
+width \(2W\) incur only \(D+2W\). [Finite regression](experiments/original_retuned_projection.py)
+checks both digit conventions, rotations, displacements and a genuine
+exceptional grid. No bound of this strength on all moduli, at fixed
+order or for the full scalar moment is asserted.
+
 ## Proved: mixed physical/modular vertical separation on disjoint true sets (OPEN scalar cut)
 
 [Mixed bridge](checkpoints/original-mixed-real-modular-disjoint-pte.md):
