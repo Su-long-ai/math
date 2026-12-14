@@ -1,0 +1,21 @@
+name: True chord polynomial affine fibres
+on:
+  push:
+    branches:
+      - 'research/astra63-secant-algebra'
+    paths:
+      - 'notes/support-astra63-true-chord-polynomial-affine-fibres.md'
+      - 'experiments/astra63_true_chord_polynomial_fibres.py'
+      - '.github/workflows/astra63-true-chord-polynomial-fibres.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-ledger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/astra63_true_chord_polynomial_fibres.py
