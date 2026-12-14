@@ -202,3 +202,28 @@ Indeed if \(\rho\) is this distance and is nonzero, choose a unit coefficient ve
 At \(\gamma_*\), the complement of the high cells contributes at most \(n^{2s-2s\eta}\). Inside each cell Taylor expansion about its center (with \(\ell^1\le1\) and genuine \(u,b\)-heights \(O_j(M),O_j(M^2)\)) gives \(|P|\ll_{j,t} n^{-t\eta}\); even integrating over all of these cells costs at most \(O_{j,t}(n^{2s-2t\eta})\) in total. The two integrals are **exactly equal** by §2, now using the signed coefficients of \(P\) and the support \(E-E\). Choose \(s,t>(3C+4A)/(2\eta)\) with a fixed margin. Here \(s\) was not used to count the cells. This yields the distance bound with only \(n^{14\eta+o(1)}\) available centers and a fixed number of jets per center.
 
 With the §3 distinct direct product \(E=P=A_1+B+A_3\), average the approximate equality over its independent \(u\) and central-axis \(B\) factors. Their averaging operator is an \(L^2\) contraction. The remaining polynomial factors are fixed-degree polynomials in \(b_3(z)\), since a surviving factor \((b_1(u)+b_3(z)+b)^d\) expands by the ordinary binomial identity. Thus for each real \(\gamma_*\), the full vector \(z\mapsto e(-\gamma_* z)\) on the chosen true \(Z\) is within \(O(n^{-A})\) of the span of the \(n^{14\eta+o(1)}\) prescribed high-\(\beta\) modes on \(z\mapsto b_3(z)\), together with bounded-order polynomial jets. Sign convention can be reversed throughout. This is a forced approximate interpolation statement on the entire true transversal. It places no bound on the coefficients in an ill-conditioned basis, so it is not a claimed Wiener-norm estimate for that **sparse** span. The full-support Wiener estimate in §1 has a different proof and scope. In particular, selecting a real \(\gamma_*\) for which this sparse span cannot approximate its score phase with polynomial accuracy remains open; avoiding each subspace merely exactly would not suffice.
+
+## 9. One common sparse subspace; the exact toric discriminator
+
+The same separation proof in §8 works with the target phase vector at **any other actual near-high point** \(\theta_*\) in place of the constant vector. Fix \(\gamma_*\) and its chosen high-cell jets as before. If the target evaluation has distance \(\rho\) from that same one span, pick orthogonal \(P\) with \(|P(\theta_*)|=\rho\). In the slice at the target's third coordinate, a real physical box of radii
+\[
+    c\,\min(\rho,n^{-\eta})/M,\qquad
+    c\,\min(\rho,n^{-\eta})/M^2
+\]
+around the target gives \(|P|\ge \rho/2\) and \(|F_1|\ge n^{1-\eta}/2\). Its integral is at least a constant times
+\[
+   n^{2s-2s\eta}\rho^2\min(\rho,n^{-\eta})^2/M^3 .
+\]
+To compare this to the \(\gamma_*\) upper bound, use a **weaker** threshold \(n^{1-\eta_1}\) there, with \(\eta_1>\eta\) fixed (for instance \(2\eta\)); only that slice's covering count changes to \(n^{14\eta_1+o(1)}\). Choose the fixed \(s,t\) with \(s(\eta_1-\eta)\) and \(t\eta_1-s\eta\) larger than the fixed height and desired distance budgets. Orthogonality again gives distance \(O(n^{-A})\) for every such target. In particular, with \(E=V(X)\), **one** \(n^{O(\eta)+o(1)}\)-dimensional span anchored at third coordinate zero approximately contains the actual phase vectors of all the high points from the no-PTE slices. The target threshold \(n^{1-\eta}\) is available by the unmasked all-\(\gamma\) moment comparison using another sufficiently large fixed order.
+
+The corresponding **exact** complex-geometric assertion is false for genuine polynomial roots at rank less than \(n/3\). Consider the toric parametrization on \((\mathbb C^*)^3\),
+\[
+  (u,v,w)\longmapsto (u^x v^{x^2} w^{f(x)})_{x\in X}.
+\]
+If the inverse image of a complex linear subspace \(W\) projects infinitely often on the \(w\)-coordinate, an irreducible algebraic curve in that inverse image has nonconstant \(w\) (take a generic algebraic curve section of a component dominating the \(w\)-line, or a curve through a point with nonzero differential of \(w\)). On the projective normalization of that curve, a nonconstant meromorphic \(w\) has a place where \(\operatorname{ord}(w)\ne0\). The monomial coordinate functions have orders
+\[
+ x\,\operatorname{ord}(u)+x^2\operatorname{ord}(v)+f(x)\operatorname{ord}(w).
+\]
+As a function of \(x\), this is a degree-three polynomial with nonzero leading coefficient. At most three members of \(X\) have any one order. Taking one coordinate function of each distinct order gives at least \(n/3\) linearly independent functions on that curve: in any nonzero constant linear combination, the smallest-order term is unique and cannot cancel. Coordinate functions of a vector in \(W\) span a space of dimension at most \(\dim W\), a contradiction.
+
+This exact algebraic argument allows arbitrary complex \(W\) and doesn't require a ridge shape. It does **not** give a lower bound at polynomial numerical precision for the distance from the toric phase surface to \(W\), or exclude a union of many short approximate components projecting onto the whole unit \(w\)-circle. Existing §8 separation only gives arbitrary fixed \(n^{-A}\) precision under arbitrarily large fixed no-PTE orders, not exact inclusion. A quantitative tube theorem at this scale (or a low-complexity chart extracted from the resulting tube) would be a new sufficient step.
