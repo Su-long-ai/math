@@ -1,3 +1,20 @@
+## Scalar cut / inherited fourth-scale pairs and simultaneous true tests (OPEN)
+
+[The sparse row test](checkpoints/original-sparse-line-pruning.md)
+(2026-12-14) answers the previous moving-coefficient question
+on inherited rows of selected product moduli. For critical-height
+roots with minimal joint growth and second-scale raw growth,
+at \(Q=n^{4/5+o(1)}\) a typical row has \(m=n^{1/5+o(1)}\)
+roots. A preassigned finite list of scalar tests including the
+actual cubic and the raw sum simultaneously has only subpower
+many joint triples per fibre; each row eighth moment on that
+list is at most \(m^{4+o(1)}\), even before thinning.
+[Every two-coordinate quotient](notes/original-sparse-line-pruning.md)
+sees at least \(m^{4-\epsilon}\) positive six-sums,
+even if chosen after the row. A fresh \(p\asymp m\) gives joint
+exponent six modulo \(p^2\) on high fixed folds at prescribed loss.
+Mixed-row score collisions and the unconditional scalar cut remain open.
+
 ## Scalar cut / simultaneous occupancy for all three moments (OPEN)
 
 [The common-power test](checkpoints/original-three-prime-powers.md)

@@ -1,0 +1,18 @@
+name: Inherited cubic row line and plane tests
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'notes/original-sparse-line-pruning.md'
+      - 'checkpoints/original-sparse-line-pruning.md'
+      - 'experiments/original_sparse_line_pruning.py'
+      - '.github/workflows/original-sparse-line-pruning.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_sparse_line_pruning.py

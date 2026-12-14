@@ -1,5 +1,21 @@
 # STATUS
 
+## Proved under minimal joint growth: line pruning and the fixed-mesh endpoint
+
+[Line proof](notes/original-sparse-line-pruning.md)
+· [simultaneous endpoint](checkpoints/original-sparse-line-pruning.md)
+· [finite arithmetic](experiments/original_sparse_line_pruning.py).
+At height \(n^{2+o(1)}\) and joint signed folds at most \(n^{6+o(1)}\),
+a sufficiently fine fixed chain of prime cuts inherits fourth-scale
+growth of every pair \((y^2+a y,y^3+b y)\), up to fixed loss.
+With initial raw growth \(n^{2-o(1)}\) this extends to all
+two-coordinate quotients. The terminal longer jump at product
+exponent \(4/5\) makes each preassigned scalar defect stock
+subpower with a fixed chain. A near-sixth score hypothesis is
+needed only to put the true normalized scores from all rows
+inside one common sixth-scale alphabet. No mixed-row estimate
+sufficient for the original moment is claimed.
+
 ## Proved: three-coordinate profile at every fixed prime power
 
 [Profile and moving planes](notes/original-three-prime-powers.md)
