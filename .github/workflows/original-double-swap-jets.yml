@@ -1,0 +1,16 @@
+name: Double-swap jets over the whole tangent pencil
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'experiments/original_double_swap_jets.py'
+      - '.github/workflows/original-double-swap-jets.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_double_swap_jets.py
