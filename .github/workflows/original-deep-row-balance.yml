@@ -1,0 +1,19 @@
+name: Deep row balance and unequal prime products
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'notes/original-deep-row-balance.md'
+      - 'notes/original-unequal-jet-kernels.md'
+      - 'checkpoints/original-deep-row-balance.md'
+      - 'experiments/original_deep_row_balance.py'
+      - '.github/workflows/original-deep-row-balance.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_deep_row_balance.py
