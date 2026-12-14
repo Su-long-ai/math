@@ -1,3 +1,20 @@
+## Scalar cut / one fixed marking, many independently retuned slots (OPEN)
+
+[Root Gram cover](notes/original-octet-gram-cover.md) and
+[retuned grid tests](checkpoints/original-retuned-octet-grid.md)
+(2026-12-14). On an indicator ratio maximizer, subpower-high
+responses of the original octets force a subpower translate cover
+by **single-root** peaks. Up to seven slots can use different
+phases. Thus at almost every prime of size \(n\) only subpower
+many bounded-degree polynomial tuples can be high after removing
+constants and a common score twist, if one slot is then fixed.
+At critical height the balanced four-slot signal can instead have
+arbitrary real linear compensation at every tooth. At low fixed-fold
+growth this works on the same prime square with an additional
+first-digit quadratic retuning. Test what happens with no fixed
+slot, retaining the unavoidable score freedom. No unrestricted
+fifth-power bound.
+
 ## Scalar cut / balanced octets compared to independent words (OPEN)
 
 [Return operator](notes/original-balanced-octet-return-operator.md) and

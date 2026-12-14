@@ -1,5 +1,24 @@
 # STATUS
 
+## Proved: root-correlation test on arbitrary character families (OPEN scalar cut)
+
+[Covering lemma](notes/original-octet-gram-cover.md):
+the positive pair kernel from the true matched eighth moment
+has hyperbounded powers after trimming high row sums; trace Jensen
+turns large marked Gram averages into independent root Gram
+averages. There is also a weighted Markov version. A common slot
+can anchor **seven independently retuned** positions; simply testing
+a ratio between two varying slots fails for general phases.
+[Native consequences](checkpoints/original-retuned-octet-grid.md)
+include polynomial tuples at the same prime, a true real linear
+compensation at independent grids and a same-prime extension through
+the critical-size leading prime power under low fixed-fold score
+growth. The mask can contain a common real displacement, not one
+changed per tooth. [Checks](experiments/original_retuned_octet_grid.py)
+include an exact row budget, numerical tests of the seven-slot
+inequality and an exceptional single-prime example. None excludes
+an isolated prescribed winner.
+
 ## Proved: balanced true-octet return test (scalar cut OPEN)
 
 [Positive square comparison](notes/original-balanced-octet-return-operator.md):
