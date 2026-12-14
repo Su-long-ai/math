@@ -1,5 +1,19 @@
 # STATUS
 
+## Proved: the product of prime counts, and genuine square displacements at two zeros
+
+[All-coordinate translation and zero estimate](notes/original-prime-vector-flag.md)
+and [the true cofactor application](checkpoints/original-prime-vector-flag.md).
+Conditional on the critical low-fold model, the actual equations
+\(\Delta_1=\Delta f=0\) admit \(n^{2-\epsilon-o(1)}\) distinct
+nonzero \(\Delta_2\)'s, while all underlying chords in each word
+have one common cofactor times primes at the prescribed scale.
+The [finite audit](experiments/original_prime_vector_flag.py)
+checks a directional flag, exact reflection, fifth-scale dilation,
+and the same eight-distinct-root example rescaled at three cofactors.
+There is no supplied common shift retaining the alphabet, no
+reduction of word length to eight, and no scalar closure.
+
 ## Proved: aggregate true prime-table contributions (scalar cut OPEN)
 
 The [summed-table proof](notes/original-summed-prime-translations.md)

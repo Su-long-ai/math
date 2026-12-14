@@ -1,3 +1,18 @@
+## Scalar cut / vector prime flags and doubly pinned tables (OPEN)
+
+[Vector prime growth](notes/original-prime-vector-flag.md)
+(2026-12-14): in any fixed dimension, fixed-order signed growth
+pays the product of the prime inventories outside successive
+linear subspaces, up to any arbitrarily small fixed power.
+In the critical near-sixth low-fold model, at every
+\(R=n^{\beta+o(1)}\), \(0<\beta<1\),
+[one true chord table per cofactor](checkpoints/original-prime-vector-flag.md)
+gives \(Rn^{-\epsilon}\) different nonzero integer square defects
+with **both** raw and score defects zero on each of
+\((M/R)n^{-o(1)}\) cofactors. The words have fixed but possibly
+large length. This does not put a new bound on the original
+scalar octets.
+
 ## Scalar cut / nonzero verticals across the prime tables (OPEN)
 
 [Sum before discarding](notes/original-summed-prime-translations.md)
