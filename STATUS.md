@@ -1,5 +1,24 @@
 # STATUS
 
+## Sparse cubic cut via weak Lang, 2026-12-14
+
+[Argument](notes/original-cubic-lang-global-argument.md)
+· [external inputs](notes/original-lang-interface-audit.md)
+· [review](checkpoints/original-cubic-lang-global-argument.md)
+· [finite checks](experiments/original_cubic_lang_global_argument.py).
+
+**PROVED:** WBL over $\mathbb Q$ implies
+$T_6\ll_{f,\epsilon}M^\epsilon |A|^3$, hence
+$T_8\ll_{f,\epsilon}M^\epsilon |A|^5$, including arbitrary lower
+terms and sparse inputs. The cited OpenAI Vojta/strong Lang preprint
+provides WBL by either of two explicit specializations. The resulting
+paper-level conclusion uses that external result and Davidson–Wooley
+Proposition 2.1; it is conditional if the external inputs are treated
+as provisional. Four independent mathematical reviews of the draft
+checked the derivation, not a new proof of all source theorems.
+Finite checks are not a Lean verification of the whole chain.
+Upstream acceptance is separate.
+
 ## Proved at any fixed excess: actual phase alignment and nested common readings
 
 [Proof](notes/original-common-offset-live-row-fans.md)

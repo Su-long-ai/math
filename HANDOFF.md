@@ -1,3 +1,26 @@
+## Scalar cut / global argument via Lang (2026-12-14)
+
+[Proof: sparse sixth and eighth moments for arbitrary integral cubics](notes/original-cubic-lang-global-argument.md)
+· [arithmetic and family interfaces](notes/original-lang-interface-audit.md)
+· [review and regression](checkpoints/original-cubic-lang-global-argument.md).
+
+**PROVED implication from weak Bombieri–Lang over the rationals.**
+The precise WBL input is supplied by the cited December 11 OpenAI
+preprint (Theorem A, or C(i) plus its geometric theorem). With those
+external results the original estimate follows for every sparse set
+and every amplitude. If treating the recent preprints provisionally,
+read the conclusion as conditional on those inputs. No claim of an
+end-to-end Lean proof, external acceptance or a proof of the usual
+Goldbach conjecture.
+
+The inhomogeneous Davidson–Wooley lift gives one exceptional hypersurface
+for all ternary levels. The $O_{f,\epsilon}(n^2)$ exceptional triples
+each have $O_{f,\epsilon}(M^\epsilon n)$ matches by the binary divisor
+bound. Thus $T_6\ll M^\epsilon n^3$ and $T_8\le n^2 T_6$.
+Four separate mathematical reads of the fixed draft found no blocking
+gap. Older OPEN entries below describe the prior approaches; the Lang
+route does not assume any unproved secant or angular estimate.
+
 ## Scalar cut / common exact offset and genuinely aligned rows (OPEN)
 
 [Two-level menus](notes/original-common-offset-live-row-fans.md)
