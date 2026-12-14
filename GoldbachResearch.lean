@@ -24,3 +24,7 @@ import GoldbachResearch.PinnedThreeRootAlgebra
 import GoldbachResearch.Lang.GenericMoment
 import GoldbachResearch.Lang.Partials
 import GoldbachResearch.Lang.Charts
+
+import GoldbachResearch.Lang.Constants
+import GoldbachResearch.Lang.DenseColumns
+import GoldbachResearch.Lang.Powers

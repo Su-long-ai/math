@@ -32,7 +32,8 @@ theorem aeval_graphPoly {K : Type*} [CommSemiring K] [Algebra ℚ K]
   apply Finset.sum_congr rfl
   intro i _
   rw [← Polynomial.aeval_algHom_apply ev]
-  simp [ev, graphArgument, MvPolynomial.aeval_C]
+  simp only [ev, graphArgument, map_add, map_sum, map_mul, map_pow,
+    MvPolynomial.aeval_X, MvPolynomial.aeval_C, Sum.elim_inl, Sum.elim_inr]
 
 theorem eval_graphPoly (f : Polynomial ℤ) (d D : ℕ)
     (C : Fin 3 → Fin D → ℤ) (v : Fin 3 → ℚ) (u : Fin D → ℚ) :
@@ -49,7 +50,7 @@ theorem aeval_graphPoly_intCast {K : Type*} [CommRing K] [Algebra ℚ K]
   have hcast : (algebraMap ℚ K).comp (Int.castRingHom ℚ) = Int.castRingHom K := by
     apply RingHom.ext
     intro z
-    simp [RingHom.comp_apply]
+    simp
   rw [aeval_graphPoly]
   apply Finset.sum_congr rfl
   intro i _

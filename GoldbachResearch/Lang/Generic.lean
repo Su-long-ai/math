@@ -56,12 +56,12 @@ private theorem build_row (P : GraphRing D) (h : ¬ PrincipalOpenBound P)
     if hi : i < S.card then (S.equivFin.symm ⟨i, hi⟩).val else 0
   refine ⟨N, v, u, ?_, ?_⟩
   · intro i j hi hj heq
-    simp only [u, dif_pos (hi.trans_lt hcard), dif_pos (hj.trans_lt hcard)] at heq
+    simp only [u, dite_eq_left (hi.trans_lt hcard), dite_eq_left (hj.trans_lt hcard)] at heq
     exact congrArg Fin.val (S.equivFin.symm.injective (Subtype.ext heq))
   · intro i hi
     have hm : u i ∈ S := by
       rw [show u i = (S.equivFin.symm ⟨i, hi.trans_lt hcard⟩).val from
-        dif_pos (hi.trans_lt hcard)]
+        dite_eq_left (hi.trans_lt hcard)]
       exact (S.equivFin.symm _).property
     obtain ⟨hl, hn⟩ := hS _ hm
     refine ⟨hl, ?_⟩
