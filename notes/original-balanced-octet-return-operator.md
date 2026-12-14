@@ -146,8 +146,8 @@ polynomial \(W_c\). For even \(j\) and any fixed displacement
 \]
 Expand half the factors conjugated, take absolute values, and use the
 nonnegative coefficients of \(K\) and the reality of the unmarked
-\(W\). A product of different masks or different fixed translations
-works in the same expansion. A mask can depend on the entire octet,
+\(W\). For the integral of a product of \(j\) moduli with different
+masks or different fixed translations, use (6) and Hölder. A mask can depend on the entire octet,
 the prime, and the external displacement. It may **not** be changed
 as a function of the integration variable. There is no replacement of
 a marked, signed coefficient by its absolute value in the original
@@ -183,7 +183,7 @@ sums over \(a=1,\ldots,q-1\), put \(u_j=\sum W_w(a/q)^j\) and
                              (1+u_j^{3/4}v^{1/4})^\sigma .
 \]
 The \(1\)'s cannot both just be removed. A sharper pointwise check
-comes from (4) **before** interpolation: on the character group
+comes from the weighted Minkowski sum above **before** interpolation: on the character group
 \(\mathbb Z/q\) take \(v_z=1+\epsilon\cos(2\pi az/q)\) for
 \(a\not\equiv0\bmod q,\ 0<\epsilon<1\). Write
 \(c_z=\cos(2\pi az/q)\), \(m_2=\mathbb E_z c_z^2>0\).

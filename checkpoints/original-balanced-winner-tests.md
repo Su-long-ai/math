@@ -180,6 +180,12 @@ integral defining the winner, is **not** interchangeable between
 them. This is a countermodel to relying only on bounded binary
 multiplicity, depth-two congruence and the size of the integer
 ledger; it is not a counterexample with true cubic scoring.
+Indeed \(x_1=1,\ Z_1=1+\ell^4\), and for fixed \(0\le\eta<1\)
+at most \(\ell^{(2+\eta)/3+o(1)}\) of the roots can even satisfy
+\(|x_i^3-Z_i|\le\ell^{2+\eta}\): by congruence their actual cubes
+then lie in a three-axis box with the two digit generators and
+one \(\ell^2\)-generator of length \(O(\ell^\eta)\). Use the same
+cubic occupancy estimate as in §2, now at fixed rank.
 A next test is to preserve the full integer cubic relation in an
 upper for the same retuned, signed return, rather than just control
 how many neighbors can be high.
