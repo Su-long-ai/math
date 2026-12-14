@@ -1,0 +1,17 @@
+name: Mixed real and modular rows with disjoint true words
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-mixed-real-modular-disjoint-pte.md'
+      - 'experiments/original_mixed_pte_disjoint.py'
+      - '.github/workflows/original-mixed-pte-disjoint.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_mixed_pte_disjoint.py

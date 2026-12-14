@@ -1,5 +1,26 @@
 # STATUS
 
+## Proved: mixed physical/modular vertical separation on disjoint true sets (OPEN scalar cut)
+
+[Mixed bridge](checkpoints/original-mixed-real-modular-disjoint-pte.md):
+orders \(t_0\le t\le\log n\), law of maximum atom \(1/n\), critical
+height \(M\le n^{2+o(1)}\), spacing \(n^{1-o(1)}\),
+\(D\le Q\le n^{1-\eta},\ W\le n^{3-\eta}\). On a genuine equal
+raw, common square bin (width \(Q\)), common scalar residue
+(modulo \(D\)) pair of words, a repeated letter anywhere or
+absolute score difference \(\le W\) costs at most
+\(n^{-c\alpha}\) conditionally at order
+\(t=\lfloor(\log n)^\alpha\rfloor,\ 0<\alpha\le1\).
+There is a stronger-than-prescribed logarithmic gain at sufficiently
+large fixed order under the precise height hypothesis in the note.
+The true lattice lift sums all translated projected fibres at cost
+\(O(D+W)\), not \(O(DW)\). Includes the exact-square version, a
+weighted extension and arbitrary additive tags with the product
+cost. [Exact finite tests](experiments/original_mixed_pte_disjoint.py)
+check both rounding conventions, unequal square sums, nonuniform
+laws and genuine fifth-scale controls. The available congruence
+depth and the size of a critical scalar kernel still do not meet.
+
 ## Proved: fixed-order PTE at quantitative critical height; scalar n⁵ OPEN (2026-12-14)
 
 [Proof and true finite checks](checkpoints/original-return-bridge-bounded-pte.md).

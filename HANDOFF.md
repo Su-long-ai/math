@@ -1,3 +1,21 @@
+## Scalar cut / disjoint words with a genuine modular tag (OPEN)
+
+[One mixed row](checkpoints/original-mixed-real-modular-disjoint-pte.md)
+(2026-12-14). For \(M\le n^2\exp(B\log n/\log\log n)\) and
+\(n^{1-o(1)}\)-separated roots, choose **any** integer
+\(D\le n^{1-\eta}\). At a sufficiently large fixed order there
+are \(\ge\exp(P\log n/\log\log n)\) pairwise disjoint actual
+\(t\)-subsets, for any fixed \(P\), with the same raw sum, square
+sums in one length-\(D\) bin, the same score residue modulo \(D\),
+and integer scores pairwise separated by \(>n^{3-\eta}\).
+A relative estimate, arbitrary additive tags at a width cost and
+a logarithmic-power-order power saving are proved. The exact
+first-two-sum version with distinct cube sums works for arbitrary
+roots without spacing. This does not reach \(D\asymp n^2\).
+Test full-return flattening of nonzero within-residue chords with
+the residue varying between positions. The original scalar goal
+remains open.
+
 ## Scalar cut / bounded-order true vertical return (OPEN)
 
 [Condition on the same actual walk returning](checkpoints/original-return-bridge-bounded-pte.md)
