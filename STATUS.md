@@ -1,5 +1,20 @@
 # STATUS
 
+## Sparse cubic cut: source-backed input, two checked endpoints, 2026-12-14
+
+[Direct count](notes/original-lang-lean-specialization.md)
+· [family uniformity](notes/original-lang-family-generic.md)
+· [checkpoint](checkpoints/original-lang-specialization.md).
+
+**Paper proof with the cited results:** the full sparse $T_8$ estimate.
+Weak rational non-density is now checked from the pinned published
+solution sources; the proof from a uniform rational graph open to
+$T_8\ll M^\epsilon n^5$ is checked separately. No restriction on
+amplitude, density or the lower-order coefficients. Two independent
+family arguments supplement the original citation. The intervening
+algebraic geometry remains a paper proof; neither an end-to-end Lean
+certificate nor upstream acceptance is asserted.
+
 ## Sparse cubic cut via weak Lang, 2026-12-14
 
 [Argument](notes/original-cubic-lang-global-argument.md)

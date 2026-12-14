@@ -5,13 +5,27 @@ Shared research workspace for the current Goldbach lemma and related experiments
 ## Current target
 
 - Goldbach task: `L-goldbach-cut-5b31165ddb202c44682a5942`
-- Current formal state from the latest recovered checkpoint: one remaining `sorry`.
-- Residual regime:
-  [
-  0 < \varepsilon \le \tfrac12,\qquad
-  M^{\varepsilon/2} < |A| < M^{1-\varepsilon/2}.
-  ]
-- The local/fixed-defect estimates are already available; the unresolved issue is the global nonzero-defect aggregation without losing an extra factor of (M).
+- [Paper proof for all integral cubics](notes/original-cubic-lang-global-argument.md)
+  and [external theorem audit](notes/original-lang-interface-audit.md).
+- [Direct eighth-moment proof and formalization map](notes/original-lang-lean-specialization.md)
+  · [independent family proof](notes/original-lang-family-generic.md)
+  · [checked revisions and open formalization boundary](checkpoints/original-lang-specialization.md).
+
+The paper proof gives the unrestricted sparse estimate using weak
+Bombieri–Lang over $\mathbb Q$, with the latter supplied by the cited
+December 2026 result. Reading that result as provisional makes the
+conclusion conditional on it. The pinned weak Lang specialization and
+the implication from a uniform rational open to the eighth-moment
+integral are checked in **separate** Lean projects. The intervening
+algebraic geometry is on paper. This is not an end-to-end Lean proof,
+upstream acceptance or the usual Goldbach conjecture.
+
+## Historical elementary route
+
+The previous fixed-defect approach left the global nonzero-defect sum
+open in the sparse regime $M^{\varepsilon/2}< |A|<M^{1-\varepsilon/2}$.
+The Lang argument bypasses that summation rather than proving all of
+its auxiliary conjectures.
 
 ## Layout
 

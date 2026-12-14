@@ -1,3 +1,20 @@
+## Scalar cut / rebuilt weak Lang and direct octet proof (2026-12-14)
+
+[Proof map](notes/original-lang-lean-specialization.md)
+· [independent uniformity proof](notes/original-lang-family-generic.md)
+· [actual jobs, inputs and review](checkpoints/original-lang-specialization.md).
+
+The published setup and strong Lang source were rebuilt and supply the
+weak rational non-density theorem with no setup or Lang premise. In a
+second Lean project **RationalGraphOpen** implies the literal integral
+bound for arbitrary integral cubics, sparse integer sets, real heights
+and every positive exponent. Its proof only uses $2Gn^5+3B^2n$, with
+$G=O(M^{2/d})$ good triples per level and $B=O(n^2)$ bad triples total.
+The missing Lean link is the paper algebraic geometry from weak Lang to
+that open, not an unchecked scalar-energy estimate. No external submission
+or claim of end-to-end formalization. Older OPEN entries refer to other
+approaches.
+
 ## Scalar cut / global argument via Lang (2026-12-14)
 
 [Proof: sparse sixth and eighth moments for arbitrary integral cubics](notes/original-cubic-lang-global-argument.md)

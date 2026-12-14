@@ -1,0 +1,50 @@
+name: Lang specialization over Q
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'experiments/lang_bridge/**'
+      - '.github/workflows/original-lang-specialization.yml'
+permissions:
+  contents: read
+jobs:
+  specialization:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: experiments/lang_bridge
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Pin the formal interface
+        run: |
+          mkdir -p OAI/NumberTheory/Vojta
+          src=OAI/NumberTheory/Vojta/Statements.lean
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/openai/math/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/$src" -o "$src"
+          test "$(git hash-object "$src")" = 66e0824620ed978f2444a17512698bf6621b6fd3
+          echo "Pinned interface $(git hash-object "$src")"
+      - name: Install elan
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build only the pinned statement module
+        run: |
+          MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
+          src=OAI/NumberTheory/Vojta/Statements.lean
+          lake exe cache get $(awk '/^public import Mathlib/{print $3}' "$src")
+          lake build OAI.NumberTheory.Vojta.Statements
+      - name: Check specialization with the two inputs explicit
+        run: |
+          lake env lean WeakLang.lean | tee report.txt
+          grep -F "'OAI.NumberTheory.Vojta.weakBL_Q_closed' depends on axioms: [propext, Classical.choice, Quot.sound]" report.txt
+          if grep -Eq 'sorryAx|declaration uses .sorry.' report.txt; then exit 1; fi
+      - name: Check the two inputs to the alternative family proof
+        run: |
+          lake env lean FamilyInputs.lean | tee inputs.txt
+          for t in exception_for_subfamilies finite_off_over_fg; do
+            grep -F "'OAI.NumberTheory.Vojta.$t' depends on axioms: [propext, Classical.choice, Quot.sound]" inputs.txt
+          done
+          if grep -Eq 'sorryAx|declaration uses .sorry.' inputs.txt; then exit 1; fi

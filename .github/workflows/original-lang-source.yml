@@ -1,0 +1,72 @@
+name: Rebuild Lang source and instantiate weak non-density
+on:
+  workflow_dispatch:
+  push:
+    branches: ['research/astra63-lang-specialization']
+    paths:
+      - 'experiments/lang_bridge/FromRelease.lean'
+      - '.github/workflows/original-lang-source.yml'
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      LEAN_NUM_THREADS: 3
+    defaults:
+      run:
+        shell: bash
+        working-directory: experiments/lang_bridge
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: openai/math
+          ref: 0a7d702ba75db81ba09de7600adeefcd637588c1
+          path: pinned
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lean/OAI/NumberTheory/Vojta/
+            /lean/OAI/NumberTheory/Transcendence/
+            /lean/OAI/NumberTheory/ABC/
+            /lean/OAI/NumberTheory/ExtendedRiemannHypothesis/
+            /lean/OAI/NumberTheory/EffectiveVojta/
+            /lean/OAI/LinearAlgebra/GeneralLinear/
+            /lean/OAI/LinearAlgebra/Unitriangular/
+            /lean/OAI/LinearAlgebra/Determinant/
+            /lean/OAI/MeasureTheory/WeakLimit.lean
+            /lean/OAI/ModelTheory/Ultraproduct.lean
+            /lean/OAI/RingTheory/AdditivePolynomial.lean
+            /lean/OAI/RingTheory/HenselianPair/
+            /lean/lean-toolchain
+      - name: Check source pin and isolate the Lean inputs
+        run: |
+          test "$(git -C ../../pinned rev-parse HEAD)" = 0a7d702ba75db81ba09de7600adeefcd637588c1
+          cmp lean-toolchain ../../pinned/lean/lean-toolchain
+          cp -R ../../pinned/lean/OAI .
+          test "$(git hash-object OAI/NumberTheory/Vojta/Statements.lean)" = 66e0824620ed978f2444a17512698bf6621b6fd3
+          test -f OAI/RingTheory/AdditivePolynomial.lean
+          test -z "$(find OAI -name '*.olean' -print -quit)"
+          df -h .
+      - name: Install elan
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Pin mathlib and obtain its cache
+        run: |
+          MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
+          lake exe cache get
+          df -h .
+      - name: Rebuild the geometric setup and strong Lang
+        run: |
+          lake build OAI.NumberTheory.Vojta.Main WeakLang
+      - name: Specialize and inspect the exact axiom list
+        run: |
+          lake env lean FromRelease.lean | tee report.txt
+          grep -F "'OAI.NumberTheory.Vojta.weakBL_Q_fromRelease' depends on axioms: [propext, Classical.choice, Quot.sound]" report.txt
+          if grep -Eq 'sorryAx|declaration uses .sorry.' report.txt; then exit 1; fi
