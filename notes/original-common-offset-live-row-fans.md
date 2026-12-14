@@ -1,4 +1,4 @@
-# Common real offset, two fixed live rows, and a two-level family of readings
+# Common real offset, fixed aligned rows, and a two-level family of readings
 
 **Proved as an obstruction forced by any fixed power excess.**
 This uses the *same* dyadic part of the real spectrum, including
@@ -47,60 +47,53 @@ Fix \(0<4\sigma<\delta\), put
 Then \(\beta>1/2,\ \beta>2\tau\), and \(\rho=0\) for
 \(C\le2+\delta-4\sigma\).
 
-For a fixed integer \(j\ge2\) and almost every prime
-\(q\in[Q,2Q]\), there is **one** \(u\in[0,1)\), and there
-are two **fixed distinct** residues \(r,s\bmod q\). Put
-\(A_r=3ar+b,\ d_r=f'(r)\), and similarly for \(s\). They may
-be required to satisfy
+For each fixed \(j\ge2\) and almost every prime \(q\in[Q,2Q]\)
+there are **fixed distinct** residues \(r,s\bmod q\), or even
+arbitrary fixed positive numbers of such rows on the two sides.
+Write \(A_r=3ar+b,\ d_r=f'(r)\), and similarly for \(s\).
+For every pair of different chosen rows we can require
 \[
-          A_r d_r A_s d_s\ne0,\qquad A_r d_s-A_s d_r\ne0
-                                   \pmod q.                         \tag{3}
+      A_r d_r A_s d_s\ne0,\qquad A_r d_s-A_s d_r\ne0\pmod q.           \tag{3}
 \]
-Write \(X_r=X\cap(r+q\mathbb Z)\), \(m_r=|X_r|\) and
-\(F_r\) for the original sum on \(X_r\).
-Say a row is **live** at \(\phi\) if \(m_r>0\) and
+Write \(X_r=X\cap(r+q\mathbb Z)\), \(m_r=|X_r|\), and \(F_r\)
+for the original sum on \(X_r\). A row is **aligned** at \(\phi\)
+if
 \[
-  |F_r(\phi)|\ge L^{-1}
-       \max\{m_r V/n,\ \sqrt{m_r}V/\sqrt{nq}\}.                     \tag{4}
+  V/(4q)\le m_r\le Ln/q,\qquad
+  V/(4q)\le \Re\!\left(F_r(\phi)\overline{F(\phi)}/|F(\phi)|\right)
+       \le |F_r(\phi)|\le LV/q.                                      \tag{4}
 \]
-Thus it beats the square-root amplitude by a factor
-\(n^{\sigma/2-o(1)}\) and has at least \(n^{\sigma-o(1)}\)
-roots. This is a modulus assertion; no sign alignment across
-several different angles is assumed.
+Thus its magnitude is at least \(n^{\sigma/2-o(1)}\sqrt{m_r}\).
+This is alignment with the **actual full sum at its own angle**,
+not the assertion of a constant phase across different witnesses.
 
-Use **actual** angles of the form
+On a set of offsets \(u\in[0,1)\) of measure at least
+\(\mu V^2/(Ln^{1+\rho})\), for each single **exact** \(u\)
+there are at least \(q^{j+3}\mu/L\) different pairs \((h,l)\)
+with a common top lift in
 \[
- \theta=\frac{u+h+q^j l+q^{j+2} t}{q^{j+3}}\in\Omega,\qquad
- 0\le h<q^j,\quad 0\le l<q^2,\quad 0\le t<q,                        \tag{5}
+ \theta=\frac{u+h+q^j l+q^{j+2}t}{q^{j+3}}\in\Omega,\quad
+ 0\le h<q^j,\quad 0\le l<q^2,\quad 0\le t<q,                          \tag{5}
 \]
-where the three indices are integers. There are at least
+where all three indices are integers. All chosen first-side
+rows satisfy (4) at \(\theta\) and all chosen second-side rows
+at \(\theta+d\), with that **same** \(t\) (it can vary with
+\(u,h,l\)). Each such \((h,l)\) has at most \(L\) actual \(t\)'s
+in \(\Omega\). The pairs may simultaneously be required to have
 \[
-                   q^{j-2} n^{\delta-2\sigma-\rho-o(1)}            \tag{6}
+\begin{split}
+ \#\{h\}&\ge q^{j-2} n^{\delta+2\tau-2\sigma-\rho-o(1)},\\
+ \#\{l\text{ at }h\}&\ge n^{\delta+2\tau-3\sigma-o(1)}
+                                 \quad\text{at each retained }h .
+\end{split}                                                         \tag{6}
 \]
-different \(h\)'s with all of the following properties.
-
-1. For at least one common \(l,t\), row \(r\) is live at
-   \(\theta\) and row \(s\) at \(\theta+d\).
-2. At each of these same \(h\)'s, at least
-   \(n^{\delta-3\sigma-o(1)}\) different \(l\)'s admit a
-   \(t\) with \(r\) live, and at least as many admit a \(t\)
-   with \(s\) live on its side. Both full-sum amplitudes
-   in (1) are required at each actual witness, even if just
-   one of the two fixed rows is required there.
-3. These two secondary menus have at least
-   \(n^{\delta-3\sigma-\tau-o(1)}\) common \(l\)'s, in
-   addition to the nonempty guarantee above (i.e. take
-   the larger lower bound, not their sum). A common \(l\)
-   uses a single actual \(t\) on both sides.
-
-At **critical** height \(C=2\), take \(j=2\) to get one true
-offset on the \(q^5\)-grid and at least
-\(n^{\delta-2\sigma-o(1)}\) different leading readings.
-At **every polynomial height** the same \(j=2\) gives at least
-\(n^{\delta-3\sigma-o(1)}\) readings on that \(q^5\)-grid.
-The pair \(r,s\) can even be kept fixed on a set of offsets
-of measure at least \(n^{\delta-2\sigma-\rho-o(1)}/q^2\),
-allowing the individual menus to vary with the offset.
+In particular on the \(q^5\)-grid (\(j=2\)), at **every
+polynomial height**, both levels have size at least
+\(n^{\delta+2\tau-3\sigma-o(1)}\); the leading level improves
+to \(n^{\delta+2\tau-2\sigma-o(1)}\) at critical height \(C=2\).
+The total number of pairs is at least
+\(n^{2+\delta-2\tau-5\sigma-o(1)}\), not just the product of
+these two individual lower bounds.
 
 To see the significance of the two levels, write \(x=r+qy\).
 After removing its constant the row phase on the first side is
@@ -122,14 +115,13 @@ linked quadratic readings. They need not have different
 quadratic coefficients. The linear and quadratic parameters
 have not been chosen independently.
 
-## 2. Projection to the actual leading fraction
+## 2. Three projections, all estimated before choosing the rows
 
 Remove the \(O_f(1)\) singular residues \(A_r d_r=0\bmod q\);
 denote the remaining alphabet by \(X^*\) and the sum by \(F^*\).
 By divisor averaging on nonzero raw differences, typically
-\(\sum m_r^2\le L n^2/Q\). The singular rows and indeed any
-bounded number of other rows together have \(O_f(Ln/\sqrt Q)=o(V)\)
-roots. This remains true even if the rows are chosen later.
+\(\sum_r m_r^2\le L n^2/Q\). The singular rows together have
+\(O_f(Ln/\sqrt Q)=o(V)\) roots.
 
 Put
 \[
@@ -170,154 +162,92 @@ of the individual norms.
 Integrate against \(1_\Omega\) and apply Cauchy. Dividing
 the two error bounds by \(n\sqrt\mu\) gives exponents
 \((C-2-\delta)/2+2\sigma\) and
-\((1-\delta)/2-2\tau+\sigma\). The second is at least
-\(\sigma\), and we can get \(\sigma\) itself at **all heights**:
-write \(b_z\) for the coefficients of \(\mathbb E_q(R_q-|X^*|)\).
-Then \(b_0=0\), and for every other \(z\), each ordered chord
-is present for only \(O(1)\) primes. Hence
-\(0\le b_z\le L C_2(z)/Q\), with \(C_2(z)\) the coefficient of
-\(|F|^2\). Expanding a fourth power with these nonnegative
+\((1-\delta)/2-2\tau+\sigma\). More importantly, the
+following argument reaches \(\sigma\) at **all heights** and
+also controls both the top digit and the true individual rows.
+Use two further nonnegative projections on the **whole** input:
+\[
+ D_q(\theta)=q^{-1}\sum_{t\bmod q}|F(\theta+t/q)|^2,\qquad
+ U_q(\theta)=\sum_{r\bmod q}|F_r(\theta)|^2 .
+\]
+For \(B_q=R_q,D_q,U_q\) in turn, let \(b_z\) be the Fourier
+coefficients of \(\mathbb E_q(B_q-\int B_q)\). Then \(b_0=0\).
+An ordered nonzero chord is present for only \(O(1)\) primes,
+since the tests are respectively \(q^3\mid x-y\),
+\(q\mid f(x)-f(y)\), \(q\mid x-y\). Thus
+\(0\le b_z\le LC_2(z)/Q\) where \(C_2(z)\) is the coefficient
+of \(|F|^2\). Expanding the fourth power with these nonnegative
 coefficients gives
 \[
-  \|\mathbb E_q(R_q-|X^*|)\|_4^4\le L T/Q^4,\qquad
-  \frac{1}{\mu}\int_\Omega\mathbb E_q(R_q-|X^*|)
-       \le L(T/\mu)^{1/4}/Q\le L V^2/Q\le L n^{1+\sigma}.
+ \|\mathbb E_q(B_q-\textstyle\int B_q)\|_4^4\le L T/Q^4,\qquad
+ \frac1\mu\int_\Omega\mathbb E_q B_q(\theta)\,d\theta
+       \le n+L(T/\mu)^{1/4}/Q\le LV^2/Q.                             \tag{10}
 \]
-This compares with the *actual* moment, not the conjectural
-one. Together with the pointwise and second-moment bounds
-this gives
-\[
-             \mathbb E_q \int_\Omega R_q\le L n^{1+\rho}\mu.
-\]
-Use positivity of \(R_q\) and Markov twice. For almost every
-prime retain a set \(\Omega_q\subset\Omega\) with measure
-\((1-o(1))\mu\) on which \(R_q\le L n^{1+\rho}\).
-On a fibre of \(\{q^3\theta\}\) meeting \(\Omega_q\),
-(8) applied at any one retained point shows that **at most**
-\[
-                       L q^3 n^{1+\rho}/V^2                        \tag{10}
-\]
-points in that fibre belong to \(\Omega_q\).
-This uses \(|F^*|\ge V/2\) there. The proof did not
-replace a typical prime by a prime chosen separately for each
-angle.
+Here \(V^2/Q=n^{1+\sigma+o(1)}\). The same holds on
+\(\Omega+d\). The right side uses the **actual** eighth moment,
+not its conjectured bound. For \(R_q\), taking the minimum
+with the pointwise and second-moment estimates gives instead
+\(Ln^{1+\rho}\).
 
-## 3. A full set of lifts and its top-digit multiplicities
-
-Averaging (5) over \(0\le u<1\) gives one \(u\) with at least
+By positivity and Markov twice, for almost every prime retain
+a set \(\Omega_q\subset\Omega\) of measure \((1-o(1))\mu\)
+on which
 \[
-                        q^{j+3}\mu/L                              \tag{11}
+ R_q(\theta)\le Ln^{1+\rho},\qquad
+ D_q(\theta), U_q(\theta), U_q(\theta+d)\le LV^2/q .                  \tag{11}
 \]
-different triples \(h,l,t\) in \(\Omega_q\). Fix this \(u\).
-For a fixed \(h\) all these triples are in one fibre of
-\(\{q^3\theta\}\), hence obey (10). For a fixed \(h,l\)
-let \(D_{hl}\) be the number of their \(t\)'s. One has
-\[
-                      D_{hl}\le L n^2/V^2 = n^{2\tau+o(1)}.         \tag{12}
-\]
-Indeed, for the angles in that top-digit orbit, orthogonality
-and the cubic degree bound modulo \(q\) give
-\(\sum_{t\bmod q}|F^*(\theta_0+t/q)|^2
-  \le3q\sum_r m_r^2\le Ln^2\), where \(\theta_0\) is (5)
-with \(t=0\). The same inequality holds at \(\theta_0+d\).
+Different changing \(L\)'s may be used.
+On any fibre of \(\{q^3\theta\}\) meeting \(\Omega_q\),
+(8) at a retained point shows that at most
+\(Lq^3 n^{1+\rho}/V^2\) of its angles are in \(\Omega\),
+since \(|F^*|\ge V/2\) there. On a top-digit fibre
+\(\{q\theta\}\) meeting \(\Omega_q\), at most \(L\) are in
+\(\Omega\), by (11) and the period \(1/q\) of \(D_q\).
 
-Choose one dyadic range \([D,2D)\) for the nonempty \(D_{hl}\),
-retaining at least (11) up to a subpower factor. Discard those
-\(h\) with fewer than \(q^3\mu/(LD)\) retained \(l\)'s;
-the loss can be taken at most half by choosing the factor \(L\)
-sufficiently large. Write \(B_h\) for the surviving set of
-\(l\)'s at a retained \(h\). By (10) the number of such \(h\)'s
-is at least
-\[
-              q^j\mu V^2/(L n^{1+\rho})
-                  =q^{j-2}n^{\delta+2\tau-2\sigma-\rho-o(1)} .        \tag{13}
-\]
-Moreover
-\[
-                     |B_h|\ge n^{\delta+2\tau-3\sigma-o(1)}/D.       \tag{14}
-\]
+## 3. Keep the actual directions and the same top digit
 
-## 4. Fix the two rows without losing the secondary menus
+Fix any retained \(\theta\). At \(\phi=\theta,\theta+d\)
+separately, project all row sums on the unit direction of
+\(F(\phi)\), giving total at least \(V\). Exclude the singular
+rows; this costs \(o(V)\). Exclude rows of size \(>L_1n/q\):
+there are at most \(q/L_1\) and their total amplitude is
+\(\le\sqrt{q U_q(\phi)/L_1}=o(V)\) by choosing \(L_1\)
+sufficiently large and still subpower. Exclude individual
+amplitudes \(>L_2V/q\), costing at most
+\(q U_q(\phi)/(L_2 V)=o(V)\) by the same choice convention.
+The rows of projected value below \(V/(4q)\) can contribute
+at most \(V/4\) more. We are left with \(\gg q/L_2\) rows
+meeting (4), taking \(L\) there sufficiently large.
 
-Use the same probability measure on the nonsingular rows
-throughout: the half-and-half mixture of masses proportional
-to \(m_r\) and to \(m_r^2\). At each \((h,l)\) with
-\(l\in B_h\), the probability of (4), on **either** specified
-side, is at least
+Choose independently uniform row residues for the fixed number
+of slots on each side. At this particular \(\theta\), the
+probability that all are aligned and satisfy (3) is \(\ge1/L\):
+after each choice there are only boundedly many forbidden next
+names, since \(A_r d_s-A_s d_r\) is a nonzero quadratic in
+\(s\) when \(A_r\ne0\bmod q\). By integration we may fix
+this tuple of rows retaining a subset \(E\subset\Omega_q\) of
+measure \(\ge\mu/L\), with alignment at the very same angles.
+
+## 4. Count the exact offsets and their menus
+
+For \(u\in[0,1)\) let \(N(u)\) count all triples in (5) lying
+in \(E\). Its integral is \(q^{j+3}|E|\). For each \(h\)
+the corresponding triples lie in one fibre of
+\(\{q^3\theta\}\), whence
 \[
-              p_* = L^{-1}\max(V/n,\ D V^2/n^2) .                  \tag{15}
+ N(u)\le Lq^{j+3} n^{1+\rho}/V^2.
 \]
-This remains true after excluding any fixed bounded number of
-rows. Here the constant bound may be fixed in advance but the
-exceptional names can be arbitrary. Take the subpower factors
-in the two tests (4) sufficiently generous.
-
-For the first part, at any one of the actual \(D_{hl}\) lifts
-the retained full amplitude after exclusions is at least
-\(V/2\). The discarded low row magnitudes cost at most
+The offsets with \(N(u)\ge q^{j+3}|E|/2\) therefore have at
+least the asserted measure. At any one such \(u\), discard heads
+with fewer than \(N(u)/(2q^j)\) triples. At least half of the
+triples remain; projecting off \(t\) costs at most \(L\) by
+(11), without ever choosing separate lifts for separate rows.
+Thus we have at least \(q^{j+3}\mu/L\) pairs \((h,l)\), with
 \[
-            L^{-1}\{(V/n)\sum m_r+
-               (V/\sqrt{nq})\sum\sqrt{m_r}\}\le 2V/L .
+  \#\{h\}\ge q^j\mu V^2/(Ln^{1+\rho}),\qquad
+  \#\{l\text{ at }h\}\ge q^3\mu/L .
 \]
-This leaves mass \(\gg V/n\) in the first measure.
-For the second part take the same excluded rows at **all** of
-these lifts. Orthogonality over the entire top digit bounds
-the sum of squares by \(3q\) times the sum of squared
-remaining row magnitudes, each independent of \(t\).
-The latter sum of squared magnitudes is therefore
-\(\gg D V^2/q\). The rows failing (4) cost at most
-\[
-         L^{-2}\{(V/n)^2\sum m_r^2+(V^2/(nq))\sum m_r\}
-                 =o(V^2/q)
-\]
-when this \(L\) dominates the previous subpower losses.
-Since \(|F_r|\le m_r\), normalizing the remaining squared
-masses proves the other lower in (15).
-
-For a fixed \(h\) on each side delete rows live at fewer than
-\(p_*|B_h|/8\) of its secondary readings. By averaging the
-deleted live mass over \(l\), at most a quarter of the readings
-lose more than \(p_*/2\) of that probability on each side.
-Thus at least half the \(l\)'s allow a simultaneous choice of
-independent rows, surviving these deletions and live together,
-with probability at least \(p_*^2/4\) **including** requirement
-(3). For after choosing \(r\), the finitely many forbidden
-\(s\)'s can already be excluded in (15): the equation in \(s\)
-is a nonzero quadratic as \(A_r\ne0\bmod q\). The loss from
-deletion was bounded on the original probability space.
-
-Consequently with probability \(\gg p_*^2\) two independently
-chosen rows satisfy (3), both survive and have at least
-\(p_*^2|B_h|/16\) common readings. This follows by comparing
-the expectation to the maximum \(|B_h|\). The number is a
-positive integer, hence at least one. The top digit never
-changes the two row magnitudes, so any retained actual top
-lift for a common reading works. Since
-\[
- \frac{\max(n^{-\tau},D n^{-2\tau})}{D}\ge n^{-2\tau},
- \qquad
- \frac{\max(n^{-\tau},D n^{-2\tau})^2}{D}\ge n^{-3\tau},
-\]
-(14) gives both secondary bounds. Finally average in \(h\):
-one fixed pair works on at least \(p_*^2/L\) times (13),
-which gives (6).
-
-For the offset-measure addendum put \(N(u)\) equal to the
-number of all retained triples in \(\Omega_q\) at that offset
-before dyadic pruning. Restrict to offsets with
-\(N(u)\ge q^{j+3}\mu/4\), preserving at least half of the
-integral of \(N\). Use the largest triple-count dyad at each
-such \(u\), breaking ties by the first index. The same
-discard of small \(B_h\)'s costs at most half the chosen dyad.
-Thus (13) still holds with \(q^{j+3}\mu\) replaced in its
-derivation by \(N(u)\), and (14) is unchanged. Integrating
-the expected number of qualifying heads of a random pair
-over \(u\) therefore gives the lower (6) on that integral.
-All selections are measurable, since the band is measurable
-and the choices are finite. Fix a pair attaining this bound.
-The head count is at most \(q^j\), so the offsets attaining
-at least half the lower bound have at least the asserted
-measure, absorbing constants into \(L\).
+These are exactly (6).
 
 [Localized version and remaining test](../checkpoints/original-common-offset-live-row-fans.md)
 · [finite genuine arithmetic](../experiments/original_common_offset_live_row_fans.py).

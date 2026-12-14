@@ -43,6 +43,7 @@ def fixture(q, j, X, abc, d):
     V, top = 2.0, 2.0*sqrt(n)
     good = defaultdict(dict)
     rare = 0
+    aligned_records = defaultdict(dict)
     for h in range(q**j):
         raw = defaultdict(complex)
         score = defaultdict(complex)
@@ -72,18 +73,32 @@ def fixture(q, j, X, abc, d):
                                + l*(A(r)*y**2/q + D(r)*y/q**2))
                         z += e(arg+side*d*(vals[x]-f(r)))
                     assert abs(abs(z)-abs(amps[r][side])) < 1e-6
-            all_t, sq = [], [0, 0]
+            all_t, sq, dsq = [], [0, 0], [0, 0]
+            aligned = []
             for t in range(q):
                 star, whole = [], []
+                positive = []
                 for side in (0, 1):
                     z = [amps[r][side]*tphase[t*f(r) % q] for r in range(q)]
                     star.append(abs(sum(z[r] for r in regular)))
-                    whole.append(abs(sum(z)))
+                    y = sum(z)
+                    whole.append(abs(y))
+                    dsq[side] += abs(y)**2
+                    positive.append({r for r in regular
+                                     if (z[r]*y.conjugate()).real >=
+                                     V*abs(y)/(4*q)})
                     sq[side] += star[-1]**2
                 actual += star[0]**2
                 if min(star) >= V/2 and min(whole) >= V and max(whole) <= top:
                     all_t.append(t)
+                    aligned.append((t, positive))
+            if aligned:
+                # One top lift for all rows on each side; do not mix lifts.
+                aligned_records[h][l] = aligned[0]
             for side in (0, 1):
+                assert len(all_t)*V**2 <= dsq[side]+1e-6
+                assert dsq[side] <= 3*q*sum(abs(amps[r][side])**2
+                                            for r in range(q))+1e-6
                 assert sq[side] <= 3*q*sum(abs(amps[r][side])**2 for r in regular)+1e-6
                 if all_t:
                     assert len(all_t)*(V/2)**2 <= sq[side]+1e-6
@@ -97,6 +112,33 @@ def fixture(q, j, X, abc, d):
                     continue
                 good[h][l] = (len(all_t), live)
         assert abs(actual/q**3-S) < 1e-5
+
+    def menu(rs):
+        r, s = rs
+        cells = {}
+        for h, block in aligned_records.items():
+            kept = {l: t for l, (t, live) in block.items()
+                    if r in live[0] and s in live[1]}
+            if len(kept) >= 2:
+                cells[h] = kept
+        return cells
+
+    chosen = max(pair, key=lambda rs: len(menu(rs)))
+    cells = menu(chosen)
+    assert len(cells) >= 2
+    for side, r in enumerate(chosen):
+        C = []
+        for h, row in cells.items():
+            for l, t in row.items():
+                k = h+q**j*l+q**(j+2)*t
+                z = {x: base[x]*e((k*vals[x] % N)/N)*dphase[x]**side for x in X}
+                w = sum(z.values())
+                assert abs(w)+1e-7 >= V
+                C.append(sum(z[x] for x in Xr[r])*w.conjugate()/abs(w))
+        assert min(z.real for z in C)+1e-7 >= V/(4*q)
+        assert abs(sum(C)/len(C))**2 + 1e-7 >= V**2/(16*q*q)
+    print("PASS true aligned same-top menus", q, j, chosen, len(cells),
+          min(map(len, cells.values())), sum(map(len, cells.values())))
 
     levels = Counter()
     for row in good.values():
@@ -160,6 +202,19 @@ def packed_raw():
     fourth = sum(v*v for v in convolution(total).values())
     eighth = sum(v*v for v in convolution(C2).values())
     assert 0 < fourth <= eighth
+    for kind in ("raw", "score"):
+        projected = Counter()
+        for p in primes:
+            projected.update(f(x)-f(y) for x in X for y in X
+                             if x != y and ((x-y) if kind == "raw"
+                                           else (f(x)-f(y))) % p == 0)
+        worst = max(sum(v % p == 0 for p in primes)
+                    for v in (abs((x-y) if kind == "raw" else f(x)-f(y))
+                              for x in X for y in X if x != y))
+        count = sum(v*v for v in convolution(projected).values())
+        assert projected[0] == 0 and all(v <= worst*C2[z] for z, v in projected.items())
+        assert 0 < count <= worst**4*eighth
+        print("PASS top projection", kind, worst, count)
     print("PASS exact nonzero raw packing", len(X), len(total), direct,
           "fourth dominated by actual eighth", fourth, eighth)
 

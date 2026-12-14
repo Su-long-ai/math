@@ -73,47 +73,89 @@ all shell heights, including those where \(q^3>M^2\).
 Fix an arbitrarily small \(\epsilon>0\). At a typical prime one
 can require the following at the same time as the
 [common-offset conclusion](../notes/original-common-offset-live-row-fans.md#1-statement-on-genuine-angles-and-roots),
-with an additional loss at most \(n^\epsilon\) in the powers
-in (6) there and in the two secondary counts:
+with an additional loss at most \(n^\epsilon\) in the offset
+measure, the total pair count and the two counts of (6):
 
-* the single exact \(u\) lies in any prescribed interval of
-  length \(n^{-\gamma}\);
+* the exact \(u\)'s lie in any prescribed interval of length
+  \(n^{-\gamma}\);
 * the remaining \(\{q^l\theta\}\), \(2\le l\le j+2\), of every
   retained actual witness can each be required to lie in an
   independently prescribed interval of length \(n^{-\gamma}\).
 
 Here \(\gamma>0\) is sufficiently small depending also on
-\(\epsilon\) and \(j\). The chosen offset and two chosen rows
-may depend on the product box. The second real angle stays
-**exactly** \(\theta+d\). Its corresponding coordinates are
-therefore translated, not independently prescribable.
+\(\epsilon,j\) and the fixed total number \(k\) of rows.
+The chosen offsets and rows may depend on the product box.
+The second real angle stays **exactly** \(\theta+d\); its
+corresponding coordinates are translated, not independently
+prescribable. In this localized version the upper size and
+amplitude cutoffs in (4) of the theorem and the top-digit cap
+are allowed an extra factor \(n^\epsilon\).
 
-To check the assertion, take \(0<\zeta<\epsilon/10\) and
-increase the cutoff on \(R_q\) to \(n^{1+\rho+\zeta}\).
+To check the assertion, take \(0<\zeta<\epsilon/(10k+20)\)
+and multiply all the cutoffs in (11) there by \(n^\zeta\).
 For almost every prime the discarded measure is at most
-\(\mu n^{-\zeta/2}\), by the averaged bounds in §2 of the common-offset theorem
-and Markov. By (4), each of the prescribed product boxes has
-measure \(\gg\mu n^{-(j+2)\gamma}\) inside the original band;
+\(\mu n^{-\zeta/2}\) by the estimates in §2 and Markov.
+By (4) above each product box has measure
+\(\gg\mu n^{-(j+2)\gamma}\) inside the original band;
 compare the normalized bumps with their suprema.
 Choose \((j+2)\gamma<\zeta/4\). Thus after the deletion
-the box has measure \(\gg\mu n^{-\zeta/4}\). Repeat the proof
-of (11) and the dyadic pruning on that set, leaving all
-top-lift counts as inequalities. Formula (10) loses
-\(n^\zeta\), and the lower size in (11) loses \(O(n^{\zeta/4})\).
-The losses in (13) and (14) are consequently smaller than
-\(n^\epsilon\); the probability argument (15) is unchanged.
-A positive but subunit lower on the common count is still a
-nonempty integer menu.
+every box has measure \(\gg\mu n^{-\zeta/4}\).
+Repeat the row selection with \(L_1,L_2\) multiplied by
+\(n^{2\zeta}\), still leaving projected total \(\gg V\).
+The probability loss for the \(k\) rows is at most
+\(Ln^{2k\zeta}\). Both fibre caps incur an extra \(n^\zeta\).
+Consequently the losses in the three counts and the offset
+measure are all smaller than \(n^\epsilon\).
 
-## 3. The two remaining tests
+## 3. Real two-angle chord test
+
+For any nonempty finite family of the actual witnesses at one
+offset, put \(\alpha_i=F(\theta_i)/|F(\theta_i)|\) and form
+\(C_{ir}=\overline{\alpha_i}F_r(\theta_i)\) using **all** rows.
+Average the Hermitian row inner products over independent
+uniform choices of the indices \(i,j\). Thus, without any
+sign simplification,
+\[
+ \mathbb E_{i,j}\sum_r C_{ir}\overline{C_{jr}}
+   =\sum_r|\mathbb E_i C_{ir}|^2
+   \ge q^{-1}|\mathbb E_i |F(\theta_i)||^2\ge V^2/q.
+\]
+The \(x=y\) terms have absolute contribution at most \(n\);
+so for \(V^2/q=n^{1+\sigma+o(1)}\) almost the full lower bound
+survives on true nonzero chords \(q\mid x-y\). The individual
+inner products have modulus at most \(LV^2/q\) by (11) of the
+theorem in its unlocalized version. Therefore if the family
+has power size one may also drop \(i=j\) at negligible cost.
+In the expansion the phase is exactly
+\[
+ \theta_i(f(x)-f(y))+(\theta_i-\theta_j)f(y).
+\]
+The second term uses the rational difference of actual addresses
+at the **same** offset. The argument also works on the displaced
+side with its own true rotations.
+
+In fact on **each chosen row** separately, (4) of the theorem
+gives \(|\mathbb E_i C_{ir}|^2\ge V^2/(16q^2)\).
+The diagonal is at most \(m_r\le Ln/q=o(V^2/q^2)\),
+and individual products have modulus at most \(L^2 V^2/q^2\).
+These lower bounds work also with nonuniform independent
+samples. For example choose \(h\) uniformly from the first
+menu, then \(l\) uniformly from its own secondary menu,
+then one retained common \(t\). Equality of \(h\)'s or of
+\(l\)'s costs a power-small probability by (6), so both
+may be excluded simultaneously at negligible cost. Or fix
+one \(h\) and sample its secondary menu, excluding just
+equal \(l\)'s: now the rational change above is on the
+\(q^3\)-grid and not on the \(q\)-grid. This argument does
+not provide a lower at a **prescribed** address change.
+
+## 4. Remaining gap
 
 At \(C=2,\ j=2,\ \sigma=\delta/8\), for example, the
-unlocalized theorem requires at least \(n^{3\delta/4-o(1)}\)
-different genuine cubic readings, **each** with at least
-\(n^{5\delta/8-o(1)}\) different secondary readings on **each**
-of the two fixed rows. Their intersection has at least one
-actual common secondary reading, and has the stronger lower
-\(n^{5\delta/8-\tau-o(1)}\) when that power is positive.
+unlocalized theorem requires at least
+\(n^{3\delta/4+2\tau-o(1)}\) distinct genuine cubic readings,
+**each** with at least \(n^{5\delta/8+2\tau-o(1)}\) distinct
+common secondary readings on **every** one of the fixed rows.
 The cubic coefficients are spaced by at least \(1/q^2\);
 this is no finer than the inverse cube of the nominal row
 width \(M/q\) here. Two different secondary readings at the
@@ -123,16 +165,12 @@ In particular each secondary menu of size \(J\) gives at least
 \(\sqrt J\) different quadratic readings or at least
 \(\sqrt J\) linear readings at one quadratic value.
 
-One falsifiable target is an upper power-saving against this
-two-level requirement, keeping the common lower retuning in
-(7) of the theorem and the actual two full amplitudes. The
-mere fact that each individual row can support many arbitrary
-quadratic and linear tunings does not address that question.
-A separate test at the **bottom** of the amplitude range is
-whether the true same-row off-diagonal chords can support the
-necessary first-level menu at all its secondary changes.
-A single fixed-offset moment upper which loses the number
-of rows or the number of allowed lower tunings does not yet
-give either test. In particular equidistribution in (4) does
-not say that both individual digits of \(h\) vary at the
-same exact \(u\), or that the two secondary menus agree.
+One falsifiable target is a power saving against the
+two-angle nonzero chord requirement, retaining the common
+lower retuning in (7) of the theorem and the simultaneous
+true directions. Independent row tunings or a single-row
+square-root estimate averaged over freely chosen angles do
+not do this. Another test is whether the first digit alone
+must vary at an exact fixed offset. Equidistribution in (4)
+does not answer it: that statement allows the offset to vary
+inside its box. The scalar moment is still open.
