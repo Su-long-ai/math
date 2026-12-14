@@ -1,5 +1,25 @@
 # STATUS
 
+## Proved: short growing order at a deep scalar modulus (OPEN scalar cut)
+
+[Mixed quadratic menus](checkpoints/original-slow-order-mixed-quadratic-menus.md)
+and [quantitative chord recurrence](notes/support-astra63-quantitative-chord-start-variable-projected-amplitude.md):
+for \(L=\log n,U=\log L,E=L/U,V=\log U,M\le n^2 e^{BE}\),
+an order \(k\le U^{C_0}\) achieves joint raw and cubic return
+\(n^{-4}e^{O(E)}\) or smaller. Distinguish this from a fixed-order
+start with a small fixed exponent loss; the two handle different
+thinnings. For typical mixtures of square grids with product parameter
+\(K\le n^4\) this gives projected measure
+\(\le n^{-\min(2,4-\log_n K)}e^{-cEV}\) at amplitude
+\(e^{-L/U^{C_0+4}}\) with arbitrary linear compensation and bounded
+weights. A separate continuum result has no baseline power factor.
+For \(K\le n^2\) a common row of disjoint subsets with actual integer
+scores separated past a further \(n^2e^{c'EV}\)-modulus is supplied
+at a power of log-log order. [Exact checks](experiments/original_slow_grid_return.py)
+cover both real digit lifts, coarsenings, shifted returns, repeats
+and a true fifth-scale example. No bound at that strength for all
+grids, at fixed order or across the whole spectrum is asserted.
+
 ## Proved: projected spectrum beats exponent two with retuned lower phases (OPEN scalar cut)
 
 [Below-constant spectrum](checkpoints/original-below-constant-retuned-quadratic-menu.md):

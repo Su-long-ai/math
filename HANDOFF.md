@@ -1,3 +1,21 @@
+## Scalar cut / disjoint true rows at a power of log-log order (OPEN)
+
+[Slow mixed grids](checkpoints/original-slow-order-mixed-quadratic-menus.md)
+(2026-12-14). Write \(L=\log n,\ U=\log L,\ E=L/U,\ V=\log U\).
+At \(M\le n^2e^{BE}\), normalized amplitude \(e^{-L/U^{C}}\)
+with arbitrary linear retuning and a typical mixed quadratic grid
+of product parameter up to \(n^2\) has leading-angle measure
+\(\le n^{-2}e^{-cEV}\). The grid can mix an integer denominator
+and a growing number of real rotations. At length \(O(U^C)\),
+without a root spacing assumption, one true row has \(e^{c'EV}\)
+disjoint subsets with identical raw sum, square residue on a good
+grid and score residue modulo **any** \(D\le n^2e^{c'EV}\), their
+integer scores separated by more than \(n^2e^{c'EV}\). This uses
+the [contracting chord start](notes/support-astra63-quantitative-chord-start-variable-projected-amplitude.md)
+and a separate fixed-order start. The order still diverges; test
+growth of a true low-fold host up to this order. No unrestricted
+eighth-moment claim.
+
 ## Scalar cut / fixed-power projected saving below constant amplitude (OPEN)
 
 [Retuned quadratic menus](checkpoints/original-below-constant-retuned-quadratic-menu.md)
