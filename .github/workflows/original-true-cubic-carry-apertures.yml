@@ -1,0 +1,19 @@
+name: Signed power combs on real octets
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'notes/original-true-cubic-carry-apertures.md'
+      - 'notes/original-joint-prime-angular-boxes.md'
+      - 'checkpoints/original-true-cubic-carry-apertures.md'
+      - 'experiments/original_true_cubic_carry_apertures.py'
+      - '.github/workflows/original-true-cubic-carry-apertures.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_true_cubic_carry_apertures.py

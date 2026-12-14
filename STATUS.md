@@ -1,5 +1,23 @@
 # STATUS
 
+## Proved at any fixed excess: true power combs and live row digits
+
+[Gram and signed aperture](notes/original-true-cubic-carry-apertures.md)
+· [joint prime boxes](notes/original-joint-prime-angular-boxes.md)
+· [live rows](checkpoints/original-true-cubic-carry-apertures.md)
+· [actual regressions](experiments/original_true_cubic_carry_apertures.py).
+Assume \(T_8=n^{5+\delta+o(1)}\) on a comparable shell and
+\(H(d)\ge T_8/n^{o(1)}\). A positive first-digit fan on the
+cube of a sublinear prime is now available at critical height
+in every narrow offset interval. More generally simultaneous
+small boxes in any fixed list of eligible prime powers carry
+both actual large endpoints. Choosing the row prime scale from
+the dominant amplitude at critical height gives a matching of
+\(n^{\delta/2-o(1)}\) different first and second digits,
+with a real cell of width \(q^3/M^2\). No score low-growth
+hypothesis; no independent tuning of the lower phases. This
+does not prove the unrestricted scalar estimate.
+
 ## Proved under minimal joint and full raw growth: the exact second-jet exponent
 
 [Unequal powers](notes/original-unequal-jet-kernels.md)

@@ -1,3 +1,20 @@
+## Scalar cut / true prime-power aperture and two-digit matching (OPEN)
+
+[Short aliases](notes/original-true-cubic-carry-apertures.md)
+and [simultaneous boxes](notes/original-joint-prime-angular-boxes.md)
+(2026-12-14) carry the original signed octets, with the old
+mark if wanted, onto narrow translated prime-power averages
+at every fixed excess. Any fixed list of independent prime
+coordinates with degree-times-exponent greater than \(2-\delta\)
+and degree at least two gives simultaneous angular boxes on
+one real angle, with a power-small error in the ledger.
+[On the actual dominant dyadic band](checkpoints/original-true-cubic-carry-apertures.md)
+at critical height there is a two-digit matching of size
+\(n^{\delta/2-o(1)}\) in a single fine real cell, with
+live rows beating their square-root size on both sides of the
+actual displacement. This is **not** a common exact fine offset
+for that matching, or a bound on the central winner.
+
 ## Scalar cut / true second jet at every fixed prime-product scale (OPEN)
 
 [Common powers on unequal primes](notes/original-unequal-jet-kernels.md)
