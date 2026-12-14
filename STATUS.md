@@ -1,5 +1,18 @@
 # STATUS
 
+## Proved under hereditary excess: absolute two- and three-coordinate returns (OPEN scalar cut)
+
+The [new joint bounds](notes/original-excess-joint-returns.md)
+beat \(n^{-6}\exp(-P\log n/\log\log n)\) at a sufficiently large
+**fixed** order depending on \(P\) on the full moment curve,
+provided the hereditary \(n^{5+\delta}\) input has height at
+most \(n^{2+\mu}\) for fixed \(\mu<\delta/4\). The coarse
+extension requires its stated local mass cap. [Marked octet moments](checkpoints/original-excess-joint-returns.md)
+follow at larger order; a mark is not a renormalized event.
+[Exact finite audit](experiments/original_excess_joint_returns.py)
+includes dilated fifth-scale and common-sum controls. No scalar
+upper below exponent six by a fixed power follows here.
+
 ## Proved: any two of the original four physical orientations (OPEN scalar cut)
 
 The [opposite pair](notes/original-full-source-double-swap-curves.md)

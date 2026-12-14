@@ -1,3 +1,17 @@
+## Scalar cut / absolute joint returns below the critical scales (OPEN)
+
+[Hereditary excess and the square vertical](notes/original-excess-joint-returns.md)
+(2026-12-14): on a ratio maximizer with \(T\ge n^{5+\delta}\),
+\(M\le n^{2+\mu}\), \(\mu<\delta/4\), the **absolute** return on
+\((x,x^2,f(x))\) is \(\le n^{-6}\exp(-cE\log t)\),
+\(E=\log n/\log\log n\), at all sufficiently large fixed orders
+through \(t\le\log n\). A true square vertical over raw zero
+supplies the extra lower-law exponent. At critical height there
+is a companion \(n^{-4}\) improvement on \((x,f(x))\) at slow
+growing order. See [actual octets](checkpoints/original-excess-joint-returns.md)
+for fixed masks, still normalized by \(T\). Next: fixed power
+at fixed order, or another way around sparse low-growth alphabets.
+
 ## Scalar cut / both target blocks exchanged (OPEN)
 
 [Full-source double swap](notes/original-full-source-double-swap-curves.md)
