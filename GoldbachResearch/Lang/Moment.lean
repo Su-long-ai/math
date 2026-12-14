@@ -1,13 +1,17 @@
-import GoldbachResearch.Lang.FromLift
-import GoldbachResearch.Lang.Columns
-import GoldbachResearch.Lang.Specialize
-import GoldbachResearch.Lang.Orthogonality
+module
+
+public import GoldbachResearch.Lang.FromLift
+public import GoldbachResearch.Lang.Columns
+public import GoldbachResearch.Lang.Specialize
+public import GoldbachResearch.Lang.Orthogonality
 
 /-!
 The only remaining input is an explicit uniform open of the lifted family.
 It involves no height, sparse set, prime choice, moment or exceptional-root budget.
 See notes/original-cubic-lang-global-argument.md, §§2.1–2.3, for its paper proof.
 -/
+
+@[expose] public section
 
 namespace GoldbachResearch.Lang
 

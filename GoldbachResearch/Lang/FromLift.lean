@@ -1,11 +1,15 @@
-import GoldbachResearch.Lang.Arithmetic
-import GoldbachResearch.Lang.Grid
-import GoldbachResearch.Lang.Boxes
+module
+
+public import GoldbachResearch.Lang.Arithmetic
+public import GoldbachResearch.Lang.Grid
+public import GoldbachResearch.Lang.Boxes
 
 /-!
 The count after specializing the open in the lifted family.  The finite geometric
 hypothesis is isolated in LiftData; it is not an assumption about octets.
 -/
+
+@[expose] public section
 
 namespace GoldbachResearch.Lang
 

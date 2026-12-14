@@ -1,6 +1,10 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-! Count good lifts first by their source triple, then by their translate. -/
+
+@[expose] public section
 
 namespace GoldbachResearch.Lang
 

@@ -1,6 +1,10 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-! A single exceptional polynomial, independent of all levels and heights. -/
+
+@[expose] public section
 
 namespace GoldbachResearch.Lang
 open MvPolynomial

@@ -1,6 +1,10 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-! Choose the degree before the family constants, and the box after them. -/
+
+@[expose] public section
 
 namespace GoldbachResearch.Lang
 

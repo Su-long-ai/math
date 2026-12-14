@@ -1,6 +1,10 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-! The actual integral sum-of-powers lift and its uniform translate bound. -/
+
+@[expose] public section
 
 namespace GoldbachResearch.Lang
 

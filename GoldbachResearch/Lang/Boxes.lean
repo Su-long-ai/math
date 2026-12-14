@@ -1,8 +1,12 @@
-import GoldbachResearch.Lang.DoubleCount
+module
+
+public import GoldbachResearch.Lang.DoubleCount
 
 /-! At least half of each surviving source's lifts avoid the exceptional hypersurface. -/
 
 open scoped NNRat
+
+@[expose] public section
 
 namespace GoldbachResearch.Lang
 

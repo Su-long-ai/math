@@ -1,6 +1,10 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-! Direct count of ordered pairs of quadruples, with no distinctness restriction. -/
+
+@[expose] public section
 
 namespace GoldbachResearch.Lang
 

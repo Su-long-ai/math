@@ -89,7 +89,34 @@ This works for a nonmonotone cubic, for repeated entries or scores, and
 for the empty set. Restricting to any of the subinventories of the cut
 can only lower the cardinality. For real $M\ge1$ use $\lfloor M\rfloor$.
 
-## 4. What is checked, and what is not
+## 4. Two independent algebra checks on the geometric input
+
+The columns in §2.1 of the paper can more generally be
+$B_h=(1,h,h^2)$ for **any distinct positive integer indices**. The old
+choice corresponds to taking the indices $p,2p,\ldots,Dp$. No prime is
+needed for transversality. A single column misses the Fermat cubic by
+positivity of $1+h^3+h^6$, and three span by Vandermonde. For two columns
+with indices $h,k$ the plane is $z=ux+vy$, with $u=-hk$, $v=h+k$.
+If both derivatives of $x^3+y^3+(ux+vy)^3$ vanish, then
+$x^2=-uz^2$, $y^2=-vz^2$. Consequently
+$
+ (1+u^3+v^3)z^2=2uvxy,\qquad
+ ((1+u^3+v^3)^2-4u^3v^3)z^4=0.
+$
+The integer in parentheses is positive because $u<0<v$. It stays
+nonzero in any characteristic-zero field. Thus $z=x=y=0$, as needed.
+This does not use an ordering on an algebraic closure.
+[Transversality.lean](../GoldbachResearch/Lang/Transversality.lean)
+checks the column identities including the directional derivative test.
+
+[Charts.lean](../GoldbachResearch/Lang/Charts.lean) checks the ordinary
+blow-up substitutions of §2.2 for all weights, the last chart and
+exceptional restrictions, nonvanishing of a derivative in a Fermat
+chart, and finiteness of the excluded critical levels. These statements
+are about polynomials and points; they are **not** a formal resolution
+theorem or formal use of adjunction.
+
+## 5. What is checked, and what is not
 
 * [WeakLang.lean](../experiments/lang_bridge/WeakLang.lean) (Lean 4.34.1)
   specializes the pinned geometric setup and strong Bombieri–Lang to

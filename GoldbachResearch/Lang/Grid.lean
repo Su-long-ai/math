@@ -1,8 +1,12 @@
-import GoldbachResearch.Lang.Octets
+module
+
+public import GoldbachResearch.Lang.Octets
 
 /-! The exceptional triples are paid just once, over the actual sparse alphabet. -/
 
 open scoped NNRat
+
+@[expose] public section
 
 namespace GoldbachResearch.Lang
 

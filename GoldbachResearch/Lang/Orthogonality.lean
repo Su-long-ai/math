@@ -1,9 +1,13 @@
-import GoldbachResearch.Lang.Octets
+module
+
+public import GoldbachResearch.Lang.Octets
 
 /-! Orthogonality for the literal scalar eighth moment. -/
 
 open MeasureTheory
 open scoped ComplexConjugate
+
+@[expose] public section
 
 namespace GoldbachResearch.Lang
 

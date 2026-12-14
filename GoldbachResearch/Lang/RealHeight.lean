@@ -1,6 +1,10 @@
-import GoldbachResearch.Lang.Moment
+module
+
+public import GoldbachResearch.Lang.Moment
 
 /-! Real heights, integer inputs and arbitrary subinventories of the original cut. -/
+
+@[expose] public section
 
 namespace GoldbachResearch.Lang
 
