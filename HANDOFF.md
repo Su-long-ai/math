@@ -1,3 +1,16 @@
+## Scalar cut / adjacent projective pair after the full source (OPEN)
+
+[Adjacent curves after all positive sources](notes/original-full-source-adjacent-curves.md)
+(2026-12-14): even an arbitrary bounded-degree correspondence on
+the two third parameters, chosen **per complete positive source**,
+costs \(M^{o(1)}n^{5/2}\sqrt{T_8}\). The constant nonzero
+reciprocal-difference case requires the next jet, not just the
+leading term. The separate moving-prime estimate compares to
+the entire original stock. Neither a short cover nor protection
+against concentration on a thinner prime-marked subinventory
+is automatic. Next test: simultaneous exchange of both target
+pairs, where the infinity configuration has an anti-invariant line.
+
 ## Scalar cut / true plane curves after all four positive sources (OPEN)
 
 [Full-source curve jets](notes/original-source-plane-curve-jets.md)

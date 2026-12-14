@@ -1,5 +1,20 @@
 # STATUS
 
+## Proved: arbitrary adjacent correspondence in the positive matching (OPEN scalar cut)
+
+[Full-source adjacent curves](notes/original-full-source-adjacent-curves.md)
+admit the graph cap \(M^{o(1)}n^{5/2}\sqrt{T_8}\). Opposite-sign
+infinity directions alone cannot carry moving unequal readings;
+two same-sign conjugate directions force two equations on a
+second source, including a quartic for constant nonzero offset.
+The [exact regression](experiments/original_adjacent_source_jet.py)
+uses 120 projective certificates across two split examples
+and actual positive fifth-scale samples. At a bank of \(m\)
+primes a bidegree-\((d,e)\) test per source and prime adds
+\(\lesssim T_8\,m^{-1/((d+1)(e+1))}\). This rules out large
+full-stock concentration under fixed excess, but still requires
+an inverse or pricing of the unsupplied part.
+
 ## Proved: variable plane-curve tests in the full positive matching (OPEN scalar cut)
 
 [Full-source graph](notes/original-source-plane-curve-jets.md):
