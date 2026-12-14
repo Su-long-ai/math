@@ -1,0 +1,79 @@
+name: Pinned scalar cubic cutoff
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'experiments/cubic_upstream/**'
+      - '.github/workflows/original-cubic-upstream.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+        working-directory: experiments/cubic_upstream
+    env:
+      LEAN_NUM_THREADS: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch just the two source trees at the audited revision
+        uses: actions/checkout@v4
+        with:
+          repository: CGandGameEngineLearner/goldbach-proofs
+          ref: 4fb56f0a9e99000d2d2399eb32bf9703a6b01a14
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lean/Conjectures/Goldbach/PolynomialTripleCollisions.lean
+            /lean/Conjectures/Goldbach/PolynomialTripleCollisions/
+            /lean/Conjectures/Goldbach/PolynomialEighthMomentSupport.lean
+            /lean/Conjectures/Goldbach/PolynomialEighthMomentSupport/
+      - name: Verify every source Git object and copy only listed Lean modules
+        run: |
+          test "$(git -C ../../upstream rev-parse HEAD)" = 4fb56f0a9e99000d2d2399eb32bf9703a6b01a14
+          test "$(wc -l < sources.txt)" = 92
+          while read -r oid path; do
+            [[ "$path" =~ ^Conjectures/Goldbach/Polynomial(TripleCollisions|EighthMomentSupport)(/[A-Za-z0-9]+)?\.lean$ ]]
+            src="../../upstream/lean/$path"
+            test "$(git hash-object --no-filters "$src")" = "$oid"
+            install -D -m 0644 "$src" "$path"
+          done < sources.txt
+          test "$(find Conjectures -type f | wc -l)" = 92
+          echo "All 92 upstream sources match the pinned Git objects."
+      - name: Install Lean with the same pinned Mathlib
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          lake exe cache get
+      - name: Verify the support and real-height transfer on its own
+        run: lake build Transfer
+      - name: Build the entire upstream proof from the checked sources
+        run: |
+          lake build Conjectures.Goldbach.PolynomialEighthMomentSupport | tee upstream.log
+          test "$(find .lake/build/lib/lean/Conjectures -name '*.olean' | wc -l)" = 92
+          if grep -Eq 'sorryAx|declaration uses .sorry.' upstream.log; then exit 1; fi
+      - name: Exact transfer to integer supports, real heights and the requested phase
+        run: |
+          lake env lean Exact.lean | tee exact.log
+          python3 - <<'PY'
+          import pathlib, re
+          raw = pathlib.Path('exact.log').read_text()
+          assert 'sorryAx' not in raw and 'declaration uses' not in raw
+          text = ' '.join(raw.split())
+          for t in ['Conjectures.Goldbach.PolynomialTripleCollisions',
+                    'Conjectures.Goldbach.PolynomialEighthMomentSupport',
+                    'GoldbachResearch.Pinned.natural_cubic',
+                    'GoldbachResearch.Pinned.sparse_cubic_eighth',
+                    'GoldbachResearch.Pinned.cut_5b31165ddb202c44682a5942']:
+              assert f"'{t}' depends on axioms: [propext, Classical.choice, Quot.sound]" in text, t
+          print("All five axiom sets match exactly.")
+          PY

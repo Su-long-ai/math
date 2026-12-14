@@ -1,5 +1,25 @@
 # STATUS
 
+## PROVED via upstream — unrestricted sparse cubic integral and exact filtered cut, 2026-12-14 UTC
+
+[Short proof](notes/original-cubic-upstream-exact.md)
+· [Lean](experiments/cubic_upstream/Exact.lean)
+· [source and acceptance records](checkpoints/original-cubic-upstream-exact.md)
+· [Actions](https://github.com/Su-long-ai/math/actions/runs/49406341541/job/152069439226).
+
+For every fixed cubic in $\mathbb Z[X]$, every $\epsilon>0$, every
+real $M\ge1$ and every positive integer support $A\subseteq[1,M]$,
+$T_8(A)\ll_{f,\epsilon}M^\epsilon |A|^5$. This follows from the
+earlier accepted scalar triple bound of @canmeng-fu. The pinned
+upstream parent already proves this at integer heights $M\ge2$.
+All 92 modules rebuilt; both local conclusions and the upstream
+inputs passed the axiom check. The public cut's restricted count
+is also proved here, but its own upstream ID was inactive with no
+separate verdict. No claim of priority or submission.
+
+The older geometric and elementary checkpoints below describe other
+routes. Their remaining steps are not hypotheses of this result.
+
 ## Sparse cubic cut: one generic fibre, 2026-12-14
 
 [Main argument](notes/original-cubic-lang-global-argument.md)

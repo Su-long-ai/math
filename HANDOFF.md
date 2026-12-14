@@ -1,3 +1,30 @@
+## Start here: unrestricted moment and public cut (2026-12-14 UTC)
+
+**PROVED via earlier upstream results.** Read the [short proof](notes/original-cubic-upstream-exact.md),
+[exact Lean declarations](experiments/cubic_upstream/Exact.lean) and
+[replay checkpoint](checkpoints/original-cubic-upstream-exact.md).
+[CI](https://github.com/Su-long-ai/math/actions/runs/49406341541/job/152069439226) rebuilt all 92 pinned upstream Lean modules and
+checked the local proofs. The five audited declarations use only
+`propext`, `Classical.choice` and `Quot.sound`.
+
+No analytic gap remains for this target. The previously accepted
+[triple](https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10495)
+and [eighth-moment](https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10529)
+theorems are credited to @canmeng-fu. Integer orthogonality gives the
+sixth moment as the ordered triple collision count. Then the pointwise
+bound $|S|\le |A|$ gives $T_8\le |A|^2T_6$.
+The exact public cut counts a filtered subset of the ordered octets;
+its separate upstream record was inactive, with no verdict when
+checked. No external submission was made.
+
+**Do not restart from the old decoder or geometric obstruction.**
+Those are independent research routes. A reproducibility check is to
+rerun **Pinned scalar cubic cutoff** at the same revision and require
+five standard axiom lists, including both the unrestricted integral
+and the public filtered predicate. Older entries below record their
+respective historical proof boundaries. Older research-board issues
+track individual routes, not the verification status of this theorem.
+
 ## Scalar cut / single generic fibre (2026-12-14)
 
 [Proof](notes/original-cubic-lang-global-argument.md)
