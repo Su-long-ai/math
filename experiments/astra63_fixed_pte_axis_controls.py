@@ -279,7 +279,6 @@ def shallow_chord_carry_controls():
 def quantitative_chord_start_controls():
     """Finite readback controls for §80; not a test of asymptotic constants."""
     from fractions import Fraction
-    from math import isqrt
 
     controls = 0
     for roots in ((-7, -3, 1, 4, 9), (3, 6, 8, 11, 18, 25), (0, 2, 4, 6, 8)):
@@ -360,7 +359,7 @@ def quantitative_chord_start_controls():
         L = U*E
         C = 5
         theta = Fraction(C,C+1)
-        d = 3*L
+        d = Fraction(3*L)
         J = 0
         while theta**J*L > E:
             step = (C*E+C*d)/(C+1)
@@ -368,7 +367,6 @@ def quantitative_chord_start_controls():
             d = step
             J += 1
         assert d <= (3+C)*E
-        assert isqrt(U**4) == U**2
         controls += 1
     print(f"quantitative joint start: {controls} exact moment, support, and Cauchy checks")
 
