@@ -9,7 +9,20 @@ leaves fewer elementary steps between the geometric input and the target.
 ## 1. The exact remaining input on the counting side
 
 Fix $f\in\mathbb Z[t]$ of degree three. Set $F(x)=\sum_{i=1}^3 f(x_i)$.
-The following is the predicate **UniformGraph** in
+For every $d\ge 2$ put $D=3d-2$. The geometric input
+[**RationalGraphOpen**](../GoldbachResearch/Lang/Rational.lean)
+asks for integer columns $C_h$, a nonzero ideal
+$I\subseteq\mathbb Q[v_1,v_2,v_3,u_1,\ldots,u_D]$, and a constant $K_1$,
+all fixed before $N\in\mathbb Q$ and $v\in\mathbb Q^3$. Each fibre
+$F(v+L(u))=N$ must contain at most $K_1$ rational points $u$ with
+$(v,u)\notin V(I)$. We use the equivalent finite-subset formulation.
+This is exactly the affine graph chart of the family uniformity claim;
+the omitted levels are allowed to have empty intersection with this open.
+
+In [Denominators.lean](../GoldbachResearch/Lang/Denominators.lean)
+choose a nonzero element of $I$ and clear a single common denominator
+of its finitely many coefficients. We thereby obtain the following
+integer input **UniformGraph** in
 [Moment.lean](../GoldbachResearch/Lang/Moment.lean).
 
 For every integer $d\ge2$, writing $D=3d-2$, there exist integer columns
@@ -31,10 +44,11 @@ In its affine graph chart, the complement is proper Zariski closed.
 Take any nonzero rational polynomial vanishing there and clear denominators.
 The displayed points give distinct $[u:1]$ in the required fibre, so the
 very same bound applies. This only asks for integer points of that chart.
-The [second proof of family uniformity](original-lang-family-alternative.md)
-is available if using the stronger geometric and arithmetic inputs directly.
-Neither family argument, nor the projective singularity calculation, is
-a Lean proof here.
+The [generic-point proof](original-lang-family-generic.md) derives the
+single open independently from weak Lang and Abramovich's theorems.
+The [exceptional-locus proof](original-lang-family-alternative.md)
+uses stronger geometric and arithmetic inputs instead. The full
+algebraic-geometric argument remains on paper.
 
 ## 2. Deriving the exceptional and good counts
 
@@ -115,6 +129,10 @@ columns are active, and the remaining differential has zero left kernel.
 Indeed if two column numbers accounted for all the other active slots,
 a quadratic vanishing there but not at the pivot would contradict the
 three vanishing readings.
+[Partials.lean](../GoldbachResearch/Lang/Partials.lean) uses the actual
+formal partial derivatives of the sum of cubes of the three polynomials,
+checks both directions of the gradient test and removes the pivot
+coordinate for the differential rank assertion.
 
 [Charts.lean](../GoldbachResearch/Lang/Charts.lean) checks the ordinary
 blow-up substitutions of §2.2 for all weights, the last chart and
@@ -136,13 +154,14 @@ theorem or formal use of adjunction.
   non-density result from the published solution code, rather than
   from the challenge statements.
 * [The counting side](../GoldbachResearch/Lang) (Lean 4.36.0) starts
-  at **UniformGraph**. It checks the polynomial substitution and
+  at **RationalGraphOpen**. It checks denominator clearing, the passage
+  to **UniformGraph**, the polynomial substitution and
   coefficient, both uses of the grid inequality, the ordered counting,
   and scalar Fourier orthogonality. The final statement
-  [sparse_cubic_eighth](../GoldbachResearch/Lang/RealHeight.lean)
+  [sparse_cubic_eighth_of_rational_open](../GoldbachResearch/Lang/Rational.lean)
   quantifies over integer finite sets and real heights.
 * These are **two separate endpoints**. No import in the counting proof
-  claims a Lean derivation of **UniformGraph** from weak Lang. The paper
+  claims a Lean derivation of **RationalGraphOpen** from weak Lang. The paper
   proof supplies that link via algebraic geometry. The axiom list for
   an implication does not certify its antecedent. See the
   [checkpoint](../checkpoints/original-lang-specialization.md) for
