@@ -1,0 +1,16 @@
+name: Original true vector curves
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'experiments/original_true_vector_curve.py'
+      - '.github/workflows/original-true-vector-curve.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_true_vector_curve.py
