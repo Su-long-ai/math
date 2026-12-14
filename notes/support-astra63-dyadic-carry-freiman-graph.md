@@ -222,3 +222,59 @@ convex strip via its two integer coordinates. It shows why an
 extra actual winding coordinate can be necessary; it is not an
 obstruction to a rank-efficient convex model or to the conjectured
 cubic bound.
+
+
+## 5. Balanced genuine factors of any fixed arity
+
+There is also a separable **score** model. Fix \(R,k\ge1\). Apply
+the chart above at order at least \(\max(2,kR)\) and split its
+free bits into \(R\) groups of as nearly equal total bit lengths
+as possible. At most \(R-1\) existing blocks need to be split;
+reapply the lower-prefix and block colours for the finer reading.
+Address-sum equality in the finer reading implies it in the old
+one by the ordinary linear recombination of each split block.
+The converse follows from the finer no-wrap colour. Thus the
+new address remains a two-way exact model. Write its box as
+\(T_1\times\cdots\times T_R\), and let \(U\) denote its model
+subset of density \(\alpha\ge(3K)^{-O_{k,R}(1)}\).
+Here \(|T_i|\asymp |T|^{1/R}\), with absolute factors, and
+\(|T|/|B|\) is bounded above and below by factors
+\((3K)^{O_{k,R}(1)}\), since the total box size
+is between the modal-domain size and its preceding upper bound.
+Let \(\phi:U\to B\) be the actual score map.
+
+Choose an anchor \(a\in U\) such that at least
+\(\alpha^{2^R}\prod_i |T_i|\) targets \(u\) have every hybrid
+between \(a\) and \(u\) in \(U\). This is iterated Jensen on the
+product of the indicator of \(U\) at the \(2^R\) corners, with
+the two values in each coordinate chosen independently; average
+the resulting count over \(a\). The exact two-sum identities
+on all hybrid rectangles give
+\[
+ \phi(u)=\phi(a)+\sum_{i=1}^R v_i(u_i),\qquad
+ v_i(t)=\phi(a\text{ with coordinate }i\text{ replaced by }t)-\phi(a).
+\]
+Let \(V_i\) consist of the values from the attained \(i\)-coordinates
+of the good targets. Each has size at least
+\(\alpha^{2^R}|T_i|\) and at most \(|T_i|\) by injectivity.
+The retained subset of the original \(B\) has density
+\((3K)^{-O_{k,R}(1)}\) and lies in the true integer product-sum
+\(c+\sum_i V_i\).
+
+In fact addition is injective on \(\prod_i kV_i\). Indeed any
+equality of two such sums is an equality between \(kR\) actual
+anchored-child scores after cancelling the common subtractions.
+Its exact reverse Freiman implication fixes the address sums in
+each separate coordinate group, and the forward implication on
+the \(k\) children from that group fixes its true contribution.
+Thus \(\prod_i |kV_i|\le |kR B|\), and for every \(i\),
+\[
+ |V_i|=|B|^{1/R}(3K)^{O_{k,R}(1)}
+ \quad\text{up to inverse factors},\qquad
+ |kV_i|\le |B|^{1/R}(3K)^{O_{k,R}(1)} .
+\]
+For a near-sixth convolution with uniform-order cutoffs one can
+use a slow diagonal in \(k\) for each fixed \(R\). This still
+only gives separable **scores** with arbitrary one-group
+functions. It gives neither a dense product of actual raw
+roots nor cubes in a small true convex progression.
