@@ -1,5 +1,21 @@
 # STATUS
 
+## Proved: full-source true lists of length n at critical height (OPEN scalar cut)
+
+The [positive-recut integer receiver](notes/original-sextic-leading-height.md)
+costs \(M^{o(1)}[n^5+Jn^4\min(n,1+(M/n^2)^{1/6})]\) for \(J\)
+prescribed vectors per source. [Exceptional quadratic fibres](notes/original-true-vector-sextic.md)
+are paid once; a uniform plane-curve leading-form estimate and
+a univariate resultant of degree 12 handle the remaining sextics.
+A distinct [native marked receiver](checkpoints/original-marked-one-orientation-vector.md)
+gives \(W_p\le n^{2+o(1)}\sqrt{J E_p}\) for \(J\) *residue*
+vectors per source, \(E_p\) the actual marked inventory,
+at typical balanced primes. The latter does not price \(n\)
+free modular choices at fifth scale. [Checks](experiments/original_true_vector_curve.py)
+include two complete six-point infinity certificates, all 27
+line tests, explicit leading resultants and marked lift collisions.
+Neither receiver supplies the short lists for unrestricted input.
+
 ## Proved: mixed chord rectangles and the true joint cone (OPEN scalar cut)
 
 [Mixed pair labels](notes/original-mixed-chord-rectangle-cone.md) cost

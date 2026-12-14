@@ -1,3 +1,19 @@
+## Scalar cut / an entire index for two genuine coordinates (OPEN)
+
+[Height of the true sextic](notes/original-sextic-leading-height.md)
+(2026-12-14). At \(M\le n^{2+o(1)}\), after a full positive
+source is known, **\(n^{1+o(1)}\) actual integer \((A,B)\) vectors**
+in one orientation still cost \(n^{5+o(1)}\) altogether.
+A degree-12 leading resultant supplies the height saving in the
+[sextic fibre argument](notes/original-true-vector-sextic.md).
+Separately at typical native \(p\asymp n\), keeping the true total
+and binary mark, [one affine vector has 18 residue targets](checkpoints/original-marked-one-orientation-vector.md)
+off an explicitly paid exception. Conditional target-vector
+collision costs \(n^{4+o(1)}\), without assuming unique lifts.
+A projective direction need not specify a vector. Next:
+test the unequal proportional-vector collisions in the same class;
+no pricing of all radial variation or original theorem yet.
+
 ## Scalar cut / mixed true chord labels and an early common direction (OPEN)
 
 [One- and two-root secant selectors](checkpoints/original-early-common-secant-directions.md)
