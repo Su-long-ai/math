@@ -3,7 +3,8 @@
 All row operations are exact in F_p. A nonzero pivot in every column
 certifies absence of a common geometric zero, not just of F_p points.
 """
-from itertools import permutations, combinations
+from itertools import permutations, combinations, product
+from collections import Counter, defaultdict
 from original_true_vector_curve import scan
 
 
@@ -110,7 +111,36 @@ def certificate(X,c,p):
     return len(covered)
 
 
+def physical(X, c, p):
+    rows = defaultdict(list)
+    for P in product(X, repeat=4):
+        rows[sum(x**3 + 3*c*x for x in P)].append(P)
+    T = W = Wp = 0
+    for D, members in rows.items():
+        T += len(members)**2
+        for P in members:
+            true = Counter()
+            field = Counter()
+            h = sum((x*x+c)*x for x in P)
+            for Y in members:
+                L = sum((x*x+c)*y for x,y in zip(P,Y))
+                Q = sum(x*y*y-(x*x-c)*y for x,y in zip(P,Y))
+                A = sum((3*x*x+3*c)*(y-x) for x,y in zip(P,Y))
+                C = sum((y-x)**3 for x,y in zip(P,Y))
+                assert A == 3*L-3*h and C == 3*c*sum(P)-3*Q
+                val = (P[0]+1)*L**2 + L*Q + Q**2
+                true[val] += 1
+                field[val % p] += 1
+            W += max(true.values())
+            Wp += max(field.values())
+    assert 0 < W <= Wp <= T
+    print("PASS actual source conics",len(X),c,p,"T,n5,W,Wp",
+          T,len(X)**5,W,Wp)
+
+
 if __name__ == "__main__":
     assert certificate((144,300,101,291),0,307) == 30
     assert certificate((39,72,38,19),1,151) == 30
     print("PASS 60 projective rank certificates")
+    physical(range(1, 13), 0, 11)
+    physical(range(1, 13), 1, 13)
