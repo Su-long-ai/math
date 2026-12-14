@@ -1,0 +1,18 @@
+name: Real and modular jet thresholds
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'notes/original-real-jet-rows.md'
+      - 'checkpoints/original-real-jet-rows.md'
+      - 'experiments/original_real_jet_rows.py'
+      - '.github/workflows/original-real-jet-rows.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_real_jet_rows.py
