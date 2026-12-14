@@ -54,6 +54,8 @@ jobs:
           MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
           lake exe cache get
+      - name: Verify the support and real-height transfer on its own
+        run: lake build Transfer
       - name: Build the entire upstream proof from the checked sources
         run: |
           lake build Conjectures.Goldbach.PolynomialEighthMomentSupport | tee upstream.log
@@ -61,7 +63,6 @@ jobs:
           if grep -Eq 'sorryAx|declaration uses .sorry.' upstream.log; then exit 1; fi
       - name: Exact transfer to integer supports, real heights and the requested phase
         run: |
-          lake build Transfer
           lake env lean Exact.lean | tee exact.log
           python3 - <<'PY'
           import pathlib, re
@@ -71,7 +72,8 @@ jobs:
           for t in ['Conjectures.Goldbach.PolynomialTripleCollisions',
                     'Conjectures.Goldbach.PolynomialEighthMomentSupport',
                     'GoldbachResearch.Pinned.natural_cubic',
-                    'GoldbachResearch.Pinned.sparse_cubic_eighth']:
+                    'GoldbachResearch.Pinned.sparse_cubic_eighth',
+                    'GoldbachResearch.Pinned.cut_5b31165ddb202c44682a5942']:
               assert f"'{t}' depends on axioms: [propext, Classical.choice, Quot.sound]" in text, t
-          print("All four axiom sets match exactly.")
+          print("All five axiom sets match exactly.")
           PY
