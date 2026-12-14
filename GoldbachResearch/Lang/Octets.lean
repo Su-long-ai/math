@@ -84,12 +84,13 @@ theorem card_eighth_le_good_bad (A : Finset ℕ) (f : ℕ → ℤ)
         refine Finset.mem_filter.mpr ⟨(hQ ha).1, hzB, ?_⟩
         rw [← hlast, ← hright]
         rw [langSplit f z.1] at hs
-        omega
+        exact eq_sub_of_add_eq hs
       · intro z hz w hw hp
         change z ∈ E₁.filter (fun u => g₁ u = t) at hz
         change w ∈ E₁.filter (fun u => g₁ u = t) at hw
         have heq := (Finset.mem_filter.mp hz).2.trans (Finset.mem_filter.mp hw).2.symm
-        exact Prod.ext (langQuadExt hp (congrArg Prod.fst heq)) (congrArg Prod.snd heq)
+        have hr : z.2 = w.2 := congrArg (fun t : ℕ × LangQuad => t.2) heq
+        exact Prod.ext (langQuadExt hp (congrArg Prod.fst heq)) hr
   have h₂ : E₂.card ≤ E₁.card := by
     refine Finset.card_le_card_of_injOn Prod.swap ?_ ?_
     · intro z hz
@@ -117,7 +118,7 @@ theorem card_eighth_le_good_bad (A : Finset ℕ) (f : ℕ → ℤ)
         refine Finset.mem_filter.mpr ⟨(hQ hb).2, ?_⟩
         rw [← hleft, ← hright, ← hlast]
         rw [langSplit f z.1, langSplit f z.2] at hs
-        omega
+        exact eq_sub_of_add_eq ((add_comm _ _).trans hs.symm)
       · intro z hz w hw hp
         change z ∈ E₀.filter (fun u => g₀ u = t) at hz
         change w ∈ E₀.filter (fun u => g₀ u = t) at hw
