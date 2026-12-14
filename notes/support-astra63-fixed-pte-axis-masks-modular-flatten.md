@@ -252,7 +252,10 @@ For every fixed \(A,\eta>0\), under (21) there is a fixed
 \(K=K(A,\eta,C,f)\) such that \(D_K\) cannot be covered by
 \(\exp(AE)\) intervals of length \(W\). In particular there are
 at least \(\exp(AE)\) pairwise \(W\)-separated true cubic defects
-after increasing \(A\) by a fixed amount. The quantifier on \(K\)
+after increasing \(A\) by a fixed amount. Here \(n\) counts the actual roots being used **after** any thinning.
+Knowing just \(M=n^{2+o(1)}\) does not imply (21), and a prior
+subpower thinning need not preserve its quantitative bound.
+The quantifier on \(K\)
 is important; this does not say that a fixed \(K\) supplies
 \(n^c\) different defects.
 
