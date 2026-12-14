@@ -1,3 +1,18 @@
+## Scalar cut / a full eight-slot moving polynomial fibre (OPEN)
+
+[Global affine tests on all eight positions](checkpoints/original-full-eight-polynomial-fibres.md)
+(2026-12-14). On **any** polynomial-height input, even if all
+coefficients change with the prime, a non-gauge separable polynomial
+condition of fixed degree \(d\ge3\) carries bank-average
+\(\le n^{5+o(1)}+T P^{-1/(d-1)+o(1)}\) true octets for primes
+\(\ell\asymp P\ge n\). At degree three this is the fifth scale at
+\(P=n^2\), or at \(P=n\) if \(T\le n^{11/2+o(1)}\). This uses
+[uniform plane decoupling and surviving determinants](notes/original-uniform-plane-direction-sieve.md),
+not a uniformity assumption on the raw residues. Next test: the
+mixed source-target terms of a true secant, and the extra cost
+of requiring a marked binary score difference at this same prime.
+The original unrestricted theorem is not proved.
+
 ## Scalar cut / one fixed marking, many independently retuned slots (OPEN)
 
 [Root Gram cover](notes/original-octet-gram-cover.md) and

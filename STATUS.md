@@ -1,5 +1,23 @@
 # STATUS
 
+## Proved: all eight slots in one prime-adaptive separable condition (OPEN scalar cut)
+
+[Uniform plane input](notes/original-uniform-plane-direction-sieve.md):
+a nonparallel integer direction gives joint sixth moment
+\(M^{o(1)}n^3\) or smaller, uniformly in its coefficients, by Yang's
+planar decoupling after curvature normalization. Greedy rational
+independence **before** the determinant power preserves the absolute
+fifth-scale cost. [Mixed-slot bound](checkpoints/original-full-eight-polynomial-fibres.md):
+for a bank of \(m\) primes at or above \(n\), the mean of the
+maximum true fibre is
+\(\le n^{o(1)}(n^5+n^6/m+T/m^{1/(d-1)})\). A common multiple of
+the true equation must be excluded. Individual slot slopes can
+vary, and no ratio-maximizing assumption is used. A bounded
+marking can be carried by absolute value; the denominator is
+the original count, not a signed sum. No distribution theorem
+across source-dependent menus is claimed. [Finite regression](experiments/original_full_eight_polynomial_fibres.py)
+includes a positive determinant debit and all straight-slot patterns.
+
 ## Proved: root-correlation test on arbitrary character families (OPEN scalar cut)
 
 [Covering lemma](notes/original-octet-gram-cover.md):
