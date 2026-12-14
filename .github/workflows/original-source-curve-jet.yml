@@ -1,0 +1,16 @@
+name: Full-source plane curve jet certificates
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'experiments/original_source_curve_jet.py'
+      - '.github/workflows/original-source-curve-jet.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_source_curve_jet.py
