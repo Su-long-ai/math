@@ -1,5 +1,20 @@
 # STATUS
 
+## Proved: source-specific characteristic-zero tests at the same old mark (OPEN scalar cut)
+
+[Calibrated physical crossings](checkpoints/original-old-mark-actual-curve-graph.md)
+give \(\sum_{p,i}m_i b_i\lesssim T_8 D^{2/3} K^{-1/3}\) for
+degree-\(D\) physical plane curves chosen per true cell,
+\(K=T_8/n^5\ge1\). The two full-source jet graphs turn this into
+a \(d^{2/3}\sqrt J K^{-1/6}\) relative marked deletion with a
+shared target tag from \(J\) options. This is relative to
+\(T_8/p\), not the unmarked total. The
+[exact ledger](experiments/original_old_mark_curve_graph.py)
+checks the physical mark, signed displacement, tag-specific tests
+and independent projective aliases. Low-complexity **modular**
+support at the same prime is a different claim. An inverse
+forcing cheap tests or another global estimate is still needed.
+
 ## Proved: arbitrary adjacent correspondence in the positive matching (OPEN scalar cut)
 
 [Full-source adjacent curves](notes/original-full-source-adjacent-curves.md)

@@ -1,3 +1,20 @@
+## Scalar cut / the genuine old marked inventory (OPEN)
+
+[Actual curves on the native ledger](checkpoints/original-old-mark-actual-curve-graph.md)
+(2026-12-14). Put \(K=T_8/n^5\ge1\), \(M\le n^{O(1)}\).
+On a typical **original** \(p\asymp n\), after the true score,
+binary mark, complete source, and a cell-wide partition revealing
+one of \(J\) target tags, degree-\(d\) tests on the true polar
+vector or the two actual adjacent parameters cost
+\(\lesssim (T_8/p)d^{2/3}\sqrt J K^{-1/6}\).
+This retains arbitrary bounded weights and the same real shift.
+The physical crossing proof has a sharper degree dependence.
+At a **separate** \(q\le K^{1/4}\) the pair escapes arbitrary
+subquadratic tables on average. Test cells on arbitrary residues
+of the original \(p\) are not reduced to one actual curve.
+Next: address the opposite double exchange, or price the residual
+lifts at that original mark.
+
 ## Scalar cut / adjacent projective pair after the full source (OPEN)
 
 [Adjacent curves after all positive sources](notes/original-full-source-adjacent-curves.md)

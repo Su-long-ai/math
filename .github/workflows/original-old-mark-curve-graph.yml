@@ -1,0 +1,17 @@
+name: Old marked graph and adaptive true curves
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'experiments/original_old_mark_curve_graph.py'
+      - 'checkpoints/original-old-mark-actual-curve-graph.md'
+      - '.github/workflows/original-old-mark-curve-graph.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_old_mark_curve_graph.py
