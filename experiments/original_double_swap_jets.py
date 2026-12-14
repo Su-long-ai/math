@@ -207,7 +207,7 @@ def check(P,c,vs,anti,p,J):
     req={(i,j) for i,j in combinations(range(10),2) if swapped(vs[i],p)!=vs[j]}
     assert len(req)==40
     hits=Counter()
-    for h in [(2,3,5),(7,11,13),(17,19,23),(29,31,37)]:
+    for h in [(2,3,5)]:
         Z,cols=quotient(h,p)
         jets=[[cols(G(v,B,Z,p)) for B in J[v]] for v in vs]
         for i,j in list(sorted(req)):
@@ -221,16 +221,58 @@ def check(P,c,vs,anti,p,J):
     return not req
 
 
-def search(c):
-    for p in (197,227,293,401,419,433,503,563):
-        for P,vs,anti in split(p):
-            J=good(P,c,vs,anti,p)
-            if J and check(P,c,vs,anti,p,J):
-                return
-    raise AssertionError("no certificates")
+def fixed(c):
+    p=227
+    P,vs,anti=next((P,v,w) for P,v,w in split(p) if P==(34,54,1,2))
+    J=good(P,c,vs,anti,p)
+    assert J and check(P,c,vs,anti,p,J)
+
+
+def physical(n,c):
+    rows=defaultdict(list)
+    for P in product(range(1,n+1),repeat=4):
+        rows[sum(x**3+3*c*x for x in P)].append(P)
+    T=defined=eight=0
+    for D,members in rows.items():
+        T+=len(members)**2
+        for P in members:
+            for Y in members:
+                good=True
+                for Z in (P,swap(P)):
+                    l=sum((x*x+c)*(y-x) for x,y in zip(Z,Y))
+                    q=sum(x*y*y-(x*x-c)*y-c*x for x,y in zip(Z,Y))
+                    assert -3*q==sum((y-x)**3 for x,y in zip(Z,Y))
+                    good=good and l!=0
+                if good:
+                    defined+=1
+                    eight+=int(len(set(P+Y))==8)
+    assert T>=defined>=eight>0
+    print("PASS actual double",n,c,"T,n5,defined,eight",T,n**5,defined,eight)
+
+
+def anti_identity(c):
+    # Work modulo a prime only in this finite identity check; the proof
+    # uses true affine equalities. Exercise k != 0,1 explicitly.
+    p=31
+    count=0
+    for P in [(1,2,3,5),(2,4,6,10),(4,1,8,6)]:
+        D=sum(x**3+3*c*x for x in P)
+        for k in range(1,p):
+            for a,b in product(range(p),repeat=2):
+                Y=(a,k*(P[0]+P[1])-a,b,k*(P[2]+P[3])-b)
+                if (sum(x**3+3*c*x for x in Y)-D)%p:
+                    continue
+                l=sum((x*x+c)*(y-x) for x,y in zip(P,Y))
+                q=sum(x*y*y-(x*x-c)*y-c*x for x,y in zip(P,Y))
+                assert (12*k*(q-(k-1)*l)-4*D*(1-k)**3)%p==0
+                count+=int(k!=1 and D%p!=0)
+    assert count
+    print("PASS anti identity",c,count,flush=True)
 
 
 if __name__=="__main__":
-    search(0)
-    search(1)
+    for c in (0,1):
+        fixed(c)
+        anti_identity(c)
+        physical(12,c)
     print("PASS uniform opposite-pair tangents")

@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'experiments/original_double_swap_jets.py'
+      - 'notes/original-full-source-double-swap-curves.md'
       - '.github/workflows/original-double-swap-jets.yml'
 permissions:
   contents: read
