@@ -1,0 +1,17 @@
+name: Original zero-raw four-chord expansion
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-zero-raw-four-chords.md'
+      - 'experiments/original_zero_raw_four_chords.py'
+      - '.github/workflows/original-zero-raw-four-chords.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_zero_raw_four_chords.py

@@ -1,3 +1,20 @@
+## Scalar cut / four true chords on the zero raw fibre (OPEN)
+
+[Joint and projected expansion](checkpoints/original-zero-raw-four-chords.md)
+(2026-12-14). For **arbitrary** \(n\) roots of height
+\(\le n^{2+o(1)}\) and \(V=(x,f(x))\), four positive chords, two
+on each side with the same total raw gap, give \(n^{2-o(1)}\)
+distinct cubic differences; \(|5V-5V|\ge n^{4-o(1)}\).
+The same argument works on short congruence grids. In particular
+the leading angles allowing \(n^{1-o(1)}\) amplitude after **any**
+linear retuning have measure at most \(n^{-2+o(1)}\); with arbitrary
+additional residue phases modulo \(d\le n^{1-\eta}\) this is
+\(d n^{-2+o(1)}\). The proof forces small factors of genuine raw
+gaps first, then uses characteristic sets on complementary-divisor
+tables. Not an eighth-moment estimate: the near-sixth model can
+still saturate the joint exponent four. Next test extra scalar
+growth on the true tables even with nontrivial vertical aliases.
+
 ## Scalar cut / parabolic first-book decoder (OPEN)
 
 [Preassigned nonlinear decoder](checkpoints/original-parabolic-mixed-decoder.md)

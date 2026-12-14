@@ -1,5 +1,18 @@
 # STATUS
 
+## Proved: critical zero-raw vertical expansion; scalar n⁵ OPEN (2026-12-14)
+
+[Proof and exact controls](checkpoints/original-zero-raw-four-chords.md).
+For \(M\ge n^2,\ \sigma=n^2/M,\ n^{1+\eta}\sigma^{-5}\le H\le2M/d\),
+let \(G\) be true raw/score chords of raw step \(dj,\ 1\le j\le H\).
+The zero-raw slice of \(2G-2G\) has at least \(H\sigma^5 n^{-o(1)}\)
+distinct score differences and \(|3G-2G|\ge H^2\sigma^6 n^{-o(1)}\),
+even with within-class restrictions as specified there. No raw
+energy assumption. At critical height this proves \(n^{-4+\epsilon}\)
+for sufficiently high fixed normalized **joint** moments and a
+projected high-angle estimate with arbitrary class phases. It does
+not give the joint eighth endpoint or the requested scalar bound.
+
 ## Proved: nonlinear mixed first-book decoders (scalar cut OPEN)
 
 [Parabolic digit test](checkpoints/original-parabolic-mixed-decoder.md)
