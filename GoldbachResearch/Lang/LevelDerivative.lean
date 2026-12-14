@@ -57,7 +57,7 @@ theorem exists_derivation_level {K : Type*} [Field K] [CharZero K]
       LinearMap.liftBaseChange_one_tmul, Derivation.liftKaehlerDifferential_comp_D]
   have hX (j : s) : algebraMap P K (MvPolynomial.X j : P) = (j : K) := by
     change algebraMap A K (hb'.1.aevalEquiv (MvPolynomial.X j)) = (j : K)
-    rw [hb'.1.algebraMap_aevalEquiv, MvPolynomial.aeval_X] <;> rfl
+    rw [hb'.1.algebraMap_aevalEquiv, MvPolynomial.aeval_X]
   have hcoord (j : s) : D (j : K) = if (j : K) = N then 1 else 0 := by
     calc
       D (j : K) = D (algebraMap P K (MvPolynomial.X j : P)) :=

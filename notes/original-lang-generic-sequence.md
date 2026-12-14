@@ -69,8 +69,8 @@ $\mathbb Q$ in the graph. Indeed the fixed index is eventually at most
 $m$, and every fixed nonzero test is eventually in $T$. This construction
 is formalized in [Reflects](../GoldbachResearch/Lang/Reflects.lean),
 [Constants](../GoldbachResearch/Lang/Constants.lean) and
-[Generic](../GoldbachResearch/Lang/Generic.lean). The paper version uses
-a diagonal sequence instead of an ultrafilter.
+[Generic](../GoldbachResearch/Lang/Generic.lean). Our [generic-point companion note](original-lang-family-generic.md)
+uses a diagonal sequence instead of an ultrafilter.
 
 Among the infinite subsequences choose one with **maximal vanishing ideal**
 by Noetherianity. Every polynomial either vanishes throughout this subsequence
@@ -95,6 +95,8 @@ See [Projection](../GoldbachResearch/Lang/Projection.lean),
 The [finite Cartesian-power lemma](../GoldbachResearch/Lang/Powers.lean)
 specializes one block at a time: a polynomial vanishing on all tuples
 from $B$ vanishes at every tuple in the affine closure over the extension.
+Taking $E=\overline K$ gives geometric Zariski density on each such power
+by the Nullstellensatz.
 
 ## 3. Why the paper argument excludes even the aggregate obstruction
 
@@ -128,7 +130,11 @@ the nonsingularity test required in the final blow-up chart.
 [AffinePartials](../GoldbachResearch/Lang/AffinePartials.lean) and
 [LevelDerivative](../GoldbachResearch/Lang/LevelDerivative.lean)
 prove the two assertions without requiring a rational specialization
-of any critical value.
+of any critical value. We may take $E=\overline K$, which contains an
+algebraic closure of $k_0$, to check the geometric tests on the original
+generic fibre. At infinity a nonzero homogeneous gradient at a point of
+the hypersurface gives a nonzero derivative in a dehomogenized chart
+by Euler's identity.
 
 Let $X$ be the projective generic fibre over $k_0$ of
 [the lifted family](original-cubic-lang-global-argument.md#21-the-geometric-family-and-its-general-fibre).
@@ -151,12 +157,31 @@ ranks themselves. It follows that $P'$ is of general type. Spread out
 $P'$ over a smooth model of $k$ over $\mathbb Q$. A nonzero section of
 $aK_{P'}-H$ for very ample $H$ stays nonzero somewhere on each fibre after
 shrinking: the nonvanishing locus is open and the smooth family is open.
-Each finite fibre power has dense rational points by geometric density
+Each finite fibre power has dense rational points on its **total space**,
+not necessarily on any prescribed rational fibre, by geometric density
 of the original columns, passage through the birational open and reflection
 of one finite diagram at a time. The fibre-power and Lang-map theorems
 then contradict weak Bombieri–Lang over $\mathbb Q$. The citations and
 hypotheses are detailed in that proof and the
 [external input audit](original-lang-interface-audit.md).
+
+### Cross-check in the other direction
+
+Alternatively apply [Davidson–Wooley, Proposition 2.1](https://hexagonmath.org/pdf/2612.01182v1)
+directly to the same projective family. If one uniform principal open
+$g\ne0$ with bound $C_0$ is already available, then condition 2 with
+$p=g$ shows that $g(v,-)$ is not identically zero on the selected piece.
+It is nonzero at infinitely many points of $B$: the nonempty open on
+the positive-dimensional irreducible closure meets $B$ densely and a
+finite set of $K$-points is closed. Choose more than $C_0$ of these
+points. Reflect the single finite system containing $v,N$, all the
+chosen columns, all their level equations, the nonvanishing tests for
+$g$ and one distinguishing coordinate for every pair. It would give
+more than $C_0$ distinct **rational** points in one fibre of that open.
+This is a contradiction. Accordingly, the geometric obstruction is an
+equivalent way of expressing the uniform-open problem for the indicated
+graph. The argument via the generic point in §3, unlike this cross-check,
+does not start by invoking that uniform-open theorem.
 
 ## 4. Where the formal proof ends
 

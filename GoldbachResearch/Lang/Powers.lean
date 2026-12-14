@@ -92,7 +92,9 @@ theorem powers_after_extension {K L ι σ : Type*} [Field K] [Field L] [Algebra 
   let e : (σ → K) → σ → L := fun z j => algebraMap K L (z j)
   have he : Ideal.map (MvPolynomial.map (algebraMap K L)) (vanishingIdeal K B) =
       vanishingIdeal L (e '' B) := by
-    simpa only [Set.image_id, id_eq, e] using vanishing_base_change id B L
+    have h := vanishing_base_change id B L
+    rw [Set.image_id] at h
+    exact h
   refine eval_zero_on_block_closure (e '' B) p ?_ x ?_
   · intro a ha
     have hw : ∀ i, ∃ z ∈ B, e z = a i := ha
