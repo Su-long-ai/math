@@ -1,5 +1,18 @@
 # STATUS
 
+## Proved: aggregate true prime-table contributions (scalar cut OPEN)
+
+The [summed-table proof](notes/original-summed-prime-translations.md)
+uses \(H\sigma^2\) instead of \(H\sigma^3\) up to any
+arbitrarily small fixed power, retaining the condition
+\(H\ge n^{1+\eta}\sigma^{-3}\). This improves the
+[return range](checkpoints/original-summed-prime-translations.md)
+to \(0\le\mu<\min(\delta,1/2)\), preserving the stated spacing
+hypothesis for coarse readings. [Exact finite checks](experiments/original_summed_prime_translations.py)
+cover restoring nonzero multiples of each cofactor and the
+alternative positive square-pair comparisons. The unrestricted
+scalar target remains open.
+
 ## Proved: prime-marked signed growth and an extended height range (scalar cut OPEN)
 
 [Prime translation lemma](notes/original-prime-translation-chords.md):

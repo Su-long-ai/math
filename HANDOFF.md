@@ -1,3 +1,17 @@
+## Scalar cut / nonzero verticals across the prime tables (OPEN)
+
+[Sum before discarding](notes/original-summed-prime-translations.md)
+(2026-12-14): taking a largest true raw fibre in **each**
+heavy prime table, removing zero and charging nonzero overlaps
+only by divisors improves the height penalty again. At
+\(M\le n^{2+\mu+o(1)}\), \(0\le\mu<1/2\), square and cubic
+vertical supports at raw zero each reach \(n^{2-\mu-\epsilon}\)
+for large enough fixed order; raw-plus-cubic joint support reaches
+\(n^{4-\mu-\epsilon}\). The [hereditary joint return](checkpoints/original-summed-prime-translations.md)
+now allows \(\mu<\min(\delta,1/2)\).
+No scalar eighth-moment closure: at critical height the scalar
+inventory can still pay for these tables.
+
 ## Scalar cut / prime translations improve the height range (OPEN)
 
 [Prime translations on a saturated table](notes/original-prime-translation-chords.md)
