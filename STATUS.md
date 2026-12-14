@@ -1,5 +1,20 @@
 # STATUS
 
+## Proved: mixed chord rectangles and the true joint cone (OPEN scalar cut)
+
+[Mixed pair labels](notes/original-mixed-chord-rectangle-cone.md) cost
+\(n^{5+o(1)}\) for four independent local choices; the common
+mixed secant direction [chosen by one or two early roots](checkpoints/original-early-common-secant-directions.md)
+saves respectively three quarters or half of a fixed exponent excess
+at typical balanced primes. The joint cone uses signed cubes of true
+gaps, including cancellation pairs and diagonal chords, and has
+energy \(M^{o(1)}n^4\); the same labels mod \(p\) allow the extra
+\(T n^{-1+o(1)}\) term, **not** \(T/p^2\). A rational-height
+consequence is stated separately. [Finite regression](experiments/original_mixed_chord_rectangle_cone.py)
+checks true and modular ledgers, direction sums, both selector
+identities, heavy raw residues and repeated scores. The actual
+marked inventory can be too small for these estimates.
+
 ## Proved: all eight slots in one prime-adaptive separable condition (OPEN scalar cut)
 
 [Uniform plane input](notes/original-uniform-plane-direction-sieve.md):

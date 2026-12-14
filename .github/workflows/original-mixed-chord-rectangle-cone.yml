@@ -1,0 +1,18 @@
+name: Original mixed chord rectangle and cone
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'notes/original-mixed-chord-rectangle-cone.md'
+      - 'checkpoints/original-early-common-secant-directions.md'
+      - 'experiments/original_mixed_chord_rectangle_cone.py'
+      - '.github/workflows/original-mixed-chord-rectangle-cone.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_mixed_chord_rectangle_cone.py

@@ -1,3 +1,16 @@
+## Scalar cut / mixed true chord labels and an early common direction (OPEN)
+
+[One- and two-root secant selectors](checkpoints/original-early-common-secant-directions.md)
+(2026-12-14). At typical \(p\asymp n\), a common third reading
+chosen by one source root covers at most
+\(n^{5+o(1)}(1+T/n^5)^{1/4}\) real integer octets, or exponent
+\(1/2\) for two source roots. The [rectangle and cone bounds](notes/original-mixed-chord-rectangle-cone.md)
+pay the fifth scale for mixed pair tests and the fourth for the
+two simultaneous **true** chord coordinates. No cap on raw lifts
+is needed. Next test: keep the native binary mark while reading
+the two coordinates, accounting for exceptional sources. Neither
+a short source menu nor the unrestricted theorem follows.
+
 ## Scalar cut / a full eight-slot moving polynomial fibre (OPEN)
 
 [Global affine tests on all eight positions](checkpoints/original-full-eight-polynomial-fibres.md)
