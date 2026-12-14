@@ -1,5 +1,22 @@
 # STATUS
 
+## Proved under minimal joint growth: mixed rows and deep true coordinates
+
+[Mixed integer fibres](notes/original-mixed-row-transversality.md)
+· [common bases](checkpoints/original-mixed-row-transversality.md)
+· [line bound](notes/original-deep-row-lines.md)
+· [finite checks](experiments/original_mixed_row_transversality.py).
+For \(Q=n^{4/5+o(1)}\), a typical \(d\)-tuple of actual rows
+has subpower joint ambiguity at each prescribed rank-\(d\)
+total on all fixed folds, \(d=1,2,3\). Assumptions: critical
+height, minimal joint growth and second-scale raw growth;
+for general fixed CRT lists also low-fold growth of the score.
+In the latter setting the deep row charts have genuine
+four-slot changes of coordinates on large subcollections and
+a fixed unit raw difference occurs on a full-exponent set of
+target labels with full-exponent many two-axis readings.
+These are not density-one or scalar mixed upper bounds.
+
 ## Proved under minimal joint growth: line pruning and the fixed-mesh endpoint
 
 [Line proof](notes/original-sparse-line-pruning.md)

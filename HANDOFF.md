@@ -1,3 +1,21 @@
+## Scalar cut / mixed true rows and common deep charts (OPEN)
+
+[Mixed true rows](notes/original-mixed-row-transversality.md)
+(2026-12-14): at critical height with minimal joint growth
+and second-scale raw growth, for a typical prime \(Q\asymp n^{4/5}\)
+and \(d=1,2,3\) independent tests on \(d\) typical rows, only
+subpower many tuples of individual triple differences give
+projected zero. This gives weighted mixed diagonal bounds up
+to six slots per row and \(6d\) slots total. The same holds for
+any fixed CRT scales with product exponent \(4/5\) given the
+additional low-fold score hypothesis. In that case
+[three fixed true rows](checkpoints/original-mixed-row-transversality.md)
+coordinate the first and second kernels up to a common subpower
+bank, and [deep lines](notes/original-deep-row-lines.md)
+have at most \(N^{1/3+o(1)}\) points where \(N=n^2/Q^2\).
+The conclusion with three rows requires three equations; the
+unrestricted scalar eighth moment remains open.
+
 ## Scalar cut / inherited fourth-scale pairs and simultaneous true tests (OPEN)
 
 [The sparse row test](checkpoints/original-sparse-line-pruning.md)
