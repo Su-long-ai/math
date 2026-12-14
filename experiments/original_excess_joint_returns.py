@@ -79,7 +79,8 @@ def check_square(a):
         tab = []
         for h, bases in gap.items():
             if h % d == 0:
-                y = bases[0]
+                # Midpoint selector exercises the common-sum line on APs.
+                y = bases[(len(bases)-1)//2]
                 tab.append((h//d, h//d*(2*y+h), 2*y+h))
         sd = {}
         bad = any(v and (2*v) % d == 0 for v in vertical)
