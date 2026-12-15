@@ -1341,12 +1341,167 @@ static void crossed_conductor_masks_fixture(const std::vector<int>& lp) {
              <<" generic="<<generic_cases<<" nonzero multiplicative-switch="<<switched<<'\n';
 }
 
+static void crossed_deep_coset_fixture(const std::vector<int>& lp) {
+    using Cx=std::complex<long double>;
+    const long double tau=2*acosl(-1.L);
+    Num labels=0,compatible=0,incompatible=0,nonzero_gap=0,half_phase=0,p2=0;
+    for(auto cfg:std::vector<std::array<int,3>>{
+        {2,2,1},{2,3,1},{2,4,2},{2,6,2},{3,2,1},{3,4,1},
+        {3,5,1},{3,5,2},{5,3,1},{5,4,2},{5,5,1},{5,5,2},{7,3,1}
+    }) {
+        auto [p,j,r]=cfg;
+        int q=1,P=1;
+        for(int k=0;k<j;++k) q*=p;
+        for(int k=0;k<r;++k) P*=p;
+        const int phi=q-q/p, phip=P-P/p, T=q/(P*P);
+        const int signs=(p==2)?2:1, order=phi/signs;
+        auto md=[](int x,int m){x%=m;return x<0?x+m:x;};
+        std::vector<int> lg(q,-1),sg(q),units;
+        int gen=5;
+        if(p>2) for(gen=2;gen<q;++gen) if(gen%p) {
+            int k=1,x=gen;
+            while(x!=1&&k<phi) {x=x*gen%q;++k;}
+            if(k==phi&&x==1) break;
+        }
+        assert(gen<q||p==2);
+        int x=1;
+        for(int k=0;k<order;++k) {
+            assert(lg[x]==-1);
+            lg[x]=k; units.push_back(x);
+            if(p==2) {
+                assert(lg[q-x]==-1);
+                lg[q-x]=k;sg[q-x]=1;units.push_back(q-x);
+            }
+            x=x*gen%q;
+        }
+        assert(x==1&&int(units.size())==phi);
+        auto ch_plus=[&](int a,int b){
+            return md(a%order+b%order,order)+md(a/order+b/order,signs)*order;
+        };
+        auto ch_minus=[&](int a,int b){
+            return md(a%order-b%order,order)+md(a/order-b/order,signs)*order;
+        };
+        auto idx=[&](int ch,int unit) {
+            const int u=md(unit,q);
+            assert(lg[u]>=0);
+            return md((ch%order)*lg[u]*signs+(ch/order)*sg[u]*(phi/2),phi);
+        };
+        std::vector<Cx> cq(q), cp(phi), gauss(phi);
+        for(int k=0;k<q;++k) cq[k]=Cx(cosl(tau*k/q),sinl(tau*k/q));
+        for(int k=0;k<phi;++k) cp[k]=Cx(cosl(tau*k/phi),sinl(tau*k/phi));
+        std::vector<int> w(phi),twists, done(phi);
+        std::vector<std::vector<int>> by_read(P);
+        for(int ch=0;ch<phi;++ch) {
+            const int A=idx(ch,1+q/P);
+            assert(A*P%phi==0);
+            w[ch]=A*P/phi;
+            by_read[w[ch]].push_back(ch);
+            bool trivial=true;
+            for(int h=1;h<q&&trivial;h+=P) trivial=idx(ch,h)==0;
+            if(trivial) twists.push_back(ch);
+        }
+        assert(int(twists.size())==phip);
+        auto G=[&](int ch)->Cx {
+            if(!done[ch]) {
+                Cx z=0;
+                for(int h:units) z+=cq[h]*cp[idx(ch,h)];
+                gauss[ch]=z/sqrtl(q);done[ch]=1;
+                assert(std::abs(std::abs(gauss[ch])-(w[ch]%p?1.L:0.L))<1e-10L);
+            }
+            return gauss[ch];
+        };
+        auto term=[&](int a,int b,int c,int d,int i,int A,int B) {
+            const int i2=ch_minus(A,i),i3=ch_minus(i,B),i4=ch_minus(ch_plus(A,B),i);
+            const int phase=md(-idx(i,a)-idx(i2,b)+idx(i3,c)+idx(i4,d),phi);
+            return cp[phase]*G(i)*G(i2)*std::conj(G(i3)*G(i4));
+        };
+        auto check=[&](std::array<int,4> word,int z,int A,int B) {
+            auto [a,b,c,d]=word;
+            int H=a+b-c-d,S=a+b,D=a-c,active=0;
+            for(int u=1;u<P;++u) if(u%p&&md(w[z]+u*a,P)==0&&
+                md(w[A]+u*S,P)==0&&md(w[B]+u*D,P)==0&&H%P==0) {
+                assert(!active);active=u;
+            }
+            Cx val=0,rep=term(a,b,c,d,z,A,B);
+            for(int i:twists) for(int k:twists) for(int l:twists) {
+                Cx v=term(a,b,c,d,ch_plus(z,i),ch_plus(A,k),ch_plus(B,l));
+                if(active) assert(std::abs(v-rep)<1e-10L);
+                val+=v;
+            }
+            val/=((long double)phip*phip*phip);
+            const long double scale=((long double)q*q*phip*phip*phip)/
+                        ((long double)phi*phi*phi*phi);
+            assert(std::abs(scale*phip*T*T-1)<1e-12L);
+            assert(std::abs(std::abs(val)-(active?1.L:0.L))<1e-10L);
+            if(T==1&&active) {
+                assert(std::abs(val-cq[md(active*H,q)])<1e-10L);
+                ++half_phase;
+            }
+            ++labels;
+            if(active) {++compatible;if(H) ++nonzero_gap;if(p==2) ++p2;}
+            else ++incompatible;
+            return scale*val;
+        };
+        std::vector<int> stock;
+        for(int n=9;n<=160;++n) if(n%p&&lp[n]<=13) stock.push_back(n);
+        auto element=[&](int i){return stock[md(i,stock.size())];};
+        for(int k=0;k<12;++k) {
+            int a=element(3*k),b=element(7*k+2),c=element(11*k+1),d=element(13*k+4);
+            std::vector<std::array<int,4>> words{{a,b,c,d},{a,b,b,a}};
+            if(a+b-c>0&&a+b-c<=160&&(a+b-c)%p&&lp[a+b-c]<=13)
+                words.push_back({a,b,c,a+b-c});
+            for(int d0:stock) if(d0!=a+b-c&&(a+b-c-d0)%P==0) {
+                words.push_back({a,b,c,d0});break;
+            }
+            for(auto word:words) {
+                auto [a,b,c,d]=word;
+                const int u=P-1;
+                auto pick=[&](int read,int salt) {
+                    auto& A=by_read[md(read,P)];assert(!A.empty());
+                    return A[(k+salt)%A.size()];
+                };
+                int z=pick(-u*a,1), A=pick(-u*(a+b),3), B=pick(-u*(a-c),7);
+                check(word,z,A,B);
+                check(word,z,A,pick(1-u*(a-c),4));
+                check(word,md(7*k+5,phi),md(11*k+1,phi),md(13*k+3,phi));
+            }
+        }
+        if(q<=27) {
+            std::vector<int> fixed;
+            for(int ch=0;ch<phi;++ch) {
+                bool first=true;
+                for(int i:twists) if(ch_plus(ch,i)<ch) first=false;
+                if(first) fixed.push_back(ch);
+            }
+            for(auto word:std::vector<std::array<int,4>>{
+                {element(0),element(2),element(2),element(0)},
+                {element(0),element(2),element(4),element(6)}
+            }) {
+                Cx s=0;
+                for(int z:fixed) for(int A:fixed) for(int B:fixed)
+                    for(int i:twists) for(int k:twists) for(int l:twists)
+                        s+=term(word[0],word[1],word[2],word[3],ch_plus(z,i),ch_plus(A,k),ch_plus(B,l));
+                const long double scale=((long double)q*q)/((long double)phi*phi*phi*phi);
+                const long double exact=(long double)prime_power_ramanujan(q,
+                    word[0]+word[1]-word[2]-word[3])/phi;
+                assert(std::abs(scale*s-Cx(exact))<1e-10L);
+            }
+        }
+    }
+    assert(labels&&compatible&&incompatible&&nonzero_gap&&half_phase&&p2);
+    std::cout<<"crossed deep read cosets checks="<<labels
+             <<" compatible="<<compatible<<" incompatible="<<incompatible
+             <<" nonzero actual gap="<<nonzero_gap<<" half-phase="<<half_phase
+             <<" compatible 2-adic="<<p2<<'\n';
+}
+
 int main() {
     const int cap=1<<21;
     auto p=largest_factors(2*cap);
     conductor_regression(p);
     ramified_numerator_fixture();
     crossed_conductor_masks_fixture(p);
+    crossed_deep_coset_fixture(p);
     crossed_jacobi_fixture(p);
     for(int k:{8,10,12,14,16,18,20,21}) {
         const int x=1<<k;

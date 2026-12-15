@@ -165,3 +165,140 @@ Thus one cannot multiply the local generic stationary gain into
 the unrestricted signed sum. The remaining weighted small modes
 require a new coupled estimate *before* these three character
 axes reconstruct the original physical orthogonality.
+
+
+## 5. All deep projective masks are actual physical filters
+
+There is a stronger formulation at the stationary depth itself.
+Keep the notation of Section 2 and let \(W(z,A,B)\) be **any**
+complex function on \((\mathbb Z/p^s\mathbb Z)^3\). In the full local
+expression put it on the actual deep reads of \(\chi,\rho,\eta\),
+before completing any of them. The resulting normalized physical
+kernel is exactly
+\[
+ \mathbb E_{u\in U_q} e_q(uH)\,
+               W(-u a,-u S,-u D). \tag{*}
+\]
+To see this Fourier-expand \(W\) on its finite additive group.
+A single Fourier monomial is the multiplier
+\(\chi(t_1)\rho(t_2)\eta(t_3)\) for \(t_i=1+p^r z_i\).
+Opening every Gauss sum and completing \(\chi,\rho,\eta\)
+forces the divided Gauss arguments
+\((u(t_1t_2t_3)^{-1},u t_2^{-1},u t_3^{-1},u)\).
+Because \(2r\ge j\), inversion of these \(t_i\) is exactly linear
+in \(p^r\) modulo \(q\). Their exponential is
+\(e_q(u[H-p^r(a z_1+S z_2+D z_3)])\).
+Fourier inversion in the \(z_i\) gives (*), with no remaining
+independent residue assumption.
+
+In particular the unrestricted sum over lifts of
+\(u\bmod p^s\) gives zero unless \(p^r\mid H\). When it divides,
+the remaining kernel averages \(W(-u a,-u S,-u D)e_{p^s}(uH/p^r)\)
+on \(U_{p^s}\). If \(W\) is invariant under simultaneous unit scaling,
+(*) is just \(\mathcal R_q(H)W(-a,-S,-D)\). For a single deep vector
+mask on a **literal** equality it is \(1/\varphi(p^s)\) if the read
+lies on the one actual projective ray \((a,S,D)\), and zero otherwise.
+These statements hold at \(p=2\) too. Any stationary discriminant
+mask that is homogeneous in the three deep reads likewise reduces to
+a physical relation after completing all axes. This is an exact
+constraint on prospective signed proofs, not an upper bound on a
+weighted character subset: the threshold on \(C(\chi)\) need not be
+a function of these three deep reads.
+
+## 6. Arbitrarily deep label cosets: exact support and modulus
+
+There is a finite-group proof at all deeper levels; it does
+not require stationary phase, logarithms or an odd prime.
+Write \(q=p^j,\ P=p^r,\ 1\le r\le j/2,\ \ell=j-2r\).
+Fix the complete three character restrictions
+\((\chi,\rho,\eta)|_{1+P\mathbb Z/q\mathbb Z}\), rather
+than only their top reads. Each nonempty restriction fibre is
+a coset of the group of \(\varphi(P)\) shallow characters
+factoring through \(P\). Define \(w_i\in\mathbb Z/P\mathbb Z\)
+for the four Gauss characters by
+\[
+          \chi_i(1+(q/P)t)=e_P(w_i t).
+\]
+These reads are determined by the fixed deep labels. Write the
+first, crossed-product and crossed-ratio reads as
+\(z,A,B\) so \((w_1,w_2,w_3,w_4)=(z,A-z,z-B,A+B-z)\).
+The fixed-label contribution to the **same normalized physical
+kernel** is zero unless
+\[
+  H\equiv0\bmod P\quad\text{and}\quad
+  (z,A,B)\equiv-u_0(a,S,D)\bmod P
+\]
+for an actual unit \(u_0\bmod P\), necessarily unique. On every
+compatible label its modulus is **exactly**
+\[
+              \frac{1}{\varphi(P)p^{2\ell}}. \tag{6.1}
+\]
+
+Indeed grouping the Gauss sum on the smaller subgroup
+\(1+(q/P)t\) forces its unit argument modulo \(P\) to
+equal \(-w_i\). A shallow twist \(\xi\bmod P\) therefore
+multiplies the \(i\)-th Gauss sum by \(\xi(-w_i)\) whenever
+the read is primitive; if a read is not a unit, its original
+Gauss sum vanishes. Including the actual open physical
+input, each shallow twist is evaluated at
+\(s_i=-w_i/a_i\bmod P\), with \((a_i)=(a,b,c,d)\).
+Completing the three independent shallow twists imposes
+\(s_1s_4=s_2s_3,\ s_2=s_4,\ s_3=s_4\) in \(U_P\), hence
+\(s_1=s_2=s_3=s_4=u_0\). This is exactly the displayed
+compatibility condition, with no independent copy of the
+fourth root. On compatible cosets all \(\varphi(P)^3\)
+terms agree and have absolute normalized Gauss product one.
+Their common prefactor is \(q^2/\varphi(q)^4\), so
+\[
+ \frac{q^2\varphi(P)^3}{\varphi(q)^4}
+   =\frac{1}{\varphi(P)p^{2\ell}}.
+\]
+At \(p=2,r=1\) the deep subgroup need not be cyclic; the
+argument uses only finite-group character restrictions and
+the additive law on the smaller subgroup where \(2(j-r)\ge j\).
+
+For a single word with \(P\mid H\), the support has exactly
+\(\varphi(P)p^{3\ell}\) deep labels, since the deeper
+restriction can be extended from the smaller subgroup in
+\(p^\ell\) ways on each axis. The squared mass in these labels
+is \(1/\varphi(p^{j-r})\), whereas their absolute mass is
+\(p^\ell\). Their **signed** full sum is \(\mathcal R_q(H)\);
+in particular \(H=0\) restores one even for arbitrarily
+large \(\ell\). Thus the individual numerical decay is
+real but cannot be multiplied into the fully completed
+energy; correlations between different physical words
+in the actual weighted label slices are essential.
+
+An explicit norm check rules out one simple absolute
+triangular completion. Let \(q=RM\) up to subpower factors,
+with outside rough part \(M\), and put
+\(L_*=\prod_{p^j\parallel R}p^{j-2r}\le R\).
+The inverse Fourier transform of a Gauss factor along
+the twists which factor through \(p^{j-r}\) has sup
+\(p^{r-j/2}=p^{-(j-2r)/2}\): additive phase is linear on
+the surviving coset modulo \(p^{j-r}\). Including the
+whole outside group improves this to \((L_* M)^{-1/2}\).
+Multiplication by the Mellin coefficient of a nonnegative
+probability stock is convolution by an \(\ell^1\)-norm-one
+measure in that dual transform, preserving this sup.
+For fixed first character, a single Fourier sup on the
+third linked factor, and Cauchy on the other two after
+the independent coset averages, cost at most
+\((L_*M)^{-1/2}/N\) for a positive distinct stock of size \(N\).
+The first-character mean absolute coefficient costs at most
+\(N^{-1/2}\). With prefactor \(q^2/\varphi(q)\) in Haar
+probability notation this method gives only
+\[
+              X^{o(1)}\frac{q}{\sqrt{L_*M}\,N^{3/2}} .
+\]
+For \(R=X^\gamma\) with \(\gamma>1\), \(M=X^\mu\),
+\(N=X^{1/3+o(1)}\), the best exponent in this expression
+is at least \((\gamma+\mu-1)/2>0\), not the required
+\(-7/12-\delta\) for the normalized fourth moment.
+This bound assumes injectivity of the low multiplicative
+stock moments, which is automatic when \(q>4X\) and the
+actual positive roots are at height \(X\). To kill true
+off-zero Ramanujan integer shifts with a deep fixed base,
+the correct criterion is \(R/\operatorname{rad}R>4X\),
+not just \(R>X\); the former holds for the stated
+polynomial margin and subpower radical.
