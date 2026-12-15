@@ -227,3 +227,6 @@ energy exponent. Continue by testing a common preselected
 live frequency or genuine off-coarse digit excess without a
 mask-induced principal contribution.
 
+
+## Deep stencil and crossed digit baseline (18:21 UTC)
+Still **OPEN**. A single exact [native quadratic-stencil read](../notes/polylog-friable-energy-deep-native-stencils.md) reconstructs the true word at divisor cost; ordinary fixed-degree additive tests pair to exactly zero against its required frequency. The [fine-minus-coarse deep crossed filter](../notes/polylog-friable-energy-fine-crossed-native.md) is positive on retained crossed rows but its digit-masking principal is exact and must be removed before inferring a new centered lower. The [development replay 49612089107](https://github.com/Su-long-ai/math/actions/runs/49612089107/job/152783886017) verified 34 modular finite differences, three rational readouts and 23,023 fine-minus-coarse crosses, including 128 positive and 2,206 negative literal offdiagonal entries. Finite fixtures do not certify the main exponent.

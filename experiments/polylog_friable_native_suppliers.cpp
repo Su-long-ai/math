@@ -757,4 +757,92 @@ void native_uncompensated(){
           <<actual<<" actual shift fixtures\n";
 }
 
-int main(){mixed();supplier();crt();conductors();same_gap_charts();weighted_shifts();sideband();three_denominators();quadratic_transport();combined_ap_product();genuine_kloosterman();linked_chirps();native_uncompensated();}
+
+I inv_euclid(I a,I m){
+ I r=m,s=a,t=0,u=1;
+ while(s){I q=r/s,z=r-q*s;r=s;s=z;z=t-q*u;t=u;u=z;}
+ assert(r==1);return mod(t,m);
+}
+I mul_mod(I a,I b,I m){return I((static_cast<__int128>(a)*b)%m);}
+void deep_native_stencils(){
+ I exact=0,recon=0,psdcross=0,positive=0,negative=0,flat=0;
+ for(auto [a,b,c,d,u]:{std::array<I,5>{70,9,64,3,35},
+                         {154,27,128,1,77},{143,25,128,10,143}}){
+  I h=a-c,k=a-b,m=4*h*k;
+  assert(a+d==b+c&&std::gcd(m,u)==1);
+  for(I C:{1LL,2LL})if(std::gcd(C,u)==1)
+   for(I p:{5,7,11,13})if(u%p==0)for(int r:{2,3,4})if(p>r+1){
+    I q=power(p,r+2),product=1,main=0,fact=1;
+    for(int i=1;i<=r;++i)fact*=i;
+    I bin=1;
+    for(int j=0;j<=r;++j){
+     I x=mod(2*k-u*C*(j+1),q), t=inv_euclid(x,q);
+     main=mod(main+((r-j)%2?-1:1)*bin*t,q);
+     product=mul_mod(product,x,q);
+     if(j<r)bin=bin*(r-j)/(j+1);
+    }
+    I norm=mul_mod(m,inv_euclid(product,q),q);
+    I rhs=mul_mod(mul_mod(fact,mod(power(u*C,r),q),q),norm,q);
+    assert(mod(mul_mod(m,main,q)-rhs,q)==0);++exact;
+   }
+  I D=1;for(I j=1;j<=3;++j)D*=2*k-u*j;
+  I N=8*h*k,z=std::gcd(N,D),num=N/z,den=D/z;
+  if(den<0){den=-den;num=-num;}
+  I p0=power(u,6),res=mod(mul_mod(num,inv_euclid(mod(den,p0),p0),p0),p0);
+  assert(mod(mul_mod(res,den,p0)-num,p0)==0);
+  assert((num*6*power(u,3))%k==0);
+  ++recon;
+ }
+ for(I p:{5,7,11,13}){
+  I q=p*p,h=2,c0=-h,a=2*p,c=a-h,alpha=1;
+  assert(c>0&&a%p==0&&std::gcd(c,p)==1);
+  std::vector<I> bs;
+  for(I b=3;b<5*q;b+=2)if(b%p&&(b-h)%p&&(b+4*c0)%p)bs.push_back(b);
+  auto cross=[&](I b,I t,I modulus){
+   I k=b-a,kt=t-a,m=4*c0*k;
+   I D1=2*alpha*kt,D2=8*c0;
+   I S=0;
+   for(I v=1;v<modulus;++v)if(v%p){
+    I r=mod(v-D1,modulus);
+    if(!r||r%p==0)continue;
+    I vx=inv_euclid(v,modulus),rx=inv_euclid(r,modulus);
+    if(mod(m*(vx-rx)-D2,modulus))continue;
+    I X=mod(v+m*vx,p),Y=mod(r+m*rx,p);
+    S+=(X!=0)&&(Y!=0);
+   }
+   return S;
+  };
+  for(I b:bs)for(I t:bs){
+   if((b+3*t)%7)continue;
+   I v=cross(b,t,q)-cross(b,t,p);
+   I ideal=p*((b-t)%q==0)-((b-t)%p==0);
+   assert(v==ideal);++psdcross;
+   if(b!=t && v>0)++positive;
+   if(b!=t && v<0)++negative;
+  }
+  for(I r=0;r<p;++r){
+   std::vector<I> top(p);
+   for(I b:bs)if(b%p==r && b/p%p<=(p-1)/2)top[b/p%p]+=b%4+1;
+   I R=std::accumulate(top.begin(),top.end(),I(0)),C=0;
+   for(I s=0;s<p;++s)for(I t=0;t<p;++t)
+    C+=top[s]*top[t]*(p*(s==t)-1);
+   I sq=0;for(I v:top)sq+=v*v;
+   assert(C==p*sq-R*R);
+   assert((p+1)*C>=(p-1)*R*R);
+   std::vector<I> uniform(p,7);
+   I mask_term=0;
+   for(I s=0;s<p;++s)for(I t=0;t<p;++t){
+    assert(uniform[s]-7==0);
+    if(s<=(p-1)/2&&t<=(p-1)/2)mask_term+=uniform[s]*uniform[t]*(p*(s==t)-1);
+   }
+   assert(mask_term>0);++flat;
+  }
+ }
+ assert(exact&&recon&&psdcross&&positive&&negative&&flat);
+ std::cout<<"deep native stencils: "<<exact<<" modular differences, "
+          <<recon<<" rational reconstructions; "<<psdcross<<" exact fine-minus-coarse crosses ("
+          <<positive<<" positive, "<<negative<<" negative physical offdiagonal), "
+          <<flat<<" masked-flat obstructions\n";
+}
+
+int main(){mixed();supplier();crt();conductors();same_gap_charts();weighted_shifts();sideband();three_denominators();quadratic_transport();combined_ap_product();genuine_kloosterman();linked_chirps();native_uncompensated();deep_native_stencils();}
