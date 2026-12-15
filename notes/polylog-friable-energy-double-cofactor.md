@@ -37,3 +37,16 @@ It pays very large normalized gcd product, e.g. \(G_1G_2>(QR)^{3+\epsilon}\) at 
 ## Genuine outstanding sector
 
 At the stated balanced choice it suffices to bound the common **large integer** \(t\), with polynomially many genuine cofactor pairs on **both** lanes, at their respective signed gaps \(r't,q't\). Neither a separate proof that one residue class is small nor a count of distinct gaps gives its required weighted bound. A useful real bank diagnostic must retain identical \((q,r,t)\) in both weighted lanes, and split off the zero, low-multiplicity, very short and high-actual-gcd sectors before estimating the residual. The single-ring counterexample does not represent this coupled cofactor stock.
+
+
+## Same-cell finite alignment and the small-label alternative
+
+On the surviving cells put \(F(q,r,t)=r_{U_q}(r't)\) and \(G(q,r,t)=r_{U_r}(q't)\); the survivors must have the same \((q,r,t)\) on both lanes. By divisor charging and the fixed-\(y\) envelope their squared budgets are at most \(E_*Q^{1/3-\beta+o(1)}\) and \(E_*R^{1/3-\beta+o(1)}\). Thus a genuine weighted improvement
+\[
+ \rho=\frac{\sum F G}{\sqrt{\sum F^2\sum G^2}}\le (QR)^{-1/8-\epsilon}
+\]
+would absorb this sector at \(\beta\) sufficiently close to \(3/4\); it is **not proved**. The residual can also be paid if a single essentially complete energy-bearing bank of \(K\) labels in the balanced annulus captures a positive or subpower fraction of both slots of original marked right pairs, with \(K^3Q^{-\beta}\le X^{-\epsilon}\). For the two restricted banks Cauchy bounds their counted original mass squared by \(E_*\cdot K^2\sum B\); nonzero divisor charging gives \(\sum B\ll E_*K Q^{-\beta+o(1)}\). The zero gap is already paid at the wider full-bank scale. The hypothesis concerns **actual original marked equality coverage**, not just mass after Cauchy.
+
+The [GitHub Actions same-cell regression](https://github.com/Su-long-ai/math/actions/runs/49497982048/job/152380848848) holds \((q,r,t)\) fixed in both lanes, selects coprime \(q,r\), \(|t|>X^{1/20}\), and both genuine cofactor multiplicities at least sixteen, then reports exact mixed and separate squared budgets. Across five heights \(2^{10},2^{12},2^{14},2^{16},2^{18}\), the observed ratios range from \(0.9696\) to \(0.9781\). At \(2^{18}\), the ratio is \(0.972819\), with \(114,644,354,472\) mixed budget cells counted with their multiplicities. Four of the eleven marks, ranked by that relaxed ledger's burden, capture \(1,279,232,909\) of \(1,343,339,639\) exact ordered equalities with both unique original right marks in the prefix (about \(95.2\%\)); the first one captures only \(36,717,766\), about \(2.7\%\). Ranking is a finite diagnostic, not a bound on the necessary label bank or a power fit. In particular these are dense finite stocks and this diagnostic does not also remove every large actual gcd.
+
+The [raised-depth note](polylog-friable-energy-raised-gcd.md) separates an exact-depth construction for genuine primitive-pair subfamilies, an odd-shift logarithmic isometry, and quantitative obstacles to a uniform fixed-weight or congruence-only conclusion.

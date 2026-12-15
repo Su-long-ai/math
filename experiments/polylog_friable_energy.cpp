@@ -355,6 +355,9 @@ static void cofactor_pair_ledger(const std::vector<int>& roots,
     }
     Num Ctotal=0,B0=0,Blow=0,Bshort=0,Bproper=0,Blow3=0,Bcoprime=0,Bnoncoprime=0;
     Num properNonzeroCells=0, rich16=0;
+    Wide crossLong=0, squareLeft=0, squareRight=0;
+    std::vector<Num> topBurden(bank.size(),0);
+    std::vector<std::vector<Num>> coveredRight(bank.size(),std::vector<Num>(bank.size(),0));
     int maxfirst=0,maxsecond=0;
     const int short_bound=std::floor(powl((long double)X,1.0L/20));
     if(mode==5) {
@@ -391,6 +394,7 @@ static void cofactor_pair_ledger(const std::vector<int>& roots,
             Num C=0,B=0;
             for(int u:chosen[q]) for(int v:chosen[r]) C+=sums[q*u+r*v];
             Ctotal+=C;
+            coveredRight[i][j]=C;
             for(int t=-T;t<=T;++t) {
                 const int a=dif[i][H+r0*t],b=dif[j][K+q0*t];
                 const Num term=Num(a)*b; B+=term;
@@ -402,7 +406,13 @@ static void cofactor_pair_ledger(const std::vector<int>& roots,
                     if(std::min(a,b)<=3) Blow3+=term;
                     else {
                         Bproper+=term; ++properNonzeroCells;
-                        if(std::min(a,b)>=16) rich16+=term;
+                        if(std::min(a,b)>=16) {
+                            rich16+=term;
+                            if(g==1 && std::abs(t)>short_bound) {
+                                crossLong+=term; squareLeft+=Wide(a)*a; squareRight+=Wide(b)*b;
+                                topBurden[i]+=term;
+                            }
+                        }
                     }
                     maxfirst=std::max(maxfirst,a); maxsecond=std::max(maxsecond,b);
                 }
@@ -422,6 +432,31 @@ static void cofactor_pair_ledger(const std::vector<int>& roots,
         assert(Bcoprime+Bnoncoprime==Blow3+Bproper && Blow<=Blow3);
     }
     assert(Ctotal==E); // unique actual marks, no aliases or repetitions in C
+    if(mode==10) {
+        // Same exact q,r,t and same proper coloured sector in both squares.
+        assert(squareLeft==squareRight && crossLong<=squareLeft);
+        std::vector<std::size_t> order(bank.size());
+        std::iota(order.begin(),order.end(),0);
+        std::sort(order.begin(),order.end(),[&](auto i,auto j) {
+            return topBurden[i]!=topBurden[j] ? topBurden[i]>topBurden[j] : bank[i]<bank[j];
+        });
+        Num Rcovered=0,Sbudget=0;
+        std::cout<<"cofactor long-cross X="<<X<<" cross="<<(long double)crossLong
+                 <<" square="<<(long double)squareLeft<<" rho="
+                 <<(squareLeft?(long double)crossLong/(long double)squareLeft:0.0L)
+                 <<" top-prefix(k:cross-burden:covered-original-E)";
+        for(std::size_t k=0;k<order.size();++k) {
+            const auto i=order[k];
+            Sbudget+=topBurden[i];
+            Rcovered+=coveredRight[i][i];
+            for(std::size_t j=0;j<k;++j)
+                Rcovered+=coveredRight[i][order[j]]+coveredRight[order[j]][i];
+            if(((k+1)&k)==0 || k+1==order.size())
+                std::cout<<' '<<k+1<<':'<<Sbudget<<':'<<Rcovered;
+        }
+        assert(Wide(Sbudget)==crossLong && Rcovered==E);
+        std::cout<<'\n';
+    }
     std::cout << "cofactor-gap ledger X="<<X<<" mode="<<mode<<" low="<<low<<" q-count="<<bank.size()
               <<" exact-covered-E="<<Ctotal<<" zero="<<B0<<" low-first="<<Blow
               <<" low-entire-up-to-three="<<Blow3<<" short="<<Bshort
