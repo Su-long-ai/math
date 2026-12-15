@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <array>
 #include <cassert>
 #include <iostream>
@@ -193,4 +194,83 @@ void conductors(){
  assert(raw==grouped&&by_d.size()>5);
  std::cout<<"actual additive conductor bins with exact marked complete moments: "<<by_d.size()<<"\n";
 }
-int main(){mixed();supplier();crt();conductors();}
+
+I val(I x,I p){I k=0;assert(x);while(x%p==0){++k;x/=p;}return k;}
+I anti_count(I J,I C,I p,int level){
+ if(!J&&!C)return power(p,level-1);
+ if(!J)return power(p,std::min<I>(level-1,val(C,p)));
+ if(!C)return power(p,level-std::max<I>(1,(level-val(J,p)+1)/2));
+ const I d=val(J,p),c=val(C,p);
+ if(c<=d)return power(p,std::min<I>(level-1,c));
+ if(level<=2*c-d)return power(p,level-std::max<I>(1,(level-d+1)/2));
+ return 2*power(p,c);
+}
+void same_gap_charts(){
+ const auto A=smooth(2048,{2,3,5,7,11}), B=smooth(2048,{13,17,19,23});
+ I anti=0,origin=0,literal=0,delayed=0,nonzero=0;
+ for(I p:{5,7,11,13}){
+  const I qp=p*p;
+  std::map<I,std::vector<std::array<I,2>>> X,Y;
+  for(I a:A)for(I c:A)if(a>c&&a%p&&c%p&&(a-c)%p==0)X[a-c].push_back({a,c});
+  for(I b:B)for(I d:B)if(b>d&&b%p&&d%p&&(b-d)%p==0)Y[b-d].push_back({b,d});
+  int takes=0;
+  for(const auto &[h,aa]:X){
+   if(!Y.count(h))continue;
+   std::vector<W> bank;
+   for(const auto &[a,c]:aa)for(const auto &[b,d]:Y.at(h))
+    if((a+b)%p&&(a-b)%p)bank.push_back({a,b,d,c});
+   if(bank.size()<2)continue;
+   for(auto x:bank)for(auto y:bank){
+    if(x==y)continue;
+    auto [a,b,d,c]=x;auto [A0,B0,D,C]=y;
+    assert(a-c==h && b-d==h && A0-C==h && B0-D==h);
+    const I r=a-b,t=A0-B0,J=a*B0-b*A0,L=h*(r-t),C0=L-2*J;
+    for(I v:{-3LL,-1LL,0LL,1LL,2LL,7LL}){
+     const I ax=a*v-d,bx=b*v-c,ay=A0*v-D,by=B0*v-C;
+     assert(ax*by-ay*bx==(v+1)*(J*(v-1)+L));
+    }
+    for(int k=1;k<=4;++k){
+     const I q=power(p,k); I aa0=0,oo=0,prior=0;
+     for(I z=0;z<q;z+=p){
+      aa0+=(z*(J*z+C0))%q==0;
+      oo+=(J*z+L)%q==0;
+      if(k>1&&z<q/p)prior+=(J*z+L)%(q/p)==0;
+     }
+     assert(aa0==anti_count(J,C0,p,k));
+     if(k>1) {
+      assert(aa0>=anti_count(J,C0,p,k-1));
+      const I want=(J%(q/p)==0)?power(p,k-2)*(p*(L%q==0)-(L%(q/p)==0)):0;
+      assert(oo-prior==want); ++origin;
+     }
+     ++anti;
+    }
+    const I e=val(h,p),k=h/power(p,e);
+    I normalized=0;
+    for(I u=0;u<p;++u)for(I w=0;w<p;++w){
+      const I v=1+power(p,e+1)*u,W0=p*w;
+      const W xx{a,b,c,d},yy{A0,B0,C,D};
+      const I P=p*power(p,e);
+      I fx=f(xx,v,-1+W0),fy=f(yy,v,-1+W0);
+      assert(fx%P==0&&fy%P==0);
+      assert(mod(fx/P,p)==mod(-r*u+k*w,p));
+      assert(mod(fy/P,p)==mod(-t*u+k*w,p));
+      normalized+=rn(fx/P,p,p)*rn(fy/P,p,p);
+    }
+    assert(normalized==((r-t)%p==0?p*p*(p-1):0));
+    ++delayed;
+    const I actual=allsum(x,y,p,qp);
+    assert(actual>=0 && (J%p==0 || actual==0));
+    if(actual>0)++nonzero;
+    ++literal;
+    if(++takes>=36)goto next_p;
+   }
+  }
+  next_p:;
+ }
+ assert(anti&&origin&&literal&&delayed&&nonzero);
+ std::cout<<"same physical nonzero gap swapped forms: "<<literal
+          <<" anti disk="<<anti<<" origin="<<origin
+          <<" delayed="<<delayed<<" positive whole Gram="<<nonzero<<"\n";
+}
+
+int main(){mixed();supplier();crt();conductors();same_gap_charts();}
