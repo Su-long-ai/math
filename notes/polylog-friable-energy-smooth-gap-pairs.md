@@ -141,3 +141,126 @@ known \(T^{1-\eta}\) bound for sufficiently small fixed
 This proves (1). The saved exponent is fixed, not the
 \(Q^{-2/3}\) random-density estimate; the latter is not
 inferred from this inverse argument.
+
+
+## 4. Uniform nonzero difference and positive sum counts
+
+The same pair inverse implies a fixed power saving uniformly
+for **each** actual nonzero difference \(h\), and likewise for
+each positive literal sum, not just on average over moduli.
+Divide out the actual pair gcd \(g\mid |h|\) (or \(g\mid s\)
+in the sum case), paying a subpower divisor count.
+It suffices to treat primitive pairs at height \(T_0=T/g\)
+with the cutoff frozen. For \(T_0\) below a sufficiently
+small fixed power of \(T\), the crude smooth cardinal bound
+already saves. Otherwise the fixed-cutoff inverse estimates
+remain uniform at \(T_0\) and at its polynomially shorter
+heights.
+
+Put \(Q=T_0^\nu\) for fixed \(0<\nu<1/2\).
+Use a genuine smooth divisor \(q\in[Q,yQ]\) of the larger
+root when it is at least \(Q\); otherwise the whole short
+root stock is already cheap. The other root is a unit
+modulo \(q\) by primitivity, and its residue is the unit
+\(\pm h\) (or the literal sum \(s\)).
+Cover it by two genuine smooth factors of size at most
+\(H=yT_0^{1/2}\), using the first prefix crossing \(\sqrt{T_0}\)
+or the factor \(1\) on the short stock. Dropping the product
+height restriction only increases the number. If \(B_r\)
+counts this shorter stock at a unit residue, the product
+residue count at any unit \(t\) is
+\[
+       \sum_{r\in U_q} B_r B_{t/r}\le \sum_{r\in U_q}B_r^2
+\]
+by the genuine residue permutation and Cauchy.
+Thus summing over these actual marks costs at most the
+shorter-stock physical diagonal
+\(T_0^{(\nu+1/2)/3+o(1)}\) plus its nonzero pair bound
+\(J(H,Q)\ll T_0^{1/3-\epsilon_1}\) from (1).
+For each residue hit and old \(h\) the other original
+root was determined, so this counts all required primitive
+pairs. The two exponents both save. Restoring the gcd
+sum proves \(\sup_{h\ne0}r(h)\ll T^{1/3-\epsilon_2}\),
+and the identical bound for positive literal sums.
+It does not bound the zero literal difference, and by itself
+does not reach the fourth-moment target.
+
+
+### Fixed affine readings with a genuinely shorter root
+
+Let \(0<\kappa<1\), fix polynomial-height nonzero integer
+coefficients \(c_1,c_2,h\), and let the first and second
+smooth roots have respective upper heights \(A_0\ge B_0\ge
+T^\kappa\), with \(A_0\ll T^C\) for fixed \(C\).
+The same method gives \(\ll T^{o(1)}B_0^{1/3-\epsilon_\kappa}\)
+solutions to \(c_1 a+c_2 b=h\), with the original cutoff
+frozen at \(T\). The saving may depend on the fixed
+height constants and \(\kappa\). This is a shorter
+**height**, not a short interval of long roots.
+
+Reduce the actual gcd \(g\mid h\). If \(g\) is at least
+a sufficiently small fixed power of \(B_0\), count \(b/g\)
+at its shorter height and use the equation to recover
+\(a/g\). Otherwise write \(a/g=u\,a'\), where \(u\)
+is its entire part supported on primes dividing \(c_2\).
+There are only \(T^{o(1)}\) possibilities for \(u\): split
+at \((\log T)^{1/2}\). The smaller primes and their exponents
+cost \(\exp(O((\log T)^{1/2}\log\log T))\); both the number
+of larger primes dividing \(c_2\) and the sum of their
+exponents in \(u\) are \(O(\log T/\log\log T)\), so
+stars-and-bars costs \(\exp(O(\log T/\log\log T))\).
+If \(a'\) is smaller than the chosen mark scale
+\((B_0/g)^\nu\), \(\nu<1/2\), count it directly. Otherwise
+take a genuine divisor \(q\) near this scale. Both \(c_2\)
+and \(b/g\) are units modulo \(q\), so the true congruence
+is \(b/g\equiv c_2^{-1}(h/g)\pmod q\). Use the same
+short two-factor Cauchy bound and (1) at height
+\(y\sqrt{B_0/g}\) as above. Every actual \(b/g\) recovers
+the other endpoint by the equation. The \(h=0\) equation
+is instead an exact ratio: its only degrees of freedom are
+the common scale, which is subpower-counted on actual
+private-palette words with a subpower pair gcd.
+
+In particular, on a fixed-owner line with fixed literal
+shift, if the actual short cofactor varies then some
+physical unit root varies as well. A polynomial-height
+rational direction eliminates its parameter to the
+displayed affine equation, injectively on those coordinates.
+If the short coordinate is stationary, this argument
+makes no claim at the shorter scale.
+
+
+### Fixed-degree two-coordinate readings
+
+There is also a genuinely nonlinear version on a fixed
+irreducible curve \(P(x,z)=0\) of bounded degree and
+polynomial coefficient height. Suppose that \(x\le Q\)
+is a true smooth short cofactor, \(Q\ge T^\kappa\);
+\(z\) is a true smooth positive root of polynomial
+height; both \(P\) degrees are positive; and their
+actual gcd is at most \(T^{o(1)}\). Then the number of
+these integral points is \(\ll T^{o(1)}Q^{1/3-\epsilon}\).
+Irreducibility ensures \(P(X,0)\ne0\); write it as
+\(X^kR(X)\) with \(R(0)\ne0\). In the radical of \(z\),
+discard the primes dividing \(R(0)\) or \(x\). The
+common discarded prime product is subpower by the
+real gcd, and its possible values can be counted at
+subpower cost. For each fixed radical the extra
+exponents of an integer of polynomial height cost
+subpower by the same small/large-prime split.
+Thus if the remaining radical is \(<Q^\nu\), the
+values of \(z\) cost at most
+\(T^{o(1)}\Psi(Q^\nu,y)\); a fixed \(z\) has bounded
+fibers by irreducibility. Otherwise extract its true
+squarefree prefix \(q\in[Q^\nu,yQ^\nu]\). The condition
+\(R(x)=0\bmod q\) has at most
+\((\deg R)^{\omega(q)}=T^{o(1)}\) unit residues, as
+the constant term is a unit at every \(p\mid q\).
+Count \(x\) by the same two-factor Cauchy bound and
+shorter pair incidence, and use the bounded fiber
+over \(x\). With \(P(0,0)\ne0\) there is no gcd
+requirement: \(R(x)=0\) at the retained primes already
+forces \(x\) to be a unit. Separate vertical and
+horizontal components before using the receiver;
+in particular it is not a statement about a large
+union of unfrozen curves.

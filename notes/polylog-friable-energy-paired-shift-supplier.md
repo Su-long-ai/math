@@ -119,3 +119,157 @@ contribution by more than the current AP/elementary divisor
 baseline. The resulting smooth and ordinary-denominator
 budgets are too small to reach the external \(p\asymp T^{1/3}\)
 reciprocal charts without a new argument.
+
+
+## 3. Conditioning parity before the ordinary grid
+
+For a fixed tuple of ordinary primes \(p_i>y\), a true root
+can be marked so that its actual cofactor is a square
+at every \(p_i\), without any claim about the distribution
+of the root's prime factors in residue classes.
+Classify its private prime factors by the vector of their
+ordinary Legendre signs. Pair factors with the same vector,
+leaving at most \(2^m\) singleton factors for \(m\) fixed
+primes. Put all the singletons into the mark, and use whole
+equal-vector pairs until crossing the mark threshold.
+Every retained cofactor prime pair has product of signs
+\(+1\), the starting singleton product is subpower, and
+the final mark-width factor is only \(y^2\).
+The actual mark labels can depend on the genuine prime
+tuple before the pointwise positive grid argument; it
+still selects one physical \(q,r\) after summing the labels.
+If several ordinary prime banks are used, their product
+inserts in place of \(P\) in the diagonal condition.
+
+One may additionally restrict each pair of unit colors
+to disjoint classes \(\{u,-u\}\bmod p\) at a selected
+ordinary prime \(p\), before the ordinary grid argument.
+For each initial literal four-color word with distinct
+cross roots, only \(O(1)\) primes in a fixed polynomial
+bank divide one of its literal cross sums or differences.
+For most primes this loses \(o(E_{12})\) on the original
+two-color unfiltered energy words (the same argument
+uses the actual cross roots of that mixed Gram).
+Randomly split the surviving classes \(\{u,-u\}\) into
+two colors; a fixed split retains a positive fraction of
+its clean unfiltered words. The resulting \(p\)-specific
+root families have unit \(a+b,a-b\) in every later word.
+Apply the positive grid **after** this trimming. This
+does not compare a weighted \(p\)-filtered loss with the
+original unfiltered density.
+
+## 4. Anti-origin and origin for a true same-gap pair
+
+For two actual auxiliary words sharing nonzero \(h\), write
+\(a-c=b-d=h,\ A-C=B-D=h\). In the crossed order
+\((a,b,d,c)\) and \((A,B,D,C)\), their real crossed shift
+is \(2h\), not zero. The first form is
+\[
+         F=a(vw-1)+b(v-w)+h(w+1).
+\]
+Set \(J=aB-bA,\ r=a-b,\ t=A-B\).
+The one-variable eliminant factors **over the integers**:
+\[
+           P(v)=(v+1)[J(v-1)+h(r-t)].
+\]
+The anti-origin \((-1,-1)\) is therefore a true integer
+root for every auxiliary word, not a simulated modular lift.
+At \(p\mid h\) and the \(a\pm b\) unit gates, both the
+origin and anti-origin are regular charts.
+
+At the origin put \(v=1+z,\ z\in p\mathbb Z\).
+The other factor is a linear polynomial \(Jz+h(r-t)\),
+so the exact root-count increment at level \(\ell\ge2\) is
+\[
+ p^{\ell-2}\mathbf1_{p^{\ell-1}\mid J}
+       [p\mathbf1_{p^\ell\mid h(r-t)}
+               -\mathbf1_{p^{\ell-1}\mid h(r-t)}].
+\]
+Use the normalization \(p^{-2\ell}\) from the
+[deep Gram identity](polylog-friable-energy-deep-signed-gram.md).
+If \(v_p(h)=e<\ell-1\), this means projectivity modulo
+\(p^{\ell-1}\), with scale \(\lambda\equiv1\bmod
+p^{\ell-1-e}\); the positive tier requires the next
+scale digit to agree. At \(\ell=2\) and \(e=1\), put
+\(W_{k,\lambda}\) for the actual weights at fixed
+projective class \(k\) and physical scale \(\lambda\).
+The origin covariance is
+\[
+                      p^{-4}\sum_k
+               \left[p\sum_\lambda W_{k,\lambda}^2-W_k^2\right].
+\]
+The cofactor parity marking from section 3 fixes both
+physical signs in each marked bank, so at most
+\((p-1)/2\) scales occur per class. The displayed value
+is therefore \(\ge p^{-4}\sum_k W_k^2\), in particular
+\(\gg p^{-5}(\sum_k W_k)^2\).
+If \(p^2\mid h\), its origin covariance is already
+nonnegative with no half-scale restriction.
+
+At the anti-origin write \(v=-1+z\), and put
+\(C_0=h(r-t)-2J\). Now the roots solve \(z(Jz+C_0)=0\)
+with \(z\in p\mathbb Z\). Their increment is nonnegative
+at every odd-prime depth. Indeed if \(c=v_p(C_0)\le
+d=v_p(J)\), roots in this disk count
+\(p^{\min(\ell-1,c)}\). If \(c>d\), put \(\Delta=c-d>0\).
+Up to level \(d+2\Delta\) the two roots lie in the same
+admissible disk, counting
+\(p^{\ell-\max(1,\lceil(\ell-d)/2\rceil)}\).
+Thereafter they give two disks and \(2p^c\) roots.
+A zero coefficient specializes to the linear, doubled
+or identical-polynomial formula. At \(p^2\), in a
+projective class \(p\mid J\) and \(p\mid C_0\), so this
+chart alone has increment \(p-1\).
+For nonprojective base lines at \(p^2\) the only roots
+\(\pm1\) are simple and the Gram is zero; for projective
+base lines the anti-origin positive increment already
+offsets all potentially negative other base cells.
+These are physical signed statements on the same actual
+shift, not just absolute values of separate local averages.
+
+The exact degeneracies are cheap on the true paired stock:
+\(J=0\) forces the identical pair in the fixed-coefficient
+disjoint palettes. If \(C_0=0\), then
+\((a+c)(B+D)=(b+d)(A+C)\). At fixed \(h\), each pair
+is injectively labelled by its true positive pair sum.
+Choose \((a+c),(B+D)\); polynomial-height divisor bounds
+give subpower choices for the other two sums. Thus the
+exact \(C_0=0\) sector has diagonal order after summing the
+same actual \(h\). The nonzero high-valuation modular
+stock remains, and these positive local lower bounds
+do not provide the missing globally normalized spectral
+comparison.
+
+
+## 5. A delayed chart with a second measured reading
+
+For the uncrossed actual word \((a,b,c,d)\), put
+\(V=v-1,\ W=w+1\), and retain the literal \(p^e\Vert h\),
+\(e\ge1\). Its equation at \((1,-1)\) is
+\[
+       F=(-r+aW)V+hW .
+\]
+As \(r\) is a unit, all genuine roots in the chart have
+\(V\in p^e\mathbb Z\). On this true solution tube put
+\(V=p^e U\); the actual divided phase is
+\(G=(-r+aW)U+(h/p^e)W\). At the cell
+\(U=pu,W=pw\bmod p^2\) its normalized Ramanujan phase
+is \(R_p(-ru+(h/p^e)w)\). The normalized two-word
+Gram is exactly \(\mathbf 1_{r=t\bmod p}/(p-1)\):
+the two linear forms are independent when \(r\ne t\bmod p\),
+and identical and uniformly distributed otherwise.
+This is a conditional normalization on the actual tube;
+it does not assert that the original Haar probability of
+the tube vanishes from the full-depth Gram. Its additive
+phase is linear in the physical \(a,b\) and known \(h/p^e\),
+so the chart can also be measured directly from these
+literal readings. Together with full base projectivity
+from the anti-origin or origin chart, \(r=t\bmod p\)
+forces \((a,b)\equiv(A,B)\bmod p\). No independence
+of these chart responses is assumed.
+
+[Exact branch CI](https://github.com/Su-long-ai/math/actions/runs/49595985947/job/152725988641)
+replayed 144 true same-nonzero-gap word pairs, 576 anti-origin
+disks, 432 origin increments and 144 delayed Gram values;
+30 of the full square-level Grams were strictly positive.
+These check the local identities, not a global bound.

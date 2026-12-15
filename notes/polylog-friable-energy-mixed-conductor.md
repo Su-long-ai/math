@@ -162,3 +162,61 @@ give an extra oscillatory saving once the shallow phases and
 physical compensation are supplied. A cutoff dependent on
 the actual Mellin amplitudes cannot be completed by this
 unweighted change of variables.
+
+
+## 5. Three actual unit masks at deep mixed conductor
+
+This receiver handles a **given** actual shifted response,
+not a supplier of its lower bound. Let \(u=T^{1-\sigma+o(1)}\)
+be squarefree, \(q=u^m\) with fixed \(m\ge3\), and the literal
+first root be \(uA\). Suppose the three genuine unit-slot
+Mellin stocks at height \(T^{1+o(1)}\) each have normalized
+weights bounded by \(T^{o(1)}/N\), \(N\ge T^{\alpha-o(1)}\).
+Absolute values or arbitrary real phases on those weights
+are allowed. On each unit-slot stock let \(C(\chi)\) be its
+normalized actual Mellin coefficient, and take the actual
+strong set \(S=\{\chi:|C(\chi)|>T^{-\vartheta}\}\).
+
+The complete \(2m\)-th multiplicative moment counts pairs of
+literal \(m\)-fold products congruent modulo \(q\).
+Each residue contains at most \(T^{m\sigma+o(1)}\) literal
+positive products of the needed height, and each such product
+has subpower factorizations for fixed \(m\). Hence
+\[
+ \mathbb E_\chi |C(\chi)|^{2m}
+       \ll T^{m\sigma+o(1)} N^{-m},\qquad
+ |S|/\varphi(q)\ll T^{m(\sigma-\alpha+2\vartheta)+o(1)} .
+\]
+This is an actual finite modulus product-moment estimate, not
+a harmonic support assumption.
+
+Project the **literal** \(e_q(vb)\) of one actual unit root
+onto this strong set, not the coefficient of a second copy
+of its root stock. Its Fourier amplitudes are at most
+\(\sqrt q/\varphi(q)\). Hausdorff–Young with exponent three
+therefore gives this projection \(L^3\) norm at most
+\(q^{1/6+o(1)}(|S|/\varphi(q))^{2/3}\), which at
+\(\alpha=1/3\) is a fixed power small if
+\(\vartheta<1/24-3\sigma/8\).
+For a physical word use the complementary weak projection
+on each of the three unit literal factors and leave the
+first nonunit literal phase unmasked. Expanding this product,
+Hölder in the same unit numerator gives a fixed power small
+error, as each of the three unit factors uses \(L^3\) and
+the first factor has modulus one. Thus the resulting
+actual word response equals \(R_q(H)+O(T^{-c})\).
+For exact \(H=0\) this preserves the positive response.
+For any genuine macro replacement with
+\(H=u(A-D_0)\ne0,\ 0<|A-D_0|\ll T^\sigma\ll u\), the
+Ramanujan main term is exactly zero:
+\(q/\operatorname{rad}(q)=u^{m-1}\nmid H\).
+It is not necessary to assume exact valuation one at
+every prime of \(u\) for this last step.
+
+There is no analogous gain from this calculation for four
+unit masks: the corresponding Hölder uses \(L^4\),
+which reaches the critical exponent instead. Here there
+is a real mixed-conductor margin on the same actual words.
+The missing step is still a lower bound transferring
+unrestricted original excess into the suppressed, genuinely
+shifted weak response.
