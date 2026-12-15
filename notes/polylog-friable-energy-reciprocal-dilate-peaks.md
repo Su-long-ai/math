@@ -116,7 +116,39 @@ simultaneously large coefficients. In particular a sufficient
 receiver assuming each high value has a witness should be
 labelled conditional.
 
-## 3. Finite checks
+## 3. The same witness is paid for every real offset
+
+Let the common phase be an arbitrary real \(\theta\). Suppose lanes
+\(i,k\) have genuine smooth unit witnesses \(m_i,m_k\) with
+\(m_i,m_k\le X^{g+h+o(1)}\) and
+\(\|\theta q_i m_i\|\le C m_i/U_i\),
+\(\|\theta q_k m_k\|\le C m_k/U_k\).
+Their integer lifts \(b_i,b_k\) give
+\[
+ |\theta P m_i-b_iD_i|\ll X^{h+o(1)},\qquad
+ |\theta P m_k-b_kD_k|\ll X^{h+o(1)}.
+\]
+Cross-multiply and cancel the **same real** \(\theta P\).
+The resulting integer \(b_iD_i m_k-b_kD_k m_i\) is divisible by
+\(P/(q_iq_k)\) and strictly smaller than it if \(g+2h<4a\), so it
+vanishes. Reducing this relation modulo \(q_i\) and \(q_k\) after
+dividing by their complementary common factor gives
+\(q_i\mid b_i\) and \(q_k\mid b_k\), since the other witness is
+a unit there. Thus the common rational center has a genuinely
+smooth reduced denominator dividing \((m_i,m_k)\); the original
+\(\theta\) is within \(O(1/X)\) of that center since \(q_iU_i=X\).
+
+Even the union over **all** actual mark tuples is contained in the
+ordinary real arcs around smooth denominators \(\le X^{g+h+o(1)}\).
+Their measure is at most \(X^{-1+4(g+h)/3+o(1)}\) by the
+true smooth count and the trivial numerator count per denominator.
+Hence their contribution to the genuine, unmarked sixth moment
+is at most \(X^{1+4(g+h)/3+o(1)}\) by \(|F|\le X^{1/3+o(1)}\).
+At \(a=4/25\) and \(h<17/200\) this is strictly below \(X^{7/6}\).
+This continuous argument does not round \(\theta\) to a
+native grid and has the same lack of a witness-supply theorem.
+
+## 4. Finite checks
 
 The C++ [native fixture](../experiments/polylog_friable_energy.cpp)
 uses six actual odd divisors, true dyadic cofactor stocks, and five
