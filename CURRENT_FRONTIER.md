@@ -77,3 +77,5 @@ historical. No external claim or submission was made.
 A path missing from GitHub main is not a proof of openness. Check the
 official task's exact statement and claim/verification state, then check
 accepted equivalents and the pinned upstream sources separately.
+
+The [deep native stencil](notes/polylog-friable-energy-deep-native-stencils.md) produces a genuine higher reciprocal phase and a one-read reconstruction at sufficient native precision. It also proves exact orthogonality to fixed-degree ordinary additive test weights and pays independent short second relations. The [fine-minus-coarse crossed kernel](notes/polylog-friable-energy-fine-crossed-native.md) supplies actual off-diagonal mass in rich native rows, but identifies the exact induced principal floor in digit masks and the natural unit floor in its unmasked fixed-pair version. These sharpen the missing shared centered response, not the target bound.
