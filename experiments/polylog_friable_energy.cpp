@@ -221,6 +221,80 @@ static void conductor_regression(const std::vector<int>& p) {
               << cases << " cases; not a Fourier estimate\n";
 }
 
+
+static Num integer_sqrt_floor(Num x) {
+    Num q=Num(sqrtl((long double)x));
+    while((q+1)*(q+1)<=x) ++q;
+    while(q*q>x) --q;
+    return q;
+}
+// A deliberately odd native band. Each retained smooth modulus actually divides
+// an original dyadic-even root. The other three slots use actual smooth units.
+// Coverage, finite densities, signs and the all-unit principal reference differ.
+static void true_marker_fourier_ledger(const std::vector<int>& roots,
+                                       const std::vector<int>& p,int X,int y) {
+    const int Q=integer_sqrt_floor(X);
+    std::vector<bool> covered(roots.size(),false);
+    int markers=0,plus_sign=0,minus_sign=0,zero_sign=0;
+    Num min_units=0,max_units=0,max_beta=0;
+    long double m2=0,m4=0,triple=0,unit_ref=0,signed_sum=0,absolute_sum=0;
+    for(int q=(Q|1);q<=2*Q;q+=2) if(p[q]<=y) {
+        bool native=false;
+        for(std::size_t i=0;i<roots.size();++i) if(roots[i]%q==0)
+            {native=true;covered[i]=true;}
+        if(!native) continue;
+        std::vector<Num> w(q), h(q);
+        std::vector<int> nz;
+        Num n=0;
+        for(int x:roots) if(std::gcd(x,q)==1) {++w[x%q];++n;}
+        if(markers==0) min_units=n;
+        min_units=std::min(min_units,n);
+        max_units=std::max(max_units,n);
+        for(int r=0;r<q;++r) if(w[r]>0) nz.push_back(r);
+        for(int r:nz) for(int s:nz) {
+            int a=r+s; if(a>=q) a-=q;
+            h[a]+=w[r]*w[s];
+        }
+        assert(std::accumulate(h.begin(),h.end(),Num(0))==n*n);
+        Num v2=0,v4=0,c=0;
+        for(int r=0;r<q;++r) {
+            v2+=w[r]*w[r]; v4+=h[r]*h[r]; c+=w[r]*h[r];
+        }
+        using Wide=__int128_t;
+        const Wide v2_num=Wide(q)*v2-Wide(n)*n;
+        const Wide v4_num=Wide(q)*v4-Wide(n)*n*n*n;
+        assert(v2_num>=0 && v4_num>=0);
+        const std::int64_t numerator=std::int64_t(Num(q)*c)-std::int64_t(n*n*n);
+        const long double e=(long double)numerator/q;
+        plus_sign+=(numerator>0);minus_sign+=(numerator<0);zero_sign+=(numerator==0);
+        m2+=(long double)v2_num/q;
+        m4+=(long double)v4_num/q;
+        triple+=c;
+        long double unit_factor=1.0L/q;
+        // CRT ratio to the all-residue scale: product_p p(p−2)/(p−1)^2.
+        for(int a=q;a>1;) {
+            const int prime_divisor=p[a];
+            unit_factor*=((long double)prime_divisor*(prime_divisor-2))
+                          /((long double)(prime_divisor-1)*(prime_divisor-1));
+            while(a%prime_divisor==0) a/=prime_divisor;
+        }
+        unit_ref+=(long double)n*n*n*unit_factor;
+        signed_sum+=e;absolute_sum+=std::fabs(e);
+        max_beta=std::max(max_beta,c);
+        // Exact nonprincipal Hölder: |q C−n³|² ≤ (q M₂°)(q M₄°).
+        assert(Wide(numerator)*numerator<=v2_num*v4_num);
+        ++markers;
+    }
+    std::cout << "native odd band X="<<X<<" Q="<<Q<<" q-count="<<markers
+              <<" root-coverage="<<std::count(covered.begin(),covered.end(),true)<<'/'<<roots.size()
+              <<" unit-stock-range="<<min_units<<':'<<max_units
+              <<" signed-plus-minus-zero="<<plus_sign<<':'<<minus_sign<<':'<<zero_sign
+              <<" positive-triples="<<triple<<" unit-reference="<<unit_ref
+              <<" signed-nonprincipal="<<signed_sum<<" absolute-nonprincipal="<<absolute_sum
+              <<" M2-nonprincipal-total="<<m2<<" M4-nonprincipal-total="<<m4
+              <<" max-triple="<<max_beta<<'\n';
+}
+
 int main() {
     const int cap=1<<21;
     auto p=largest_factors(2*cap);
@@ -240,6 +314,7 @@ int main() {
                   << " nondiagonal=" << e-diagonal
                   << " max positive sum bucket=" << *std::max_element(sums.begin(),sums.end()) << '\n';
         if(k<=12) primitive_buckets(a,x,e);
+        if(k>=12&&k<=20) true_marker_fourier_ledger(a,p,x,y);
         if(k<=16) {
             auto b=support(p,x,y,false), c=support(p,2*x,y,true);
             const Num full=energy(pair_counts(b,x,false));

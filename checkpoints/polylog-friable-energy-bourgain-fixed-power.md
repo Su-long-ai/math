@@ -16,6 +16,8 @@ saving. Do not conflate a fixed gain with the requested gain,
 or finite arithmetic regression with asymptotic verification.
 No submission or claim has been made.
 
+[General fixed-cutoff and higher-moment extensions](../notes/polylog-friable-energy-general-cutoff.md) are proved by the same method. The [true inverse-fibre lemma and signed half-height receiver](../notes/polylog-friable-energy-inverse-receiver.md) isolate the next arithmetic gap; the inverse-fibre lemma is proved, the signed estimate is not.
+
 Read the [first primitive reduction](polylog-friable-energy-primitive-envelope.md)
 to recover the fixed-coefficient disjoint-palette receiver.
 Current next test: the signed third Fourier product on the
@@ -31,6 +33,4 @@ or a stronger global count.
 The amended exact [C++ regression](../experiments/polylog_friable_energy.cpp)
 keeps positive representation weights and checks the
 prime-power Ramanujan formula against Möbius conductor extraction
-and the original fourth-root divisor marks. The previous
-[full main ledger run](https://github.com/Su-long-ai/math/actions/runs/49483195012)
-is not a proof of the new bound.
+and the original fourth-root divisor marks. The pinned [research CI replay](https://github.com/Su-long-ai/math/actions/runs/49484499684/job/152335791402) passed 930 finite cases; it is not a proof of the new bound.
