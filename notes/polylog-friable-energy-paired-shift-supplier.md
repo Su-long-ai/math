@@ -438,3 +438,111 @@ an integrated signed approximation to the actual
 same-\(h\) source; a \(\theta\)-mask is not termwise
 literal \(h\)-orthogonality. A useful upper for these
 almost-coprime coupled amplitudes is still missing.
+
+
+At a wider ordinary \(p=T^\nu\), one can use only
+\(p\)-invariant arc cuts. Take \(L=T^d\) with
+\(d>7/12+\nu\), \(\nu<5/12\), and add to \(\mathcal B_p\)
+the translation orbit of the low-denominator arcs
+\(q\le cL/p\), \(c\) a small polynomial loss. When
+\(p\nmid q\), translated centers have denominator \(pq\)
+and unchanged radius \(p/(pqL)\); the \(q\) parents and
+already \(p\)-divisible families cause no larger cost.
+The diagonal is \(O(cE+E/p)\). The offzero
+Ramanujan bound is \(O(pT^{4/3+o(1)}/L)\).
+Complete Gauss sums on the invariant union exactly as
+above, so there is no fourth-root loss for this broader
+cut. The same \(t=-1\) subtraction is valid. Choosing
+\(c\ll(q_{\rm mark}r_{\rm mark})^{-2/3}\) by a fixed
+exponent and \(\nu\) small enough relative to the \(d\)
+margin leaves genuine shifted angles with
+\(q_i>cL/p\) and \(p\nmid q_i\). This extends the real
+bridge but still does not force comparable amplitudes.
+
+There is a true-cutoff obstruction to assuming comparable
+amplitudes merely from the sideband identity. Choose a
+genuine smooth narrow full-height stock \(U_0\) of
+population \(T^{1/3+o(1)}\). At an ordinary prime
+\(q_0\asymp L\) in the unpaid range, averaging a primitive
+\(b/q_0\) retains a constant fraction of the actual
+\(u\)'s in an arbitrarily small fixed phase interval about
+zero. One may simultaneously pick \(b\) so most translates
+by \(j/p\) miss low-denominator arcs, for a fixed polynomial
+\(p\) with exponent less than the low-arc saving:
+clearing denominators in each close contact gives
+\(0<|K|\ll p\) and \(q\equiv K(bp)^{-1}\pmod{q_0}\);
+as \(q_0\) is prime, each \(K\) allows a
+\(O(T^{-\kappa+o(1)})\) fraction of \(b\)'s.
+Choose \(p\) typical for the original stock by the ordinary
+divisor average, then keep a single Legendre sign and equal
+actual occupancy on at least \(p/T^{o(1)}\) residue classes.
+This loses only a subpower population factor: apply the
+collision bound inherited from \(U_0\) and bin the positive
+occupancies dyadically. The fixed square multipliers
+\(104^2,96^2,85^2,75^2\) have equal differences \(1600\)
+and maximal ratio below two, so a sufficiently narrow
+choice of the initial height gives genuine four-root
+same-\(h\) stencils in the same dyad. On each lane the
+base amplitude is nearly the full mass. By Parseval in
+the balanced actual residues, however, the average square
+over translates is \(T^{o(1)}N_i^2/p\), and only \(T^{o(1)}\)
+translates can have comparable amplitude. The true Gauss
+sideband mean is still exactly of parity scale \(N_i/\sqrt p\).
+These exhibited stencils have a shared \(u\), not private
+primitive roots, and do not have near-target energy.
+They exclude the automatic comparable-peak inference,
+not the unresolved primitive extremal receiver.
+
+[Exact branch CI](https://github.com/Su-long-ai/math/actions/runs/49597673564/job/152731988813)
+checked 291 literal primitive signed lane identities (78 with unit
+nonzero (h)), and 32,188 actual three-denominator transitions
+with 96,564 nonzero small determinants. This tests the local
+finite arithmetic, not the asymptotic energy estimate.
+
+
+### A genuine above-root-amplitude fan
+
+There is a stronger consequence than existence of one
+transition. On the retained fixed parity-sliced lane
+stocks, take a dyadic real set \(\Omega\) with
+\(|F_1|\asymp V\ge W_2\asymp |F_2|\) and mixed mass
+\(E_\Omega\asymp|\Omega|V^2W_2^2\), retaining the
+subpower-sized fraction given by ordinary dyadic
+pigeonholing. As the coefficient weights are at most one,
+\(V^2\gg E_\Omega/N_2\). Pointwise Gauss gives an average
+of \(|F_1(\theta+j/p)|\) over primitive \(j\) of
+size at least \(c V/\sqrt p\). Outputs below a sufficiently
+small multiple of this scale contribute strictly less
+than the source. The integral of outputs above \(V p^a\)
+over \(\Omega\), averaged in \(j\), is at most
+\(E/(V^3p^{3a})\), by translation and the ambient fourth
+moment. Its ratio to \(|\Omega|V/\sqrt p\) is bounded by
+\[
+              (E/E_\Omega)(W_2/V)^2p^{1/2-3a}.
+\]
+Choose \(a>1/6\) with a fixed small margin absorbing the
+actual mark loss. Shifted low-arc leakage is at most
+\(|\Omega|^{3/4}I_{4,\rm low}^{1/4}\) by translated Hölder,
+a relative error
+\((I_{4,\rm low}/E_\Omega)^{1/4}(W_2/V)^{1/2}\sqrt p\).
+Thus one may choose the ordinary \(p=T^\nu\), native marks
+\(qr=T^\lambda\), and arc margins with
+\(2\lambda/3<\nu\), \(\lambda\ll\nu\),
+and \(\kappa,\eta>2\nu+2\lambda/3\) with room near
+\(\beta=3/4\). Remove the invariant \(p\)-divisible
+arc set as before. A positive fraction of the base
+\(\theta\)'s in \(\Omega\) still have
+\(\gg p^{1/2-a}\) distinct primitive offsets with
+actual output between \(c V/\sqrt p\) and \(V p^a\)
+and outside all the paid shifted arcs. For
+\(\beta>2/3+2\lambda/3+\nu\), the lower amplitude is
+polynomially above \(T^{1/6}\), the square-root population
+scale. Their ordinary rational approximant denominators
+are pairwise distinct, \(p\)-free, and have pairwise gcd
+at most \(2p\) by the same determinant argument.
+This is a fan on one fixed chosen actual parity-lane
+stock for that \(p\), not a fan on the unconditioned
+original stock or of amplitudes comparable to \(V\).
+Neither geometry alone nor the currently available
+unshifted quadratic-twist bound rules it out at target
+energy.

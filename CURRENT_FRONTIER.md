@@ -52,6 +52,10 @@ Feeding the actual smoothed gap-pair saving back through the complete second mom
 
 The [weighted smooth-divisor inverse](notes/polylog-friable-energy-weighted-shift-inverse.md) now rules out near-saturation of genuine nonzero shifts of any fixed higher even moment, at all polynomial smooth divisor scales. A [primitive signed same-gap sideband](notes/polylog-friable-energy-paired-shift-supplier.md#6-synchronized-primitive-real-sidebands-without-pmid-h) can also be transferred to synchronized distinct, almost-coprime ordinary denominators and an exact short row between them. Neither gives the missing upper bound on the original unrestricted energy.
 
+The [native-plus-ordinary character receiver](notes/polylog-friable-energy-native-ordinary-character-trace.md) retains the literal fourth cofactor and gives a principal term below the target at an explicit mixed scale. There is actual fixed-power cancellation in the associated primitive trace, but not the signed nonprincipal estimate of the required strength.
+
+The [quadratic transport receiver](notes/polylog-friable-energy-same-gap-quadratic-transport.md) proves fixed-power true mixed-twist cancellation even with an actual reciprocal shift, and tracks the exact physical alias on which the quadratic phase disappears. The synchronized ordinary denominator fan contains polynomially many above-root-amplitude neighbors on the selected parity stock; no matching global upper is presently proved.
+
 [Selection evidence](checkpoints/2026-12-15-upstream-selection.md) is
 historical. No external claim or submission was made.
 
