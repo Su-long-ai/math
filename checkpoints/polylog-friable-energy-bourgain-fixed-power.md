@@ -287,3 +287,10 @@ The [simultaneous residue-row countermodel](../notes/polylog-friable-energy-weig
 ## Signed prime-power product kernel (19:55 UTC)
 
 [Complete stationary phase](../notes/polylog-friable-energy-signed-product-kernel.md) gives `O(q^-2)` on the nonresonant `H/P,HP` kernel and on genuinely mixed prime-square linear modes. It isolates the exact common-mode and lift-only resonance guards. [Exact development replay](https://github.com/Su-long-ai/math/actions/runs/49632668992/job/152857726173) is green. The full product tag's positive real window still needs an independent low estimate on its actual sparse weighted stock; the complete kernel alone does not supply it.
+
+
+## Complementary shared factors and the exact common-block obstruction (20:03 UTC)
+
+The [six genuine gcd edges](../notes/polylog-friable-energy-complementary-edges.md) pay the sector `g²G ≥ X^(3/4−η₀)`, with a fixed saving below `X^(3/4)`. The second step uses a positive averaged true affine majorant, so its coefficients and residues may vary across actual central marker owners. [Exact development replay](https://github.com/Su-long-ai/math/actions/runs/49634537936/job/152864448455) checked 1,619,327 genuine words and the literal primitive `G=1` example. The physical low-sharing inventory remains open.
+
+Summing all lifts of the [common stationary block](../notes/polylog-friable-energy-signed-product-kernel.md#4-exact-sparse-transfer-of-the-common-stationary-block) returns exactly the original `p|H` word projection of the stationary set `H=0 mod p`. It contains all of the real equality coefficient. Lift averaging also narrows an exact real window by `p^(j−1)`; the remaining independent sparse upper is not implied.
