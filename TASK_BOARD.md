@@ -1,34 +1,33 @@
 # Research Task Board
 
-> Canonical current state: [CURRENT.md](CURRENT.md)
+Canonical active context: [CURRENT_FRONTIER.md](CURRENT_FRONTIER.md).
 
-## Active
+The old A01–A09 and C01–C08 scalar-closure boards are **retired as active queues** because their parent cubic (T_8\ll M^\varepsilon |A|^5) target is now available from a prior accepted upstream proof. Their branches, issues, notes and checkpoints remain research history and reusable assets.
 
-| ID | Priority | State | Target | Durable file |
-|---|---:|---|---|---|
-| J01 | P0 | PROOF_READY | upstream `L-goldbach-euler-loss-unit-disc` | `GoldbachResearch/Upstream/EulerLossUnitDisc.lean` |
+| ID | Priority | State | Target | Branch / note | Why now |
+|---|---:|---|---|---|---|
+| U01 | P0 | ACTIVE | `L-goldbach-character-orthogonal` | `research/upstream-character-orthogonal` | Missing upstream file; direct reuse of phase/Fourier/CRT machinery; low proof risk |
+| F01 | P0 | NEXT | `L-goldbach-frontier-type2-b1-b1` | new successor after U01 | Upstream calls it the most tractable Type-II corner; closest hard target to our dispersion/spectral assets |
+| U02 | P1 | WATCH | `L-goldbach-major-arc-asymptotic` | standard major-arc route | Useful interface; likely formalization-heavy but mathematically standard |
+| E01 | P1 | WATCH | `L-goldbach-cubic-balanced-goldbach-values` | exceptions route | Cubic theme matches us, but the missing input is short-prime localization rather than cubic (T_8) |
 
-J01 frozen statement:
+## State machine
 
-```
-∀ z : ℂ, ‖z‖ < 1 → 1 - z ≠ 0
-```
+`ACTIVE -> REVIEW -> CLOSED(PROVED)`
 
-The mathematical proof is elementary. Delivery still requires the upstream official claim/submit flow and authoritative CI verdict.
+`ACTIVE -> REFUTED -> ACTIVE(successor)`
 
-## Closed / retired
+`ACTIVE -> BLOCKED(exact missing input) -> ACTIVE`
 
-The former scalar target
+## Selection rule
 
-```
-E8(P,A) <= M^epsilon |A|^5
-```
+Choose the highest global-value task that maximizes reuse of already verified machinery. Do not keep attacking a closed parent target merely because historical notes still say OPEN.
 
-is closed via the verified upstream cubic theorem and locally replayed here. The A01–A09 and C01–C08 workstreams are no longer live prerequisites for that theorem.
+## Verification rule
 
-Their pre-closure board is preserved at:
-
-- `archive/2026-12-15/TASK_BOARD.scalar-era.md`
-- `archive/2026-12-15/AGENT_TASK_POOL.scalar-era.md`
-
-Do not assign new agents to those legacy slots unless the explicit goal is an independent proof, strengthening, or historical audit.
+Before calling an upstream gap solved:
+1. match the exact frozen catalogue statement;
+2. compile on the pinned Lean/Mathlib version;
+3. record upstream revision and reusable imports;
+4. run `#print axioms` or the project's equivalent transitive axiom audit;
+5. only then move the board to the next successor.
