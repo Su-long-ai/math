@@ -1095,7 +1095,8 @@ static void native_gcd_character_fixture(const std::vector<int>& a,int X) {
         assert(tab.size()==subgroup.size());
         return tables.emplace(m,std::move(tab)).first->second;
     };
-    Num gauss_checks=0, primitive_checks=0, aliases=0, additive_aliases=0, lane_checks=0, weak_checks=0;
+    Num gauss_checks=0, primitive_checks=0, aliases=0, additive_aliases=0,
+        lane_checks=0, weak_checks=0, projector_checks=0;
     for(int q:{12,15,16,24,26,27,32,35,40,45,56,63,64,72,75,81,96,105,125,128,135,143,169}) {
         std::vector<std::vector<std::pair<int,int>>> lanes(q+1);
         std::vector<int> W(q+1);
@@ -1117,16 +1118,16 @@ static void native_gcd_character_fixture(const std::vector<int>& a,int X) {
                 std::vector<Cx> f(m);
                 for(auto [u,w]:lanes[d])
                     f[u%m]+=((long double)w)*expi(tau*offset*d*u/(7.L*X));
-                std::vector<Cx> first(m),large(m),small(m);
+                std::vector<Cx> first(m),large(m),small(m),imprimitive(m),primitive_trace(m);
                 long double char4=0;
                 for(const auto& chi:chars) {
                     Cx Cf=0,T=0;
+                    int cond=m;
                     for(int u:units) {
                         Cf+=f[u]*chi[u];
                         T+=std::conj(chi[u])*expi(tau*u/m);
                     }
-                    if(!offset) {
-                        int cond=m;
+                    {
                         for(int s=1;s<=m;++s) if(m%s==0) {
                             bool trivial=true;
                             for(int u:units) if((u-1)%s==0&&!close(chi[u],1,1)) {
@@ -1139,13 +1140,16 @@ static void native_gcd_character_fixture(const std::vector<int>& a,int X) {
                         for(int p=2;p*p<=co;++p) if(co%(p*p)==0) sf=false;
                         int size2=(sf&&std::gcd(cond,co)==1)?cond:0;
                         assert(close(std::norm(T),size2,m));
-                        ++gauss_checks;
+                        if(!offset) ++gauss_checks;
                     }
                     char4+=std::norm(Cf)*std::norm(Cf);
                     bool strong=std::abs(Cf)>=.31L*W[d];
-                    for(int u:units)
-                        (strong?large[u]:small[u])+=
-                          Cf*T*chi[u]/((long double)units.size());
+                    for(int u:units) {
+                        Cx term=Cf*T*chi[u]/((long double)units.size());
+                        (strong?large[u]:small[u])+=term;
+                        if(cond<m) imprimitive[u]+=term;
+                        if(cond==m) primitive_trace[u]+=chi[u];
+                    }
                     if(!strong) ++weak_checks;
                 }
                 if(!offset) {
@@ -1177,6 +1181,24 @@ static void native_gcd_character_fixture(const std::vector<int>& a,int X) {
                     assert(close(add4,(long double)m*add_mod,add4));
                     assert(close(char4,(long double)units.size()*combined,char4));
                 }
+                std::vector<Cx> crt_imprimitive(m);
+                for(int v=2;v<=m;++v) if(m%v==0&&std::gcd(v,m/v)==1) {
+                    bool sf=true;
+                    for(int p=2;p*p<=v;++p) if(v%(p*p)==0) sf=false;
+                    if(!sf) continue;
+                    const int j=m/v;
+                    int phiv=0,inv=0;
+                    for(int b=1;b<v;++b) phiv+=std::gcd(b,v)==1;
+                    for(int b=0;b<j;++b) if(v*b%j==1%j) {inv=b;break;}
+                    for(int u:units) for(int x:units)
+                        crt_imprimitive[u]-=f[x]*expi(tau*(u*inv*x%j)/j)/((long double)phiv);
+                }
+                int ramified=m;
+                for(int p=2;p<=m;++p) if(m%p==0) {
+                    bool prime=true;
+                    for(int u=2;u*u<=p;++u) if(p%u==0) prime=false;
+                    if(prime) ramified/=p;
+                }
                 long double normfirst=0,normlarge=0,normsmall=0;
                 for(int u:units) {
                     for(int j:units) first[u]+=f[j]*expi(tau*u*j/m);
@@ -1184,6 +1206,9 @@ static void native_gcd_character_fixture(const std::vector<int>& a,int X) {
                     normlarge+=std::norm(large[u]);
                     normsmall+=std::norm(small[u]);
                     assert(close(first[u],large[u]+small[u],W[d]));
+                    assert(close(imprimitive[u],crt_imprimitive[u],W[d]));
+                    if((u-1)%ramified!=0) assert(close(primitive_trace[u],0,units.size()));
+                    ++projector_checks;
                 }
                 assert(close(normfirst,normlarge+normsmall,normfirst));
                 for(int b=1;b<q;++b) if(std::gcd(b,q)==1) {
@@ -1209,15 +1234,42 @@ static void native_gcd_character_fixture(const std::vector<int>& a,int X) {
     assert(weak_checks&&aliases&&lane_checks);
     std::cout<<"native composite gcd/character X="<<X
              <<" lanes="<<lane_checks<<" Gauss="<<gauss_checks
-             <<" primitive="<<primitive_checks<<" weak="<<weak_checks
+             <<" primitive="<<primitive_checks<<" signed conductor="<<projector_checks<<" weak="<<weak_checks
              <<" false product aliases="<<aliases
              <<" false sum aliases="<<additive_aliases<<'\n';
+}
+
+
+static void ramified_numerator_fixture() {
+    using Cx=std::complex<long double>;
+    const long double tau=2*acosl(-1.0L);
+    Num checks=0;
+    for(int R:{8,12,72}) for(int m:{3,5,8,9,10,15,25}) {
+        int q=R*m;
+        for(int s:{1,2,3,4,9}) if(R%s==0&&std::gcd(s,m)==1) {
+            const int reduced=R/s;
+            for(int h=-q-1;h<=q+1;++h) {
+                const int value=h%reduced==0?
+                    reduced*prime_power_ramanujan(m,h/reduced):0;
+                Cx lit=0;
+                for(int b=0;b<q;b+=s) if(std::gcd(b,m)==1) {
+                    auto phase=tau*b*h/q;
+                    lit+=Cx(cosl(phase),sinl(phase));
+                }
+                assert(std::abs(lit-Cx(value))<1e-8L*(1+q));
+                ++checks;
+            }
+        }
+    }
+    assert(checks);
+    std::cout<<"ramified real numerator factor checks="<<checks<<'\n';
 }
 
 int main() {
     const int cap=1<<21;
     auto p=largest_factors(2*cap);
     conductor_regression(p);
+    ramified_numerator_fixture();
     crossed_jacobi_fixture(p);
     for(int k:{8,10,12,14,16,18,20,21}) {
         const int x=1<<k;
