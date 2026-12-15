@@ -267,3 +267,8 @@ The [exact repeated-fibre count](../notes/polylog-friable-energy-repeated-cofact
 ## Robust phase receivers (19:16 UTC)
 
 [Carrier stability](../notes/polylog-friable-energy-carrier-stability.md) treats subpower preassigned word multipliers and a simultaneous polynomial-height common numerator search in the full ordinary reciprocal estimator. Its (29/39+epsilon) error estimate still does not bound the true equality term. The long active leg also tolerates polynomial-height real reciprocal drift via true shifts and Vaughan's decomposition, without creating a positive main-mass supply. [Exact audited research replay](https://github.com/Su-long-ai/math/actions/runs/49624813461/job/152829589955) is green.
+
+
+## Original-cutoff checks (19:24 UTC)
+
+[True lower bounds](../notes/polylog-friable-energy-true-lower-bounds.md) give the saddle correction to the exact even diagonal and a four-distinct stretched-exponential factor in a large-common-gcd sector. Neither is a target counterexample. [Full smooth-CRT transplantation](../notes/polylog-friable-energy-carrier-stability.md#why-full-smooth-crt-transplantation-cannot-follow-from-ordinary-moments-alone) has an explicit coherent class, so the ordinary noise estimate must not be treated as uniform inside such a class.

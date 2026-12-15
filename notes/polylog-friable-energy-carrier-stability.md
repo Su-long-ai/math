@@ -103,3 +103,37 @@ free: its ordinary orthogonality average incurs a sparse
 density cost.
 
 The [exact research replay](https://github.com/Su-long-ai/math/actions/runs/49624813461/job/152829589955) passed 916 exclusive-prime checks, 3,520 denominator scalings, 7,040 reciprocities, 24 retained zero-address comparisons and 120 real finite-difference comparisons. The uniform completion, all-moment count and drift argument were independently audited; this finite replay is not a proof of their asymptotic bounds.
+
+
+## Why full smooth-CRT transplantation cannot follow from ordinary moments alone
+
+Let \(M\) be the product of all allowed squarefree palette primes.
+On ordinary integers \(n\equiv1\bmod M\) with \(n\) large,
+reciprocity makes every residue carrier
+\(e_n(H/P)=e(-H/P+H/(Pn))=1+O(T^{-3+o(1)})\)
+in the unscaled dyadic model. The guard is automatic. Hence
+the carrier is near the whole word mass, not the equality mass,
+on this coherent class. If the four independent stocks have
+their natural sizes \(T^{1/3+o(1)}\), the error here has
+magnitude \(T^{4/3+o(1)}\); the exact energy itself is at most
+\(T^{1+o(1)}\) by fixing three physical roots.
+
+A single full CRT class can be absent altogether in a
+polynomial ordinary bank. On very large integer banks where
+the classes have density \(1/M\), the \(m\)-th error moment
+is at least \(M^{-1}T^{4m/3+o(m)}\). Thus one cannot justify
+intersection with a chosen class of density \(1/M\) by a
+global below-target moment/Markov argument: the coherent
+class already exceeds any such exceptional-density bound.
+The same distinction holds on prime banks large enough
+for the requisite fixed-modulus progression counts. An
+independent estimate for the specific selected CRT class
+would be an additional input, not an inference from the
+ordinary all-fixed-moment theorem.
+
+If one instead makes general wordwise polynomial-height
+multipliers admissible, the explicit choice
+\(\lambda_w=P_w\) turns \(e_n(\lambda_w\Omega_w)\) into
+\(e_n(H_w)\). With \(n\gg T\), all of these again approach
+one, so the extension to this word-dependent numerator
+range is actually false.

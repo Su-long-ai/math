@@ -85,3 +85,5 @@ The [ordinary-denominator absolute reciprocal receiver](notes/polylog-friable-en
 [Primitive repeated cofactor planes](notes/polylog-friable-energy-repeated-cofactor-planes.md) pay all nonsingleton genuine primitive four-mark fibres when `beta > 15/16`; singleton labels are not counted by this argument.
 
 [Reciprocal carrier stability](notes/polylog-friable-energy-carrier-stability.md) makes the below-target **noise**, not the full energy, uniformly small across bounded-height common rational numerator searches; the active unrelated leg also tolerates true real drift.
+
+[Genuine smooth lower bounds](notes/polylog-friable-energy-true-lower-bounds.md) calibrate the diagonal and a four-distinct large-dilation sector, without threatening the requested fixed exponent. The carrier note also records the exact coherent full-CRT class obstruction.
