@@ -884,8 +884,8 @@ def real_squareclass_and_native_aliases():
     assert ref>=sum(summ[5*z+7*w] for z,w in product(Z,W))
     msum=0
     for i,j in product(range(4),range(6)):
-        Cz=sum(ch(0,-j,5*z) for z in Z)
-        Cw=sum(ch(-i,0,7*w) for w in W)
+        Cz=sum(pow(eta,(-2*j*log7[5*z%7])%12,p) for z in Z)
+        Cw=sum(pow(eta,(-3*i*log5[7*w%5])%12,p) for w in W)
         R=sum(v*ch(i,j,h) for h,v in summ.items())
         msum+=Cz*Cw*R
     assert msum%p==24*ref%p
