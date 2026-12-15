@@ -262,3 +262,8 @@ both late roots carry arbitrary masks.
 The [exact repeated-fibre count](../notes/polylog-friable-energy-repeated-cofactor-planes.md) is unconditional: after dividing the physical common gcd, choose genuine four-slot marks at relative height `beta > 15/16`. The entire stock on marker vectors with a second distinct primitive cofactor completion costs `X^{2/3+4(1-beta)/3+o(1)}`, below the target. The sixth Plücker minor couples the two unfilled smooth coordinates; pairwise small gcd is not assumed. This does not pay single-completion marker vectors, and the determinant scale cannot force repetition by a cardinality pigeonhole.
 
 [Exact branch CI](https://github.com/Su-long-ai/math/actions/runs/49623132633/job/152823584773) passed the sixth-minor, annihilator-index and true physical repeated/singleton checks. The uncontrolled sector remains the primitive single-completion support.
+
+
+## Robust phase receivers (19:16 UTC)
+
+[Carrier stability](../notes/polylog-friable-energy-carrier-stability.md) treats subpower preassigned word multipliers and a simultaneous polynomial-height common numerator search in the full ordinary reciprocal estimator. Its (29/39+epsilon) error estimate still does not bound the true equality term. The long active leg also tolerates polynomial-height real reciprocal drift via true shifts and Vaughan's decomposition, without creating a positive main-mass supply. [Exact audited research replay](https://github.com/Su-long-ai/math/actions/runs/49624813461/job/152829589955) is green.
