@@ -203,15 +203,17 @@ def rational_pair_lattices():
                 vs=[vp(t,p) for t in x]
                 t0=min(max(vp(q,p),0),np)
                 e=vp(S,p);d=vp(b,p)
-                if e>d:
+                fdepth=abs(vp(q,p)-t0)
+                shift=(d+1)//2
+                if not fdepth and e>shift:
                     active=[i for i in range(4) if vs[i]]
                     assert active in ([0,2],[1,3])
                     reads=((C,-x[0]*x[3]),(C,-x[1]*x[2]),
                            (Cp,-x[1]*x[2]),(Cp,-x[0]*x[3]))
                     caps=[]
                     for i in range(4):
-                        caps.append(min(vs[i],vp(q-reads[i][0],p)-e+d,
-                                             vp(q-reads[i][1],p)-e+d))
+                        caps.append(min(vs[i],vp(q-reads[i][0],p)-e+shift,
+                                             vp(q-reads[i][1],p)-e+shift))
                     assert min(caps)>=0 and sum(caps)>=t0
                     nonnull+=1
                 else:
@@ -228,17 +230,15 @@ def rational_pair_lattices():
             assert b%fn==0
             sf=prod(p for p,e in factors(b//fn).items() if e%2)
             assert gcd(S,P)%sf==0
-            if gcd(S,P)==1:
-                bm=isqrt(b//fn)
-                assert bm**2==b//fn
+            bm=isqrt(b//(fn*sf))
+            assert bm**2*fn*sf==b and gcd(fn,sf)==1
             left=((el[0],-m[2]),(el[2],m[0]))
             right=((-m[1],-el[3]),(-m[3],el[1]))
             for a,c in left:
                 for o,d in right:
                     J=f.numerator*a*d-f.denominator*c*o
                     assert J and b*J%S==0
-                    if gcd(S,P)==1:
-                        assert bm*J%S==0
+                    assert bm*sf*J%S==0
                     sharp+=bool(J%S)
             count+=1
     # Explicit sharp smaller raw-column fixture: integer index 32,

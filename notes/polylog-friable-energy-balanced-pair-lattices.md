@@ -159,7 +159,9 @@ of the two physical sums. All four entries are nonzero.
 
 First divide the actual common gcd to assume the four roots
 are primitive; both (1) and \(\tau\) survive, with \(z\)
-rescaled by the same gcd. At a prime \(\ell\mid S\), set
+rescaled by the same gcd. We first give the direct integer
+index bound, then its square-denominator sharpening.
+At a prime \(\ell\mid S\), set
 \(e=v_\ell(S)\), \(d=v_\ell(b)\), \(t=v_\ell(q_*)\), and
 \(t_0=v_\ell(q_0)\). At most one opposite lane \((1,3)\) or
 \((2,4)\) has \(\ell\)-factors, because the roots in each
@@ -259,45 +261,82 @@ uniform relative to the original ambient \(T\), even
 when a cofactor height is short. This proves (2) without
 any gcd trim.
 
-## 4. Square-denominator refinement for actual smooth rational reads
+## 4. Square-denominator refinement, without gcd trimming
 
-Let \(F=f_+f_-\) be the residual product in §3. Away from
-the true \(G=\gcd(S,P_*)\), the reduced denominator \(b\)
-in (1) satisfies \(b/F\) is a square locally. Indeed,
-if \(v_\ell(f)\ne0\) then the only negative valuation
-between \(q_*\) and \(P_*/q_*\) is
-\(-|v_\ell(f)|\), so
-\(v_\ell(b)=2v_\ell(S)+|v_\ell(f)|\).
-This part is valid also at primes of \(G\). Otherwise,
-above \(\ell\mid S\) with \(\ell\nmid P_*\),
+Let \(F=f_+f_-\) and \(G=\gcd(S,P_*)\). If
+\(v_\ell(f)\ne0\), the only negative valuation between
+\(q_*\) and \(P_*/q_*\) is \(-|v_\ell(f)|\);
+hence \(v_\ell(b)=2v_\ell(S)+|v_\ell(f)|\). If
+\(v_\ell(f)=0\), \(\ell\mid S\) and \(\ell\nmid P_*\),
 the two anchors \(C,C'\) agree mod \(\ell^{v_\ell(S)}\)
 and \(q_*\) is a unit. The product identity in §3 gives
 \[
      v_\ell(b)=2\max(0,v_\ell(S)-v_\ell(q_*-C)).
 \]
-Outside \(S\) and \(F\) the denominator has no factors.
-Thus \(b=F d_0 m^2\) with squarefree \(d_0\mid\operatorname{rad}G\).
-In particular if \(G=1\), the already known column
-determinant satisfies \(S\mid mJ\), by the same local
-anchor test (at primes of \(F\), \(m\) already contains the
-full \(\ell\)-part of \(S\)).
-
-On the ordinary trimmed sector \(G=T^{o(1)}\), for fixed
-\(f\) the number of permitted \(b\le B\) is at most
-\(T^{o(1)}\sqrt{B/F}\). If \(q_*\) itself is an **actual
-smooth rational**, i.e. its reduced numerator and denominator
-are both genuinely \(y\)-smooth, then \(F\) is smooth too.
-Summing the per-\((b,f)\) count in §3 now gives
+Outside \(S\) and \(F\) the denominator has no prime factors.
+Consequently
 \[
-              \ll T^{2/3+o(1)}\sqrt B ,
+        b=F d_0 m^2,\qquad
+        d_0\ \text{squarefree},\quad
+        d_0\mid\operatorname{rad}G,\quad (d_0,F)=1.              \tag{5}
 \]
-since \(\sum_{F\ \rm smooth}F^{-1/2}=T^{o(1)}\) and the
-number of \(f\)'s with fixed \(F\) is subpower. This includes
-every genuine positive or negative integer divisor of \(P_*\).
-It reaches \(B<T^{1/6-\epsilon}\) in the true smooth
-rational-determinant sector, but it is not a production
-lemma for those reads. For an unrestricted rational
-\(q_*\), the weaker no-gcd-trim estimate (2) remains valid.
+In particular \(d_0\) is genuinely \(y\)-smooth, even
+without any upper bound on \(G\).
+
+In fact the true allocation can achieve the stronger
+index condition \(S\mid d_0 m J\). For
+\(\ell\mid F\), \(v_\ell(m)=v_\ell(S)\), which already
+suffices. For \(\ell\nmid F\) and \(\ell\mid S\), put
+\(s=\lceil v_\ell(b)/2\rceil\). If \(s\ge e=v_\ell(S)\)
+there is nothing to show. Otherwise each anchor distance
+\(U<e\) equals the paired distance for that product
+identity, since those anchors are congruent modulo
+\(\ell^e\). If \(d=v_\ell(b)>0\), the identity yields
+\(2U=t+2e-d\ge2e-d\), because \(q_*\) is now integral
+at \(\ell\); if \(d=0\), \(U<e\) is impossible. Thus all
+the relevant anchor valuations are at least \(e-s\).
+Repeat the capacity argument in §3 with \(s\) in place
+of the old shift \(d\): the sum before cuts is
+\(t+2s-d\ge t=t_0\); a loss forces
+\(W_i>e+a_i-s>a_i\) and hence one capacity already equals
+\(t\). This realizes \(v_\ell(J)\ge e-s\) on the same
+true factors. By (5), \(v_\ell(d_0m)=s\) at these primes.
+This proves the stronger index test including all overlap
+sectors of primitive words.
+
+Even using (4) directly, for each fixed \(f\) the number
+of \(b\le B\) in (5) is at most
+\[
+ \sum_{\substack{d_0\ {\rm smooth}\\d_0\le B/F}}
+              (B/(F d_0))^{1/2}
+          \le T^{o(1)}\sqrt{B/F}.
+\]
+Here \(\sum_{d_0\ {\rm smooth}}d_0^{-1/2}=T^{o(1)}\) by the
+genuine Euler product. If \(q_*\) is itself an
+**actual smooth rational**, i.e. its reduced numerator
+and denominator are both genuinely \(y\)-smooth, then
+\(F\) is smooth too. Sum the per-\((b,f)\) cost and use
+\(\sum_{F\ {\rm smooth}}F^{-1/2}=T^{o(1)}\); the number
+of splittings of a given \(F\le B\) into \(f_+,f_-\)
+is subpower. This gives
+\[
+                    \ll T^{2/3+o(1)}\sqrt B
+\]
+with no small-gcd assumption, including every genuine
+integer divisor of \(P_*\).
+If the rough part of \(F\) is at most \(R\), the same
+argument gives \(T^{2/3+o(1)}\sqrt{BR}\) by summing
+its reciprocal square roots. If \(b\) itself is
+genuinely \(y\)-smooth, directly counting its
+\(B^{1/3+o(1)}\) options wins over the square root:
+the cost is \(T^{2/3+o(1)}B^{1/3}\). With actual smooth
+\(f\) and rough part of \(b\) at most \(R\), that rough
+part in (5) is a square. Counting the smooth part of
+\(b\) for each rough square gives the intermediate
+\(T^{2/3+o(1)}B^{1/3}R^{1/6}\).
+The respective smooth-rational and smooth-denominator
+gates therefore reach \(B<T^{1/6-\epsilon}\) and
+\(B<T^{1/4-\epsilon}\). None is a supply theorem.
 
 ## 5. Scope and the missing source
 
