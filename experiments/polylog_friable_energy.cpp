@@ -334,6 +334,102 @@ static void native_offzero_receiver_ledger(const std::vector<int>& roots,
               <<" B4-random-reference="<<(long double)n*n*n*n*reciprocals<<'\n';
 }
 
+// Exact cofactor Cauchy, including noncoprime labels and physical gaps.
+static void cofactor_pair_ledger(const std::vector<int>& roots,
+     const std::vector<int>& sums,const std::vector<int>& p,int X,int y,Num E,int mode) {
+    using Wide=__int128_t;
+    const int low=std::ceil(powl(3.0L*X,1.0L/mode));
+    std::vector<std::vector<int>> chosen(y*low+1);
+    for(int x:roots) {
+        int q=low;
+        while(q<=y*low && (x%q || p[q]>y)) ++q;
+        assert(q<=y*low && x%q==0 && p[q]<=y);
+        chosen[q].push_back(x/q);
+    }
+    std::vector<int> bank, bounds;
+    std::vector<std::vector<int>> dif;
+    for(int q=low;q<=y*low;++q) if(!chosen[q].empty()) {
+        bank.push_back(q);
+        bounds.push_back(X/q);
+        dif.push_back(pair_counts(support(p,X/q,y,false),X/q,true));
+    }
+    Num Ctotal=0,B0=0,Blow=0,Bshort=0,Bproper=0,Blow3=0,Bcoprime=0,Bnoncoprime=0;
+    Num properNonzeroCells=0, rich16=0;
+    int maxfirst=0,maxsecond=0;
+    const int short_bound=std::floor(powl((long double)X,1.0L/20));
+    if(mode==5) {
+        auto raw=pair_counts(roots,X,true);
+        for(std::size_t i=0;i<bank.size();++i) {
+            int q=bank[i],H=bounds[i];
+            Num C=0,B=0;
+            for(int u:chosen[q]) for(int x:roots) C+=sums[q*u+x];
+            Ctotal+=C;
+            for(int t=-H;t<=H;++t) {
+                const int a=raw[X+q*t], b=dif[i][H+t];
+                const Num term=Num(a)*b; B+=term;
+                if(t==0) B0+=term;
+                else if(b<=3) Blow3+=term;
+                else {
+                    Bproper+=term;
+                    if(term) ++properNonzeroCells;
+                    if(b>=16) rich16+=term;
+                }
+                if(t && b>0) {
+                    Blow+=Num(a);
+                    Bshort+=Num(a)*std::min(b,3);
+                }
+                if(t) maxfirst=std::max(maxfirst,b);
+            }
+            assert(Wide(C)*C<=Wide(E)*B);
+        }
+        assert(Bshort>=Blow && Bshort<=Blow3+Bproper);
+    } else {
+        for(std::size_t i=0;i<bank.size();++i) for(std::size_t j=0;j<bank.size();++j) {
+            int q=bank[i],r=bank[j],g=std::gcd(q,r);
+            int q0=q/g,r0=r/g,H=bounds[i],K=bounds[j];
+            const int T=std::min(H/r0,K/q0);
+            Num C=0,B=0;
+            for(int u:chosen[q]) for(int v:chosen[r]) C+=sums[q*u+r*v];
+            Ctotal+=C;
+            for(int t=-T;t<=T;++t) {
+                const int a=dif[i][H+r0*t],b=dif[j][K+q0*t];
+                const Num term=Num(a)*b; B+=term;
+                if(!t) B0+=term;
+                else {
+                    if(g==1) Bcoprime+=term; else Bnoncoprime+=term;
+                    if(std::abs(t)<=short_bound) Bshort+=term;
+                    if(std::min(a,b)<=1) Blow+=term;
+                    if(std::min(a,b)<=3) Blow3+=term;
+                    else {
+                        Bproper+=term; ++properNonzeroCells;
+                        if(std::min(a,b)>=16) rich16+=term;
+                    }
+                    maxfirst=std::max(maxfirst,a); maxsecond=std::max(maxsecond,b);
+                }
+            }
+            assert(Wide(C)*C<=Wide(E)*B);
+            // An independent signed-difference matching on the chosen
+            // dyadic fourth-root stocks; it is included in the full B.
+            if(X<=4096) {
+                std::unordered_map<int,Num> L,T0;
+                for(int a:chosen[q]) for(int b:chosen[q]) ++L[q*(a-b)];
+                for(int a:chosen[r]) for(int b:chosen[r]) ++T0[r*(a-b)];
+                Num d0=0;
+                for(auto [h,c]:L) if(T0.count(h)) d0+=c*T0[h];
+                assert(d0<=B && Wide(C)*C<=Wide(E)*d0);
+            }
+        }
+        assert(Bcoprime+Bnoncoprime==Blow3+Bproper && Blow<=Blow3);
+    }
+    assert(Ctotal==E); // unique actual marks, no aliases or repetitions in C
+    std::cout << "cofactor-gap ledger X="<<X<<" mode="<<mode<<" low="<<low<<" q-count="<<bank.size()
+              <<" exact-covered-E="<<Ctotal<<" zero="<<B0<<" low-first="<<Blow
+              <<" low-entire-up-to-three="<<Blow3<<" short="<<Bshort
+              <<" proper="<<Bproper<<" proper-cells="<<properNonzeroCells
+              <<" rich16="<<rich16<<" proper-max="<<maxfirst<<':'<<maxsecond
+              <<" coprime-nonzero="<<Bcoprime<<" noncoprime-nonzero="<<Bnoncoprime<<'\n';
+}
+
 int main() {
     const int cap=1<<21;
     auto p=largest_factors(2*cap);
@@ -355,6 +451,10 @@ int main() {
         if(k<=12) primitive_buckets(a,x,e);
         if(k>=12&&k<=20) true_marker_fourier_ledger(a,p,x,y);
         if(k>=12&&k<=18) native_offzero_receiver_ledger(a,sums,p,x,y,e);
+        if(k>=10&&k<=18) {
+            cofactor_pair_ledger(a,sums,p,x,y,e,5);
+            cofactor_pair_ledger(a,sums,p,x,y,e,10);
+        }
         if(k<=16) {
             auto b=support(p,x,y,false), c=support(p,2*x,y,true);
             const Num full=energy(pair_counts(b,x,false));
