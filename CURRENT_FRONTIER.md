@@ -56,6 +56,8 @@ The [native-plus-ordinary character receiver](notes/polylog-friable-energy-nativ
 
 The [quadratic transport receiver](notes/polylog-friable-energy-same-gap-quadratic-transport.md) proves fixed-power true mixed-twist cancellation even with an actual reciprocal shift, and tracks the exact physical alias on which the quadratic phase disappears. The synchronized ordinary denominator fan contains polynomially many above-root-amplitude neighbors on the selected parity stock; no matching global upper is presently proved.
 
+The affine-pair upper now saves below the **actual progression occupancy** for small fixed steps, and in aggregate for longer genuine smooth step banks. This also sharpens smooth kernel-plane counts at small projected index; it does not supply the missing long-gap correlation.
+
 [Selection evidence](checkpoints/2026-12-15-upstream-selection.md) is
 historical. No external claim or submission was made.
 

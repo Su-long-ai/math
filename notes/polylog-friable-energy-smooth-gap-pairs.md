@@ -264,3 +264,140 @@ forces \(x\) to be a unit. Separate vertical and
 horizontal components before using the receiver;
 in particular it is not a statement about a large
 union of unfrozen curves.
+
+
+## 5. An affine pair bound at the genuine progression scale
+
+The short-root bound can also save over a **given actual
+progression's** occupancy, rather than merely over the
+short root's absolute-height occupancy, for sufficiently
+small fixed progression exponents. More precisely, take
+fixed nonzero polynomial-height \(c_1,c_2,h\), true smooth
+\(a\le A_0,\ b\le B_0\), \(A_0\ge B_0\ge T^\kappa\), and
+\(b\equiv r\bmod m,\ (r,m)=1,\ m\le B_0^\mu\).
+For sufficiently small fixed \(\mu>0\), one gets
+\[
+       \#\{c_1a+c_2b=h,\ b\equiv r\bmod m\}
+                   \ll T^{o(1)}(B_0/m)^{1/3-\epsilon}.
+       \tag{2}
+\]
+The progression step \(m\) need not be smooth. An initially
+nonunit fixed residue causes no extra restriction:
+put \(g_0=(r,m)\), discard if it is not smooth, and
+write \(b=g_0 b_1\). The resulting height and progression
+step divide by the same \(g_0\), and the cofactor residue is
+a unit. The upper on \(m\) is preserved at the new height
+as \(\mu<1\) (reduce the fixed lower height exponent if
+necessary). No saving
+is inferred from a short plain interval around a long
+\(b\), or for an arbitrarily large step exponent.
+
+First note that the CRT proof of (1) uses **only** the AP
+cap and a fixed-power additive-energy bound of the
+actual stock to which it is applied. Smoothness is
+needed for the genuine modulus banks and their divisor
+truncation, but not for the integer elements of that
+stock once these two properties have been checked.
+Let \(\mathcal B=\mathcal S(H;y)\), and for each residue
+\(t\bmod m\) consider its actual index set
+\[
+                      I_t=\{(x-t)/m:x\in\mathcal B,\ x=t\bmod m\}.
+\]
+All these sets have length \(O(Z)\), \(Z=H/m\). Sets
+of indices in one progression with modulus \(d\)
+correspond to the true progression modulo \(md\);
+hence the required cap at height \(Z\) holds. Their
+literal additive energy equals the energy in the
+unscaled physical stock slice, so it is bounded
+by the proved \(H^{1-\eta}\). For a sufficiently
+small fixed \(m\le H^{\mu'}\), this is \(\le Z^{1-\eta'}\)
+for some \(\eta'>0\). We therefore have the uniform
+abstract inverse bound \(J(I_t,Q)\ll
+Z^{2/3-\delta}\) at every fixed polynomial
+\(Q\) within the size range \(Z\).
+If \(|I_t|\ge Z^{1/3-\delta/2}\), bound that by
+\(|I_t|Z^{1/3-\delta/2}\). For smaller slices the
+same inequality follows instead by bounding the
+mark multiplicity of every actual nonzero integer
+difference by its divisor count \(T^{o(1)}\).
+Summing **with the actual masses** avoids an \(m\)
+loss:
+\[
+ \sum_{Q\le q\le yQ,\ q\ {\rm smooth}}
+ \sum_{\substack{x\ne x'\in\mathcal B\\mq\mid x-x'}}1
+       \ll T^{o(1)} H^{1/3} (H/m)^{1/3-\delta/2}.
+       \tag{3}
+\]
+
+To prove (2), divide the true gcd \(g\mid h\), coprime
+to \(m\) by the unit gate. A \(g\) larger than a sufficiently
+small fixed power of \(B_0\) already saves by the AP count
+of \(b/g\). Otherwise write \(B=B_0/g\), and strip the
+full part of \(a/g\) supported on primes dividing \(c_2m\),
+paying \(T^{o(1)}\) choices as above. A remaining \(a'\)
+below \(B^{1/4}\) already saves. Otherwise take a true
+mark \(q\in[B^{1/4},y B^{1/4}]\) of \(a'\). It is coprime
+to \(m,c_2,b/g\). The two genuine conditions on \(b/g\)
+therefore fix one **unit** class modulo \(mq\).
+Split \(b/g\) into two smooth factors \(\le H=y\sqrt B\).
+In this combined unit group the product residue count is
+at most the complete second moment of the shorter
+factor stock, by its exact residue permutation and
+Cauchy. Sum over \(q\): the true diagonal
+cost is \(T^{o(1)} B^{1/12}H^{1/3}\), strictly
+less than \((B/m)^{1/3}\) for small \(\mu\).
+The genuine offdiagonal is exactly of the type (3),
+which saves over \(H^{2/3}m^{-1/3}\) and hence the
+desired baseline after absorbing the polylogarithmic
+\(y\). For each counted \(b/g\) the other original
+root is determined by the affine equation. Sum the
+subpower gcd and fixed-support choices. The resulting
+local improvement pays some earlier diagonal-scale
+progressions, not the unrestricted high-energy cells.
+
+
+A version on fixed nonvertical irreducible bivariate
+curves follows by taking the true squarefree prefix of
+the other positive coordinate as in section 4. Each unit
+root of the corresponding boundary polynomial combines
+with the fixed progression to give one unit of \(mq\).
+There are only subpower many roots per \(q\), and the
+same complete second-moment and actual factor argument
+applies. The short-radical and degenerate-component
+alternatives are separated exactly as in that proof.
+
+
+### Averaging actual progression steps: much longer scales
+
+For a genuine full smooth modulus bank \(m\in[M,yM]\)
+one can allow \(M\) almost as large as the factor height
+\(H=y\sqrt B\), keeping a fixed power margin below it,
+and retain the bound on the summed progression scales.
+At each \(m\) separately the target residue and the fixed
+affine coefficients may be chosen differently: the upper
+from complete unit residue Cauchy does not depend on them.
+Fix the common short-height parameter \(B\) after gcd
+normalization; the normalized cofactor progression must
+be a unit class, and \(q\) is coprime to \(m\) as above.
+Choose the genuine mark \(q\) at any fixed power of \(Z=H/M\) strictly between zero and one, for example \(Q=Z^{1/2}\).
+For the true shorter factor stock, the summed physical
+diagonal is \(\ll T^{o(1)} M^{1/3}Q^{1/3}H^{1/3}\),
+which saves over \(H^{2/3}\).
+Each nonzero difference in the combined-modulus
+Cauchy sum is a multiple of the actual smooth product
+\(m q\), with only subpower factorizations into the two
+labels. Thus the true gap-pair bound (1) at scale \(M Q\)
+also gives a fixed power below \(H^{2/3}\), independent
+of the target residue at each \(m,q\). This is a saving
+over the natural summed AP-affine budget
+\(M^{1/3}(B/M)^{1/3}\). One can turn it by Markov into a
+small exceptional subbank of progression moduli for the
+normalized estimate. It does not show that the genuine
+marks of the original high-energy words avoid this
+exceptional subbank.
+
+[Exact branch CI](https://github.com/Su-long-ai/math/actions/runs/49602667446/job/152749968932)
+replayed 30 combined progression product/Cauchy banks and 4,876
+literal unit positions. The abstract translated-stock inverse and
+its normalization were checked separately; the finite ledger does
+not prove the asymptotic bound.
