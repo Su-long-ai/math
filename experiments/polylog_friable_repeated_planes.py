@@ -122,5 +122,66 @@ def main():
           f"singleton={singleton}; literal cofactor stock [4,7] after a physical smooth dilation")
 
 
+def carrier_stability():
+    from fractions import Fraction
+    from math import factorial, prod
+
+    rng = Random(29139)
+    palettes = [(2, 17, 19, 23), (3, 7, 43, 47), (5, 13, 59, 67),
+                (11, 29, 31, 37)]
+    primes = [p for ps in palettes for p in ps]
+    small = list(map(Fraction, ("1", "-7/2", "3/5", "53/4", "-3/37", "1/25")))
+    common = small + [Fraction(614, 91), Fraction(91, 614)]
+    incidence = rescale = reciprocity = zeros = drifts = 0
+    for T in (360, 400, 440, 500):
+        bank = [[n for bits in product((0, 1), repeat=4)
+                 if T < 2*(n := prod(p for p, b in zip(ps, bits) if b)) <= 2*T]
+                for ps in palettes]
+        words = [Fraction(a+d-b-c, a*b*c*d) for a, b, c, d in product(*bank)]
+        nz = [w for w in words if w]
+        for mul in small:
+            assert sum(not mul*w for w in words) == len(words) - len(nz)
+            zeros += len(words) - len(nz)
+        for _ in range(110):
+            ws = rng.choices(nz, k=4)
+            ls = rng.choices(small, k=4)
+            S = sum(((-1)**j * l * w for j, (l, w) in
+                     enumerate(zip(ls, ws))), Fraction())
+            short = prod(abs(l.numerator)*l.denominator for l in ls)
+            for p in primes:
+                if short % p and sum(w.denominator % p == 0 for w in ws) == 1:
+                    assert S and S.denominator % p == 0
+                    incidence += 1
+            if not S:
+                continue
+            for l in common:
+                r = l*S
+                A, D = r.numerator, r.denominator
+                assert S.denominator <= D*abs(l.numerator)
+                assert D <= S.denominator*l.denominator
+                rescale += 1
+                for q in (503, 1009):
+                    if gcd(D, q) == 1:
+                        B = Fraction(A*pow(D, -1, q), q)
+                        E = Fraction(-A*pow(q, -1, D), D) + Fraction(A, D*q)
+                        assert (B-E).denominator == 1
+                        reciprocity += 1
+    for s in range(1, 7):
+        for _ in range(20):
+            n = rng.randrange(100, 1100)
+            C = rng.randrange(10**10, 10**12)
+            hs = [rng.randrange(1, 16) for i in range(s)]
+            v = sum(((-1)**sum(bits)*Fraction(
+                     C, n+sum(h for h, b in zip(hs, bits) if b))
+                     for bits in product((0, 1), repeat=s)), Fraction())
+            a = factorial(s)*C*prod(hs)
+            assert Fraction(a, (n+sum(hs))**(s+1)) <= v <= Fraction(a, n**(s+1))
+            drifts += 1
+    assert min(incidence, rescale, reciprocity, zeros, drifts) > 0
+    print(f"carrier stability: {incidence} exclusive-prime checks, {rescale} scales, "
+          f"{reciprocity} reciprocities, {zeros} retained zeros, {drifts} real drifts")
+
+
 if __name__ == "__main__":
     main()
+    carrier_stability()
