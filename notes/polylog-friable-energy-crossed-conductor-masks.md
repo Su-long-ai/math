@@ -302,3 +302,52 @@ off-zero Ramanujan integer shifts with a deep fixed base,
 the correct criterion is \(R/\operatorname{rad}R>4X\),
 not just \(R>X\); the former holds for the stated
 polynomial margin and subpower radical.
+
+
+## 7. Exact Gram between two physical inputs
+
+Let \(D=q/P\) and \(K_\omega(\mathbf x)\) be the normalized
+kernel of Section 6 at deep label \(\omega\) and true unit word
+\(\mathbf x=(a,b,c,d)\). For another word \(\mathbf x'\),
+write \(H'=a'+b'-c'-d'\). Then
+\[
+ \sum_\omega K_\omega(\mathbf x)\overline{K_\omega(\mathbf x')}
+ =\frac{1}{\varphi(D)}\,
+  \mathbf1_{P\mid H,H'}\,
+  \mathbf1_{\mathbf x'\equiv\lambda\mathbf x\bmod D}
+  \mathcal R_P\left(\frac{\lambda^{-1}H'-H}{D}\right). \tag{7.1}
+\]
+Here \(\lambda\in U_q\) is any lift of the indicated projective
+ratio, uniquely determined modulo \(D\) if it exists. The
+argument of \(\mathcal R_P\) is computed modulo \(P\).
+Changing the lift does not matter when \(P\mid H'\).
+
+Indeed at intersecting shallow labels the normalized Gauss
+products of the two physical words cancel exactly in the
+cross product. Write \(s_i=x_i'/x_i\bmod q\).
+The weight is
+\(\chi_1(s_1)\chi_2(s_2)\overline{\chi_3(s_3)\chi_4(s_4)}\).
+It depends on the three projective ratios, which are in
+\(1+P\mathbb Z/q\mathbb Z\) on intersecting shallow labels.
+Complete the free deep extensions on each of the three axes.
+Their differences are the characters of the quotient of the
+deep group by \(1+D\mathbb Z/q\mathbb Z\); their orthogonality
+is zero unless the three ratios already lie in that smaller
+subgroup. This is exactly \(\mathbf x'\equiv\lambda\mathbf x
+\bmod D\). Write \(s_i=\lambda(1+D z_i)\), so the common
+\(\lambda\) evaluates to one in the quartet and the remaining
+shallow phase is \(e_P(-u_0(a z_1+b z_2-c z_3-d z_4))\).
+The combination in parentheses is \((\lambda^{-1}H'-H)/D\)
+modulo \(P\). Summing \(u_0\in U_P\) gives the normalized
+Ramanujan factor. The common squared modulus from (6.1),
+the \(p^{3\ell}\) free extensions, and \(\varphi(P)\) shallow
+units multiply to \(1/\varphi(D)\).
+
+On literal equalities \(H=H'=0\), the kernel families are
+orthogonal across distinct genuine projective classes modulo
+\(D\). If \(D>X^2\) at raw height \(X\), projectivity forces
+actual rational proportionality by the integer pairwise minors.
+Conversely within one projective class of actual equality the
+coherent inner product is positive \(1/\varphi(D)\).
+This identifies the same-physical-word Gram operator, not a
+bound on signed contributions from coefficient-dependent masks.

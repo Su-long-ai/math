@@ -1,3 +1,4 @@
+#include <map>
 #include <algorithm>
 #include <array>
 #include <cassert>
@@ -1344,9 +1345,9 @@ static void crossed_conductor_masks_fixture(const std::vector<int>& lp) {
 static void crossed_deep_coset_fixture(const std::vector<int>& lp) {
     using Cx=std::complex<long double>;
     const long double tau=2*acosl(-1.L);
-    Num labels=0,compatible=0,incompatible=0,nonzero_gap=0,half_phase=0,p2=0;
+    Num labels=0,compatible=0,incompatible=0,nonzero_gap=0,half_phase=0,p2=0,gram_checks=0,gram_offzero=0;
     for(auto cfg:std::vector<std::array<int,3>>{
-        {2,2,1},{2,3,1},{2,4,2},{2,6,2},{3,2,1},{3,4,1},
+        {2,2,1},{2,3,1},{2,4,2},{2,6,2},{3,2,1},{3,3,1},{3,4,1},
         {3,5,1},{3,5,2},{5,3,1},{5,4,2},{5,5,1},{5,5,2},{7,3,1}
     }) {
         auto [p,j,r]=cfg;
@@ -1473,6 +1474,47 @@ static void crossed_deep_coset_fixture(const std::vector<int>& lp) {
                 for(int i:twists) if(ch_plus(ch,i)<ch) first=false;
                 if(first) fixed.push_back(ch);
             }
+
+            auto entry=[&](std::array<int,4> v,int z,int A,int B) {
+                Cx t=0;
+                for(int i:twists) for(int k:twists) for(int l:twists)
+                    t+=term(v[0],v[1],v[2],v[3],ch_plus(z,i),ch_plus(A,k),ch_plus(B,l));
+                return t*((long double)q*q)/((long double)phi*phi*phi*phi);
+            };
+            const int D=q/P;
+            for(int k=0;k<7;++k) {
+                int a=element(k),b=element(2*k+1);
+                std::array<int,4> v={a,b,b,a};
+                std::vector<std::array<int,4>> trials{v,{a,b,element(k+9),element(3*k+5)},{b,a,a,b}};
+                if(2*b<=160&&p!=2) trials.push_back({2*a,2*b,2*b,2*a});
+                for(int j:stock) {
+                    if(j!=a&&(j-a)%D==0) {trials.push_back({a,b,b,j});break;}
+                }
+                for(int j:stock) {
+                    if((j-a)%P==0&&(j-a)%D!=0) {trials.push_back({j,b,b,j});break;}
+                }
+                for(auto w:trials) {
+                    const int H0=v[0]+v[1]-v[2]-v[3],H1=w[0]+w[1]-w[2]-w[3];
+                    Cx actual=0;
+                    for(int z:fixed) for(int A:fixed) for(int B:fixed)
+                        actual+=entry(v,z,A,B)*std::conj(entry(w,z,A,B));
+                    int inv=0;
+                    for(int x:units) if(md(x*w[3],q)==md(v[3],q)) {inv=x;break;}
+                    assert(inv);
+                    bool ray=true;
+                    for(int i=0;i<4;++i) if(md(inv*w[i]-v[i],D)) ray=false;
+                    long double expect=0;
+                    if(H0%P==0&&H1%P==0&&ray) {
+                        const int delta=md(inv*H1-H0,q);
+                        assert(delta%D==0);
+                        expect=(long double)prime_power_ramanujan(P,delta/D)/(phip*(D-D/p));
+                    }
+                    assert(std::abs(actual-Cx(expect))<1e-10L);
+                    ++gram_checks;
+                    if(expect&&H0!=H1) ++gram_offzero;
+                }
+            }
+
             for(auto word:std::vector<std::array<int,4>>{
                 {element(0),element(2),element(2),element(0)},
                 {element(0),element(2),element(4),element(6)}
@@ -1488,11 +1530,80 @@ static void crossed_deep_coset_fixture(const std::vector<int>& lp) {
             }
         }
     }
-    assert(labels&&compatible&&incompatible&&nonzero_gap&&half_phase&&p2);
+    assert(labels&&compatible&&incompatible&&nonzero_gap&&half_phase&&p2&&gram_checks&&gram_offzero);
     std::cout<<"crossed deep read cosets checks="<<labels
              <<" compatible="<<compatible<<" incompatible="<<incompatible
              <<" nonzero actual gap="<<nonzero_gap<<" half-phase="<<half_phase
-             <<" compatible 2-adic="<<p2<<'\n';
+             <<" compatible 2-adic="<<p2<<" projective Gram="<<gram_checks<<" Gram offzero="<<gram_offzero<<'\n';
+}
+
+static void reciprocal_moment_fixture(const std::vector<int>& lp) {
+    using ll=long long;
+    Num rational_classes=0,true_collisions=0,offs=0,modular_replays=0;
+    for(int U:{48,80,128,192}) {
+        const int y=std::max(3,int(powl(logl((long double)U),1.5L)));
+        std::vector<int> v;
+        for(int n=U/2+1;n<=U;++n) if(lp[n]<=y) v.push_back(n);
+        assert(v.size()>4);
+        for(int r:{2,3}) {
+            std::map<std::pair<ll,ll>,std::map<std::pair<ll,ll>,Num>> half;
+            auto gen=[&](auto&& self,int k,ll num,ll den,ll actual_prod)->void{
+                if(k==r) {
+                    ll g=std::gcd(num,den);
+                    ++half[{num/g,den/g}][{den,actual_prod}];return;
+                }
+                for(ll x:v) {
+                    ll l=std::lcm(den,x);
+                    self(self,k+1,num*(l/den)+l/x,l,actual_prod*x);
+                }
+            };
+            gen(gen,0,0,1,1);
+            ll upper=1,words=1;
+            for(int j=0;j<r;++j){upper*=U;words*=v.size();}
+            Num real=0;
+            for(auto& [frac,stock]:half) {
+                Num k=0;
+                for(auto& [u,c]:stock) {
+                    k+=c;
+                    for(auto& [z,a]:stock) {
+                        ll L=std::lcm(u.first,z.first);
+                        assert(L<=upper);
+                        assert(((__int128)u.second*z.second)%((__int128)L*L)==0);
+                    }
+                }
+                real+=k*k;
+            }
+            rational_classes+=half.size();
+            true_collisions+=real;
+            Num sum_alias=0;
+            int begin=std::max(23,U/3),end=begin*2+20;
+            ll numerator_bound=2*r*upper*upper;
+            int allowance=0;
+            for(ll rem=numerator_bound;rem>=begin;rem/=begin) ++allowance;
+            for(int p=begin;p<=end;++p) {
+                if(lp[p]!=p||p<=y) continue;
+                std::vector<Num> hist(p);
+                std::vector<int> inv(p);
+                inv[1]=1;
+                for(int i=2;i<p;++i) inv[i]=p-((long long)(p/i)*inv[p%i])%p;
+                for(auto& [frac,stock]:half) {
+                    assert(frac.second%p);
+                    int res=(frac.first%p)*inv[frac.second%p]%p;
+                    for(auto [data,k]:stock) hist[res]+=k;
+                }
+                Num alias=0;
+                for(Num q:hist) alias+=q*q;
+                assert(alias>=real);
+                sum_alias+=alias-real;
+                ++modular_replays;
+            }
+            assert(sum_alias<=((Num)allowance*words*words));
+            offs+=sum_alias;
+        }
+    }
+    assert(rational_classes&&true_collisions&&offs&&modular_replays);
+    std::cout<<"true reciprocal moment classes="<<rational_classes<<" collisions="<<true_collisions
+             <<" prime-modulus replays="<<modular_replays<<" false rational aliases="<<offs<<'\n';
 }
 
 int main() {
@@ -1502,6 +1613,7 @@ int main() {
     ramified_numerator_fixture();
     crossed_conductor_masks_fixture(p);
     crossed_deep_coset_fixture(p);
+    reciprocal_moment_fixture(p);
     crossed_jacobi_fixture(p);
     for(int k:{8,10,12,14,16,18,20,21}) {
         const int x=1<<k;
