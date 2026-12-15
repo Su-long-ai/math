@@ -95,6 +95,30 @@ single-modular-root-per-\(r\) bound. We only use this locally in
 \(\rho\); no uniform statement at short \(R\) is inferred.
 
 
+The same derivation can be balanced for \(R=X^\rho\) and
+\(M=X^{1-o(1)}\), with \(\rho\) in a fixed small neighborhood
+of \(1/3\). Put
+\[
+ \sigma=(4\rho-1)/14,\qquad
+ M_3=X^{\rho-2\sigma+o(1)},\quad
+ M_2=X^{\rho-4\sigma+o(1)},\quad
+ M_1=X^{2\rho-8\sigma+o(1)} .
+\]
+These exponents sum to \(1\); \(M_1>R\) in this range,
+and \(s\le X^\sigma\) fits within the frozen factor.
+The three \(S\)-bounds balance at \(X^{\rho-\sigma+o(1)}\).
+If \(r\le X^\rho\) and \(j=O(X/\sqrt r)\), first pay
+\(r\le X^{\rho-\sigma}\) by the elementary per-\(r\) count.
+Apply the balanced estimate on the remaining \(r\)-interval
+with \(J_0=O(X^{1-(\rho-\sigma)/2})\).
+The expected-volume term has exponent \(\rho-(\rho-\sigma)/2\),
+which is smaller than \(\rho-\sigma\) here. This gives
+\[
+ \#\{r\le X^\rho,\ j=O(X/\sqrt r):
+          rj^2=C\pmod M\}
+     \ll X^{(10\rho+1)/14+o(1)}.                         \tag{3a}
+\]
+
 ## 2. Removing the small shift-generator gate for large real shifts
 
 Work with two distinct actual words on the same rational tangent line,
@@ -109,7 +133,7 @@ with common nonzero shift \(h\). Suppose
 Here \(\ell_n^2\) is the largest square dividing \(|n|\); a
 hypothesis on each source row gcd is made because either row can
 be dominant. Then this ordered pair inventory is
-\(O(X^{3/2-1/2000+o(1)})\), **without** assuming a small shift
+\(O(X^{3/2-1/180+o(1)})\), **without** assuming a small shift
 generator. The AP occupancy used below is the same for the
 actual smooth-stock coordinates as in section 8 of the signed ledger.
 
@@ -205,7 +229,7 @@ Consequently the three exponents whose minimum is available are
  a_3=4/3+\rho-\kappa/3 .
  \end{split}
 \]
-To see exactly where saving is needed, set \(\eta=1/2000\)
+To see exactly where saving is needed, set \(\eta=1/180\)
 and assume all three are at least \(3/2-\eta\).
 Then
 \[
@@ -217,17 +241,22 @@ The last bound uses \(a_1\) with the minimum replaced by \(u-d\).
 Since \(d\le v\le u\), one also has
 \(v\le5\kappa/6-1/12+\eta/2\), forcing
 \[
- \kappa\ge1/2-3\eta/2,\quad v\ge1/3-3\eta/4,\quad
- \rho\le2(\kappa-v)\le1/3+15\eta/2.
+ \kappa\ge1/2-3\eta/2,\qquad
+ \rho\ge1/6+\kappa/3-\eta\ge1/3-3\eta/2 .
 \]
-For \(r\le X^{1/3-1/96}\) the elementary per-\(r\) count suffices.
-At higher dyads use (2) with \(R\) comparable to that dyad
-and \(J_0=O(X/\sqrt R)\). All three terms are
-\(O(X^{1/3-1/96+o(1)})\) throughout the indicated narrow range.
-Thus \(a_3\) can be replaced by
-\(5/3-1/96-\kappa/3\le3/2-1/96+\eta/2\),
-contradicting the assumption. All boundaries with subpower
-slack are absorbed in the \(o(1)\) of the final exponent.
+A sharper upper for \(\rho\) uses \(w=u+v-d\ge v\).
+The \(a_1\) inequality with the same minimum bound gives
+\(5v+w\ge3/2+\kappa-3\eta\), so
+\(w\ge1/4+\kappa/6-\eta/2\) and
+\(\rho=2(\kappa-w)\le5\kappa/3-1/2+\eta\).
+In particular \(\rho\le1/3+6\eta\); this entire interval
+lies within the range of (3a). The source exponent \(a_3\)
+can therefore be replaced by \(4/3-\kappa/3+(10\rho+1)/14\).
+Using the last upper for \(\rho\), this grows with \(\kappa\),
+and at \(\kappa=1/2+3\eta\) it is
+\(3/2-1/42+23\eta/7=3/2-\eta\).
+If any former bound was below \(3/2-\eta\), it already
+suffices. Subpower slack is absorbed in the \(o(1)\) exponent.
 The separately counted axes remain below this scale.
 
 This leaves three explicit gaps: sources outside these large-shift
