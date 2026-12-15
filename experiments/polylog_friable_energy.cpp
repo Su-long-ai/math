@@ -722,6 +722,78 @@ static void true_deviation_and_swap_fixture(const std::vector<int>& a,
              <<" largest-bin="<<mode<<" different-swap-forks="<<swap<<'\n';
 }
 
+static int ordinary_ramanujan(int m,int h,const std::vector<int>& phi,
+                               const std::vector<int>& mob) {
+    const int quotient=m/std::gcd(m,h);
+    return mob[quotient]*(phi[m]/phi[quotient]);
+}
+
+static void real_arc_shift_fixture(const std::vector<int>& a,
+              const std::vector<int>& sums,const std::vector<int>& lp,
+              int X,int y,Num E) {
+    constexpr int M=96;
+    const long double pi=acosl(-1.0L);
+    std::vector<int> phi(M+1), mob(M+1);
+    long double HM=0;
+    for(int m=1;m<=M;++m) {
+        for(int b=0;b<m;++b) if(std::gcd(b,m)==1) ++phi[m];
+        mob[m]=small_mobius(m);
+        HM+=1.0L/m;
+    }
+    std::vector<int> tau(2*X+1);
+    for(int d=1;d<=2*X;++d) for(int h=d;h<=2*X;h+=d) ++tau[h];
+    Num count=0;
+    for(int h=1;h<=2*X;++h) {
+        int unweighted=0; long double weighted=0;
+        for(int q=1;q<=M;++q) {
+            const int r=ordinary_ramanujan(q,h,phi,mob);
+            assert(r==prime_power_ramanujan(q,h));
+            unweighted+=std::abs(r);
+            weighted+=(long double)std::abs(r)/q;
+            ++count;
+        }
+        assert(unweighted<=M*tau[h] && weighted<=HM*tau[h]+1e-10L);
+    }
+    std::vector<Num> R(2*X+1);
+    for(int h=0;h<=2*X;++h)
+        for(int j=h;j<=2*X;++j) R[h]+=Num(sums[j])*sums[j-h];
+    assert(R[0]==E);
+    Num all=0;
+    for(int m:{3,5,7,12,35,77}) for(long double t:{0.0L,0.413L}) {
+        long double exact=phi[m]*(long double)R[0],direct=0;
+        for(int h=1;h<=2*X;++h)
+            exact+=2.0L*R[h]*ordinary_ramanujan(m,h,phi,mob)*cosl(2*pi*t*h/X);
+        for(int b=0;b<m;++b) if(std::gcd(b,m)==1) {
+            long double re=0,im=0;
+            for(int x:a) {
+                const long double angle=2*pi*((b*x%m)/(long double)m +t*x/X);
+                re+=cosl(angle); im+=sinl(angle);
+            }
+            const long double v=re*re+im*im;
+            direct+=v*v;
+        }
+        assert(fabsl(direct-exact)<1e-8L*(1+direct));
+        ++all;
+    }
+    int primitive=0,positive=0;
+    for(int m=1;m<=M;++m) {
+        if(m<=y/2 ||lp[m]>y || mob[m]==0) continue;
+        bool good=true; for(int z=m;z>1;z/=lp[z]) if(lp[z]<=y/2 ||lp[z]==2) good=false;
+        if(!good) continue;
+        long long A=0,B=0;
+        for(int x:a) A+=ordinary_ramanujan(m,x,phi,mob);
+        for(int d=1;d<=m;++d) if(m%d==0) {
+            const auto cnt=std::count_if(a.begin(),a.end(),[&](int x){return x%d==0;});
+            B+=1LL*d*mob[m/d]*cnt;
+        }
+        assert(A==B);
+        ++primitive;positive+=A>0;
+    }
+    std::cout<<"real arc X="<<X<<" exact Ramanujan comparisons="<<count
+             <<" actual offsets="<<all<<" primitive-mean-positive="<<positive
+             <<'/'<<primitive<<'\n';
+}
+
 int main() {
     const int cap=1<<21;
     auto p=largest_factors(2*cap);
@@ -741,6 +813,7 @@ int main() {
                   << " nondiagonal=" << e-diagonal
                   << " max positive sum bucket=" << *std::max_element(sums.begin(),sums.end()) << '\n';
         if(k>=12&&k<=20) native_dilate_fixture(p,x,y);
+        if(k<=12) real_arc_shift_fixture(a,sums,p,x,y,e);
         if(k<=14) true_deviation_and_swap_fixture(a,x,e);
         if(k<=12) primitive_buckets(a,x,e);
         if(k>=12&&k<=20) true_marker_fourier_ledger(a,p,x,y);

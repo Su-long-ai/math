@@ -22,7 +22,7 @@ Read the [first primitive reduction](polylog-friable-energy-primitive-envelope.m
 to recover the fixed-coefficient disjoint-palette receiver.
 A [positive off-zero receiver](../notes/polylog-friable-energy-offzero-receiver.md) would give $X^{71/96+o(1)}$ on two genuine cross-modulus dispersion estimates at $q=X^{9/16+o(1)}$. Both estimates remain open. A precise abstract CRT countermodel defeats local geometry alone.
 
-Current next test: the signed third Fourier product on the
+One independent continued test is the signed third Fourier product on the
 **same actual smooth marker** at $q=X^{\theta+o(1)}$,
 $\theta>3/8$. Even the principal random-residue scale buys the
 target only above that scale. A generic arbitrary-modulus
@@ -70,3 +70,5 @@ The [single-witness complement reduction](../notes/polylog-friable-energy-one-wi
 The [literal raw-deviation and swap note](../notes/polylog-friable-energy-raw-deviations-and-swaps.md) proves \(X^{2/3+o(1)}\) for any fixed early joint-deviation value, covers early nonlinear cofactor curves when the mark sums agree, and pays nontrivial aligned or sufficiently close genuine product-preserving swaps. [Four true dyadic arithmetic fixtures](https://github.com/Su-long-ai/math/actions/runs/49510342539/job/152423143581) checked 10,063,894 original ordered words. Neither a generic multi-sum graph nor the numerical local bin frequencies supplies the missing early deviation or the second physical swap.
 
 The [deep mixed-bin determinant bound](../notes/polylog-friable-energy-deep-mixed-bin.md) improves the prime-half-height five-digit bin from one-axis \(X^{3/10+o(1)}\) to \(X^{11/60+o(1)}\) in the stated genuine size regime. This is not the missing shallow menu; the true deep values could be spread. Next falsifiable analytic condition: a complementary sixth-moment bound for the independently factored positive stock, or a true near-swap witness density on the same original fork. The main inequality remains open.
+
+The [real Ramanujan arc ledger](../notes/polylog-friable-energy-real-ramanujan-arcs.md) now pays all ordinary reduced denominators up to \(X^{5/12-\epsilon}\) at real width \(X^{-1}\), not just small smooth centers. Its inverse-denominator radii reduce the remaining phase to nearly exact ordinary fractions with \(X^{.41}<q\le X^{.60}\); any zero-density set of those moduli is also paid. It proves a genuine primitive-peak expression, not a uniform small-coefficient estimate. [Branch CI](https://github.com/Su-long-ai/math/actions/runs/49512413893/job/152430297062) checked 1,032,192 exact coefficients and 36 real-offset expansions. The complementary true spectrum and the requested global bound remain open.

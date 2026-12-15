@@ -63,6 +63,11 @@ thinning. The other role marks are coprime to \(q_i\) by their
 palettes; this does **not** assert every product in its cofactor
 stock is a unit modulo the complementary marks.
 
+The [new Ramanujan arc ledger](polylog-friable-energy-real-ramanujan-arcs.md)
+also pays all ordinary (including nonsmooth) denominators below
+\(X^{5/12-\epsilon}\) at this real width. It may be used instead
+of the elementary narrower family derived just below.
+
 For fixed \(h>0\) with \(a+g+h<5/16\), let \(\mathfrak W\) be the
 union of all ordinary real arcs of width \(X^{-1+o(1)}\) around
 rationals with smooth denominator at most \(X^{a+g+h+o(1)}\).
