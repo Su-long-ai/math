@@ -1,8 +1,9 @@
 # CURRENT HANDOFF — 2026-12-15
 
-Read [CURRENT_FRONTIER.md](CURRENT_FRONTIER.md) for the selection.
-The cubic scalar dependency is closed; historical routes below are not
-active assignments. No new proof is authorized by the board.
+Read [CURRENT_FRONTIER.md](CURRENT_FRONTIER.md) for the active topic.
+The current [smooth-energy checkpoint](checkpoints/polylog-friable-energy-primitive-envelope.md) is **OPEN**.
+The scalar cubic dependency remains closed; earlier ledgers below are
+research history, not active assignments.
 
 ---
 

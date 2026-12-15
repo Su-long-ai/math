@@ -1,6 +1,6 @@
 # STATUS
 
-> **Current work: selection only.** Read [CURRENT_FRONTIER.md](CURRENT_FRONTIER.md) for the recommendation. Earlier `OPEN` labels record historical routes. No proof slot is active.
+> **Active: logarithmically smooth energy, OPEN.** See [CURRENT_FRONTIER.md](CURRENT_FRONTIER.md) and the [first proof checkpoint](checkpoints/polylog-friable-energy-primitive-envelope.md). Older labels below are historical.
 
 ## PROVED via upstream — unrestricted sparse cubic integral and exact filtered cut, 2026-12-14 UTC
 

@@ -19,11 +19,12 @@ conjecture.
 · [Provenance and axioms](checkpoints/original-cubic-upstream-exact.md)
 · [Passing main replay](https://github.com/Su-long-ai/math/actions/runs/49408285769/job/152076303226).
 
-## Next: recommendation only
+## Active: smooth number energy
 
 [L-goldbach-polylog-friable-dyadic-additive-energy](https://www.goldbach.tech/api/task?lemma=L-goldbach-polylog-friable-dyadic-additive-energy) is the
-recommended open task, not an active proof assignment. See the
-[scope, exclusions and live-status evidence](checkpoints/2026-12-15-upstream-selection.md).
+active target. No proof or upstream submission has been claimed.
+See the [latest checkpoint](checkpoints/polylog-friable-energy-primitive-envelope.md) and the
+[selection evidence](checkpoints/2026-12-15-upstream-selection.md).
 
 ## Repository map
 

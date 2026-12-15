@@ -1,16 +1,11 @@
-# Agent Task Pool — selection only
+# Agent Task Pool
 
-Read [CURRENT_FRONTIER.md](CURRENT_FRONTIER.md) first.
-There are no runnable proof slots. The sole suggested successor is
-recorded as **HOLD** in [TASK_BOARD.md](TASK_BOARD.md).
+Read [CURRENT_FRONTIER.md](CURRENT_FRONTIER.md) first. The one active
+target is the logarithmic smooth energy bound. Use the
+[checkpoint](checkpoints/polylog-friable-energy-primitive-envelope.md) to avoid repeating the already verified reductions.
+Do not claim a theorem before an independent verification of the full
+chain. No external task claim or submission is authorized by this file.
 
-The pre-closure A01–A09 and C01–C08 tasks are archived as research
-assets. U01 and U00 were verified before this selection; F01 is only a
-watch item. A status check does not authorize switch-over, task claims,
-proof work, opening a pull request, or submission.
-
-For a future approved proof assignment, check the official frozen
-statement and verified imports first, verify with the pinned
-Lean/Mathlib version and transitive axiom audit, keep a dated note
-with provenance and remaining gaps, and read back the remote revision.
-Do not dispatch a second proof workstream automatically after one closes.
+The pre-closure A01–A09 and C01–C08 slots and the former U01/U00
+candidate queue are preserved research history. F01 remains only a
+watch item. No automatic switch-over to unrelated targets.
