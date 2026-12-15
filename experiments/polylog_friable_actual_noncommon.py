@@ -307,6 +307,86 @@ def amplified_prime_incidence():
     return tests,local_gates
 
 
+def full_angle_long_label():
+    """Exact short product support and cofactor phases (not an asymptotic test)."""
+    from collections import Counter
+    from fractions import Fraction as Fr
+    from math import comb, factorial, gcd, log
+    X=40_000_000
+    y=int(log(X)**1.5)
+    primes=tuple(p for p in range(2,y+1)
+                 if all(p%d for d in range(2,int(p**.5)+1)))
+    q_primes=(41,43,47,53,59)
+    Q=prod(q_primes)
+    assert all(p in primes for p in q_primes) and y**4<Q
+    pool=tuple(p for p in primes if p not in q_primes and p>=17)
+    def character(n):
+        if gcd(n,Q)!=1:
+            return 0
+        return prod(1 if pow(n,(p-1)//2,p)==1 else -1 for p in q_primes)
+    residues=0
+    for j,k in ((1,4),(2,2),(3,1)):
+        for excluded in ((),pool[:1],pool[-2:]):
+            whole=tuple(prod(I) for I in combinations(
+                tuple(p for p in pool if p not in excluded),j))
+            for W in (max(whole),sorted(whole)[len(whole)//2]):
+                bases=tuple(p for p in whole if p<=W)
+                counts=Counter(prod(seq) for seq in product(bases,repeat=k))
+                assert max(counts)<=factorial(j*k)//factorial(j)**k
+                signs=lambda seq:prod(1 if t%7<4 else -1 for t in seq)
+                exact=Counter()
+                modular=Counter()
+                for seq in product(bases,repeat=k):
+                    t=prod(seq)
+                    exact[t]+=signs(seq)
+                    modular[t%Q]+=signs(seq)
+                assert exact==modular and sum(w*w for w in exact.values())<=(
+                    Fr(factorial(j*k)*len(pool)**(j*k),factorial(j)**(2*k)))
+                residues+=len(exact)
+    def smooth(U,ps):
+        result=[1]
+        for p in ps:
+            old=list(result)
+            for x in old:
+                z=x*p
+                while z<=U:
+                    result.append(z)
+                    z*=p
+        return result
+    phases=0
+    for U in (257_000,392_503,681_171):
+        root_stock=smooth(U,tuple(p for p in primes if p not in q_primes))
+        for r in (1,2,3):
+            threshold=max(r,2)
+            def kB(z):
+                return sum(z%p==0 and z%(p*p)!=0 for p in pool)
+            expected=[Fr(0)]*23
+            for n in root_stock:
+                if kB(n)>=threshold:
+                    expected[n%23]+=character(n)
+            actual=[Fr(0)]*23
+            words=[(I,prod(I)) for I in combinations(pool,r)]
+            for v in root_stock:
+                if v*min(p for _,p in words)>U or kB(v)+r<threshold:
+                    continue
+                weight=Fr(character(v),comb(kB(v)+r,r))
+                own=tuple(p for p in pool if v%p==0)
+                # Exact inclusion-exclusion, including a genuine changed
+                # cutoff and additive angle on the remaining prime product.
+                for i in range(min(len(own),r)+1):
+                    for J in combinations(own,i):
+                        fixed=prod(J)
+                        for K in combinations(tuple(p for p in pool if p not in J),r-i):
+                            mark=fixed*prod(K)
+                            n=v*mark
+                            if n<=U:
+                                actual[n%23]+=(-1)**i*weight*character(mark)
+                                phases+=1
+            assert actual==expected
+    assert residues>1000 and phases>1000
+    return residues,phases
+
+
 if __name__=="__main__":
     m,N=source()
     n,h=hetero()
@@ -320,3 +400,6 @@ if __name__=="__main__":
 
     a,b=amplified_prime_incidence()
     print(f"amplified prime incidence: {a} exact Johnson eigen comparisons, {b} two-edge local gates, original-cutoff different-class witness")
+
+    a,b=full_angle_long_label()
+    print(f"full-angle long labels: {a} exact short-product supports, {b} exact cofactor phase contributions")
