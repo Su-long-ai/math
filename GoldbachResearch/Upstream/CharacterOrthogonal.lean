@@ -55,6 +55,7 @@ theorem Conjectures.Goldbach.CharacterOrthogonal :
         have hM_complex : (M : ℂ) ≠ 0 := by
           exact_mod_cast hM.ne'
         field_simp [hM_complex]
+        norm_num
       rw [hexp, Complex.exp_int_mul_two_pi_mul_I]
     have hgeom :
         (Finset.sum (Finset.range M) (fun j => z ^ j)) * (z - 1) = 0 := by
