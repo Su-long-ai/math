@@ -965,7 +965,10 @@ static void native_crossed_projection_fixture(const std::vector<int>& lp,int X,
     const std::size_t S=std::size_t(B.size())*B.size();
     std::vector<std::vector<Num>> mod(S,std::vector<Num>(p));
     std::vector<Num> global(p),G(X+1),ratio(p);
+    std::vector<std::vector<Num>> touches(B.size(),std::vector<Num>(2*X+1));
+    std::vector<std::vector<Num>> touchesMod(B.size(),std::vector<Num>(p));
     Big actDiag=0,actOff=0,noShared=0,alias=0;
+    Big realDiagNZ=0,realDiagAll=0,duplicateShared=0,duplicateSharedMod=0;
     for(int a:A) for(int b:B) ++G[a*b];
     for(int a:A) for(int b:A)
         ++ratio[1LL*(a%p)*inverse_small(b%p,p)%p];
@@ -980,8 +983,24 @@ static void native_crossed_projection_fixture(const std::vector<int>& lp,int X,
         }
         for(int r=1;r<p;++r) if(residue[r]) for(int s=1;s<p;++s) if(other[s])
             R[(r+s)%p]+=residue[r]*other[s];
-        for(int s=1;s<p;++s) actDiag+=Big(R[s])*R[s];
+        for(int s=1;s<p;++s) {
+            actDiag+=Big(R[s])*R[s];
+            if(i<j) duplicateSharedMod+=4*Big(R[s])*R[s];
+            touchesMod[i][s]+=R[s];
+            if(i!=j) touchesMod[j][s]+=R[s];
+        }
         for(int s=0;s<p;++s) global[s]+=R[s];
+        std::vector<Num> actual(2*X+1);
+        for(int a:A) for(int b:A) ++actual[B[i]*a+B[j]*b];
+        for(int s=1;s<=2*X;++s) if(actual[s]) {
+            realDiagAll+=Big(actual[s])*actual[s];
+            if(s%p) {
+                realDiagNZ+=Big(actual[s])*actual[s];
+                if(i<j) duplicateShared+=4*Big(actual[s])*actual[s];
+                touches[i][s]+=actual[s];
+                if(i!=j) touches[j][s]+=actual[s];
+            }
+        }
     }
     Big full=0,nz=0,exact=0;
     for(int s=0;s<p;++s) {
@@ -990,26 +1009,30 @@ static void native_crossed_projection_fixture(const std::vector<int>& lp,int X,
     }
     actOff=nz-actDiag;
     assert(actOff>=0);
-    if(balanced) {
-        for(std::size_t i=0;i<S;++i) for(std::size_t j=0;j<i;++j) {
-            const auto a=i/B.size(),b=i%B.size(),c=j/B.size(),d=j%B.size();
-            if(a==c || a==d || b==c || b==d) continue;
-            for(int s=1;s<p;++s) noShared+=2*Big(mod[i][s])*mod[j][s];
-        }
-        assert(noShared<=actOff);
-    }
+    Big hitMod=0,hitReal=0;
+    for(const auto& v:touchesMod) for(Num z:v) hitMod+=Big(z)*z;
+    for(const auto& v:touches) for(Num z:v) hitReal+=Big(z)*z;
+    noShared=nz-hitMod+duplicateSharedMod;
+    assert(noShared>=0 && noShared<=actOff);
     // Exact real sums from convolution, then integer aliases only.
     std::vector<int> active;
     for(int a=1;a<=X;++a) if(G[a]) active.push_back(a);
     std::vector<Num> integer(2*X+1);
     for(int a:active) for(int b:active) integer[a+b]+=G[a]*G[b];
     std::vector<Num> projected(p);
+    Big exactNZ=0;
     for(int s=0;s<=2*X;++s) {
         exact+=Big(integer[s])*integer[s];
+        if(s%p) exactNZ+=Big(integer[s])*integer[s];
         projected[s%p]+=integer[s];
     }
     assert(projected==global && full>=exact);
     alias=full-exact;
+    const Big realOffNZ=exactNZ-realDiagNZ;
+    const Big realNoShared=exactNZ-hitReal+duplicateShared;
+    assert(actDiag>=realDiagNZ && actOff>=realOffNZ);
+    assert(realNoShared>=0 && realNoShared<=realOffNZ && noShared>=realNoShared);
+    assert(realDiagAll>=realDiagNZ);
     Big jensen=0,jensenDiag=0;
     for(int r=1;r<p;++r) if(ratio[r]) {
         std::vector<Num> W(p);
@@ -1027,7 +1050,10 @@ static void native_crossed_projection_fixture(const std::vector<int>& lp,int X,
       <<" actual-no-shared="<<(long double)noShared
       <<" Jensen-diag="<<(long double)(jensenDiag*A2)
       <<" Jensen-offdiag="<<(long double)((jensen-jensenDiag)*A2)
-      <<" real-energy="<<(long double)exact<<" false-alias="<<(long double)alias<<'\n';
+      <<" real-energy="<<(long double)exact<<" false-alias="<<(long double)alias
+      <<" real-diag-nz="<<(long double)realDiagNZ
+      <<" real-offdiag-nz="<<(long double)realOffNZ
+      <<" real-no-shared-nz="<<(long double)realNoShared<<'\n';
 }
 
 int main() {
