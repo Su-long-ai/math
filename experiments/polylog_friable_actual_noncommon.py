@@ -27,7 +27,7 @@ def source():
 
 def hetero():
     p=5
-    b=(0,1,0,0)
+    b=(1,-1,0,0)
     checks=hzero=0
     for u in product(range(1,p),repeat=4):
         D=(u[0]*u[3]-u[1]*u[2])%p
