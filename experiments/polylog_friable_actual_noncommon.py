@@ -257,6 +257,56 @@ def rational_pair_lattices():
     return count,sharp,nonnull
 
 
+def amplified_prime_incidence():
+    from math import comb
+    B=10
+    points=frozenset(range(B))
+    def choose(z,k):
+        return comb(z,k) if 0<=k<=z else 0
+    def lift(S,j):
+        return prod(int(2*i in S)-int(2*i+1 in S) for i in range(j))
+    tests=0
+    for k in (2,3,4):
+        for s in range(1,k+1):
+            lo=[frozenset(t) for t in combinations(points,k-s)]
+            hi=[frozenset(t) for t in combinations(points,k)]
+            for j in range(k+1):
+                down_coeff=choose(B-k-j+s,s)
+                up_coeff=choose(k-j,s)
+                low_vals={t:sum(lift(t|frozenset(extras),j)
+                                for extras in combinations(points-t,s)) for t in lo}
+                assert all(z==down_coeff*lift(t,j) for t,z in low_vals.items())
+                for upper in hi:
+                    actual=sum(low_vals[frozenset(t)] for t in combinations(upper,k-s))
+                    assert actual==down_coeff*up_coeff*lift(upper,j)
+                    tests+=1
+    # An original-cutoff genuine two-mark own-unit witness, with different
+    # physical residue classes modulo h (and a foreign nonunit root).
+    h=2**11
+    m,n=7*11,13*17
+    a,b,c,d=(160*2**10,6*2**10,451*2**10,9*2**10)
+    assert a-b==m*h and c-d==n*h and a%h!=c%h
+    assert all(a%p and b%p for p in (7,11))
+    assert all(c%p and d%p for p in (13,17))
+    assert c%11==0 and all(h%p for p in (7,11,13,17))
+    assert a%m==b%m and c%n==d%n and n*(a-b)==m*(c-d)
+    local_gates=0
+    U=(8,9,10,12,14,15,16,18,20,21,24,25,27,28,30,32)
+    for a,b,c in product(U,repeat=3):
+        d=a+b-c
+        if d not in U:
+            continue
+        assert a*b-c*d==(a-c)*(b-c)
+        for p in (7,11,13):
+            if all(x%p for x in (a,b,c,d)):
+                unordered=sorted((a%p,b%p))==sorted((c%p,d%p))
+                assert unordered==((a*b-c*d)%p==0)
+                assert unordered==(((a-c)*(a-d))%p==0)
+                local_gates+=1
+    assert local_gates>100
+    return tests,local_gates
+
+
 if __name__=="__main__":
     m,N=source()
     n,h=hetero()
@@ -267,3 +317,6 @@ if __name__=="__main__":
 
     a,b,c=rational_pair_lattices()
     print(f"rational pair lattices: {a} genuine divisor readings, {b} necessary denominator factors, {c} prime valuation allocations")
+
+    a,b=amplified_prime_incidence()
+    print(f"amplified prime incidence: {a} exact Johnson eigen comparisons, {b} two-edge local gates, original-cutoff different-class witness")
