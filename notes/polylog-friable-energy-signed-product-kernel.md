@@ -172,3 +172,70 @@ depth-three digit magnitudes, and the mixed root ledgers.
 The discriminant algebra and mixed rational derivative
 were independently checked. These are arithmetic checks,
 not evidence of a weighted physical transfer.
+
+
+## 4. Exact sparse transfer of the common stationary block
+
+Use the Fourier convention
+\(\widehat K(t)=q^{-4}\sum_z K(z)e_q(-t\cdot z)\), where
+\(K(z)=e_q(HA(P))\), \(A(P)=k/P+\ell P\), on unit words
+and is zero otherwise. At \(q=p^2\), on the stationary
+residues with \(H=0\bmod p\) the gradient forces
+\(t_i\equiv A(P)\pmod p\) in every slot. Write
+\(t_i=t_0+p\tau_i\) in that common class. Its stationary
+phase is \(e_p(-\tau\cdot z)\), since
+\(H(A(P)-t_0)\equiv0\bmod p^2\). Summing all \(\tau\)
+against the original Fourier weights before taking
+absolute values forces the physical residue vector.
+Thus this exact block has the physical word weight
+\[
+        {\bf1}_{p\mid H}\,e_p((H/p)A(P)).
+\]
+One can multiply by any unchanged real word weight,
+in particular the true \(e(\delta HP)\) factor. The
+block contains the entire reference equality coefficient.
+A true-angle read is therefore exact but not a low bound.
+
+Projecting onto all common modes \(t_i\equiv t_0\bmod p\)
+amounts to averaging \(z\mapsto z+pu\) for
+\(\sum_i u_i=0\bmod p\). The phase varies by
+\(pHB\sum_i u_i/z_i\); additive orthogonality gives
+\[
+   K(z){\bf1}_{HB=0\bmod p\ \text{or}\ z_1=z_2=z_3=z_4\bmod p}.
+\]
+The complementary mixed-coordinate projection is thus
+zero on every true equality word. One cannot remove
+these common modes and still read the original energy.
+
+At \(X=700,y=(\log700)^{3/2},p=17\), the true even smooth
+roots \((686,700;392,416)\) have \(H=2p^2\) and are
+all \(p\)-units. Their modular phase is 1 throughout
+the \(p^2\)-grid, for every \(k,\ell\); only the true
+real tag separates this ordinary alias.
+
+### Nonresonant lifted averages and a narrower exact bank
+
+At \(q=p^j,\ j\ge2\), average \(k,\ell\) independently
+over their lifts from fixed unit residues \(k_0,\ell_0
+\bmod p\). Their high digits force \(p^{j-1}\mid H\)
+in the physical word. Thus a positive true real-angle
+test with Fourier support below \(p^{j-1}(X/2)^4\)
+still reads exact equality **after** the lift average.
+This window is narrower than the original \(X^{-4}\)
+scale, and its center may even depend on \(k_0,\ell_0\)
+if common to their lifts.
+
+A further uniform average over \(\chi(-k_0\ell_0)=-1\)
+has normalized multiplier \(-1/(p-1)\) at
+\(h=H/p^{j-1}\not\equiv0\bmod p\), and \(1\) otherwise.
+Indeed rescale \(k_0,\ell_0\) by \(P^{-1},P\);
+the unrestricted unit product sum at nonzero \(h\)
+is \(1\), while the character-weighted version with
+\(\chi(-k_0\ell_0)\) is \(p\) by the quadratic Gauss square.
+This is exactly the primitive Ramanujan projector and
+has negative aliases. On \(p\asymp B\) of fixed
+positive-power size, divisibility alone costs at most
+\(X^{4/3+o(1)}/B^2\) for the averaged negative aliases
+at \(j=2\), small below \(X^{3/4}\) for
+\(B>X^{7/24+\epsilon}\). Neither identity gives an
+independent low estimate on the same sparse stock.

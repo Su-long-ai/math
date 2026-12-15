@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - research/polylog-friable-energy
+      - research/polylog-complementary-gcd-stationary-projection
       - main
     paths:
       - 'experiments/polylog_friable_energy.cpp'
@@ -17,6 +18,7 @@ on:
       - 'experiments/polylog_friable_microscopic_countermodel.py'
       - 'experiments/polylog_friable_literal_pair_tags.py'
       - 'experiments/polylog_friable_signed_product_kernel.py'
+      - 'experiments/polylog_friable_complementary_edges.py'
       - '.github/workflows/polylog-friable-energy.yml'
 permissions:
   contents: read
@@ -64,3 +66,6 @@ jobs:
         run: python3 experiments/polylog_friable_literal_pair_tags.py
       - name: Verify signed product prime-power critical geometry
         run: python3 experiments/polylog_friable_signed_product_kernel.py
+
+      - name: Verify primitive complementary gcd edges and exact signed averages
+        run: python3 experiments/polylog_friable_complementary_edges.py
