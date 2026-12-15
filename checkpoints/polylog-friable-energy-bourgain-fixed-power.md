@@ -272,3 +272,8 @@ The [exact repeated-fibre count](../notes/polylog-friable-energy-repeated-cofact
 ## Original-cutoff checks (19:24 UTC)
 
 [True lower bounds](../notes/polylog-friable-energy-true-lower-bounds.md) give the saddle correction to the exact even diagonal and a four-distinct stretched-exponential factor in a large-common-gcd sector. Neither is a target counterexample. [Full smooth-CRT transplantation](../notes/polylog-friable-energy-carrier-stability.md#why-full-smooth-crt-transplantation-cannot-follow-from-ordinary-moments-alone) has an explicit coherent class, so the ordinary noise estimate must not be treated as uniform inside such a class.
+
+
+## Weighted microscopic projection check (19:35 UTC)
+
+The [simultaneous residue-row countermodel](../notes/polylog-friable-energy-weighted-microscopic-countermodel.md) can have exact compatible expectations and asymptotically uniform reduced marginals at every polylogarithmic modulus, with the AP cap and most energy at a tuned exponent. Every selected top-band prime still captures a fixed fraction of the literal nonzero square, including long gaps. The model deliberately has no actual smooth roots. Thus unweighted/marginal/AP estimates alone do not supply the genuine smooth weighted covariance. [Exact branch algebra replay](https://github.com/Su-long-ai/math/actions/runs/49628775924/job/152843773197) passed.

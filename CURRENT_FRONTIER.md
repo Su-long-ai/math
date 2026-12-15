@@ -87,3 +87,5 @@ The [ordinary-denominator absolute reciprocal receiver](notes/polylog-friable-en
 [Reciprocal carrier stability](notes/polylog-friable-energy-carrier-stability.md) makes the below-target **noise**, not the full energy, uniformly small across bounded-height common rational numerator searches; the active unrelated leg also tolerates true real drift.
 
 [Genuine smooth lower bounds](notes/polylog-friable-energy-true-lower-bounds.md) calibrate the diagonal and a four-distinct large-dilation sector, without threatening the requested fixed exponent. The carrier note also records the exact coherent full-CRT class obstruction.
+
+[Microscopic weighted projection obstruction](notes/polylog-friable-energy-weighted-microscopic-countermodel.md): simultaneous reduced marginals, local progression caps and long-gap separation alone do not imply the needed weighted decay. This is a synthetic stock and does not use true smooth cofactors.
