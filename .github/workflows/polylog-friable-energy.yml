@@ -16,6 +16,7 @@ on:
       - 'experiments/polylog_friable_repeated_planes.py'
       - 'experiments/polylog_friable_microscopic_countermodel.py'
       - 'experiments/polylog_friable_literal_pair_tags.py'
+      - 'experiments/polylog_friable_signed_product_kernel.py'
       - '.github/workflows/polylog-friable-energy.yml'
 permissions:
   contents: read
@@ -61,3 +62,5 @@ jobs:
         run: python3 experiments/polylog_friable_microscopic_countermodel.py
       - name: Verify square and cube pair tags versus untagged aliasing
         run: python3 experiments/polylog_friable_literal_pair_tags.py
+      - name: Verify signed product prime-power critical geometry
+        run: python3 experiments/polylog_friable_signed_product_kernel.py
