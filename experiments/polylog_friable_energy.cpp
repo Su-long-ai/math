@@ -1606,6 +1606,63 @@ static void reciprocal_moment_fixture(const std::vector<int>& lp) {
              <<" prime-modulus replays="<<modular_replays<<" false rational aliases="<<offs<<'\n';
 }
 
+static void crossed_tangency_fixture(const std::vector<int>& lp) {
+    using ll=long long;
+    Num whole=0,transversal=0,pos=0,neg=0,disc=0;
+    for(int p:{3,5,7,11}) {
+        const int q=p*p;
+        auto md=[](ll t,int s){t%=s;return int(t<0?t+s:t);};
+        auto ev=[](std::array<int,4> x,int v,int w)->ll {
+            auto [a,b,c,d]=x;return (ll)a*v*w+b*v-c*w-d;
+        };
+        auto H=[](std::array<int,4> x){return x[0]+x[1]-x[2]-x[3];};
+        auto nd=[&](std::array<int,4> x){return md(x[1]*x[2]-x[0]*x[3],p)!=0;};
+        std::vector<int> r;
+        for(int n=11;n<137;++n) if(lp[n]<=13&&n%p) r.push_back(n);
+        auto a=[&](int k){return r[md(k,r.size())];};
+        std::vector<std::array<int,4>> v;
+        for(int k=0;k<17;++k) {
+            int x=a(7*k+3),y=a(3*k+1),z=a(13*k+7),w=a(29*k+6);
+            if(nd({x,y,z,w})) v.push_back({x,y,z,w});
+            int h=x+y-z;
+            if(h>0&&h<=160&&h%p&&lp[h]<=13&&nd({x,y,z,h})) v.push_back({x,y,z,h});
+            for(int w0:r) if(w0!=w&&(w0-w)%p==0&&nd({x,y,z,w0})) {
+                v.push_back({x,y,z,w0});break;
+            }
+        }
+        for(auto x:v) for(auto y:v) {
+            ll direct=0;
+            for(int s=1;s<q;++s) if(s%p) for(int t=1;t<q;++t) if(t%p)
+                direct+=(ll)prime_power_ramanujan(q,ev(x,s,t))*prime_power_ramanujan(q,ev(y,s,t));
+            auto [a,b,c,d]=x;auto [A,B,C,D]=y;
+            ll u0=a*B-b*A,u1=d*A+b*C-D*a-B*c,u2=D*c-d*C;
+            ll delta=u1*u1-4*u0*u2,expected=0;
+            for(int s=1;s<p;++s) for(int t=1;t<p;++t) if(!md(ev(x,s,t),p)&&!md(ev(y,s,t),p)) {
+                const int sx=md(a*t+b,p),tx=md(a*s-c,p),sy=md(A*t+B,p),ty=md(A*s-C,p);
+                assert(tx&&ty);
+                assert(md(u0*s*s+u1*s+u2,p)==0);
+                if(md(sx*ty-tx*sy,p)) {
+                    assert(md(2*u0*s+u1,p)!=0);
+                    ++transversal;
+                } else {
+                    assert(md(2*u0*s+u1,p)==0);
+                    int l=1;while(md(l*tx-ty,p))++l;
+                    const bool agree=md(ev(y,s,t)/p-l*ev(x,s,t)/p,p)==0;
+                    if(md(u0,p)) {assert(agree==(md(delta,q)==0));++disc;}
+                    if(agree) ++pos;else ++neg;
+                    if(H(x)==0&&H(y)==0&&md(u0,p)&&s==1&&t==1) assert(agree);
+                    expected+=p*agree-1;
+                }
+            }
+            assert(direct==expected*q*q);
+            ++whole;
+        }
+    }
+    assert(whole&&transversal&&pos&&neg&&disc);
+    std::cout<<"square-level crossed tangent Gram="<<whole<<" transversal cells="<<transversal
+             <<" compatible tangent="<<pos<<" negative tangent="<<neg<<" discriminant tests="<<disc<<'\n';
+}
+
 int main() {
     const int cap=1<<21;
     auto p=largest_factors(2*cap);
@@ -1614,6 +1671,7 @@ int main() {
     crossed_conductor_masks_fixture(p);
     crossed_deep_coset_fixture(p);
     reciprocal_moment_fixture(p);
+    crossed_tangency_fixture(p);
     crossed_jacobi_fixture(p);
     for(int k:{8,10,12,14,16,18,20,21}) {
         const int x=1<<k;
