@@ -11,6 +11,7 @@ on:
       - 'experiments/polylog_friable_inverse_readings.cpp'
       - 'experiments/polylog_friable_transport.cpp'
       - 'experiments/polylog_friable_deep_gram.cpp'
+      - 'experiments/polylog_friable_joint_tangency.cpp'
       - '.github/workflows/polylog-friable-energy.yml'
 permissions:
   contents: read
@@ -42,3 +43,7 @@ jobs:
         run: |
           g++ -std=c++17 -O3 -Wall -Wextra experiments/polylog_friable_deep_gram.cpp -o /tmp/friable_deep_gram
           /tmp/friable_deep_gram
+      - name: Verify exact cubic nonflex degeneration witnesses
+        run: |
+          g++ -std=c++17 -O3 -Wall -Wextra experiments/polylog_friable_joint_tangency.cpp -o /tmp/friable_joint_tangency
+          /tmp/friable_joint_tangency

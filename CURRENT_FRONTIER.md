@@ -42,6 +42,8 @@ The [fixed-cutoff moment estimate](notes/polylog-friable-energy-general-cutoff.m
 
 The [deep signed Gram](notes/polylog-friable-energy-deep-signed-gram.md) gives exact prime-power root-number differences, cancellation below half-depth tangent contact, and full-depth projective cancellation at the true universal origin. The [fixed-cutoff auxiliary receivers](notes/polylog-friable-energy-fixed-cutoff-receivers.md) also give diagonal-order fixed moments at height extremality, small prime-palette sector bounds and an actual short-mark reuse supplier below the paid long-mark threshold. No unrestricted arithmetic payoff is inferred.
 
+For the completed linked covariance, the [joint translation gate](notes/polylog-friable-energy-joint-tangencies.md) shows rank two on the opposite smooth dual-contact components and cancels regular nonorigin primitive differences outside a proper twist set. This is not an estimate for the original coefficient-dependent weak weights.
+
 [Selection evidence](checkpoints/2026-12-15-upstream-selection.md) is
 historical. No external claim or submission was made.
 
