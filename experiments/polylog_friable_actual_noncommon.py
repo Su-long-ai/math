@@ -626,6 +626,138 @@ def strict_graph_and_centered_crt():
     return shapes,graph_checks,crt_checks
 
 
+def whole_word_and_native_character():
+    """Finite slot separation and exact local Mellin/Gauss regressions."""
+    from collections import Counter
+    from fractions import Fraction as F
+    from math import gcd,lcm
+    def make(P):
+        A=[1]
+        for p in P:
+            A+= [a*p for a in A if a*p<=500]
+        return [a for a in A if a>=10]
+    pools=tuple(make(P) for P in ((3,13,37,53),(5,17,41,59),
+                                (7,11,43,61),(19,23,47,67)))
+    lows=defaultdict(list)
+    for a,b in product(*pools[:2]):
+        lows[a+b].append((a,b))
+    words=[(a,b,c,d) for c,d in product(*pools[2:]) for a,b in lows[c+d]]
+    assert (13,17,11,19) in words and len(words)>2
+    ratios=[F(a*b,c*d) for a,b,c,d in words]
+    assert len(set(ratios))==len(ratios)
+    pairs=0
+    for u,v in combinations(words,2):
+        D=tuple(gcd(a,b) for a,b in zip(u,v))
+        U=tuple(a//d for a,d in zip(u,D))
+        V=tuple(a//d for a,d in zip(v,D))
+        I,J=next((i,j) for i,j in combinations(range(4),2)
+                 if U[i]*V[j]!=U[j]*V[i])
+        other=tuple(k for k in range(4) if k not in (I,J))
+        signs=(1,1,-1,-1)
+        e=-sum(signs[k]*U[k]*D[k] for k in other)
+        f=-sum(signs[k]*V[k]*D[k] for k in other)
+        det=signs[I]*signs[J]*(U[I]*V[J]-U[J]*V[I])
+        assert F(signs[J]*(e*V[J]-f*U[J]),det)==D[I]
+        assert F(signs[I]*(f*U[I]-e*V[I]),det)==D[J]
+        pairs+=1
+
+    def monic_div(a,b):
+        a=list(a)
+        deg=len(b)-1
+        out=[0]*max(0,len(a)-deg)
+        for j in range(len(a)-1,deg-1,-1):
+            value=a[j]
+            out[j-deg]=value
+            for i,x in enumerate(b):
+                a[j-deg+i]-=value*x
+        assert not any(a)
+        return out
+    def cyclo(N):
+        polynomials={}
+        for n in range(1,N+1):
+            if N%n:
+                continue
+            row=[-1]+[0]*(n-1)+[1]
+            for d,P in polynomials.items():
+                if n%d==0:
+                    row=monic_div(row,P)
+            polynomials[n]=row
+        return polynomials[N]
+    local=gauss=aliases=0
+    for p,r in ((3,5),(3,7),(5,7)):
+        q=p*r
+        E=lcm(q,p-1,r-1)
+        Phi=cyclo(E)
+        dp=len(Phi)-1
+        def red(A):
+            z=[0]*E
+            for i,k in A.items():
+                z[i%E]+=k
+            for i in range(E-1,dp-1,-1):
+                k=z[i]
+                if k:
+                    for j,v in enumerate(Phi):
+                        z[i-dp+j]-=k*v
+            return tuple(z[:dp])
+        def multiply(A,B):
+            R=Counter()
+            for i,a in A.items():
+                for j,b in B.items():
+                    R[(i+j)%E]+=a*b
+            return R
+        def logs(p):
+            for d in range(2,p):
+                L={pow(d,j,p):j for j in range(p-1)}
+                if len(L)==p-1:
+                    return L
+        P,R=logs(p),logs(r)
+        units=[x for x in range(1,q) if gcd(x,q)==1]
+        Fp,Fr=E//(p-1),E//(r-1)
+        Chi=lambda u,v,t:(u*Fp*P[t%p]+v*Fr*R[t%r])%E
+        for x in units:
+            for a in units:
+                for mask in range(4):
+                    left=Counter()
+                    for u,v in product(range(p-1),range(r-1)):
+                        if int(bool(u))+2*int(bool(v))!=mask:
+                            continue
+                        for t in units:
+                            left[(Chi(u,v,a)-Chi(u,v,t)+(E//q)*t*x)%E]+=1
+                    right=Counter({0:1})
+                    for j,n in enumerate((p,r)):
+                        rhs=Counter({0:-1})
+                        if mask>>j&1:
+                            rhs=Counter({0:1})
+                            k=(E//n)*pow(q//n,-1,n)*a*x%E
+                            rhs[k]+=n-1
+                        right=multiply(right,rhs)
+                    assert red(left)==red(right)
+                    local+=1
+        A=(2,3,11,17,23,41)
+        C=(1,8,13,19,29,37)
+        for u,v in product(range(1,p-1),range(1,r-1)):
+            left=Counter()
+            for t in units:
+                for x,y in product(A,C):
+                    left[(Chi(u,v,t)+(E//q)*t*(x-y))%E]+=1
+            T=Counter((Chi(u,v,t)+(E//q)*t)%E for t in units)
+            rho=Counter((-Chi(u,v,x-y))%E for x,y in product(A,C) if gcd(x-y,q)==1)
+            assert red(left)==red(multiply(T,rho))
+            gauss+=1
+        S=tuple(t for t in (11,13,17,19,23,29,31,37,41) if gcd(t,q)==1)
+        vals=[x*y for x,y in product(S,repeat=2)]
+        Ds=Counter(vals)
+        Mods=Counter(t%q for t in vals)
+        N=len(vals)
+        diagonal=sum(v*v for v in Ds.values())
+        nonzero=sum(v*v for v in Mods.values())-diagonal
+        actual=sum(x!=y and (x-y)%q==0 for x,y in product(vals,repeat=2))
+        cauchy=max(Ds.values())**2*sum(x!=y and (x-y)%q==0 for x,y in product(Ds,repeat=2))
+        assert actual==nonzero and nonzero<=cauchy and N==sum(Ds.values())
+        aliases+=nonzero
+    return pairs,local,gauss,aliases
+
+
 if __name__=="__main__":
     m,N=source()
     n,h=hetero()
@@ -651,3 +783,6 @@ if __name__=="__main__":
 
     a,b,c=strict_graph_and_centered_crt()
     print(f"strict ratio graph and CRT receiver: {a} exact bad-mass shapes, {b} cubic graph fixtures, {c} literal centered CRT identities")
+
+    a,b,c,d=whole_word_and_native_character()
+    print(f"whole-word and native characters: {a} literal two-row completions, {b} exact Mellin projections, {c} exact signed gap reads, {d} genuine wrapped products")
