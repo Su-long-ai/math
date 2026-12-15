@@ -145,6 +145,118 @@ def high_digits():
     return cells,lifts,char_checks
 
 
+def rational_pair_lattices():
+    """Exact valuation allocation, raw-column determinants, real proper word fixtures."""
+    from fractions import Fraction as F
+    from math import gcd,isqrt
+    def factors(n):
+        n=abs(n)
+        a={}
+        p=2
+        while p*p<=n:
+            while n%p==0:
+                a[p]=a.get(p,0)+1
+                n//=p
+            p+=1
+        if n>1:
+            a[n]=a.get(n,0)+1
+        return a
+
+    def vp(n,p):
+        if not n:
+            return 1000
+        n=F(n)
+        def val(m):
+            j=0
+            while m%p==0:
+                m//=p
+                j+=1
+            return j
+        return val(abs(n.numerator))-val(n.denominator)
+
+    count=sharp=nonnull=0
+    examples=(((10,-7,6,-9),F(10)),((20,-21,12,-11),F(924)),
+              ((81,-88,112,-105),F(729,2)),((9,-10,8,-7),F(12)))
+    for x,q_witness in examples:
+        assert sum(x)==0 and len(set(abs(i) for i in x))==4 and gcd(*x)==1
+        assert 2*min(abs(i) for i in x)>max(abs(i) for i in x)
+        S=x[0]+x[2]
+        C=x[0]*x[1];Cp=x[2]*x[3]
+        P=prod(x)
+        B0=x[1]+x[2]
+        ps=factors(P)
+        divs=[1]
+        for p,n in ps.items():
+            divs=[m*p**j for m in divs for j in range(n+1)]
+        for q in (q_witness,)+tuple(F(d)*t for d in divs[::max(1,len(divs)//250)]
+                                      for t in (F(1),F(1,2),F(3,2),F(5,7))):
+            tau=(q+P/q-C-Cp)/S**2
+            if tau in (0,1):
+                continue
+            z=(q-P/q)/S
+            b=tau.denominator
+            assert z*z==(S*tau-B0)**2+4*C*tau and (b*z).denominator==1
+            assert (b*q).denominator==(b*P/q).denominator==1
+            assert (b*(q-C)/S).denominator==1
+            el=[1]*4
+            for p,np in ps.items():
+                vs=[vp(t,p) for t in x]
+                t0=min(max(vp(q,p),0),np)
+                e=vp(S,p);d=vp(b,p)
+                fdepth=abs(vp(q,p)-t0)
+                shift=(d+1)//2
+                if not fdepth and e>shift:
+                    active=[i for i in range(4) if vs[i]]
+                    assert active in ([0,2],[1,3])
+                    reads=((C,-x[0]*x[3]),(C,-x[1]*x[2]),
+                           (Cp,-x[1]*x[2]),(Cp,-x[0]*x[3]))
+                    caps=[]
+                    for i in range(4):
+                        caps.append(min(vs[i],vp(q-reads[i][0],p)-e+shift,
+                                             vp(q-reads[i][1],p)-e+shift))
+                    assert min(caps)>=0 and sum(caps)>=t0
+                    nonnull+=1
+                else:
+                    caps=vs
+                for i,cap in enumerate(caps):
+                    j=min(t0,cap)
+                    t0-=j
+                    el[i]*=p**j
+                assert not t0
+            m=[n//l for n,l in zip(x,el)]
+            assert all(n==l*m0 for n,l,m0 in zip(x,el,m))
+            f=q/prod(el)
+            fn=f.numerator*f.denominator
+            assert b%fn==0
+            sf=prod(p for p,e in factors(b//fn).items() if e%2)
+            assert gcd(S,P)%sf==0
+            bm=isqrt(b//(fn*sf))
+            assert bm**2*fn*sf==b and gcd(fn,sf)==1
+            left=((el[0],-m[2]),(el[2],m[0]))
+            right=((-m[1],-el[3]),(-m[3],el[1]))
+            for a,c in left:
+                for o,d in right:
+                    J=f.numerator*a*d-f.denominator*c*o
+                    assert J and b*J%S==0
+                    assert bm*sf*J%S==0
+                    sharp+=bool(J%S)
+            count+=1
+    # Explicit sharp smaller raw-column fixture: integer index 32,
+    # unscaled determinant 16, exact rational reading 3/2.
+    assert F(924+55440//924+420+132,32**2)==F(3,2)
+    # A genuine proper primitive template has only trivial integral retunes.
+    # Multiplying it by 66 places it in the exact even dyad at X=1254.
+    x=(13,-11,17,-19); S=30; C=x[0]*x[1]; Cp=x[2]*x[3]; P=prod(x)
+    ds=[1]
+    for p,e in factors(P).items():
+        ds=[a*p**j for a in ds for j in range(e+1)]
+    ints={(q+P//q-C-Cp)//S**2 for d in ds for q in (d,-d)
+          if (q-C)%S==0 and (q+P//q-C-Cp)%S**2==0}
+    assert ints=={0,1}
+    assert sharp and nonnull
+    return count,sharp,nonnull
+
+
 if __name__=="__main__":
     m,N=source()
     n,h=hetero()
@@ -152,3 +264,6 @@ if __name__=="__main__":
 
     c,l,z=high_digits()
     print(f"safe late slopes: {c} base cells, {l} exact top-digit lifts, {z} exact unit character projections; genuine (42,54;40,56) retained")
+
+    a,b,c=rational_pair_lattices()
+    print(f"rational pair lattices: {a} genuine divisor readings, {b} necessary denominator factors, {c} prime valuation allocations")
