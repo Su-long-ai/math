@@ -108,3 +108,15 @@ The [signed cross-modulus ledger](../notes/polylog-friable-energy-signed-cross-m
 The three crossed orientations now have an exact simultaneous-discriminant sum of squares and a stronger anisotropy over primes (p\equiv3\pmod4). A linked triangle also has a larger exact positive mean on the same true equality and a lift-sensitive discriminant Gram. These remove generic intersections and cut the diagonal tax of the linked construction, but still leave the common tangencies of two twist-discriminant surfaces.
 
 [Three-orientation branch replay](https://github.com/Su-long-ai/math/actions/runs/49539209039/job/152523556738) checked 1,889,939 same-prime anisotropy/SOS instances at three primes, plus six genuine identity-twist means and 18 linked twist cases with both transverse and rank-two lifts. The trace formula and proper algebraic nonorigin exception give an eliminant for compatible lifted pairs, but not a bound on its sparse square-divisor distribution. The full Gram has the reference mean as one literal Fourier atom, so no pure Gram upper can remove that atom without an additional signed or spectral input.
+
+A clean **exact** same-nonzero-shift rational tangent sector now has an
+\(X^{13/9+o(1)}\) ordered-pair bound. It combines a primitive lattice
+count for tangent rays through each source with a saturated-line
+Plücker incidence estimate using the source's actual rows. It pays
+the subpower shift-generator sector and extends to shift generator
+\(\delta_H\le X^{1/6-\eta}\) with a fixed-power allowance. The large
+rank-one boundary, modular-only tangent pairs, and weak signed receiver
+remain open. The exact proof and assumptions are in
+[section 8 of the signed ledger](../notes/polylog-friable-energy-signed-cross-moduli.md#8-a-fixed-power-bound-for-the-clean-exact-tangent-component).
+
+[Exact tangent branch replay](https://github.com/Su-long-ai/math/actions/runs/49542948348/job/152536673996) checked 111 actual dyadic tangent pairs, all with the primitive lattice, saturated wedge, and a nontrivial rootup divisor. Tests are integer exact; this does not certify the asymptotic pair bound or its assumptions outside the stated sector.

@@ -584,3 +584,126 @@ This is a finite-degree receiver rather than a
 quantitative bound for weighted modular tangencies.
 Plain divisor averaging on a nonzero eliminant
 cannot be called a gain beyond the Gram normalization.
+
+
+## 8. A fixed-power bound for the clean exact tangent component
+
+This section counts literal rational tangencies of **two actual words with
+the same nonzero integer** \(h\); it is not a statement about near-tangency
+modulo an ordinary prime. Let \(G\) be the maximal gcd of an actual row
+in the source matrices being counted. Write \(\ell_h^2\) for the largest
+square dividing \(|h|\). Suppose
+\[
+ |h|\ge X^{1-o(1)},\quad
+ \ell_h,\ (h,J),\ G,\ \delta_H\le X^{o(1)},\quad J=ah-st\ne0.
+\]
+Here \(\delta_H\) is the positive generator of the image under the
+shift \(H\) of the **saturated integer lattice of the actual tangent
+line**. In particular the assumption on \(\delta_H\) is not a
+statement about \((h,J)\). On this sector the number of ordered,
+distinct same-shift tangent pairs is \(X^{13/9+o(1)}\).
+
+**Primitive directions per source.** Use the shifted coefficients
+\((h,t,s,a)\) of the matrix \(\bigl(\begin{smallmatrix}h&t\\s&a\end{smallmatrix}\bigr)\).
+A primitive zero-shift direction is \((0,T,S,A)\), with
+\(K=\max(|A|,|S|,|T|)\ll X\). The determinant on the pencil is
+\(J u^2+Luv-STv^2\), where \(L=hA-sT-tS\). Tangency means
+\(L^2=-4JST\). The axes \(ST=0\) give at most two primitive rays
+because \(L=0\). Otherwise \(g=(|S|,|T|)\) divides \(L\), hence \(g\mid h\)
+by primitivity. Parametrize \(J=\epsilon rj^2\),
+\(S=\sigma g r_1 u_0^2,\ T=\tau g r_2 v_0^2\), with positive
+squarefree \(r,r_1,r_2\), \(r_1r_2=r,\ \sigma\tau=-\epsilon\), and
+coprime positive \(u_0,v_0\). For one sign \(\kappa\),
+\[
+ (h/g)A=Q=\sigma t r_1 u_0^2+\tau s r_2 v_0^2+\kappa 2rj u_0v_0,
+ \qquad
+ (\sigma t r_1)Q=(\sigma t r_1 u_0+\kappa rj v_0)^2
+                       -\epsilon r h a v_0^2 .
+\]
+Thus \(D=\prod_{p\mid |h|/g}p^{\lceil v_p(|h|/g)/2\rceil}\)
+divides the displayed linear form. The lattice determinant is
+\(D/(D,\sigma t r_1,rj)\), at least \(|h|/[g\ell_h(h,J)]\)
+because \(rj\mid |J|\). The box containing \((u_0,v_0)\) has
+area \(O(K/(g\sqrt r))\). A symmetric box of area \(U\) contains
+\(O(1+U/\det\Lambda)\) points primitive in \(\mathbb Z^2\) from a
+rank-two sublattice: adjoin the origin and triangulate if
+noncollinear (every triangle costs at least half a determinant);
+the collinear case gives at most two primitive points. Summing
+over divisors \(g,r_1,r_2\) and signs proves at most
+\[
+ X^{o(1)}\bigl(1+K\ell_h(h,J)/(|h|\sqrt r)\bigr)
+\]
+rays through a source. For the clean sector this is \(X^{o(1)}\)
+throughout \(K\ll X\). No size condition on \(stJ\) or prior fixed
+ratio is required for this primitive-direction calculation.
+
+**Many sources on small-height tangent lines.** Now use the original
+physical matrix \(M=\bigl(\begin{smallmatrix}a&b\\-c&-d\end{smallmatrix}\bigr)\)
+and recover its two actual pairs of roots as rows. An integral tangent
+point of the determinant quadric is represented projectively by
+\(R=u v^{\mathsf T}\) with primitive integral column vectors \(u,v\);
+put \(V=\|v\|_\infty\). Take integral unimodular bases \((v^\perp,w)\)
+with \(v\cdot w=1\) and \((u,z)\) with \(\det(u,z)=1\).
+In the tangent plane every integral matrix has first transformed column
+\(g u\) and second transformed column \(\alpha u+g'z\).
+The saturated tangent-line lattice contains primitive \(R\), so in
+its quotient by \(R\) the line has a primitive pair \((A_0,B_0)\);
+the source then has \(g=\beta A_0,\ g'=\beta B_0\).
+For a nondegenerate source both are nonzero. Same-row and same-column
+minors of its primitive Plücker vector include, respectively,
+\(\pm A_0 u_i^2\) and \(\pm B_0 v_j^2\): use a lift with
+quotient \((A_0,B_0)\) and wedge with \(R\). Thus at Plücker
+height at most \(B\), \(0<|B_0|\le B/V^2\).
+
+Fix a dyad for \(V\), a \(v\) in it, and the dominant \(u\)-row
+\(i\). There are \(N^2\) choices of its actual row.
+It gives \((L_i,\xi_i)=(gu_i,(Mw)_i)\), with \(L_i\ne0\);
+choose the signed divisor \(u_i\mid L_i\), and then \(A_0\mid g\),
+at a subpower cost. For each \(B_0\), the other \(u\)-coordinate
+satisfies the determinant equation \(u_1\xi_2-u_2\xi_1=\beta B_0\).
+Modulo \(|u_i|\) this gives at most
+\((u_i,\xi_i)\le(L_i,\xi_i)\le G\) classes, each with \(O(1)\)
+representatives because \(|u_i|=\|u\|_\infty\).
+It then fixes the other second-column coordinate, hence \(M\) and
+the actual line. There are \(O(V^2)\) choices of \(v\) in the
+dyad, cancelling the \(1/V^2\) in the \(B_0\) count. Consequently
+the number of actual source-line incidences of height at most
+\(B\) is \(N^2 B G X^{o(1)}\).
+
+**Combine only on the genuine clean sector.** Choose a basis \(e,z\)
+for the saturated line lattice with \(H(e)=0,\ H(z)=\delta_H\).
+The primitive direction is \(e\), and
+\(M\wedge e=(h/\delta_H)(z\wedge e)\). Contracting with the fixed
+shift linear functional gives \(h e\), so
+\[
+  \|e\|_\infty\delta_H\ll B\ll
+  \|e\|_\infty\delta_H X/|h| .
+\]
+The affine line at fixed \(h\) has actual roots in a true progression
+of length \(O(1+X/K)\) in one dominant coordinate. The friable
+AP occupancy bound caps its mates by \(X^{o(1)}(X/K)^{1/3}\)
+for \(1\le K\ll X\). For \(K\le X^{2/3}\) use the incidence
+bound, \(B\le K X^{o(1)}\), and \(N^2\le X^{2/3+o(1)}\).
+The cost is \(X^{1+o(1)}K^{2/3}\le X^{13/9+o(1)}\).
+For \(K\ge X^{2/3}\) use \(N^4\le X^{4/3+o(1)}\) sources
+with \(X^{o(1)}\) directions each. The same occupancy gives
+\(X^{4/3+o(1)}(X/K)^{1/3}\le X^{13/9+o(1)}\).
+Sum dyadic \(K\).
+
+The cutoff can also be optimized for a fixed dyad \(\delta_H\asymp D_0\):
+assuming the other clean gates, take \(K=X^{2/3}/D_0\) when this
+is between \(1\) and \(O(X)\). The same two estimates give
+\(X^{13/9+o(1)}D_0^{1/3}\). In particular it saves a fixed power
+against the \(X^{3/2}\) bookkeeping scale when
+\(D_0\le X^{1/6-\eta}\) with fixed \(\eta>0\).
+
+This does not pay the unrestricted exact-component inventory:
+even squarefree \(h\) coprime to \(J\) does not force \(\delta_H\)
+small. On that simpler gate, each prime factor of \(\delta_H\)
+requires both contact sums \(u_1+u_2\) and \(v_1+v_2\) to vanish
+modulo the prime. The resulting rank-two lattice incidence can
+absorb the large \(\delta_H\) tax, but rank-one populated boxes
+still reach the \(X^{3/2+o(1)}\) boundary. Neither \(h\) nor
+\(\delta_H\) must be friable. This result also says nothing
+about the number of genuinely modular compatible tangencies or
+the signed weak fourth moment.

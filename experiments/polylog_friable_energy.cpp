@@ -1735,6 +1735,100 @@ static void three_orientation_triangle_fixture(const std::vector<int>& lp) {
              <<" twist cases="<<twist_cases<<" transverse="<<transverse<<" linked="<<linked<<'\n';
 }
 
+static void rational_same_shift_tangent_fixture(const std::vector<int>& lp) {
+    using ll=long long;
+    using W=std::array<ll,4>;
+    auto g4=[](const W& x) {
+        ll g=0;for(ll i:x) g=std::gcd(g,i);return g;
+    };
+    auto H=[](const W& x){return x[0]+x[1]-x[2]-x[3];};
+    auto J=[](const W& x){return x[1]*x[2]-x[0]*x[3];};
+    auto maxnorm=[](const W& x){ll m=0;for(ll i:x)m=std::max(m,std::abs(i));return m;};
+    auto upper_square_root=[&](ll m) {
+        ll r=1;
+        while(m>1) {
+            const ll p=lp[m]; int k=0;
+            do {m/=p;++k;} while(m%p==0);
+            for(int i=0;i<(k+1)/2;++i) r*=p;
+        }
+        return r;
+    };
+    Num exact=0,lattice=0,wedge=0,nontrivial=0;
+    for (int X:{128,256,512}) {
+        const auto stock=support(lp,X,floorl(powl(logl((long double)X),1.5L)),true);
+        auto in=[&](ll n){return std::binary_search(stock.begin(),stock.end(),n);};
+        for(int v0:{-2,-1,2}) for(int w0:{-2,-1,2}) {
+            const W R{1,-w0,v0,-v0*w0};
+            const ll eR=H(R);
+            assert(J(R)==0 && eR==(1-v0)*(1-w0) && eR);
+            for(int a:stock) for(int b:stock) for(int c:stock) {
+                const ll d=(ll)a*v0*w0+(ll)b*v0-(ll)c*w0;
+                if(!in(d))continue;
+                const W x{a,b,c,d};
+                const ll h=H(x),det=J(x),s=a+b,t=a-c;
+                if(!h||!det) continue;
+                for(int den=2;den<=12;++den) {
+                    W y{};
+                    bool valid=true;
+                    for(int i=0;i<4;++i) {
+                        const ll top=(ll)(den-1)*eR*x[i]+h*R[i];
+                        if(top%(den*eR)||!in(top/(den*eR))) {valid=false;break;}
+                        y[i]=top/(den*eR);
+                    }
+                    if(!valid||x==y)continue;
+                    assert(H(y)==h && J(y)*den*den==det*(den-1)*(den-1));
+                    ++exact;
+                    W E{};for(int i=0;i<4;++i) E[i]=y[i]-x[i];
+                    const ll ng=g4(E);assert(ng>0);
+                    for(auto& i:E)i/=ng;
+                    assert(g4(E)==1 && H(E)==0);
+                    const ll A=E[0],S=E[0]+E[1],T=E[0]-E[2],L=h*A-s*T-t*S;
+                    assert(L*L+4*det*S*T==0);
+                    if(!S||!T)continue;
+                    const ll g=std::gcd(S,T);
+                    assert(g && h%g==0 && L%g==0);
+                    auto sqpart=[&](ll n){
+                        n=std::abs(n); ll r=1,j=1;
+                        while(n>1) {
+                            const ll p=lp[n];int k=0;
+                            do {n/=p;++k;} while(n%p==0);
+                            if(k%2)r*=p;
+                            for(int i=0;i<k/2;++i) j*=p;
+                        }
+                        return std::pair{r,j};
+                    };
+                    const auto [r,j]=sqpart(det);
+                    const auto [r1,u]=sqpart(S/g);
+                    const auto [r2,v]=sqpart(T/g);
+                    const ll sig=S>0?1:-1, tau=T>0?1:-1, eps=det>0?1:-1;
+                    const ll kap=L>0?1:-1, lm=sig*t*r1*u+kap*r*j*v;
+                    assert(r1*r2==r && sig*tau==-eps && std::gcd(u,v)==1);
+                    assert(L==kap*2*g*r*j*u*v);
+                    assert(sig*t*r1*(h/g)*A==lm*lm-eps*r*h*a*v*v);
+                    const ll D=upper_square_root(std::abs(h/g));
+                    assert(lm%D==0);
+                    if(D>1&&lm!=0)++nontrivial;
+                    ++lattice;
+                    ll gp=0,B=0;
+                    for(int i=0;i<4;++i)for(int k=i+1;k<4;++k) {
+                        const ll minor=x[i]*E[k]-x[k]*E[i];
+                        gp=std::gcd(gp,minor);
+                        B=std::max(B,std::abs(minor));
+                    }
+                    assert(gp>0 && h%gp==0 && eR%(h/gp)==0);
+                    const ll delta=std::abs(h/gp), K=maxnorm(E);
+                    assert(B%gp==0 && delta*K<=3*(B/gp));
+                    assert((B/gp)*std::abs(h)<=2*X*delta*K);
+                    ++wedge;
+                }
+            }
+        }
+    }
+    assert(exact&&lattice&&wedge&&nontrivial);
+    std::cout<<"same-shift rational tangencies="<<exact<<" primitive lattice="<<lattice
+             <<" saturated wedge="<<wedge<<" nontrivial rootup="<<nontrivial<<'\n';
+}
+
 int main() {
     const int cap=1<<21;
     auto p=largest_factors(2*cap);
@@ -1745,6 +1839,7 @@ int main() {
     reciprocal_moment_fixture(p);
     crossed_tangency_fixture(p);
     three_orientation_triangle_fixture(p);
+    rational_same_shift_tangent_fixture(p);
     crossed_jacobi_fixture(p);
     for(int k:{8,10,12,14,16,18,20,21}) {
         const int x=1<<k;
