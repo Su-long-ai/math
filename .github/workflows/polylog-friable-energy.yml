@@ -10,6 +10,7 @@ on:
       - 'experiments/polylog_friable_macro_phase.cpp'
       - 'experiments/polylog_friable_inverse_readings.cpp'
       - 'experiments/polylog_friable_transport.cpp'
+      - 'experiments/polylog_friable_deep_gram.cpp'
       - '.github/workflows/polylog-friable-energy.yml'
 permissions:
   contents: read
@@ -37,3 +38,7 @@ jobs:
         run: |
           g++ -std=c++17 -O3 -Wall -Wextra experiments/polylog_friable_transport.cpp -o /tmp/friable_transport
           /tmp/friable_transport
+      - name: Check exact deep Gram, discriminants and centered tangent disks
+        run: |
+          g++ -std=c++17 -O3 -Wall -Wextra experiments/polylog_friable_deep_gram.cpp -o /tmp/friable_deep_gram
+          /tmp/friable_deep_gram

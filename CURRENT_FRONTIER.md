@@ -40,6 +40,8 @@ The [fixed-cutoff moment estimate](notes/polylog-friable-energy-general-cutoff.m
 
 [Exact multiplicative transportation](notes/polylog-friable-energy-transport-max-cut.md) gives near-Sidon moments on fixed literal sums and gaps, positive palette receivers on the same true words, and stronger fixed-order moment estimates for full primitive rectangles. The [native long-mark receiver](notes/polylog-friable-energy-native-second-readings.md#5-on-very-long-original-marks-the-genuine-cofactor-row-is-unique) pays repeated short cofactor rows; a distinct-row supply is not proved. The larger-cutoff countermodel also works with four actual private short marks.
 
+The [deep signed Gram](notes/polylog-friable-energy-deep-signed-gram.md) gives exact prime-power root-number differences, cancellation below half-depth tangent contact, and full-depth projective cancellation at the true universal origin. The [fixed-cutoff auxiliary receivers](notes/polylog-friable-energy-fixed-cutoff-receivers.md) also give diagonal-order fixed moments at height extremality, small prime-palette sector bounds and an actual short-mark reuse supplier below the paid long-mark threshold. No unrestricted arithmetic payoff is inferred.
+
 [Selection evidence](checkpoints/2026-12-15-upstream-selection.md) is
 historical. No external claim or submission was made.
 
