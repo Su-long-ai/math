@@ -91,3 +91,5 @@ The [ordinary-denominator absolute reciprocal receiver](notes/polylog-friable-en
 [Microscopic weighted projection obstruction](notes/polylog-friable-energy-weighted-microscopic-countermodel.md): simultaneous reduced marginals, local progression caps and long-gap separation alone do not imply the needed weighted decay. This is a synthetic stock and does not use true smooth cofactors.
 
 [Literal pair-sum tags](notes/polylog-friable-energy-literal-pair-tags.md) give a below-target **error** on much smaller ordinary primes, and full product tags remove the ordinary average entirely. The exact positive pair-projection lower explains why the standard operator bound cannot close the target.
+
+[Signed complete product-tag kernels](notes/polylog-friable-energy-signed-product-kernel.md) give an exact prime-power stationary-phase bound on nonresonant common twists and mixed twists, including empty prime-power modes. This is complete arithmetic cancellation; transfer to the true smooth stock at the same accurate real angle is not established.
