@@ -153,3 +153,13 @@ receiver with suitably digit-independent tests, and a common
 short-orbit cutoff can be used with a precise cost. The true
 zero-shift rank-one reference and the actual signed weights are
 not yet controlled.
+
+[Combined branch replay](https://github.com/Su-long-ai/math/actions/runs/49549100017/job/152558172378) checked 232,960 literal prime-swap paths (7,560 clean), 470 modular rows, and 781 inverse chart addresses. The deeper Gram fixture has positive, negative, and zero odd cases, six even cases, and seven genuine nonzero-shift signed translation orbits. These checks leave the original weak/reference moment unresolved.
+
+A [global fixed-cutoff and pair-gcd audit](../notes/polylog-friable-energy-global-gcd-envelope.md)
+makes the all-height envelope and actual primitive-pair amplification
+explicit. Small **literal** pair gcds are paid, but the central overall
+gcd is not removed by this estimate; exact Mellin integration recovers
+its Euler factor. A high-power primitive chirp removes all distinct
+unit pairs algebraically, leaving the actual shared-prime pair
+inventory, not a decisive signed cancellation of it.
