@@ -138,3 +138,32 @@ checked 3,420 complete signed Gram entries and nine
 pair-sum Mellin readings on genuine smooth stocks, as well as
 both paired-factor orientations at five actual heights.
 The branch proves neither the signed mean nor the full target.
+
+
+## A finite direct test of the missing projection
+
+Let \(r(b_1,b_2;s)\) count literal representations
+\(u_1 b_1+u_2 b_2=s\) on the two genuine factor stocks.
+The actual modular Gram entries are
+\(\sum_{s\ne0}r(b_1,b_2;s)r(b_3,b_4;s)\) after reducing
+the sums, unfolded only on the same ordinary prime.
+The Jensen matrix obtained by averaging first in the \(U\)
+role instead tests
+\((u_1/u_2)(b_1-b_3)=b_4-b_2\) modulo \(p\), with the
+common readout nonzero. Its B-pair diagonal is extremely
+different from the original projection's diagonal.
+Termwise subtraction of that Jensen diagonal from its upper
+bound has **no** positivity justification; the full
+difference is a squared norm of a sum, not a sum of the
+individual squared defects.
+
+[Expanded exact branch CI](https://github.com/Su-long-ai/math/actions/runs/49519856007/job/152456164691)
+verifies the whole inequality and separately records the
+literal original zero shift within each projected diagonal,
+off-diagonal, and no-common-B-label sector, on five
+unbalanced and two balanced actual stocks. For the largest
+finite unbalanced case the first true diagonal is about
+\(1.45\cdot 10^{10}\) while the Jensen diagonal (scaled to the
+same ordered-word units) is \(4.84\cdot 10^{14}\).
+This disparity, and the known exact false aliases, are reported
+as finite ledgers, not scaled to an asymptotic proof.
