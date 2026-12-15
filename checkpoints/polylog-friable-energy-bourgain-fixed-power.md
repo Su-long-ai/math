@@ -52,3 +52,12 @@ The double-cofactor gate now pays either native lane up to \(X^{1/20-\epsilon}\)
 
 
 The [latest literal signed two-digit regression](https://github.com/Su-long-ai/math/actions/runs/49504409423/job/152402747281) passed its five native cofactor cases and 25,600 mixed arithmetic checks. The [six-mark and early curve receivers](../notes/polylog-friable-energy-six-mark-and-early-curves.md) isolate two new sufficient supplies; neither supply is presumed.
+
+
+## Actual Fourier obstruction and the joint residual (09:27 UTC)
+
+The [reciprocal-dilate Fejér obstruction](../notes/polylog-friable-energy-reciprocal-dilate-peaks.md) disproves the six-mark uniformly near-square-root hypothesis for genuine full cofactor stocks, even on high conductors and after one-root square trims. Two narrow reciprocal witnesses at the same frequency must align to a common reduced rational. Their whole witnessed frequency family is below the sixth-moment budget at the stated parameters even using trivial amplitudes. This does not force the supply of such witnesses for multiple large coefficients.
+
+The [real phase-strip/comb inverse](../notes/polylog-friable-energy-real-phase-comb.md) localizes long near-full combs to small rational steps, on the same actual real frequency. It does not upgrade medium-amplitude coefficients; a counterexample with an actual smooth substock rules out the generic positive-substock upgrade.
+
+[Five native fixtures and exact shared-witness comparison](https://github.com/Su-long-ai/math/actions/runs/49507469911/job/152413238567) passed on the code branch: 30 actual cofactor lane checks and 235,200 same-frequency compatibilities. The largest numerical fixture has no positive Fejér lower bound; there is no finite exponent claim. The rigorous asymptotic witness construction uses the true logarithmic smooth count, separately from the numerical checks. **Next:** bound or classify the joint large coefficients outside the paid reciprocal-witness family; the main inequality remains open.

@@ -10,13 +10,13 @@ The missing hypothesis is the native, near-square-root estimate including unit b
 \[
  |F_i(a/P)|\ll X^{o(1)}\big(\sqrt{N_i}+N_i/\Delta_i\big).
 \]
-One can replace \(\Delta_i\) by \(\varphi(\Delta_i)\) at subpower cost. This is a hypothesis on the actual cofactor stocks in the counts; no claim is made that it is known for \(y=(\log X)^{3/2}\).
+One can replace \(\Delta_i\) by \(\varphi(\Delta_i)\) at subpower cost. This was a hypothesis on the actual cofactor stocks in the counts. It is **false uniformly for the full genuine stocks**: the [reciprocal-dilate Fejér obstruction](polylog-friable-energy-reciprocal-dilate-peaks.md) proves a larger true high-conductor coefficient. The calculation below remains a conditional budget, not a pointwise route that can hold without excluding or paying exceptional frequencies.
 
 With this hypothesis, an integer equality is positively covered by its congruence modulo \(P\). There are at most \(X^{2/7+o(1)}\) six-mark tuples. For each actual native modulus, the all-square-root term costs \(\prod_i\sqrt{N_i}\), hence \(X^{8/7+o(1)}\) after the mark banks. For a term with bias on \(J\) lanes, \(|J|\ge2\), at a conductor \(d\) the frequency fraction times all bias denominators is at most
 \[
  \frac{d}{P}\prod_{i\in J}\frac{d_i}{d}\le P^{-1},
 \]
-since \(\prod_i d_i=d\). The total stock size \(\prod_i N_i\) divided by \(P\), summed over the banks, is also \(X^{8/7+o(1)}\). For a term with one bias lane the coefficient is at most \(q_i/P\), and its extra factor \(\sqrt{N_i}\) is more than paid. The grids count only \(X^{o(1)}\) conductor choices. Consequently the full target would follow if this estimate held on a constant or subpower fraction of the hypothetical energy-bearing sextuples:
+since \(\prod_i d_i=d\). The total stock size \(\prod_i N_i\) divided by \(P\), summed over the banks, is also \(X^{8/7+o(1)}\). For a term with one bias lane the coefficient is at most \(q_i/P\), and its extra factor \(\sqrt{N_i}\) is more than paid. The grids count only \(X^{o(1)}\) conductor choices. Consequently the full target would follow if appropriate positively dominating stocks or a paid joint exception gave this budget on a constant or subpower fraction of the hypothetical energy-bearing sextuples:
 \[
  I_4 \le I_2^{1/2}I_6^{1/2}\ll X^{31/42+o(1)}.
 \]
