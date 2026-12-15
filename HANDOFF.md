@@ -1,3 +1,9 @@
+# CURRENT HANDOFF — 2026-12-15 post-cubic reset
+
+The former cubic scalar parent is closed as a research dependency by prior accepted upstream work and has been rebuilt locally. **Read `CURRENT_FRONTIER.md` first.** The historical handoffs below remain a reusable research ledger; they do not define the live bottleneck. Immediate strike: `L-goldbach-character-orthogonal`; substantive successor: `L-goldbach-frontier-type2-b1-b1`.
+
+---
+
 ## Start here: unrestricted moment and public cut (2026-12-14 UTC)
 
 **PROVED via earlier upstream results.** Read the [short proof](notes/original-cubic-upstream-exact.md),
