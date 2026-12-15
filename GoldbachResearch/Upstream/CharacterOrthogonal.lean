@@ -8,7 +8,6 @@ theorem Conjectures.Goldbach.CharacterOrthogonal :
         if M ∣ k then (M : ℂ) else 0 := by
   dsimp only
   intro M k hM
-  have hM_real : (M : ℝ) ≠ 0 := ne_of_gt (Nat.cast_pos.mpr hM)
   let z : ℂ := Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (k : ℂ) / (M : ℂ))
   have hterm : ∀ j : ℕ,
       Complex.exp (((2 * Real.pi * ((j : ℝ) * (k : ℝ) / (M : ℝ)) : ℝ) : ℂ) * Complex.I) =
@@ -19,7 +18,6 @@ theorem Conjectures.Goldbach.CharacterOrthogonal :
     congr 1
     push_cast
     field_simp
-    ring
   have hsum :
       Finset.sum (Finset.range M)
           (fun j =>
@@ -57,7 +55,6 @@ theorem Conjectures.Goldbach.CharacterOrthogonal :
         have hM_complex : (M : ℂ) ≠ 0 := by
           exact_mod_cast hM.ne'
         field_simp [hM_complex]
-        ring
       rw [hexp, Complex.exp_int_mul_two_pi_mul_I]
     have hgeom :
         (Finset.sum (Finset.range M) (fun j => z ^ j)) * (z - 1) = 0 := by
