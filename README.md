@@ -1,5 +1,9 @@
 # math
 
+## Current state
+
+**Read first:** [CURRENT.md](CURRENT.md). The former sparse cubic target is closed; the current board now tracks small upstream OPEN jumps separately.
+
 ## Sparse cubic eighth moment: proved by prior work, replayed here
 
 Target: `L-goldbach-cut-5b31165ddb202c44682a5942` and its full scalar estimate.
@@ -51,7 +55,8 @@ its auxiliary conjectures.
 
 ## Layout
 
-- `STATUS.md`: single source of truth for current progress.
+- `CURRENT.md`: single source of truth for the live frontier.
+- `STATUS.md`: historical research ledger; its older OPEN labels are not current task state.
 - `checkpoints/`: durable research checkpoints.
 - `notes/`: proof reductions and literature notes.
 - `experiments/`: reproducible computational probes.
