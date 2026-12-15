@@ -154,4 +154,43 @@ void crt(){
  assert(cells>0);
  std::cout<<"true smooth roots frozen-carry CRT cells: "<<cells<<"\n";
 }
-int main(){mixed();supplier();crt();}
+I mu(I n){
+ I a=1;
+ for(I p=2;p*p<=n;++p)if(n%p==0){
+  n/=p;a=-a;
+  if(n%p==0)return 0;
+ }
+ return n==1?a:-a;
+}
+I ram(I q,I h){
+ I out=0;
+ for(I d=1;d<=q;++d)if(q%d==0&&h%d==0)out+=d*mu(q/d);
+ return out;
+}
+void conductors(){
+ auto a=smooth(20,{2,3,5});
+ Counts W;
+ for(I x:a)for(I y:a)++W[x*y];
+ const std::array<I,8> marks{18,24,27,30,36,40,45,48};
+ constexpr I scale=2160;
+ I raw=0,grouped=0,d0=0;
+ Counts by_d;
+ for(auto [a,w]:W){(void)a;d0+=w*w;}
+ for(I q:marks)for(I d=1;d<=q;++d)if(q%d==0&&d>=3&&d<=16){
+  assert(scale%q==0);by_d[d]+=scale/q;
+  for(auto [x,u]:W)for(auto [y,v]:W)raw+=(scale/q)*u*v*ram(d,x-y);
+ }
+ for(auto [d,w]:by_d){
+  I cd=0,pairs=0,all=0;
+  for(auto [x,u]:W)for(auto [y,v]:W){
+   cd+=u*v*ram(d,x-y);
+   if((x-y)%d==0&&x!=y)pairs+=u*v;
+   for(I j=1;j<=d;++j)if(d%j==0)all+=u*v*ram(j,x-y);
+  }
+  assert(all==d*(d0+pairs));
+  grouped+=w*cd;
+ }
+ assert(raw==grouped&&by_d.size()>5);
+ std::cout<<"actual additive conductor bins with exact marked complete moments: "<<by_d.size()<<"\n";
+}
+int main(){mixed();supplier();crt();conductors();}
