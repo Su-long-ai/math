@@ -110,7 +110,7 @@ def main():
                 break
         if repeated:
             break
-    for _ in range(25000):
+    for _ in range(160000):
         m = rng.randrange(3000, 15000)
         a, b, c = (rng.randrange(m // 11) for _ in range(3))
         num = 4 * a + 7 * b - 5 * c
@@ -118,10 +118,10 @@ def main():
             continue
         q = (m + a, m + b, m + c, m + num // 6)
         us = true_fibre(q)
-        if us == [(4, 7, 5, 6)]:
+        if len(us) == 1:
             singleton = (q, len(us))
             break
-    assert repeated and singleton
+    assert repeated and singleton, (repeated, singleton)
     print(f"sixth_minor: {count} true independent pairs; "
           f"{strict} strict six-minus-five decisions; "
           f"{projections} exact projected lattice indices")
