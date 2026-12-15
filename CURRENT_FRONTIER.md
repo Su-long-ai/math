@@ -32,6 +32,8 @@ not an input that already implies it.
 
 [Current resume checkpoint](checkpoints/polylog-friable-energy-2026-12-15-native-moments.md) (22:34 UTC): verified code and source revisions, the strict fixed-order true ratio moments, and a precise signed native-gap continuation target.
 
+[True affine squareclasses](notes/polylog-friable-energy-affine-squareclasses.md) pay each fixed mixed class at the product-diagonal scale and exclude the obvious elliptic orbit as a new large genuine source. [Native dilation and two-high-mark receivers](notes/polylog-friable-energy-dilation-alias-receivers.md) pay exact physical dilation aliases, leave only signed nonzero aliases on the same high-conductor term, and derive a second near-unwrapped two-mark chart. Neither closes the original energy target.
+
 **Proved partial bound:** $E^+(\mathcal S(X;(\log X)^{3/2}))\ll X^{1-\eta}$ for one fixed $\eta>0$, using Bourgain's arbitrary-modulus product estimate and true fourth-root markers. The requested exponent $3/4-\delta$ is still open. See the [current checkpoint](checkpoints/polylog-friable-energy-bourgain-fixed-power.md) and the [primitive reduction](checkpoints/polylog-friable-energy-primitive-envelope.md).
 
 [Real arc reduction](notes/polylog-friable-energy-real-ramanujan-arcs.md): all ordinary \(q\le X^{5/12-\epsilon}\) at width \(X^{-1}\) are paid. A hyperbolic cutoff leaves \(q\asymp X^{7/12+\eta}\) with negligible real offsets, and can discard sufficiently small fixed-density sets of those moduli. A [positive covariance receiver](notes/polylog-friable-energy-positive-covariance.md) independently pays the large common-divisor and low-multiplicity parts of genuine filtered cofactor gaps. The remaining estimates are open.

@@ -758,6 +758,181 @@ def whole_word_and_native_character():
     return pairs,local,gauss,aliases
 
 
+def real_squareclass_and_native_aliases():
+    from collections import Counter
+    from fractions import Fraction as F
+    from math import gcd,isqrt
+
+    def sf(x):
+        x=abs(x); assert x
+        out=1; p=2
+        while p*p<=x:
+            v=0
+            while x%p==0:
+                x//=p; v^=1
+            if v: out*=p
+            p+=1
+        return out*x
+
+    def sq_rat(x):
+        return x>=0 and isqrt(x.numerator)**2==x.numerator and isqrt(x.denominator)**2==x.denominator
+
+    ell=norms=det=0
+    for a,b,c,d in ((9,8,10,7),(13,17,11,19),(10,6,9,7),(6076,3645,6400,3321)):
+        assert a+b==c+d
+        S,h,k=a+b,a-c,a-d
+        aa,bb=a*d,b*c
+        P=aa*bb
+        assert aa-bb==S*h
+        qstar=aa*F(b+c,a+d)**2
+        assert aa+bb-qstar-P/qstar==F(2*k*h*S,(a+d)*(b+c))**2
+        G=gcd(a+d,b+c)
+        uu,vv=(a+d)//G,(b+c)//G
+        true_divisor=qstar.denominator==1 and P%qstar.numerator==0
+        assert true_divisor==(gcd(a,d)%uu==0 and gcd(b,c)%vv==0)
+        forms=(((1,1,0,0),(1,0,-1,0)),
+               ((1,0,-1,0),(1,0,0,-1)),
+               ((1,0,0,1),(0,1,1,0)),
+               ((3,-2,4,1),(-5,2,1,2)))
+        for L,M in forms:
+            eps=(1,1,-1,-1)
+            m,n=next((L[i]*eps[i]-L[j]*eps[j],M[i]*eps[i]-M[j]*eps[j])
+                     for i,j in combinations(range(4),2)
+                     if L[i]*eps[i]!=L[j]*eps[j] and M[i]*eps[i]!=M[j]*eps[j])
+            U,V=dot(L,(a,b,c,d)),dot(M,(a,b,c,d))
+            if not U*V: continue
+            j=sf(U*V); z=isqrt(abs(U*V)//j)
+            assert abs(U*V)==j*z*z
+            assert (n*U+m*V)**2-4*m*n*(j if U*V>0 else -j)*z*z==(n*U-m*V)**2
+            norms+=1
+
+        def add(P1,P2):
+            if P1 is None: return P2
+            if P2 is None: return P1
+            x,y=P1; z,t=P2
+            if x==z and y==-t: return None
+            m=(3*x*x+2*(aa+bb)*x+P)/(2*y) if x==z else (t-y)/(z-x)
+            X=m*m-aa-bb-x-z
+            return X,m*(x-X)-y
+
+        point=(F(-a*b),F(a*b*h))
+        assert point[1]**2==point[0]*(point[0]+aa)*(point[0]+bb)
+        tor=[None,(F(0),F(0)),(F(-aa),F(0)),(F(-bb),F(0))]
+        pos=None
+        for n in range(7):
+            for j,V in enumerate(tor):
+                W=add(pos,V)
+                if W is None or W[0]>=0: continue
+                X,Y=W; Q=-X
+                assert Y*Y==X*(X+aa)*(X+bb)
+                key=(aa if j==2 else bb) if n%2==0 else (a*b if j==0 else c*d)
+                assert j in ((2,3) if n%2==0 else (0,1))
+                rr=Q/key
+                assert sq_rat(rr)
+                if rr!=1 and X not in (-aa,-bb):
+                    if n%2==0:
+                        assert sq_rat((1-rr)/(S*h if j==2 else -S*h))
+                    elif j==0:
+                        assert sq_rat(h*(h+b*(1-rr)))
+                    else:
+                        assert sq_rat(h*(h+c*(1-rr)))
+                if a==13 and Q.denominator==1 and P%Q.numerator==0:
+                    assert Q in (aa,bb,a*b,c*d)
+                ell+=1
+            pos=add(pos,point)
+
+    for u in product(range(1,5),repeat=4):
+        a,b,c,d=u
+        D=a*d-b*c
+        if not D: continue
+        d0=sf(D); d1=isqrt(abs(D)//d0)
+        for v1,v2,v3 in product(range(1,6),repeat=3):
+            v4,rem=divmod(a*v1+b*v2-c*v3,d)
+            if rem or not 1<=v4<=12: continue
+            K=c*v1+d*v2
+            w=v1*v4-v2*v3
+            if not w: continue
+            J=sf(D*w)
+            g=gcd(d0,J); r=d0//g; s=J//g
+            zz=isqrt(abs(w)//(r*s))
+            assert abs(w)==r*s*zz*zz
+            m=K//gcd(K,r)
+            sign=1 if D*w>0 else -1
+            assert (s*(d*zz)**2-sign*g*(d1*v1)**2)%m==0
+            assert d*d*w%K==D*v1*v1%K
+            det+=1
+
+    # Exact character arithmetic in F_2521; 35,4,6 divide 2520.
+    p=2521; q=35
+    assert all(p%d for d in range(2,isqrt(p)+1))
+    eta=next(x for x in range(2,p) if pow(x,12,p)==1 and
+             pow(x,6,p)!=1 and pow(x,4,p)!=1)
+    zeta=next(x for x in range(2,p) if pow(x,q,p)==1 and
+              pow(x,5,p)!=1 and pow(x,7,p)!=1)
+    log5={pow(2,i,5):i for i in range(4)}
+    log7={pow(3,i,7):i for i in range(6)}
+    def ch(i,j,x):
+        if gcd(x,q)>1: return 0
+        return pow(eta,(3*i*log5[x%5]+2*j*log7[x%7])%12,p)
+
+    U=(1,2,3,4,6,8,9,12,16,18,24,27,32,36,48)
+    Z=(1,2,3,4,6,8,9)
+    W=(1,2,3,4,6,9)
+    summ=Counter(a+b for a,b in product(U,repeat=2))
+    gap=Counter(a-b for a,b in product(U,repeat=2) if gcd(a-b,q)==1)
+    ref=sum(v for h,v in summ.items() for z,w in product(Z,W) if (h-5*z-7*w)%q==0)
+    assert ref>=sum(summ[5*z+7*w] for z,w in product(Z,W))
+    msum=0
+    for i,j in product(range(4),range(6)):
+        Cz=sum(ch(0,-j,5*z) for z in Z)
+        Cw=sum(ch(-i,0,7*w) for w in W)
+        R=sum(v*ch(i,j,h) for h,v in summ.items())
+        msum+=Cz*Cw*R
+    assert msum%p==24*ref%p
+
+    coeff={1:1,2:3,3:2,4:2,6:1,9:1,12:2}
+    D=Counter()
+    for u,w in coeff.items():
+        for h,v in gap.items(): D[u*h]+=w*v
+    diagonal=sum(v*v for v in D.values())
+    assert diagonal==sum(w*w2*r*r2 for (u,w),(u2,w2) in product(coeff.items(),repeat=2)
+                         for (h,r),(h2,r2) in product(gap.items(),repeat=2) if u*h==u2*h2)
+    primitive=0
+    for i,j in product(range(1,4),range(1,6)):
+        A=sum(w*ch(i,j,n) for n,w in D.items())
+        Abar=sum(w*ch(-i,-j,n) for n,w in D.items())
+        primitive+=A*Abar
+    signed=sum(v*w*(4*((x-y)%5==0)-1)*(6*((x-y)%7==0)-1)
+               for (x,v),(y,w) in product(D.items(),repeat=2))
+    assert signed%p==primitive%p
+    zero=15*diagonal
+    assert signed-zero==sum(v*w*(4*((x-y)%5==0)-1)*(6*((x-y)%7==0)-1)
+                            for (x,v),(y,w) in product(D.items(),repeat=2) if x!=y)
+
+    def gauss(i,j):
+        return sum(ch(i,j,x)*pow(zeta,x,p) for x in range(q))%p
+    jac=modulation=0
+    for i,j in product(range(1,4),range(1,6)):
+        if ch(i,j,-1)==1:
+            for a in (0,1,2,9,17):
+                def cos(t):
+                    return (pow(zeta,t%q,p)+pow(zeta,-t%q,p))*pow(2,-1,p)%p
+                read=0
+                for t in range(q):
+                    read+=sum((1+cos(a*x+t))*(1+cos(a*y+t))*ch(-i,-j,x-y)
+                              for x,y in product(U,repeat=2))
+                R=sum(w*ch(-i,-j,h) for h,w in gap.items())
+                A=sum(w*ch(-i,-j,h)*pow(zeta,(a*h)%q,p) for h,w in gap.items())
+                assert read*pow(q,-1,p)%p==(R+A*pow(2,-1,p))%p
+                modulation+=1
+        for e,f in product(range(4),range(6)):
+            J=sum(ch(-e,-f,x)*ch(-i,-j,1-x) for x in range(q))
+            candidate=gauss(-e,-f)*gauss(-i,-j)*gauss(e+i,f+j)*ch(-e-i,-f-j,-1)
+            assert q*J%p==candidate%p
+            jac+=1
+    return norms,ell,det,ref,diagonal,len(D),jac,modulation
+
+
 if __name__=="__main__":
     m,N=source()
     n,h=hetero()
@@ -786,3 +961,6 @@ if __name__=="__main__":
 
     a,b,c,d=whole_word_and_native_character()
     print(f"whole-word and native characters: {a} literal two-row completions, {b} exact Mellin projections, {c} exact signed gap reads, {d} genuine wrapped products")
+
+    a,b,c,d,e,f,g,h=real_squareclass_and_native_aliases()
+    print(f"true squareclasses and signed aliases: {a} Pell norms, {b} elliptic points, {c} exact determinant congruences, {d} two-mark hits, {e} literal scaled-gap collisions on {f} addresses, {g} Jacobi identities, {h} positive modulation identities")
