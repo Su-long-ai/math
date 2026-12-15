@@ -1,0 +1,24 @@
+name: Smooth energy exact ledgers
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/polylog-friable-energy
+      - main
+    paths:
+      - 'experiments/polylog_friable_energy.cpp'
+      - '.github/workflows/polylog-friable-energy.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile without removing exact assertions
+        run: g++ -std=c++17 -O3 -Wall -Wextra experiments/polylog_friable_energy.cpp -o /tmp/friable_energy
+      - name: Compare exact convolution with direct pair counts and check primitive invariants
+        run: /tmp/friable_energy
