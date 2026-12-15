@@ -134,3 +134,24 @@ This does **not** control the modular compatible tangencies, other
 source sectors, or the original signed weak fourth moment.
 
 [Inverse-square branch replay](https://github.com/Su-long-ai/math/actions/runs/49544881856/job/152543405688) checked 31,590 exact local phase histograms, 136 repeated but good shift choices, 143 bad shifts, and 780 CRT rows across 195 genuine source tables. In the stated source sector the optimized pair bound is \(X^{3/2-1/180+o(1)}\); the finite checks do not replace the Weil and lattice arguments.
+
+The [literal prime-swap and phase ledger](../notes/polylog-friable-energy-prime-swap-phase.md)
+now separates genuine extremal full profiles, fixed positive powers
+and random signed labels (with original real-arc transfer) from a
+false angular surrogate using the **same** prime product stock.
+Reciprocal and forward chart sampling and a Fourier submatrix
+test use actual real/Gauss phase and exclude narrow literal angular
+models; no actual weak-spectrum chart inverse is proved.
+
+A [separate higher-level signed receiver](../notes/polylog-friable-energy-deep-signed-retention.md)
+retains the weak fourth and the mixed weak/full fourth by a
+strong **second** moment, removes the entire induced ratio sector
+in the mixed test, and finds the exact odd-level sign
+\(Z_j-Z_{j-1}\) on legitimate modular tangent cells.
+Top-digit translations cancel the genuine signed nonzero-shift
+receiver with suitably digit-independent tests, and a common
+short-orbit cutoff can be used with a precise cost. The true
+zero-shift rank-one reference and the actual signed weights are
+not yet controlled.
+
+[Combined branch replay](https://github.com/Su-long-ai/math/actions/runs/49549100017/job/152558172378) checked 232,960 literal prime-swap paths (7,560 clean), 470 modular rows, and 781 inverse chart addresses. The deeper Gram fixture has positive, negative, and zero odd cases, six even cases, and seven genuine nonzero-shift signed translation orbits. These checks leave the original weak/reference moment unresolved.

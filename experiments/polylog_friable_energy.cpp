@@ -1907,6 +1907,167 @@ static void inverse_square_correlation_fixture(const std::vector<int>& lp) {
              <<" genuine source tables="<<source_tables<<'\n';
 }
 
+static void palette_swap_and_chart_fixture(const std::vector<int>& lp) {
+    using ll=long long;
+    const std::vector<int> P{5,7,11,13,17,19,23,29};
+    std::vector<int> A;
+    for(int i=0;i<int(P.size());++i) for(int j=i+1;j<int(P.size());++j)
+        for(int k=j+1;k<int(P.size());++k) A.push_back(P[i]*P[j]*P[k]);
+    std::sort(A.begin(),A.end());
+    const int B=P.size(), k=3;
+    Num all=0,clean_count=0,mod_rows=0,chart=0,chart_gaps=0;
+    auto inv=[](ll a,ll m) {
+        ll r=m,s=a,u=0,v=1;
+        while(s){ll t=r/s; r-=t*s;std::swap(r,s);u-=t*v;std::swap(u,v);}
+        assert(r==1);return (u%m+m)%m;
+    };
+    for(int r:{1,2}) {
+        std::map<std::pair<ll,ll>,Num> literal;
+        std::map<int,Num> clean_frequency;
+        std::array<int,4> marks{};
+        std::array<std::vector<Num>,3> addressed{};
+        const std::array<int,3> moduli{73,79,83};
+        for(int m=0;m<3;++m) addressed[m].resize(moduli[m]);
+        auto walk=[&](auto&& self,int at)->void {
+            if(at<2*r){for(int p:P){marks[at]=p;self(self,at+1);}return;}
+            ll pn=1,pd=1;bool disjoint=true;
+            for(int i=0;i<2*r;++i) {
+                for(int j=0;j<i;++j) if(marks[i]==marks[j]) disjoint=false;
+                if(i<r)pn*=marks[i];else pd*=marks[i];
+            }
+            for(int n:A) {
+                ll num=pn*n,den=pd,g=std::gcd(num,den);num/=g;den/=g;
+                ++literal[{num,den}];++all;
+                for(int m=0;m<3;++m)++addressed[m][(num%moduli[m])*inv(den%moduli[m],moduli[m])%moduli[m]];
+                if(disjoint&&n%pd==0&&std::gcd(n,pn)==1) {
+                    assert(den==1&&std::binary_search(A.begin(),A.end(),num));
+                    ++clean_frequency[num];++clean_count;
+                }
+            }
+        };
+        walk(walk,0);
+        Num expected=1;
+        for(int i=0;i<r;++i) expected*=Num(k-i)*(B-k-i);
+        assert(clean_frequency.size()==A.size());
+        for(auto [n,v]:clean_frequency) assert(v==expected);
+        for(int m=0;m<3;++m) {
+            std::vector<Num> check(moduli[m]);
+            for(auto [z,v]:literal) {
+                auto [num,den]=z;
+                check[(num%moduli[m])*inv(den%moduli[m],moduli[m])%moduli[m]]+=v;
+            }
+            assert(check==addressed[m]);
+            mod_rows+=moduli[m];
+        }
+    }
+    for(int X:{128,256,512}) {
+        const int y=floorl(powl(logl((long double)X),1.5L));
+        const auto S=support(lp,X,y,true);
+        const int qlo=X/8,qhi=X/4;
+        std::vector<Num> direct(X),by_lift(X);
+        for(int n:S) for(int q=qlo;q<qhi;++q) if(q>y&&lp[q]==q) {
+            const int a=inv(n%q,q);
+            assert(a>0 && (ll)n*a%q==1);
+            ++direct[(ll)X*a/q];++chart;
+        }
+        for(int n:S)for(int j=0;j<X;++j) {
+            Num local=0;
+            for(int l=std::max(1,j*n/X-1);l<=std::min(n-1,(j+1)*n/X+1);++l) {
+                if(std::gcd(l,n)!=1)continue;
+                const int q=n-inv(l,n);
+                if(q<qlo||q>=qhi||q<=y||lp[q]!=q) continue;
+                const ll a=((ll)l*q+1)/n;
+                assert((ll)n*a==(ll)l*q+1);
+                if((ll)X*a/q!=j) continue;
+                ++local;
+            }
+            assert(local<=3);by_lift[j]+=local;
+        }
+        assert(direct==by_lift);
+        chart_gaps+=std::count_if(direct.begin(),direct.end(),[](Num n){return n>0;});
+    }
+    assert(all&&clean_count&&mod_rows&&chart&&chart_gaps);
+    std::cout<<"fixed-order palette paths="<<all<<" clean="<<clean_count<<" modular rows="<<mod_rows
+             <<" inverse chart addresses="<<chart<<" occupied real bins="<<chart_gaps<<'\n';
+}
+
+static void deeper_signed_tangent_fixture(const std::vector<int>& lp) {
+    using ll=long long;
+    using W=std::array<ll,4>;
+    auto md=[](ll x,int p){int u=int(x%p);return u<0?u+p:u;};
+    auto lambda=[](W x){return x[0]+x[1]-x[2]-x[3];};
+    auto det=[](W x){return x[1]*x[2]-x[0]*x[3];};
+    auto disc=[&](W x,W y) {
+        const ll h=lambda(x),s=x[0]+x[1],t=x[0]-x[2],A=y[0]-x[0],
+                 S=y[0]+y[1]-s,T=y[0]-y[2]-t;
+        assert(lambda(y)==h);
+        const ll L=h*A-s*T-t*S;
+        return L*L+4*det(x)*S*T;
+    };
+    auto gram=[&](W x,W y,int p,int q) {
+        ll sum=0;
+        for(int v=1;v<q;++v)if(v%p) for(int w=1;w<q;++w) if(w%p) {
+            const ll a=x[0]*v*w+x[1]*v-x[2]*w-x[3],
+                     b=y[0]*v*w+y[1]*v-y[2]*w-y[3];
+            if(a%p||b%p)continue;
+            sum+=(ll)prime_power_ramanujan(q,a)*prime_power_ramanujan(q,b);
+        }
+        assert(sum%((ll)q*q)==0);
+        return sum/((ll)q*q);
+    };
+    Num oddpos=0,oddneg=0,oddzero=0,even=0,translated=0;
+    const ll L=101;
+    const W x{11*L,17*L,13*L,13*L};
+    for(int j:{2,3,4}) {
+        int p=5,q=1;for(int i=0;i<j;++i) q*=p;
+        for(int k=0;k<3;++k) {
+            const ll jump=(ll)k*q/p;
+            const W y{11*L+58+jump,17*L+92,13*L+71,13*L+79+jump};
+            assert(lambda(y)==lambda(x));
+            assert(disc(x,y)==L*L*(5304*jump+888*jump*jump));
+            const ll got=gram(x,y,p,q);
+            if(j%2) {
+                const ll v=k==0?0:(k==1?5:-5);
+                assert(got==v);
+                if(v>0)++oddpos;else if(v<0)++oddneg;else ++oddzero;
+            } else {
+                const ll p0=j==2?1:5;
+                assert(got==(k==0?p0*(p-1):-p0));++even;
+            }
+        }
+    }
+    const int p=5,q=125,X=256;
+    auto S=support(lp,X,floorl(powl(logl((long double)X),1.5L)),true);
+    S.erase(std::remove_if(S.begin(),S.end(),[&](int z){return z%p==0;}),S.end());
+    std::uint32_t seed=0x312dabcdu;
+    auto pick=[&](){seed=1664525u*seed+1013904223u;return S[(seed>>8)%S.size()];};
+    for(int it=0;it<40000&&translated<12;++it) {
+        const W u{pick(),pick(),pick(),pick()};
+        const ll h=lambda(u),s=u[0]+u[1],t=u[0]-u[2];
+        if(!md(h,p)||!md(det(u),p))continue;
+        W v{pick(),pick(),pick(),0};v[3]=v[0]+v[1]-v[2]-h;
+        if(!std::binary_search(S.begin(),S.end(),v[3])||!md(det(v),p)) continue;
+        const ll dS=v[0]+v[1]-s,dT=v[0]-v[2]-t;
+        if(!md(dS*dT,p)||!md(u[0]*v[1]-u[1]*v[0],p)||md(disc(u,v),q/p)) continue;
+        ll total=0;bool got_nonzero=false;
+        for(int z=0;z<p;++z) {
+            const ll d=(q/p)*z;
+            auto u1=u,v1=v;
+            for(int i=0;i<4;++i){u1[i]+=(i%2?-d:d);v1[i]+=(i%2?-d:d);}
+            assert(lambda(u1)==h&&lambda(v1)==h);
+            assert(disc(u1,v1)==disc(u,v)+4*h*dS*dT*d);
+            const ll c=gram(u1,v1,p,q);
+            assert(c==0||std::abs(c)==p);
+            total+=c;got_nonzero|=(c!=0);
+        }
+        assert(total==0);
+        if(got_nonzero)++translated;
+    }
+    assert(oddpos&&oddneg&&oddzero&&even&&translated);
+    std::cout<<"deep signed Gram positive="<<oddpos<<" negative="<<oddneg<<" zero="<<oddzero
+             <<" even="<<even<<" genuine nonzero translation orbits="<<translated<<'\n';
+}
+
 int main() {
     const int cap=1<<21;
     auto p=largest_factors(2*cap);
@@ -1919,6 +2080,8 @@ int main() {
     three_orientation_triangle_fixture(p);
     rational_same_shift_tangent_fixture(p);
     inverse_square_correlation_fixture(p);
+    palette_swap_and_chart_fixture(p);
+    deeper_signed_tangent_fixture(p);
     crossed_jacobi_fixture(p);
     for(int k:{8,10,12,14,16,18,20,21}) {
         const int x=1<<k;
