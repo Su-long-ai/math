@@ -7,6 +7,7 @@ on:
       - main
     paths:
       - 'experiments/polylog_friable_energy.cpp'
+      - 'experiments/polylog_friable_macro_phase.cpp'
       - '.github/workflows/polylog-friable-energy.yml'
 permissions:
   contents: read
@@ -22,3 +23,7 @@ jobs:
         run: g++ -std=c++17 -O3 -Wall -Wextra experiments/polylog_friable_energy.cpp -o /tmp/friable_energy
       - name: Compare exact convolution with direct pair counts and check primitive invariants
         run: /tmp/friable_energy
+      - name: Test macroscopic swaps, dummy Gram and exact phase projection
+        run: |
+          g++ -std=c++17 -O3 -Wall -Wextra experiments/polylog_friable_macro_phase.cpp -o /tmp/friable_macro
+          /tmp/friable_macro

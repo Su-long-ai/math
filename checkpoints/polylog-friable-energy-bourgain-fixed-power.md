@@ -163,3 +163,19 @@ gcd is not removed by this estimate; exact Mellin integration recovers
 its Euler factor. A high-power primitive chirp removes all distinct
 unit pairs algebraically, leaving the actual shared-prime pair
 inventory, not a decisive signed cancellation of it.
+
+
+## Macroscopic swaps and same-real synchronized phases (14:25 UTC)
+
+[Macroscopic and phase ledger](../notes/polylog-friable-energy-macro-swap-phase.md).
+A true reduced denominator prime must occur in at least two slots;
+an opposite-edge matching gives a macroscopic \(M^{5/3}\) denominator
+budget and handles mixed already-present/absent labels. The
+forward-height and bin-entropy hypotheses are explicit. A distinct
+exact phase mark preserves the original real \(u\)-sum and pays
+modular aliases at \(E/P\), not \(N^4/P\). The simultaneous original
+and retuned real-zero equations have rank two away from a paid
+single-ratio stock. Their corresponding near-identity and adjoint
+variance do not give a bounded inverse for the weak energy; a
+generic independent-mark recursion and spectral union do not have
+the required slack. No new overall energy exponent is asserted.
