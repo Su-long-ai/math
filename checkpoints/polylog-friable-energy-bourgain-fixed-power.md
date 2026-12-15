@@ -118,3 +118,17 @@ the subpower shift-generator sector and extends to shift generator
 rank-one boundary, modular-only tangent pairs, and weak signed receiver
 remain open. The exact proof and assumptions are in
 [section 8 of the signed ledger](../notes/polylog-friable-energy-signed-cross-moduli.md#8-a-fixed-power-bound-for-the-clean-exact-tangent-component).
+
+[Exact tangent branch replay](https://github.com/Su-long-ai/math/actions/runs/49542948348/job/152536673996) checked 111 actual dyadic tangent pairs, all with the primitive lattice, saturated wedge, and a nontrivial rootup divisor. Tests are integer exact; this does not certify the asymptotic pair bound or its assumptions outside the stated sector.
+
+A genuinely smooth **source modulus** now removes the small
+shift-generator gate in the clean large real-shift exact-tangent sector.
+Two residue-class van der Corput steps and a checked square-root
+correlation over multiquadratic curves give
+\(M^{5/16+o(1)}\) solutions in the inverse-square corner
+\(R=M^{1/3+o(1)},J_0=M^{5/6+o(1)}\). Combined with
+the actual rank-one row chart this saves a fixed power against
+\(X^{3/2}\), uniformly in that sector's shift generator.
+See the [full receiver and exact gates](../notes/polylog-friable-energy-tangent-inverse-square.md).
+This does **not** control the modular compatible tangencies, other
+source sectors, or the original signed weak fourth moment.

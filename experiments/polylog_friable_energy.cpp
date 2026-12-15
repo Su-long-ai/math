@@ -1829,6 +1829,84 @@ static void rational_same_shift_tangent_fixture(const std::vector<int>& lp) {
              <<" saturated wedge="<<wedge<<" nontrivial rootup="<<nontrivial<<'\n';
 }
 
+static void inverse_square_correlation_fixture(const std::vector<int>& lp) {
+    using ll=long long;
+    auto mod=[](ll x,int p){int r=int(x%p);return r<0?r+p:r;};
+    auto roots=[&](int r,int C,int p) {
+        std::vector<int> out;
+        for(int j=0;j<p;++j) if(mod((ll)r*j*j-C,p)==0)out.push_back(j);
+        return out;
+    };
+    Num charts=0,repeated=0,zero_shift=0,crt=0,source_tables=0;
+    for(int p:{3,5,7,11,13,17,19}) for(int a=0;a<p;++a) for(int b=0;b<p;++b) {
+        const std::array<int,4> shift{0,a,b,mod(a+b,p)};
+        const std::array<int,4> sign{1,-1,-1,1};
+        std::map<int,int> times;
+        for(int d:shift)++times[d];
+        const bool good=(a&&b);
+        if(good) {
+            assert(std::any_of(times.begin(),times.end(),[](const auto& x){return x.second==1;}));
+            if(times.size()<4)++repeated;
+        } else ++zero_shift;
+        for(int C:std::vector<int>{1, p-1}) for(int r=0;r<p;++r) {
+            std::array<std::vector<int>,4> stock{};
+            for(int i=0;i<4;++i) stock[i]=roots(mod(r+shift[i],p),C,p);
+            std::vector<int> literal(p),merged(p);
+            for(int x:stock[0]) for(int y:stock[1]) for(int z:stock[2]) for(int w:stock[3])
+                ++literal[mod(x-y-z+w,p)];
+            std::map<int,int> fixed;
+            auto visit=[&](auto&& self,int i,int exponent)->void {
+                if(i==4){++merged[mod(exponent,p)];return;}
+                auto it=fixed.find(shift[i]);
+                if(it!=fixed.end()) {
+                    self(self,i+1,exponent+sign[i]*it->second);
+                    self(self,i+1,exponent-sign[i]*it->second);
+                } else {
+                    for(int x:stock[i]) {
+                        fixed[shift[i]]=x;self(self,i+1,exponent+sign[i]*x);
+                        fixed.erase(shift[i]);
+                    }
+                }
+            };
+            visit(visit,0,0);
+            assert(merged==literal);
+            ++charts;
+        }
+    }
+    for(int X:{256,512,1024}) {
+        const int y=floorl(powl(logl((long double)X),1.5L));
+        auto S=support(lp,X,y,true);
+        for(int n:S) {
+            int M=1;
+            for(int p=3;p<=y;p+=2) if(lp[p]==p&&n%p==0) M*=p;
+            if(M<15)continue;
+            for(int b:S) for(int c:S) {
+                const int C=mod((ll)b*c,M);
+                if(std::gcd(C,M)!=1) continue;
+                int recovered=0,direct=0;
+                for(int r=1;(ll)r*r*r<=M;++r) {
+                    auto R=roots(r,C,M);
+                    Num product=1;
+                    for(int p=3;p<=y;p+=2) if(lp[p]==p&&M%p==0)
+                        product*=roots(r%p,C%p,p).size();
+                    assert(product==R.size());
+                    recovered+=std::count_if(R.begin(),R.end(),[&](int j){return j>0&&j<=M/2;});
+                    for(int j=1;j<=M/2;++j)direct+=(mod((ll)r*j*j-C,M)==0);
+                    ++crt;
+                }
+                assert(direct==recovered);
+                ++source_tables;
+                if(source_tables>=144)break;
+            }
+            if(source_tables>=144)break;
+        }
+    }
+    assert(charts&&repeated&&zero_shift&&crt&&source_tables);
+    std::cout<<"inverse-square local histogram="<<charts<<" repeated good shift="<<repeated
+             <<" frozen bad shift="<<zero_shift<<" CRT rows="<<crt
+             <<" genuine source tables="<<source_tables<<'\n';
+}
+
 int main() {
     const int cap=1<<21;
     auto p=largest_factors(2*cap);
@@ -1840,6 +1918,7 @@ int main() {
     crossed_tangency_fixture(p);
     three_orientation_triangle_fixture(p);
     rational_same_shift_tangent_fixture(p);
+    inverse_square_correlation_fixture(p);
     crossed_jacobi_fixture(p);
     for(int k:{8,10,12,14,16,18,20,21}) {
         const int x=1<<k;
