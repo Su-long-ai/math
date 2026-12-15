@@ -317,3 +317,270 @@ Using the \(N X^{o(1)}\) neighbour bound pays
 square factors of \(J\) and ordinary nonzero modular
 tangencies, whose signed cancellation is not supplied by
 counting exact rational contacts.
+
+
+## 6. Three orientations force same-modulus projectivity
+
+Use the three genuine signed orientations
+\((a,b,c,d),(a,b,d,c),(a,-c,d,-b)\), keeping the same real
+\(h=H\). Write \(s_1=a+b,s_2=a-c,s_3=a-d\),
+\(x_i=s_i-h/2\), and \(D_i=s_i'-s_i\), with the other
+word having the same literal \(h\). The three eliminant
+discriminants in the shifted variables are
+\[
+ Q_{ij}=(hD_k/2-x_iD_j-x_jD_i)^2
+                +4(hx_k/2-x_i x_j)D_iD_j,\quad\{i,j,k\}=\{1,2,3\}.
+\]
+Indeed \(\Delta a=(D_1+D_2+D_3)/2\) and the bilinear
+determinant in the \(i,j\) orientation is \(h x_k/2-x_i x_j\).
+The polynomial identity
+\[
+   \sum_{i<j} Q_{ij}
+       =\sum_{i<j}(x_iD_j-x_jD_i)^2+
+                                   \frac{h^2}{4}\sum_i D_i^2
+\]
+rules out three exact rational tangencies between distinct
+same-\(h\) words when \(h\ne0\), including all zero-component
+axes. For \(h=0\) they instead force actual projectivity.
+
+There is a stronger arithmetic statement. Work over
+\(\mathbb F_p\) for \(p\equiv3\bmod4\), and suppose \(h\)
+is a unit. Put \(z=2(x\times D)/h\), so \(D\cdot z=0\).
+The three conditions are cyclically
+\[
+ z_1^2+D_1^2+2(D_3 z_3-D_2 z_2)=0.
+\]
+Let \(u=D+z\), \(v=D-z\). Summing the conditions and using
+\(D\cdot z=0\) gives \(\sum u_i^2=\sum v_i^2=0\).
+The individual conditions now give
+\(u_2^2+v_3^2=u_3^2+v_1^2=u_1^2+v_2^2=0\).
+Since \(-1\) is a nonsquare, \(u=v=0\) and hence \(D=0\).
+For \(h=0\bmod p\) the discriminants are the three squared
+projective minors instead. This acts on the very same
+raw physical words even for modular tangencies.
+
+Tensoring the three complete square-level Grams with
+independent character axes on a single \(p^2\) thus kills
+all nondegenerate \(h\)-unit pairs not congruent modulo \(p\);
+on actual \(h=0\) it imposes projectivity modulo \(p\).
+A conservative physical self-pair tax from this tensor
+is \(p^3 N^2\) after square rooting (or eliminate offzero
+\(h\) before Cauchy to replace \(N^4\) self pairs by \(E\)).
+Congruent last-layer pairs still survive. The leading sign
+of their product is not universally negative: for
+\(\mathbf x=(11,17,13,13)\), \(h=2\) and
+\(\mathbf e=(7,-5,3,-1)\), the three discriminants of
+the perturbation are \(11332,47428,3748\), positive
+integers. There are primes \(p\equiv3\bmod4\) splitting
+all three positive squareclasses (apply Dirichlet in an
+appropriate congruence class; their generated rational
+squareclasses do not include \(-1\)). This gives positive
+generic local contributions for the constructed
+\(\mathbf y=\mathbf x+p\mathbf e\), not a claim that
+those physical words are genuine smooth stocks.
+The surviving same-residue signed covariance still
+requires an arithmetic estimate.
+
+## 7. Linked triangle removes one power of the mean tax
+
+The three crossed kernels can share the same three
+character variables instead of using six independent
+ones. On \(q=p^2\) put
+\[
+ T_{\rho,\eta,\zeta}(\mathbf x)=
+ K^1_{\rho,\eta}(\mathbf x)
+ \overline{K^2_{\rho,\zeta}(\mathbf x)}
+ K^3_{\bar\eta,\bar\zeta}(\mathbf x).
+\]
+Opening their Gauss forms and completing the shared
+variables gives precisely
+\[
+ \mathbb E_{\rho,\eta,\zeta}T_{\rho,\eta,\zeta}(\mathbf x)
+  = \frac{\varphi(q)^6}{q^6}\,
+      \mathbb E_{v,w,z\in U_q}
+       \mathcal R_q(F_1(v,w))\mathcal R_q(F_2(v,z))
+       \mathcal R_q(F_3(w,z^{-1})).
+\]
+For a literal \(h=0\) word, assume
+\(s,t,u,J_1,J_2,J_3,ad+bc\) are units modulo \(p\)
+(with each \(J_i\) the corresponding bilinear determinant).
+The first two forms \(sV+(t+aV)W\),
+\(sV+(u+aV)Z\) in \(V=v-1,W=w-1,Z=z-1\)
+give \(W=-sV/(t+aV),\,Z=-sV/(u+aV)\).
+Multiplying the third form by the unit \(z\) gives
+\(tW-uZ-cWZ\); after substitution this is
+\[
+       -\frac{s(ad+bc)V^2}{(t+aV)(u+aV)} .
+\]
+Thus the only base common root is \((v,w,z)=(1,1,1)\).
+Its three lifts have rank two, with the third linear
+form equal to the first minus the second.
+The normalized lift average of their Ramanujan product is
+\(1/(p-1)^2\), by expansion in the one free unit frequency.
+Accounting for the \(1/(p-1)^3\) base probability gives
+the exact positive word mean
+\[
+                   \frac{p-1}{p^6}.
+\]
+Real integration against \(e(\theta h)\) first kills the
+nonzero actual \(h\), with no integer alias. On generic
+true words one can exclude all the listed finitely many
+bad integer prime factors by a literal divisor average
+over ordinary \(p>y\). The zero determinant *as an
+integer* is diagonal on \(h=0\).
+
+The same Fourier change of variables leaves a now
+coupon-free twist-space coefficient
+\[
+ B_{\mathbf x}(\alpha,\beta,\gamma)=
+   \mathbb E_{v,w,z\in U_q}
+      \mathcal R_q(F_1(v,w))
+      \mathcal R_q(F_2(v/\alpha,z))
+      \mathcal R_q(F_3(w/\beta,\gamma/z)).
+\]
+In this notation \(T_{\rho,\eta,\zeta}\) is the full
+unit Fourier transform of \(B_{\mathbf x}\), in Haar
+probability, with overall scale \(\varphi(q)^9/q^6\).
+In particular its Gram across two words is
+\(\varphi(q)^{15}/q^{12}\) times
+\(\mathbb E_{\alpha,\beta,\gamma}B_x\overline{B_y}\).
+
+For each base twist, eliminate \(w,z\) from the first
+two forms. The remaining base eliminant is
+\[
+ \begin{split}
+ P_x(v)={}&\gamma(av-\alpha d)
+                  [d(a+\beta c)-a(b+\beta d)v]\\
+          &+(\alpha c-bv)[b(\beta a+c)v-c(\beta b+d)].
+ \end{split}
+\]
+A simple common base root is transverse and contributes
+zero across lifts. At an isolated critical root with
+rank two, the single signed lift term is exactly
+\((p\mathbf1_{\delta=0}-1)/(p-1)^6\); \(\delta\) is
+affine in the actual three twist lift digits. When
+comparing two words, distinct linear parts of their
+offsets that are not proportional give zero covariance.
+Thus the outstanding algebra is common **tangencies of
+the two twist discriminant surfaces**, with one further
+signed affine compatibility condition, not merely a
+pairwise occurrence of double roots. At the identity
+twist on the true words the log-normal is
+\((-s,-t,u)\), so the true shared ray still yields a
+nonzero matched contribution. No norm bound for all
+the other twist tangencies is asserted here.
+
+
+One useful trace parametrization of this branch uses
+\[
+ M_1=\begin{pmatrix}-b&d\\a&-c\end{pmatrix},\quad
+ M_2=\begin{pmatrix}-b&c\\a&-d\end{pmatrix},\quad
+ M_3=\begin{pmatrix}c&-b\\a&-d\end{pmatrix},\quad
+ I_\gamma=\begin{pmatrix}0&\gamma\\1&0\end{pmatrix}.
+\]
+The eliminant is the fixed-point equation of the product
+\(\operatorname{diag}(\alpha,1)\operatorname{adj}(M_2)
+ I_\gamma M_3\operatorname{diag}(1,\beta)M_1\).
+Its scalar determinant is
+\(\alpha\beta\gamma(bc-ad)(bd-ac)(cd-ab)\).
+Use normalized coordinates
+\(U=\alpha c/d,\ V=\beta b/d,\ W=\gamma a^2/(bc)\) and
+\(R=ad/(bc),\ T=bd/(ac),\ L=cd/(ab)\). Dividing the
+trace by \(-bcd\) gives
+\[
+  A(V,W)-U A(RV,TW),\qquad
+  A(V,W)=1+V+W+LVW .
+\]
+The normalized determinant is
+\(UVW(1-R)(1-T)(1-L)\). On the real \(h=0\) words the
+factor \((1-R)(1-T)(1-L)=(stu/(abc))^2\) is already a
+rational square. In particular a branch point can only
+occur on the square-product subtorus. This trace formula
+describes the whole branch in three linked parameters;
+a common tangency bound across distinct true words does
+not follow from its square factor.
+
+
+### Generic branch tangencies and integral exceptional divisor
+
+For literal equality words the three orientation determinants
+multiply to \((s t u)^2\). On the square cover
+\(\alpha=A_0^2,\beta=B_0^2,\gamma=C_0^2\), each
+projective branch is a plane cubic in the original word
+coordinates:
+\[
+     C_\tau(a,b,c)=T_\tau(a,b,c,a+b-c)
+                    \mp 2s t u A_0 B_0 C_0 .
+\]
+The generic member is smooth. For example at \(A_0=0\)
+and \(\beta=1\) the trace pencil is
+\(-\gamma ad(a+c)-bc(d+b)\). The two three-line products
+have no common singular base point: their pairwise line
+intersections are checked directly with \(d=a+b-c\).
+Bertini away from the base points therefore gives a
+smooth generic pencil member, and openness gives
+generic smoothness in the original torus.
+
+The locus of repeated components has parameter
+dimension at most one. In fact the restrictions on two
+axes factor as
+\[
+ \begin{aligned}
+ s=0:\quad&(\alpha+1)ac[(\gamma-\beta)a+(\beta\gamma-1)c],\\
+ t=0:\quad&(\beta+1)ab[(\alpha-\gamma)a+(\alpha\gamma-1)b].
+ \end{aligned}
+\]
+A repeated component of a nonzero cubic must be a line,
+and makes each restriction either zero or have a
+multiple intersection; this forces one hypersurface
+from each of the two distinct lists displayed by the
+factorizations. The cubic can vanish identically only
+at the universal origin twist. Indeed on \(u=0\) the
+restriction is
+\([\,\gamma a^2+b^2\,][\,(\alpha\beta-1)a+(\alpha-\beta)b\,]\).
+Thus \(\alpha=\beta=\pm1\); the negative case has
+identically zero trace but nonzero \(s t u A_0 B_0 C_0\),
+and the positive case forces \(\gamma=1\) from \(s=0\).
+
+Away from the universal origin, the incidence
+\((\tau,y):C_\tau\text{ singular at }y\) has dimension
+at most two (singular reduced cubic has finitely many
+singular points; repeated locus dimension at most one).
+Intersecting with \(C_\tau(x)=0\), a nontrivial equation
+in the projective \(x\)-plane, therefore gives a locus of
+dimension at most three over the four-dimensional
+\((x,y)\) space. Away from that exceptional incidence,
+\(\partial_y C_\tau\ne0\). Over the smooth branch locus
+of a fixed generic \(x\), the total family
+\(C_\tau(y)=0\) is smooth by this derivative.
+Characteristic-zero generic smoothness of its projection
+to the \(y\)-plane shows that generic \(y\) has only
+transverse intersections with the smooth branch of \(x\).
+The relevant branch from a genuine critical point is
+indeed smooth: at a valid nonidentical double root,
+\(\partial_\gamma P_x\ne0\) by the unit Möbius derivative
+conditions, which also makes the corresponding branch
+discriminant gradient nonzero. At the universal origin
+the valid normal is the linear projective read \((-s,-t,u)\).
+
+Consequently smooth nonorigin branch tangencies have a
+fixed-degree proper algebraic exceptional locus in true
+\((x,y)\) over \(\mathbb Q\). One may take a polynomial
+integer eliminant that also detects **compatible lifts**:
+choose a regular nonorigin chart and include
+\(\Delta_x,\Delta_y\), the **squares** of the pairwise
+gradient minors, and \(z L-1\), where \(L\) is the
+product of the unit/open factors selected by the chart,
+including one of \(\alpha-1,\beta-1,\gamma-1\).
+The projection is nondense, so its elimination ideal
+itself contains a nonzero fixed polynomial in \((x,y)\).
+Clearing its fixed rational denominators is harmless
+away from finitely many primes. An actual compatible
+lift at \(p^2\) makes both discriminants zero mod \(p^2\)
+and the unsquared gradient minors zero mod \(p\);
+its existence therefore forces divisibility of this
+integer eliminant by \(p^2\).
+This is a finite-degree receiver rather than a
+quantitative bound for weighted modular tangencies.
+Plain divisor averaging on a nonzero eliminant
+cannot be called a gain beyond the Gram normalization.

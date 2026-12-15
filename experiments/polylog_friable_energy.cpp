@@ -1663,6 +1663,78 @@ static void crossed_tangency_fixture(const std::vector<int>& lp) {
              <<" compatible tangent="<<pos<<" negative tangent="<<neg<<" discriminant tests="<<disc<<'\n';
 }
 
+static void three_orientation_triangle_fixture(const std::vector<int>& lp) {
+    using ll=long long;
+    Num anisotropic=0,sos=0,triangle=0,twist_cases=0,transverse=0,linked=0;
+    auto md=[](ll x,int q){x%=q;return int(x<0?x+q:x);};
+    for(int p:{3,7,11}) { // derive h=1 by scaling x_i/h
+        const int half=(p+1)/2;
+        for(int x1=0;x1<p;++x1) for(int x2=0;x2<p;++x2) for(int x3=0;x3<p;++x3)
+            for(int d1=0;d1<p;++d1) for(int d2=0;d2<p;++d2) for(int d3=0;d3<p;++d3) {
+                std::array<int,3> x{x1,x2,x3}, d{d1,d2,d3};
+                int qsum=0,squares=0;bool all=true;
+                for(auto t:std::array<std::array<int,3>,3>{{{0,1,2},{0,2,1},{1,2,0}}}) {
+                    auto [i,j,k]=t;
+                    int A=md(half*d[k]-x[i]*d[j]-x[j]*d[i],p);
+                    int Q=md(A*A+4*(half*x[k]-x[i]*x[j])*d[i]*d[j],p);
+                    int Z=md(x[i]*d[j]-x[j]*d[i],p);
+                    qsum+=Q; squares+=Z*Z+half*half*d[k]*d[k];
+                    all&=(Q==0);
+                }
+                assert(md(qsum-squares,p)==0);
+                if(all) {assert(!d1&&!d2&&!d3);++anisotropic;}
+                ++sos;
+            }
+    }
+    for(int p:{3,5,7,11}) {
+        int q=p*p;
+        std::vector<int> S;
+        for(int n=11;n<=160;++n) if(n%p&&lp[n]<=13) S.push_back(n);
+        auto el=[&](int k){return S[md(k,S.size())];};
+        auto nd=[&](std::array<int,4> x) {
+            auto [a,b,c,d]=x;
+            return md(b*c-a*d,p)&&md(b*d-a*c,p)&&md(a*b-c*d,p);
+        };
+        for(int m=0;m<18;++m) {
+            int a=el(7*m+4),b=el(11*m+6),c=el(3*m+2),d=a+b-c;
+            if(d<=0||d>160||d%p==0||lp[d]>13||!nd({a,b,c,d})) continue;
+            const bool generic=md(a+b,p)&&md(a-c,p)&&md(a-d,p)&&md(a*d+b*c,p);
+            if(!generic) continue;
+            for(auto twists:std::vector<std::array<int,3>>{{1,1,1},
+                      {1,1+p,1},{el(m+2)%q,el(m+5)%q,el(m+9)%q}}) {
+                auto [al,be,ga]=twists;
+                auto F1=[&](int v,int w){return (ll)a*v*w+b*v-c*w-d;};
+                auto F2=[&](int v,int z){return (ll)a*v*z+b*v-al*(d*z+c);};
+                auto F3=[&](int w,int z){return (ll)a*ga*w-c*w*z-(ll)d*be*ga+(ll)b*be*z;};
+                ll direct=0;
+                for(int v=1;v<q;++v) if(v%p) for(int w=1;w<q;++w) if(w%p&&md(F1(v,w),p)==0)
+                    for(int z=1;z<q;++z) if(z%p) direct+=(ll)prime_power_ramanujan(q,F1(v,w))*
+                          prime_power_ramanujan(q,F2(v,z))*prime_power_ramanujan(q,F3(w,z));
+                ll expected=0;
+                for(int v=1;v<p;++v) for(int w=1;w<p;++w) for(int z=1;z<p;++z) {
+                    ll X=F1(v,w),Y=F2(v,z),Z=F3(w,z);
+                    if(md(X,p)||md(Y,p)||md(Z,p)) continue;
+                    int Av=md(a*w+b,p),Aw=md(a*v-c,p),Bv=md(a*z+b,p),Bz=md(a*v-al*d,p),
+                         Cw=md(a*ga-c*z,p),Cz=md(b*be-c*w,p);
+                    assert(Av&&Aw&&Bv&&Bz&&Cw&&Cz);
+                    int R=1,S=1;while(md(R*Aw-Cw,p))++R;while(md(S*Bz-Cz,p))++S;
+                    if(md(R*Av+S*Bv,p)) {++transverse;continue;}
+                    const int del=md((Z-R*X-S*Y)/p,p);
+                    expected+=p*(del==0)-1;
+                    ++linked;
+                }
+                ll scale=(ll)q*q*q;
+                assert(direct==expected*scale);
+                if(al==1&&be==1&&ga==1) {assert(direct==(p-1)*scale);++triangle;}
+                ++twist_cases;
+            }
+        }
+    }
+    assert(anisotropic==3*3*3+7*7*7+11*11*11&&sos&&triangle&&twist_cases&&linked&&transverse);
+    std::cout<<"three-orientation anisotropy="<<sos<<" triangle-generic="<<triangle
+             <<" twist cases="<<twist_cases<<" transverse="<<transverse<<" linked="<<linked<<'\n';
+}
+
 int main() {
     const int cap=1<<21;
     auto p=largest_factors(2*cap);
@@ -1672,6 +1744,7 @@ int main() {
     crossed_deep_coset_fixture(p);
     reciprocal_moment_fixture(p);
     crossed_tangency_fixture(p);
+    three_orientation_triangle_fixture(p);
     crossed_jacobi_fixture(p);
     for(int k:{8,10,12,14,16,18,20,21}) {
         const int x=1<<k;
