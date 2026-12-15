@@ -192,3 +192,38 @@ separate small/large primitive normals. A box inverse
 theorem at the target energy remains missing; this excludes
 one concrete class of concentration but is not a proof of
 the global energy inequality.
+
+## Linked signed supplier and genuine native inverse (18:02 UTC)
+
+Still **OPEN** at the requested exponent. The
+[linked square-witness sideband](../notes/polylog-friable-energy-linked-squared-sideband.md)
+proves true signed mass after removing the moving self-line,
+and after true diagonal subtraction permits \(o(\sqrt p)\)
+arbitrary adaptive affine deletions. A simple two-pair probe
+vanishes exactly when both primitive coordinates are completed
+at ordinary prime-power depth; incomplete native response
+requires the real Hensel lift. Rational-slope words are paid
+at the product-diagonal scale, so multi-prime collision of
+the remaining genuine stationary addresses is near-diagonal
+when their scale product exceeds the stock weight.
+
+Independently, at a real private mark \(u\mid a\), completing
+only one chirp coordinate at \(Q=u^2\) keeps the old second
+endpoint and leaves the literal uncompensated phase
+\(e_u(-\beta hD/k)\) for an actual replacement \(uD\).
+One common subpower numerator handles two separate true
+replacements without moving their old endpoints. A useful
+shared arithmetic receiver or a second actual integer relation
+is still missing. In particular the short reciprocal band
+does not force a no-wrap relation.
+
+[Exact Actions run 49609499563](https://github.com/Su-long-ai/math/actions/runs/49609499563/job/152774589904)
+checked 428 rational witnesses, 360 squared coefficients,
+1,344 slope ledgers, 72 moving-line exclusions, four simple
+and tangent primitive lift comparisons, and 2,134 primitive
+single-coordinate completions with 14,322 live upper lifts.
+Actual finite counts are not a verification of an asymptotic
+energy exponent. Continue by testing a common preselected
+live frequency or genuine off-coarse digit excess without a
+mask-induced principal contribution.
+

@@ -58,6 +58,11 @@ The [quadratic transport receiver](notes/polylog-friable-energy-same-gap-quadrat
 
 The affine-pair upper now saves below the **actual progression occupancy** for small fixed steps, and in aggregate for longer genuine smooth step banks. This also sharpens smooth kernel-plane counts at small projected index; it does not supply the missing long-gap correlation.
 
+A [same-word Kloosterman chirp](notes/polylog-friable-energy-unmasked-kloosterman-sideband.md) supplies positive genuine nonzero shifted mass **without adaptive parity slicing**. The exact cubic Gram and a simpler shared-owner signed Gram expose the missing all-owner covariance rather than pricing it.
+
+The [linked two-orientation square](notes/polylog-friable-energy-linked-squared-sideband.md) supplies a signed coefficient on the same true words after removing both fixed axes and its moving annihilator. Subtracting the actual frequency diagonal permits removal of \(o(\sqrt p)\) arbitrary adaptive affine lines; the whole centered norm remains at its usual scale. At even ordinary prime-power depth the complete primitive simple-lag coefficient cancels exactly, while incomplete shells require genuine Hensel-lift discrepancy and their slopes provably cannot all fit a short menu. Removing a paid set of rational-slope words strengthens the crossed slope ledger to near-injectivity across independent ordinary primes. On genuine private squarefree marks a separate single-frequency primitive completion now leaves the literal uncompensated replacement phase; a common short numerator handles two separate true replacements at subpower cost. None of the suppliers yet has a globally sufficient receiver. [Exact development replay](https://github.com/Su-long-ai/math/actions/runs/49609499563/job/152774589904).
+
+
 [Selection evidence](checkpoints/2026-12-15-upstream-selection.md) is
 historical. No external claim or submission was made.
 

@@ -492,4 +492,269 @@ void combined_ap_product(){
           <<" literal unit positions="<<positions<<"\n";
 }
 
-int main(){mixed();supplier();crt();conductors();same_gap_charts();weighted_shifts();sideband();three_denominators();quadratic_transport();combined_ap_product();}
+
+void genuine_kloosterman(){
+ I words=0,grams=0,off=0,ramchecks=0,fixed=0;
+ auto U=smooth(240,{2,3,5,7,11,13});
+ for(I p:{5,7,11,13,17}){
+  std::vector<std::array<I,2>> X;
+  for(I a:U)if(a%p)
+   for(I c:U)if(c%p && a!=c && X.size()<18 && (a+2*c)%7==0)
+    if(std::find(X.begin(),X.end(),std::array<I,2>{a-c,4*a*c})==X.end())
+     X.push_back({a-c,4*a*c});
+  std::vector<I> I4(p);
+  for(I a:{1LL,2LL,3LL,7LL})if(a%p){
+   Counts r;
+   I T0=0,T1=0,real=0;
+   for(I c:U)if(c%p){
+    I w=c%5+1;
+    r[c%p]+=w;T0+=w*chi(c,p);T1+=w*chi(1-a*inv(c%p,p),p);
+   }
+   for(I x=0;x<p;++x){
+    I P=0;
+    for(I c:U)if(c%p)
+     P+=(c%5+1)*chi((1-x*inv(a%p,p))*(1-x*inv(c%p,p)),p);
+    real+=P*P;
+   }
+   I diagonal=0;for(auto [u,v]:r){(void)u;diagonal+=v*v;}
+   assert(real==p*diagonal-T0*T0-T1*T1);
+   ++fixed;
+  }
+  for(I j=1;j<p;++j)I4[j]=inv(4*j%p,p);
+  for(auto x:X){
+   const auto [h,A]=x;
+   std::vector<I> src(p);
+   for(I t=1;t<p;++t)for(I j=1;j<p;++j)
+    ++src[mod(t*h+j*A-t*t*I4[j],p)];
+   const I sq=(h*h+A)%p!=0;
+   for(I v=1;v<p;++v)assert(src[0]-src[v]==p*sq+1);
+   assert(kernel(h*h+A)==1);
+   ++words;
+  }
+  for(auto x:X)for(auto y:X){
+   const auto [h,A]=x;const auto [H,B]=y;const I diff=h-H;
+   std::vector<I> hist(p);
+   for(I t=0;t<p;++t)for(I j=1;j<p;++j)for(I k=1;k<p;++k)
+    ++hist[mod(t*diff+A*j-B*k-t*t*(I4[j]-I4[k]),p)];
+   I z=((diff%p==0)?p*rn(A-B,p,p):0);
+   for(I l=2;l<p;++l)
+    z+=chi(-1,p)*p*chi(l*(B*l*l-(A+B+diff*diff)*l+A),p);
+   for(I u=1;u<p;++u)assert(hist[0]-hist[u]==z);
+   ++grams;off+=(diff%p!=0||((A-B)%p!=0));
+   for(I x0=0;x0<p;++x0){
+    auto aa=mod(h+h,p);
+    if(x0==0||x0==aa){
+     assert(chi((x0-h)*(x0-h)+A,p)==chi(h*h+A,p));
+     ++ramchecks;
+    }
+   }
+  }
+ }
+ assert(words&&grams&&off&&ramchecks&&fixed);
+ std::cout<<"unmasked true Kloosterman sources: "<<words
+          <<" exact cubic Grams="<<grams<<" nonidentical addresses="<<off
+          <<" same-gap square atoms="<<ramchecks<<" shared-owner Grams="<<fixed<<"\n";
+}
+
+
+void linked_chirps(){
+ const auto U=smooth(360,{2,5,7}), V=smooth(360,{3,11,13});
+ std::map<I,std::vector<std::array<I,2>>> GU,GV;
+ for(I a:U)for(I c:U)if(a>c)GU[a-c].push_back({a,c});
+ for(I b:V)for(I d:V)if(b>d)GV[b-d].push_back({b,d});
+ std::vector<W> bank;
+ I tangents=0, axes=0, factors=0, moving=0, signed_ok=0, depths=0;
+ for(auto &[h,ux]:GU)if(GV.count(h))
+  for(auto [a,c]:ux)for(auto [b,d]:GV[h]){
+   I k=a-b,s=a+d,A=4*a*d,B=4*b*c;
+   assert(a-c==b-d && a-b==c-d && a+d==b+c);
+   assert(A==s*s-(h+k)*(h+k)&&B==s*s-(h-k)*(h-k));
+   if(!k || h==k || h==-k)continue;
+   I u=k*k-h*h,z=2*h*s;
+   if(u==z||u==-z||h*u==k*z||h*u==-k*z)continue;
+   using J=__int128;
+   J j=u,r=z,S=s,H=h,K=k;
+   J witness=S*j*r+H*r*r-H*j*j;
+   assert(witness*witness==H*H*j*j*j*j+(S*S-H*H-K*K)*j*j*r*r+K*K*r*r*r*r);
+   assert(witness);
+   bank.push_back({h,k,s,u*z});++tangents;
+  }
+ for(I p:{5,7,11,13,17,19,23,29}){
+  I n=0;std::set<W> seen;
+  for(auto [h,k,s,uz]:bank){
+   I A=mod(s*s-(h+k)*(h+k),p),B=mod(s*s-(h-k)*(h-k),p);
+   I m=mod(B-A,p);
+   if(!(h%p&&k%p&&s%p&&uz%p&&A&&B&&m))continue;
+   I ell=mod((k*k-h*h)*inv(mod(2*h*s,p),p),p);
+   I v1=mod(2*h,p),v0=mod(v1*ell,p);
+   if(v0==v1||mod(v0+v1,p)==0)continue;
+   I L=mod(v1-v0,p);
+   I M=mod(m*(inv(v1,p)-inv(v0,p)),p);
+   if(!(M&&mod(L+M,p)&&mod(L-M,p)))continue;
+   if(mod(s+h*(inv(ell,p)-ell),p)==0)continue;
+   I tau=mod(-L*inv(M,p),p);
+   if(mod(tau*tau*tau*tau-1,p)==0)continue;
+   if(!seen.insert({A,B,L,M}).second)continue;
+   if(n++>=12)break;
+   I i2=inv(2,p),i4=inv(4,p);
+   std::vector<I> vi(p),w(p);
+   for(I v=1;v<p;++v){
+    vi[v]=mod(m*inv(v,p),p);
+    I z=mod(v-vi[v],p),r=mod(v+vi[v],p);
+    w[v]=chi(z*z*i4+B,p);
+    assert(w[v]==chi(r*r*i4+A,p));
+   }
+   assert(w[v1]==1&&w[v0]==1);
+   std::vector<std::vector<I>> g(p,std::vector<I>(p));
+   for(I l=1;l<p;++l){
+    I alpha=mod(2*k*inv(l,p),p), gamma=mod(2*h*l,p);
+    I Xp=mod(h*l+k*inv(l,p),p), Xm=mod(-h*l+k*inv(l,p),p);
+    assert(mod(alpha*gamma,p)==m);
+    I Q=mod(Xp*Xp+A,p);
+    assert(Q==mod(Xm*Xm+B,p)&&chi(Q,p)==w[gamma]);
+    for(I x=0;x<p;++x)for(I y=0;y<p;++y){
+     I P=mod((x+Xp)*(x+Xp)+A,p),R=mod((y+Xm)*(y+Xm)+B,p);
+     assert((P==R)==(mod((x+y+alpha)*(x-y+gamma),p)==m));
+     I rhs=p*chi(R,p)*(P==R)-chi(P,p)-chi(R,p);
+     I raw=0;
+     for(I lmd=1;lmd<p-1;++lmd)raw+=chi(1+lmd,p)*chi(P+lmd*R,p);
+     assert(rhs==raw);
+     g[x][y]+=chi(Q,p)*rhs;
+    }
+   }
+   std::vector<std::vector<I>> D(p,std::vector<I>(p));
+   I pairs=0;
+   for(I v=1;v<p;++v)for(I r=1;r<p;++r){
+    I dx=mod(v-r,p),dy=mod(vi[v]-vi[r],p);
+    D[dx][dy]+=w[v]*w[r];
+    if(dx==L&&dy==M)++pairs;
+   }
+   assert(pairs==2&&D[L][M]==2);
+   I nw=0,norm=0;for(I v=1;v<p;++v)nw+=w[v]*w[v];
+   for(I x=0;x<p;++x)for(I y=0;y<p;++y)if(x||y)norm+=D[x][y]*D[x][y];
+   assert(norm==2*nw*(nw-1)-nw);
+   for(auto [t,u]:{std::array<I,2>{1,1},{1,2},{2,1},{1,p-1},{2,p-1}}){
+    I xi=mod((t+u)*i2,p),eta=mod((t-u)*i2,p);
+    std::vector<I> lf(p),rf(p);
+    for(I x=0;x<p;++x)for(I y=0;y<p;++y){
+     lf[mod(-t*x-u*y,p)]+=g[x][y];
+     rf[mod(xi*x+eta*y,p)]+=p*D[x][y];
+    }
+    for(I z=1;z<p;++z)assert(lf[z]-rf[z]==lf[0]-rf[0]);
+    ++factors;
+   }
+   I flat=std::accumulate(w.begin(),w.end(),I(0));
+   I fixedsum=0, moving_sum=0;
+   for(I rho=0;rho<p;++rho){
+    I d0=mod(L+rho*M,p), proj=0,paired=0;
+    std::vector<I> fiber(p);
+    for(I v=1;v<p;++v)fiber[mod(v+rho*vi[v],p)]+=w[v];
+    for(I x=0;x<p;++x)for(I y=0;y<p;++y)
+     if(mod(x+rho*y,p)==d0)proj+=D[x][y];
+    for(I x=0;x<p;++x)paired+=fiber[x]*fiber[mod(x-d0,p)];
+    assert(proj==paired);++axes;
+    if(rho==1||rho==p-1){
+     I replay=0;
+     I delta=(rho==1?L+M:L-M);
+     auto rr=[&](I x){
+      return rho==1?(1+chi(x*x-4*m,p))*chi(x*x+4*A,p)
+                   :(1+chi(x*x+4*m,p))*chi(x*x+4*B,p);
+     };
+     for(I x=0;x<p;++x)replay+=rr(x)*rr(x-delta);
+     assert(proj==replay);fixedsum+=proj;
+    }
+    if(rho==tau){
+     I diag=0,other=0;
+     for(I v=1;v<p;++v){
+      I r=mod(tau*vi[v],p);
+      diag+=w[v]*w[v];
+      if(r!=v)other+=w[v]*w[r];
+     }
+     assert(proj==diag+other);moving_sum=proj;++moving;
+    }
+   }
+   I sign=2*p*p-p*(fixedsum+moving_sum)+2*flat*flat;
+   if(sign>0)++signed_ok;
+   if(n==1 && p<=13) for(int j:{2,3,4}){
+    if(j==4 && p>=11)continue;
+    I q=power(p,j),mp=mod(4*h*k,q);
+    I bq=mod((k*k-h*h)*inv(mod(s,q),q),q);
+    I aq=mod(2*h,q);
+    assert(aq%p==v1&&bq%p==v0);
+    std::vector<I> mi(q);
+    for(I v=1;v<q;++v)if(v%p)mi[v]=mod(mp*inv(v,q),q);
+    I U1=mod(aq-bq,q),U2=mod(mi[aq]-mi[bq],q);
+    I T1=mod(2*aq,q),T2=mod(2*mi[aq],q);
+    I simple=0,tangent=0;
+    for(I v=1;v<q;++v)if(v%p)for(I r=1;r<q;++r)if(r%p){
+     I dx=v-r,dy=mi[v]-mi[r], weight=w[v%p]*w[r%p];
+     simple+=weight*rn(dx-U1,p,q)*rn(dy-U2,p,q);
+     tangent+=weight*rn(dx-T1,p,q)*rn(dy-T2,p,q);
+    }
+    I expected=power(p,j/2)-power(p,(j-1)/2);
+    assert(simple==0&&tangent==p*p*expected);
+    ++depths;
+   }
+  }
+ }
+ assert(tangents&&factors&&moving&&signed_ok&&depths);
+ std::cout<<"linked true chirps: "<<tangents<<" rational witnesses, "
+          <<factors<<" exact squared coefficients, "<<axes<<" exact slope ledgers, "
+          <<moving<<" moving-line exclusions ("<<signed_ok<<" positive at finite primes), "
+          <<depths<<" primitive square/two-simple lift checks\n";
+}
+
+
+void native_uncompensated(){
+ I checked=0, bands=0, actual=0;
+ for(auto [a,b,c,d,u]:{std::array<I,5>{70,9,64,3,35},
+                         {154,27,128,1,77},{143,25,128,10,143}}){
+  I h=a-c,k=a-b,s=a+d,m=4*h*k,B=4*b*c,Q=u*u;
+  assert(a-c==b-d&&a-b==c-d&&a+d==b+c&&a%u==0);
+  if(std::gcd(b*c*d,u)!=1)continue;
+  assert(std::gcd(m*s,u)==1);
+  std::vector<I> ps;I z=u;
+  for(I p=2;p*p<=z;++p)if(z%p==0){ps.push_back(p);z/=p;assert(z%p);}
+  if(z>1)ps.push_back(z);
+  for(I D:{-1LL,0LL,1LL,2LL,3LL}){
+   if(a+u*D<=0)continue;
+   I x=2*k+u*D;
+   assert(std::gcd(x,u)==1);
+   I y=mod(m*inv(mod(x,Q),Q),Q);
+   assert(mod(y-2*h,Q)==mod(-u*h*D*inv(mod(k,u),u),Q));
+   for(I p:ps){
+    I q=p*p;
+    for(I be=1;be<q;++be)if(be%p){
+     std::vector<I> hst(q);
+     for(I v=1;v<q;++v)if(v%p){
+      I rm=mod(v-m*inv(v,q),p);
+      I w=chi(rm*rm*inv(4%p,p)+B,p);
+      hst[mod(be*m*inv(v,q),q)]+=w*rn(v-x,p,q);
+     }
+     hst[mod(be*m*inv(mod(x,q),q),q)]-=p;
+     for(I t=0;t<q;++t)assert(hst[t]==hst[t%p]);
+     ++checked;
+    }
+   }
+   I H=std::max(1LL,std::max(-D,D));
+   for(I be=1;be<u;++be)if(std::gcd(be,u)==1){
+    I slot=mod(be*h*inv(mod(k,u),u),u);
+    if(std::min(slot,u-slot)*10*H>u)continue;
+    for(I i=0;i<u;++i){
+     I beta=be+i*u;assert(std::gcd(beta,u)==1);
+     I phase=mod(beta*(y-2*h),Q);
+     assert(phase%u==0);
+     assert(std::min(phase,Q-phase)*10<=Q);
+     ++bands;
+    }
+   }
+   ++actual;
+  }
+ }
+ assert(checked&&bands&&actual);
+ std::cout<<"true uncompensated partial inverse: "<<checked
+          <<" primitive alpha completions, "<<bands<<" live beta lifts, "
+          <<actual<<" actual shift fixtures\n";
+}
+
+int main(){mixed();supplier();crt();conductors();same_gap_charts();weighted_shifts();sideband();three_denominators();quadratic_transport();combined_ap_product();genuine_kloosterman();linked_chirps();native_uncompensated();}
