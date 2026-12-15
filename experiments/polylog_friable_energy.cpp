@@ -1056,6 +1056,164 @@ static void native_crossed_projection_fixture(const std::vector<int>& lp,int X,
       <<" real-no-shared-nz="<<(long double)realNoShared<<'\n';
 }
 
+
+static void native_gcd_character_fixture(const std::vector<int>& a,int X) {
+    using Cx=std::complex<long double>;
+    const long double tau=2*acosl(-1.0L);
+    const auto expi=[](long double t){return Cx(cosl(t),sinl(t));};
+    const auto close=[](Cx a,Cx b,long double scale) {
+        return std::abs(a-b) <= 1e-9L*(1+scale);
+    };
+    std::unordered_map<int,std::vector<std::vector<Cx>>> tables;
+    auto get_table=[&](int m)->const std::vector<std::vector<Cx>>& {
+        if(tables.count(m)) return tables.at(m);
+        std::vector<int> subgroup{1%m};
+        std::vector<std::vector<Cx>> tab(1,std::vector<Cx>(m));
+        tab[0][1%m]=1;
+        std::vector<bool> included(m);
+        included[1%m]=true;
+        for(int g=1;g<m;++g) if(std::gcd(g,m)==1&&!included[g]) {
+            std::vector<int> powers{1};
+            int v=g;
+            while(!included[v]) {powers.push_back(v);v=v*g%m;}
+            int r=powers.size();
+            std::vector<std::vector<Cx>> next;
+            for(const auto& chi:tab) for(int k=0;k<r;++k) {
+                std::vector<Cx> out(m);
+                long double root=(std::arg(chi[v])+tau*k)/r;
+                for(int j=0;j<r;++j) for(int h:subgroup)
+                    out[powers[j]*h%m]=chi[h]*expi(root*j);
+                next.push_back(std::move(out));
+            }
+            tab=std::move(next);
+            auto old=subgroup;
+            for(int j=1;j<r;++j) for(int h:old) {
+                const int b=powers[j]*h%m;
+                assert(!included[b]); included[b]=true;subgroup.push_back(b);
+            }
+        }
+        assert(tab.size()==subgroup.size());
+        return tables.emplace(m,std::move(tab)).first->second;
+    };
+    Num gauss_checks=0, primitive_checks=0, aliases=0, additive_aliases=0, lane_checks=0, weak_checks=0;
+    for(int q:{12,15,16,24,26,27,32,35,40,45,56,63,64,72,75,81,96,105,125,128,135,143,169}) {
+        std::vector<std::vector<std::pair<int,int>>> lanes(q+1);
+        std::vector<int> W(q+1);
+        for(int n:a) {
+            int w=1+(n%7);
+            int d=std::gcd(n,q);
+            lanes[d].push_back({n/d,w});
+            for(int b=1;b<=q;++b) if(q%b==0&&n%b==0) W[b]+=w;
+        }
+        std::vector<Cx> main(q),paid(q),weak(q);
+        for(int d=1;d<=q;++d) if(!lanes[d].empty()) {
+            ++lane_checks;
+            int m=q/d;
+            const auto& chars=get_table(m);
+            std::vector<int> units;
+            for(int u=0;u<m;++u) if(std::gcd(u,m)==1) units.push_back(u);
+            assert(chars.size()==units.size());
+            for(int offset:{0,1}) {
+                std::vector<Cx> f(m);
+                for(auto [u,w]:lanes[d])
+                    f[u%m]+=((long double)w)*expi(tau*offset*d*u/(7.L*X));
+                std::vector<Cx> first(m),large(m),small(m);
+                long double char4=0;
+                for(const auto& chi:chars) {
+                    Cx Cf=0,T=0;
+                    for(int u:units) {
+                        Cf+=f[u]*chi[u];
+                        T+=std::conj(chi[u])*expi(tau*u/m);
+                    }
+                    if(!offset) {
+                        int cond=m;
+                        for(int s=1;s<=m;++s) if(m%s==0) {
+                            bool trivial=true;
+                            for(int u:units) if((u-1)%s==0&&!close(chi[u],1,1)) {
+                                trivial=false;break;
+                            }
+                            if(trivial) {cond=s;break;}
+                        }
+                        int co=m/cond;
+                        bool sf=true;
+                        for(int p=2;p*p<=co;++p) if(co%(p*p)==0) sf=false;
+                        int size2=(sf&&std::gcd(cond,co)==1)?cond:0;
+                        assert(close(std::norm(T),size2,m));
+                        ++gauss_checks;
+                    }
+                    char4+=std::norm(Cf)*std::norm(Cf);
+                    bool strong=std::abs(Cf)>=.31L*W[d];
+                    for(int u:units)
+                        (strong?large[u]:small[u])+=
+                          Cf*T*chi[u]/((long double)units.size());
+                    if(!strong) ++weak_checks;
+                }
+                if(!offset) {
+                    std::vector<Num> prod(m), add(m);
+                    std::unordered_map<long long,Num> literal, literal_add;
+                    for(auto [u,w]:lanes[d]) for(auto [v,z]:lanes[d]) {
+                        long long uv=(long long)u*v;
+                        prod[uv%m]+=w*z;
+                        literal[uv]+=w*z;
+                        add[(u+v)%m]+=w*z;
+                        literal_add[u+v]+=w*z;
+                    }
+                    Num combined=0,exact=0;
+                    for(Num x:prod) combined+=x*x;
+                    for(auto [v,freq]:literal) exact+=freq*freq;
+                    assert(combined>=exact);
+                    aliases+=combined-exact;
+                    Num add_mod=0,add_exact=0;
+                    for(Num x:add) add_mod+=x*x;
+                    for(auto [v,freq]:literal_add) add_exact+=freq*freq;
+                    assert(add_mod>=add_exact);
+                    additive_aliases+=add_mod-add_exact;
+                    long double add4=0;
+                    for(int b=0;b<m;++b) {
+                        Cx value=0;
+                        for(int v:units) value+=f[v]*expi(tau*b*v/m);
+                        add4+=std::norm(value)*std::norm(value);
+                    }
+                    assert(close(add4,(long double)m*add_mod,add4));
+                    assert(close(char4,(long double)units.size()*combined,char4));
+                }
+                long double normfirst=0,normlarge=0,normsmall=0;
+                for(int u:units) {
+                    for(int j:units) first[u]+=f[j]*expi(tau*u*j/m);
+                    normfirst+=std::norm(first[u]);
+                    normlarge+=std::norm(large[u]);
+                    normsmall+=std::norm(small[u]);
+                    assert(close(first[u],large[u]+small[u],W[d]));
+                }
+                assert(close(normfirst,normlarge+normsmall,normfirst));
+                for(int b=1;b<q;++b) if(std::gcd(b,q)==1) {
+                    ++primitive_checks;
+                    Cx literal=0;
+                    for(auto [u,w]:lanes[d])
+                        literal+=((long double)w)*expi(tau*(b*d*u/(long double)q+
+                                                          offset*d*u/(7.L*X)));
+                    assert(close(literal,first[b%m],W[d]));
+                    if(!offset) {
+                        main[b]+=literal;paid[b]+=large[b%m];weak[b]+=small[b%m];
+                    }
+                }
+            }
+        }
+        for(int b=1;b<q;++b) if(std::gcd(b,q)==1) {
+            Cx literal=0;
+            for(int n:a) literal+=((long double)(1+n%7))*expi(tau*b*n/q);
+            assert(close(literal,main[b],(long double)7*a.size()));
+            assert(close(literal,paid[b]+weak[b],(long double)7*a.size()));
+        }
+    }
+    assert(weak_checks&&aliases&&lane_checks);
+    std::cout<<"native composite gcd/character X="<<X
+             <<" lanes="<<lane_checks<<" Gauss="<<gauss_checks
+             <<" primitive="<<primitive_checks<<" weak="<<weak_checks
+             <<" false product aliases="<<aliases
+             <<" false sum aliases="<<additive_aliases<<'\n';
+}
+
 int main() {
     const int cap=1<<21;
     auto p=largest_factors(2*cap);
@@ -1077,6 +1235,7 @@ int main() {
                   << " max positive sum bucket=" << *std::max_element(sums.begin(),sums.end()) << '\n';
         if(k>=12&&k<=20) native_dilate_fixture(p,x,y);
         if(k<=12) real_arc_shift_fixture(a,sums,p,x,y,e);
+        if(k<=12) native_gcd_character_fixture(a,x);
         if(k<=16) {
             dual_prime_bank_fixture(p,x,y);
             factored_double_diagonal_fixture(p,x,y);
