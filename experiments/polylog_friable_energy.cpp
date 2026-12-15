@@ -658,6 +658,70 @@ static void native_dilate_fixture(const std::vector<int>& lp,int X,int y) {
              <<" exact-shared-witness="<<matched<<'/'<<checks<<'\n';
 }
 
+// Fixed physical divisor per root.  These finite menu frequencies do
+// not supply a pre-target asymptotic menu, or assume both raw sums match.
+static void true_deviation_and_swap_fixture(const std::vector<int>& a,
+                                            int X,Num E) {
+    struct Pair { int q,r,u,v; long long product; int swap; };
+    struct Root { int q,u; };
+    std::vector<Root> mark(X+1,{0,0});
+    for(int x:a) {
+        int q=integer_sqrt_floor(x);
+        while(x%q) --q;
+        mark[x]={q,x/q};
+    }
+    std::vector<std::vector<Pair>> B(2*X+1);
+    for(int x:a) for(int y:a) {
+        auto [q,u]=mark[x]; auto [r,v]=mark[y];
+        int S=x+y,T=q*v+r*u;
+        const long long P=1LL*x*y;
+        assert((1LL*q*v)*(r*u)==P);
+        assert(S+T==(q+r)*(u+v) && S-T==(q-r)*(u-v));
+        B[S].push_back({q,r,u,v,P,T});
+    }
+    Num total=0,zero=0,proper=0,balance=0,swap=0,product=0,det=0;
+    std::unordered_map<Num,Num> histogram;
+    for(std::size_t S=0;S<B.size();++S) for(auto x:B[S]) for(auto y:B[S]) {
+        ++total;
+        const int s=x.q+x.r-y.q-y.r, t=x.u+x.v-y.u-y.v;
+        const long long d=y.q-x.q+s, f=y.u-y.v;
+        const long long r=1LL*(x.q-x.r)*(x.u-y.u)+1LL*s*y.u+1LL*x.r*t;
+        assert(d*f==r && y.r==x.r-d);
+        if(!r) {
+            assert(x.r==y.r || y.u==y.v);
+            ++zero;
+        } else {
+            assert(r % d==0 && r/d==f);
+        }
+        if(x.product!=y.product) {
+            ++proper;
+            balance+=s==0;
+            if(s==0) assert(1LL*y.q*(y.u-y.v)==(long long)S-1LL*(x.q+x.r)*y.v);
+            const Num key=(Num(std::uint32_t(s))<<32)|std::uint32_t(t);
+            histogram[key]++;
+            if(x.swap==y.swap && x.swap!=(int)S) {
+                ++swap;
+                const long long K=1LL*S*S-1LL*x.swap*x.swap;
+                const long long d1=1LL*x.q*x.u-1LL*x.r*x.v;
+                const long long d2=1LL*x.q*x.v-1LL*x.r*x.u;
+                const long long d3=1LL*y.q*y.u-1LL*y.r*y.v;
+                const long long d4=1LL*y.q*y.v-1LL*y.r*y.u;
+                assert(K!=0 && K==(d1-d2)*(d1+d2) && K==(d3-d4)*(d3+d4));
+                ++det;
+            }
+        } else {
+            ++product;
+            assert(x.q*x.u==y.q*y.u || x.q*x.u==y.r*y.v);
+        }
+    }
+    assert(total==E && proper+product==E && swap==det);
+    const Num mode=histogram.empty()?0:std::max_element(histogram.begin(),histogram.end(),
+                          [](const auto& x,const auto& y){return x.second<y.second;})->second;
+    std::cout<<"native deviations X="<<X<<" words="<<total<<" distinct-product="<<proper
+             <<" zero-factor="<<zero<<" exact-q-sum="<<balance<<" joint-bins="<<histogram.size()
+             <<" largest-bin="<<mode<<" different-swap-forks="<<swap<<'\n';
+}
+
 int main() {
     const int cap=1<<21;
     auto p=largest_factors(2*cap);
@@ -677,6 +741,7 @@ int main() {
                   << " nondiagonal=" << e-diagonal
                   << " max positive sum bucket=" << *std::max_element(sums.begin(),sums.end()) << '\n';
         if(k>=12&&k<=20) native_dilate_fixture(p,x,y);
+        if(k<=14) true_deviation_and_swap_fixture(a,x,e);
         if(k<=12) primitive_buckets(a,x,e);
         if(k>=12&&k<=20) true_marker_fourier_ledger(a,p,x,y);
         if(k>=12&&k<=18) native_offzero_receiver_ledger(a,sums,p,x,y,e);
