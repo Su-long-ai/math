@@ -2,6 +2,7 @@
 #include <array>
 #include <cassert>
 #include <cmath>
+#include <complex>
 #include <cstdint>
 #include <cstdlib>
 #include <iostream>
@@ -868,10 +869,93 @@ static void dual_prime_bank_fixture(const std::vector<int>& lp,int X,int y) {
         <<" energy="<<(long double)E<<'\n';
 }
 
+// Two exact smooth-factor diagonals; the exchanged receiver factors
+// the genuinely equal real gaps (or sums) through the primitive ratio.
+static void factored_double_diagonal_fixture(const std::vector<int>& lp,int X,int y) {
+    const int U=integer_sqrt_floor(X), V=U+1;
+    const auto A=support(lp,U,y,false),B=support(lp,V,y,false);
+    using Big=__int128_t;
+    for(bool diff:{false,true}) {
+        int H=diff?U:2*U;
+        const auto rr=pair_counts(A,U,diff);
+        const auto r=[&](int h)->Num {return (diff?rr[U+h]:rr[h]);};
+        Big original=0,readback=0;
+        Num cells=0,realRatios=0;
+        if(diff) readback=Big(B.size())*B.size()*A.size()*A.size();
+        for(int a:B) for(int b:B) {
+            const int g=std::gcd(a,b),u=a/g,v=b/g;
+            for(int t=diff?-H/std::max(u,v):1;t<=H/std::max(u,v);++t)
+                original+=Big(r(v*t))*r(u*t);
+        }
+        for(int h=1;h<=H;++h) for(int k=1;k<=H;++k) {
+            if(!r(h)||!r(k)) continue;
+            const int g=std::gcd(h,k),u=h/g,v=k/g,R=std::max(u,v);
+            if(R>V || lp[u]>y || lp[v]>y) continue;
+            const auto bound=std::upper_bound(B.begin(),B.end(),V/R)-B.begin();
+            readback+=(diff?2:1)*Big(bound)*r(h)*r(k);
+            ++cells;
+            realRatios+=g==1;
+        }
+        assert(readback==original);
+        std::cout<<"true paired-factor diagonal X="<<X<<" difference="<<diff
+                 <<" ordered-positive-cells="<<cells<<" primitive-ratio-cells="<<realRatios
+                 <<" weight="<<(long double)readback<<'\n';
+    }
+}
+
+// For genuine relative multiplicative labels mod a small prime,
+// check the complete signed kernel and the literal pair-sum Mellin
+// identity independently.  This is not a character cancellation test.
+static void crossed_jacobi_fixture(const std::vector<int>& lp) {
+    using C=std::complex<long double>;
+    const long double pi=acosl(-1.0L);
+    Num total=0,words=0;
+    for(int p:{11,17,29}) {
+        std::vector<int> L;
+        for(int g=2;g<p && L.empty();++g) {
+            std::vector<int> a(p,-1);
+            for(int v=1,k=0;k<p-1 && a[v]<0;++k,v=v*g%p) a[v]=k;
+            if(std::count(a.begin(),a.end(),-1)==1) L=a;
+        }
+        assert(!L.empty());
+        const auto A=support(lp,p-1,3,false),B=support(lp,p-1,5,false);
+        std::vector<Num> u(p),v(p),mu(p),nu(p);
+        for(int t:A) ++u[t];
+        for(int t:B) ++v[t];
+        for(int a:A) for(int b:B) ++mu[a*b%p];
+        for(int r=1;r<p;++r) for(int s=1;s<p;++s) nu[(r+s)%p]+=mu[r]*mu[s];
+        for(int j:{1,2,p-2}) {
+            std::vector<C> ch(p),R(p),T(p);
+            for(int x=1;x<p;++x) ch[x]=std::polar(1.0L,2*pi*j*L[x]/(p-1));
+            for(int r=1;r<p;++r) for(int s=1;s<p;++s) {
+                C z=0;
+                for(int t=1;t<p;++t)
+                    z+=ch[(1+r*t)%p]*std::conj(ch[(1+s*t)%p]);
+                const C expected=(r==s?p:0)-1.0L-ch[r]*std::conj(ch[s]);
+                assert(std::abs(z-expected)<1e-10L);
+                ++total;
+            }
+            for(int r=1;r<p;++r) for(int x=1;x<p;++x) {
+                R[r]+=((long double)u[r*x%p]*u[x])*ch[x];
+                T[r]+=((long double)v[r*x%p]*v[x])*ch[x];
+            }
+            C pair=0,literal=0;
+            for(int x=1;x<p;++x) literal+=(long double)nu[x]*ch[x];
+            for(int r=1;r<p;++r) for(int s=1;s<p;++s)
+                pair+=R[r]*T[s]*ch[(1+r*s)%p];
+            assert(std::abs(pair-literal)<1e-10L*(1+std::abs(literal)));
+            ++words;
+        }
+    }
+    std::cout<<"crossed genuine Jacobi kernel="<<total
+             <<" signed pair records="<<words<<'\n';
+}
+
 int main() {
     const int cap=1<<21;
     auto p=largest_factors(2*cap);
     conductor_regression(p);
+    crossed_jacobi_fixture(p);
     for(int k:{8,10,12,14,16,18,20,21}) {
         const int x=1<<k;
         long double r=powl(logl((long double)x),1.5L);
@@ -888,7 +972,10 @@ int main() {
                   << " max positive sum bucket=" << *std::max_element(sums.begin(),sums.end()) << '\n';
         if(k>=12&&k<=20) native_dilate_fixture(p,x,y);
         if(k<=12) real_arc_shift_fixture(a,sums,p,x,y,e);
-        if(k<=16) dual_prime_bank_fixture(p,x,y);
+        if(k<=16) {
+            dual_prime_bank_fixture(p,x,y);
+            factored_double_diagonal_fixture(p,x,y);
+        }
         if(k<=14) true_deviation_and_swap_fixture(a,x,e);
         if(k<=12) primitive_buckets(a,x,e);
         if(k>=12&&k<=20) true_marker_fourier_ledger(a,p,x,y);
