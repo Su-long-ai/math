@@ -23,6 +23,7 @@ on:
       - 'experiments/polylog_friable_distinct_dilates.py'
       - 'experiments/polylog_friable_determinant_product_tag.py'
       - 'experiments/polylog_friable_actual_noncommon.py'
+      - 'experiments/polylog_friable_native_alias_scale.cpp'
       - '.github/workflows/polylog-friable-energy.yml'
 permissions:
   contents: read
@@ -85,3 +86,8 @@ jobs:
 
       - name: Verify actual late-fibre annihilators and Newton tags
         run: python3 experiments/polylog_friable_actual_noncommon.py
+
+      - name: Compare genuine signed native aliases at six actual cutoff scales
+        run: |
+          g++ -std=c++17 -O3 -Wall -Wextra experiments/polylog_friable_native_alias_scale.cpp -o /tmp/friable_alias_scale
+          /tmp/friable_alias_scale
