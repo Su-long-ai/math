@@ -277,3 +277,8 @@ The [exact repeated-fibre count](../notes/polylog-friable-energy-repeated-cofact
 ## Weighted microscopic projection check (19:35 UTC)
 
 The [simultaneous residue-row countermodel](../notes/polylog-friable-energy-weighted-microscopic-countermodel.md) can have exact compatible expectations and asymptotically uniform reduced marginals at every polylogarithmic modulus, with the AP cap and most energy at a tuned exponent. Every selected top-band prime still captures a fixed fraction of the literal nonzero square, including long gaps. The model deliberately has no actual smooth roots. Thus unweighted/marginal/AP estimates alone do not supply the genuine smooth weighted covariance. [Exact branch algebra replay](https://github.com/Su-long-ai/math/actions/runs/49628775924/job/152843773197) passed.
+
+
+## Exact small-ordinary carrier (19:47 UTC)
+
+[Literal pair-sum tags](../notes/polylog-friable-energy-literal-pair-tags.md) give squared off-equality noise `X^{4/3+o}+E²X^o/p` at any fixed positive-power ordinary prime scale, rather than requiring the large untagged ordinary scale. Full product tags reduce the real-angle variance to `X^{4/3+o}` even at each fixed modulus. The standard finite-field pair norm has an actual projected-diagonal lower and does not supply the missing low carrier. [Exact independent branch replay](https://github.com/Su-long-ai/math/actions/runs/49631479463/job/152853455460) is green.

@@ -89,3 +89,5 @@ The [ordinary-denominator absolute reciprocal receiver](notes/polylog-friable-en
 [Genuine smooth lower bounds](notes/polylog-friable-energy-true-lower-bounds.md) calibrate the diagonal and a four-distinct large-dilation sector, without threatening the requested fixed exponent. The carrier note also records the exact coherent full-CRT class obstruction.
 
 [Microscopic weighted projection obstruction](notes/polylog-friable-energy-weighted-microscopic-countermodel.md): simultaneous reduced marginals, local progression caps and long-gap separation alone do not imply the needed weighted decay. This is a synthetic stock and does not use true smooth cofactors.
+
+[Literal pair-sum tags](notes/polylog-friable-energy-literal-pair-tags.md) give a below-target **error** on much smaller ordinary primes, and full product tags remove the ordinary average entirely. The exact positive pair-projection lower explains why the standard operator bound cannot close the target.
