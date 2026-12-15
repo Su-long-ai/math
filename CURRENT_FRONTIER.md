@@ -36,6 +36,8 @@ not an input that already implies it.
 
 [Reciprocal readings](notes/polylog-friable-energy-simultaneous-inverse.md) now include actual multi-prime boxes and a same-prime incidence saving. [Ordinary-prime dispersion](notes/polylog-friable-energy-inverse-prime-dispersion.md) pays simultaneous short inverse readings for the same real smooth pair, even with prime powers in its primitive denominator. Neither result establishes that excess additive energy supplies those readings. The [Vojta audit](notes/polylog-friable-energy-unit-geometry-audit.md) gives a conditional degree threshold and a complementary lower bound, not an unconditional shortcut.
 
+The [fixed-cutoff moment estimate](notes/polylog-friable-energy-general-cutoff.md#5-sharp-native-height-margin-with-the-same-weighted-transfer) now retains the full external decay on its maximal proved native-height range. The [larger-cutoff arithmetic countermodel](notes/polylog-friable-energy-inverse-balanced-countermodel.md) shows why neither synchronized reciprocal separation nor genuine individual original-cutoff marks just below the principal benchmark can replace control of the full original root stock. The global estimate still needs a new weighted arithmetic input.
+
 [Selection evidence](checkpoints/2026-12-15-upstream-selection.md) is
 historical. No external claim or submission was made.
 
