@@ -5,12 +5,12 @@ Current index: [CURRENT_FRONTIER.md](CURRENT_FRONTIER.md).
 
 | Slot | State | Task | Scope |
 |---|---|---|---|
-| S01 | RECOMMENDED / HOLD | `L-goldbach-polylog-friable-dyadic-additive-energy` | One genuine upstream open from the audited list. Selection only. |
+| S01 | ACTIVE / OPEN | `L-goldbach-polylog-friable-dyadic-additive-energy` | One active target; $X^{1-\eta}$ proved, $X^{3/4-\delta}$ open; [checkpoint](checkpoints/polylog-friable-energy-bourgain-fixed-power.md). |
 | U01 | RETIRED / UPSTREAM ACCEPTED | `L-goldbach-character-orthogonal` | Preserve the locally checked branch; not a new task. |
 | U00 | RETIRED / UPSTREAM ACCEPTED | `L-goldbach-euler-loss-unit-disc` | Preserve the locally built module; not a new task. |
 | F01 | WATCH / NOT ASSIGNED | `L-goldbach-frontier-type2-b1-b1` | Signed prime-weight deep-minor estimate, not the easy successor. |
 
-There is **no active proof assignment**. Earlier recommendation chains,
+There is **one active proof assignment**. Earlier recommendation chains,
 including the CharacterOrthogonal → B1×B1 plan, are historical. The old
 A01–A09 and C01–C08 branches, issues and notes remain reusable; do not
 restart their cubic endpoint.

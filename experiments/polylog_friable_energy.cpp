@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <cstdlib>
 #include <iostream>
+#include <functional>
 #include <numeric>
 #include <unordered_map>
 #include <vector>
@@ -121,9 +122,109 @@ static void primitive_buckets(const std::vector<int>& a,int x,Num e) {
               << " all pair gcd<8 and all squarefree=" << short_gcd_and_squarefree << '\n';
 }
 
+
+// This finite test checks exact integers, not the Bourgain inequality:
+// all conductors, including d=1; genuine marks; and positive weights.
+static int small_mobius(int n) {
+    int sign=1;
+    for(int p=2;p*p<=n;++p) if(n%p==0) {
+        n/=p; sign=-sign;
+        if(n%p==0) return 0;
+    }
+    return n==1 ? sign : -sign;
+}
+static int prime_power_ramanujan(int d,int t) {
+    int out=1;
+    for(int p=2;d>1;++p) if(d%p==0) {
+        int e=1;
+        while(d%p==0) {d/=p;e*=p;}
+        if(t%e==0) out*=e-e/p;
+        else if(t%(e/p)==0) out*=-e/p;
+        else return 0;
+    }
+    return out;
+}
+static void conductor_regression(const std::vector<int>& p) {
+    using Wide=__int128_t;
+    std::size_t cases=0;
+    for(int X:{64,128,256,512}) {
+        const int y=floorl(powl(logl((long double)X),1.5L));
+        const auto roots=support(p,X,y,false);
+        for(int k:{2,3,4}) {
+            int root=1;
+            auto power=[&](int b){int z=1;for(int j=0;j<k;++j)z*=b;return z;};
+            while(power(root)<X) ++root;
+            const int N=y*root;
+            const auto B=support(p,N,y,false);
+            std::vector<int> marked(X+1,0);
+            for(int n: roots) {
+                std::vector<int> b(k,1);
+                for(int t=n;t>1;t/=p[t]) *std::min_element(b.begin(),b.end())*=p[t];
+                assert(*std::max_element(b.begin(),b.end())<=N);
+                assert(std::accumulate(b.begin(),b.end(),1,std::multiplies<int>())==n);
+            }
+            for(int Q:{2,3,5}) {
+                for(int n: roots) if(n>=Q) {
+                    int d=1;
+                    for(int t=n;d<Q;t/=p[t]) {assert(t>1);d*=p[t];}
+                    assert(n%d==0 && d>=Q && d<=y*Q);
+                    marked[n]=d;
+                }
+                std::vector<Wide> actual(y*Q+1,0);
+                for(int x: roots) for(int z: roots) for(int w: roots) {
+                    int last=x+z-w;
+                    if(last>=Q && last<=X && p[last]<=y) {
+                        const int q=marked[last];
+                        assert(q>=Q && q<=y*Q && last%q==0);
+                        ++actual[q];
+                    }
+                }
+                for(int q=Q;q<=y*Q;++q) if(p[q]<=y) {
+                    std::vector<Wide> W(q),V(q);
+                    W[1%q]=1;
+                    for(int j=0;j<k;++j) {
+                        std::fill(V.begin(),V.end(),0);
+                        for(int r=0;r<q;++r) for(int a:B) V[(r*a)%q]+=W[r];
+                        W.swap(V);
+                    }
+                    for(int r=0;r<q;++r) {
+                        int lo=0;
+                        for(int a:roots) lo+=int(a%q==r);
+                        assert(W[r]>=lo);
+                    }
+                    std::vector<Wide> sum(q),T(q);
+                    for(int r=0;r<q;++r) for(int s=0;s<q;++s)
+                        sum[(r+s)%q]+=W[r]*W[s];
+                    for(int r=0;r<q;++r) for(int s=0;s<q;++s)
+                        T[(q+r-s)%q]+=sum[r]*W[s];
+                    assert(T[0]>=actual[q]);
+                    std::vector<Wide> C(q+1);
+                    for(int d=1;d<=q;++d) if(q%d==0)
+                        for(int t=0;t<q;t+=d) C[d]+=T[t];
+                    Wide total=0;
+                    for(int d=1;d<=q;++d) if(q%d==0) {
+                        Wide via_mobius=0, via_prime_powers=0;
+                        for(int h=1;h<=d;++h) if(d%h==0)
+                            via_mobius+=small_mobius(d/h)*h*C[h];
+                        for(int t=0;t<q;++t)
+                            via_prime_powers+=prime_power_ramanujan(d,t)*T[t];
+                        assert(via_mobius==via_prime_powers);
+                        total+=via_mobius;
+                    }
+                    assert(total==q*T[0]);
+                    ++cases;
+                }
+            }
+        }
+    }
+    std::cout << "PASS exact factor cover, marked-root positive majorization, and integer conductor partition: "
+              << cases << " cases; not a Fourier estimate\n";
+}
+
 int main() {
     const int cap=1<<21;
     auto p=largest_factors(2*cap);
+    conductor_regression(p);
     for(int k:{8,10,12,14,16,18,20,21}) {
         const int x=1<<k;
         long double r=powl(logl((long double)x),1.5L);

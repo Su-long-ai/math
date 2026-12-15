@@ -1,6 +1,6 @@
 # Current Frontier — 2026-12-15
 
-This file is the current index. **Selection only: no proof slot is active.**
+This file is the current index. **One research target is active; the global proof remains open.**
 
 ## Closed research dependency
 
@@ -16,7 +16,7 @@ and has no separate acceptance. See the
 [verified replay](checkpoints/original-cubic-upstream-exact.md).
 The independent geometric and elementary routes remain research assets.
 
-## One recommended next problem — HOLD
+## Active successor — OPEN
 
 [L-goldbach-polylog-friable-dyadic-additive-energy](https://www.goldbach.tech/api/task?lemma=L-goldbach-polylog-friable-dyadic-additive-energy).
 Bound the additive energy of the even smooth integers in the dyadic
@@ -30,8 +30,10 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
-See the [selection evidence](checkpoints/2026-12-15-upstream-selection.md) and [queue](TASK_BOARD.md).
-**Do not claim, prove or submit it based on this recommendation.**
+**Proved partial bound:** $E^+(\mathcal S(X;(\log X)^{3/2}))\ll X^{1-\eta}$ for one fixed $\eta>0$, using Bourgain's arbitrary-modulus product estimate and true fourth-root markers. The requested exponent $3/4-\delta$ is still open. See the [current checkpoint](checkpoints/polylog-friable-energy-bourgain-fixed-power.md) and the [primitive reduction](checkpoints/polylog-friable-energy-primitive-envelope.md).
+
+[Selection evidence](checkpoints/2026-12-15-upstream-selection.md) is
+historical. No external claim or submission was made.
 
 ## Read order
 
