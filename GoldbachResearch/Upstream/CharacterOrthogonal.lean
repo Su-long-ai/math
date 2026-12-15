@@ -61,3 +61,5 @@ theorem Conjectures.Goldbach.CharacterOrthogonal :
         (Finset.sum (Finset.range M) (fun j => z ^ j)) * (z - 1) = 0 := by
       rw [geom_sum_mul z M, hz_pow, sub_self]
     exact (mul_eq_zero.mp hgeom).resolve_right (sub_ne_zero.mpr hz_ne)
+
+#print axioms Conjectures.Goldbach.CharacterOrthogonal
