@@ -1,3 +1,4 @@
+#include <map>
 #include <algorithm>
 #include <array>
 #include <cassert>
