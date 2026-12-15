@@ -147,3 +147,65 @@ X^{1/3+o(1)}D^{1/3}$. This gives a genuine average pair
 saving over its trivial $X^{2/3+o(1)}$ scale, but does not
 amplify the energy saving by simply feeding it back into the
 four-root receiver.
+
+
+## 5. Sharp native-height margin with the same weighted transfer
+
+Section 2 already removes the artificial binary-layer decay loss.
+Independently, its convenient \(\theta\) can be replaced by
+**any** fixed \(\theta<\theta_*=\min(1,\alpha/(k\gamma))\), where
+\(0<\gamma<\alpha\) and \(k,\varepsilon,\tau\) are the constants
+from the theorem at that \(\gamma\). For clarity this only changes
+the admissible fibre margin, not the sampling argument.
+In particular for \(\gamma=\alpha/2\) the new range approaches
+\(\min(1,2/k)\).
+
+At a genuine largest-root dyad of height \(T\), use
+\(N=yT^{1/k}\) and \(q\asymp T^\theta\) up to factors of \(y\).
+Let \(d\mid q\) with \(d\ge q^\lambda\) for any fixed \(\lambda>0\).
+For \(m\mid d\), \(m>d^\varepsilon\), the AP cap in the \(m\le N\)
+case gives \(X^{o(1)}m^{-\alpha}\).
+For \(m>N\), each fibre has at most one integer and the
+normalized mass is at most \(T^{-\alpha/k}X^{o(1)}\).
+Since \(m\le yT^\theta\), the strict choice of \(\theta\)
+gives one fixed \(c>0\) with \(\mu(r\bmod m)\le m^{-\gamma-c}\)
+in both cases. All constants and subpower errors are uniform
+for \(X^\zeta\le T\le X\), with fixed \(\zeta>0\) and the
+original ambient cutoff \(y\). Apply §2 on this enlarged range.
+
+The previous all-small-root term is unnecessary: classify the
+largest **actual** root first into these dyads, then take its true
+mark at that dyad's scale. For \(\theta<1\) and large \(T\) this mark
+exists even when the root lies at the bottom of the dyad. The
+conductor bound of §3 applies with \(T\) instead of \(X\) in the
+powers and with \(X^{o(1)}\) losses, not with a changed smoothness
+cutoff. Hence this dyad contributes
+\(T^{(2s-1)\alpha-\theta g_s}X^{o(1)}\)
+with \(g_s=\min((2s-3)\tau,(1-\lambda)(1-\alpha))\).
+Choose \(\lambda\) small, sum the logarithmic number of dyads and
+use the literal free-root bound \(X^{\zeta(2s-1)\alpha+o(1)}\)
+below the smallest treated dyad. Thus any
+\[
+     \eta_{K,s}<\theta_*\min((2s-3)\tau,1-\alpha)
+\]
+can be taken in the theorem of this note. This is a quantitative
+sharpening in the **same** external constants, not explicit
+numerical values for \(\tau\) and not the desired energy exponent.
+
+There is a ceiling for this generic product-supremum and complete
+second-moment recipe. At prime moduli, interval sets of size
+slightly above \(p^\gamma\) have every product \(o(p)\) if
+\(k\gamma<1\), contradicting a uniform positive decay exponent.
+Also the generic theorem as stated allows zero in the sets.
+Taking sets of size \(\asymp p^\gamma\) strictly above \(p^\gamma\)
+and containing zero makes the average normalized Fourier sum over
+nonzero frequencies at least \(\gg p^{-\gamma}\): the contribution
+is the probability of a zero product minus the probability of
+a nonzero product divided by \(p-1\).
+Therefore \(k\gamma\ge1\) and \(\tau\le\gamma\) for the exact
+theorem inputs used here. At \(K=3/2\) and \(s=2\), the above
+recipe permits at most \(1/(3k)\le1/12\) in the saving.
+Even interpolating any \(s\ge3\) with \(I_2\) permits at most
+\((1/3)(2/3)/(s-1)\le1/9\).
+These are limits of this specific recipe; they do not bound the
+cancellation at an actual smooth unit stock.
