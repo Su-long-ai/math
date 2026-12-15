@@ -255,3 +255,10 @@ Its genuine parallel-intersection problem remains when
 both late roots carry arbitrary masks.
 
 [Exact Actions run 49615868801](https://github.com/Su-long-ai/math/actions/runs/49615868801/job/152797500324) checked 92 nonzero physical words, four separate exact zeros, eight modular variance ledgers, 5,160 partial marginals and 30 linked actual corners, alongside the previous native suite. Finite cases do not certify the asymptotic exponent.
+
+
+## Direct primitive cofactor planes (19:01 UTC)
+
+The [exact repeated-fibre count](../notes/polylog-friable-energy-repeated-cofactor-planes.md) is unconditional: after dividing the physical common gcd, choose genuine four-slot marks at relative height `beta > 15/16`. The entire stock on marker vectors with a second distinct primitive cofactor completion costs `X^{2/3+4(1-beta)/3+o(1)}`, below the target. The sixth Plücker minor couples the two unfilled smooth coordinates; pairwise small gcd is not assumed. This does not pay single-completion marker vectors, and the determinant scale cannot force repetition by a cardinality pigeonhole.
+
+[Exact branch CI](https://github.com/Su-long-ai/math/actions/runs/49623132633/job/152823584773) passed the sixth-minor, annihilator-index and true physical repeated/singleton checks. The uncontrolled sector remains the primitive single-completion support.

@@ -13,6 +13,7 @@ on:
       - 'experiments/polylog_friable_deep_gram.cpp'
       - 'experiments/polylog_friable_joint_tangency.cpp'
       - 'experiments/polylog_friable_native_suppliers.cpp'
+      - 'experiments/polylog_friable_repeated_planes.py'
       - '.github/workflows/polylog-friable-energy.yml'
 permissions:
   contents: read
@@ -52,3 +53,5 @@ jobs:
         run: |
           g++ -std=c++17 -O3 -Wall -Wextra experiments/polylog_friable_native_suppliers.cpp -o /tmp/friable_native_suppliers
           /tmp/friable_native_suppliers
+      - name: Verify primitive cofactor plane lattice and full sixth minor
+        run: python3 experiments/polylog_friable_repeated_planes.py
