@@ -4,8 +4,8 @@
 
 Let \(A\) be a genuine dyadic \(y\)-smooth stock with nonnegative
 weights \(w_a\le T^{o(1)}\) and mass \(N\le T^{1/3+o(1)}\).
-We may use different stocks in the four slots, with the analogous
-cross-energy bounds. Write \(s=a+b,\ t=c+d,\ H=s-t,\ P=abcd\),
+We may use different stocks in the four slots, with the product of the two same-shore energies in the alias
+term; a squared cross-energy alone is not sufficient. Write \(s=a+b,\ t=c+d,\ H=s-t,\ P=abcd\),
 \(J=s^2-t^2\), and \(\Omega=H/P\). Define the actual signed carrier
 \[
  K_{p,k}(\theta)=\sum_{a,b,c,d}w_aw_bw_cw_d\,
@@ -40,6 +40,7 @@ the \(J\ne0\) levels is therefore
 \[
  \ll T^{o(1)}\sum_{s,t}R(s)^2R(t)^2=T^{o(1)}E^2.
 \]
+Bars on sums denote reduction, not inversion.
 For a pair with different real \(\Omega\)'s in the same tag level,
 the nonzero integer numerator of their difference has polynomial
 height, hence only \(O_\alpha(1)\) prime divisors in this ordinary bank.
@@ -50,7 +51,7 @@ and \(\Omega\) determine \(P\), and the ordered factor splits of the
 literal \(P\) have subpower multiplicity. Multiplying by the
 \(T^{4/3+o(1)}\) total word mass pays this real diagonal.
 No shared-prime or palette assumption is needed for this exact
-multiplicity step. A fixed polynomial increasing on the actual
+multiplicity step. A fixed integer-coefficient polynomial increasing on the actual
 positive sum interval can replace the square if its degree is
 at least two: \(s-t\) divides its nonzero difference, and each
 such shift leaves a nonconstant polynomial equation of fixed degree.
@@ -104,3 +105,63 @@ carrier on a denser set than the exceptional set in (1).
 In particular do not treat a congruence-zero excess as a
 physical equality, or treat the \(\ll QN^2+E\) estimate as
 an absorbing inequality.
+
+
+## Product tags give two stronger precision variants
+
+A **one-sided tag** \(J_1=H ab\) is also an integer with the
+exact same zero set. For a fixed nonzero \(J_1\), the early product
+\(ab\) is a divisor, then the actual early pair and \(H\) are
+determined up to subpower choices, and \(t=a+b-H\) is fixed.
+If \(R(t)\) is the true late pair-sum inventory, Cauchy among the
+subpower representations of each tag yields
+\[
+       \sum_{J_1\ne0} \mathrm{mass}(J_1)^2\ll T^{o(1)}N^2 E.
+\]
+The analogous joint variance is therefore
+\(T^{4/3+o(1)}+T^{o(1)}N^2E/Q\).
+The real phase now splits into the early chirp
+\(e(\theta ab\,s)\) and the **one-coordinate** cross kernel
+\(e(-\theta ab\,t)\), rather than the two-coordinate symplectic
+form of two mixed quadratic tags. At \(\theta=\ell/q\) with
+coprime ordinary moduli \(p,q\) and \((\ell,q)=1\), its tensor
+operator with the original residue kernel costs \(p\sqrt q\),
+but the small rational \(\theta\) bank is not known to retain
+the required real-tag precision.
+
+A **full-product tag** \(J_2=H abcd\) gives a stronger bare
+statement: at each fixed \(p,k\), the real \(L^2\) error is
+\(T^{4/3+o(1)}\) without any ordinary-bank average. Indeed each
+nonzero integer \(J_2\) fixes \(P=abcd\) up to divisors of \(J_2\),
+and then all ordered root factors have subpower multiplicity.
+This argument even permits arbitrary bounded, real-angle-independent word phases on the
+nonzero tags, as long as the physical zeros retain phase 1.
+The real cross kernel for \(J_2\) is symplectic on the two product
+coordinates \((ab,sab),(cd,tcd)\). The improvement is in the
+precision or operator shape, not an independent suppression
+of the untouched physical equality mass.
+
+
+### Cheap linear tags: the short-band Fejér obstruction
+
+With the linear real tag \(e(\theta H)\), all four individual
+residue weights factor as ordinary linear-angle sums. A Fejér
+restriction \(|H|<L_0\) improves the rational alias allowance
+to \(T^{o(1)} L_0E^2/Q\), because the untagged shifted physical
+mass is at most \(E\) at each fixed \(H\) by Cauchy. However,
+for one stock put
+\[
+  B_p(\theta)=
+    \sum_{r\bmod p}\left|\sum_{a\equiv r\bmod p}w_a e(a\theta)\right|^2.
+\]
+Its Fourier support, and hence that of \(B_p^2\), is in \(p\mathbb Z\).
+The finite-field norm bound after the positive Fejér convolution
+is exactly constant when \(L_0\le p\), since all its nonzero
+frequencies are killed. The constant is
+\(p\int B_p^2=p\sum_{p\mid h}r_A(h)^2\ge E\).
+For the last bound, the Fourier transform of \(r_A(h)^2\)
+is a convolution of two nonnegative second-moment functions;
+the \(0\)-numerator term alone in ordinary modulo-\(p\)
+orthogonality gives \(E/p\).
+Thus this cheap arrangement has no strictly low independent
+upper in precisely the regime in which the alias gain is easy.

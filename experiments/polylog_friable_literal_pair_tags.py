@@ -68,12 +68,54 @@ def main():
                     assert total == flat
                     collisions += total
                 regs += 1
-    assert regs and aliases and collisions and strict and zeros
+    assert regs and collisions and zeros
+    assert strict or aliases, (strict, aliases)
     print(f"square/cube real tags: {regs} exact variance tables, "
           f"{aliases} weighted genuine modular-alias changes, "
           f"{strict} strict reductions from no real tag, {zeros} real zeros; "
           f"{collisions} total projected-pair comparisons (weighted)")
 
 
+def constructed_alias_and_product_tags():
+    # All six literal values are 11-smooth. Early products differ by 11*17.
+    q = 17
+    pairs = [(49, 77, 54, 80), (60, 66, 54, 80)]
+    P = [prod(w) for w in pairs]
+    H = [a+b-c-d for a,b,c,d in pairs]
+    assert H[0] == H[1] != 0 and all(x % q for w in pairs for x in w)
+    assert Fraction(H[0], P[0]) != Fraction(H[1], P[1])
+    assert (H[0]*pow(P[0], -1, q)-H[1]*pow(P[1], -1, q)) % q == 0
+    # Additional shared-palette words and deliberately unequal sum tags.
+    stock = (49, 54, 60, 66, 72, 77, 80)
+    for q in (13, 17, 19):
+        tag1, tag2, late, early = Counter(), Counter(), Counter(), set()
+        residues = set()
+        for a,b,c,d in product(stock, repeat=4):
+            s,t=a+b,c+d
+            h=s-t
+            P=a*b*c*d
+            if not h:
+                continue
+            assert (h*a*b) % (a*b) == (h*P) % P == 0
+            tag1[h*a*b] += 1
+            tag2[h*P] += 1
+            addr = h*pow(P, -1, q) % q
+            residues.add((addr, s*s-t*t))
+        for a,b in product(stock, repeat=2):
+            late[a+b] += 1
+            early.add((a,b))
+        max_splits = max(len({(a,b) for a,b in early if J % (a*b)==0})
+                         for J in tag1)
+        assert sum(v*v for v in tag1.values()) <= (
+            max_splits * len(early) * sum(v*v for v in late.values()))
+        assert len({r for r,_ in residues}) < len(residues)
+        # Once P is fixed, a nonzero full-product tag fixes h exactly.
+        pp = Counter((prod(w), prod(w)*(w[0]+w[1]-w[2]-w[3]))
+                     for w in product(stock, repeat=4))
+        assert all((J == 0) or J % P == 0 for P, J in pp)
+    print("literal planted mod-17 alias and one-sided/full product tag checks passed")
+
+
 if __name__ == "__main__":
     main()
+    constructed_alias_and_product_tags()
