@@ -60,6 +60,9 @@ The affine-pair upper now saves below the **actual progression occupancy** for s
 
 A [same-word Kloosterman chirp](notes/polylog-friable-energy-unmasked-kloosterman-sideband.md) supplies positive genuine nonzero shifted mass **without adaptive parity slicing**. The exact cubic Gram and a simpler shared-owner signed Gram expose the missing all-owner covariance rather than pricing it.
 
+The [linked two-orientation square](notes/polylog-friable-energy-linked-squared-sideband.md) supplies a signed coefficient on the same true words after removing both fixed axes and its moving annihilator. Subtracting the actual frequency diagonal permits removal of \(o(\sqrt p)\) arbitrary adaptive affine lines; the whole centered norm remains at its usual scale. At even ordinary prime-power depth the complete primitive simple-lag coefficient cancels exactly, while incomplete shells require genuine Hensel-lift discrepancy and their slopes provably cannot all fit a short menu. Neither supplier yet has a globally sufficient receiver.
+
+
 [Selection evidence](checkpoints/2026-12-15-upstream-selection.md) is
 historical. No external claim or submission was made.
 
