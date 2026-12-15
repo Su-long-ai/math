@@ -202,3 +202,70 @@ The below-target noise estimates are genuinely
 on the more flexible same carrier; the signed
 upper retaining its exact physical constant is
 still not established.
+
+
+## 4. Complete polynomial retunes and the outer-only operator
+
+One can eliminate all modular aliases at every fixed even
+order k using the same common real parameters \(z_j\):
+retain addition of
+\(H\sum_{j=0}^{k-1} z_j P^j\) to each phase.
+Real completion gives the true integer equations
+\(\sum_i \pm H_i P_i^j=0\) for \(0\le j<k\).
+Vandermonde forces the signed H-sum separately within
+each literal P-group to be zero. A group of size one
+is impossible in the off-equality moment, and once
+the equations hold all the native rational characters
+also cancel, at **any** ordinary primes.
+For a group of size s, choose its one true outer pair
+(\(T^{2/3+o(1)}\) possibilities), freeze all but two
+h-lanes and use \(E N^{2(s-2)}\).
+With at most \(k/2\) groups this again gives norm
+\(\ll T^{1/3+o(1)}\sqrt{E+T^{2/3}}\).
+This is over the full retune torus. A very narrow chosen
+archimedean sign box may have negligible density; the
+moment is not a claim on that box.
+
+The outer phase matrix \(M(a,d)=e_p(t(a-d)/(AD)^m)\)
+also has a genuinely square-root operator bound on large
+ordinary banks after complete t averaging. Assume \(m>1\)
+and remove the fixed scalar primes from the variable
+palettes. Expand \(\operatorname{Tr}(MM^*)^s\) into
+an alternating \(2s\)-slot real phase relation.
+Delete immediate backtracks (two adjacent equal opposite
+neighbors) at cost one free true root each. In a remaining
+cycle, each prime unique to one A-slot divides the
+literal nonzero difference \(D_{i-1}^{m-1}-D_i^{m-1}\),
+by combining that A-slot's two incident terms and
+reducing the normalized numerator at the prime.
+The symmetric statement holds for D-slots.
+Shared primes have a witness in another slot of the
+same physical palette. For each side, expose slots forward
+or reverse; the two orders reconstruct a product equal
+to that side's total shared prime weight. With all
+opposite labels already known, enumerate the unique
+prime factors by the divisor count on the indicated
+true difference. Without the opposite labels first,
+drop that enumeration, still keeping the dyadic unique
+weights. If their log-heights sum to \(U_A,U_D\), the
+first-D order gives total exponent
+\(s/3+(U_D-U_A)/6\), and first-A gives the reverse
+difference. Choose the smaller after freezing those
+dyads. The nonbacktracking count is \(\ll T^{s/3+o(1)}\)
+and with backtracks it is \(\ll T^{(s+1)/3+o(1)}\).
+Ordinary prime alias averaging and fixed large s thus
+give \(\|M\|_{\rm op}\ll T^{1/6+\epsilon}\) on a
+density-one bank when its scale is sufficiently large.
+This bounds arbitrary independent row/column masks on
+the **outer** phases. It does not control
+\(|F_B(t/P^m;p)|^2\), which depends jointly on both
+indices; treating it as a separable mask would lose
+the protected true energy.
+
+[Exact development replay](https://github.com/Su-long-ai/math/actions/runs/49672066266/job/152998552320) checked 858,789
+literal coefficient congruences (498,333 heavy
+partial-bijection checks), 57,088 nonidentical signed
+relations, 12 joint modular readings, three fully
+summed finite character checks and nine common real
+and modular readings. The zero term is checked separately
+from the alias/noise parts, not discarded as a diagonal.
