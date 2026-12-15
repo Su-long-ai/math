@@ -231,3 +231,271 @@ preserves the real offset throughout. The cutoff on \(c_\chi\)
 depends on both the full character and the actual angle,
 so the completed Gram above cannot be applied unchanged to
 the remaining weak weights.
+
+
+## 5. What genuine rational tangency does supply
+
+Keep two literal words with the **same** \(H=h\). Rewrite
+their forms at \(v=1+V,w=1+W\):
+\(F_{\mathbf x}=h+sV+tW+aVW\), where \(s=a+b,t=a-c\) and
+\(J=ah-st=bc-ad\). For a rational nonaxial contact
+\((V_0,W_0)\) of two nondegenerate curves, their gradient
+ratio \(\lambda\) gives the exact identity
+\[
+  F_{\mathbf x'}-\lambda F_{\mathbf x}
+     =\mu(V-V_0)(W-W_0),\qquad \mu=a'-\lambda a .
+\]
+The determinant of the bilinear form changes under this
+rank-one update by a multiple of \(F_{\mathbf x}(V_0,W_0)=0\).
+Hence \(J'=\lambda^2J\). If \(h\ne0\) and the words are
+distinct and nonaxial, \(\mu\ne0,\lambda\ne1\) and
+\(K=h(1-\lambda)=\mu V_0W_0\ne0\).
+
+Assume \(s,t,J\ne0\). Then the two numbers
+\(\mu s V_0,\mu t W_0\) have sum \(-h\mu-aK\) and product
+\(\mu stK\), forcing
+\[
+ Z^2=(h\mu+aK)^2-4\mu stK.
+\]
+For fixed rational \(\lambda\), clear its denominator:
+\(\mu\), \(K\), and also \(Z\) have denominators dividing it.
+The leading coefficient in the resulting quadratic is the
+square \(h^2\), while its discriminant is a nonzero
+multiple of \(-16K^2 stJ\). Completing the square now
+gives a **difference of two integer squares equal to a
+fixed nonzero polynomial-height integer**. Thus there are
+only \(X^{o(1)}\) possible \(a'\) for each \(\lambda\),
+and then at most two contact points and corresponding words.
+
+Orient the pair by \(|J'|\le |J|\). If \(J=r j^2\) with
+signed squarefree \(r\), the possible \(\lambda\)'s are
+\(\pm j'/j\), \(1\le j'\le j\). This bounds the nonaxial
+exact neighbours by \(j X^{o(1)}\). One can also obtain
+\(N X^{o(1)}\) per word (fixing \(a'\) and solving a
+binary norm equation in the general eliminant), so the
+useful gate is \(\min(N,j)X^{o(1)}\). For example
+\(|r|>X^{5/3+\epsilon}\) gives fewer than
+\(X^{1/6-\epsilon/2+o(1)}\) such neighbours per word.
+At a dyad \(|J|\asymp X^\alpha\) and \(|a|\ge X^{1-o(1)}\),
+fixing three roots forces the fourth into an interval
+of length \(O(1+X^{\alpha-1+o(1)})\); the genuine AP cap
+gives at most \(N^3 X^{(\alpha-1)_+/3+o(1)}\) first words.
+For a single prescribed \(r\), on the private-palette full
+height sector one also has \(N^3 X^{o(1)}\) first words:
+\(r j^2\equiv bc\bmod a\); since \((a,bc)=X^{o(1)}\),
+after dividing \((a,r)\) the usual prime-power root
+count and \(j\ll X\) give at most \(X^{o(1)}\) possibilities
+for fixed \(a,b,c\). It is the intermediate large square
+divisor inventory, not the fixed-squareclass count,
+that remains uncontrolled.
+
+For the separate axis \(V_0=0\) and \(h\ne0\), one has
+\(W_0=-h/t\), \(t'=t\), and
+\(t(b'-b)=(a'-a)(b-d)\). Let
+\(R\asymp\max(|t|,|a'-a|)\), \(g=(t,a'-a)\).
+Choose \(a,b\) freely, \(c\) in a true interval of
+length \(O(R)\), \(g\mid t\), and \(a'\) in the actual
+step-\(g\) progression of length \(O(R)\). One of \(b',d\)
+is then in a progression with step comparable to \(R/g\)
+and the other is determined. The two remaining roots are
+determined by \(t'=t\) and the same \(h\). The real occupancy
+cap gives \(X^{o(1)}N^2 R^{1/3}X^{1/3}\le X^{4/3+o(1)}\)
+axis pairs, excluding the identical word. The other
+axis is symmetric.
+
+There is also a cheap large common-divisor filter for the
+nonzero-\(h\) case. Put \(d_1=(h,s),d_2=(h,t)\), \(d_0=(d_1,d_2)\)
+and \(D_0=[d_1,d_2]\). Then \(d_0D_0=d_1d_2\ge(h,J)\).
+Fix \(a,b\), choose the actual \(d_1\mid s\) and
+\(d_0\mid d_1\), choose \(c\equiv a\bmod d_0\), then
+charge \(d_2\mid t\) and choose \(d\) in its congruences
+\(d\equiv-c\bmod d_1,\ d\equiv b\bmod d_2\).
+On each dyad this costs \(X^{o(1)}N^2
+(X^2/(d_0D_0))^{1/3}\), including the case of overlap.
+Using the \(N X^{o(1)}\) neighbour bound pays
+\((h,J)>X^{1/2+\epsilon}\). This leaves the unbounded
+square factors of \(J\) and ordinary nonzero modular
+tangencies, whose signed cancellation is not supplied by
+counting exact rational contacts.
+
+
+## 6. Three orientations force same-modulus projectivity
+
+Use the three genuine signed orientations
+\((a,b,c,d),(a,b,d,c),(a,-c,d,-b)\), keeping the same real
+\(h=H\). Write \(s_1=a+b,s_2=a-c,s_3=a-d\),
+\(x_i=s_i-h/2\), and \(D_i=s_i'-s_i\), with the other
+word having the same literal \(h\). The three eliminant
+discriminants in the shifted variables are
+\[
+ Q_{ij}=(hD_k/2-x_iD_j-x_jD_i)^2
+                +4(hx_k/2-x_i x_j)D_iD_j,\quad\{i,j,k\}=\{1,2,3\}.
+\]
+Indeed \(\Delta a=(D_1+D_2+D_3)/2\) and the bilinear
+determinant in the \(i,j\) orientation is \(h x_k/2-x_i x_j\).
+The polynomial identity
+\[
+   \sum_{i<j} Q_{ij}
+       =\sum_{i<j}(x_iD_j-x_jD_i)^2+
+                                   \frac{h^2}{4}\sum_i D_i^2
+\]
+rules out three exact rational tangencies between distinct
+same-\(h\) words when \(h\ne0\), including all zero-component
+axes. For \(h=0\) they instead force actual projectivity.
+
+There is a stronger arithmetic statement. Work over
+\(\mathbb F_p\) for \(p\equiv3\bmod4\), and suppose \(h\)
+is a unit. Put \(z=2(x\times D)/h\), so \(D\cdot z=0\).
+The three conditions are cyclically
+\[
+ z_1^2+D_1^2+2(D_3 z_3-D_2 z_2)=0.
+\]
+Let \(u=D+z\), \(v=D-z\). Summing the conditions and using
+\(D\cdot z=0\) gives \(\sum u_i^2=\sum v_i^2=0\).
+The individual conditions now give
+\(u_2^2+v_3^2=u_3^2+v_1^2=u_1^2+v_2^2=0\).
+Since \(-1\) is a nonsquare, \(u=v=0\) and hence \(D=0\).
+For \(h=0\bmod p\) the discriminants are the three squared
+projective minors instead. This acts on the very same
+raw physical words even for modular tangencies.
+
+Tensoring the three complete square-level Grams with
+independent character axes on a single \(p^2\) thus kills
+all nondegenerate \(h\)-unit pairs not congruent modulo \(p\);
+on actual \(h=0\) it imposes projectivity modulo \(p\).
+A conservative physical self-pair tax from this tensor
+is \(p^3 N^2\) after square rooting (or eliminate offzero
+\(h\) before Cauchy to replace \(N^4\) self pairs by \(E\)).
+Congruent last-layer pairs still survive. The leading sign
+of their product is not universally negative: for
+\(\mathbf x=(11,17,13,13)\), \(h=2\) and
+\(\mathbf e=(7,-5,3,-1)\), the three discriminants of
+the perturbation are \(11332,47428,3748\), positive
+integers. There are primes \(p\equiv3\bmod4\) splitting
+all three positive squareclasses (apply Dirichlet in an
+appropriate congruence class; their generated rational
+squareclasses do not include \(-1\)). This gives positive
+generic local contributions for the constructed
+\(\mathbf y=\mathbf x+p\mathbf e\), not a claim that
+those physical words are genuine smooth stocks.
+The surviving same-residue signed covariance still
+requires an arithmetic estimate.
+
+## 7. Linked triangle removes one power of the mean tax
+
+The three crossed kernels can share the same three
+character variables instead of using six independent
+ones. On \(q=p^2\) put
+\[
+ T_{\rho,\eta,\zeta}(\mathbf x)=
+ K^1_{\rho,\eta}(\mathbf x)
+ \overline{K^2_{\rho,\zeta}(\mathbf x)}
+ K^3_{\bar\eta,\bar\zeta}(\mathbf x).
+\]
+Opening their Gauss forms and completing the shared
+variables gives precisely
+\[
+ \mathbb E_{\rho,\eta,\zeta}T_{\rho,\eta,\zeta}(\mathbf x)
+  = \frac{\varphi(q)^6}{q^6}\,
+      \mathbb E_{v,w,z\in U_q}
+       \mathcal R_q(F_1(v,w))\mathcal R_q(F_2(v,z))
+       \mathcal R_q(F_3(w,z^{-1})).
+\]
+For a literal \(h=0\) word, assume
+\(s,t,u,J_1,J_2,J_3,ad+bc\) are units modulo \(p\)
+(with each \(J_i\) the corresponding bilinear determinant).
+The first two forms \(sV+(t+aV)W\),
+\(sV+(u+aV)Z\) in \(V=v-1,W=w-1,Z=z-1\)
+give \(W=-sV/(t+aV),\,Z=-sV/(u+aV)\).
+Multiplying the third form by the unit \(z\) gives
+\(tW-uZ-cWZ\); after substitution this is
+\[
+       -\frac{s(ad+bc)V^2}{(t+aV)(u+aV)} .
+\]
+Thus the only base common root is \((v,w,z)=(1,1,1)\).
+Its three lifts have rank two, with the third linear
+form equal to the first minus the second.
+The normalized lift average of their Ramanujan product is
+\(1/(p-1)^2\), by expansion in the one free unit frequency.
+Accounting for the \(1/(p-1)^3\) base probability gives
+the exact positive word mean
+\[
+                   \frac{p-1}{p^6}.
+\]
+Real integration against \(e(\theta h)\) first kills the
+nonzero actual \(h\), with no integer alias. On generic
+true words one can exclude all the listed finitely many
+bad integer prime factors by a literal divisor average
+over ordinary \(p>y\). The zero determinant *as an
+integer* is diagonal on \(h=0\).
+
+The same Fourier change of variables leaves a now
+coupon-free twist-space coefficient
+\[
+ B_{\mathbf x}(\alpha,\beta,\gamma)=
+   \mathbb E_{v,w,z\in U_q}
+      \mathcal R_q(F_1(v,w))
+      \mathcal R_q(F_2(v/\alpha,z))
+      \mathcal R_q(F_3(w/\beta,\gamma/z)).
+\]
+In this notation \(T_{\rho,\eta,\zeta}\) is the full
+unit Fourier transform of \(B_{\mathbf x}\), in Haar
+probability, with overall scale \(\varphi(q)^9/q^6\).
+In particular its Gram across two words is
+\(\varphi(q)^{15}/q^{12}\) times
+\(\mathbb E_{\alpha,\beta,\gamma}B_x\overline{B_y}\).
+
+For each base twist, eliminate \(w,z\) from the first
+two forms. The remaining base eliminant is
+\[
+ \begin{split}
+ P_x(v)={}&\gamma(av-\alpha d)
+                  [d(a+\beta c)-a(b+\beta d)v]\\
+          &+(\alpha c-bv)[b(\beta a+c)v-c(\beta b+d)].
+ \end{split}
+\]
+A simple common base root is transverse and contributes
+zero across lifts. At an isolated critical root with
+rank two, the single signed lift term is exactly
+\((p\mathbf1_{\delta=0}-1)/(p-1)^6\); \(\delta\) is
+affine in the actual three twist lift digits. When
+comparing two words, distinct linear parts of their
+offsets that are not proportional give zero covariance.
+Thus the outstanding algebra is common **tangencies of
+the two twist discriminant surfaces**, with one further
+signed affine compatibility condition, not merely a
+pairwise occurrence of double roots. At the identity
+twist on the true words the log-normal is
+\((-s,-t,u)\), so the true shared ray still yields a
+nonzero matched contribution. No norm bound for all
+the other twist tangencies is asserted here.
+
+
+One useful trace parametrization of this branch uses
+\[
+ M_1=\begin{pmatrix}-b&d\\a&-c\end{pmatrix},\quad
+ M_2=\begin{pmatrix}-b&c\\a&-d\end{pmatrix},\quad
+ M_3=\begin{pmatrix}c&-b\\a&-d\end{pmatrix},\quad
+ I_\gamma=\begin{pmatrix}0&\gamma\\1&0\end{pmatrix}.
+\]
+The eliminant is the fixed-point equation of the product
+\(\operatorname{diag}(\alpha,1)\operatorname{adj}(M_2)
+ I_\gamma M_3\operatorname{diag}(1,\beta)M_1\).
+Its scalar determinant is
+\(\alpha\beta\gamma(bc-ad)(bd-ac)(cd-ab)\).
+Use normalized coordinates
+\(U=\alpha c/d,\ V=\beta b/d,\ W=\gamma a^2/(bc)\) and
+\(R=ad/(bc),\ T=bd/(ac),\ L=cd/(ab)\). Dividing the
+trace by \(-bcd\) gives
+\[
+  A(V,W)-U A(RV,TW),\qquad
+  A(V,W)=1+V+W+LVW .
+\]
+The normalized determinant is
+\(UVW(1-R)(1-T)(1-L)\). On the real \(h=0\) words the
+factor \((1-R)(1-T)(1-L)=(stu/(abc))^2\) is already a
+rational square. In particular a branch point can only
+occur on the square-product subtorus. This trace formula
+describes the whole branch in three linked parameters;
+a common tangency bound across distinct true words does
+not follow from its square factor.
