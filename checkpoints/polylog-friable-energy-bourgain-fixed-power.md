@@ -163,3 +163,100 @@ gcd is not removed by this estimate; exact Mellin integration recovers
 its Euler factor. A high-power primitive chirp removes all distinct
 unit pairs algebraically, leaving the actual shared-prime pair
 inventory, not a decisive signed cancellation of it.
+
+
+## Macroscopic swaps and same-real synchronized phases (14:25 UTC)
+
+[Macroscopic and phase ledger](../notes/polylog-friable-energy-macro-swap-phase.md).
+A true reduced denominator prime must occur in at least two slots;
+an opposite-edge matching gives a macroscopic \(M^{5/3}\) denominator
+budget and handles mixed already-present/absent labels. The
+forward-height and bin-entropy hypotheses are explicit. A distinct
+exact phase mark preserves the original real \(u\)-sum and pays
+modular aliases at \(E/P\), not \(N^4/P\). The simultaneous original
+and retuned real-zero equations have rank two away from a paid
+single-ratio stock. Their corresponding near-identity and adjoint
+variance do not give a bounded inverse for the weak energy; a
+generic independent-mark recursion and spectral union do not have
+the required slack. No new overall energy exponent is asserted.
+
+
+## Proper two-dimensional modular charts (14:41 UTC)
+
+[Local box theorem](../notes/polylog-friable-energy-proper-modular-box.md):
+for \(p=X^{1/3+o(1)}\) the genuine stock meets any proper
+balanced two-dimensional chart of about \(p\) entries modulo
+\(p^2\) in at most \(p^{29/30+o(1)}\) actual roots. The bound
+uses actual smooth cofactors, rank-two affine traces, and
+separate small/large primitive normals. A box inverse
+theorem at the target energy remains missing; this excludes
+one concrete class of concentration but is not a proof of
+the global energy inequality.
+
+## Linked signed supplier and genuine native inverse (18:02 UTC)
+
+Still **OPEN** at the requested exponent. The
+[linked square-witness sideband](../notes/polylog-friable-energy-linked-squared-sideband.md)
+proves true signed mass after removing the moving self-line,
+and after true diagonal subtraction permits \(o(\sqrt p)\)
+arbitrary adaptive affine deletions. A simple two-pair probe
+vanishes exactly when both primitive coordinates are completed
+at ordinary prime-power depth; incomplete native response
+requires the real Hensel lift. Rational-slope words are paid
+at the product-diagonal scale, so multi-prime collision of
+the remaining genuine stationary addresses is near-diagonal
+when their scale product exceeds the stock weight.
+
+Independently, at a real private mark \(u\mid a\), completing
+only one chirp coordinate at \(Q=u^2\) keeps the old second
+endpoint and leaves the literal uncompensated phase
+\(e_u(-\beta hD/k)\) for an actual replacement \(uD\).
+One common subpower numerator handles two separate true
+replacements without moving their old endpoints. A useful
+shared arithmetic receiver or a second actual integer relation
+is still missing. In particular the short reciprocal band
+does not force a no-wrap relation.
+
+[Exact Actions run 49609499563](https://github.com/Su-long-ai/math/actions/runs/49609499563/job/152774589904)
+checked 428 rational witnesses, 360 squared coefficients,
+1,344 slope ledgers, 72 moving-line exclusions, four simple
+and tangent primitive lift comparisons, and 2,134 primitive
+single-coordinate completions with 14,322 live upper lifts.
+Actual finite counts are not a verification of an asymptotic
+energy exponent. Continue by testing a common preselected
+live frequency or genuine off-coarse digit excess without a
+mask-induced principal contribution.
+
+
+## Deep stencil and crossed digit baseline (18:21 UTC)
+Still **OPEN**. A single exact [native quadratic-stencil read](../notes/polylog-friable-energy-deep-native-stencils.md) reconstructs the true word at divisor cost; ordinary fixed-degree additive tests pair to exactly zero against its required frequency. The [fine-minus-coarse deep crossed filter](../notes/polylog-friable-energy-fine-crossed-native.md) is positive on retained crossed rows but its digit-masking principal is exact and must be removed before inferring a new centered lower. The [development replay 49612089107](https://github.com/Su-long-ai/math/actions/runs/49612089107/job/152783886017) verified 34 modular finite differences, three rational readouts and 23,023 fine-minus-coarse crosses, including 128 positive and 2,206 negative literal offdiagonal entries. Finite fixtures do not certify the main exponent.
+
+## Reciprocal full-stock donor versus true signed receiver (18:32 UTC)
+Still **OPEN** at the \(3/4-\delta\) exponent. The
+[absolute ordinary reciprocal receiver](../notes/polylog-friable-energy-ordinary-absolute-reciprocal.md)
+uses actual uncanceled smooth denominators, prime-interval
+differencing and true divisor-overlap accounting. All fixed
+absolute moments save a power at \( \beta_E>3\gamma/(3\gamma+1)\).
+The linked four-corner positive signal is real, but its
+product cancels the long denominator, so it does not
+contradict the signed upper.
+
+The [full reciprocal quartet transform](../notes/polylog-friable-energy-full-reciprocal-quartet.md)
+does retain the original energy with no adaptive sign:
+off-equality RMS is \(T^{17/24+o(1)}\), and its fixed
+\(m\)-th moments are bounded by \(T^{29m/39+o(1)}\),
+also at fixed literal numerator over sufficiently large
+ordinary prime intervals. The equality term is exactly
+the true zero rational read. The active-denominator receiver
+does not include that term; dropping it yields only an
+error estimate. The [rooted matrix receiver](../notes/polylog-friable-energy-rooted-matrix-lambda.md)
+permits arbitrary early and one-late physical factors.
+Its genuine parallel-intersection problem remains when
+both late roots carry arbitrary masks.
+
+[Exact Actions run 49615868801](https://github.com/Su-long-ai/math/actions/runs/49615868801/job/152797500324) checked 92 nonzero physical words, four separate exact zeros, eight modular variance ledgers, 5,160 partial marginals and 30 linked actual corners, alongside the previous native suite. Finite cases do not certify the asymptotic exponent.
+
+
+## Direct primitive cofactor planes (19:01 UTC)
+
+The [exact repeated-fibre count](../notes/polylog-friable-energy-repeated-cofactor-planes.md) is unconditional: after dividing the physical common gcd, choose genuine four-slot marks at relative height `beta > 15/16`. The entire stock on marker vectors with a second distinct primitive cofactor completion costs `X^{2/3+4(1-beta)/3+o(1)}`, below the target. The sixth Plücker minor couples the two unfilled smooth coordinates; pairwise small gcd is not assumed. This does not pay single-completion marker vectors, and the determinant scale cannot force repetition by a cardinality pigeonhole.
