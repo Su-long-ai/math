@@ -167,8 +167,16 @@ in one unit residue modulo \(Q\) has \(\chi(n)\) constant
 there, and can have \(U^{1/3-o(1)}\) members by pigeonhole
 because \(Q=U^{o(1)}\). Its twisted energy is precisely its
 untwisted energy, consistently with (1).
-This does not say the full cofactor stock concentrates its
-energy in one such residue. The missing positive step
+A nonsmooth functional comparison shows the (L^2) budget
+itself can be sharp. For a prime (Q), take all (Q-1) unit
+residues in each of (J) consecutive full (Q)-blocks.
+A primitive twist is one Dirichlet kernel of height (J) times
+an incomplete Gauss polynomial of height (O(\sqrt Qlog Q));
+its native multiples-of-(Q) gap energy is of order (J^3 Q^2),
+which is (N^3/Q), exactly the scale of the squared amplitude
+bound times (N), up to logarithms. That example is not smooth.
+Neither model says the full smooth cofactor stock concentrates
+its energy in such residue patterns. The missing positive step
 is an energy-weighted spread statement for the actual
 native two-shore words or an estimate that bypasses it.
 

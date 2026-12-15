@@ -332,7 +332,7 @@ def full_angle_long_label():
             for W in (max(whole),sorted(whole)[len(whole)//2]):
                 bases=tuple(p for p in whole if p<=W)
                 counts=Counter(prod(seq) for seq in product(bases,repeat=k))
-                assert max(counts)<=factorial(j*k)//factorial(j)**k
+                assert max(counts.values())<=factorial(j*k)//factorial(j)**k
                 signs=lambda seq:prod(1 if t%7<4 else -1 for t in seq)
                 exact=Counter()
                 modular=Counter()
