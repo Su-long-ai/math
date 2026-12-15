@@ -14,6 +14,7 @@ on:
       - 'experiments/polylog_friable_joint_tangency.cpp'
       - 'experiments/polylog_friable_native_suppliers.cpp'
       - 'experiments/polylog_friable_repeated_planes.py'
+      - 'experiments/polylog_friable_microscopic_countermodel.py'
       - '.github/workflows/polylog-friable-energy.yml'
 permissions:
   contents: read
@@ -55,3 +56,5 @@ jobs:
           /tmp/friable_native_suppliers
       - name: Verify primitive cofactor plane lattice and full sixth minor
         run: python3 experiments/polylog_friable_repeated_planes.py
+      - name: Verify the synthetic weighted microscopic countermodel
+        run: python3 experiments/polylog_friable_microscopic_countermodel.py
