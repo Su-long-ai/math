@@ -334,6 +334,85 @@ static void native_offzero_receiver_ledger(const std::vector<int>& roots,
               <<" B4-random-reference="<<(long double)n*n*n*n*reciprocals<<'\n';
 }
 
+using WideInt = __int128_t;
+
+static std::int64_t reduce_log(WideInt a, std::int64_t m) {
+    const auto b = std::int64_t(a % m);
+    return b < 0 ? b+m : b;
+}
+static std::int64_t pow_log(std::int64_t a, std::int64_t k, std::int64_t m) {
+    std::int64_t b=1;
+    for (; k; k>>=1) {
+        if(k&1) b=reduce_log(WideInt(a)*b,m);
+        a=reduce_log(WideInt(a)*a,m);
+    }
+    return b;
+}
+static std::int64_t log_digit_two(int u,int gap,int p) {
+    assert(p>2 && gap%p==0 && (gap/p)%p && u%p);
+    const std::int64_t m=std::int64_t(p)*p;
+    const auto inv=pow_log(u,std::int64_t(p)*(p-1)-1,m);
+    assert(reduce_log(WideInt(u)*inv,m)==1);
+    const auto a=reduce_log(WideInt(gap/p)*inv,m);
+    return reduce_log(WideInt(a)-WideInt(p)*a*a*((m+1)/2),m);
+}
+static void signed_native_log_fixture(const std::vector<int>& factors,
+                                       int X,int y,int q,int r,int t,int p,
+                                       int expectU,int expectV) {
+    assert(std::gcd(q,r)==1 && t>0 && p>y && factors[p]==p);
+    const auto m=std::int64_t(p)*p;
+    const int HU=X/q,HV=X/r,hU=r*t,hV=q*t;
+    assert(m>std::max(HU,HV));
+    std::vector<std::pair<int,std::int64_t>> U,V;
+    for(int u=1;u+hU<=HU;++u)
+        if(factors[u]<=y && factors[u+hU]<=y) U.emplace_back(u,log_digit_two(u,hU,p));
+    for(int v=1;v+hV<=HV;++v)
+        if(factors[v]<=y && factors[v+hV]<=y) V.emplace_back(v,log_digit_two(v,hV,p));
+    assert(!U.empty() && !V.empty() && (int)U.size()==expectU && (int)V.size()==expectV);
+    auto verify=[&](const auto& lane,int h) {
+        std::vector<std::int64_t> L;
+        for(auto [u,b]:lane) {
+            assert(reduce_log(WideInt(u)*b-h/p,p)==0);
+            L.push_back(b);
+        }
+        std::sort(L.begin(),L.end());
+        assert(std::adjacent_find(L.begin(),L.end())==L.end());
+    };
+    verify(U,hU); verify(V,hV);
+    const auto capU=std::min<std::size_t>(U.size(),32), capV=std::min<std::size_t>(V.size(),32);
+    const std::vector<std::pair<std::size_t,std::size_t>> seeds={
+        {0,0},{U.size()/2,V.size()/2},{U.size()-1,V.size()-1},
+        {0,V.size()-1},{U.size()-1,0}
+    };
+    Num checked=0,zeroPhysical=0,zeroLog=0;
+    for(auto [k,l]:seeds) {
+        const auto [s,w]=U[k]; const auto [z,j]=V[l];
+        const WideInt A=WideInt(s+hU)*z,B=WideInt(s)*(z+hV),C=(A-B)/t;
+        assert(A-B==C*t);
+        for(std::size_t i=0;i<capU;++i) for(std::size_t n=0;n<capV;++n) {
+            const auto [u,d]=U[i*U.size()/capU]; const auto [v,f]=V[n*V.size()/capV];
+            const WideInt a=WideInt(u+hU)*v,b=WideInt(u)*(v+hV);
+            assert((a-b)%t==0);
+            if(a==b) { ++zeroPhysical; assert(WideInt(q)*u==WideInt(r)*v); }
+            const bool at0=reduce_log(WideInt(d)-f,m)==0;
+            if(at0) {
+                ++zeroLog;
+                if(m>std::int64_t(r)*HV+std::int64_t(q)*HU) assert(a==b);
+            }
+            const WideInt R=B*r*v-A*q*u-C*u*v;
+            assert(R*t==B*a-A*b);
+            assert((C*u-B*r)*(C*v+A*q)==-A*B*r*q-C*R);
+            const bool eq=reduce_log(WideInt(d)-f-w+j,m)==0;
+            assert(eq==(R%m==0));
+            if(C && eq) assert((-A*B*r*q-C*R)%p != 0);
+            ++checked;
+        }
+    }
+    std::cout<<"native signed log X="<<X<<" q:r:t:p="<<q<<':'<<r<<':'<<t<<':'<<p
+             <<" lane-bins="<<U.size()<<':'<<V.size()<<" compared="<<checked
+             <<" center-exact="<<zeroPhysical<<" center-modular="<<zeroLog<<'\n';
+}
+
 // Exact cofactor Cauchy, including noncoprime labels and physical gaps.
 static void cofactor_pair_ledger(const std::vector<int>& roots,
      const std::vector<int>& sums,const std::vector<int>& p,int X,int y,Num E,int mode) {
@@ -354,7 +433,8 @@ static void cofactor_pair_ledger(const std::vector<int>& roots,
         dif.push_back(pair_counts(support(p,X/q,y,false),X/q,true));
     }
     Num Ctotal=0,B0=0,Blow=0,Bshort=0,Bproper=0,Blow3=0,Bcoprime=0,Bnoncoprime=0;
-    Num properNonzeroCells=0, rich16=0;
+    Num properNonzeroCells=0, rich16=0, logBest=0;
+    int logQ=0,logR=0,logT=0,logP=0,logN=0,logM=0;
     Wide crossLong=0, squareLeft=0, squareRight=0;
     std::vector<Num> topBurden(bank.size(),0);
     std::vector<std::vector<Num>> coveredRight(bank.size(),std::vector<Num>(bank.size(),0));
@@ -401,6 +481,13 @@ static void cofactor_pair_ledger(const std::vector<int>& roots,
                 if(!t) B0+=term;
                 else {
                     if(g==1) Bcoprime+=term; else Bnoncoprime+=term;
+                    if(t>0 && g==1 && term>logBest) {
+                        const int lp=p[t];
+                        if(lp>y && lp>2 && std::int64_t(lp)*lp>std::max(H,K)
+                            && (t/lp)%lp) {
+                            logBest=term; logQ=q; logR=r; logT=t; logP=lp; logN=a; logM=b;
+                        }
+                    }
                     if(std::abs(t)<=short_bound) Bshort+=term;
                     if(std::min(a,b)<=1) Blow+=term;
                     if(std::min(a,b)<=3) Blow3+=term;
@@ -435,6 +522,11 @@ static void cofactor_pair_ledger(const std::vector<int>& roots,
     if(mode==10) {
         // Same exact q,r,t and same proper coloured sector in both squares.
         assert(squareLeft==squareRight && crossLong<=squareLeft);
+        if(logBest) signed_native_log_fixture(p,X,y,logQ,logR,logT,logP,logN,logM);
+        else {
+            assert(X < (1<<16));
+            std::cout<<"native signed log X="<<X<<" no eligible finite cell\n";
+        }
         std::vector<std::size_t> order(bank.size());
         std::iota(order.begin(),order.end(),0);
         std::sort(order.begin(),order.end(),[&](auto i,auto j) {

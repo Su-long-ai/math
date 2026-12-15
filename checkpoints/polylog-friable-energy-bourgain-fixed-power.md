@@ -49,3 +49,6 @@ The [new same-cell alignment regression](https://github.com/Su-long-ai/math/acti
 [Three native receiver tests](../notes/polylog-friable-energy-native-second-readings.md) record the coprime-color mark supply, the rough-prime mean-square and two-digit log thresholds, and a four-mark estimate if a genuinely independent small normal is supplied. These are new quantitative receiver bounds and missing supplies, not claimed improvements to the unconditional \(X^{1-\eta}\) theorem.
 
 The double-cofactor gate now pays either native lane up to \(X^{1/20-\epsilon}\) by a sharper first moment. An exact popular-sum version allows larger mark banks while retaining only true diagonal and short-\(t\) cells on that sum level. The native even-cycle trace is equivalent up to subpower losses to monochromatic-\(t\) inventory moments, not an automatic extra cross-gap constraint.
+
+
+The [latest literal signed two-digit regression](https://github.com/Su-long-ai/math/actions/runs/49504409423/job/152402747281) passed its five native cofactor cases and 25,600 mixed arithmetic checks. The [six-mark and early curve receivers](../notes/polylog-friable-energy-six-mark-and-early-curves.md) isolate two new sufficient supplies; neither supply is presumed.
