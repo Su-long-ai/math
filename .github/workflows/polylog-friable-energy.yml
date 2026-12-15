@@ -21,6 +21,7 @@ on:
       - 'experiments/polylog_friable_complementary_edges.py'
       - 'experiments/polylog_friable_fermat_character_kernels.py'
       - 'experiments/polylog_friable_distinct_dilates.py'
+      - 'experiments/polylog_friable_determinant_product_tag.py'
       - '.github/workflows/polylog-friable-energy.yml'
 permissions:
   contents: read
@@ -77,3 +78,6 @@ jobs:
 
       - name: Verify exact dependent-block deletion and distinct dilates
         run: python3 experiments/polylog_friable_distinct_dilates.py
+
+      - name: Verify determinantal product stationary tags on the true factor split
+        run: python3 experiments/polylog_friable_determinant_product_tag.py
