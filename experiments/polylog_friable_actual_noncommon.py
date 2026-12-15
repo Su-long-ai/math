@@ -65,7 +65,90 @@ def newton():
     return checks
 
 
+def high_digits():
+    """Polynomial lift identity and exact safe-slope projection; mock bad sets."""
+    u=(2,3,-4,-7)
+    true_v=(21,18,10,8)
+    assert dot(u,true_v)==0 and len(set(abs(x*y) for x,y in zip(u,true_v)))==4
+    det=2*7-3*4
+    cells=lifts=char_checks=0
+    for p in (29,37,41):
+        assert p%4==1
+        q=p*p
+        units=p*(p-1)
+        squares={x*x%p for x in range(1,p)}
+        bad={1,4}
+        def exponent(v,k,l):
+            H=dot(u,v)
+            R=det*prod(v)%q
+            J=H*R%q
+            return (H*(k*pow(R,-1,q)+l*R)+2*J**2+3*J**3)%q
+        for first in product(range(1,6),repeat=3):
+            r3=(-dot(u[:3],first)*pow(u[3],-1,p))%p
+            if not r3:
+                continue
+            r=first+(r3,)
+            assert dot(u,r)%p==0
+            rr=det*prod(r)%p
+            a=next(a for a in range(1,p) if
+                   all(a*b*c%p not in bad and 2*a*b*c%p not in bad for b,c in zip(u,r)))
+            x=next(x for x in range(1,p) if x!=a and x*(a-x)%p not in squares)
+            k=x*rr%p
+            l=(a-x)*pow(rr,-1,p)%p
+            assert k*l%p not in squares
+            base=exponent(r,k,l)
+            for i,(b,c) in enumerate(zip(u,r)):
+                slope=a*b*c%p
+                phase_bins=set()
+                for t in range(p):
+                    v=r[:i]+(c*(1+p*t),)+r[i+1:]
+                    diff=(exponent(v,k,l)-base)%q
+                    assert diff==p*(slope*t%p)
+                    phase_bins.add(diff)
+                    lifts+=1
+                assert phase_bins==set(range(0,q,p))
+            cells+=1
+
+        rt=tuple(v%p for v in true_v)
+        R0=det*prod(rt)%p
+        a=next(a for a in range(1,p) if
+               all(a*b*c%p not in bad and 2*a*b*c%p not in bad for b,c in zip(u,rt)))
+        x=next(x for x in range(1,p) if x!=a and x*(a-x)%p not in squares)
+        assert exponent(true_v,x*R0%p,(a-x)*pow(R0,-1,p)%p)==0
+
+        for g in range(2,q):
+            if g%p:
+                logs={pow(g,d,q):d for d in range(units)}
+                if len(logs)==units:
+                    break
+        else:
+            raise AssertionError("missing primitive root")
+        h=logs[1+p]
+        assert h%(p-1)==0
+        for r in (1,4):
+            for slope in (1,7,p-1):
+                j0=slope*pow(h//(p-1),-1,p)%p
+                js=range(j0,units,p)
+                assert len(js)==p-1 and all(j*(h//(p-1))%p==slope for j in js)
+                for v,d in logs.items():
+                    ratio_log=(d-logs[r])%units
+                    phases=[j*ratio_log%units for j in js]
+                    if v%p==r:
+                        z=((v*pow(r,-1,q)%q)-1)//p
+                        assert all(a==(p-1)*(slope*z%p) for a in phases)
+                    else:
+                        # Uniform coset of a nontrivial roots-of-unity subgroup.
+                        m=len(set(phases))
+                        assert m>1 and (p-1)%m==0
+                        assert set(phases)=={(phases[0]+k*(units//m))%units for k in range(m)}
+                    char_checks+=1
+    return cells,lifts,char_checks
+
+
 if __name__=="__main__":
     m,N=source()
     n,h=hetero()
     print(f"true late source: {m} exact short solutions in {N} literal candidates; {n} finite heterogeneous cells, {h} Euler-candidate cells excluded transversally; {newton()} Newton fingerprints")
+
+    c,l,z=high_digits()
+    print(f"safe late slopes: {c} base cells, {l} exact top-digit lifts, {z} exact unit character projections; genuine (42,54;40,56) retained")
