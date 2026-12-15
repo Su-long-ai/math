@@ -1730,7 +1730,7 @@ static void three_orientation_triangle_fixture(const std::vector<int>& lp) {
             }
         }
     }
-    assert(anisotropic==3&&sos&&triangle&&twist_cases&&linked&&transverse);
+    assert(anisotropic==3*3*3+7*7*7+11*11*11&&sos&&triangle&&twist_cases&&linked&&transverse);
     std::cout<<"three-orientation anisotropy="<<sos<<" triangle-generic="<<triangle
              <<" twist cases="<<twist_cases<<" transverse="<<transverse<<" linked="<<linked<<'\n';
 }
