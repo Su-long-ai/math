@@ -20,6 +20,7 @@ on:
       - 'experiments/polylog_friable_signed_product_kernel.py'
       - 'experiments/polylog_friable_complementary_edges.py'
       - 'experiments/polylog_friable_fermat_character_kernels.py'
+      - 'experiments/polylog_friable_distinct_dilates.py'
       - '.github/workflows/polylog-friable-energy.yml'
 permissions:
   contents: read
@@ -73,3 +74,6 @@ jobs:
 
       - name: Verify Fermat quotient cosets and complete multiplicative-character kernels
         run: python3 experiments/polylog_friable_fermat_character_kernels.py
+
+      - name: Verify exact dependent-block deletion and distinct dilates
+        run: python3 experiments/polylog_friable_distinct_dilates.py
