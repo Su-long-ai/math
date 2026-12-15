@@ -22,6 +22,7 @@ on:
       - 'experiments/polylog_friable_fermat_character_kernels.py'
       - 'experiments/polylog_friable_distinct_dilates.py'
       - 'experiments/polylog_friable_determinant_product_tag.py'
+      - 'experiments/polylog_friable_actual_noncommon.py'
       - '.github/workflows/polylog-friable-energy.yml'
 permissions:
   contents: read
@@ -81,3 +82,6 @@ jobs:
 
       - name: Verify determinantal product stationary tags on the true factor split
         run: python3 experiments/polylog_friable_determinant_product_tag.py
+
+      - name: Verify actual late-fibre annihilators and Newton tags
+        run: python3 experiments/polylog_friable_actual_noncommon.py

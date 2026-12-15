@@ -309,3 +309,8 @@ Summing all lifts of the [common stationary block](../notes/polylog-friable-ener
 ## Determinant tags on the actual separated Gram (20:32 UTC)
 
 [Determinantal product tag](../notes/polylog-friable-energy-determinant-product-tag.md) uses `J=HΔ·∏v` with true separated outer pairs. Its nonzero fibres have at most `D^(1/3+o)` choices and conditional early-pair fibres are subpower, supporting independent finite probe menus before any low-upper step. The complete untwisted p-adic sum vanishes exactly from degrees 2 and 4, but the actual modular gauge projector contains the entire true real equality mass. [Exact audited replay](https://github.com/Su-long-ai/math/actions/runs/49639782395/job/152883248673) verified signed outer and joint kernels on the exact factor split. The next task is a matched signed early-row upper without a fictitious uniform gauge.
+
+
+## True-late noncommon source and compatible Newton precision (20:46 UTC)
+
+[Small exterior normals on the actual late fibres](../notes/polylog-friable-energy-actual-noncommon-source.md) give a genuine transverse integer annihilator of the true short target table, stable in the modular completion on good prime cells. It vanishes exactly on every retained true word. The homogeneous extension preserves both the joint exact stationary zero and the original real tag; arbitrary polynomial Newton probes keep high off-equality moments without changing the equality mass. [Exact development replay](https://github.com/Su-long-ai/math/actions/runs/49643222954) is green. The remaining falsifiable step is a low incomplete smooth-stock estimate on the same source-adaptive probe; at present independent completion still changes the late last-digit weights.
