@@ -1,5 +1,7 @@
 # Parallel Research Program — 9 Agents + Integrator (10 total)
 
+> **Historical:** this records the scalar cubic workstreams prior to the verified closure. It does not assign agents or restart any proof. See [CURRENT_FRONTIER.md](CURRENT_FRONTIER.md) for the current state.
+
 Baseline: `f49a418` and later `main`.
 
 Primary target:

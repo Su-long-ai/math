@@ -1,6 +1,8 @@
-# CURRENT HANDOFF — 2026-12-15 post-cubic reset
+# CURRENT HANDOFF — 2026-12-15
 
-The former cubic scalar parent is closed as a research dependency by prior accepted upstream work and has been rebuilt locally. **Read `CURRENT_FRONTIER.md` first.** The historical handoffs below remain a reusable research ledger; they do not define the live bottleneck. Immediate strike: `L-goldbach-character-orthogonal`; substantive successor: `L-goldbach-frontier-type2-b1-b1`.
+Read [CURRENT_FRONTIER.md](CURRENT_FRONTIER.md) for the selection.
+The cubic scalar dependency is closed; historical routes below are not
+active assignments. No new proof is authorized by the board.
 
 ---
 

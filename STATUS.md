@@ -1,6 +1,6 @@
 # STATUS
 
-> **Current frontier moved:** the cubic scalar parent is closed via prior audited upstream work. For active tasks read [CURRENT_FRONTIER.md](CURRENT_FRONTIER.md). Older `OPEN` labels below are historical route statuses, not the repository's current bottleneck.
+> **Current work: selection only.** Read [CURRENT_FRONTIER.md](CURRENT_FRONTIER.md) for the recommendation. Earlier `OPEN` labels record historical routes. No proof slot is active.
 
 ## PROVED via upstream — unrestricted sparse cubic integral and exact filtered cut, 2026-12-14 UTC
 

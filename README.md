@@ -1,50 +1,40 @@
 # math
 
-## Current state
-
-The former scalar cubic target `L-goldbach-cut-5b31165ddb202c44682a5942` is closed as a research dependency.
-
-For every fixed cubic (f\in\mathbb Z[X]), (arepsilon>0), (M\ge1), and integer support (A\subseteq[1,M]),
-
-[
-T_8(A)\ll_{f,\varepsilon} M^\varepsilon |A|^5.
-]
-
-The priority result is upstream: @canmeng-fu's accepted proof predates our closure. This repository rebuilt the pinned upstream proof, checked all 92 source modules and axiom sets, and retains its independent geometric/PTE/spectral routes as research assets.
-
 **Read first:** [CURRENT_FRONTIER.md](CURRENT_FRONTIER.md).
 
-For the closed cubic theorem:
-- [short proof](notes/original-cubic-upstream-exact.md)
-- [Lean transfer](experiments/cubic_upstream/Exact.lean)
-- [rebuild / provenance / limits](checkpoints/original-cubic-upstream-exact.md)
+## Sparse cubic eighth moment
 
-## Active successor
+For every fixed $f\in\mathbb Z[X]$ of degree three, $\varepsilon>0$,
+real $M\ge1$ and $A\subseteq[1,M]\cap\mathbb Z$,
+$T_8(A)\ll_{f,\varepsilon} M^\varepsilon |A|^5$.
 
-Immediate upstream-open strike:
-- `L-goldbach-character-orthogonal`
-- branch: `research/upstream-character-orthogonal`
+The proof uses @canmeng-fu's earlier accepted scalar triple-collision
+theorem. This repository rebuilt all 92 upstream Lean sources and
+checked both the unrestricted integral and the exact public filtered
+cut. This is not a first-proof claim or a proof of the usual Goldbach
+conjecture.
 
-Next substantive frontier:
-- `L-goldbach-frontier-type2-b1-b1`
-- deep-minor Type-II corner with both factors in ((n^{1/16},n^{1/4}])
+[Short proof](notes/original-cubic-upstream-exact.md)
+· [Lean](experiments/cubic_upstream/Exact.lean)
+· [Provenance and axioms](checkpoints/original-cubic-upstream-exact.md)
+· [Passing main replay](https://github.com/Su-long-ai/math/actions/runs/49408285769/job/152076303226).
 
-See [CURRENT_FRONTIER.md](CURRENT_FRONTIER.md) and [TASK_BOARD.md](TASK_BOARD.md) for the current queue.
+## Next: recommendation only
+
+[L-goldbach-polylog-friable-dyadic-additive-energy](https://www.goldbach.tech/api/task?lemma=L-goldbach-polylog-friable-dyadic-additive-energy) is the
+recommended open task, not an active proof assignment. See the
+[scope, exclusions and live-status evidence](checkpoints/2026-12-15-upstream-selection.md).
 
 ## Repository map
 
-- `CURRENT_FRONTIER.md`: canonical active source of truth.
-- `TASK_BOARD.md`: compact active queue.
-- `AGENT_TASK_POOL.md`: successor slots and agent rules.
-- `STATUS.md`, `HANDOFF.md`: historical research ledger; old OPEN markers are not the present bottleneck.
-- `checkpoints/`: durable theorem/obstruction checkpoints.
-- `notes/`: proof reductions and literature notes.
-- `experiments/`: reproducible computation and pinned proof replays.
-- `GoldbachResearch/`: Lean modules.
-- `.github/workflows/`: proof and regression CI.
+- [CURRENT_FRONTIER.md](CURRENT_FRONTIER.md): current selection.
+- [TASK_BOARD.md](TASK_BOARD.md): compact queue.
+- [AGENT_TASK_POOL.md](AGENT_TASK_POOL.md): handoff rules.
+- [STATUS.md](STATUS.md) and [HANDOFF.md](HANDOFF.md): historical ledgers.
+- [checkpoints/](checkpoints/), [notes/](notes/), [experiments/](experiments/):
+  verified results, obstructions and reproducible checks.
+- [GoldbachResearch/](GoldbachResearch/): Lean modules.
 
-## Provenance rule
-
-Never claim priority over an earlier upstream proof. Keep exact upstream revision, statement, imported modules, build result and axiom audit with every imported closure.
-
-Never commit claim/lease tokens, credentials, or other private submission material.
+Keep upstream attribution and verification receipts with every imported
+result. Never commit claim or lease tokens, credentials, or private
+submission material.

@@ -1,82 +1,46 @@
 # Current Frontier — 2026-12-15
 
-This is the canonical entrypoint for active work.
+This file is the current index. **Selection only: no proof slot is active.**
 
-## Closed parent target
+## Closed research dependency
 
-The former parent target, `L-goldbach-cut-5b31165ddb202c44682a5942`, is no longer an open research dependency.
+For every fixed $f\in\mathbb Z[X]$ of degree three, $\varepsilon>0$,
+real $M\ge1$ and $A\subseteq[1,M]\cap\mathbb Z$,
+$T_8(A)\ll_{f,\varepsilon} M^\varepsilon |A|^5$.
 
-For every fixed cubic (f\in\mathbb Z[X]), every (arepsilon>0), every (M\ge1), and every integer support (A\subseteq[1,M]),
+The accepted upstream proof belongs to @canmeng-fu. The exact public
+filtered cut also checks locally, but its own upstream ID was inactive
+and has no separate acceptance. See the
+[short proof](notes/original-cubic-upstream-exact.md),
+[Lean declarations](experiments/cubic_upstream/Exact.lean), and
+[verified replay](checkpoints/original-cubic-upstream-exact.md).
+The independent geometric and elementary routes remain research assets.
 
-[
-T_8(A)\ll_{f,\varepsilon} M^\varepsilon |A|^5.
-]
+## One recommended next problem — HOLD
 
-Priority/provenance: @canmeng-fu's upstream proof predates our closure. This repository rebuilt the pinned upstream proof, checked all 92 source modules and axiom sets, and separately retained the geometric/PTE/spectral work as alternative research assets.
+[L-goldbach-polylog-friable-dyadic-additive-energy](https://www.goldbach.tech/api/task?lemma=L-goldbach-polylog-friable-dyadic-additive-energy).
+Bound the additive energy of the even smooth integers in the dyadic
+interval, with the lead exponent strictly below $3/4$.
 
-Read:
-- `notes/original-cubic-upstream-exact.md`
-- `checkpoints/original-cubic-upstream-exact.md`
-- `experiments/cubic_upstream/Exact.lean`
+The official task was registered, ready and unresolved with zero
+active claims and zero pending verifications at the audit. Among the
+genuinely open tasks screened, this one best matches our exact
+integer-collision and energy tools without requiring a new estimate
+about pairs of primes over the full minor arcs. It still requires a
+new arithmetic estimate about smooth numbers; our cubic moment is
+not an input that already implies it.
 
-## Repository state
+See the [selection evidence](checkpoints/2026-12-15-upstream-selection.md) and [queue](TASK_BOARD.md).
+**Do not claim, prove or submit it based on this recommendation.**
 
-- `CURRENT_FRONTIER.md`: active source of truth.
-- `TASK_BOARD.md`: compact live queue.
-- `STATUS.md`, `HANDOFF.md`: historical research ledger; preserve, but do not infer the current bottleneck from old OPEN markers.
-- `AGENT_TASK_POOL.md`: successor pool; the old scalar C01–C08 pool is retired.
-- `notes/`, `checkpoints/`, `experiments/`: durable archive and reusable theorem inventory.
+## Read order
 
-No old proof route is deleted merely because the parent theorem is now available upstream.
+1. This file for the current selection and status.
+2. [TASK_BOARD.md](TASK_BOARD.md) for the queue; [AGENT_TASK_POOL.md](AGENT_TASK_POOL.md)
+   for the handoff rules.
+3. [Proof notes](notes/original-cubic-upstream-exact.md) and
+   [historical ledgers](HANDOFF.md) for reusable details, not current assignments.
 
-## Upstream audit
-
-Audit source: `CGandGameEngineLearner/goldbach-proofs` main catalogue on 2026-12-15.
-
-The catalogue contains many registered gaps, including elementary formalization lemmas and hard challenge targets. Absence of a Lean file on upstream main is used only as a current-open signal, not as a priority ranking.
-
-### Immediate strike: U01
-
-`L-goldbach-character-orthogonal`
-
-[
-\sum_{j=0}^{M-1} e^{2\pi i jk/M}
-=
-\begin{cases}
-M,& M\mid k,\\
-0,& M\nmid k.
-\end{cases}
-]
-
-Why this one:
-- the upstream file is absent;
-- upstream already has `RootResonance` and `PhaseGeometric`;
-- our repository has extensive phase/Fourier/CRT normalization work;
-- it is a real reusable interface, not a finite certificate or administrative registration;
-- proof risk is low enough to obtain a clean new result before attacking another frontier target.
-
-Working branch: `research/upstream-character-orthogonal`.
-
-## Next substantive frontier: F01
-
-`L-goldbach-frontier-type2-b1-b1`
-
-This is the catalogue's explicitly “most tractable corner cell” of the deep minor-arc Type-II matrix. Both factors lie in ((n^{1/16},n^{1/4}]). It is the best high-value successor for our accumulated dispersion / spectral / projection / CRT machinery after U01.
-
-Do not confuse F01 with the retired cubic scalar cut: it is a different prime-weight minor-arc problem.
-
-## Secondary watchlist
-
-1. `L-goldbach-major-arc-asymptotic` — standard-looking and useful, but less directly tied to our strongest accumulated machinery.
-2. `L-goldbach-cubic-balanced-goldbach-values` — thematically close to our cubic work, but the new difficulty is moving short-prime localization, not the cubic eighth moment itself.
-3. `L-goldbach-arc-minor-saving` / `L-goldbach-dyadic-correlation-floor` — endpoint-level targets; do not attack before cheaper cells/interfaces are exhausted.
-
-## Successor policy
-
-Prefer, in order:
-1. an upstream-open statement already implied by our durable results;
-2. an open with a short exact bridge to our existing Fourier/CRT/spectral lemmas;
-3. the smallest hard frontier cell whose proof would strictly advance the endpoint;
-4. only then a new large standalone route.
-
-Every claimed upstream closure must be checked against the exact frozen statement and compiled with the pinned Lean/Mathlib version before being called solved.
+A path missing from GitHub main is not a proof of openness. Check the
+official task's exact statement and claim/verification state, then check
+accepted equivalents and the pinned upstream sources separately.
