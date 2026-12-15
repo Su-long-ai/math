@@ -139,3 +139,132 @@ cut and prescribed constant; it does not supply the needed bound on
 the cut degree as \(m\to\infty\). It is precisely that quantitative
 interface, not mere computability or the fixed-multiplier theorem,
 that remains open in this approach.
+
+
+## A power-weighted palette improves the conditional threshold
+
+Keep exactly the same product tower, with tolerance \(1/2\) as
+above. There is a sufficient condition somewhat weaker than
+\(\log d_m=o(m^2)\): any bound
+\[
+                          \log d_m=O(m^\kappa),\qquad \kappa<16/7          \tag{3}
+\]
+for this explicit family would imply the requested strict energy
+exponent. This is conditional on the Vojta statement and on (3);
+neither an algorithm for the exceptional locus nor finiteness
+at each fixed dimension establishes (3).
+
+Fix a real \(t>0\), \(t<1/24\), independently of \(X\).
+In a literal nonzero-gap, fixed-gcd sector sample each prime
+\(p\le y\) independently with probability \(p^{-t}\).
+A genuine pair survives if all primes of its normalized roots
+are sampled: its probability is
+\(\operatorname{rad}((u/g)(v/g))^{-t}\ge X^{-2t}\).
+Here the two roots and the gap have not changed, and no
+independence between the survival of different pairs is assumed.
+The sampled log-prime mass is \(O(y^{1-t})\) except with
+probability \(\exp(-\Omega(y^{1-t}/\log y))=X^{-\omega(1)}\).
+Indeed normalize each independent summand by \(\log y\);
+their means sum to \(O(y^{1-t}/\log y)\) by the usual
+prime-count bound and partial summation, and the exponential
+Markov bound for independent variables in \([0,1]\) gives
+the asserted tail. The bad event's maximum pair count
+costs a negligible fraction of the survival expectation;
+some good palette retains \(\gg X^{-2t}\) of the original
+fixed-gcd fiber. The palette is **not** input data of the
+Vojta statement; it only estimates the contact set.
+
+If the primitive root height is at most \(X^\sigma\),
+with fixed \(\sigma>0\), the sector count is at most
+\(X^{\sigma/3+o(1)}\) by direct smooth counting.
+Otherwise, \(m\) of size \(C_\sigma L^{1/2-(3/2)t}\)
+suffices for the entire retained Cartesian grid to violate
+Vojta (the shared gap contributes only \(O(L)\) to contact).
+If \((1/2-(3/2)t)\kappa<1\), (3) implies \(d_m=X^{o(1)}\).
+The interpolation argument then bounds every original
+fixed-gcd fiber by \(X^{2t+o(1)}\), taking \(\sigma\) small
+and summing the subpower gcd menu. Including the diagonal,
+\(E(F_X)\le X^{2/3+2t+o(1)}\).
+A choice with \(t<1/24\) exists exactly for every
+\(\kappa<16/7\) (with room), proving the stated sufficient
+condition. Taking the tolerance to be another fixed value
+strictly between zero and one changes the upper-receiver
+dimension constant, not this power trade; the particular
+cut degrees need not agree across tolerances.
+
+## A lower bound on the very same exceptional degrees at tolerance \(1/2\)
+
+It is not safe to assume very small cut degree just because the
+geometric family is simple. Any valid sequence of exceptional
+polynomials for the above \(W_m,D_m\), the same heights, tolerance
+\(1/2\), rational points, and prescribed constant zero must have
+\[
+                         \log d_m\gg \frac{m^2}{(\log(2m))^3}            \tag{4}
+\]
+for all sufficiently large \(m\). This conditional necessity
+is also much stronger than a fixed-dimension computability claim
+and still does **not** contradict the sufficient window (3).
+
+First, for \(a>0\) and fixed \(0<\epsilon<1\), there is an
+explicit bank of \(O_\epsilon(Q^2)\) rationals in a bounded
+range, \(Q=X^{a/(2-\epsilon)}\), such that every rational
+\(\alpha\in[1/2,2]\) has a center \(p'/q'\) in the bank with
+\[
+                   |\alpha-p'/q'|\le X^{-a}(q')^{-\epsilon}.
+\]
+Take the first continued-fraction convergent that qualifies.
+If \(q'\le Q\), include it in the ordinary Farey portion.
+Otherwise the preceding convergent \(p/q\) failed; the standard
+continued-fraction error \(<1/(q q')\) gives
+\(q'<Q^{2-\epsilon}/q^{1-\epsilon}\), in particular \(q<Q\).
+Consecutive convergents have determinant of magnitude one.
+Thus for each \(p,q\) the possible \(q'\)'s lie in at most
+two classes modulo \(q\), giving
+\(O(1+Q^{2-\epsilon}q^{\epsilon-2})\) choices of \(q'\)
+and corresponding numerators. Summing over \(O(q)\)
+previous numerators and all \(q<Q\) is \(O_\epsilon(Q^2)\).
+Every rational eventually qualifies at its exact convergent.
+The implicit constant is uniform in \(a\).
+
+At the actual cutoff \(y=L^{3/2}\), split the odd primes
+in \([y/10,y]\) into two disjoint near-equal palettes.
+Each has \(B=(.45+o(1))y/\log y\) primes.
+For \(k=\lfloor\log(X/2)/\log y\rfloor\), use every product
+of \(k\) distinct primes from a given palette, times the
+unique power of two that places it in \((X/2,X]\).
+All ratios \(u/v\) of the two resulting shores are distinct:
+the odd parts of their reduced numerators and denominators
+recover the two disjoint-palette choices. Direct Stirling,
+including \(k^2/B=o(k)\), gives
+\[
+ \log\binom Bk
+  = k(\log(B/k)+1)+o(k)
+  = L/3+\big(1+\log(.45)+o(1)\big)\frac{2L}{3\log L}.
+\]
+In particular the shore-pair ratio stock exceeds
+\(\exp(2L/3+c_0 L/\log L)\) for a fixed \(c_0>0\).
+
+Apply the bank with \(\epsilon=1/2\) and
+\(a=1/2+\zeta\), \(\zeta=c_1/\log L>0\) sufficiently small.
+Its size is \(O(\exp(2L/3+(4/3)c_1 L/\log L))\).
+Some center \(p/q\) receives \(\exp(c_2 L/\log L)\)
+distinct actual ratios. Delete the one equal to the center
+if present. For their normalized projective coordinate
+\(z=qu/(pv)\), put \(g=(qu,pv)\).
+Its height is at least \(\log(Xq/(2g))\). The moving third
+integer in the contact set satisfies
+\[
+          |qu-pv|/g\le X^{1/2-\zeta}q^{1/2}/g .
+\]
+Therefore half the coordinate height exceeds its log
+contribution by at least \(\zeta L+\tfrac12\log g-O(1)\).
+The shared palette and center primes cost only
+\(O(L^{3/2}+L)\) once over the entire grid. For
+\(m\ge C\sqrt L\log L\) with a sufficiently large fixed
+constant, the grid is all exceptional. This forces
+\(d_m\ge\exp(c_2 L/\log L)\) by polynomial interpolation.
+Choose \(L=A m^2/(\log m)^2\) for each sufficiently large \(m\),
+with sufficiently small fixed \(A>0\), to obtain (4).
+No hypothesis on the gcd of an individual ratio is used
+here, and the shift from the raw ratio to \(z\) changes
+the points being tested, not \(W_m,D_m\) or its cut data.
