@@ -56,7 +56,7 @@ congruence mode, not the original literal equality count.
 uses the normalized early factor law at each q; \(D/T^{0.68833\ldots}\)
 uses the benchmark from the receiver at \(\epsilon=.03\).
 
-| \(T\) | \(y\) | marks | average \(D\) | \(D/T^{0.68833\ldots}\) | bank sum of \(|\Gamma_q|\) |
+| \(T\) | \(y\) | marks | average \(D\) | \(D/T^{0.68833\ldots}\) | bank sum of \(\lvert\Gamma_q\rvert\) |
 |---:|---:|---:|---:|---:|---:|
 | \(2^{10}\) | 18 | 3 | 2.398 | .02031 | 50.5 |
 | \(2^{14}\) | 30 | 10 | 23.671 | .02974 | 1,774.98 |
