@@ -32,7 +32,7 @@ not an input that already implies it.
 
 **Proved partial bound:** $E^+(\mathcal S(X;(\log X)^{3/2}))\ll X^{1-\eta}$ for one fixed $\eta>0$, using Bourgain's arbitrary-modulus product estimate and true fourth-root markers. The requested exponent $3/4-\delta$ is still open. See the [current checkpoint](checkpoints/polylog-friable-energy-bourgain-fixed-power.md) and the [primitive reduction](checkpoints/polylog-friable-energy-primitive-envelope.md).
 
-[Real arc reduction](notes/polylog-friable-energy-real-ramanujan-arcs.md): all ordinary \(q\le X^{5/12-\epsilon}\) at width \(X^{-1}\) are paid. A separate inverse-radius cutoff leaves ordinary moduli \(X^{.41}<q\le X^{.60}\) with nearly exact real phases, and may discard any zero-density set of those moduli. The remaining spectrum is open.
+[Real arc reduction](notes/polylog-friable-energy-real-ramanujan-arcs.md): all ordinary \(q\le X^{5/12-\epsilon}\) at width \(X^{-1}\) are paid. A hyperbolic cutoff leaves \(q\asymp X^{7/12+\eta}\) with negligible real offsets, and can discard sufficiently small fixed-density sets of those moduli. A [positive covariance receiver](notes/polylog-friable-energy-positive-covariance.md) independently pays the large common-divisor and low-multiplicity parts of genuine filtered cofactor gaps. The remaining estimates are open.
 
 [Selection evidence](checkpoints/2026-12-15-upstream-selection.md) is
 historical. No external claim or submission was made.

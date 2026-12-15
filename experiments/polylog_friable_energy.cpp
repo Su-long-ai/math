@@ -794,6 +794,80 @@ static void real_arc_shift_fixture(const std::vector<int>& a,
              <<'/'<<primitive<<'\n';
 }
 
+// Same positive independent G in both true prime roles.  Derive the
+// covariance by exact integer coincidences, not random residue models.
+static void dual_prime_bank_fixture(const std::vector<int>& lp,int X,int y) {
+    std::array<std::vector<int>,2> P;
+    int k=0;
+    for(int p=std::max(3,y/2+1);p<=y;++p)
+        if(lp[p]==p) P[(k++)%2].push_back(p);
+    if(P[0].empty() || P[1].empty()) return;
+    const int Z=X/(P[0][0]*P[1][0]);
+    const auto B=support(lp,Z,y,false);
+    if(B.empty()) return;
+    std::array<std::vector<Num>,2> F,D,UF;
+    const int H=P[0].back()*P[1].back()*Z;
+    std::vector<Num> G(H+1),GG(H+1);
+    Num unitSquares[2]={},divSquares[2]={};
+    for(int i=0;i<2;++i) {
+        const int J=P[1-i].back()*Z;
+        F[i].assign(J+1,0);
+        D[i].assign(2*J+1,0);
+        UF[i].assign(2*H+1,0);
+        for(int b:P[1-i]) for(int z:B) ++F[i][b*z];
+        std::vector<int> W;
+        for(int u=1;u<=J;++u) if(F[i][u]) W.push_back(u);
+        for(int u:W) {
+            for(int v:W) D[i][J+u-v]+=F[i][u]*F[i][v];
+            for(int b:P[i]) (i?GG:G)[b*u]+=F[i][u];
+        }
+        for(int b:P[i]) for(int h=-J;h<=J;++h) UF[i][H+b*h]+=D[i][J+h];
+        Num full=0;
+        for(int b:P[1-i]) {
+            std::vector<Num> Ddiv(2*J+1,0);
+            for(int u:W) if(u%b==0) for(int v:W) if(v%b==0)
+                Ddiv[J+u-v]+=F[i][u]*F[i][v];
+            for(int h=-J;h<=J;++h) if(h && h%b==0) {
+                const Num r=D[i][J+h], div=Ddiv[J+h];
+                assert(div<=r);
+                const Num unit=r-div;
+                unitSquares[i]+=unit*unit;divSquares[i]+=div*div;
+                full+=r*r;
+            }
+        }
+        assert(full<=2*(unitSquares[i]+divSquares[i]));
+    }
+    assert(G==GG);
+    std::vector<int> W;
+    for(int u=1;u<=H;++u) if(G[u]) W.push_back(u);
+    std::vector<Num> DG(2*H+1,0);
+    for(int u:W) for(int v:W) DG[H+u-v]+=G[u]*G[v];
+    using Big=__int128_t;
+    Big E=0,cov=0,literal=0;
+    const int J=P[1].back()*Z,K=P[0].back()*Z;
+    for(int h=0;h<=2*H;++h) {
+        E+=Big(DG[h])*DG[h];
+        if(h!=H) cov+=Big(UF[0][h])*UF[1][h];
+    }
+    int exactCells=0;
+    for(int a:P[0]) for(int b:P[1]) {
+        assert(std::gcd(a,b)==1);
+        const int T=std::min(J/b,K/a);
+        for(int t=-T;t<=T;++t) if(t) {
+            literal+=Big(D[0][J+b*t])*D[1][K+a*t];
+            ++exactCells;
+        }
+    }
+    assert(cov==literal);
+    assert(E<=Big(P[0].size())*P[1].size()*(cov+Big(UF[0][H])*UF[1][H]));
+    std::cout<<"true independent prime covariance X="<<X
+        <<" banks="<<P[0].size()<<':'<<P[1].size()<<" support="<<W.size()
+        <<" exact-cells="<<exactCells<<" cross="<<(long double)cov
+        <<" filtered-unit="<<unitSquares[0]<<':'<<unitSquares[1]
+        <<" filtered-divisible="<<divSquares[0]<<':'<<divSquares[1]
+        <<" energy="<<(long double)E<<'\n';
+}
+
 int main() {
     const int cap=1<<21;
     auto p=largest_factors(2*cap);
@@ -814,6 +888,7 @@ int main() {
                   << " max positive sum bucket=" << *std::max_element(sums.begin(),sums.end()) << '\n';
         if(k>=12&&k<=20) native_dilate_fixture(p,x,y);
         if(k<=12) real_arc_shift_fixture(a,sums,p,x,y,e);
+        if(k<=16) dual_prime_bank_fixture(p,x,y);
         if(k<=14) true_deviation_and_swap_fixture(a,x,e);
         if(k<=12) primitive_buckets(a,x,e);
         if(k>=12&&k<=20) true_marker_fourier_ledger(a,p,x,y);

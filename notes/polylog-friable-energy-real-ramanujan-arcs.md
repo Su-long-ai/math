@@ -123,47 +123,86 @@ product. This is a statement for the original full dyadic stock,
 not for every independently weighted product majorant.
 It does not contradict the integrated broad-arc bound above.
 
-## An ordinary-denominator reduction at square-root scale
+## A single ordinary denominator scale and negligible real offsets
 
-Take \(Q=\lfloor X^{3/5}\rfloor\), \(M=X^{41/100}\), and
-\(T=2X^{2/5}\). After removing the proved narrow arcs for
-\(q\le M\), Dirichlet's lemma covers every remaining real phase
-by a reduced fraction \(b/q\) with
+Fix \(0<\eta<1/24\), \(D=\lfloor X^{7/12+\eta}\rfloor\)
+and a sufficiently small absolute \(c>0\). Use the **narrow**
+real arcs \(|\theta-b/q|\le 1/(qD)\), not the fixed-width
+family above. For \(q\le cD\), the diagonal contribution from
+the exact primitive ledger is bounded by
 \[
- M<q\le Q,\qquad |\theta-b/q|\le 1/(qQ)\ll X^{-101/100}.
+ \frac2D\sum_{q\le cD}\frac{\varphi(q)}{q}\,E\le 2cE.
 \]
-Moreover, one may remove **any** \(o(Q)\) exceptional
-denominators in this whole range. Summing the exact narrow-arc
-ledger over just those denominators bounds their total
-contribution by \(o(E)+X^{11/15+o(1)}\): the diagonal sum is
-\(O((T/X)\#\{\text{exceptional denominators}\}\,E)\), while
-the same off-zero divisor bound works for every subset. This
-does not remove an arbitrary exceptional set of numerators at
-typical denominators.
+The entire off-zero contribution, **with these same real
+offset integrals**, is \(O(X^{4/3+o(1)}/D)=
+O(X^{3/4-\eta+o(1)})\) by the absolute weighted divisor bound.
+One may also remove any designated set \(\mathcal B\subset[1,D]\)
+of at most \(c' D\) exceptional denominators with \(c'>0\)
+a sufficiently small absolute constant: it contributes at
+most \(2c'E\) to the diagonal, and the same bound for off-zero
+shifts. Take \(2c+2c'<1/2\) so the two diagonals can be absorbed.
 
-At each surviving real frequency one has the exact Abel bound
+Dirichlet now covers each remaining \(\theta\) with one reduced
 \[
- |G(\theta)|\le
- (1+O(X^{-1/100+o(1)}))
- \max_{V\le X^{1+o(1)}}\left|\sum_{n\le V}w_ne(bn/q)\right|.
+ cD<q\le D,\qquad q\notin\mathcal B,\qquad |\theta-b/q|\le 1/(qD).
 \]
-For a cofactor lane pulled back by a genuine divisor \(d\), use
-the same bound with weights on that shorter cofactor stock and
-reduced denominator \(q/(q,d)\); the product of its height and
-\(d\) is still \(X^{1+o(1)}\).
-The bound takes **all true height prefixes**, not just the
-complete sum at the rational center. Replacing the real sum by
-the complete rational sum with a trivial additive continuity
-error need not be valid at intermediate amplitudes.
+This is a single scale. Direct amplitude comparison, which
+would not work with the earlier lower cutoff \(X^{.41}\), now
+has ample margin:
+\[
+ |G(\theta)-G(b/q)|\ll N X^{1+o(1)}D^{-2}
+ \le X^{1/6-2\eta+o(1)}.
+\]
+The same statement for true cofactor lanes uses the identity
+that the mark times cofactor height is \(X^{1+o(1)}\);
+the reduced cofactor denominator is \(q/(q,d)\) for mark \(d\).
+The cover can be integrated even if an angle admits several
+approximants, using the union bound for the **positive actual
+real integrals**, or simply using their bounded overlap from
+the Farey spacing. In particular
+\[
+ E\ll X^{3/4-\eta+o(1)}
+   + \frac1{D^2}\!
+       \sum_{\substack{cD<q\le D\\q\notin\mathcal B}}
+       \sum_{(b,q)=1}|G(b/q)|^4 .
+\]
+The fourth power of the amplitude comparison error is
+\(X^{2/3-8\eta+o(1)}\), below the first term. The rational
+average itself is also at most \(O(E+X^{4/3+o(1)}/D)\), by
+the same signed identity at offset zero. Thus this is a
+concrete equivalent receiver at target scale, not itself a
+bound for the rational average. A uniform amplitude bound
+\(X^{5/24-\epsilon}\) there is also sufficient, by multiplying
+its square by \(I_2(G)\).
 
-In particular an ordinary rational estimate outside
-\(o(Q)\) bad moduli would suffice if it bounds those true prefixes
-uniformly by \(X^{5/24-\eta}\) for some \(\eta>0\): multiply its
-square by \(I_2(G)\ll X^{1/3+o(1)}\). This is one sufficient
-target, not a proved inverse theorem. The exact physical
-reciprocal-dilate Fejér constructions with small smooth center
-denominators are already in the wider paid arcs, regardless of
-their separate high conductor descriptions.
+One convenient exceptional set removes moduli whose **full**
+prime-power part supported on \(p\le D^\alpha\) exceeds
+\(D^\kappa\), \(\alpha\ll c'\kappa\). Over \(q\le D\), the mean
+of the logarithm of this part is at most
+\(\sum_{p\le D^\alpha}(\log p)/(p-1)\ll\alpha\log D\).
+Markov pays the specified fraction. Removing also the
+\(O(D^{1-\alpha})\) multiples of squares of primes \(>D^\alpha\)
+leaves \(q=q_0\prod_j p_j\), \(q_0\le D^\kappa\), with a bounded
+number of distinct genuine primes \(p_j>D^\alpha\).
+This does not replace a composite conductor by an arbitrary
+prime or turn CRT into independent weighted numerator phases.
+
+The old reciprocal-dilate large coefficients with above-threshold
+mass all use true reduced centers with denominators below
+\(X^{3/8+o(1)}\); their width \(O(1/X)\) fits the new hyperbolic
+arcs with room. Indeed for such \(q\), \(qD<X^{1-\gamma}\) for
+some \(\gamma>0\) at the present small \(\eta\).
+The genuine archimedean wings of \(0\) at
+\(|\theta|\le X^{-1+\vartheta}\) with small fixed \(\vartheta\)
+are also paid now, unlike under a width \(O(X^{-1})\) alone.
+At a remaining exact rational \(b/q\), an isolated reciprocal
+witness on a smooth substock of height \(Z\) has
+\(\lfloor qm/(10Z)\rfloor\ge1\) to supply a nonzero harmonic,
+so the captured single-dilate stock is at most
+\(X^{o(1)}(Z/m)^{1/3}\ll D^{1/3}X^{o(1)}\).
+For small \(\eta\) this is below \(X^{5/24}\).
+This statement excludes only that explicit one-dilate
+mechanism, not other sources of intermediate amplitude.
 
 ## Artifact and next test
 
