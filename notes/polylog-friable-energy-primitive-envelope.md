@@ -74,7 +74,7 @@ $$
 K=\max_{1\le t\le X,\ t\in\mathbb N} E^+(\mathcal S(t;y))/t^\beta.
 $$
 Let $T$ attain the maximum and let $E=E^+(\mathcal S(T;y))$.
-For every smooth multiplier $m$, identical division of all support
+For every smooth multiplier $m$ (with an empty slice for $m>T$), identical division of all support
 values by $m$ gives
 $$
 \Big\|\sum_{\substack{x\in\mathcal S(T;y)\\m\mid x}} e(x\theta)\Big\|_4
@@ -161,7 +161,7 @@ This is progress on the difficult branch, not its payment.
 
 ## 3. Direct shared-factor sectors (PROVED)
 
-Fix the true common divisor $d$ of all four roots and divide it out,
+Fix the greatest common divisor $d$ of all four roots and divide it out,
 writing $U=X/d$. In a primitive solution every prime divides at
 most two of the four roots, since a prime dividing three divides
 the fourth. The six pair-gcds $g_{ij}$ are therefore pairwise
@@ -196,7 +196,48 @@ $W^{O(1)}X^{1-\kappa/3}$, strictly below $X^{3/4}$.
 The primitivity is essential; shared edge factors must not be counted
 as six fresh moduli without first dividing out the common core.
 
-## 4. Barriers and next test
+## 4. Endpoint and limits of the geometric receiver
+
+At the endpoint $\delta=1/12$, even the constant upper bound
+$O(X^{2/3})$ is false. Let
+$k=\lfloor\log(X/2)/\log y\rfloor$ and choose $k$ distinct odd primes
+at most $y$ from $P=(1+o(1))y/\log y$ available primes.
+Each product is at most $X/2$, and multiplying by the unique
+positive power of 2 placing it in $(X/2,X]$ is injective on these
+distinct odd parts. Since $P/k\sim(\log X)^{1/2}$, Stirling gives
+$
+\log\binom{P}{k}=
+\frac{\log X}{3}+\left(\frac23+o(1)\right)\frac{\log X}{\log\log X}.
+$
+Use this just as an available lower bound on $|F_X|$, not an
+asymptotic for all of $F_X$. Its square already lower-bounds energy
+by $X^{2/3}\exp((4/3+o(1))L/\ell)$.
+
+A useful combined upper sector comes from prescribing both true
+adjacent gaps of the additive rectangle, in intervals of widths
+$H,J\ge1$. Use the primitive six-edge construction, selecting
+subfactors with product $P$ near the smaller of these widths and
+the full pair-gcd product (a multiplicative factor $y$ is harmless,
+or select the last factor product below the threshold). Fix the
+base vertex, then the two adjacent vertices. Their intervals
+have widths $O(U),O(H),O(J)$, and the three appropriate congruence
+moduli have product $P^2$. Assume $H,J\le O(U)$, otherwise truncate
+to the physical range. CRT and progression occupancy give
+$W^{O(1)}(UHJ/P^2)^{1/3}$ before charging the factor labels;
+afterward this is $W^{O(1)}(UHJ/P)^{1/3}$ at fixed scales.
+The record remains an actual integer rectangle, not two independent
+frequency averages.
+
+The same easy prime-support count pays any configuration for which
+**three** specified roots have union radical below $X^{9/4-\epsilon}$.
+Select the smooth union radical in $W^{O(1)}X^{3/4-\epsilon/3}$ ways.
+For the fixed prime list, there are at most $W^{O(1)}$ exponent patterns
+for the three roots: assign exponents separately to primes at most
+$(\log X)^{1/2}$ (at most $O(L^{1/2})$ coordinates, each $O(L)$),
+and use stars and bars for the remaining $O(L/\ell)$ total possible
+coordinates and exponent sum. The fourth root is then determined.
+
+## 5. Barriers and next test
 
 - [Harper–Matthiesen–Shparlinski, Theorem 1.1](https://arxiv.org/html/2612.05935v1#S1.SS3)
   applies but only supplies $\Psi(X,y)^3\exp(-c L/\ell)$ at this
@@ -219,6 +260,11 @@ as six fresh moduli without first dividing out the common core.
   by 8, and use the odd case. This gives $O(J^{1/3})$ occupation. An
   affine shift and dilation places the example in an even dyadic
   interval of size $\asymp 8^r$; $\log_8 6>3/4$.
+- A [stronger synthetic construction](polylog-friable-energy-sieve-barrier.md)
+  preserves actual long collisions and the AP bound while having
+  squarefree primitive root tuples and passing all ordinary prime
+  exclusions up to subpower height. It is not smooth. These proxy
+  tests do not replace almost full-height positive smoothness.
 - **Next falsifiable check:** count actual solutions to (2) before
   and after fixing private-prime factor splits into two comparable
   blocks. A valid CRT/dispersion receiver must provide a power

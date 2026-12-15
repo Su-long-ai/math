@@ -26,6 +26,16 @@ independent without evidence. Look for power-saving dispersion
 or a truly fewer-degree-of-freedom decoder. Current paper and
 finite work do not establish that missing bound.
 
+[Exact verified Actions run](https://github.com/Su-long-ai/math/actions/runs/49481918246/job/152327243576)
+passed all sum/difference and primitive gcd checks through the fixed
+finite scale. At $X=2^{21}, y=55$ the run recorded 11,516 roots,
+$E=30,493,956,988$ and diagonal term $265,224,996$. At these
+heights the smooth count has substantial subpower factors; none
+of the runs certifies an exponent.
+
+The [geometric/sieve counterfeit](../notes/polylog-friable-energy-sieve-barrier.md)
+describes exactly which non-smooth proxies cannot close the receiver.
+
 [Reproducible ledgers](../experiments/polylog_friable_energy.cpp)
 check exact integer counts, the diagonal term and primitive
 pair-gcd identities. Finite energy sizes are not a theorem.
