@@ -387,6 +387,172 @@ def full_angle_long_label():
     return residues,phases
 
 
+def fixed_gap_ratio_reversal():
+    """Audit literal edge-factor allocation and both CRT orders, with fixed RHS."""
+    from fractions import Fraction as Fr
+    from math import gcd,lcm
+    from itertools import permutations
+    def factors(a):
+        f={}
+        for p in range(2,a+1):
+            while a%p==0:
+                f[p]=f.get(p,0)+1
+                a//=p
+            if a==1:
+                break
+        return f
+    equalities=orders=0
+    cases=(((4,6,10),(1,1,-1),Fr(1)),
+           ((1,2,3),(1,1,-1),Fr(1)),
+           ((1,2,3),(1,1,-1),Fr(5,6)),
+           ((2,3,4,5),(1,1,-1,-1),Fr(1)))
+    for h,signs,rhs in cases:
+        stocks=[[(a,a+d) for a in range(2,25) if gcd(a,a+d)==1] for d in h]
+        for pairs in product(*stocks):
+            if prod(Fr(a,b)**s for (a,b),s in zip(pairs,signs))!=rhs:
+                continue
+            equalities+=1
+            words=pairs+((rhs.denominator,rhs.numerator),)
+            k=len(pairs)
+            occurrence=[defaultdict(list),defaultdict(list)]
+            for i,((a,b),s) in enumerate(zip(words,signs+(1,))):
+                for shore,n in enumerate((a,b)):
+                    oriented=shore if s==1 else 1-shore
+                    for p,e in factors(n).items():
+                        occurrence[oriented][p]+=[(i,shore)]*e
+            assert occurrence[0].keys()==occurrence[1].keys()
+            edges=defaultdict(lambda:1)
+            for p,owners in occurrence[0].items():
+                assert len(owners)==len(occurrence[1][p])
+                for u,v in zip(owners,occurrence[1][p]):
+                    assert u[0]!=v[0]
+                    edges[tuple(sorted((u,v)))]*=p
+            for order in permutations(range(k)):
+                F=[[1,1] for _ in range(k)]
+                R=[[1,1] for _ in range(k)]
+                rank={v:j for j,v in enumerate((k,)+order)}
+                for (u,v),g in edges.items():
+                    if rank[u[0]]>rank[v[0]]:
+                        u,v=v,u
+                    F[v[0]][v[1]]*=g
+                    if u[0]!=k:
+                        R[u[0]][u[1]]*=g
+                    else:
+                        R[v[0]][v[1]]*=g
+                for i,(a,b) in enumerate(pairs):
+                    assert all(a%ff[0]==0 and b%ff[1]==0 and gcd(*ff)==1
+                               for ff in (F[i],R[i]))
+                    aa,bb=prod(F[i]),prod(R[i])
+                    assert aa*bb>=a*b and (max(aa,bb)**2>=a*b)
+                    assert all((a+h[i])%ff[1]==0 for ff in (F[i],R[i]))
+                orders+=1
+    rect=0
+    for h,k in ((12,30),(24,30),(42,60),(60,84)):
+        words=[]
+        for a in range(51,250):
+            v=(a,a+h,a+k,a+h+k)
+            if all(gcd(x,y)==1 for x,y in combinations(v,2)):
+                words.append((v[0]*v[3],v[1]*v[2]))
+        for j,(P,Q) in enumerate(words):
+            for i,(A,B) in enumerate(words):
+                G=gcd(P,B)*gcd(Q,A)
+                assert (P*A-Q*B)%(G*h*k)==0 and P*A-Q*B
+                if j!=i:
+                    G=gcd(P,A)*gcd(Q,B)
+                    assert (P-A)%G==0 and P-A==Q-B and P-A
+                rect+=1
+    assert equalities>10 and orders>100 and rect>100
+    return equalities,orders,rect
+
+
+def synthetic_singleton_quadratic_digits():
+    """Small field block exact count and same-address uniqueness."""
+    from collections import Counter
+    trial=0
+    for p in (5,7,11):
+        nonsquare=next(d for d in range(2,p) if all(x*x%p!=d for x in range(p)))
+        Q=lambda a,b:(a*a-nonsquare*b*b)%p
+        B=tuple((a,b,Q(a,b)) for a,b in product(range(p),repeat=2))
+        def add(a,b,mod=None):
+            return tuple((x+y)%mod if mod else x+y for x,y in zip(a,b))
+        def shift(a,b):
+            return tuple((x-y)%p for x,y in zip(a,b))
+        sfield=Counter(add(a,b,p) for a,b in product(B,repeat=2))
+        slift=Counter(add(a,b) for a,b in product(B,repeat=2))
+        efield=sum(k*k for k in sfield.values())
+        assert 8*sum(k*k for k in slift.values())>=efield
+        assert efield==p**2*(p*p+(p*p-1)*p)
+        anchors={}
+        for a in B:
+            x,y,z=a
+            for H in product(range(p),repeat=2):
+                if H==(0,0):
+                    continue
+                for t in range(1,p):
+                    K=(nonsquare*H[1]*t%p,H[0]*t%p)
+                    assert (H[0]*K[0]-H[1]*K[1]*nonsquare)%p==0
+                    assert (H[0]*K[1]-H[1]*K[0])%p
+                    b=(*add((x,y),H,p),Q(*add((x,y),H,p)))
+                    c=(*add((x,y),K,p),Q(*add((x,y),K,p)))
+                    key=(shift(b,a),shift(c,a))
+                    assert anchors.get(key,a)==a
+                    anchors[key]=a
+        assert len(anchors)==p*p*(p*p-1)*(p-1)
+        trial+=len(anchors)
+    return trial
+
+
+def conductor_factor_norm_and_native_retune():
+    """Finite exact Hölder comparison, gcd peeling, and native denominator."""
+    from collections import Counter
+    from fractions import Fraction as Fr
+    from math import gcd,log
+    budgets=(((1,2,3),(1,2,3,4,5,8,9,16)),
+             ((1,2,3),(1,2,3,4,5),(1,2,3,4,5,8,9,16)))
+    total=0
+    for stock in budgets:
+        j=len(stock)
+        jsum=0
+        hs=[0]*j
+        for q in (6,10,12,14,15,18,21,24,25,27,30,35):
+            unit=[tuple(x for x in X if gcd(x,q)==1) for X in stock]
+            combined=Counter(prod(row)%q for row in product(*unit))
+            value=sum(m*m for m in combined.values())
+            moments=[sum(m*m for m in Counter(prod(row)%q
+                       for row in product(X,repeat=j)).values()) for X in unit]
+            assert value**j<=prod(moments)
+            jsum+=value
+            hs=[a+b for a,b in zip(hs,moments)]
+            values=tuple(prod(row) for row in product(*stock))
+            exact=sum(x*x for x in Counter(x%q for x in values).values())
+            peeled=defaultdict(Counter)
+            for x in values:
+                g=gcd(x,q)
+                peeled[g][(x//g)%(q//g)]+=1
+            assert exact==sum(x*x for C in peeled.values() for x in C.values())
+            total+=1
+        assert jsum**j<=prod(hs)
+    a,b,c,d=6076,3645,6400,3969
+    h=a-b
+    assert h==c-d==11*13*17
+    assert all(a%p and c%p and (a-c)%p for p in (11,13,17))
+    P=a*b*c*d
+    C=-a*c
+    q0=-768320
+    assert -P%q0==0 and P//q0==-732207600 and Fr(q0,C)==Fr(49,2480)
+    assert 2480-49==h and Fr(q0+P//q0+a*c+b*d,h*h)==-115
+    assert 2*min(a,b,c,d)>max(a,b,c,d) and log(4*max(a,b,c,d))**1.5>31
+    retunes=0
+    for u,v in product(range(-13,14),range(1,14)):
+        if u in (0,v) or gcd(u,v)!=1:
+            continue
+        Z=Fr(C*u,v)
+        tau=(Z+P/Z+a*c+b*d)/(h*h)
+        assert tau.denominator%(h//gcd(h,u-v))**2==0
+        retunes+=1
+    return total,retunes
+
+
 if __name__=="__main__":
     m,N=source()
     n,h=hetero()
@@ -403,3 +569,9 @@ if __name__=="__main__":
 
     a,b=full_angle_long_label()
     print(f"full-angle long labels: {a} exact short-product supports, {b} exact cofactor phase contributions")
+
+    a,b,c=fixed_gap_ratio_reversal()
+    print(f"fixed-gap ratio reversal: {a} literal product identities, {b} forward/reverse orders, {c} native rectangle overlap checks")
+    print(f"synthetic quadratic block: {synthetic_singleton_quadratic_digits()} unique generic full-shift cells")
+    a,b=conductor_factor_norm_and_native_retune()
+    print(f"factorized second moment and native retunes: {a} exact modulus norms, {b} exact denominator checks")

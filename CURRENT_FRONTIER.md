@@ -115,3 +115,9 @@ The [ordinary-denominator absolute reciprocal receiver](notes/polylog-friable-en
 [Amplified true prime-removal inverse](notes/polylog-friable-energy-amplified-top-prime-inverse.md) gives disjoint near-full-order unit prime substitutions on the same genuine gap if the top-prime norm fails. Chosen primitive characters give a compatible strictly smaller local real trace, while global averaging keeps a genuine two-edge gate. No upper for the untreated full-circle covariance follows.
 
 [Uniform full-angle long-label characters](notes/polylog-friable-energy-full-angle-long-label-characters.md) give a genuine absolute saving N_Q Q^{-γ} for almost every primitive character of each amplified label, using exact short product moments and true cofactor deletion. The induced fourth estimate still uses N_Q³ instead of the actual near-target energy; no relative contraction is claimed.
+
+[True fixed-gap ratio moments](notes/polylog-friable-energy-fixed-gap-ratio-moments.md) give diagonal-order weighted multiplicative moments even for different literal gaps and a strict long-area fixed-rectangle receiver. A high-energy nonsmooth tensor comparison shows that neither the AP cap nor the energy exponent can force large two-gap cells.
+
+[Native-gap conic retunes](notes/polylog-friable-energy-native-gap-retunes.md) identify a genuine complementary third-factor-gap supplier and verify a nontrivial integer reading at three true bank primes. Four anchor congruences are only one at the native gap; short label retunes alone cannot manufacture that supplier.
+
+[Factorized conductor second moments](notes/polylog-friable-energy-factorized-conductor-second-moment.md) give an explicit improved unconditional fixed-power recurrence via positive product inventories and true gcd peeling, without replacing the original signed numerator. The new global bound is still short of the target.
