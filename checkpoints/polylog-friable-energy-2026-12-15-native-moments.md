@@ -133,3 +133,32 @@ No outside submission or claim has been made.
   exponent with all unit/root stock/fixed- vs
   growing-order quantifiers, replay the same
   commit, and recheck the public task record.
+
+
+## Later continuation, 23:20–23:40 UTC
+
+Direct official task API rechecked at 23:20:54 UTC:
+`ready`, `proved=false`, `resolved=false`, `latest=null`,
+open claims, zero active claims and pending verifications,
+three historical claims all released. Two user reports are
+not claims, verifications, or proofs. The target remains OPEN.
+
+- [Powered true two-root](../notes/polylog-friable-energy-powered-two-root-carrier.md)
+  is an actual same-stock positive inner square plus a signed outer
+  phase, with rigorous near-root-mean-square high moments for the
+  off-zero physical terms. The preserved real zero is not a
+  nuisance approximation. [Exact main CI](https://github.com/Su-long-ai/math/actions/runs/49672447420)
+  passed the powered readings and prior native regressions.
+- [Native dilation ledger](../notes/polylog-friable-energy-dilation-alias-receivers.md)
+  now records the all-nonprincipal sufficient variance,
+  and [genuine current-cutoff samples](../notes/polylog-friable-energy-native-signed-alias-ledger.md)
+  measure signed rather than absolute wrap. A true
+  [rank/quotient menu boundary](../notes/polylog-friable-energy-valuation-palette-boundary.md)
+  pays low-dimensional aliases, not the unclassified remainder.
+- [Separable native two-root](../notes/polylog-friable-energy-separable-carrier.md)
+  gives lossless exact scalar off-zero L², uniquely decoded
+  vector readings, and a genuine assigned-sign contrast. Its
+  independent signed upper remains missing. For native Mellin
+  variance, rule out proof steps that would silently extend
+  high-conductor estimates to arbitrary imprimitive fixed
+  stocked charts.
