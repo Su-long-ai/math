@@ -150,3 +150,52 @@ In particular changing the divisors of the **same** quartet
 still rescales opposite columns and coefficients rather than
 giving two independent constraints on one fixed mark tuple.
 The surviving single-row correlation remains open.
+
+
+## 6. Three very long marks suffice when the fourth root is shared
+
+There is also a finer receiver for repetitions with only three
+literal native marks \(q_i\asymp D=T^\gamma\).
+Consider a pair of genuine fixed-cell words with three such common
+marks and fourth roots \(nz,mz\), where \((m,n)=1\),
+\(B=\max(m,n)\) and \(z=T^{1+o(1)}/B\). Write their exact
+signed equations as \(q\cdot u=nz,\ q\cdot v=mz\), with all
+three \(|u_i|,|v_i|=H T^{o(1)}\), \(H=T^{1-\gamma}\), and
+the subpower inter-coordinate gcds of section 5.
+Assume the rows \((u,-n),(v,-m)\) are independent. If
+\(n=m=1\), this is automatic for distinct \(u,v\) on actual
+positive \(z\). The proportional-rescaling case for other ratios
+is not counted by this receiver.
+
+Let \(R\) be the largest absolute \(u_i v_j-u_j v_i\), \(g\)
+the gcd of all minors of the full two-row matrix, and
+\(\Delta=R/g\). Here \(R\ne0\): proportional \(u,v\) on these
+actual equations would make the two full rows proportional.
+Project the saturated kernel onto the complementary native
+coordinate \(q_k\) and \(z\); this is injective with lattice
+index \(\Delta\). If \(H^2 T^{o(1)}\ll\min(D,T/B)\), the two
+progression stages give at most
+\(T^{o(1)}(DT/(B\Delta))^{1/3}\) smooth possibilities.
+All values being projected are literal original factors
+or gcds and so are indeed smooth.
+
+For fixed \(m,n\), first choose the three entries of \(u\)
+and one \(v_i\) with \(m u_i-n v_i\ne0\), at cost \(H^{4/3}T^{o(1)}\).
+Then \(g\mid(m u_i-n v_i)\), at a divisor cost.
+Since all \(m u_j-n v_j\) vanish modulo \(g\),
+\(t=(g,n)\) divides all three \(u_j\), so \(t=T^{o(1)}\).
+The remaining \(v_j\)'s lie in known APs of step \(g/t\)
+and intervals of length \(O(R/|u_i|)\).
+Their two smooth receivers give \(T^{o(1)}(1+\Delta/H)^{2/3}\).
+As in section 5, the product with \(\Delta^{-1/3}\) is subpower.
+The result per fixed ratio is
+\[
+                    T^{5/3-\gamma+o(1)} B^{-1/3}.
+\]
+If the fourth root is literally shared this is below \(3/4\)
+at \(\gamma>11/12\). If instead \(z=T^{\gamma_4+o(1)}\)
+with \(\gamma_4>2(1-\gamma)\), union the smooth numerator
+and denominator labels at cost \(B^{2/3+o(1)}\), giving
+\(T^{2-\gamma-\gamma_4/3+o(1)}\) for these nonproportional
+pairs. This is a positive receiver, not an assertion that
+a corresponding repetition or additional row is supplied.

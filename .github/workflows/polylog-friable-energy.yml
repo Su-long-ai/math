@@ -9,6 +9,7 @@ on:
       - 'experiments/polylog_friable_energy.cpp'
       - 'experiments/polylog_friable_macro_phase.cpp'
       - 'experiments/polylog_friable_inverse_readings.cpp'
+      - 'experiments/polylog_friable_transport.cpp'
       - '.github/workflows/polylog-friable-energy.yml'
 permissions:
   contents: read
@@ -32,3 +33,7 @@ jobs:
         run: |
           g++ -std=c++17 -O3 -Wall -Wextra experiments/polylog_friable_inverse_readings.cpp -o /tmp/friable_inverse
           /tmp/friable_inverse
+      - name: Check native multiplicative transport and exact twisted real moments
+        run: |
+          g++ -std=c++17 -O3 -Wall -Wextra experiments/polylog_friable_transport.cpp -o /tmp/friable_transport
+          /tmp/friable_transport
