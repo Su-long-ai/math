@@ -230,3 +230,28 @@ mask-induced principal contribution.
 
 ## Deep stencil and crossed digit baseline (18:21 UTC)
 Still **OPEN**. A single exact [native quadratic-stencil read](../notes/polylog-friable-energy-deep-native-stencils.md) reconstructs the true word at divisor cost; ordinary fixed-degree additive tests pair to exactly zero against its required frequency. The [fine-minus-coarse deep crossed filter](../notes/polylog-friable-energy-fine-crossed-native.md) is positive on retained crossed rows but its digit-masking principal is exact and must be removed before inferring a new centered lower. The [development replay 49612089107](https://github.com/Su-long-ai/math/actions/runs/49612089107/job/152783886017) verified 34 modular finite differences, three rational readouts and 23,023 fine-minus-coarse crosses, including 128 positive and 2,206 negative literal offdiagonal entries. Finite fixtures do not certify the main exponent.
+
+## Reciprocal full-stock donor versus true signed receiver (18:32 UTC)
+Still **OPEN** at the \(3/4-\delta\) exponent. The
+[absolute ordinary reciprocal receiver](../notes/polylog-friable-energy-ordinary-absolute-reciprocal.md)
+uses actual uncanceled smooth denominators, prime-interval
+differencing and true divisor-overlap accounting. All fixed
+absolute moments save a power at \( \beta_E>3\gamma/(3\gamma+1)\).
+The linked four-corner positive signal is real, but its
+product cancels the long denominator, so it does not
+contradict the signed upper.
+
+The [full reciprocal quartet transform](../notes/polylog-friable-energy-full-reciprocal-quartet.md)
+does retain the original energy with no adaptive sign:
+off-equality RMS is \(T^{17/24+o(1)}\), and its fixed
+\(m\)-th moments are bounded by \(T^{29m/39+o(1)}\),
+also at fixed literal numerator over sufficiently large
+ordinary prime intervals. The equality term is exactly
+the true zero rational read. The active-denominator receiver
+does not include that term; dropping it yields only an
+error estimate. The [rooted matrix receiver](../notes/polylog-friable-energy-rooted-matrix-lambda.md)
+permits arbitrary early and one-late physical factors.
+Its genuine parallel-intersection problem remains when
+both late roots carry arbitrary masks.
+
+[Exact Actions run 49615868801](https://github.com/Su-long-ai/math/actions/runs/49615868801/job/152797500324) checked 92 nonzero physical words, four separate exact zeros, eight modular variance ledgers, 5,160 partial marginals and 30 linked actual corners, alongside the previous native suite. Finite cases do not certify the asymptotic exponent.

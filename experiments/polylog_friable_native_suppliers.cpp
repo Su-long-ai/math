@@ -845,4 +845,93 @@ void deep_native_stencils(){
           <<flat<<" masked-flat obstructions\n";
 }
 
-int main(){mixed();supplier();crt();conductors();same_gap_charts();weighted_shifts();sideband();three_denominators();quadratic_transport();combined_ap_product();genuine_kloosterman();linked_chirps();native_uncompensated();deep_native_stencils();}
+
+std::vector<I> square_dyad(I T,std::vector<I> ps){
+ std::vector<I> out;
+ for(I mask=1;mask<(1LL<<ps.size());++mask){
+  I x=1; for(std::size_t j=0;j<ps.size();++j)if(mask>>j&1)x*=ps[j];
+  if(x>T/2&&x<=T)out.push_back(x);
+ }
+ return out;
+}
+void reciprocal_quartets(){
+ I words=0,zero=0,fringe=0,grams=0,unitkern=0,rows=0;
+ for(I T:{360,400,440,500}){
+  auto A=square_dyad(T,{2,17,19,23}),B=square_dyad(T,{3,7,43,47});
+  auto C=square_dyad(T,{5,13,59,67}),D=square_dyad(T,{11,29,31,37});
+  if(A.empty()||B.empty()||C.empty()||D.empty())continue;
+  std::map<std::array<I,2>,I> rationals;
+  std::vector<std::array<I,2>> physical;
+  for(I a:A)for(I b:B)for(I c:C)for(I d:D){
+   W x{a,b,c,d},l{},r{};I H=a+d-b-c,P=a*b*c*d;
+   if(!H){++zero;continue;}
+   I g=std::gcd(H,P),A0=H/g,L=P/g;
+   I lp=1,rp=1;
+   for(int i=0;i<4;++i){
+    l[i]=std::gcd(L,x[i]);r[i]=x[i]/l[i];lp*=l[i];rp*=r[i];
+   }
+   assert(lp==L&&rp==g);
+   std::array<int,4> ord{0,1,2,3};
+   std::sort(ord.begin(),ord.end(),[&](int i,int j){return r[i]<r[j];});
+   auto [i,j,k,t]=ord;
+   assert(power(r[i]*r[j],2)<=g);
+   auto sg=[](int i){return i==0||i==3?1:-1;};
+   I U=A0*r[i]*r[j],S=sg(i)*x[i]+sg(j)*x[j],L1=sg(k)*l[k],L2=sg(t)*l[t];
+   I factor=U*S+L1*L2;
+   assert(factor && (U*r[k]-L2)*(U*r[t]-L1)==factor);
+   ++rationals[{A0,L}];physical.push_back({A0,L});++words;
+  }
+  for(I p:{503,1009}){
+   I c2=0; std::vector<I> hist(p);
+   for(auto [A0,L]:physical){
+    I res=mod(A0*inv_euclid(L%p,p),p);assert(res);++hist[res];
+   }
+   for(I v:hist)c2+=v*v;
+   I direct=0,real=0;
+   for(auto x:physical)for(auto y:physical)direct+=mod(x[0]*y[1]-x[1]*y[0],p)==0;
+   for(auto [x,count]:rationals){(void)x;real+=count*count;}
+   assert(direct==c2&&c2>=real);
+   fringe+=c2-real;++grams;
+  }
+ }
+ for(I p:{5,11,17}){
+  std::vector<I> invp(p),hist(p);
+  for(I a=1;a<p;++a)invp[a]=inv_euclid(a,p);
+  for(I a=1;a<p;++a)for(I b=1;b<p;++b)for(I c=1;c<p;++c){
+   I H=mod(a-b-c,p),U=mod(invp[a]*invp[b]*invp[c],p);
+   std::vector<I> row(p);
+   for(I d=1;d<p;++d){
+    I z=mod((H+d)*U*invp[d],p);++hist[z];++row[z];
+   }
+   if(H==0)assert(row[U]==p-1);
+   else for(I t=0;t<p;++t)assert(row[t]==(t!=U));
+   ++rows;
+  }
+  for(I t=1;t<p;++t)assert(hist[0]-hist[t]==1);
+  ++unitkern;
+ }
+ I corners=0;
+ for(I p:{11,13,17,19,23}){
+  const I u=35,a=70,b=9,c=64,d=3,h=a-c,k=a-b,v=3,e0=3,e1=2;
+  assert(a+d==b+c);
+  const I omnum=2*h*k*(e1-e0),omden=v*e0*e1;
+  for(int depth:{1,2})for(I ell:{1LL,3LL,4LL}){
+   I Q=power(u,depth)*p;
+   I d1=mod(ell*e1*b*inv_euclid(mod(k,Q),Q),Q);
+   I b1=2*e1,b2=mod(b1+d1,Q);
+   if(std::gcd(b2,u)!=1)continue;
+   I x=mod(-2*b,Q),y=mod(-2*v*e1,Q);
+   I X=inv_euclid(x,Q),Y=inv_euclid(y,Q),m=4*h*k;
+   assert(mod(m*(Y-X),Q)==mod(mul_mod(omnum,inv_euclid(mod(omden,Q),Q),Q),Q));
+   assert(mod(mul_mod(d1,mod(m*(Y-X),Q),Q)-2*ell*h*(e1-e0),Q)==0);
+   ++corners;
+  }
+ }
+ assert(words&&zero&&grams&&unitkern&&corners);
+ std::cout<<"full reciprocal quartet: "<<words<<" nonzero physical words, "<<zero
+          <<" exact zeros, "<<grams<<" modular variance comparisons ("<<fringe
+          <<" alias pairs), "<<unitkern<<" uniform kernels and "<<rows
+          <<" partial marginals; linked physical corners: "<<corners<<"\n";
+}
+
+int main(){mixed();supplier();crt();conductors();same_gap_charts();weighted_shifts();sideband();three_denominators();quadratic_transport();combined_ap_product();genuine_kloosterman();linked_chirps();native_uncompensated();deep_native_stencils();reciprocal_quartets();}
