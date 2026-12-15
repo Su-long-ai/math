@@ -24,6 +24,7 @@ on:
       - 'experiments/polylog_friable_determinant_product_tag.py'
       - 'experiments/polylog_friable_actual_noncommon.py'
       - 'experiments/polylog_friable_native_alias_scale.cpp'
+      - 'experiments/polylog_friable_pow_reciprocal_carrier.py'
       - '.github/workflows/polylog-friable-energy.yml'
 permissions:
   contents: read
@@ -91,3 +92,6 @@ jobs:
         run: |
           g++ -std=c++17 -O3 -Wall -Wextra experiments/polylog_friable_native_alias_scale.cpp -o /tmp/friable_alias_scale
           /tmp/friable_alias_scale
+
+      - name: Verify the powered two-root carrier and common-retune exact aliases
+        run: python3 experiments/polylog_friable_pow_reciprocal_carrier.py
