@@ -222,6 +222,65 @@ No novelty relative to every known smooth-interval bound
 is asserted. Nor does this give an upper for arbitrary
 much shorter intervals or for the full energy.
 
+### A genuine short AP, with the arch centre free
+
+There is a stronger fixed-modulus consequence. For an
+actual positive integer modulus \(m\), average the
+prime-product moment over **all** characters mod \(m\).
+Exact character orthogonality now leaves only actual
+differences \(h\equiv0\bmod m\) of the unit products.
+Thus the bound for the nonzero differences in the
+discipline of §1 gains \(m^{-1}\): summing the same
+decaying kernel over nonzero multiples of \(m\) costs
+\(O(Z/(Wm))\), with the choice
+\(Z=(Wm)^{1+\rho+o(1)}\). The literal product diagonal
+is unchanged. For fixed positive sufficiently small
+exponent of \(Wm\), the bad proportion averaged over
+characters is \((Wm)^{-1/3-c}\). The grid and contour
+correction are made for each character separately,
+then their bad measures are averaged. This uses no
+equidistribution assumption between an ordinary
+prime and the actual roots.
+
+Apply unit-residue inversion and the uniform short
+transform above. For any prescribed unit \(a\bmod m\),
+uniformly at the same interval centre,
+\[
+ \left|\sum_{\substack{n\ {\rm genuinely\ smooth}\\ n\equiv a\bmod m}}
+       \psi((n-v_0)/H)\right|
+   \ll V^{1/3+o(1)}
+           \left(V^{-\delta}+(Wm)^{-1/3-c'}\right).              \tag{**}
+\]
+When the fixed exponent of \(Wm\) is less than
+\(3c_V\delta\), this strictly improves the progression
+cap at its actual index scale \(V/(Wm)\).
+For a nonunit residue divide the true
+\(d=(a,m)\), which must be smooth if any root is
+present, and use \(V/d,m/d\) with the same \(W\).
+An improvement then depends on the **remaining**
+modulus and shortness: for instance there is no
+general long-range improvement for the zero
+residue modulo a smooth \(m\), where the stock
+may just be an honest dilation of the full alphabet.
+
+A smooth real phase on this same short log box
+can be inserted in (*) and (**). Write it as its
+log-linear tangent plus a residual. If the \(j\)-th
+derivatives for \(j\ge2\) are \(O_j(W^j)\) on the
+short box, the scaled residual bump has uniform
+derivative bounds, and the transform is
+\(W^{-1}(1+|t-t_0|/W)^{-A}\), where the actual
+first derivative \(t_0\) is unrestricted.
+The moment proof is uniform in the centre of the
+time window, so it pays the same error. This
+handles a fixed-variable polynomial real phase
+of normalized drift up to \(W^2\) on the box, or
+an arbitrary pure logarithmic slope. Covering the
+whole long box by these small windows reintroduces
+a real coverage cost. The short AP estimate is an
+individual-face bound, not a bound on the necessary
+same-gap weighted long-face covariance.
+
 ## 4. Why this does not give a whole-angle reference
 
 For conjugate pairing of two actual equal sums, the
