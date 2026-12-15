@@ -557,6 +557,107 @@ static void cofactor_pair_ledger(const std::vector<int>& roots,
               <<" coprime-nonzero="<<Bcoprime<<" noncoprime-nonzero="<<Bnoncoprime<<'\n';
 }
 
+static int inverse_small(int a,int m) {
+    int x=m,y=a;
+    long long u=0,v=1;
+    while(y) {
+        int q=x/y,r=x%y; x=y;y=r;
+        long long w=u-q*v;u=v;v=w;
+    }
+    assert(x==1);
+    int r=u%m; if(r<0) r+=m;
+    assert(1LL*a*r%m==1); return r;
+}
+
+// Literal genuine unit cofactor stocks and positive Fejer kernel.
+// The six marks are real divisors in each fixture, but their scaled
+// sizes and the tiny numerical stock are not asymptotic evidence.
+static void native_dilate_fixture(const std::vector<int>& lp,int X,int y) {
+    constexpr std::array<int,6> q={3,5,7,11,13,17};
+    constexpr int P=255255;
+    const long double pi=acosl(-1.0L), K0=4/(pi*pi);
+    std::array<std::vector<std::array<int,3>>,6> W;
+    Num checks=0,matched=0,positive=0,lanes=0;
+    long double maxGap=0,maxObserved=0;
+    for(std::size_t i=0;i<q.size();++i) {
+        const int D=P/q[i], X1=X/(2*q[i]), U=X/q[i];
+        assert(lp[q[i]]<=y);
+        std::vector<int> A;
+        for (int u=X1+1;u<=U;++u) if(lp[u]<=y && std::gcd(u,D)==1) A.push_back(u);
+        assert(!A.empty());
+        assert(std::any_of(A.begin(),A.end(),[&](int u){return !(u%2)&&2*q[i]*u>X&&q[i]*u<=X;}));
+        int M=0,J=0,m0=0; long double mx=-1e100L;
+        for(int m=1;m<=std::min(U,8192);++m) {
+            if(lp[m]>y||std::gcd(m,P)!=1) continue;
+            int j=1LL*D*m/(10*U);
+            if(j<2||j>64) continue;
+            int t=0;
+            for(int b=X1/m+1;b<=U/m;++b)
+                if(lp[b]<=y&&std::gcd(b,D)==1) ++t;
+            long double score=K0*t-(long double)A.size()/j;
+            if(t&&score>mx) {mx=score;M=t;J=j;m0=m;}
+        }
+        assert(M>0 && J>=2);
+        const int xinv=inverse_small(m0,D);
+        long double kernel=0,harmonic=A.size(),obs=0;
+        int counted=0;
+        for(int u:A) {
+            const int r=1LL*u*xinv%D;
+            long double k=J;
+            if(r) {
+                long double sin0=sinl(pi*r/D);
+                long double sin1=sinl(pi*(1LL*J*r%D)/D);
+                k=sin1*sin1/(J*sin0*sin0);
+            }
+            if(!(u%m0)) {
+                ++counted;
+                assert(r==u/m0 && 10LL*J*r<=D && k+1e-9L>=K0*J);
+            }
+            kernel+=k;
+        }
+        assert(counted==M && kernel+1e-7L>=K0*J*M);
+        for(int j=1;j<J;++j) {
+            const int f=1LL*j*xinv%D, con=D/std::gcd(f,D);
+            assert(1LL*con*J>=D && 1LL*f*m0%D==j);
+            long double c=0,z=0;
+            for(int u:A) {
+                const int r=(1LL*u*f)%D;
+                const long double t=2*pi*r/D;
+                c+=cosl(t); z+=sinl(t);
+            }
+            harmonic+=2*(1-(long double)j/J)*c;
+            obs=std::max(obs,hypotl(c,z));
+        }
+        assert(fabsl(harmonic-kernel)<1e-6L*(1+kernel));
+        assert(obs+1e-7L>=mx);
+        positive+=mx>0;
+        maxGap=std::max(maxGap,mx/std::sqrt((long double)A.size()));
+        maxObserved=std::max(maxObserved,obs/std::sqrt((long double)A.size()));
+        ++lanes;
+        for(int m=1;m<=24;++m) if (lp[m]<=y&&std::gcd(m,P)==1)
+            for(int j=1;j<=8;++j) W[i].push_back({m,j,int(1LL*j*inverse_small(m,D)%D)});
+    }
+    for(std::size_t i=0;i<q.size();++i) for(std::size_t k=0;k<i;++k) {
+        const int C=P/(q[i]*q[k]),D=P/q[i],B=P/q[k];
+        for(auto x:W[i]) for(auto z:W[k]) {
+            int det=x[0]*z[1]-x[1]*z[0];
+            assert(std::abs(det)<C);
+            assert(((x[2]-z[2])%C==0)==(det==0));
+            if(det==0) {
+                const int g=std::gcd(x[0],x[1]),m=x[0]/g,j=x[1]/g;
+                const int a=1LL*j*inverse_small(m,P)%P;
+                assert(a%D==x[2] && a%B==z[2]);
+                ++matched;
+            }
+            ++checks;
+        }
+    }
+    assert(lanes==6 && matched>0);
+    std::cout<<"native Fejer X="<<X<<" lanes="<<lanes<<" positive-lower="<<positive
+             <<" lower/sqrtN="<<maxGap<<" observed/sqrtN="<<maxObserved
+             <<" exact-shared-witness="<<matched<<'/'<<checks<<'\n';
+}
+
 int main() {
     const int cap=1<<21;
     auto p=largest_factors(2*cap);
@@ -575,6 +676,7 @@ int main() {
                   << " E=" << e << " diagonal=" << diagonal
                   << " nondiagonal=" << e-diagonal
                   << " max positive sum bucket=" << *std::max_element(sums.begin(),sums.end()) << '\n';
+        if(k>=12&&k<=20) native_dilate_fixture(p,x,y);
         if(k<=12) primitive_buckets(a,x,e);
         if(k>=12&&k<=20) true_marker_fourier_ledger(a,p,x,y);
         if(k>=12&&k<=18) native_offzero_receiver_ledger(a,sums,p,x,y,e);
