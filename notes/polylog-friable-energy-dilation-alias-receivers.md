@@ -288,8 +288,8 @@ still give the other normalized dilution gain.
 One must not charge that gain without the
 coefficient cost: incorporating both multipliers
 as unnormalized product factors of the original
-cofactors adds the square root of their masses on
-each Cauchy side, exactly canceling the exact
+cofactors adds the product of the square roots of their masses
+to the outside Cauchy factor, exactly canceling the
 real-diagonal improvement. A rare-frequency test
 with unchanged short coefficients instead leaves
 a genuinely signed, both-nonzero alias problem.
