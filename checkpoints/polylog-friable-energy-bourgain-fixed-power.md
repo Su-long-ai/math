@@ -304,3 +304,8 @@ Summing all lifts of the [common stationary block](../notes/polylog-friable-ener
 ## Distinct physical dilates and the signed near-slope cleanup (20:21 UTC)
 
 [Exact real factor carrier](../notes/polylog-friable-energy-distinct-dilates.md) removes the entire dependent multiplier block by the original extremal envelope and pays near-parallel pair Gram entries up through determinant `D^(1+3λ)`, `λ<β−2/3`, without the positive Cauchy loss. A synthetic integer stock with true coprime smooth slopes and exact common nonzero shifts saturates the positive covariance, while its actual product energy is provably below the relevant scale; it is not a true smooth stock. [Exact genuine smaller-stock replay](https://github.com/Su-long-ai/math/actions/runs/49636685410/job/152872159230) passed. Next test: independent well separated multiplier pairs, using physical source and target shifts before any absolute pair summation.
+
+
+## Determinant tags on the actual separated Gram (20:32 UTC)
+
+[Determinantal product tag](../notes/polylog-friable-energy-determinant-product-tag.md) uses `J=HΔ·∏v` with true separated outer pairs. Its nonzero fibres have at most `D^(1/3+o)` choices and conditional early-pair fibres are subpower, supporting independent finite probe menus before any low-upper step. The complete untwisted p-adic sum vanishes exactly from degrees 2 and 4, but the actual modular gauge projector contains the entire true real equality mass. [Exact audited replay](https://github.com/Su-long-ai/math/actions/runs/49639782395/job/152883248673) verified signed outer and joint kernels on the exact factor split. The next task is a matched signed early-row upper without a fictitious uniform gauge.
