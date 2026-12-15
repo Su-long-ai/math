@@ -8,6 +8,7 @@ on:
     paths:
       - 'experiments/polylog_friable_energy.cpp'
       - 'experiments/polylog_friable_macro_phase.cpp'
+      - 'experiments/polylog_friable_inverse_readings.cpp'
       - '.github/workflows/polylog-friable-energy.yml'
 permissions:
   contents: read
@@ -27,3 +28,7 @@ jobs:
         run: |
           g++ -std=c++17 -O3 -Wall -Wextra experiments/polylog_friable_macro_phase.cpp -o /tmp/friable_macro
           /tmp/friable_macro
+      - name: Check exact reciprocal readings, power phases and Farey fixtures
+        run: |
+          g++ -std=c++17 -O3 -Wall -Wextra experiments/polylog_friable_inverse_readings.cpp -o /tmp/friable_inverse
+          /tmp/friable_inverse

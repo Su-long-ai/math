@@ -34,6 +34,8 @@ not an input that already implies it.
 
 [Real arc reduction](notes/polylog-friable-energy-real-ramanujan-arcs.md): all ordinary \(q\le X^{5/12-\epsilon}\) at width \(X^{-1}\) are paid. A hyperbolic cutoff leaves \(q\asymp X^{7/12+\eta}\) with negligible real offsets, and can discard sufficiently small fixed-density sets of those moduli. A [positive covariance receiver](notes/polylog-friable-energy-positive-covariance.md) independently pays the large common-divisor and low-multiplicity parts of genuine filtered cofactor gaps. The remaining estimates are open.
 
+[Reciprocal readings](notes/polylog-friable-energy-simultaneous-inverse.md) now include actual multi-prime boxes and a same-prime incidence saving. [Ordinary-prime dispersion](notes/polylog-friable-energy-inverse-prime-dispersion.md) pays simultaneous short inverse readings for the same real smooth pair, even with prime powers in its primitive denominator. Neither result establishes that excess additive energy supplies those readings. The [Vojta audit](notes/polylog-friable-energy-unit-geometry-audit.md) gives a conditional degree threshold and a complementary lower bound, not an unconditional shortcut.
+
 [Selection evidence](checkpoints/2026-12-15-upstream-selection.md) is
 historical. No external claim or submission was made.
 
