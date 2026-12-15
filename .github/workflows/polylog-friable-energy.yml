@@ -26,6 +26,7 @@ on:
       - 'experiments/polylog_friable_native_alias_scale.cpp'
       - 'experiments/polylog_friable_pow_reciprocal_carrier.py'
       - 'experiments/polylog_friable_separable_carrier.py'
+      - 'experiments/polylog_friable_symplectic_carrier.py'
       - '.github/workflows/polylog-friable-energy.yml'
 permissions:
   contents: read
@@ -99,3 +100,6 @@ jobs:
 
       - name: Verify separable reciprocal decoders and exact signed cosine contrast
         run: python3 experiments/polylog_friable_separable_carrier.py
+
+      - name: Verify packed symplectic flow, triple-edge rank and finite no-ghost identities
+        run: python3 experiments/polylog_friable_symplectic_carrier.py
