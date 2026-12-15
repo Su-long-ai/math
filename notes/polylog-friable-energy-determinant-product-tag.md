@@ -30,15 +30,23 @@ At fixed nonzero integer \(J\), the values of
 \(H,\Delta,P_v=\prod_i v_i\) have only \(T^{o(1)}\)
 signed divisor allocations. For fixed \(P_v\) the whole
 short word has only \(T^{o(1)}\) factor allocations.
-Fix this word and \(H,\Delta\). Given \(u_1,u_2\),
-the equations for \(u_3,u_4\) are linear, with
-determinant \(u_1v_3+u_2v_4\). In the nonzero case
-there is at most one result; in the zero case choosing
-\(u_1\) fixes \(u_2\), and \(u_3\) fixes \(u_4\).
-Thus the whole tag fibre costs at most
-\(|U|^2T^{o(1)}\). With \(T^{4/3+o(1)}\) total actual
-factor words, the off-zero real-angle variance is
-at most \(T^{4/3+2\gamma/3+o(1)}\),
+Fix this word and \(H,\Delta\). After prescribing the
+single smooth \(u_1\), the exact identity
+\[
+ (v_3u_1+v_4u_2)(v_4u_3+v_2u_1)
+ =v_4u_1 H+(v_2v_3-v_1v_4)u_1^2-v_4^2\Delta
+\]
+gives only divisor-many completions if the right side is
+nonzero, then \(u_4\) is fixed by \(\Delta\).
+The right side is a nonzero polynomial with at most
+two exceptional values of \(u_1\). Each exceptional
+value forces one linear factor to vanish, fixes either
+\(u_2\) or \(u_3\), and leaves at most \(|U|\) choices.
+Thus the whole tag fibre costs
+\(|U|T^{o(1)}\) (or the sum of the relevant outer sizes
+for heterogeneous slot stocks). With \(T^{4/3+o(1)}\)
+total actual factor words, the off-zero real-angle
+variance is at most \(T^{4/3+\gamma/3+o(1)}\),
 well below \(T^{2\beta}\) in the relevant range.
 For polynomial-size ordinary prime banks, discarding
 words nonunit at \(p\) (either a slot or \(\Delta\))
@@ -125,18 +133,48 @@ point because \(1/3\) and \(-1\) are both nonsquares.
 
 ## 4. Exact gauge identity and the real limit
 
-The modular transformation
-\(u_i\mapsto s u_i,\ v_i\mapsto s^{-1}v_i\) leaves
-the actual root residue \(u_i v_i\) unchanged
-and sends \(R\mapsto s^{-2}R\).
-Averaging \(s=1+pz\) at depth two, where \(B\ne0\),
-kills exactly the unit-\(H\) words and leaves the
-original carrier on \(p\mid H\). This average can
-multiply the same fixed original real word tag
-\(e(\delta J)\). It still contains all the true
-equality mass and needs a genuine independent
-bound on its sparse matched factor stock.
+Change any **single** slot by \(u_i\mapsto g u_i\),
+\(v_i\mapsto g^{-1}v_i\), with \(g\in1+p^r(\mathbb Z/p^j)\),
+\(1\le r<j\). Each actual product residue, and hence \(H\),
+is fixed. Write \(P_x=\prod u_i v_i\); then
+\(R=P_x((u_2u_3)^{-1}-(u_1u_4)^{-1})\).
+As \(g\) ranges over the gauge, \(R\) ranges bijectively
+over its own \(p^r\)-coset: one of the two unit terms
+is multiplied by \(g^{-1}\) and the other is fixed.
+When \(k\ell\) is nonsquare, \(A\) also bijects that
+ball onto \(A(R)+p^r\mathbb Z/p^j\), since
+\(A(R)-A(S)=(R-S)(\ell-k/(RS))\) and the second factor
+is a unit there. Thus this exact modular average
+is the original \(K\) times \({\bf1}_{p^{j-r}\mid H}\).
+It holds with any unchanged true real factor \(e(\delta J)\),
+and is precisely the ordinary real projection onto
+frequencies divisible by \(p^{j-r}\) because \(R\) is a unit.
+This block retains the entire true equality mass.
 
+For \(p\asymp B\) over fixed polynomial scales, its
+mean real off-zero variance is in fact
+\(T^{4/3+\gamma/3+o(1)}/B\). Every surviving nonzero
+\(J\) is divisible by \(p\), and a polynomial-height
+nonzero \(J\) has only \(O(1)\) such actual primes;
+combine this with the same fibre bound. The unit-gate
+true equality mass meanwhile differs from the
+unrestricted separated mass by at most a
+\(T^{o(1)}/B\) fraction on average. Thus this exact
+gauge block itself reads as the true energy on a
+dense joint prime/real-angle bank, not as a low
+independent upper.
+
+For a genuine ordinary alias take \(T=700,p=17\),
+even smooth roots \((686,700;392,416)\), and use
+\(u=(2,5,2,2)\), \(v=(343,140,-196,-208)\).
+Here \(\Delta=-6\) is a nonparallel unit, all slots are
+units, and \(H=2p^2\). With \(k=1,\ell=3,t=0\)
+both required quadratic nonresonance guards hold.
+The word survives every modular gauge projection and
+has phase 1 on the whole real \(p^2\)-grid, indistinguishable
+there from a true equality. The continuous true tag
+does separate it.
+ 
 Nor is the full factorization orbit a physical
 uniform distribution. For true roots, there are
 only divisor-many literal split choices; modular

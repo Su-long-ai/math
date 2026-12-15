@@ -123,7 +123,7 @@ def true_tags():
 
 
 if __name__=="__main__":
-    n=[outer(5,(1,1,1,2),1,2,0),outer(5,(1,1,1,1),1,2,0),outer(7,(1,2,3,5),1,1,0)]
+    n=[outer(5,(1,1,1,3),1,2,0),outer(5,(1,1,1,1),1,2,0),outer(7,(1,2,3,5),1,1,0)]
     assert n[0]>0 and n[1:]==[0,0]
     j,m,g=joint()
     w,z,f,d=true_tags()
