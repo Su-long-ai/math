@@ -342,3 +342,5 @@ the previous energy rebase/trim. This is stronger than
 (1) on primitive modes only; it eliminates a separate
 imprimitive-conductor assumption by requiring the
 one centered variance on the original data.
+
+See the [actual palette and alias-menu analysis](polylog-friable-energy-valuation-palette-boundary.md) for inexpensive literal quotient sectors and the true relative-ratio restriction in the double rare test. It does not assume native divisors are independent of those quotients.
