@@ -1,0 +1,135 @@
+# Smooth-energy resumable checkpoint — 2026-12-15 22:34 UTC
+
+**OPEN** · \(\texttt{L-goldbach-polylog-friable-dyadic-additive-energy}\)
+
+At the original frozen \(y=(\log X)^{3/2}\), prove
+\(E^+(F_X)\ll X^{3/4-\delta}\) for the exact even dyadic
+stock and some fixed \(0<\delta<1/12\).
+The fixed-power \(X^{1-\eta}\) bound has genuinely
+improved. No argument reaches the requested exponent.
+
+**Verified base.** Main
+[0a54f986](https://github.com/Su-long-ai/math/commit/0a54f98621a83a1394534b19d3a99caff0a8ad42),
+with successful
+[main Actions 49664265364](https://github.com/Su-long-ai/math/actions/runs/49664265364)
+and exact [development job 152969932830](https://github.com/Su-long-ai/math/actions/runs/49663985333/job/152969932830).
+The finite replay includes 36 two-row completions,
+3,136 exact conductor projections, 23 signed native
+gap reads and 1,268 genuine wrapped-product tests.
+It does not prove the asymptotic statements by itself.
+
+**Public state directly rechecked 22:33 UTC:**
+[official task record](https://www.goldbach.tech/api/task?lemma=L-goldbach-polylog-friable-dyadic-additive-energy)
+read \(\texttt{proved=false,resolved=false,latest=null}\),
+\(\texttt{readiness=ready,claims_closed=false}\),
+zero active claims and pending verifications,
+three historical claims all released. Exact-ID GitHub
+search found no PR and only the unmodified section
+of [#9721](https://github.com/CGandGameEngineLearner/goldbach-proofs/issues/9721)
+with a finite enumeration; it is not acceptance.
+The [directly relevant arXiv theorem](https://arxiv.org/html/2612.05935v1#S1.SS3)
+remains the v1 \(\Psi^3\exp(-c\log X/\log\log X)\)
+bound, not the frozen power. The recent
+[simultaneous-progressions result](https://arxiv.org/html/2611.01522#S1.SS1)
+has a different \((\log x)^C\) admissible range.
+No outside submission or claim has been made.
+
+## Preserve these improvements
+
+1. **Unconditional global exponent.** The
+   [unequal-factor conductor recurrence](../notes/polylog-friable-energy-factorized-conductor-second-moment.md)
+   gives every strict saving below
+   \(\nu(\tau+\eta/(4-3\eta))\), within the native
+   Bourgain constants and with a sufficiently large fixed
+   factor count. Exact gcd peeling and true beyond-wrap
+   second moments are used. It strictly improves the
+   recorded small-inverse-constant recurrence; the
+   resulting saving is still well below \(1/4\).
+2. **Actual retained carrier, not synthetic roots.**
+   [Strict fixed-gap moments](../notes/polylog-friable-energy-fixed-gap-ratio-moments.md#5-strictly-small-non-diagonal-moments-on-nearly-all)
+   remove nontrivial multiplicative collisions on the
+   energy-bearing \((h,g)\)-rows at every fixed order,
+   after real same-gcd blocking and bounded endpoint
+   dyads. The four-root
+   [private-palette ratio theorem](../notes/polylog-friable-energy-whole-word-ratio-moments.md)
+   does the same for \(ab/(cd)\) on a true additive
+   word stock of size \(E\,T^{-o(1)}\). Moderate
+   matched edges use a genuine flattening norm;
+   nearly entire shared pairs are two literal
+   linear rows or an identical word. These
+   are multiplicative/character statements on
+   the anchored additive source, not additive upper
+   bounds at the identically-one character.
+3. **Native smooth-modulus signed budget.**
+   [Rare-character lemma](../notes/polylog-friable-energy-native-rare-character-gaps.md)
+   breaks the prior \(q^{2/3}\) count of high top-prime
+   Mellin coefficients via an exact over-wrap moment
+   and the real smooth-gap theorem. It retains a separate
+   signed full-primitive root-versus-true-gap character
+   identity and the cheap low-conductor projection.
+   Applying a hypothetical centered
+   \(\sum_{\chi\in K}|R_\chi|^2\ll qE\) is already
+   much stronger than generic norms. Even with the
+   optimistic \(\eta=1/4\), the budget remains
+   \(3/4+1/156\); the exact extra target then is
+   \(q^{-4/117-\epsilon}\) on a squared side. These
+   optimistic numbers are **not present claims**.
+4. **Do not treat auxiliary scenarios as closure.**
+   [Full-angle short-label flatness](../notes/polylog-friable-energy-full-angle-long-label-characters.md)
+   controls absolute \(N_q q^{-\gamma}\), not the
+   relative whole-angle fourth energy.
+   [CRT eight-cycle](../notes/polylog-friable-energy-centered-crt-receiver.md)
+   is a useful sufficient target for strong true
+   mixing; the [fixed-prime pattern countermodel](../notes/polylog-friable-energy-native-rare-character-gaps.md#3-primitive-cycle-and-subgroup-guardrails)
+   prevents a universal averaged primitive
+   statement for arbitrary actual factorized stocks.
+   [Native conic retunes](../notes/polylog-friable-energy-native-gap-retunes.md)
+   need a genuinely compatible third proper-divisor
+   pair; its finite witness proves possibility, not
+   abundance. The tensor singleton-cell countermodel
+   is not smooth and only excludes an argument from
+   the AP cap and high energy alone.
+
+## Next falsifiable stages
+
+- Prove a **signed** sparse-native bound at high Mellin
+  conductors on the genuine \(R_\chi\) coefficients.
+  Keep the complete same-modulus sums over literal
+  gap \(h\). A positive moment detecting high
+  top-prime bias by \(|S_\chi|^{2k}\) also contains
+  a principal contribution \(N^4/\varphi(q)\);
+  it is too large. Prove a centered bound, do not
+  erase the off-equality aliases. One candidate is
+  the genuinely zero-principal weight
+  \(|S_\chi|^{2k}|1-\chi(t)|^2\) for actual top
+  prime ratios \(t\), which reads an exact
+  difference of two congruent-product counts.
+  Its desired cancellation is unproved.
+- An order-growing owner count must confront real
+  smooth entropy, not just the combinatorial cost.
+  On a ratio row with \(R=T^{\rho+o}\), let
+  \(s=L^d\), \(L=\log T\), \(d<1/2\).
+  Every product is a true ratio of two
+  \(y\)-smooth integers \(\le T^s\), so Rankin
+  and Cauchy force
+  \(E_s^\times\ge T^{(2\rho-\frac23(1-2d)-o(1))s}\).
+  The fixed-order Gaussian scale cannot remain
+  valid for \(d>1/2-3\rho/4\), which is \(7/16\)
+  at \(\rho=1/12\). For the globally private
+  four-root carrier, each color's product is
+  separately bounded by \(T^s\); the corresponding
+  leading threshold is \(d>1/2-3\beta/8\),
+  namely \(7/32\) at \(\beta=3/4\).
+  A direct independent prime-phase bias reaches
+  the same exponents. A constant-width critical
+  window exists in an uncolored row; positive
+  bias already forces non-Gaussian mass in part
+  of that window. Do not assume uniform Gaussian
+  estimates through it. The unresolved source
+  is an arithmetic use of the forced high-order
+  relations, not a Gaussian extrapolation.
+- Before any completion statement, independently
+  review the unconditioned proof at the exact
+  exponent with all unit/root stock/fixed- vs
+  growing-order quantifiers, replay the same
+  commit, and recheck the public task record.
