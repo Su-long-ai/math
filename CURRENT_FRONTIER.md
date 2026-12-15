@@ -121,3 +121,7 @@ The [ordinary-denominator absolute reciprocal receiver](notes/polylog-friable-en
 [Native-gap conic retunes](notes/polylog-friable-energy-native-gap-retunes.md) identify a genuine complementary third-factor-gap supplier and verify a nontrivial integer reading at three true bank primes. Four anchor congruences are only one at the native gap; short label retunes alone cannot manufacture that supplier.
 
 [Factorized conductor second moments](notes/polylog-friable-energy-factorized-conductor-second-moment.md) give an explicit improved unconditional fixed-power recurrence via positive product inventories and true gcd peeling, without replacing the original signed numerator. The new global bound is still short of the target.
+
+[Strict energy-bearing ratio rows](notes/polylog-friable-energy-fixed-gap-ratio-moments.md#5-strictly-small-non-diagonal-moments-on-nearly-all) remove nontrivial fixed-order multiplicative collisions by a genuine power on the surviving real high-energy source: cubic heavy components either have a larger induced forest or pay their (K_4) through literal large pair gcds. This proves a signed/multiplicative estimate on actual one-gap rows, not a bound on their additive mass.
+
+[Centered two-factor CRT receiver](notes/polylog-friable-energy-centered-crt-receiver.md) gives an explicit below-target signed cubic budget from a genuine centered eight-cycle bound, and pays low smooth gap radicals and low multiplicative conductors in the auxiliary second moment. The required arithmetic centered covariance or middle-amplitude tail remains open.

@@ -553,6 +553,79 @@ def conductor_factor_norm_and_native_retune():
     return total,retunes
 
 
+def strict_graph_and_centered_crt():
+    """Finite exact checks for weighted split, matched-heavy forest, and CRT cubic."""
+    from collections import Counter
+    from fractions import Fraction as Fr
+    def partitions(n,left,cap):
+        if n==0:
+            yield ()
+            return
+        if left==0:
+            return
+        for a in range(min(n,cap),1-1,-1):
+            for rest in partitions(n-a,left-1,a):
+                yield (a,)+rest
+    shapes=0
+    for I in partitions(50,7,25):
+        subset={0}
+        for a in I:
+            subset|={x+a for x in subset}
+        if any(19<=v<=31 for v in subset):
+            continue
+        high=tuple(a for a in I if a>12)
+        assert len(high)==3 and all(a+b>31 for a,b in combinations(high,2))
+        shapes+=1
+    assert shapes
+    def forest(n,edges,mask):
+        root=list(range(n))
+        def find(a):
+            while root[a]!=a:
+                a=root[a]
+            return a
+        for a,b in edges:
+            if mask>>a&1 and mask>>b&1:
+                a,b=find(a),find(b)
+                if a==b:
+                    return False
+                root[a]=b
+        return True
+    k4=list(combinations(range(4),2))
+    k33=[(a,b) for a in range(3) for b in range(3,6)]
+    prism=list(combinations(range(3),2))+list(combinations(range(3,6),2))+[(i,i+3) for i in range(3)]
+    cube=[(i,i^(1<<j)) for i in range(8) for j in range(3) if i<(i^(1<<j))]
+    petersen=[(i,(i+1)%5) for i in range(5)]+[(i+5,(i+2)%5+5) for i in range(5)]+[(i,i+5) for i in range(5)]
+    graph_checks=0
+    for n,E in ((4,k4),(6,k33),(6,prism),(8,cube),(10,petersen),
+                (8,k4+[(a+4,b+4) for a,b in k4])):
+        assert all(sum(i in e for e in E)==3 for i in range(n))
+        m=max(mask.bit_count() for mask in range(1<<n) if forest(n,E,mask))
+        assert (m==n//2)==(n==4 or (n==8 and E!=cube))
+        graph_checks+=1
+    # Exact two-factor centering of physical CRT arrays, with rational means.
+    crt_checks=0
+    for b,c in ((3,5),(4,5),(5,7),(7,9)):
+        for test in range(1,4):
+            X=[]
+            for i in (1,2,3):
+                counts=Counter((n%b,n%c) for n in range(1,50+test*i)
+                               if (n*n+i*n+test)%(i+5)<i+2)
+                X.append({(r,s):Fr(counts[r,s]) for r,s in product(range(b),range(c))})
+            Y=[]
+            for A in X:
+                row={r:sum(A[r,s] for s in range(c)) for r in range(b)}
+                Y.append({(r,s):A[r,s]-row[r]/c for r,s in A})
+            def cubic(W):
+                p,q,t=W
+                return sum(p[r,s]*q[u,v]*t[(r+u)%b,(s+v)%c] for r,u in product(range(b),repeat=2)
+                           for s,v in product(range(c),repeat=2))
+            row=[{r:sum(A[r,s] for s in range(c)) for r in range(b)} for A in X]
+            base=sum(row[0][r]*row[1][u]*row[2][(r+u)%b] for r,u in product(range(b),repeat=2))
+            assert cubic(X)==Fr(base,c)+cubic(Y)
+            crt_checks+=1
+    return shapes,graph_checks,crt_checks
+
+
 if __name__=="__main__":
     m,N=source()
     n,h=hetero()
@@ -575,3 +648,6 @@ if __name__=="__main__":
     print(f"synthetic quadratic block: {synthetic_singleton_quadratic_digits()} unique generic full-shift cells")
     a,b=conductor_factor_norm_and_native_retune()
     print(f"factorized second moment and native retunes: {a} exact modulus norms, {b} exact denominator checks")
+
+    a,b,c=strict_graph_and_centered_crt()
+    print(f"strict ratio graph and CRT receiver: {a} exact bad-mass shapes, {b} cubic graph fixtures, {c} literal centered CRT identities")

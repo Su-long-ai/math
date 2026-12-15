@@ -283,3 +283,162 @@ smooth roots from the filler does not change these
 conclusions. Thus AP occupancy, the global exponent
 and the actual fixed two-gap geometry alone cannot
 provide the desired large-cell supply.
+
+
+## 5. Strictly small non-diagonal moments on nearly all
+energy-bearing one-gap rows
+
+Assume a genuine fixed-cutoff height extremizer
+\(E(H;y)\le E(T;y)(H/T)^\beta\) for \(H\le T\), with
+\(\beta>11/15\) fixed (in particular one can take
+\(\beta\) close to \(3/4\)). Work under the proposed
+power-sized target excess. All \(T^{o(1)}\) factors
+below are at the original cutoff.
+
+First extract a true dyadic stock carrying
+\(T^{-o(1)}E(T;y)\): split the original stock into
+dyadic height bands, apply the \(L^4\) triangle,
+and dilate the selected band by a genuine power of 2
+so that it lies in \((T/2,T]\). Its energy is
+unchanged. No assumption that primitive rows
+dominate the literal energy is needed. For each literal
+nonzero gap \(h\), split pairs by their true gcd \(g\mid h\).
+Cauchy over the divisor-many blocks preserves all but a
+subpower factor of the energy in the sum of the
+same-\(g\) row squares. Divide both endpoints of each
+such block by \(g\) to obtain a true **primitive** row,
+of dyadic height \(Z=T/g\), with a literal normalized
+gap \(h/g\). The zero gap is below the target.
+
+The total energy of true words where any selected
+pair of roots shares a genuine divisor \(d\asymp D\)
+is at most
+\[
+                 T^{o(1)} E(T;y)D^{1/3-\beta/2}.                \tag{2}
+\]
+Indeed if two designated roots are multiples of \(d\),
+rewrite the same equality as a sum/difference of the
+two pairs. Their mixed count is at most
+\(\sqrt{E(T/d;y)E(T;y)}\) by positive Fourier comparison
+and Cauchy. Sum over actual smooth \(d\)'s and use the
+extremizer. Since \(\beta>2/3\), all \(g\ge T^\epsilon\)
+can be deleted at negligible cost, for fixed small
+\(\epsilon>0\); thus every remaining \(Z\) is at a
+genuine polynomial height.
+
+Fix \(a<4/5\) sufficiently close to \(4/5\), so
+\(\beta>2/3+(1-a)/3\), with strict margins. Let \(R\)
+be the size of one remaining normalized row. Rows of
+\(R\le T^{(1-a)/3+\epsilon'}\) cost only
+\(T^{2/3+(1-a)/3+\epsilon'+o(1)}\) total energy:
+\(\sum R\le\Psi(T,y)^2\).
+Let \(B\) count ordered pairs of owners in the normalized
+row with an actual inter-owner endpoint gcd of size
+at least \(Z^{1-a-o(1)}\). Then (2) pays \(\sum B\)
+at a fixed power relative to \(E(T;y)\), because such
+a normalized gcd is a genuine large literal gcd after
+lifting back. The \(o(1)\) threshold can equivalently
+be replaced by a sufficiently small fixed exponent
+slack. Discard rows with \(B/R^2>T^{-c}\) for an
+appropriately small fixed \(c>0\), paying negligible
+energy. A \(T^{-o(1)}\) proportion of the original
+excess remains.
+
+On each remaining row and for every fixed \(s\), its
+true \(2s\)-th multiplicative ratio moment obeys
+\[
+ E_s^\times(\mathcal U_{h,g})
+     =\#\{\text{equal literal owner multisets}\}
+          +O_s(T^{o(1)} R^s T^{-c_s})                          \tag{3}
+\]
+with a fixed \(c_s>0\). The bound is conditional only
+on the displayed row size and the row's measured
+large actual overlap \(B\).
+
+To prove (3), cancel any identical opposite-role
+owners in a nontrivial relation before forming its
+edge packing graph. The canceled pairs cost one
+literal \(R\) per pair and a bounded combinatorial
+choice. The uncanceled graph at each vertex has
+logarithmic mass \(2+o(1)\) in units of \(\log Z\).
+Each combined edge has mass at most \(1+o(1)\).
+For opposite roles its endpoint factors are coprime
+products dividing the nonzero difference of the
+two anchors. For same roles the cross factors divide
+the anchor sum plus the actual gap, by subtracting
+the two product expressions and using coprimality to
+the gap. Identical same-role owners have zero share
+across their opposite physical endpoints, by
+primitivity. Thus these assertions also cover repeated
+same-role owners.
+
+If one vertex admits a subset of neighboring edge
+masses between \(a\) and \(2-a\), with sufficiently
+small allowed endpoint slack, order these neighbors
+before that vertex. In both orders its actual smooth
+anchor is now in a single CRT class of modulus
+\(\ge Z^{a-o(1)}\); the AP cap gives only
+\(Z^{(1-a)/3+o(1)}\) choices. The forward/reverse
+geometric mean therefore saves a fixed power relative
+to (1). Constants can be fixed with arbitrarily small
+slack in the threshold \(a\), without changing the
+strict hypotheses on \(R\) and \(\beta\).
+
+Otherwise the **heavy-edge graph is cubic**.
+For the numerical claim, ignore dyadic \(o(1)\) slack
+or use a slightly shifted fixed \(a<4/5\).
+Every individual mass is \(<a\). If the two largest
+sum below \(a\), a greedy prefix crossing \(a\) has
+last jump below \(a/2\) and cannot exceed \(2-a\),
+since \(3a/2<2-a\). So their sum is \(>2-a\):
+both are \(>2-2a\).
+Starting with the largest and then adding the other
+neighbors except the second-largest, the first jump
+across \(a\) must produce a third edge of weight
+\(>2-2a\). Any two such heavy edges have sum
+\(>4-4a>a\), hence \(>2-a\); there cannot be four,
+since two disjoint such pairs exceed total mass 2.
+The definition of heaviness is symmetric between
+vertices. Strict room in these inequalities absorbs
+all dyadic tolerances. In an order with two earlier
+heavy neighbors, the anchor is pinned up to \(T^{o(1)}\)
+by a literal CRT modulus larger than \(Z\).
+
+A cubic simple graph has an induced forest on more
+than half its vertices unless it is a disjoint union
+of \(K_4\)'s. For completeness, choose a maximum cut;
+both sides induce matchings. If it is unbalanced, use
+the larger side. If balanced and neither side can take
+one opposite vertex while remaining a forest, each
+outside vertex has two endpoints of an internal
+matching edge as neighbors. Each such edge serves
+at most two outside vertices, so both matchings are
+perfect, each serves exactly two, and the two opposite
+vertices served by one edge must themselves form a
+matching edge. The resulting components are \(K_4\)'s.
+For any non-\(K_4\) component, reveal the complement
+of a larger induced forest first and use reversed leaf
+deletion in the forest: each remaining vertex sees
+two earlier heavy neighbors. This saves a positive
+power of \(R\) over its diagonal budget.
+
+For a \(K_4\) component, first reveal the two actual
+owners of any heavy edge. They cost at most \(B\)
+rather than \(R^2\); at least one of its two genuine
+literal gcd factors is at least \(Z^{1-a-o(1)}\).
+The other two anchors already see two known heavy
+neighbors and are pinned through genuine endpoints
+and divisor choices. External light edges never
+invalidate that count or the forest order. Thus even
+a union of \(K_4\) components saves relative to diagonal
+on these energy-bearing rows. This finishes (3).
+
+Equation (3) is a true strict, weighted-in-**row
+selection** receiver, even when the row's second gap
+is freely varying. It is still a multiplicative
+moment of ratios from a physical additive gap.
+A native character factoring through a divisor of
+the gap is identically one on that row, and a centered
+same-rectangle Gram can have only the ordinary
+diagonal-size variance. Neither observation gives
+the missing upper bound on the original \(R^2\) mass.
