@@ -22,7 +22,7 @@ Let \(C_v\) read the short v-stock in \(U_q\), and
 \(r(h)\) the literal two-root gap ledger and \(r(0)\) excluded.
 The high, full-primitive conductor part then pairs
 \(C_v(\chi)\), \(\widehat b(\chi)\), and \(R_\chi\) exactly
-(up to a unit sign and conjugations).
+(with the unit sign from \(a\equiv-h\) and corresponding conjugations).
 Cauchy pays this part per q by
 \[
  B\sqrt{L_v(q)D(q)},\quad
@@ -49,7 +49,8 @@ The exact integer zero-alias component of the full moment
                          \ll T^{o(1)} Z^{-1/3} E,\qquad
  E=\sum_h r(h)^2.                                               \tag{2}
 \]
-For the proof let \(g=(u,v)\), and
+The squared expansion before renaming gaps uses \(uh'=vh\),
+which is the same sum. For the proof let \(g=(u,v)\), and
 \(B_l=\sum_{l\mid h,\ h\ne0}r(h)^2\).
 The inner sum is at most \(\sqrt{B_{u/g}B_{v/g}}\).
 Drop the primitive restriction after grouping g, bound each
@@ -71,7 +72,10 @@ has divisor-many a and at most \(T^{o(1)}J^{1/3}\) values b.
 Schur gives (2) even without normalizing the early mass.
 Thus (2) on the critical
 \(\beta=3/4\) scale is \(T^{13/24+o(1)}\), leaving
-nearly \(1/6\) of power room. Only **signed, nonzero**
+nearly \(1/6\) of power room. Without assuming any E upper,
+its outer expense is \(T^{7/24+\epsilon/3+o(1)}\sqrt E\),
+absorbable compared with a putative \(E\ge T^{3/4-\delta}\)
+for small fixed \(\epsilon,\delta\). Only **signed, nonzero**
 \(uh-vh'=j q\) aliases remain in (1).
 For squarefree q the exact primitive character kernel on
 each unit product pair is the product over \(p\mid q\)
@@ -132,7 +136,7 @@ roots** with
 \]
 One can take \(\lambda_\chi=|\widehat b(\chi)|^2/\varphi(q)\)
 for a genuine positive early smooth stock of size
-\(Z^{1/3+o(1)}\) with spectral mass \(Z^{-1/3+o(1)}\)
+\(Z^{1/3+o(1)}\) with spectral mass at least \(Z^{-1/3-o(1)}\)
 on those modes: Bernoulli thinning of a true unit stock
 gives the diagonal contribution in expectation, and the
 negligible size tails are excluded. Native odd q with
@@ -204,3 +208,95 @@ that the two actual independent CRT axes diagonalize
 the same physical s-ledger. Independent early dilation
 tests on the two axes may help, but must pay their
 nonzero aliases rather than replacing s by a new sample.
+
+
+## 4. A real weighted sixth receiver, with its native cones paid
+
+There is also a complete real formulation needing neither
+Mellin-weight stability nor an independent ordinary mark.
+At a fixed-cutoff extremizing height \(T\), write
+\(F(t)=\sum_{a\in\mathcal S(T;y)}e(at)\),
+\(E=\int|F|^4\), and \(N=|\mathcal S(T;y)|\).
+Choose \(Q=T^\nu\), a full true mark bank \(\mathcal Q\)
+in \([Q,yQ]\) of size \(K=Q^{1/3+o(1)}\), and
+\(V=\mathcal S(T/Q;y)\), \(M=|V|\).
+Positive covering of one largest root \(qv\) and the
+actual Cauchy over its first physical partner yield
+\[
+ E^2\ll K^2 N\cdot \mathbb E_{q\in\mathcal Q}
+          \int_0^1 |F(t)|^4 |F_V(qt)|^2\,dt .                   \tag{6}
+\]
+The sector with all roots below Q is absorbed by the
+extremizer envelope before choosing the mark. For fixed
+q, freeze one of the three long roots in the physical
+equation; the second moment of the remaining genuine
+three-variable difference ledger is the displayed
+weighted integral. Cauchy then sums the actual marks.
+A realization by ordinary-prime dilation and large sieve
+on that ledger gives no better than (6).
+
+Center the marked coefficient
+\(G(t)=\mathbb E_q|F_V(qt)|^2-M\).
+The same literal dilation estimate (2) gives, unconditionally,
+\[
+             \|G\|_2^2 \ll T^{o(1)}Q^{-1/3}E(V).               \tag{7}
+\]
+At the \(3/4\) scale and \(\nu>1/5\) this RMS is
+strictly below M using the frozen envelope. But the
+integral in (6) is weighted by the actual \(|F|^4\);
+unweighted variance cannot be applied without a loss.
+
+The own native cofactor principal cones of q **are paid**
+inside (6). For \(|u|\ll 1/T\),
+\[
+ q^{-1}\sum_{a\bmod q}|F(a/q+u)|^4
+                 \ll T^{4/3+o(1)}q^{-1/3}
+\]
+by true AP Parseval and \(|F|\le N\), uniformly in this
+literal real u. Multiply by \(M^2\), sum over the
+actual centers and integrate the width \(O(1/T)\).
+Averaged contribution \(\ll T^{1+o(1)}\) is already
+sufficient in (6) for any \(\nu<1/4\).
+The same bound with an extra \(R^{5/3+o(1)}\) pays the
+cofactor cones \(q t\) within \(O(q/T)\) of \(a/r\),
+\(r\le R\): for each r there are at most qr centers,
+use the same AP estimate at qr and sum \(r^{2/3}\).
+Choose a small fixed power \(R\) with margin if desired.
+
+A remaining sufficient statement is \(\ll T^{1+o(1)}\)
+for the weighted integral outside these cones (or
+\(\ll ME\,T^\kappa\) with \(\kappa<1/12-\nu/3\)).
+An \(L^{2m}\) near-RMS upper for the remaining
+centered average, if proved for large fixed m **after
+paying every omitted weighted peak**, would also suffice:
+Hölder against \(|F|^4\) costs
+\(E^{1-1/(2m)}N^{2/m}\); using
+\(E(V)\le E Q^{-\beta}\) in (7) then gives a leading
+self-bound exponent \(2/3+\nu(1-\beta)\) as \(m\) grows.
+This is not a claim about actual high moments. Raw
+\(\|G\|_{2m}\) already sees \(G\asymp M^2\)
+on a length \(T^{-1}\) interval at zero, and the
+omitted peak ledger must be kept on the same F.
+
+With two high marks from §3, one may also test
+two independent positive early multipliers in
+the two CRT coordinates. Exact literal coincidences
+of the two dilation equations are paid by (2);
+if just one is exact, the other coordinate's
+primitive kernel and a genuine short-factor AP cap
+still give the other normalized dilution gain.
+One must not charge that gain without the
+coefficient cost: incorporating both multipliers
+as unnormalized product factors of the original
+cofactors adds the square root of their masses on
+each Cauchy side, exactly canceling the exact
+real-diagonal improvement. A rare-frequency test
+with unchanged short coefficients instead leaves
+a genuinely signed, both-nonzero alias problem.
+
+[Exact development replay](https://github.com/Su-long-ai/math/actions/runs/49667780548/job/152983405106)
+checked 16 Pell norm identities, 56 elliptic points, 8,810
+factor-split congruences, 254 two-mark residue hits, 42,800
+weighted actual scaled-gap collisions, 360 Jacobi identities,
+and 40 same-stock real-positive modulation identities.
+Finite tests are not the asymptotic dispersion estimate.
