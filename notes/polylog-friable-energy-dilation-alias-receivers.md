@@ -300,3 +300,5 @@ factor-split congruences, 254 two-mark residue hits, 42,800
 weighted actual scaled-gap collisions, 360 Jacobi identities,
 and 40 same-stock real-positive modulation identities.
 Finite tests are not the asymptotic dispersion estimate.
+
+A [six-scale literal ledger](polylog-friable-energy-native-signed-alias-ledger.md) now measures the same signed alias residual and actual native cubic numerically, separating exact real and genuinely wrapped parts. It is finite evidence only.
