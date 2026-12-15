@@ -492,4 +492,68 @@ void combined_ap_product(){
           <<" literal unit positions="<<positions<<"\n";
 }
 
-int main(){mixed();supplier();crt();conductors();same_gap_charts();weighted_shifts();sideband();three_denominators();quadratic_transport();combined_ap_product();}
+
+void genuine_kloosterman(){
+ I words=0,grams=0,off=0,ramchecks=0,fixed=0;
+ auto U=smooth(240,{2,3,5,7,11,13});
+ for(I p:{5,7,11,13,17}){
+  std::vector<std::array<I,2>> X;
+  for(I a:U)if(a%p)
+   for(I c:U)if(c%p && a!=c && X.size()<18 && (a+2*c)%7==0)
+    if(std::find(X.begin(),X.end(),std::array<I,2>{a-c,4*a*c})==X.end())
+     X.push_back({a-c,4*a*c});
+  std::vector<I> I4(p);
+  for(I a:{1LL,2LL,3LL,7LL})if(a%p){
+   Counts r;
+   I T0=0,T1=0,real=0;
+   for(I c:U)if(c%p){
+    I w=c%5+1;
+    r[c%p]+=w;T0+=w*chi(c,p);T1+=w*chi(1-a*inv(c%p,p),p);
+   }
+   for(I x=0;x<p;++x){
+    I P=0;
+    for(I c:U)if(c%p)
+     P+=(c%5+1)*chi((1-x*inv(a%p,p))*(1-x*inv(c%p,p)),p);
+    real+=P*P;
+   }
+   I diagonal=0;for(auto [u,v]:r){(void)u;diagonal+=v*v;}
+   assert(real==p*diagonal-T0*T0-T1*T1);
+   ++fixed;
+  }
+  for(I j=1;j<p;++j)I4[j]=inv(4*j%p,p);
+  for(auto x:X){
+   const auto [h,A]=x;
+   std::vector<I> src(p);
+   for(I t=1;t<p;++t)for(I j=1;j<p;++j)
+    ++src[mod(t*h+j*A-t*t*I4[j],p)];
+   const I sq=(h*h+A)%p!=0;
+   for(I v=1;v<p;++v)assert(src[0]-src[v]==p*sq+1);
+   assert(kernel(h*h+A)==1);
+   ++words;
+  }
+  for(auto x:X)for(auto y:X){
+   const auto [h,A]=x;const auto [H,B]=y;const I diff=h-H;
+   std::vector<I> hist(p);
+   for(I t=0;t<p;++t)for(I j=1;j<p;++j)for(I k=1;k<p;++k)
+    ++hist[mod(t*diff+A*j-B*k-t*t*(I4[j]-I4[k]),p)];
+   I z=((diff%p==0)?p*rn(A-B,p,p):0);
+   for(I l=2;l<p;++l)
+    z+=chi(-1,p)*p*chi(l*(B*l*l-(A+B+diff*diff)*l+A),p);
+   for(I u=1;u<p;++u)assert(hist[0]-hist[u]==z);
+   ++grams;off+=(diff%p!=0||((A-B)%p!=0));
+   for(I x0=0;x0<p;++x0){
+    auto aa=mod(h+h,p);
+    if(x0==0||x0==aa){
+     assert(chi((x0-h)*(x0-h)+A,p)==chi(h*h+A,p));
+     ++ramchecks;
+    }
+   }
+  }
+ }
+ assert(words&&grams&&off&&ramchecks&&fixed);
+ std::cout<<"unmasked true Kloosterman sources: "<<words
+          <<" exact cubic Grams="<<grams<<" nonidentical addresses="<<off
+          <<" same-gap square atoms="<<ramchecks<<" shared-owner Grams="<<fixed<<"\n";
+}
+
+int main(){mixed();supplier();crt();conductors();same_gap_charts();weighted_shifts();sideband();three_denominators();quadratic_transport();combined_ap_product();genuine_kloosterman();}

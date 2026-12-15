@@ -58,6 +58,8 @@ The [quadratic transport receiver](notes/polylog-friable-energy-same-gap-quadrat
 
 The affine-pair upper now saves below the **actual progression occupancy** for small fixed steps, and in aggregate for longer genuine smooth step banks. This also sharpens smooth kernel-plane counts at small projected index; it does not supply the missing long-gap correlation.
 
+A [same-word Kloosterman chirp](notes/polylog-friable-energy-unmasked-kloosterman-sideband.md) supplies positive genuine nonzero shifted mass **without adaptive parity slicing**. The exact cubic Gram and a simpler shared-owner signed Gram expose the missing all-owner covariance rather than pricing it.
+
 [Selection evidence](checkpoints/2026-12-15-upstream-selection.md) is
 historical. No external claim or submission was made.
 
