@@ -179,3 +179,16 @@ single-ratio stock. Their corresponding near-identity and adjoint
 variance do not give a bounded inverse for the weak energy; a
 generic independent-mark recursion and spectral union do not have
 the required slack. No new overall energy exponent is asserted.
+
+
+## Proper two-dimensional modular charts (14:41 UTC)
+
+[Local box theorem](../notes/polylog-friable-energy-proper-modular-box.md):
+for \(p=X^{1/3+o(1)}\) the genuine stock meets any proper
+balanced two-dimensional chart of about \(p\) entries modulo
+\(p^2\) in at most \(p^{29/30+o(1)}\) actual roots. The bound
+uses actual smooth cofactors, rank-two affine traces, and
+separate small/large primitive normals. A box inverse
+theorem at the target energy remains missing; this excludes
+one concrete class of concentration but is not a proof of
+the global energy inequality.
