@@ -179,4 +179,61 @@ void phase(){
  }
 }
 
-int main(){denominator();mixed();dummy();phase();}
+using Point = std::array<I,3>;
+Point diff(Point x, Point y){return {x[0]-y[0],x[1]-y[1],x[2]-y[2]};}
+Point cross(Point x, Point y){return {x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]};}
+I dot(Point x,Point y){return x[0]*y[0]+x[1]*y[1]+x[2]*y[2];}
+void two_charts(){
+ std::mt19937 rng(161851u);
+ I normals=0,proper=0,lift_classes=0,full=0;
+ for(I p:{17,29,53,89}){
+   I q=p*p,R=1,S;
+   while(6*(R+1)*(R+1)<p)++R;
+   R=std::max<I>(2,R);S=R;
+   assert(2*R*S<p);
+   for(int attempt=0;attempt<600;++attempt){
+     I a=1+rng()%(q-1),b=1+rng()%(q-1),z=rng()%q;
+     if(attempt<50){
+       // Exact two-dimensional lattice plane, chart generator scale a.
+       if(a%p==0)++a;
+       b=mod(a*R,q);z=mod(a,q);
+     }
+     if(attempt==50){a=p;b=p*R;z=0;}
+     std::set<I> res;
+     for(I i=0;i<R;++i)for(I j=0;j<S;++j)res.insert(mod(a*i+b*j+z,q));
+     if(res.size()!=static_cast<size_t>(R*S))continue;
+     ++proper;
+     for(int trial=0;trial<10;++trial){
+       I d=trial==0&&attempt<50?a:1+rng()%(q-1);
+       if(d%p==0)continue;
+       I dinv=inv(d,q);
+       assert(dinv>0);
+       std::vector<Point> trace;
+       for(I i=0;i<R;++i)for(I j=0;j<S;++j){
+         I v=mod((a*i+b*j+z)*dinv,q);
+         if(v>=1&&v<=p)trace.push_back({i,j,v});
+       }
+       if(a%p==0&&b%p==0){assert(trace.size()<=1);++lift_classes;}
+       if(trace.size()<3)continue;
+       Point b1=diff(trace[1],trace[0]),n={0,0,0};
+       for(auto t:trace){n=cross(b1,diff(t,trace[0]));if(n!=Point{0,0,0})break;}
+       if(n==Point{0,0,0})continue;
+       bool plane=true;
+       for(auto t:trace)if(dot(n,diff(t,trace[0]))!=0)plane=false;
+       if(!plane){assert(trace.size()<=8);++full;continue;}
+       assert(n[2]!=0&&std::abs(n[2])<p);
+       I g=std::gcd(std::gcd(n[0],n[1]),n[2]);for(auto &t:n)t/=g;
+       assert(mod(n[0]*b-n[1]*a,q)==0);
+       assert(mod(n[0]*d+n[2]*a,q)==0&&mod(n[1]*d+n[2]*b,q)==0);
+       assert(n[0]%p!=0||n[1]%p!=0);
+       I known=n[0]%p? -n[2]*a*inv(n[0],q) : -n[2]*b*inv(n[1],q);
+       assert(mod(known,q)==d);
+       ++normals;
+     }
+   }
+ }
+ assert(normals>=100&&proper>=1000&&lift_classes>0);
+ std::cout<<"proper finite chart probes "<<proper<<" recovered plane normals "<<normals
+          <<" one-low-digit checks "<<lift_classes<<" full-dimensional traces "<<full<<"\n";
+}
+int main(){denominator();mixed();dummy();phase();two_charts();}
