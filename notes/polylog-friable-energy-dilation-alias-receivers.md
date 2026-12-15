@@ -344,3 +344,7 @@ imprimitive-conductor assumption by requiring the
 one centered variance on the original data.
 
 See the [actual palette and alias-menu analysis](polylog-friable-energy-valuation-palette-boundary.md) for inexpensive literal quotient sectors and the true relative-ratio restriction in the double rare test. It does not assume native divisors are independent of those quotients.
+
+### Fixed imprimitive-core limitation
+
+The [fixed genuine-substock construction](polylog-friable-energy-native-fixed-substock-obstruction.md) exceeds the centered second-moment threshold on a whole exponent-full modulus bank with only one common stock construction, using a fixed polynomial imprimitive core. It does not contradict the full unweighted stock, and the named mode is already below target in the **direct signed cubic**. Do not attempt the all-nonprincipal variance uniformly on these generalized positive substocks. The literal large shared-gcd parts and an exact additive full-residue variance upper are also recorded there.
