@@ -1,7 +1,7 @@
 # CURRENT HANDOFF — 2026-12-15
 
 Read [CURRENT_FRONTIER.md](CURRENT_FRONTIER.md) for the active topic.
-The current [smooth-energy checkpoint](checkpoints/polylog-friable-energy-primitive-envelope.md) is **OPEN**.
+The current [smooth-energy checkpoint](checkpoints/polylog-friable-energy-bourgain-fixed-power.md) proves a fixed-power partial bound; the official $3/4-\delta$ target is **OPEN**.
 The scalar cubic dependency remains closed; earlier ledgers below are
 research history, not active assignments.
 

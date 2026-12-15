@@ -30,7 +30,7 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
-**Active research; proof still open.** See the [primitive reduction, exact regression and remaining receiver](checkpoints/polylog-friable-energy-primitive-envelope.md).
+**Proved partial bound:** $E^+(\mathcal S(X;(\log X)^{3/2}))\ll X^{1-\eta}$ for one fixed $\eta>0$, using Bourgain's arbitrary-modulus product estimate and true fourth-root markers. The requested exponent $3/4-\delta$ is still open. See the [current checkpoint](checkpoints/polylog-friable-energy-bourgain-fixed-power.md) and the [primitive reduction](checkpoints/polylog-friable-energy-primitive-envelope.md).
 
 [Selection evidence](checkpoints/2026-12-15-upstream-selection.md) is
 historical. No external claim or submission was made.
