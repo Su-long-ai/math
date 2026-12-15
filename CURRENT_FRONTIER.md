@@ -50,6 +50,10 @@ The true gap-pair saving also gives a [uniform bound for each literal nonzero ga
 
 Feeding the actual smoothed gap-pair saving back through the complete second moment now [strictly amplifies the original unconditional direct fourth-moment exponent](notes/polylog-friable-energy-inverse-bootstrap.md), for the same external constants. The amplified bound is still short of the frozen \(3/4-\delta\) target.
 
+The [weighted smooth-divisor inverse](notes/polylog-friable-energy-weighted-shift-inverse.md) now rules out near-saturation of genuine nonzero shifts of any fixed higher even moment, at all polynomial smooth divisor scales. A [primitive signed same-gap sideband](notes/polylog-friable-energy-paired-shift-supplier.md#6-synchronized-primitive-real-sidebands-without-pmid-h) can also be transferred to synchronized distinct, almost-coprime ordinary denominators and an exact short row between them. Neither gives the missing upper bound on the original unrestricted energy.
+
+The [native-plus-ordinary character receiver](notes/polylog-friable-energy-native-ordinary-character-trace.md) retains the literal fourth cofactor and gives a principal term below the target at an explicit mixed scale. There is actual fixed-power cancellation in the associated primitive trace, but not the signed nonprincipal estimate of the required strength.
+
 [Selection evidence](checkpoints/2026-12-15-upstream-selection.md) is
 historical. No external claim or submission was made.
 

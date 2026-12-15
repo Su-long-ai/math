@@ -273,4 +273,116 @@ void same_gap_charts(){
           <<" delayed="<<delayed<<" positive whole Gram="<<nonzero<<"\n";
 }
 
-int main(){mixed();supplier();crt();conductors();same_gap_charts();}
+
+void weighted_shifts(){
+ const auto A=smooth(320,{2,3,5,7,11}),B=smooth(250,{2,3,7,13,17});
+ Counts W;
+ for(I a:A)for(I b:B)W[a+b]+=(a%5+1)*(b%3+1);
+ I complete=0,shift=0,off=0,zero=0;
+ for(I d:{12,15,18,20,24,27,28,32,33,36,40}){
+  Counts residue,gap;
+  for(auto [a,w]:W)residue[a%d]+=w;
+  for(auto [a,u]:W)for(auto [b,v]:W)gap[a-b]+=u*v;
+  I A0=0,B0=0,A1=0;
+  for(auto [r,w]:residue){(void)r;A0+=w*w;}
+  for(auto [h,w]:gap)if(h%d==0){B0+=w;if(h)A1+=w;}
+  assert(A0==B0&&A0==A1+gap.at(0));
+  ++complete;off+=A1;zero+=gap.at(0);
+  for(auto [h,w]:gap)if(h&&h%d==0&&w)++shift;
+ }
+ assert(complete&&shift&&off&&zero);
+ std::cout<<"weighted two-sum complete congruence ledgers: "<<complete
+          <<" nonzero observed shift residues="<<shift<<"\n";
+}
+I chi(I a,I p){
+ a=mod(a,p);
+ if(!a)return 0;
+ for(I v=1;v<p;++v)if(v*v%p==a)return 1;
+ return -1;
+}
+void sideband(){
+ const auto A=smooth(20000,{2,3,5,7}),B=smooth(20000,{11,13,17,19,23});
+ I tot=0,nonzero=0;
+ for(I p:{7,11,13,17}){
+  using Bank=std::map<I,std::array<std::vector<I>,2>>;
+  Bank U,V;
+  auto lane=[&](I a){a=mod(a,p);return 4*std::min(a,p-a)<=p-1;};
+  auto fill=[&](const std::vector<I>&S,Bank& bank,bool first){
+   for(I a:S)if(a%p&&lane(a)==first)
+    for(I c:S)if(a>c&&c%p&&lane(c)==first&&chi(a,p)==chi(c,p))
+     bank[a-c][chi(a,p)==1].push_back(a);
+  };
+  fill(A,U,true);fill(B,V,false);
+  for(const auto &[h,X]:U){
+   if(!V.count(h))continue;
+   auto Y=V.at(h);
+   for(int sx:{0,1})for(int sy:{0,1}){
+    const auto &x=X[sx], &y=Y[sy];
+    const I W=I(x.size())*I(y.size());
+    if(!W)continue;
+    I S=0,Sminus=0;
+    for(I t=1;t<p;++t){
+     I C=0;
+     for(I a:x)for(I b:y){
+      assert(a%p&&b%p&&mod(a-b,p)&&mod(a+b,p));
+      C+=mod(a+t*b,p)==0;
+     }
+     const I Nj=p*C-W;
+     S+=chi(t,p)*Nj;
+     if(t==p-1)Sminus=Nj;
+    }
+    assert(S==chi(-1,p)*(2*sx-1)*(2*sy-1)*p*W);
+    assert(Sminus==-W);
+    ++tot;nonzero+=h%p!=0;
+   }
+  }
+ }
+ assert(tot&&nonzero);
+ std::cout<<"exact primitive linear signed same-gap lanes: "<<tot
+          <<" with unit literal gap="<<nonzero<<"\n";
+}
+void three_denominators(){
+ const I p=7,L=121,Z=4013*p;
+ I all=0,triples=0;
+ for(I a=1;a<Z/p;++a){
+  const I root=a*p;
+  auto list=[&](I S){
+   std::vector<std::array<I,2>> d;
+   for(I q=1;q<=L;++q){
+    const I b=(S<0?-1:1)*(2*q*std::abs(S)+Z)/(2*Z);
+    if(std::gcd(b,q)==1&&L*std::abs(q*S-b*Z)<=Z)
+     d.push_back({b,q});
+   }
+   return d;
+  };
+  bool no_p=true;
+  for(I j=0;j<p;++j)for(const auto &w:list(root+j*Z/p))no_p&=w[1]%p!=0;
+  if(!no_p)continue;
+  for(I j=1;j<p;++j)for(I t=1;t<p-1;++t){
+   std::array<I,3> Js{0,j,-t*j};
+   std::array<std::array<I,2>,3> tuple{};
+   bool ok=true;
+   for(int k=0;k<3;++k){
+    auto D=list(root+Js[k]*Z/p);
+    if(D.empty()||D.front()[1]<=L/4){ok=false;break;}
+    tuple[k]=D.front();
+   }
+   if(!ok)continue;
+   auto small=[&](int i,int j0){
+    const auto [b,q]=tuple[i];
+    const auto [B,Q]=tuple[j0];
+    I K=p*(B*q-b*Q)-(Js[j0]-Js[i])*q*Q;
+    assert(q%p&&Q%p&&q!=Q&&K&&std::abs(K)<=2*p&&K%std::gcd(q,Q)==0);
+    ++all;return K;
+   };
+   I k01=small(0,1),k02=small(0,2),k12=small(1,2);
+   assert(k12*tuple[0][1]-k02*tuple[1][1]+k01*tuple[2][1]==0);
+   ++triples;
+  }
+ }
+ assert(triples&&all==3*triples);
+ std::cout<<"literal three-way ordinary denominator transitions: "<<triples
+          <<" nonzero small minors="<<all<<"\n";
+}
+
+int main(){mixed();supplier();crt();conductors();same_gap_charts();weighted_shifts();sideband();three_denominators();}

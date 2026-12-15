@@ -273,3 +273,228 @@ replayed 144 true same-nonzero-gap word pairs, 576 anti-origin
 disks, 432 origin increments and 144 delayed Gram values;
 30 of the full square-level Grams were strictly positive.
 These check the local identities, not a global bound.
+
+
+## 6. Synchronized primitive real sidebands, without \(p\mid h\)
+
+First fix actual marks \(q,r\) in the positive unshifted
+two-lane cover. Write \(D=qr\) and \(W_h=r_1(h)r_2(h)\)
+for weighted words with the same literal difference \(h\).
+The nonzero \(h\) marked supplier costs \(D^{2/3+o(1)}\)
+as above. Fix a bounded collection of independent odd
+ordinary primes with product \(P\) and all primes \(>y\).
+For each lane split the already marked stock by its vector
+of Legendre signs at these primes. The pointwise inequality
+\(|\sum_{\sigma}F_\sigma|^2\le 2^k\sum_\sigma|F_\sigma|^2\)
+in the unshifted positive integral picks one sign class
+per lane with a fixed fraction of the marked energy.
+The physical \(h=0\) terms are no larger than the previously
+paid marked diagonal. One can first use divisor averaging
+over each prime bank to make the \(p\mid h\) part an
+arbitrarily small fraction of the **unsliced fixed-mark**
+true nonzero stock; this loss remains negligible after
+any fixed number of sign splits. No replacement by a
+\(p\)-divisible shift is needed.
+
+With the fixed signs and units, put
+\(R_i(h,j)=\sum_{a-c=h} w_i(a)w_i(c)e(ja/P)\),
+\(r_i(h)=R_i(h,0)\).
+For a single prime \(p\), the exact **linear** common-numerator
+identity is
+\[
+ \mathbb E_{t,j\in\mathbb F_p^\times}
+    \chi(t)R_1(h,j)R_2(h,tj)
+   = \frac{\chi(-1)p\,\sigma_1\sigma_2}{(p-1)^2}\,W_h .
+\]
+Indeed the inner \(j\)-sum is the exact primitive
+Ramanujan factor at \(a+t b\); the principal part cancels on
+summing \(\chi(t)\), and the remaining \(t=-a/b\) has the
+fixed sign \(\chi(-1)\sigma_1\sigma_2\).
+The product identity follows by CRT on the same physical
+words and the same \(h\), summing unit \(j,t\bmod P\).
+This supplies a linear signed source (after fixing a bounded number of primes) of size \(\asymp
+\sum W_h/P\), rather than just a shifted square. Its
+weighted \(t\)-receiver cannot be treated as independent of
+the sign-sliced stock; nevertheless the formula is literal.
+
+There is also a two-sided nonnegative aggregate after
+removing both physical pair diagonals. The product of the
+Legendre characters on the CRT factors equals its fixed
+sign on a lane. As a function of the physical residue it
+has Fourier support primitive at **all** the factors and
+normalized \(L^2\) at most one. Fourier inversion and
+Cauchy give
+\[
+                  \sum_{(j,P)=1}|R_i(h,j)|^2\ge r_i(h)^2 .
+\]
+At each offset the actual self-pair diagonal is
+\(\sum_{a-c=h}(w_i(a)w_i(c))^2\le r_i(h)\).
+If \(r_1(h),r_2(h)\gg P\), the sums on both sides stay
+positive and each is \(\gg r_i(h)^2\) after subtracting
+its own physical diagonal on every offset. The product of
+these two aggregate lower bounds is valid even though
+individual centered primitive terms need not be positive.
+For actual rounded weights \(\le1\), the high-\(r_i\) sector
+exists on one same-gap dyad: for \(h\ne0,\ D\mid h\) the
+first-lane pair universe costs at most
+\(T^{2/3+o(1)}q^{-2/3}r^{-1/3}\) by its actual cofactor
+progression, and vice versa. Thus on a dyad retaining
+\(T^{\beta-o(1)}D^{-2/3}\) supply each \(r_i\) is at least
+\(T^{\beta-2/3-o(1)}\) times the own mark to power
+\(-1/3\). At the target test \(\beta\) near \(3/4\), one
+can choose the native marks and \(P\) small polynomial
+with room, including \(r_i\gg P^2\) if needed to remove
+boundedly many proper polynomial gates. For instance,
+within each lane the nondiagonal cross coincidence has
+\(A=a\pm h\) and costs \(O(r_i)\); the two globally
+private lanes already have no full-height cross roots in
+common. The argument uses \(h\ne0\) throughout.
+
+These statements do not imply a matching large-conductor
+upper. In real variables the linear phase before the signed
+average is exactly
+\[
+ \int F_1(\theta+j/P)\overline{F_1(\theta)}
+          F_2(-\theta+k/P)\overline{F_2(-\theta)}\,d\theta.
+\]
+Each of the four previously established small-denominator
+arc integrals can be excluded by translated Hölder if the
+arc power gain exceeds four times the tiny marker/sideband
+loss. That only puts the four angles at a broad ordinary
+denominator scale. It does not force their approximants
+to be distinct in the narrower top window, and does not
+convert a parity-sliced source into an unconditioned
+mixed-character cancellation estimate.
+
+
+### Three almost-coprime ordinary denominators on the same real integral
+
+This gives an actual large-denominator transition, without
+claiming an upper on it. Use one ordinary prime \(p\).
+Choose it by the literal divisor average so almost all the
+true marked words have every cross-lane \(a\pm b\) a unit.
+A fixed random partition of the classes \(\{u,-u\}\bmod p\)
+between lanes retains a positive proportion and enforces
+these unit gates on all selected cross pairs. Split by
+Legendre sign after this partition. Full orthogonality at
+\(t=-1\) yields \(-W_h/(p-1)\) at every \(h\), because
+\(a-b=0\bmod p\) is now forbidden. Removing this one \(t\)
+from the signed average costs only \(O(\sum W_h/p^2)\).
+
+Set \(L=T^{7/12+\eta}\) in the
+[ordinary real arcs](polylog-friable-energy-real-ramanujan-arcs.md).
+Let \(\mathcal B_p\) be the union of radius \(1/(qL)\)
+arcs centered at reduced \(b/q\), \(q\le L,\ p\mid q\),
+and all their translates by \(j/p\). This union is invariant
+under these translates. If \(p^2\mid q\), translating only
+permutes the original reduced \(q\) centers.
+If \(q=pr,\ p\nmid r\), the extra centers are reduced parents
+of denominator \(r\) with the narrower radius \(1/(prL)\).
+The same ordinary Ramanujan upper in these two families
+gives the unweighted stock fourth moment on
+\(\mathcal B_p\) at most \(O(E/p+T^{3/4-\eta+o(1)})\);
+it also applies to each actual weighted lane, using the
+ambient \(E\) upper by coefficient positivity in the exact
+literal full fourth moment. On this invariant exclusion
+the full signed average can still complete its two Gauss
+sums before integrating in \(\theta\). Consequently the
+loss has one extra factor \(O(1/p)\). For the separately
+removed \(t=-1\) term, the same \(1/p\) follows instead
+from its averaging weight and translated Hölder inside
+the invariant set. This exclusion beats the true marked
+source if \(p\gg (qr)^{2/3}\) by a fixed factor in the
+exponent and the arc off-zero error is small enough.
+
+Separately exclude arcs of denominators \(q\le L T^{-\kappa}\)
+for each of the four real factors. Their normalized fourth
+moment is \(O(T^{-\kappa}E+T^{3/4-\eta+o(1)})\).
+Translated Hölder loses at most one fourth of these
+exponent margins in the signed integral; choose both
+the marker and \(p\) exponents sufficiently small to
+retain the actual lower bound. With any fixed \(\eta\)
+and small \(\kappa\), this coexists with
+\(p\gg(qr)^{2/3}\). Outside both exclusions, the three
+angles \(\theta,\theta+j/p,\theta-tj/p\) for retained
+\(j,t\ne0,\ t\ne-1\) have reduced \(p\)-free Dirichlet
+approximants \(b_i/q_i\), \(LT^{-\kappa}<q_i\le L\).
+Every pair of angles differs by a primitive \(p\)-shift.
+Clearing denominators in their approximation difference
+produces a nonzero integer of size \(\le2p\) divisible by
+\(\gcd(q_i,q_j)\); nonzeroness follows already modulo \(p\).
+In particular the three denominators are distinct. More
+explicitly, if the two shifts from the base have numerators
+\(j_1,j_2\bmod p\), choose consistent real lifts and put
+\[
+    K_i=p(b_iq_0-b_0q_i)-j_iq_iq_0\quad(i=1,2).
+\]
+The analogous determinant (K_{12}) from angles 1 and 2
+also satisfies (|K_{12}|le 2p). The exact identities give
+(K_{12}q_0-K_2q_1+K_1q_2=0), so all three coefficients
+of this row are bounded by (2p).
+This is a physical short row on three **ordinary**
+denominators, not a smooth mark or a replacement for the
+original native additive equation. Its current transfer is
+an integrated signed approximation to the actual
+same-\(h\) source; a \(\theta\)-mask is not termwise
+literal \(h\)-orthogonality. A useful upper for these
+almost-coprime coupled amplitudes is still missing.
+
+
+At a wider ordinary \(p=T^\nu\), one can use only
+\(p\)-invariant arc cuts. Take \(L=T^d\) with
+\(d>7/12+\nu\), \(\nu<5/12\), and add to \(\mathcal B_p\)
+the translation orbit of the low-denominator arcs
+\(q\le cL/p\), \(c\) a small polynomial loss. When
+\(p\nmid q\), translated centers have denominator \(pq\)
+and unchanged radius \(p/(pqL)\); the \(q\) parents and
+already \(p\)-divisible families cause no larger cost.
+The diagonal is \(O(cE+E/p)\). The offzero
+Ramanujan bound is \(O(pT^{4/3+o(1)}/L)\).
+Complete Gauss sums on the invariant union exactly as
+above, so there is no fourth-root loss for this broader
+cut. The same \(t=-1\) subtraction is valid. Choosing
+\(c\ll(q_{\rm mark}r_{\rm mark})^{-2/3}\) by a fixed
+exponent and \(\nu\) small enough relative to the \(d\)
+margin leaves genuine shifted angles with
+\(q_i>cL/p\) and \(p\nmid q_i\). This extends the real
+bridge but still does not force comparable amplitudes.
+
+There is a true-cutoff obstruction to assuming comparable
+amplitudes merely from the sideband identity. Choose a
+genuine smooth narrow full-height stock \(U_0\) of
+population \(T^{1/3+o(1)}\). At an ordinary prime
+\(q_0\asymp L\) in the unpaid range, averaging a primitive
+\(b/q_0\) retains a constant fraction of the actual
+\(u\)'s in an arbitrarily small fixed phase interval about
+zero. One may simultaneously pick \(b\) so most translates
+by \(j/p\) miss low-denominator arcs, for a fixed polynomial
+\(p\) with exponent less than the low-arc saving:
+clearing denominators in each close contact gives
+\(0<|K|\ll p\) and \(q\equiv K(bp)^{-1}\pmod{q_0}\);
+as \(q_0\) is prime, each \(K\) allows a
+\(O(T^{-\kappa+o(1)})\) fraction of \(b\)'s.
+Choose \(p\) typical for the original stock by the ordinary
+divisor average, then keep a single Legendre sign and equal
+actual occupancy on at least \(p/T^{o(1)}\) residue classes.
+This loses only a subpower population factor: apply the
+collision bound inherited from \(U_0\) and bin the positive
+occupancies dyadically. The fixed square multipliers
+\(104^2,96^2,85^2,75^2\) have equal differences \(1600\)
+and maximal ratio below two, so a sufficiently narrow
+choice of the initial height gives genuine four-root
+same-\(h\) stencils in the same dyad. On each lane the
+base amplitude is nearly the full mass. By Parseval in
+the balanced actual residues, however, the average square
+over translates is \(T^{o(1)}N_i^2/p\), and only \(T^{o(1)}\)
+translates can have comparable amplitude. The true Gauss
+sideband mean is still exactly of parity scale \(N_i/\sqrt p\).
+These exhibited stencils have a shared \(u\), not private
+primitive roots, and do not have near-target energy.
+They exclude the automatic comparable-peak inference,
+not the unresolved primitive extremal receiver.
+
+[Exact branch CI](https://github.com/Su-long-ai/math/actions/runs/49597673564/job/152731988813)
+checked 291 literal primitive signed lane identities (78 with unit
+nonzero (h)), and 32,188 actual three-denominator transitions
+with 96,564 nonzero small determinants. This tests the local
+finite arithmetic, not the asymptotic energy estimate.
