@@ -36,11 +36,11 @@ def check_word(x):
     assert (S[j]*a[j]+S[k]*a[k])%n1==0
     assert (S[i]*a[i]+S[k]*a[k])%n2==0
     assert -S[l]*sum(S[t]*a[t] for t in (i,j,k))==a[l]
-    return len(set(x))==4,g*g*prod(d.values())
+    return len(set(x))==4,prod(d.values())
 
 
 def boxes():
-    checks=saturated=0
+    checks=saturated=pair_budget=0
     for h in range(1,6):
         for ee in product(range(h+1),repeat=6):
             e=dict(zip(EDGES,ee))
@@ -55,7 +55,11 @@ def boxes():
             assert lhs==(3*h-mu) if mu<h else lhs<=2*h
             checks+=1
             saturated+=mu>=h
-    return checks,saturated
+            if 100*mu<=76*h:
+                best=min(2*min(q[k],q[l])+max(q[k],q[l])-2*e[k,l] for k,l in EDGES)
+                assert 6*best<=7*mu and 100*best<90*h
+                pair_budget+=1
+    return checks,saturated,pair_budget
 
 
 def cyc(counts,p):
@@ -129,10 +133,13 @@ def main():
     W=(686,700,392,416)
     assert all(v%2==0 and 350<v<=700 and smooth(v,log(700)**1.5) and v%17 for v in W)
     assert W[0]+W[1]-W[2]-W[3]==2*17**2
-    charts,sat=boxes()
+    low=(4374,4802,3610,5566)
+    assert all(v%2==0 and 2783<v<=5566 and smooth(v,log(5566)**1.5) for v in low)
+    assert check_word(low)==(True,1)
+    charts,sat,pair_budget=boxes()
     banks=sum(masks(p) for p in (7,11,19))
     projections=sum(common(p) for p in (7,11))
-    print(f"true smooth complementary edges: {actual} words, {distinct} four-distinct, {shared} with sharing; {charts} exponent boxes ({sat} saturated)")
+    print(f"true smooth complementary edges: {actual} words, {distinct} four-distinct, {shared} with sharing; {charts} exponent boxes ({sat} saturated), {pair_budget} averaged pair budget tests")
     print(f"signed primitive averages: {banks} exact cyclotomic ledgers, {projections} common-block inverse masks, one true p^2 alias")
 
 
