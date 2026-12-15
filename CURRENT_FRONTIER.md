@@ -54,6 +54,8 @@ The [weighted smooth-divisor inverse](notes/polylog-friable-energy-weighted-shif
 
 The [native-plus-ordinary character receiver](notes/polylog-friable-energy-native-ordinary-character-trace.md) retains the literal fourth cofactor and gives a principal term below the target at an explicit mixed scale. There is actual fixed-power cancellation in the associated primitive trace, but not the signed nonprincipal estimate of the required strength.
 
+The [quadratic transport receiver](notes/polylog-friable-energy-same-gap-quadratic-transport.md) proves fixed-power true mixed-twist cancellation even with an actual reciprocal shift, and tracks the exact physical alias on which the quadratic phase disappears. The synchronized ordinary denominator fan contains polynomially many above-root-amplitude neighbors on the selected parity stock; no matching global upper is presently proved.
+
 [Selection evidence](checkpoints/2026-12-15-upstream-selection.md) is
 historical. No external claim or submission was made.
 

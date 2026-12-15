@@ -135,7 +135,12 @@ native sector, \(a,b,c'\) are also units modulo \(q\). Cover
 \(V\) near \(T^{1-a}\), using a genuine prefix on the original
 root and positive enlargement only for the upper count.
 Then expand the literal unit equation
-\(b=c'(1-u v/c')\) by multiplicative characters modulo \(qr\).
+\(b=c'(1-u v/c')\) by multiplicative characters modulo \(qr\):
+its normalized indicator is
+\(\mathbb E_\chi\overline{\chi(b)}\chi(c')\chi(1-u v/c')\).
+The phase-weighted numerator law after averaging \(c'\) is
+pointwise bounded in absolute value by the genuine positive
+quotient distribution, not itself a positive distribution.
 The new numerator distribution \(v/c'\) is covered by (3);
 \(c'\) did not have to remain smooth. This is an actual
 same-word attachment, not an extra random restriction on
@@ -155,3 +160,55 @@ Imprimitive characters of \(qr\) also must be paid separately.
 The required stronger estimate is signed over the remaining
 character phases of the same \(b,c'\) stocks. None of (1)–(3)
 or the correctly scaled principal term proves it.
+
+
+## 4. The exact imprimitive floor
+
+Write \(A_q(j)=\sum_{s\in\mathbb Z}
+ {\mathbb P}(a+b-c=q s)\,e(js/r)\) with the same true
+ternary stock, and let \(F_w\) be the normalized additive
+polynomial of the **genuine** fourth cofactor. Exact
+orthogonality in the ordinary direction gives
+\[
+      \mathbb P(a+b-c=qw\bmod qr)
+           =\frac1r\sum_{j\bmod r}
+                  A_q(j)\overline{F_w(j/r)}.
+\]
+Thus removing every nonzero CRT-\(r\) contribution still
+leaves \(A_q(0)/r\), the genuine \(q\)-only ternary
+inventory. The normalized target from this method
+is \(T^{-7/12}\), so at \(\nu=.4,\omega=.205\)
+one would need \(A_q(0)\ll T^{-7/12+.205}\),
+much stronger than the current generic \(q\)-bound.
+Equivalently the characters principal at \(r\), jointly,
+give exactly \(1/\varphi(r)\) times this positive
+\(q\)-only inventory, with unit checks on \(c+qw\) and
+\(c+qw-a\). Both are nonzero in its allowed native class,
+so each loses only \(O(1)\) ordinary divisors across the
+bank. Primitive character cancellation does not pay this
+imprimitive floor.
+
+Retaining \(w\) does give a direct fixed-power bound on
+its **enlarged** two-factor additive polynomial on most
+ordinary \(r\). Cover \(w=uv\) by genuine blocks up to
+\(y\sqrt{T/Q}\); away from the physical diagonal, the average
+ordinary collision in each block costs at most \(T^{o(1)}/R\)
+by the literal nonzero difference divisor count.
+Hence for almost all ordinary \(r\), the complete bilinear
+Fourier bound for unit \(jq\bmod r\) is
+\[
+      \left|\mathbb E_{u,v}e(jq uv/r)\right|
+                   \ll T^{o(1)} R^{1/2}(T/Q)^{-1/6}.
+\]
+At \(\nu=.43,\omega=.17\) this does save a power. This
+particular product majorant substitutes only at the
+positive congruence stage, not pointwise over the original
+cofactor Fourier polynomial. Grouping by the true ternary
+label \(h=a+b-c\) gives a conditional sum over actual
+\(q\mid h\), with subpower choices for each \(h\ne0\).
+The coefficients of the corresponding \(q\)-rows are
+therefore dependent on \(h\); replacing them by independent
+\(q,u\)-stocks to obtain extra bilinear gain is not valid.
+The remaining task is a negative centered covariance
+strong enough to remove the excess of \(A_q(0)/r\), or
+a new near-uniform native ternary estimate.

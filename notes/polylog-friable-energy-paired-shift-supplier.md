@@ -498,3 +498,51 @@ checked 291 literal primitive signed lane identities (78 with unit
 nonzero (h)), and 32,188 actual three-denominator transitions
 with 96,564 nonzero small determinants. This tests the local
 finite arithmetic, not the asymptotic energy estimate.
+
+
+### A genuine above-root-amplitude fan
+
+There is a stronger consequence than existence of one
+transition. On the retained fixed parity-sliced lane
+stocks, take a dyadic real set \(\Omega\) with
+\(|F_1|\asymp V\ge W_2\asymp |F_2|\) and mixed mass
+\(E_\Omega\asymp|\Omega|V^2W_2^2\), retaining the
+subpower-sized fraction given by ordinary dyadic
+pigeonholing. As the coefficient weights are at most one,
+\(V^2\gg E_\Omega/N_2\). Pointwise Gauss gives an average
+of \(|F_1(\theta+j/p)|\) over primitive \(j\) of
+size at least \(c V/\sqrt p\). Outputs below a sufficiently
+small multiple of this scale contribute strictly less
+than the source. The integral of outputs above \(V p^a\)
+over \(\Omega\), averaged in \(j\), is at most
+\(E/(V^3p^{3a})\), by translation and the ambient fourth
+moment. Its ratio to \(|\Omega|V/\sqrt p\) is bounded by
+\[
+              (E/E_\Omega)(W_2/V)^2p^{1/2-3a}.
+\]
+Choose \(a>1/6\) with a fixed small margin absorbing the
+actual mark loss. Shifted low-arc leakage is at most
+\(|\Omega|^{3/4}I_{4,\rm low}^{1/4}\) by translated Hölder,
+a relative error
+\((I_{4,\rm low}/E_\Omega)^{1/4}(W_2/V)^{1/2}\sqrt p\).
+Thus one may choose the ordinary \(p=T^\nu\), native marks
+\(qr=T^\lambda\), and arc margins with
+\(2\lambda/3<\nu\), \(\lambda\ll\nu\),
+and \(\kappa,\eta>2\nu+2\lambda/3\) with room near
+\(\beta=3/4\). Remove the invariant \(p\)-divisible
+arc set as before. A positive fraction of the base
+\(\theta\)'s in \(\Omega\) still have
+\(\gg p^{1/2-a}\) distinct primitive offsets with
+actual output between \(c V/\sqrt p\) and \(V p^a\)
+and outside all the paid shifted arcs. For
+\(\beta>2/3+2\lambda/3+\nu\), the lower amplitude is
+polynomially above \(T^{1/6}\), the square-root population
+scale. Their ordinary rational approximant denominators
+are pairwise distinct, \(p\)-free, and have pairwise gcd
+at most \(2p\) by the same determinant argument.
+This is a fan on one fixed chosen actual parity-lane
+stock for that \(p\), not a fan on the unconditioned
+original stock or of amplitudes comparable to \(V\).
+Neither geometry alone nor the currently available
+unshifted quadratic-twist bound rules it out at target
+energy.

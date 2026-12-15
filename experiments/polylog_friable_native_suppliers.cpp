@@ -385,4 +385,75 @@ void three_denominators(){
           <<" nonzero small minors="<<all<<"\n";
 }
 
-int main(){mixed();supplier();crt();conductors();same_gap_charts();weighted_shifts();sideband();three_denominators();}
+
+I kernel(I n){
+ I k=1;
+ for(I p=2;p*p<=n;++p){
+  int parity=0;while(n%p==0){n/=p;parity^=1;}
+  if(parity)k*=p;
+ }
+ return k*n;
+}
+void quadratic_transport(){
+ const auto A=smooth(8192,{2,3,5,7}),B=smooth(8192,{11,13,17,19,23});
+ I checks=0,shifts=0;
+ for(I p:{11,13,17,19,23}){
+  std::vector<I> U,V;
+  for(I a:A)if(a%p)U.push_back(a);
+  for(I b:B)if(b%p)V.push_back(b);
+  Counts X=gaps(U,1),Y=gaps(V,1),chi_X,chi_Y;
+  for(I a:U)for(I c:U)chi_X[a-c]+=chi(a,p)*chi(c,p);
+  for(I b:V)for(I d:V)chi_Y[b-d]+=chi(b,p)*chi(d,p);
+  I I0=0,S=0,Z=0;
+  for(auto [h,w]:X)if(Y.count(h)){
+   I0+=chi_X[h]*Y[h];
+   Z+=chi_X[h]*Y[h]*rn(h,p,p);
+   if(h%p==0){
+    assert(chi_X[h]==w && chi_Y[h]==Y[h]);
+    S+=w*Y[h];
+    if(h)++shifts;
+   }
+   std::vector<I> poly(p);
+   for(I j=1;j<p;++j)poly[mod(h*j,p)]+=chi(j,p);
+   for(I t=0;t<p;++t)assert(poly[t]==chi(h,p)*chi(t,p));
+   ++checks;
+  }
+  assert(Z==p*S-I0);
+ }
+ // Use literal squarefree private palettes, not factored mock words.
+ auto pool=[](std::vector<I> primes){
+  std::vector<I> V{1};
+  for(I p:primes){auto W=V;for(I v:W)V.push_back(p*v);}
+  return V;
+ };
+ const auto U=pool({2,3,5,7,11,13}),V=pool({17,19,23,29,31});
+ std::map<I,std::vector<std::array<I,2>>> B0;
+ for(I b:V)for(I d:V)if(b>d)B0[b-d].push_back({b,d});
+ I coded=0;
+ std::map<I,std::set<W>> menu;
+ for(I a:U)for(I c:U)if(a>c&&B0.count(a-c))
+  for(auto [b,d]:B0[a-c]){
+   I g1=std::gcd(a,c),g2=std::gcd(b,d);
+   I u=a/g1,v=c/g1,x=b/g2,y=d/g2,D=(u*v)*(x*y);
+   assert(std::gcd(g1,g2)==1 && kernel(D)==D);
+   assert(std::gcd(u*v,a-c)==1);
+   I d1=u-v,d2=x-y,G=std::gcd(d1,d2);
+   assert(g1==d2/G && g2==d1/G);
+   assert(g1*d1==g2*d2 && g1*d1==a-c);
+   menu[D].insert({a,c,b,d});
+   ++coded;
+  }
+ for(const auto &[D,words]:menu){
+  std::set<std::array<I,4>> seen;
+  for(auto [a,c,b,d]:words){
+   I g1=std::gcd(a,c),g2=std::gcd(b,d);
+   assert(seen.insert({a/g1,c/g1,b/g2,d/g2}).second);
+   assert((a/g1)*(c/g1)*(b/g2)*(d/g2)==D);
+  }
+ }
+ assert(checks&&shifts&&coded);
+ std::cout<<"physical quadratic primitive shift checks: "<<checks<<" divisible nonzero shifts="<<shifts
+          <<" squareclass-decoded private words="<<coded<<"\n";
+}
+
+int main(){mixed();supplier();crt();conductors();same_gap_charts();weighted_shifts();sideband();three_denominators();quadratic_transport();}
