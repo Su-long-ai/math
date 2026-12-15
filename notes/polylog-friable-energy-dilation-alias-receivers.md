@@ -302,3 +302,43 @@ and 40 same-stock real-positive modulation identities.
 Finite tests are not the asymptotic dispersion estimate.
 
 A [six-scale literal ledger](polylog-friable-energy-native-signed-alias-ledger.md) now measures the same signed alias residual and actual native cubic numerically, separating exact real and genuinely wrapped parts. It is finite evidence only.
+
+
+## 5. One centered bound would pay *all* multiplicative conductors
+
+In the same actual one-mark chart, split off only the principal
+of \(U_q\), rather than first retaining only full primitive
+characters. Set
+\[
+ D_{\rm cen}(q)=\varphi(q)^{-1}\sum_{\chi\ne 1}
+                         |\widehat b(\chi)|^2 |R_\chi|^2.
+\]
+This is exactly
+\(\sum_{s\in U_q}|\sum_u b_u r_q(us)-\bar r_q|^2\),
+where \(r_q\) is the folded literal unit-gap count and
+\(\bar r_q\) its unit mean. The identity keeps every
+imprimitive nonprincipal character. Its literal zero-alias
+term is \((1-1/\varphi(q))D_0\) with the same unit guards.
+
+The principal cubic alone is at most
+\(T^{1+o(1)}/Q\) per q, because the actual independent
+positive product root stock and the two gap roots each
+have mass at most \(T^{1/3+o(1)}\).
+Thus its full-bank cost is \(T^{1-2\nu/3+o(1)}\),
+\(\nu=3/8+\epsilon\). The same late injection and Cauchy
+as in (1), now only excluding that principal, give on
+each energy-retaining private chart
+\[
+  \text{marked true energy}\ll
+       T^{3/4-2\epsilon/3+o(1)}
+       +T^{19/48+\epsilon/3+o(1)}
+                        \sqrt{\mathbb E_q D_{\rm cen}(q)}.
+\]
+In particular a bound \(T^{17/24-2\epsilon/3-\delta_0}\)
+on the **all-nonprincipal** bank variance, uniform in
+the true retained stock and fixed subpower scalar chart,
+would suffice for the original strict power margin after
+the previous energy rebase/trim. This is stronger than
+(1) on primitive modes only; it eliminates a separate
+imprimitive-conductor assumption by requiring the
+one centered variance on the original data.

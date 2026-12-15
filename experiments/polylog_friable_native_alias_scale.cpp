@@ -86,6 +86,8 @@ struct Read {
     std::vector<i128> levels;
     i128 primitive=0, gamma=0, positive=0;
     ld norm() const { return (ld)primitive/divisors.back().phi/nu/nu; }
+    i128 centered_num() const { return i128(divisors.back().phi)*levels.back()-levels.front(); }
+    ld center() const { return (ld)centered_num()/divisors.back().phi/nu/nu; }
 };
 
 static std::vector<int> factors(int r,const std::vector<int>& sp) {
@@ -133,7 +135,7 @@ static Read read_q(int q,const std::vector<int>& p,const std::vector<int>& a,
         out.gamma+=i128(sgn)*ph*G;
         if (d==q) out.positive=G;
     }
-    assert(out.primitive>=0 && out.primitive<=i128(out.divisors.back().phi)*out.levels.back());
+    assert(out.primitive>=0 && out.primitive<=out.centered_num());
     ld gamma=(ld)out.gamma/out.divisors.back().phi;
     ld bound=out.nu*std::sqrt(out.nv*out.norm());
     assert(std::fabs(gamma)<=bound*(1+1e-15L)+1e-15L);
@@ -223,6 +225,8 @@ static void literal(Read const& rd,const std::vector<int>& a,const std::vector<i
        <<" E_Aq="<<decimal(all_energy)<<" E_unit_gap="<<decimal(unit_energy)
        <<" D0prim="<<(ld)P0/den<<" wrapSigned="<<(ld)wrap/den
        <<" D_over_D0="<<(P0?(ld)rd.primitive/(ld)P0:0)
+       <<" D_all_nonprincipal="<<rd.center()
+       <<" centeredWrapSigned="<<(ld)(rd.centered_num()-(rd.divisors.back().phi-1)*S0)/den
        <<" principal="<<(ld)rd.levels[0]/den
        <<" gamma="<<(ld)rd.gamma/rd.divisors.back().phi
        <<" gammaCS="<<rd.nu*std::sqrt(rd.nv*rd.norm())
@@ -268,7 +272,7 @@ static void run(int k) {
     }
     assert(!bank.empty() && int(bank.size())==count_squarefree);
     ld sum=0,add=0,principal=0,mass=0,maxnorm=0,minnorm=1e99L;
-    ld gsum=0,gabs=0,cs=0,pos=0;
+    ld gsum=0,gabs=0,cs=0,pos=0,cen=0,cs_cen=0;
     for (auto const& r:bank) {
         ld v=r.norm();sum+=v;maxnorm=std::max(maxnorm,v);minnorm=std::min(minnorm,v);
         add+=(ld)r.levels.back()/r.nu/r.nu;
@@ -277,13 +281,17 @@ static void run(int k) {
         ld ga=(ld)r.gamma/r.divisors.back().phi;
         gsum+=ga;gabs+=std::fabs(ga);cs+=r.nu*std::sqrt(r.nv*v);
         pos+=(ld)r.positive;
+        cen+=r.center();cs_cen+=r.nu*std::sqrt(r.nv*r.center());
     }
     ld D=sum/bank.size(),Tbar=std::pow((ld)T,17.0L/24-2.0L*.03L/3);
     std::cout<<"scale T="<<T<<" y="<<y<<" Q="<<Q<<" Z="<<Z<<" A="<<A.size()
       <<" U="<<us.size()<<" V="<<vs.size()<<" marks="<<bank.size()<<" strictTop="<<top
       <<" root_coverage="<<std::accumulate(marked.begin(),marked.end(),0)
       <<" total_mark_hits="<<mass<<" D_avg="<<D<<" D_min="<<minnorm<<" D_max="<<maxnorm
-      <<" D_over_reference="<<D/Tbar<<" raw_avg="<<add/bank.size()
+      <<" D_over_reference="<<D/Tbar
+      <<" centered_avg="<<cen/bank.size()
+      <<" centered_over_reference="<<cen/bank.size()/Tbar
+      <<" centered_CS_over_T3_4="<<cs_cen/std::pow((ld)T,.75L)<<" raw_avg="<<add/bank.size()
       <<" principal_avg="<<principal/bank.size()
       <<" Gamma_signed="<<gsum<<" Gamma_abs="<<gabs<<" Gamma_CS="<<cs
       <<" CS_over_T3_4="<<cs/std::pow((ld)T,0.75L)
