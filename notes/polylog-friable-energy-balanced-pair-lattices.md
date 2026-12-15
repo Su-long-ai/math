@@ -259,7 +259,47 @@ uniform relative to the original ambient \(T\), even
 when a cofactor height is short. This proves (2) without
 any gcd trim.
 
-## 4. Scope and the missing source
+## 4. Square-denominator refinement for actual smooth rational reads
+
+Let \(F=f_+f_-\) be the residual product in §3. Away from
+the true \(G=\gcd(S,P_*)\), the reduced denominator \(b\)
+in (1) satisfies \(b/F\) is a square locally. Indeed,
+if \(v_\ell(f)\ne0\) then the only negative valuation
+between \(q_*\) and \(P_*/q_*\) is
+\(-|v_\ell(f)|\), so
+\(v_\ell(b)=2v_\ell(S)+|v_\ell(f)|\).
+This part is valid also at primes of \(G\). Otherwise,
+above \(\ell\mid S\) with \(\ell\nmid P_*\),
+the two anchors \(C,C'\) agree mod \(\ell^{v_\ell(S)}\)
+and \(q_*\) is a unit. The product identity in §3 gives
+\[
+     v_\ell(b)=2\max(0,v_\ell(S)-v_\ell(q_*-C)).
+\]
+Outside \(S\) and \(F\) the denominator has no factors.
+Thus \(b=F d_0 m^2\) with squarefree \(d_0\mid\operatorname{rad}G\).
+In particular if \(G=1\), the already known column
+determinant satisfies \(S\mid mJ\), by the same local
+anchor test (at primes of \(F\), \(m\) already contains the
+full \(\ell\)-part of \(S\)).
+
+On the ordinary trimmed sector \(G=T^{o(1)}\), for fixed
+\(f\) the number of permitted \(b\le B\) is at most
+\(T^{o(1)}\sqrt{B/F}\). If \(q_*\) itself is an **actual
+smooth rational**, i.e. its reduced numerator and denominator
+are both genuinely \(y\)-smooth, then \(F\) is smooth too.
+Summing the per-\((b,f)\) count in §3 now gives
+\[
+              \ll T^{2/3+o(1)}\sqrt B ,
+\]
+since \(\sum_{F\ \rm smooth}F^{-1/2}=T^{o(1)}\) and the
+number of \(f\)'s with fixed \(F\) is subpower. This includes
+every genuine positive or negative integer divisor of \(P_*\).
+It reaches \(B<T^{1/6-\epsilon}\) in the true smooth
+rational-determinant sector, but it is not a production
+lemma for those reads. For an unrestricted rational
+\(q_*\), the weaker no-gcd-trim estimate (2) remains valid.
+
+## 5. Scope and the missing source
 
 When \(b=1\), the allocation makes all four change-matrix
 entries integral on the primitive word: each corresponding
@@ -316,3 +356,28 @@ For the same-lane whole products \(q_*=\pm ac\) or
 Thus a small denominator in these cases already requires a
 large gcd of \(S\) with an actual cross-gap. No such supply
 on the original untreated stock is claimed.
+
+For a concrete original-cutoff non-supply example, take the
+primitive signed template \((13,-11,17,-19)\). Here \(S=30\)
+and \(C\equiv C'\equiv7\bmod30\), \(P_*\equiv7^2\bmod30\).
+For an integral reading, (3) requires \(q_*\) to be a signed
+integer divisor of \(P_*\) congruent to 7 mod 30. Among the
+six two-prime products only the crossed anchors give such
+signed divisors; a one-prime product never has residue
+\(\pm7\), so neither does a complementary three-prime
+product. The unit and full product are also excluded.
+The crossed anchors only give the trivial \(0,1\).
+Multiply by 66: the four physical absolute roots
+\(858,726,1122,1254\) are even, in \((627,1254]\), and all
+their prime factors are at most \(19<(\log1254)^{3/2}\).
+They retain the same read set after common-gcd removal.
+This exact proper fixture rules out universal integral
+supply, not suppression of the large-energy sector.
+
+The same seed/AP proof with the cardinality exponent
+\(1\) instead of \(1/3\) shows that unrestricted integer
+words admitting denominator \(\le B\) number at most
+\(T^{2+o(1)}B\), versus order \(T^3\) proper words in the
+integer dyad. Thus one cannot use a generic lattice theorem
+alone to produce a uniform short denominator for the
+original smooth target.

@@ -176,7 +176,7 @@ def rational_pair_lattices():
 
     count=sharp=nonnull=0
     examples=(((10,-7,6,-9),F(10)),((20,-21,12,-11),F(924)),
-              ((81,-88,112,-105),F(729,2)),((27,-30,24,-21),F(84)))
+              ((81,-88,112,-105),F(729,2)),((9,-10,8,-7),F(12)))
     for x,q_witness in examples:
         assert sum(x)==0 and len(set(abs(i) for i in x))==4 and gcd(*x)==1
         assert 2*min(abs(i) for i in x)>max(abs(i) for i in x)
@@ -224,18 +224,35 @@ def rational_pair_lattices():
             m=[n//l for n,l in zip(x,el)]
             assert all(n==l*m0 for n,l,m0 in zip(x,el,m))
             f=q/prod(el)
-            assert b%(f.numerator*f.denominator)==0
+            fn=f.numerator*f.denominator
+            assert b%fn==0
+            sf=prod(p for p,e in factors(b//fn).items() if e%2)
+            assert gcd(S,P)%sf==0
+            if gcd(S,P)==1:
+                bm=isqrt(b//fn)
+                assert bm**2==b//fn
             left=((el[0],-m[2]),(el[2],m[0]))
             right=((-m[1],-el[3]),(-m[3],el[1]))
             for a,c in left:
                 for o,d in right:
                     J=f.numerator*a*d-f.denominator*c*o
                     assert J and b*J%S==0
+                    if gcd(S,P)==1:
+                        assert bm*J%S==0
                     sharp+=bool(J%S)
             count+=1
     # Explicit sharp smaller raw-column fixture: integer index 32,
     # unscaled determinant 16, exact rational reading 3/2.
     assert F(924+55440//924+420+132,32**2)==F(3,2)
+    # A genuine proper primitive template has only trivial integral retunes.
+    # Multiplying it by 66 places it in the exact even dyad at X=1254.
+    x=(13,-11,17,-19); S=30; C=x[0]*x[1]; Cp=x[2]*x[3]; P=prod(x)
+    ds=[1]
+    for p,e in factors(P).items():
+        ds=[a*p**j for a in ds for j in range(e+1)]
+    ints={(q+P//q-C-Cp)//S**2 for d in ds for q in (d,-d)
+          if (q-C)%S==0 and (q+P//q-C-Cp)%S**2==0}
+    assert ints=={0,1}
     assert sharp and nonnull
     return count,sharp,nonnull
 
