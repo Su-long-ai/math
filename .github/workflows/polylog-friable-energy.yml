@@ -12,6 +12,7 @@ on:
       - 'experiments/polylog_friable_transport.cpp'
       - 'experiments/polylog_friable_deep_gram.cpp'
       - 'experiments/polylog_friable_joint_tangency.cpp'
+      - 'experiments/polylog_friable_native_suppliers.cpp'
       - '.github/workflows/polylog-friable-energy.yml'
 permissions:
   contents: read
@@ -47,3 +48,7 @@ jobs:
         run: |
           g++ -std=c++17 -O3 -Wall -Wextra experiments/polylog_friable_joint_tangency.cpp -o /tmp/friable_joint_tangency
           /tmp/friable_joint_tangency
+      - name: Verify mixed conductors, actual marked shifts and frozen-carry CRT
+        run: |
+          g++ -std=c++17 -O3 -Wall -Wextra experiments/polylog_friable_native_suppliers.cpp -o /tmp/friable_native_suppliers
+          /tmp/friable_native_suppliers
