@@ -456,4 +456,40 @@ void quadratic_transport(){
           <<" squareclass-decoded private words="<<coded<<"\n";
 }
 
-int main(){mixed();supplier();crt();conductors();same_gap_charts();weighted_shifts();sideband();three_denominators();quadratic_transport();}
+
+void combined_ap_product(){
+ const auto A=smooth(1500,{2,3,5,7,11,13,17,19});
+ I tests=0,positions=0;
+ for(I m:{8,9,12,25,36})for(I q:{11,13,17,19,23,29}){
+  if(std::gcd(m,q)!=1)continue;
+  const I z=m*q;
+  Counts U,P,additive;
+  std::map<I,Counts> row;
+  for(I a:A)if(std::gcd(a,z)==1){
+   ++U[mod(a,z)];++row[a%m][(a-a%m)/m];
+  }
+  I complete=0,index_colls=0;
+  for(auto [r,w]:U)complete+=w*w;
+  for(const auto &[t, J]:row){
+   (void)t;
+   for(auto [a,u]:J)for(auto [b,v]:J)if((a-b)%q==0)index_colls+=u*v;
+  }
+  assert(index_colls==complete);
+  for(auto [a,u]:U)for(auto [b,v]:U)P[mod(a*b,z)]+=u*v;
+  for(I r=1;r<z;++r)if(std::gcd(r,z)==1){
+   I same=0;
+   for(auto [a,u]:U){
+    I b=mod(r*inv(a,z),z);
+    if(U.count(b))same+=u*U.at(b);
+   }
+   assert(same==P[r]&&same<=complete);
+   ++positions;
+  }
+  ++tests;
+ }
+ assert(positions&&tests);
+ std::cout<<"combined progression product/Cauchy banks: "<<tests
+          <<" literal unit positions="<<positions<<"\n";
+}
+
+int main(){mixed();supplier();crt();conductors();same_gap_charts();weighted_shifts();sideband();three_denominators();quadratic_transport();combined_ap_product();}

@@ -59,3 +59,28 @@ If the second lane has multiplicity at most \(L\), fix \(q\) and the first actua
 For a popularity level \(\mathcal H=\{s:L\le r_{A+A}(s)<2L\}\), let \(m_{qr}(s)\) count the original pairs with their unique genuine right marks. Write \(M=|\mathcal Q||\mathcal R|\). Exactly \(E_{\mathcal H}\le M\sum_{s\in\mathcal H,q,r}m_{qr}(s)^2\), and the corresponding sum of \(m_{qr}(s)\) is \(\asymp|\mathcal H|L\). Thus the marked diagonal is absorbable when \(M\le L X^{-\epsilon}\), without paying the entire unconditioned pair count. For each first pair in a sum cell, the other one's first cofactor is \(u+r't\). Its \(|t|\le V\) window costs at most \(X^{o(1)}(V+1)^{1/3}\) actual entries by the AP cap. Including the bank, these short shifts cost at most \(X^{o(1)} M (V+1)^{1/3}|\mathcal H|L\), absorbable whenever \(M(V+1)^{1/3}\le L X^{-\epsilon}\). In particular \(QR\) can approach \(L^3\) from below for very popular sums. Long repeated marked cells remain open; this conditional-on-\(s\) improvement cannot be combined with an enlargement that forgets \(\mathcal H\).
 
 With coprime private-color mark banks, the positive double-gap adjacency on actual cofactor-pair copies is a sum over positive integer \(t\) of rank-one complete bipartite adjacencies \(a_t b_t^{\mathsf T}\): membership on the first side means the true gap lies in \(t\mathcal R\), on the second in \(t\mathcal Q\). Fixed gap supports belong to at most \(J=X^{o(1)}\) nonempty columns by the divisor bound. Writing \(A_t=\|a_t\|_2^2,\ B_t=\|b_t\|_2^2\), normalize the columns and use row overlap plus Cauchy to see that each normalized membership matrix has operator norm at most \(\sqrt J\). It follows that its \(2k\)-cycle trace lies between \(\sum_t(A_tB_t)^k\) (retain the nonnegative one-\(t\) walks) and \(J^{2k}\sum_t(A_tB_t)^k\) by the ideal property of the Schatten norm. Even-cycle counts alone therefore still measure the same-\(t\) inventories; they are not a black-box source of alignment between different \(t\)'s.
+
+
+## Uniform nonzero multiplicity sharpens the short-shift cutoff
+
+Keep the same literal \((q,r,t)\) throughout. For
+\(0<|t|\le V\), sum the first lane by choosing one
+genuine cofactor and counting the other in its
+actual length-\(r'V\) interval and step-\(r'\)
+progression. On the other lane use the
+[uniform fixed nonzero gap saving](polylog-friable-energy-smooth-gap-pairs.md#4-uniform-nonzero-difference-and-positive-sum-counts),
+not the full stock size. Thus at the balanced
+\(Q=R=X^{1/10}\) the former global short-shift cost
+\(X^{2/3}(QRV)^{1/3+o(1)}\) improves by one fixed
+cofactor power \(X^{-0.9\epsilon+o(1)}\); \(V\) can reach
+\(X^{1/20+2.7\epsilon-\epsilon'}\) with fixed
+slack \(\epsilon'>0\). For a supplied unit residue
+chart there is also the true progression-adjusted
+pointwise multiplicity bound from section 5 of that
+note. If \(R_a\) counts actual pairs at a specified
+literal nonzero gap and first endpoint in residue \(a\bmod m\),
+then \(\sum_a R_a^2\le(\max_a R_a)\sum_a R_a\),
+with the improved AP-scale cap in place of its
+plain stock bound. These do not force a short \(t\)
+or a high-multiplicity residue chart on the
+unrestricted remaining pairs.

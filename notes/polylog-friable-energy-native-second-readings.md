@@ -199,3 +199,33 @@ and denominator labels at cost \(B^{2/3+o(1)}\), giving
 \(T^{2-\gamma-\gamma_4/3+o(1)}\) for these nonproportional
 pairs. This is a positive receiver, not an assertion that
 a corresponding repetition or additional row is supplied.
+
+
+## 7. Sharper smooth counting on small-index kernel planes
+
+In the actual two-row plane of section 5, suppose that the
+projected index obeys \(\Delta\le D^\mu\) for a sufficiently
+small fixed exponent. Its two literal Hermite-normal-form
+steps have product \(d_1d_2=\Delta\). Fix a first smooth
+coordinate \(q_i\) in its \(d_1\) progression. The second
+\(q_j\) follows a known progression of step \(d_2\).
+Some third coordinate \(q_\ell\) varies nontrivially with
+\(q_j\) at fixed \(q_i\): otherwise the plane contains the
+axis vector \(e_j\), which fails the original nonzero
+cofactor row. The two varying genuine marks satisfy a
+fixed polynomial-height affine equation. If its intercept
+is nonzero, the [progression-scale affine receiver](polylog-friable-energy-smooth-gap-pairs.md#5-an-affine-pair-bound-at-the-genuine-progression-scale)
+saves a fixed power against \((D/d_2)^{1/3}\).
+If its intercept is zero, the exact reduced ratio and
+pairwise coprimality of the original marks determine the
+pair. Multiplying by the first progression bound therefore
+improves the smooth marked-plane count to
+\[
+                     D^{2/3-\epsilon}\Delta^{-1/3}T^{o(1)}
+\]
+for some fixed positive \(\epsilon\) in the small-index
+sector (after decreasing the progression-scale exponent
+to absorb \(d_2\)). The high \(\Delta\asymp H^2\) branch
+of the total section 5 count is not necessarily in this
+range, and there is still no high-energy supply of the
+necessary independent rows.
