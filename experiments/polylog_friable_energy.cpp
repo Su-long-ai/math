@@ -1265,11 +1265,88 @@ static void ramified_numerator_fixture() {
     std::cout<<"ramified real numerator factor checks="<<checks<<'\n';
 }
 
+
+static void crossed_conductor_masks_fixture(const std::vector<int>& lp) {
+    Num exact_cases=0,generic_cases=0,switched=0;
+    for(int p:{2,3,5,7}) for(int j:{2,3,4}) {
+        if(p>=5&&j==4) continue;
+        std::vector<int> powers{1};
+        while(int(powers.size())<=j) powers.push_back(p*powers.back());
+        int q=powers[j],phi=q-q/p;
+        std::vector<int> a;
+        for(int n=9;n<81;++n)
+            if(lp[n]<=13&&std::gcd(n,p)==1) a.push_back(n);
+        assert(a.size()>=14);
+        auto direct=[&](int aa,int b,int c,int d,int h1,int h2) {
+            long long z=0;
+            for(int v=1;v<q;v+=powers[h1])
+                for(int w=1;w<q;w+=powers[h2]) {
+                    int s=(aa*v*w+b*v-c*w-d)%q;
+                    z+=prime_power_ramanujan(q,s);
+                }
+            return z;
+        };
+        auto zero=[](long long v,int m){return v%m==0;};
+        std::vector<std::array<int,4>> words;
+        for(int b=0;b<17;++b) {
+            int i=a[b%13], k=a[(5*b+1)%13];
+            int s=a[(7*b+9)%13], t=a[(11*b+3)%13];
+            words.push_back({i,k,s,t});
+            if(i+k-s>0&&i+k-s<=80&&lp[i+k-s]<=13&&std::gcd(i+k-s,p)==1)
+                words.push_back({i,k,s,i+k-s});
+        }
+        for(auto w:words) {
+            int aa=w[0],b=w[1],c=w[2],d=w[3],S=aa+b,D=aa-c,T=aa-d,H=S-c-d;
+            for(int h1=1;h1<=j;++h1) for(int h2=1;h2<=j;++h2) {
+                long long count=(long long)powers[j-h1]*powers[j-h2];
+                long long z=direct(aa,b,c,d,h1,h2);
+                if(h1+h2>=j) {
+                    auto expect=zero(S,powers[j-h1])&&zero(D,powers[j-h2])?
+                        prime_power_ramanujan(q,H):0;
+                    assert(z==count*expect);
+                } else {
+                    int k=j-h1-h2;
+                    auto expect=zero(S,powers[h2])&&zero(D,powers[h1])?
+                        prime_power_ramanujan(q,b*c-aa*d):0;
+                    assert(z*powers[k]==count*expect);
+                    if(expect) ++switched;
+                }
+                ++exact_cases;
+            }
+            if(p>2) for(int h1=1;h1<j;++h1)
+                for(int h2=1;h2<j;++h2) for(int h3=1;h3<j;++h3) {
+                    if(h1+h2<j||h1+h3<j||h2+h3<j) continue;
+                    auto read=[&](int aa,int b,int c,int d,int x,int y) {
+                        long long count=(long long)powers[j-x]*powers[j-y];
+                        long long raw=direct(aa,b,c,d,x,y);
+                        assert(raw%count==0);
+                        return raw/count;
+                    };
+                    long long full=prime_power_ramanujan(q,H);
+                    long long generic=full-read(aa,b,c,d,h1,j)
+                           -read(aa,b,c,d,j,h2)-read(aa,b,d,c,j,h3)
+                           +read(aa,b,c,d,h1,h2)+read(aa,b,d,c,h1,h3)
+                           +read(aa,-c,d,-b,h2,h3);
+                    assert(!full||!zero(S,p)||!zero(D,p)||!zero(T,p));
+                    long long expect=(!zero(S,powers[j-h1])&&!zero(D,powers[j-h2])
+                                      &&!zero(T,powers[j-h3]))?full:0;
+                    assert(generic==expect);
+                    ++generic_cases;
+                }
+        }
+        assert(phi>0);
+    }
+    assert(generic_cases&&exact_cases&&switched);
+    std::cout<<"crossed ramified conductor exact="<<exact_cases
+             <<" generic="<<generic_cases<<" nonzero multiplicative-switch="<<switched<<'\n';
+}
+
 int main() {
     const int cap=1<<21;
     auto p=largest_factors(2*cap);
     conductor_regression(p);
     ramified_numerator_fixture();
+    crossed_conductor_masks_fixture(p);
     crossed_jacobi_fixture(p);
     for(int k:{8,10,12,14,16,18,20,21}) {
         const int x=1<<k;
