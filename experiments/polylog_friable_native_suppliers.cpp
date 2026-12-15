@@ -591,6 +591,7 @@ void linked_chirps(){
    I L=mod(v1-v0,p);
    I M=mod(m*(inv(v1,p)-inv(v0,p)),p);
    if(!(M&&mod(L+M,p)&&mod(L-M,p)))continue;
+   if(mod(s+h*(inv(ell,p)-ell),p)==0)continue;
    I tau=mod(-L*inv(M,p),p);
    if(mod(tau*tau*tau*tau-1,p)==0)continue;
    if(!seen.insert({A,B,L,M}).second)continue;
@@ -703,4 +704,57 @@ void linked_chirps(){
           <<depths<<" primitive square/two-simple lift checks\n";
 }
 
-int main(){mixed();supplier();crt();conductors();same_gap_charts();weighted_shifts();sideband();three_denominators();quadratic_transport();combined_ap_product();genuine_kloosterman();linked_chirps();}
+
+void native_uncompensated(){
+ I checked=0, bands=0, actual=0;
+ for(auto [a,b,c,d,u]:{std::array<I,5>{70,9,64,3,35},
+                         {154,27,128,1,77},{143,25,128,10,143}}){
+  I h=a-c,k=a-b,s=a+d,m=4*h*k,B=4*b*c,Q=u*u;
+  assert(a-c==b-d&&a-b==c-d&&a+d==b+c&&a%u==0);
+  if(std::gcd(b*c*d,u)!=1)continue;
+  assert(std::gcd(m*s,u)==1);
+  std::vector<I> ps;I z=u;
+  for(I p=2;p*p<=z;++p)if(z%p==0){ps.push_back(p);z/=p;assert(z%p);}
+  if(z>1)ps.push_back(z);
+  for(I D:{-1LL,0LL,1LL,2LL,3LL}){
+   if(a+u*D<=0)continue;
+   I x=2*k+u*D;
+   assert(std::gcd(x,u)==1);
+   I y=mod(m*inv(mod(x,Q),Q),Q);
+   assert(mod(y-2*h,Q)==mod(-u*h*D*inv(mod(k,u),u),Q));
+   for(I p:ps){
+    I q=p*p;
+    for(I be=1;be<q;++be)if(be%p){
+     std::vector<I> hst(q);
+     for(I v=1;v<q;++v)if(v%p){
+      I rm=mod(v-m*inv(v,q),p);
+      I w=chi(rm*rm*inv(4%p,p)+B,p);
+      hst[mod(be*m*inv(v,q),q)]+=w*rn(v-x,p,q);
+     }
+     hst[mod(be*m*inv(mod(x,q),q),q)]-=p;
+     for(I t=0;t<q;++t)assert(hst[t]==hst[t%p]);
+     ++checked;
+    }
+   }
+   I H=std::max(1LL,std::max(-D,D));
+   for(I be=1;be<u;++be)if(std::gcd(be,u)==1){
+    I slot=mod(be*h*inv(mod(k,u),u),u);
+    if(std::min(slot,u-slot)*10*H>u)continue;
+    for(I i=0;i<u;++i){
+     I beta=be+i*u;assert(std::gcd(beta,u)==1);
+     I phase=mod(beta*(y-2*h),Q);
+     assert(phase%u==0);
+     assert(std::min(phase,Q-phase)*10<=Q);
+     ++bands;
+    }
+   }
+   ++actual;
+  }
+ }
+ assert(checked&&bands&&actual);
+ std::cout<<"true uncompensated partial inverse: "<<checked
+          <<" primitive alpha completions, "<<bands<<" live beta lifts, "
+          <<actual<<" actual shift fixtures\n";
+}
+
+int main(){mixed();supplier();crt();conductors();same_gap_charts();weighted_shifts();sideband();three_denominators();quadratic_transport();combined_ap_product();genuine_kloosterman();linked_chirps();native_uncompensated();}

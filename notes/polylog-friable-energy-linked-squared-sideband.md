@@ -394,6 +394,244 @@ At even depth, rescaling the selected branch by its own
 \(r\) makes its radial spectrum universal; merely using
 its norm therefore cannot replace a common mask receiver.
 
+
+## 5a. Live stationary slopes cannot be compressed even to \(p^{1-o(1)}\)
+
+There is a positive simple off-axis branch for nearly all
+retained words at a typical ordinary prime \(p\equiv3\bmod4\).
+Here and below “nearly all” is weighted after deleting the true
+product-diagonal scale. Discard first \(|hk|\) a square.
+For a fixed actual \(b,c\), the nonzero difference \(h-k=b-c\)
+is fixed. Equality of the unsigned squareclasses of \(h,k\)
+forces their common squarefree factor to divide \(b-c\);
+then factor a difference of squares, or count representations
+as a sum of two squares. This costs only \(T^{o(1)}\)
+completions per \((b,c)\).
+
+Let \(a_*=2h\), \(b_*=(k^2-h^2)/s\) (not the labels of
+actual roots). Put \(R=\chi(m)m\), the unique square in
+\(\{m,-m\}\) modulo \(p\), and fix \(r_0^2=R\).
+Choose a sign on \(b_*\) so that the four units
+\(a_*,R/a_*,b_*,R/b_*\) have the same Legendre sign; this is
+possible because \(\chi(-1)=-1\). All are weight \(+1\);
+these are among the fixed eight signed literal readings in
+(8). For every cross pair \(v_1,v_0\) of these two reciprocal
+classes, the polynomial
+\(4r-\Delta_1-\Delta_2r^2/m\) has discriminant
+\(4(v_1+v_0)^2/(v_1v_0)\), nonzero and square. Its two
+roots are nonzero, distinct and not opposite; their squares
+give two distinct slopes. The signed radial phase vanishes
+on neither moving self-line since \(\Delta_1+\lambda\Delta_2=4r\ne0\).
+
+An old slope \(\lambda=\pm1\) is possible only at \(r^2=R\),
+and this happens for one of these cross pairs exactly when
+\[
+       (a_*+R/a_*)-(b_*+R/b_*)=\pm4r_0 .
+\]
+The criterion is invariant when exchanging either reciprocal.
+If it does not hold, both branches are off the old slopes;
+their square product is \((v_1v_0)^2\ne m^2\), so not both
+can be the two roots in \(r^2\) of \(r^4+2(A+B)r^2+m^2\).
+If it does hold, the four nonold squared branches are
+\[
+ (a_*b_*)^2/R,\quad R(a_*/b_*)^2,\quad
+ R(b_*/a_*)^2,\quad R^3/(a_*b_*)^2 .
+\]
+These are distinct at a typical prime. The only literal
+equalities would require \(a_*^2=|m|\), \(b_*^2=|m|\),
+\(a_*=\pm b_*\) or \(a_*b_*=\pm m\).
+The first would give \(h=\pm k\), the second was paid by
+\(|hk|\) not a square (up to the square factor 4), and
+the other two are the already paid tangent degeneracies.
+All remaining modular equalities cost \(O_c(1)\) ordinary
+primes per word. At most two of these four nonold branches
+have zero weight. Thus at least one suitable slope
+lifts with strong exact signal (7). This proof did not
+force a single shared choice of the branch or the top digit.
+
+The collision estimate can be strengthened from
+\(W N_1N_2+W^2/p\) to \(T^{o(1)}(W+W^2/p)\) on the
+remaining macroscopic private stock. First remove every
+word for which a retained (8) has a **rational** root.
+Its discriminant is
+\(64 m^2(v_1+v_0)^2/(v_1v_0)\), so this happens precisely
+when \(v_1v_0\) is a rational square. For the finite list
+of signed reciprocal witness choices this is one of
+\[
+      [s(k^2-h^2)]=[\pm2h]\quad\text{or}\quad[\pm2k]
+      \qquad\text{in }\mathbb Q^\times/\mathbb Q^{\times 2}.
+\]
+In the first case fix actual \(a,c\), hence \(h=a-c\).
+Then \(k=a+c-s\) and
+\(k^2-h^2=(s-2a)(s-2c)\).
+Outside the primes dividing \(2ach\), the three linear
+factors \(s,s-2a,s-2c\) have pairwise disjoint support
+and their product has even valuation. Thus the individual
+signed squareclasses of \(s\) and \(s-2a\) have only
+\(T^{o(1)}\) possibilities, all supported on the primes
+dividing \(2ach\). For each two such classes the difference
+of their square multiples is \(2a\ne0\), a bounded-height
+quadratic norm equation with \(T^{o(1)}\) solutions
+uniformly in the classes. In detail, multiplying by one
+class converts it to \(x^2-Dy^2=N\) with both \(|D|,|N|\le
+T^{O(1)}\), \(N\ne0\). Factor if \(D\) is square.
+Otherwise count principal ideals of norm \(|N|\) in the
+maximal quadratic order, at most \(\tau(|N|)\); each ideal
+allows \(O(\log T)\) real unit translates within the
+two embedding-height bounds, or at most six imaginary
+units. A nontrivial real quadratic unit has absolute
+logarithm uniformly bounded away from zero, by its integral
+trace and norm \(\pm1\). The determined \(s\) fixes \(b,d\).
+The second squareclass condition is the same argument
+after swapping \(h,k\), fixing actual \(a,b\).
+Total rational-shape cost: \(T^{o(1)}N_1N_2\) words.
+
+After this deletion, any two (8) sharing a genuine
+complex root share a **quadratic-irrational** root.
+The monic quadratics must coincide. Their coefficients fix
+\((\Delta_1/\Delta_2)^2\) and
+\(2\Delta_1/\Delta_2-16m/\Delta_2^2\).
+Thus they fix \(\Delta_1/\Delta_2\) and
+\(\Delta_1^2/m\) up to \(O(1)\) choices.
+Since \(v_1v_0/m=-\Delta_1/\Delta_2\), the two numbers
+\(v_1^2/m,v_0^2/m\) are determined up to order and the
+same bounded choices. The first fixes \(h/k\) up to a
+bounded set (it is \(h/k\) or \(k/h\)), while the second
+then fixes \(s/h\) up to a bounded set. Thus the shared
+algebraic root fixes the entire real word up to scale
+and boundedly many shapes. One rational shape has exactly
+one primitive positive tuple, and \(T^{o(1)}\) actual
+tuples in the private stock where even the cross-color
+gcd is subpower. For a nonprimitive collection with no
+such gcd control use the weaker general bound of §5.
+
+Finally, across any fixed number of independent ordinary
+prime banks \(p_i\asymp P_i\), the shared address of
+two words not sharing a complex root forces **each**
+\(p_i\) to divide one of the finitely many nonzero true
+resultants, even if the branch choice differs by \(i\).
+Divisor averaging gives for a typical distinct-prime
+tuple
+\[
+ \sum_{\boldsymbol\lambda}W_{\mathbf p}(\boldsymbol\lambda)^2
+      \ll T^{o(1)}\left(W+\frac{W^2}{\prod_iP_i}\right).
+\]
+The bound includes all constant-menu variants at each
+prime, so it is simultaneous for choices made **after**
+seeing the tuple. It holds at all later depths by
+reduction. When \(W\gg p\) at one prime, every sublinear
+power menu misses most of the weight. When the product
+exceeds \(W\), the joint address collision is near-diagonal.
+This is a proved anti-compression of the exact available
+native signals. It is not a lower on a single shared
+mask, and no near-diagonal result for the original real
+gap weights is inferred.
+
+
+## 6. One live primitive frequency carries a true uncompensated shift
+
+Do not complete both primitive frequencies. Now \(u\) is
+a **genuine private squarefree divisor of the actual root \(a\)**,
+coprime to the other three actual roots and odd; it may be
+long. At every \(p\mid u\) the numbers \(h=-c,\ k=-b,\
+s=d\) modulo \(p\) are units, hence so is \(m=4hk\).
+Let \(Q=u^2\). Use the earlier local weight \(w_p(v)\)
+modulo \(p\) and their CRT product \(w(v)\).
+For both \(x_1=2k+uD_1,\ x_2=2h+uD_2\) the weight is one,
+since their reductions are the true square anchors.
+For a primitive \(\beta\bmod Q\), completing **only**
+\(\alpha\) gives the exact identity
+\[
+ \sum_{\alpha\in(\mathbb Z/Q)^\times} S_Q(\alpha,\beta)
+        e_Q(-\alpha x_i)
+       =Q\,e_Q(\beta m/x_i).                                    \tag{9}
+\]
+Here \(S_Q=\sum_{v\text{ unit}}w(v)e_Q(\alpha v+\beta m/v)\).
+Locally the primitive Ramanujan term is
+\(p^2\mathbf1_{v=x_i\bmod p^2}
+ -p\mathbf1_{v=x_i\bmod p}\).
+The latter sum over the free top digit vanishes: the weight
+is constant and the additive inverse derivative is a unit.
+The former contributes \(p^2 e_{p^2}(\beta m/x_i)\).
+The same argument includes any unit CRT phase factors, so
+(9) follows on the actual native product. No primitive
+completion was silently substituted for an unweighted digit.
+
+For \(x_1\) keep the **old, unshifted** second retune \(2h\);
+for \(x_2\) keep \(2k\). The surviving responses, normalized
+by \(Q\), are
+\[
+ e_u(-\beta (h/k)D_1),\qquad e_u(-\beta (k/h)D_2).                \tag{10}
+\]
+These are true noncompensated phases: the second retune
+does not move to the new inverse. Completing all primitive
+\(\beta\) generally loses the positive signal. Keeping instead
+\(|[\beta h/k]_u|\le u/(10B)\), \(B\ge |D_1|\), retains
+\(\gg\varphi(u)/B\) base residues for a polynomial \(u\)
+and subpower \(B\), all with real part bounded below.
+Indeed inclusion–exclusion in the interval costs at most
+\(2^{\omega(u)}\), with main term proportional to \(\varphi(u)/B\).
+All upper \(\beta\)-digits stay free. The mask uses the old word
+and a height bound, not \(D_1\) itself.
+
+The two separate true replacements can also be tested
+against the **same** live frequency. Let \(r=h/k\bmod u\).
+Use the product of two discrete tent windows centered at
+zero on \(\beta r,\beta/r\), of width proportional to \(u/B\).
+The tent has nonnegative Fourier coefficients and mean
+\(\asymp1/B\), so the full product window has mass
+\(\gg u/B^2\) from the zero Fourier terms. It is not valid
+to presume this many *primitive* residues in the rank-two
+intersection. Instead discard \( (\beta,u)>G\) with
+\(G\gg B^2\tau(u)\): their total number is
+\(\le u\tau(u)/G\). Pigeonhole one remaining exact gcd
+\(d\le G\); divide it out, passing to the true native
+\(U=u/d\). Since \(u\) is squarefree, \(d\) is a unit modulo
+\(U\), \(\beta'=\beta/d\) is primitive there, and the old
+endpoint shifts are now \(U dD_i\). Use the native frequency
+\(\beta_{\rm eff}=d^{-1}\beta'\bmod U^2\);
+the product of (10) becomes
+\[
+                 e_U(-\beta'(rD_1+r^{-1}D_2)).
+\]
+This preserves the actual phases with a subpower loss when
+\(B=T^{o(1)}\). The mask is independent of the two separate
+new replacements. These are two copies of the same old
+word with separate actual replacements, not two independent
+edits of the same slot in a single equality.
+
+
+There is also a **common actual short numerator** without
+any density claim. Simultaneous Dirichlet approximation for
+the two points \(r/u,r^{-1}/u\) gives an integer
+\(1\le\beta\ll B^2\) with both circular distances at most
+\(1/(20B)\): use the difference of two of the first
+\(O(B^2)\) multiples in the same \(O(B)\)-by-\(O(B)\)
+box. Pigeonhole this \(\beta\) and \(d=(\beta,u)\) across
+the whole actual stock at subpower cost. The reduced
+native frequency \(\beta_{\rm eff}\) is now the **same
+rational numerator** \(\beta/d^2\) modulo each \(U^2\).
+This keeps the true short reciprocal inequalities, and
+their cutoffs are independent of the two replacements.
+It is not a no-wrap relation: at subpower \(B\), the
+product of the two least residues can be \(u^2/B^2\),
+and can wrap \(\asymp u/B^2\) times.
+
+For example if a genuine private single-prime swap is
+available, \(a=u C d_0\) and \(a'=u C d_1\) give the
+actual \(D=C(d_1-d_0)\). Keeping nearly all of the
+private factors of \(a\) makes \(u\) long and \(C\) subpower.
+The identities above do not assume that every restricted
+root stock admits two such replacements within exactly the
+same required height/palette window. Nor do they transfer
+the resulting response to the older weak three-root
+projection: the new linear chirp has a live inverse phase,
+and its short frequency window is still adapted to the
+old ratio \(h/k\). A lower surviving a **shared** early
+frequency restriction, or a receiver that can consume
+this word-dependent short band without rescaling away
+the true ratio, remains unproved.
+
 ## Remaining falsifiable step
 
 (5) is a signed supplier on genuine words after both fixed
@@ -401,8 +639,9 @@ axes and its actual annihilating line are removed. Its
 retuning and exclusion are word-dependent, and the generic
 Weil bound is still above the resulting weighted receiver
 scale. A usable upper must control the retuned overlap on
-the same physical weighted words or transfer it to a
-genuine uncompensated native shift. Completing two
+the same physical weighted words or consume the new
+one-frequency native response (9)–(10) without adapting
+away its literal ratio or using two independent root stocks. Completing two
 independently primitive frequencies annihilates the simple
 two-pair signal exactly by §4. A claim that this same
 completion works at the next native depth is therefore
