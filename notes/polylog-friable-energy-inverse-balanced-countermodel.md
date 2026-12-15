@@ -222,3 +222,229 @@ argument must use the **full** original bounded prime support
 (or an independent mechanism); the synthetic cutoffs here are
 explicitly larger, and we do not assert true four-root
 private-mark supply at any polynomial scale.
+
+
+## 4. Two actual colors also give four-way private marks
+
+The last restriction concerning individual versus private marks
+can be improved on this **larger-cutoff** countermodel.
+Fix any desired original-cutoff mark exponent less than \(3/8\).
+Choose a slightly larger \(\eta<3/8\), and a small fixed \(\xi>0\)
+so the eventual exponent \(\eta-\xi\) still exceeds the desired
+one. Use two alphabets of the mixed form above, \(B_i=Q_iR_i\),
+with disjoint odd prime palettes across colors in both parts.
+The common factor two is outside \(Q_i\). The \(Q_i\)'s have
+height \(Q=H^{\eta+o(1)}\), and the \(R_i\)'s have height
+\(R=H^{1-\eta+o(1)}\); the common alphabet exponent is
+\(a=\eta/3+(1-\eta)\alpha>3/4\).
+
+Both alphabets can be made even and squarefree in one literal
+dyad. Pigeonhole each seed factor set in narrow fixed-ratio
+height shells, then align the two product shells by fixed
+squarefree odd multipliers of size \(H^{o(1)}\) in separate
+reserved larger-cutoff palettes. More explicitly, reserve
+primes below a scale \(Y=(\log Z)^{K/2}\) and above
+\(Y^{1/4}\), away from the actual top bins and, for large
+\(K\), above the original cutoff. Set the common target
+scale a factor of at least \(Y\) above both seed heights;
+the desired ratios to that target are \(Z^{o(1)}\).
+Use distinct reserved primes between \(Y^{1/4}\) and
+\(Y^{1/3}\) until the remaining multiplier drops below
+\(Y^{3/4}\). It is still at least \(Y^{5/12}\), so one
+unused prime within a fixed small relative error of the
+residual exists by the ordinary prime number theorem.
+Use distinct primes across the two pads, and common two.
+The required number of pad primes is far smaller than
+the supply; pads, widths and the resulting renaming of
+the common dyad change no exponents or cutoffs.
+
+Use the same random \(d_j\) as above but independently translate
+the common digit chart by \(t_1,t_2\) on the two colors.
+If \(A_i\) is retained in \(B_i\), conditional independence
+of translations gives
+\(\mathbb E(|A_1||A_2|\mid(d_j))=H^{2/3+o(1)}\) uniformly
+in the directions. On good AP events each \(|A_i|\le
+H^{1/3+o(1)}\). Disallow every nonzero formal difference of
+two digit-pair sums; the previously used direction argument
+now tests at most \((4b-3)^{r_0}\) differences, still giving
+failure probability a fixed negative power of \(H\) for
+large enough \(b\). On the AP-good event this costs
+\(o(H^{2/3-o(1)})\) product expectation. The previous
+large-gcd edge deletions inside each color also cost only
+\(o(H^{2/3-o(1)})\) product expectation, since the other
+color has at most \(H^{1/3+o(1)}\) roots on this event.
+Thus both colors can be large, and
+\[
+       E(A_1,A_2)=\sum_s r_{A_1+A_2}(s)^2
+          \ge \frac{|A_1|^2 |A_2|^2}{(2b-1)^{r_0}}
+          \ge H^{e-o(1)},\qquad
+       e=4/3-u\log_b(2b-1)>3/4 .
+\]
+Making \(b\) large allows \(e\) arbitrarily close to \(a\)
+from below.
+
+Here is the extra **energy** pruning that supplies privacy.
+Tag the indices in a mixed word by colors \(1,2,1,2\).
+The trivial identical-color pair diagonal costs \(H^{2/3+o(1)}\).
+Any other formal digit equality has augmented rank three:
+there are the two independent translation columns and a
+nonzero difference in the paired same-color digit addresses.
+There are at most \(b^{3r_0}=H^{3u+o(1)}\) formal words.
+For each one, every **fixed actual integer** quadruple has
+hit probability at most \(H^{-3+o(1)}\) by pivoting three
+variables, without assuming independent outputs.
+
+Write the true roots as \(q_i r_i\).
+If \(\gcd(q_1,q_3)>H^\xi\), the small-palette mark tuple
+count is \(Q^{4/3+o(1)}H^{-\xi/3}\), by the genuine
+small-palette divisor tail; use the symmetric estimate
+for \(\gcd(q_2,q_4)\). Given a mark tuple, allow even all
+positive integer \(r_i=O(R)\).
+Fix \(r_1,r_2\); the true equation between the four products
+puts \(r_3\) in one class modulo \(q_4\), since \(q_3,q_4\)
+come from different low palettes. There are \(O(R/Q)\)
+choices, and \(r_4\) is determined. Thus the ambient bad-word
+count is at most \(H^{4a-1+4(1-\eta)/K-\xi/3+o(1)}\).
+Multiplying by the number and hit probability of formal
+words gives expected retained bad energy at most
+\(H^{a+4(1-\eta)/K-\xi/3+o(1)}\).
+Take \(K\) and \(b\) sufficiently large that this exponent
+is strictly below \(e\). Markov makes failure probability
+a fixed negative power of \(H\), compatible with the
+desired product count by the same AP cap and product
+expectation. This genuinely prunes bad **words**, not just
+an unweighted bad pair list.
+
+On each remaining word, divide \(q_1,q_3\) by their literal
+common gcd, and likewise \(q_2,q_4\). The resulting four
+small-cutoff factors, of size at least
+\(H^{\eta-\xi-o(1)}\), each consist of primes dividing no
+other **complete** root of that word. This follows from
+squarefreeness, the disjoint color palettes, and the fact that
+all high-palette and pad primes are outside the low palettes.
+Greedy prime prefixes allow any finite collection of nested
+or disjoint prescribed mark scales with total exponent
+strictly below \(\eta-\xi\) in each of the four slots.
+
+One can also discard large same-color gcds of the whole
+roots in the mixed **energy** (separately from the larger
+pairwise gcd cap used for uniform reciprocal separation).
+The fixed pads are subpower. To handle a high-palette
+common divisor \(d\ge H^\upsilon\) of \(r_1,r_3\), fix a
+\(q\)-tuple and \(r_1\) divisible by \(d\), then \(r_2\).
+The actual \(r_3\) is both zero modulo \(d\) and fixed
+modulo \(q_4\), separate prime palettes. The number of
+cofactor words is consequently
+\[
+                 \ll (R^3/Q)(d^{-2}+(Q/R)d^{-1}) .
+\]
+Sum over actual smooth \(d\ge H^\upsilon\):
+this saves \(H^{-(2-\alpha)\upsilon+o(1)}\) for
+\(\upsilon<1-2\eta\), by the high-palette Rankin estimates.
+Repeat the rank-three selection argument. This and the
+small-palette gcd payment show that for any prescribed
+fixed positive power one can choose \(K,b\) so almost all
+the credited mixed energy has complete-root pair gcd
+below that power. Opposite colors only share the factor two.
+
+These true words are in genuinely long and repeated **same
+integer gap** cells as well. Let \(\widetilde r_i(h)\)
+count the retained color-\(i\) pairs satisfying the requisite
+same-color gcd gates. The good mixed count is exactly
+\(\sum_h\widetilde r_1(h)\widetilde r_2(h)\).
+An either-lane low multiplicity threshold
+\(H^{e-2/3-\delta}\), fixed \(\delta>0\), pays at most
+\(H^{e-\delta+o(1)}\) by the true first moment
+\(H^{2/3+o(1)}\) of the other lane. Nonzero
+\(|h|\le H^\sigma\) pay at most \(H^{2/3+\sigma/3+o(1)}\)
+by the raw AP cap against the other lane's trivial
+size bound. Choose \(\sigma>1/4\) close enough to \(1/4\)
+and there is a fixed margin. Likewise there is at least
+one **actual sum** \(s\) of mixed popularity
+\(H^{e-2/3-o(1)}\) or higher with a \(1-o(1)\) fraction
+of its ordered pairs of representations obeying the private
+mark condition (discard the low-popularity cells, then
+the cells with large bad fraction using the total bad count).
+This does not claim a large all-good clique across more
+than two representations.
+
+For the union of both colors, the inverse separation proof
+in §3 remains valid; the same true low real arcs contribute
+only a smaller power to the mixed count, by using the
+nonnegative fourth-moment ledger for
+\(|F_{A_1}F_{A_2}|^2\). These strengthenings still do not
+put the **complete** roots in the target stock.
+
+## 5. Actual reciprocal factorial controls on nested small-cutoff cofactors
+
+The same randomized construction can simultaneously enforce
+diagonal-scale true reciprocal moments on every actual
+small-cutoff cofactor fibre at each fixed moment order.
+This is an optional stronger negative check, not an
+assumed property of abstract CRT roots.
+
+For a fixed actual small-cutoff \(d\) dividing some root,
+let \(\delta=\log_H d\), \(a_d=a-\delta/3\),
+\(c_d=1/3-\delta/3\), and use the raw alphabet
+\(B(d)=\{x\in B_1\cup B_2:d\mid x\}\). Its size is
+\(H^{a_d+o(1)}\) by exact factor structure (the common
+factor two is harmless). For a literal rational reciprocal
+\(2k\)-word in these cofactors \(x/d\), its true LCM has each
+maximal prime valuation attained at least twice, by reducing
+the exact equality at that prime. Apply this observation
+separately to the low and high palettes. The two components
+of the LCM have heights at most
+\((H^{\eta+o(1)}/d)^k\) and \(H^{k(1-\eta)+o(1)}\).
+Counting their genuine possibilities by Rankin and each
+ordered divisor word by the actual divisor bound gives
+at most \(H^{ka_d+o(1)}\) raw reciprocal words.
+
+Delete all matched opposite-sign labels from a prospective
+noncancelling word. For a fixed signed digit tuple of rank
+\(\ell\), pivoting as above bounds the probability of
+each raw output by \(H^{-\ell+o(1)}\). The number of
+rank-\(\ell\) address tuples at this fixed order is
+\(H^{u\ell+o(1)}\), by choosing a basis and using pivot
+coordinates for all other digit addresses in its span.
+There is also a **nonzero** bounded-degree polynomial
+cut on the \(\ell\) independent real values. Indeed, before
+evaluation the reciprocal identity is a signed sum of
+reciprocals of nonproportional linear forms: an unmatched
+label gives a unique pole. Clearing denominators gives
+a nonzero polynomial on the independent coordinates.
+Two colors give nonproportional translation normals, and
+within a color the fixed unit translation coefficient rules
+out different proportional addresses. From the true finite
+grid \(B(d)\), elementary polynomial interpolation bounds
+the possible basis outputs on this cut by
+\(O_k(|B(d)|^{\ell-1})\); and the alternate LCM bound
+counts all raw compatible outputs by \(H^{ka_d+o(1)}\).
+Consequently the expected number of such accidental
+noncancelling words is at most
+\[
+ H^{\min\{\ell c_d-a_d,\ \ell(c_d-a_d)+ka_d\}+o(1)}
+    \le H^{kc_d-(a-1/3)+o(1)} .
+\]
+Here the first exponent increases and the second decreases
+with \(\ell\), meeting at \(k+1\).
+If some labels had already canceled, apply the same
+argument at the remaining shorter length and freely choose
+the canceled pairs using the inherited AP cap
+\(|A\cap d\mathbb Z|\le H^{c_d+o(1)}\).
+The familiar true permutation diagonal itself satisfies
+the desired \(H^{kc_d+o(1)}\) bound.
+
+The original-cutoff \(d\)'s that can divide any root have
+height at most \(H^{\eta+o(1)}\), so their genuine number
+is \(H^{\eta/3+o(1)}\).
+The fixed gap \(a-1/3>\eta/3\) in the expectation allows a
+Markov and union bound, grouping \(\delta\) dyadically.
+For any fixed list of orders the failure probability is a
+fixed power smaller than the AP-capped product selection
+probability above; diagonalize along the heights for all
+fixed orders. This preserves the private marks, actual
+mixed energy, and simultaneous ordinary-prime dispersion,
+but all complete roots are still outside the original
+cutoff. It would be incorrect to infer the remaining
+target estimate from factorial controls on these literal
+cofactor spectra alone.

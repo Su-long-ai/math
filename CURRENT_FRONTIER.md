@@ -38,6 +38,8 @@ not an input that already implies it.
 
 The [fixed-cutoff moment estimate](notes/polylog-friable-energy-general-cutoff.md#5-sharp-native-height-margin-with-the-same-weighted-transfer) now retains the full external decay on its maximal proved native-height range. The [larger-cutoff arithmetic countermodel](notes/polylog-friable-energy-inverse-balanced-countermodel.md) shows why neither synchronized reciprocal separation nor genuine individual original-cutoff marks just below the principal benchmark can replace control of the full original root stock. The global estimate still needs a new weighted arithmetic input.
 
+[Exact multiplicative transportation](notes/polylog-friable-energy-transport-max-cut.md) gives near-Sidon moments on fixed literal sums and gaps, positive palette receivers on the same true words, and stronger fixed-order moment estimates for full primitive rectangles. The [native long-mark receiver](notes/polylog-friable-energy-native-second-readings.md#5-on-very-long-original-marks-the-genuine-cofactor-row-is-unique) pays repeated short cofactor rows; a distinct-row supply is not proved. The larger-cutoff countermodel also works with four actual private short marks.
+
 [Selection evidence](checkpoints/2026-12-15-upstream-selection.md) is
 historical. No external claim or submission was made.
 
