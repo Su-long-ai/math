@@ -158,3 +158,19 @@ are instead factored into both actual short cofactor
 coefficients, the outside mass charge described in
 the dilation note remains. Generic varying relative
 ratios supply no such small common menu.
+
+
+A concrete small-menu criterion is available. Take the fixed
+core palette of primes at most L. If a literal quotient k
+has y-rough part at most \(T^\rho\) and its top
+\(L<p\le y\) part has at most \(\kappa L/\log L\)
+distinct primes, then these two parts make at most
+\(T^{\rho+\kappa/2+o(1)}\) possible core cosets.
+The top support choices use the binomial count from a
+palette of size \(L^{3/2+o(1)}\); bounded physical height
+makes the exponent compositions subpower.
+This certifies the corresponding alias sector whenever
+\(\rho+\kappa/2<1/6-2\epsilon/3\) with a strict margin,
+even when the full literal quotient is larger than
+\(T^{1/2}\). The actual residual has not been placed in
+such a chart.
