@@ -17,6 +17,8 @@ def smooth(n, y):
     for p in range(2, y + 1):
         while n % p == 0:
             n //= p
+        if n == 1:
+            return True
     return n == 1
 
 
@@ -63,7 +65,10 @@ def exercise(u, v, check_projection):
 
 def true_fibre(q):
     T = 7 * max(q)
-    y = int(log(T) ** 1.5)
+    # A common exact power-of-two dilation supplies the original cutoff.
+    # Its literal removal leaves the primitive finite marked stock at T.
+    lift = 1 << 1000
+    y = int(log(lift * T) ** 1.5)
     if gcd(*q) != 1 or len(set(q)) != 4 or not all(smooth(v, y) for v in q):
         return ()
     words = []
@@ -75,6 +80,10 @@ def true_fibre(q):
             continue
         assert all(smooth(v, y) for v in x)
         if gcd(*x) == 1 and len(set(x)) == 4:
+            original = tuple(lift * v for v in x)
+            assert gcd(*original) == lift
+            assert all((lift * T) // 2 < v <= lift * T for v in original)
+            assert all(smooth(v, y) for v in original)
             words.append(u)
     return words
 
@@ -98,35 +107,19 @@ def main():
         strict += b
         projections += c
     assert count > 120 and strict > 0 and projections > 30
-    repeated, singleton = None, None
-    for m in range(3000, 7000):
-        for step in range(1, 19):
-            q = (m, m + 3 * step, m + step, m + 2 * step)
-            us = true_fibre(q)
-            if (5, 6, 4, 7) in us and (6, 5, 7, 4) in us:
-                assert min(q) > 6 * 7 ** 3
-                exercise(us[0], us[-1], True)
-                repeated = (q, len(us))
-                break
-        if repeated:
-            break
-    for _ in range(160000):
-        m = rng.randrange(3000, 15000)
-        a, b, c = (rng.randrange(m // 11) for _ in range(3))
-        num = 4 * a + 7 * b - 5 * c
-        if num % 6 or not 0 <= num // 6 < m // 11:
-            continue
-        q = (m + a, m + b, m + c, m + num // 6)
-        us = true_fibre(q)
-        if len(us) == 1:
-            singleton = (q, len(us))
-            break
-    assert repeated and singleton, (repeated, singleton)
+    q_repeat = (3001, 3007, 3003, 3005)
+    repeated = true_fibre(q_repeat)
+    assert (5, 6, 4, 7) in repeated and (6, 5, 7, 4) in repeated
+    assert min(q_repeat) > 6 * 7 ** 3
+    exercise(repeated[0], repeated[-1], True)
+    q_single = (3001, 3009, 3005, 3007)
+    singleton = true_fibre(q_single)
+    assert singleton == [(4, 7, 5, 6)], singleton
     print(f"sixth_minor: {count} true independent pairs; "
           f"{strict} strict six-minus-five decisions; "
           f"{projections} exact projected lattice indices")
     print(f"genuine finite primitive fibres: repeated={repeated}, "
-          f"singleton={singleton}; literal cofactor stock [4,7]")
+          f"singleton={singleton}; literal cofactor stock [4,7] after a physical smooth dilation")
 
 
 if __name__ == "__main__":

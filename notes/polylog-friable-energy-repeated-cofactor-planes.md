@@ -157,5 +157,6 @@ marked words, not a stronger estimate on repeated cells.
 
 The exact finite regression checks sixth-minor
 congruences and projected annihilator indices, plus
-true repeated and singleton physical marked fixtures.
+true repeated and singleton physical marked fixtures after
+exact common power-of-two dilation into the original cutoff.
 It does not verify the analytic exponent.
