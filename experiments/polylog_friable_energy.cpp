@@ -295,6 +295,45 @@ static void true_marker_fourier_ledger(const std::vector<int>& roots,
               <<" max-triple="<<max_beta<<'\n';
 }
 
+
+static void native_offzero_receiver_ledger(const std::vector<int>& roots,
+     const std::vector<int>& pair_sums,const std::vector<int>& p,int X,int y,Num energy4) {
+    const int Q=int(powl((long double)X,9.0L/16.0L));
+    std::vector<bool> covered(roots.size(),false);
+    const Num n=roots.size();
+    int markers=0;
+    __int128_t B2=0,B4=0;
+    long double reciprocals=0;
+    for(int q=Q;q<=2*Q;++q) if(p[q]<=y) {
+        bool native=false;
+        for(std::size_t i=0;i<roots.size();++i)
+            if(roots[i]%q==0) {native=true;covered[i]=true;}
+        if(!native) continue;
+        std::vector<Num> W(q),H(q);
+        for(int x: roots) ++W[x%q];
+        int a=0;
+        for(int c: pair_sums) {
+            H[a]+=c;
+            if(++a==q) a=0;
+        }
+        assert(std::accumulate(H.begin(),H.end(),Num(0))==n*n);
+        Num C2=0,C4=0;
+        for(int i=0;i<q;++i) {C2+=W[i]*W[i];C4+=H[i]*H[i];}
+        assert(C2>=n&&C4>=energy4);
+        // The subtraction is of the zero *integer shift*, not of
+        // the zero *additive Fourier frequency*.
+        B2+=C2-n;
+        B4+=C4-energy4;
+        reciprocals+=1.0L/q;
+        ++markers;
+    }
+    std::cout << "native offzero receiver X="<<X<<" Q="<<Q<<" q-count="<<markers
+              <<" root-coverage="<<std::count(covered.begin(),covered.end(),true)<<'/'<<n
+              <<" B2="<<(long double)B2<<" B2-diagonal-reference="<<n*markers
+              <<" B4="<<(long double)B4
+              <<" B4-random-reference="<<(long double)n*n*n*n*reciprocals<<'\n';
+}
+
 int main() {
     const int cap=1<<21;
     auto p=largest_factors(2*cap);
@@ -315,6 +354,7 @@ int main() {
                   << " max positive sum bucket=" << *std::max_element(sums.begin(),sums.end()) << '\n';
         if(k<=12) primitive_buckets(a,x,e);
         if(k>=12&&k<=20) true_marker_fourier_ledger(a,p,x,y);
+        if(k>=12&&k<=18) native_offzero_receiver_ledger(a,sums,p,x,y,e);
         if(k<=16) {
             auto b=support(p,x,y,false), c=support(p,2*x,y,true);
             const Num full=energy(pair_counts(b,x,false));

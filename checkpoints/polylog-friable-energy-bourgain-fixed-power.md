@@ -20,6 +20,8 @@ No submission or claim has been made.
 
 Read the [first primitive reduction](polylog-friable-energy-primitive-envelope.md)
 to recover the fixed-coefficient disjoint-palette receiver.
+A [positive off-zero receiver](../notes/polylog-friable-energy-offzero-receiver.md) would give $X^{71/96+o(1)}$ on two genuine cross-modulus dispersion estimates at $q=X^{9/16+o(1)}$. Both estimates remain open. A precise abstract CRT countermodel defeats local geometry alone.
+
 Current next test: the signed third Fourier product on the
 **same actual smooth marker** at $q=X^{\theta+o(1)}$,
 $\theta>3/8$. Even the principal random-residue scale buys the
