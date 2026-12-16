@@ -745,3 +745,24 @@ if __name__=="__main__":
     mat=[[Fraction(cprime(r,x-y),r) for y in (h1,h2)] for x in (h1,h2)]
     assert [row[0]-row[1] for row in mat]==[1,-1]
     print("ordinary interval moments and genuine arch-window norm obstruction replayed")
+
+    # Actual integer product support used by the joint Euler/ordinary moment.
+    banks=((37,38,39),(1,4,9,12),(7,11,13),(7,11,13))
+    p2=Counter(x*y for x,y in product(banks[2],banks[3]))
+    bj=Counter(q*j for q,j in product(banks[0],banks[1]))
+    weighted=Counter()
+    alternatives=Counter()
+    for x,y in product(p2,bj):
+        weighted[x*y]+=p2[x]*bj[y]
+        alternatives[x*y]+=p2[x]**2*bj[y]**2
+    assert weighted==Counter(a*b*c*d for a,b,c,d in product(*banks))
+    max_way=max(sum(n%x==0 and n//x in bj for x in p2) for n in weighted)
+    assert sum(v*v for v in weighted.values())<=max_way*sum(alternatives.values())
+    for nu in map(Fraction,(".62",".73",".754")):
+        e=Fraction(".7496")-Fraction(".334")*nu
+        for sig,rho in ((Fraction(".01"),Fraction(".26")),(Fraction(".10"),Fraction(".29"))):
+            assert 1-nu/3+sig/3-rho<e-Fraction(".005")
+            for a in (Fraction(0),Fraction(1,12),Fraction(1,6)):
+                power=nu*(Fraction(2,3)-2*a)+(nu-sig)*(-Fraction(1,3)+2*a)
+                assert power==nu/3+sig/3-2*a*sig
+    print("mixed integer coefficient moments and whole-band arch exponents checked")
