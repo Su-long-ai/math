@@ -144,3 +144,20 @@ distinct windows. This consequence corrects the narrower wording
 in the original statement about additive offsets: the analytic
 kernel is near diagonal, the positive cross-frame bound follows
 afterwards by Cauchy.
+
+
+## Removing the unit restriction from the positive bound
+
+For a close pair in one true residue modulo m, its common divisor
+with the modulus is the same smooth divisor \(g=(x,m)=(x',m)\).
+On dividing by g the congruence is a genuine unit congruence modulo
+m/g, the root height is T/g, the interval is H/g and the actual
+index length H/m is unchanged. When g is a sufficiently small
+fixed power of T, apply the preceding proof with its margins
+still intact. For all larger g apply the elementary AP capacity
+at the divided height, giving a fixed gain from the smaller root
+cardinality (T/g)^(1/3). There are only divisor-many actual g's.
+Consequently the positive close-pair bound, and its cross-frame
+shifted-window consequence by block-index Cauchy, allow all
+residues. No additive character is treated as multiplicative:
+the only character averaging was after this real unit reduction.
