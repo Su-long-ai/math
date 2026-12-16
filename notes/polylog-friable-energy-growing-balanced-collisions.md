@@ -99,3 +99,38 @@ prime-private rows make the giant connected components
 short. A meaningful next test is a genuine collective
 cross-gap restriction on the giant balanced reallocations,
 not another fixed-order moment.
+
+
+## 3. Large balanced reallocations cannot have low total cut mass
+
+There is a stronger good-collision criterion that need not require
+each tested block to have zero boundary product. Partition all
+\(2m\) labeled rows into blocks having equally many positive
+and negative rows, each size \(j\le L^d\) on its own shore.
+For each block keep the reduced ratios of its four actual
+positive and negative role products. Denote by \(H_*\) the sum
+of the logs of all reduced numerators and denominators
+in these block boundary ratios.
+
+At any fixed boundary, the number of possible true block words
+is at most the zero-boundary count. Indeed it is a Fourier
+coefficient of \(|F|^{2j}\) on the genuine role-prime torus,
+with \(F\) the positive polynomial of true rows. Nonnegativity
+of this integrand bounds the coefficient by its constant
+coefficient. By the first-three-slots encoding above this is
+at most \(R^j T^{(3d+o(1))j}\).
+For \(H_*\le\mu m L\), enumerate all assigned genuine smooth
+ratio numerators and denominators at once with Rankin \(1/3\).
+The budget is \(T^{(\mu/3+o(1))m}\): the Euler factor of the
+frozen logarithmic cutoff has log \(O(L/\log L)\) per variable
+and there are \(O(m)\) variables. This count retains the
+genuine subpower-per-row error even when individual block
+heights \(T^j\) are very large. Name the partition at
+\(\exp(O(m\log m))\) further cost. Thus the count of all
+collisions admitting such a partition is
+\(R^m T^{(3d+\mu/3+o(1))m}\). By (1) this is relatively
+negligible when \(3d+\mu/3<\beta\).
+Consequently the forced giant exact reallocations cannot be
+clustered into small balanced-size blocks with low genuine
+cut prime mass. This is an expansion-type supply, not
+a universal graph contradiction or an arithmetic upper.

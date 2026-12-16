@@ -322,3 +322,14 @@ and no PR. The global target is still OPEN.
 * The [balanced plane census](../notes/polylog-friable-energy-balanced-plane-height.md) treats independent small kernel vectors and very high genuine rank-two rows, plus the supporting geometry. The [growing exact product supply](../notes/polylog-friable-energy-growing-balanced-collisions.md) forces giant genuine balanced components, while the [top-prime obstruction](../notes/polylog-friable-energy-top-prime-autocorrelation-obstruction.md) retains the desired AP and private-prime features without full smooth cofactors.
 
 The selected target remains open. The best global bound is unchanged. No third-party claim or submission was made.
+
+## 01:53 UTC — live official read and incremental cutoff obstruction
+
+The public exact task JSON was read directly at 01:47:00.866 UTC in [read-only Actions 49695741663](https://github.com/Su-long-ai/math/actions/runs/49695741663/job/153080409441). It reports `proved=false,resolved=false,latest=null,readiness=ready,claims_closed=false,active_claims=0,pending_verifications=0,reported_users=2`. The public record still lacks `created_at,published_at,opened_at`. An independent exact upstream GitHub PR index query had zero matches; the issue index only returned the historical #9721. A search index is not the authoritative official task state.
+
+The exact research main source `26a0ec4552b9e909e730c636b5787fb0cf45c42a` passed [49695345144](https://github.com/Su-long-ai/math/actions/runs/49695345144/job/153079081078), including 43,446 exact two-orientation comparisons. This later update is documentation-only.
+
+* The same [growing balanced stock](../notes/polylog-friable-energy-growing-balanced-collisions.md) cannot be clustered into small equal-size blocks with low true product-boundary mass.
+* [One-prime cutoff increments](../notes/polylog-friable-energy-one-prime-increment.md) isolate the literal four-root term with only one new prime to exponent one. A small genuinely signed logarithmic-scale gain there would solve the fixed-power goal. Exact insertion, a genuine shortened cofactor and height envelope do not force the gain without full smooth roots; the digital $3+1$ affine model makes this explicit.
+
+No global exponent improvement or third-party submission.

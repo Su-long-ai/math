@@ -30,7 +30,7 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
-[Current resume checkpoint](checkpoints/polylog-friable-energy-2026-12-15-native-moments.md) (01:44 UTC, 16 December): verified source revisions, the latest primitive conductor work, and the signed same-source continuation target.
+[Current resume checkpoint](checkpoints/polylog-friable-energy-2026-12-15-native-moments.md) (01:53 UTC, 16 December): verified source revisions, the latest primitive conductor work, and the signed same-source continuation target.
 
 [Compensated one-shore tangent](notes/polylog-friable-energy-compensated-tangent-gram.md): the highest old Fourier key reads only the next total-score digit; a genuinely deeper quadratic gate has an exact primitive average and an explicit coarse same-score floor for arbitrary joint restrictions. Its full weighted mark ledger is still above the target exponent.
 
@@ -43,6 +43,8 @@ not an input that already implies it.
 [Two rooted late-weight orientations](notes/polylog-friable-energy-rooted-late-sum.md): an exact crossed-sum realignment, with a signed square-root degree bound on balanced blocks, complements the existing difference graph. [Actual fourth cofactor §5](notes/polylog-friable-energy-actual-fourth-cofactor-arcs.md#5-pay-the-whole-same-w-frame-comparison-by-using-both-moving-roots) pays every same-$w$, same-long-frame cross-$q$ comparison by the true two-coordinate affine bound. Neither produces the missing source.
 
 [Balanced rational planes](notes/polylog-friable-energy-balanced-plane-height.md) pay low-height private kernel planes, very high primitive rank-two planes, and genuine supporting or shallow rows. [Growing balanced reallocations](notes/polylog-friable-energy-growing-balanced-collisions.md) show that actual product matching at order near $\sqrt{\log T}$ must use giant mostly distinct-root balanced components; there is no exclusion of those components. [Literal top-prime norm obstruction](notes/polylog-friable-energy-top-prime-autocorrelation-obstruction.md) matches true integer autocorrelation, AP caps and even polynomial private top-bank factors, but not full smooth root cofactors or the extremal law.
+
+[One-prime cutoff increments](notes/polylog-friable-energy-one-prime-increment.md): all terms with two marked roots or a squared newly added prime are paid by ordinary fourth-norm Hölder. A small signed gain on the exact unbalanced single-new-prime term would suffice via the cutoff recursion. A literal nonsmooth affine model even preserves a genuine $p$-insertion and actual maximizing height but not smaller-cutoff smooth closure.
 
 [True Gram paths and rainbow cycles](notes/polylog-friable-energy-true-gram-paths.md): a joint extremal envelope, row-adaptive gcd trimming even on the same masked trace, and fixed-length private Perron paths with an exact multiplicatively twisted receiver. No transfer from the honest preserved PC source to a signed sparse upper.
 
