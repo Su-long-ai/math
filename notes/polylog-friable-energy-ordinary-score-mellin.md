@@ -36,7 +36,7 @@ windows is used. The genuine j Dirichlet sum is bounded absolutely
 by its reciprocal-half-moment cardinal \(T^{b/2+o(1)}\).
 
 If \(2\nu>2w(1-1/k)\) and \(2\nu a_0>w(1-1/k)/3\) (fixed
-margins), the minimum nonbottom exponent occurs at a=0 and
+margins), the maximum nonbottom exponent occurs at a=0 and
 bottom is better. Consequently for the real window book counts
 \(M_I\),
 \[
