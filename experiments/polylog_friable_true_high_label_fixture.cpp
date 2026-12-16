@@ -213,6 +213,218 @@ static void scan(const Sieve& sieve,int T,int p,int y) {
         print_witness("HIGH_HIGHEST_BOTH_GE2",T,p,mode,bin,s.highest);
     }
 }
+
+using i128=__int128_t;
+static i64 reduce_off(i128 val,i64 m) {
+    val%=m; return i64(val<0 ? val+m : val);
+}
+static i64 inverse_off(i64 x,i64 m) {
+    i64 a=m,b=x%m,u=0,v=1;
+    while(b) {const i64 q=a/b,r=a%b,w=u-q*v;a=b;b=r;u=v;v=w;}
+    assert(a==1);
+    return reduce_off(u,m);
+}
+static std::pair<i64,i64> decode_off(i64 res,i64 q,int max_num,int T) {
+    // If res*v-u=k*q and gcd(u,v)=1, k/v is a convergent of res/q:
+    // |res/q-k/v|=|u|/(qv)<1/(2v²), including k=0 and k=v=1.
+    assert(q>2*i64(max_num)*T && std::gcd(res,q)==1);
+    i64 a=res,b=q,np=0,nc=1,dp=1,dc=0;
+    std::pair<i64,i64> out{0,0};
+    while(b) {
+        const i64 v=a/b,r=a%b;
+        const i64 nn=v*nc+np,dd=v*dc+dp;
+        np=nc;nc=nn;dp=dc;dc=dd;a=b;b=r;
+        if(dd>T) break;
+        if(dd<=0) continue;
+        const i128 u=i128(res)*dd-i128(q)*nn;
+        if(u==0 || u < -max_num || u > max_num || std::gcd(std::abs(i64(u)),dd)!=1) continue;
+        assert(!out.second);out={i64(u),dd};
+    }
+    assert(out.second>0);
+    return out;
+}
+struct RawOffLess {
+    bool operator()(const std::array<i64,2>& a,const std::array<i64,2>& b) const {
+        return i128(a[0])*b[1]<i128(b[0])*a[1];
+    }
+};
+struct OffLine { int j; i64 B; std::vector<int> mixed,old; };
+struct OffLabel { int n,J; std::vector<int> factors; std::vector<OffLine> line; };
+static void offeq_scan(const Sieve& sieve,int T,int p,int y,int mode) {
+    // Deliberately restricted banks, but exhaust *all* labels and both real
+    // shores before applying the exact decoded-candidate budget.
+    std::vector<int> A,X,bank,labels;
+    for(int z=1;z<=T;++z) if(sieve.old(z,T,p)) {
+        if(allowed(z,T,mode)) A.push_back(z);
+        if(z<=T/p && allowed(p*z,T,mode)) X.push_back(p*z);
+    }
+    for(int q:sieve.primes) {if(q>y) break;if(q>p) bank.push_back(q);}
+    get_labels(bank,0,1,T,labels);
+    const int width=mode==0 ? T-1 : mode==1 ? T/2-1 : T/2-2;
+    std::vector<OffLabel> all;
+    u64 eligible=0,possible_lost_label=0,stocked=0,total=0;
+    for(int n:labels) {
+        const int J=width/n;
+        const i64 n2=i64(n)*n;
+        if(!J || n2<=4*i64(T)*J) continue;
+        ++eligible;
+        OffLabel rec{n,J,{},{}};
+        int divisor=n;
+        for(int q:bank) if(divisor%q==0) {
+            divisor/=q;assert(divisor%q!=0);rec.factors.push_back(q);
+        }
+        assert(divisor==1 && std::gcd(n,p)==1);
+        if(i64(rec.factors.front())*rec.factors.front()<=2*J) ++possible_lost_label;
+        std::map<i64,std::pair<u64,u64>> tally;
+        u64 on_diagonal=0;
+        for(int j=-J;j<=J;++j) if(j && (mode!=2 || j%2==0)) {
+            const int k=n*j;
+            OffLine line{j,std::gcd<i64>(std::abs(j),n2),{},{}};
+            for(int x:X) if(sieve.old(x+k,T,p)&&allowed(x+k,T,mode)) line.mixed.push_back(x);
+            for(int bb:A) if(sieve.old(bb+k,T,p)&&allowed(bb+k,T,mode)) line.old.push_back(bb);
+            if(line.mixed.empty()&&line.old.empty()) continue;
+            auto& v=tally[line.B];v.first+=line.mixed.size();v.second+=line.old.size();
+            on_diagonal+=u64(line.mixed.size())*line.old.size();
+            rec.line.push_back(std::move(line));
+        }
+        u64 potential=0;
+        for(const auto& v:tally) potential+=v.second.first*v.second.second;
+        assert(potential>=on_diagonal);
+        if(potential>on_diagonal) {
+            ++stocked;total+=potential-on_diagonal;
+            all.push_back(std::move(rec));
+        }
+    }
+    constexpr u64 exact_budget=650000;
+    std::cout<<"OFF_BUDGET T="<<T<<" p="<<p<<" y="<<y<<" mode="<<mode<<" eligible_labels="<<eligible
+        <<" labels_allow_geometric_loss="<<possible_lost_label<<" off_nonempty_labels="<<stocked
+        <<" exact_candidates="<<total<<" hard_cap="<<exact_budget<<" will_decode="<<(total<=exact_budget)<<"\n";
+    if(total>exact_budget) return;
+    // Exact rational-frequency keys: explicitly reduce three numerator /
+    // denominator pairs, rather than using a raw n-indexed character label.
+    std::map<std::array<i64,6>,std::vector<std::array<i64,3>>> all_rates;
+    std::map<std::array<i64,2>,i64,RawOffLess> independent_first;
+    u64 verified=0,nonunitF=0,nonunitB=0,loss=0,max_d=0,max_F=0,max_delta=0;
+    std::set<int> labels_with_loss;
+    bool showF=true,showB=true,showd=true;
+    for(const auto& v:all) {
+        const int n=v.n,J=v.J;
+        const i64 n2=i64(n)*n;
+        std::map<int,i64> cache;
+        auto inv=[&](int z) {
+            auto it=cache.find(z);if(it!=cache.end()) return it->second;
+            const i64 val=inverse_off(z,n2);cache[z]=val;return val;
+        };
+        for(const auto& m:v.line) for(const auto& o:v.line)
+            if(m.B==o.B && m.j!=o.j && !m.mixed.empty() && !o.old.empty()) {
+            const int j1=m.j,j2=o.j,dj=j1-j2;
+            const i64 F=std::gcd<i64>(std::abs(dj),n2),Q=n2/F,h=dj/F;
+            assert(std::gcd(std::abs(h),Q)==1&&Q>4*i64(T)*J/F);
+            int rad=1;
+            for(int q:v.factors) if(Q%q==0) rad*=q;
+            const int d_loss=n/rad;
+            assert(n%rad==0 && F%(i64(d_loss)*d_loss)==0 && i64(d_loss)*d_loss<=2*J);
+            const int M=int(2*J/F);
+            assert(M>=std::abs(h));
+            for(int x:m.mixed) for(int b:o.old) {
+                const int a=x+n*j1,c=b+n*j2;
+                const i64 delta=std::gcd(std::gcd(std::abs(h),i64(x)),i64(b));
+                assert(a-x!=c-b && x%p==0 && sieve.old(x/p,T/p,p)
+                       && sieve.old(a,T,p) && sieve.old(b,T,p) && sieve.old(c,T,p));
+                std::array<i64,6> key{};
+                std::array<std::pair<i64,i64>,3> rr{};
+                int idx=0;
+                for(int z:{x,b,a}) {
+                    assert(std::gcd(n,z)==1);
+                    const i64 w=inv(z);
+                    const i64 literal=reduce_off(i128(dj)*w,n2);
+                    assert(literal%F==0);
+                    const i64 res=reduce_off(i128(h)*(w%Q),Q);
+                    assert(res==literal/F);
+                    // Reduced fraction is independently proved canonical.
+                    const i64 g=std::gcd(res,Q);
+                    key[2*idx]=res/g;key[2*idx+1]=Q/g;
+                    assert(key[2*idx+1]==Q&&g==1);
+                    if(idx==0) {
+                        // Independently compare the *unreduced* literal
+                        // fraction across all n using exact cross-products.
+                        const auto place=independent_first.emplace(std::array<i64,2>{literal,n2},Q);
+                        assert(place.second||place.first->second==Q);
+                    }
+                    rr[idx]=decode_off(res,Q,M,T);
+                    const i64 hd=std::gcd(std::abs(h),i64(z));
+                    assert(rr[idx]==std::make_pair(h/hd,i64(z)/hd));
+                    ++idx;
+                }
+                const i64 hr=(rr[0].first<0?-1:1)*delta
+                    *std::lcm(std::abs(rr[0].first),std::abs(rr[1].first));
+                assert(hr==h);
+                for(auto z:rr) assert(hr%z.first==0);
+                const i64 xr=rr[0].second*(hr/rr[0].first),br=rr[1].second*(hr/rr[1].first),
+                          ar=rr[2].second*(hr/rr[2].first);
+                assert((ar-xr)%n==0);
+                const i64 j1r=(ar-xr)/n,j2r=j1r-F*hr,cr=br+n*j2r;
+                assert(xr==x&&br==b&&ar==a&&j1r==j1&&j2r==j2&&cr==c);
+                auto& bucket=all_rates[key];
+                if(!bucket.empty()) {
+                    // Re-verify that equality of first *reduced* rationals
+                    // forces the same denominator independently of n and F.
+                    assert(key[1]==Q&&std::gcd(key[0],key[1])==1);
+                }
+                bucket.push_back({n,m.B,delta});
+                ++verified;
+                if(F>1) ++nonunitF;
+                if(m.B>1) ++nonunitB;
+                if(d_loss>1) {++loss;labels_with_loss.insert(n);}
+                max_d=std::max(max_d,u64(d_loss));max_F=std::max(max_F,u64(F));
+                max_delta=std::max(max_delta,u64(delta));
+                if((showF&&F>1)||(showB&&m.B>1)||(showd&&d_loss>1)) {
+                    std::cout<<"OFF_EXAMPLE T="<<T<<" p="<<p<<" mode="<<mode<<" n="<<n
+                       <<" j1="<<j1<<" j2="<<j2<<" B="<<m.B<<" F="<<F<<" Q="<<Q
+                       <<" d_loss="<<d_loss<<" delta="<<delta<<" x="<<x<<" a="<<a<<" b="<<b<<" c="<<c<<"\n";
+                    if(F>1) showF=false;
+                    if(m.B>1) showB=false;
+                    if(d_loss>1) showd=false;
+                }
+            }
+        }
+    }
+    assert(verified==total);
+    u64 max_multiplicity=0,raw_second=0,cross_entries=0,cross_ordered=0,max_labels=0;
+    for(auto& kv:all_rates) {
+        auto& v=kv.second;std::sort(v.begin(),v.end());
+        assert(std::adjacent_find(v.begin(),v.end())==v.end());
+        u64 same=0,num_n=0;
+        for(std::size_t lo=0;lo<v.size();) {
+            std::size_t hi=lo+1;while(hi<v.size()&&v[hi][0]==v[lo][0]) ++hi;
+            ++num_n;same+=u64(hi-lo)*(hi-lo);lo=hi;
+        }
+        const u64 square=u64(v.size())*v.size();
+        if(num_n>1) {
+            ++cross_entries;
+            cross_ordered+=square-same;
+            int n1=int(v.front()[0]),n2=int(v.back()[0]);
+            assert(n1!=n2);
+            int a=n1,b=n2;
+            const i64 Q=kv.first[1];
+            for(int q:bank) if(Q%q==0) {
+                assert(a%q==0 && b%q==0);a/=q;b/=q;
+            }
+            assert(a!=b && (a>1||b>1));
+        }
+        raw_second+=square;
+        max_labels=std::max(max_labels,num_n);
+        max_multiplicity=std::max(max_multiplicity,u64(v.size()));
+    }
+    std::cout<<"OFF_EXACT T="<<T<<" p="<<p<<" mode="<<mode<<" verified="<<verified
+        <<" distinct_raw_omega="<<all_rates.size()<<" distinct_raw_first="<<independent_first.size()
+        <<" raw_omega_second="<<raw_second
+        <<" raw_max_multiplicity="<<max_multiplicity<<" raw_max_label_count="<<max_labels
+        <<" cross_label_omega="<<cross_entries<<" cross_label_ordered="<<cross_ordered
+        <<" nonunit_F="<<nonunitF<<" nonunit_B="<<nonunitB<<" d_loss_gt1="<<loss
+        <<" distinct_n_with_d_loss="<<labels_with_loss.size()<<" max_d_loss="<<max_d
+        <<" max_F="<<max_F<<" max_delta="<<max_delta<<"\n";
+}
 int main() {
     Sieve sieve(1<<22);
     for(int exp:{20,22}) {
@@ -224,5 +436,10 @@ int main() {
             p.insert(*std::prev(std::upper_bound(sieve.primes.begin(),sieve.primes.end(),v)));
         for(int q:p) scan(sieve,T,q,y);
     }
-    std::cout<<"PASS: genuine legal high-tag scan; mode 0 prefix, 1 dyadic, 2 even dyadic.\n";
+    offeq_scan(sieve,1<<20,19,51,0);
+    offeq_scan(sieve,1<<22,23,59,0);
+    offeq_scan(sieve,1<<22,29,59,1);
+    offeq_scan(sieve,1<<22,11,59,0);
+    offeq_scan(sieve,1<<22,7,59,0);
+    std::cout<<"PASS: genuine legal high-tag and controlled 3-axis off-equality scans; 0 prefix, 1 dyadic, 2 even dyadic.\n";
 }
