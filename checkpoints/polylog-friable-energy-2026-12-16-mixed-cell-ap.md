@@ -544,3 +544,25 @@ comparisons. Rank two contained 592 zero and 136 proper mergers,
 Read-only check: [Goldbach upstream 10d701b](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/10d701bc55afa36623e75397ab330707c34f7dd8)
 adds a binary digit weight energy result and triangle-log-saving
 files, not the requested smooth dyadic estimate.
+
+## Verified addition at 20:11 UTC
+
+[Fixed-depth exponential rectangles](../notes/polylog-friable-energy-rectangular-log-determinant.md).
+A rectangular basis, cleared by rows, gives the joint lower
+bound \(J^{1/(s-1)}B^{1/(b-1)}\gg_{b,s}H\) for the root
+and address spreads on sufficiently deep full prime components.
+Selecting rows by actual root differences and interpolating a
+perturbation of a confluent Vandermonde certifies nonvanishing.
+Thus an arbitrary fixed power of \(h\) can now be excluded at
+a suitable fixed depth, without an lcm hypothesis. The ambient
+order remains much larger than the excluded interval.
+
+    python3 -B experiments/polylog_friable_rectangular_log_determinant.py
+
+Passed 35 confluent systems, 1,380 paired local isometries
+(672 of positive valuation), and 25 exact leading determinant
+valuations, including ten nonunit raw directions and five
+partial prime components. Also checked 500 exponent choices.
+
+Read-only check: [upstream b7b48cf](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/b7b48cfd7fd4461e8d040cb5151ccdc462da484f)
+changed two Erdős/Beal16 targets, not the smooth energy question.
