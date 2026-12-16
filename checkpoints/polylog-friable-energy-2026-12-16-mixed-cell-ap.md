@@ -409,3 +409,21 @@ Three genuine finite primitive smooth test lists, one reused for
 two different schedules, test 29 packet choices, 43 surviving
 color groups and 4,430 frequency choices. The character comparisons
 use numerical complex arithmetic, not a symbolic equality oracle.
+
+## Verified addition at 18:34 UTC
+
+[Arbitrary-depth reciprocal lift](../notes/polylog-friable-energy-reciprocal-plane.md).
+Integral binomial expansion on a genuine lattice basis of prime
+profile differences works at every prime including 2. All
+coordinates have a joint lift modulo \(h^R\) with only \(d+2\)
+parameters. Short symbolic forms then have exact high multiplicity
+at the actual tuple, and a real clump imposes a mixed determinant
+rank bound. The note records why the rank supply alone cannot
+guarantee any violation of those conditions.
+
+    python3 -B experiments/polylog_friable_reciprocal_plane.py
+
+Passed 13,720 reciprocal lifts through depth seven (1,582 at
+\(h\equiv2\bmod4\)), 1,844 negative-index rows, 1,062 true
+mixed minors including 877 nonzero determinants, and 4,200
+exact directional jet divisibilities on a model reciprocal line.
