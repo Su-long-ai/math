@@ -492,3 +492,31 @@ larger than any pair gcd. The 129-element finite score set
 had energy 407,417 by both enumerations. The smallest rational
 power margin including Schwartz-window enlargement was
 \(277/500000\).
+
+## Verified addition at 19:44 UTC
+
+[Scalar logarithmic lift](../notes/polylog-friable-energy-scalar-log-lift.md).
+Both true reciprocal shores are polynomials of degree \(O(R)\)
+in one integer parameter modulo \(h^R\). The two poles give
+a rank alternative by a nonzero resultant. For numerator
+multipliers use the relation \(x+y=h\), average actual
+interpolation denominators over primes of \(h\), and apply
+a unimodular exponential-coefficient system. This rules out
+\(3R\) addresses in any unit-step progression of length
+\(h^{1/8}\) modulo \(h^R\) when \(R\ge\max(512,8W)\),
+\(W\) the maximum log-lcm in base \(h\). In particular this
+supplies an actual nonvanishing argument on those cores, not
+on arbitrary hot rows.
+
+    python3 -B experiments/polylog_friable_scalar_log_lift.py
+
+Passed 7,028 reciprocal-power lifts, including 1,092 at
+\(h\equiv2\bmod4\), 52 nonzero divisible minors and two
+deliberate exceptional shores. Also checked 275 exact scaled
+coefficients, 50 unimodular systems, 32 Lagrange rows and
+the exponent margins.
+
+Read-only audit at 19:26 UTC: [the official task record](https://www.goldbach.tech/api/task?lemma=L-goldbach-polylog-friable-dyadic-additive-energy)
+was still unresolved, unproved, with zero current claims and
+pending verifications. [Goldbach upstream merge 93ae290](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/93ae2905f1a1c5d1ae291e5d5fd4b548a9663561)
+concerned two triangle-log-saving records, not the active question.
