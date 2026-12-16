@@ -42,6 +42,9 @@ The [rich crossed-address receiver](notes/polylog-friable-energy-strict-macromar
 
 The [small-owner full profile bound](notes/polylog-friable-energy-strict-macromark.md#10-small-owners-the-absolute-low-address-budget-closes-the-split) now pays low genuine address rows absolutely and the surviving rich rows relatively, covering another crossed-label domain without an address-degree hypothesis. The [genuine integer lattice shadow](notes/polylog-friable-energy-crossed-lattice-shadow.md) calibrates the bare AP/product baseline, not the fully friable bound.
 
+The [restricted true-label trace](notes/polylog-friable-energy-restricted-label-trace.md) handles weights .334 above the unrestricted trace crossover on actual sparse label families, including large repeated-power content, appreciable lower-cutoff content, or fixed thin top-prime palettes. Short aliases keep the same actual label and need not have their full smooth score in that family. The unrestricted top-squarefree bank remains unpaid.
+
+
 
 
 

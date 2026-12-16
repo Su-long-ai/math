@@ -799,3 +799,7 @@ The [true unit-core calculation](../notes/polylog-friable-energy-strict-macromar
 ### 07:54 UTC: absolute low-address count and a calibrated lattice shadow
 
 The [combined genuine bound](../notes/polylog-friable-energy-strict-macromark.md#10-small-owners-the-absolute-low-address-budget-closes-the-split) covers all address profiles under an explicit small-owner inequality, including owner product exponent .01 and crossed label .09 with a rough native core. A separate spread gate charges genuinely small address cells on adequately rich full normalized rows with the true S-bank loss. The [synthetic integer model](../notes/polylog-friable-energy-crossed-lattice-shadow.md) has exact owner scales, a rough core, strict squarefree label, AP caps and a real divisor-injective product; its roots are not all friable. It calibrates the crude fixed lattice count, not the global energy. The remaining intermediate and large crossed labels are not solved.
+
+### 08:07 UTC: sparse genuine label families at the higher weight
+
+The [restricted self-bootstrap](../notes/polylog-friable-energy-restricted-label-trace.md) reuses its own maximum true divisor label, not the complete short score's prime profile. With score exponent .334, it yields a relative pair trace at .7496 under the verified cardinal saving .26/6. This pays specific genuine families and strengthens native/cross weights when their relevant true normalized parts lie in those families. It does not cover the unrestricted predominantly squarefree top-bank trace, and it is not a proof of the requested bound.

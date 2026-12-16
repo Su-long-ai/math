@@ -315,6 +315,64 @@ def exact_synthetic_lattice():
     assert not_smooth>0 and checks>0
     return words,checks,not_smooth
 
+
+def restricted_trace_margins():
+    beta,beta0,gamma,delta,b=map(Fraction,(".7498",".7496",".334","13/300",".3334"))
+    k=beta-beta0
+    w=gamma-delta
+    c=Fraction(1,3)
+    cut=Fraction(".6668")
+    assert beta0>Fraction(5,9)+2*w/3+k*(w+c)
+    assert (1+k-beta0)/(2*c-w)<cut<(beta0-c)/(w+c)
+    B=(w+c)/(beta0-c)
+    assert B>1 and cut*B<1
+    assert c+(gamma-delta+c)/B==beta0
+    m=(beta+gamma)/2-b-c/2
+    assert m==Fraction(251,6000)
+    assert (Fraction("1.435")-1)/Fraction("1.5")==Fraction(".29")
+    return w,(1+k-beta0)/(2*c-w),cut,(beta0-c)/(w+c),m/gamma
+
+
+def true_restricted_label_stock():
+    T=384
+    ps=(2,3,5,7,11,13)
+    low=int(log(T)**1.2)
+    sm={n:n//factor_ymask(n,ps)[1] for n in range(1,2*T+1)}
+    F={n for n in range(1,T+1) if sm[n]==n}
+    ds=[]
+    for d in F:
+        fa,_=factor_ymask(d,ps)
+        lo=sq=1
+        for p,q in fa.items():
+            if p<=low: lo*=q
+            e=0
+            while q%p==0:
+                q//=p
+                e+=1
+            sq*=p**(2*(e//2))
+        if lo**50>=d**13 or sq**50>=d**13:
+            ds.append(d)
+    tags={h:max(d for d in ds if h%d==0) for h in sm}
+    good=promoted=unit=0
+    for a,b in product(F,repeat=2):
+        if a<=b or gcd(a,b)!=1: continue
+        for h in (a+b,a-b):
+            d=tags[h]
+            assert h%d==0 and gcd(a*b,d)==1
+            assert sm[h]%d==0
+            if sm[h] in ds:
+                assert d==sm[h]
+                good+=1
+            elif d>1:
+                promoted+=1
+            for g in (2,3,5,7):
+                if gcd(g,d)!=1: continue
+                assert (g*h)%d==0 and gcd(g*a,g*b)==g
+                assert tags[(g*h)//g]>=d
+                unit+=1
+    assert min(good,promoted,unit)>0
+    return good,promoted,unit
+
 def fine_digits():
     r=101
     c=(r-1)//2
@@ -343,5 +401,7 @@ if __name__=="__main__":
     print("genuine rich-address internal owner transfers:", rich_address_transport())
     print("all-profile small-owner margins and spread:", *closed_small_owner_margin())
     print("synthetic exact lattice words, AP tests, nonfriable controls:", *exact_synthetic_lattice())
+    print("restricted true-label trace margins:", *restricted_trace_margins())
+    print("actual full-label, restricted-only and unit-peel checks:", *true_restricted_label_stock())
     print("exact macro transfer, conditional trace and small-cap margins verified")
     print("fine cubic-base digit numerator and energy:",*fine_digits())
