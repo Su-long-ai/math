@@ -50,7 +50,7 @@ struct Witness {
     std::vector<PairWord> stock;
 };
 struct Tally {
-    u64 labels=0,raw_rows=0,raw_both_ge2=0,dual_rows=0,dual_both_ge2=0,
+    u64 labels=0,eligible_labels=0,eligible_signed_rows=0,raw_rows=0,raw_both_ge2=0,dual_rows=0,dual_both_ge2=0,
         all_words=0,dual_words=0,primitive_dual_words=0,wide_short_raw_both=0;
     Witness best{},highest{};
 };
@@ -162,7 +162,15 @@ static void scan(const Sieve& sieve,int T,int p,int y) {
     std::array<std::array<Tally,2>,3> st{};
     for(int n:labels) {
         const int hi=scaled_power_at_least(n,6,T,5);
-        for(auto& by_window:st) ++by_window[hi].labels;
+        for(int mode=0;mode<3;++mode) {
+            auto& tally=st[mode][hi];
+            ++tally.labels;
+            const int max_gap=mode==0 ? T-1 : mode==1 ? T/2-1 : T/2-2;
+            const int jcount=max_gap/n;
+            const int eligible=(mode==2 ? jcount/2-(jcount/(2*p)) : jcount-jcount/p);
+            if(eligible) ++tally.eligible_labels;
+            tally.eligible_signed_rows+=2*u64(eligible);
+        }
         int residual=n;
         for(int q:bank) if(residual%q==0) { residual/=q; assert(residual%q!=0); }
         assert(residual==1 && std::gcd(p,n)==1);
@@ -195,7 +203,8 @@ static void scan(const Sieve& sieve,int T,int p,int y) {
         const auto& s=st[mode][band];const char* bin=band?"ge5of6":"2of3-to-5of6";
         std::cout<<"HIGH_SCAN T="<<T<<" y="<<y<<" p="<<p<<" mode="<<mode<<" bin="<<bin
             <<" old_roots_prefix="<<A.size()<<" new_roots_prefix="<<X.size()
-            <<" labels="<<s.labels<<" both_positive_rows="<<s.raw_rows<<" both_raw_ge2_rows="<<s.raw_both_ge2
+            <<" labels="<<s.labels<<" eligible_labels="<<s.eligible_labels
+            <<" eligible_signed_rows="<<s.eligible_signed_rows<<" both_positive_rows="<<s.raw_rows<<" both_raw_ge2_rows="<<s.raw_both_ge2
             <<" both_raw_ge2_with_pn_le_T="<<s.wide_short_raw_both
             <<" dual_positive_rows="<<s.dual_rows<<" both_dual_ge2_rows="<<s.dual_both_ge2
             <<" all_words="<<s.all_words<<" dual_words="<<s.dual_words
@@ -208,7 +217,9 @@ int main() {
     Sieve sieve(1<<22);
     for(int exp:{20,22}) {
         const int T=1<<exp,y=int(std::pow(std::log((long double)T),1.5L));
-        std::set<int> p;
+        // Smaller cutoffs give legal four-prime tags below T/4, so the
+        // high even-dyad scan is not vacuous by parity/physical width.
+        std::set<int> p{13,17,19};
         for(int v:{2*y/5,y/2,3*y/5})
             p.insert(*std::prev(std::upper_bound(sieve.primes.begin(),sieve.primes.end(),v)));
         for(int q:p) scan(sieve,T,q,y);
