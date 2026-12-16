@@ -30,6 +30,7 @@ on:
       - 'experiments/polylog_friable_primitive_mellin.py'
       - 'experiments/polylog_friable_one_prime_fixture.cpp'
       - 'experiments/polylog_friable_windowed_retune.py'
+      - 'experiments/polylog_friable_crt_transversality.py'
       - '.github/workflows/polylog-friable-energy.yml'
 permissions:
   contents: read
@@ -112,6 +113,9 @@ jobs:
 
       - name: Verify protected late real windows with true moderate-field retunes
         run: python3 experiments/polylog_friable_windowed_retune.py
+
+      - name: Verify genuine CRT unit-orbit transversality and lift masks
+        run: python3 experiments/polylog_friable_crt_transversality.py
 
   exact-one-prime:
     runs-on: ubuntu-latest
