@@ -677,3 +677,31 @@ energies without the tilted trace, but intermediate singleton
 rows remain unpaid. These are separate estimates, not a global
 recursion. The official read-only status at 05:45:33 UTC remained
 ready and open, with no active claims or pending verifications.
+
+
+## 06:03 UTC: positive finite primitive cutoff and stronger low-private sector
+
+[Finite primitive score windows](../notes/polylog-friable-energy-finite-score-window.md)
+factor the score AR kernel and the arch height through genuine
+upper exponent boxes. The output has exactly zero mass past the
+physical cutoff; padding all admitted local modes to a single
+geometric slack produces a common scalar window with a subpower
+height buffer, no Euler approximation. The strict true-unit
+weight has a separate fast positive approximate factorization;
+using its raw AR exponent as if it were enhanced would be wrong.
+[Finite exact CI](https://github.com/Su-long-ai/math/actions/runs/49731017404/job/153196892274)
+checked common padding, 3,600 nonidentically scaled supported
+books and over 3,000 true hard zeros.
+
+In the low-private imbalanced sector, count both possible
+orders of choosing one internal gcd and its two divided
+roots, keeping the actual cube sizes in both orders. The
+raw exponent improves to \(2/5-\rho/30+o(1)+O(\epsilon+\kappa)\);
+the tilted exponent is at most
+\(\max(2/5+\gamma,11/30+a)+o(1)+O(\epsilon+\kappa)\).
+The former unit-weight endpoint is therefore no longer
+a low-private barrier. The harder case is a valuation-one
+primary repeat erased from both roots of the lower
+normalized book; the set of possible p can still have no
+second witnessed pivot, and the true comparator trace is
+not controlled by the new height cutoff.

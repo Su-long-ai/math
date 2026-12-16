@@ -30,7 +30,9 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
-[Current resume checkpoint](checkpoints/polylog-friable-energy-2026-12-15-native-moments.md) (05:51 UTC, 16 December): primitive exact-height score kernel, high-primary sector, and the two actual singleton remainders.
+[Current resume checkpoint](checkpoints/polylog-friable-energy-2026-12-15-native-moments.md) (06:03 UTC, 16 December): common finite primitive score window, stronger low-private bound, and the valuation-one singleton remainder.
+
+[Finite padded score window](notes/polylog-friable-energy-finite-score-window.md): a common positive primitive height cutoff with hard support and subpower buffer, a separate fast strict-unit variant, and a stronger low-private power bound from both enumeration orders.
 
 [Primitive normalized scores](notes/polylog-friable-energy-primitive-score.md): exact true-max homogeneous kernel, a genuine non-PSD sharp-height counterexample, a finite bound on the very-high-primary sector for the unit-score tilt, and an invertible two-secondary-edge comparison on rich rows.
 
