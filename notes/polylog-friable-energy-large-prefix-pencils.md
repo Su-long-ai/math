@@ -99,3 +99,58 @@ This does not produce a second witness on a high count of
 singleton prefix hyperplanes. Bounding those genuine normals,
 rather than better decoding the already-paid pencils, is the
 new falsifiable outstanding test.
+
+
+## Sharpened full congruence debit and improved collision exponent
+
+In the last pencil case a single congruence \(A d_k+B d_l=0\bmod M\)
+with \(M=|\Delta_{ij}|\) gives the **full** lattice modulus saving.
+Put \(a=(A,M),b=(B,M),c=(a,b)\). It first forces \(b/c\mid d_k\)
+and \(a/c\mid d_l\), so if these divisors are not smooth the class
+is empty. Strip them as actual divisors. The reduced coefficients are
+units at \(Mc/(ab)\), so at fixed one reduced prefix the other lies
+in one actual AP of that step. Multiplying the three real scales
+\[
+          (b/c)(a/c)(Mc/(ab))=M/c
+\]
+gives the full \( (M/c)^{-1/3}\) saving at cutoffs \(D\gg U²\).
+Indeed even the reduced AP index is at least \(D/M\) in the
+entity to which it applies. Here \(c=g_i\), up to the harmless
+absorption of signs. This does not require one of A or B
+separately to give a large AP step.
+
+Also pay any zero minor immediately: at fixed u with positive
+coordinates and one corresponding v coordinate, its opposite
+v coordinate is determined exactly, saving \(U^{1/3}\).
+When all minors are nonzero, for the global large-g case
+assign each prime power of g to its first actual u-unit
+coordinate. The two largest disjoint assigned factors cover
+at least \(g^{1/2}\). Fix those two v anchors; their true
+minor is nonzero so g remains divisor-many. Each remaining
+v coordinate lies in one CRT progression modulo the product
+of both assigned factors. Thus the large-g saving improves
+to \(g^{-1/3}\) (or the same curtailed bound when the step
+exceeds U, because \(g\le U^2\)).
+
+For the small-maximum-minor sector \(M_\mathrm{max}\le U^{2-\alpha}\),
+choose the largest u_i. If it is below \(U^{1-3\alpha/7}\),
+the four u coordinates save \(U^{4\alpha/7}\) directly.
+Otherwise the three short conditional v intervals from
+the near-proportional relation have length at most
+\(U^{1-4\alpha/7}\), saving the same. Set
+\[
+ \alpha=14/43,\qquad
+            g\ \text{threshold}=U^{24/43},\qquad
+        (u_i,v_i)\ \text{threshold}=U^{24/43}.
+\]
+The three exceptional regimes each save \(U^{8/43}\).
+In the remaining regime \(M_\mathrm{max}>U^{2-\alpha}\),
+\(g_i\le g(u_i,v_i)<U^{48/43}\), so the full congruence debit
+also saves \(U^{8/43}\). Thus all true multiple-witness books cost
+\[
+ T^{2s/3+(8/3-8/43)(1-s)+o(1)},
+\]
+below \(T^{.75}\) already for \(s>893/936\). This remains a
+multiplicity result: it still supplies no bound on the number
+of different primitive normals that each support exactly one
+genuine primitive coefficient vector.
