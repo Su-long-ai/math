@@ -30,7 +30,9 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
-[Current resume checkpoint](checkpoints/polylog-friable-energy-2026-12-15-native-moments.md) (06:28 UTC, 16 December): genuine residual score stars and a two-low relative payment; the global potentials still do not close.
+[Current resume checkpoint](checkpoints/polylog-friable-energy-2026-12-15-native-moments.md) (06:50 UTC, 16 December): true physical-row transports and a positive joint foreign owner/unit kernel. Tagged local singleton carriers and the centered weighted trace remain unpaid.
+
+[Literal physical score transport](notes/polylog-friable-energy-physical-row-transport.md): true same-row primitive replacements preserve selected CRT labels, and a joint owner/unit kernel removes the unmarked trace without removing any proper entry. The marked singleton-carrier tail is not paid.
 
 [Actual residual score stars](notes/polylog-friable-energy-score-graph-stars.md): real common-neighbor inverse counts and smooth prefixes pay both-low bare source relative to the residual envelope. The one-sided degree-one branch is counted separately, not treated as having a fake neighbor.
 

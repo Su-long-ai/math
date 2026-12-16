@@ -1,0 +1,22 @@
+name: Literal physical score transport
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/polylog-physical-row-transport
+      - main
+    paths:
+      - 'experiments/polylog_friable_physical_row_transport.py'
+      - '.github/workflows/polylog-physical-row-transport.yml'
+permissions:
+  contents: read
+jobs:
+  physical-row-transport:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify literal physical stars and positive joint foreign-score matrices
+        run: python3 experiments/polylog_friable_physical_row_transport.py

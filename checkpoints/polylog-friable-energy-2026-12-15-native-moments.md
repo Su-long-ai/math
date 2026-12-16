@@ -749,3 +749,11 @@ private increment are not closed.
 [Development CI](https://github.com/Su-long-ai/math/actions/runs/49734946069/job/153209679466)
 passed genuine primitive transports in both score signs and the
 exact exponent arithmetic. No global proof or external action.
+
+
+## 06:50 UTC, 16 December: literal score transport and the real marked deficit
+
+- True primitive physical-row replacement pays polynomially sparse selected opposite rows relative to the same native homogeneous envelope. It can preserve actual foreign labels in the same true CRT class; aligned and crossed carrier supply must be separated.
+- The joint foreign score/owner product has a finite PSD decomposition into actual residue-orbit class indicators; discard a class only if it carries no proper physical edge. This retains all proper offdiagonal coefficients and pays the unmarked raw diagonal, including physical three-root chains. The same argument does **not** pay tagged carrier singletons.
+- Conditional absolute fission improves the singleton trace to an exponent above .77822 relative to a proper residual envelope, not to .748. The genuine centered mid-conductor band and small weighted marked classes are the new precise goals. Main smooth-energy theorem **OPEN**, existing unconditional global exponent unchanged.
+- [Exact development run](https://github.com/Su-long-ai/math/actions/runs/49738122340/job/153220050063). [Proof and finite identities](../notes/polylog-friable-energy-physical-row-transport.md).
