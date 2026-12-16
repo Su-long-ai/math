@@ -807,3 +807,7 @@ The [restricted self-bootstrap](../notes/polylog-friable-energy-restricted-label
 ### 08:13 UTC: exact half-bank marked cycles on trace failure
 
 The [cycle supplier](../notes/polylog-friable-energy-trace-marked-cycles.md) uses the same real primitive pair trace and a whole-path extension of the Janzer local-conflict count. A putative near-critical medium-bank trace yields 24 distinct absolute real roots and genuine labels with a .15 polynomial fresh factor against each following and preceding half. One thirteen-label run thereby has a true lcm above T²; each modulus still belongs to its own edge. A same-source upper on those cycles, not a scalar CRT substitution, is now the falsifiable next task.
+
+### 08:19 UTC: a uniform real progression gain to the square-root index scale
+
+The [layered contour proof](../notes/polylog-friable-energy-layered-mellin-short-ap.md) uses genuine short product moments over the *same* time and unit residue bank. It saves a fixed power relative to real index capacity on every polynomial interval/AP width H/m>V^(1/2+fixed margin), not just a near-full shortness window. The sharper top moment and its Markov loss both use the enlarged product height. This result is distinct from an assertion at the square-root endpoint or a global energy gain.

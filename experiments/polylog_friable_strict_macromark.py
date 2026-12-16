@@ -407,6 +407,49 @@ def true_marked_cycle():
         margins.append(edge-needed)
     return checks,*margins
 
+
+def layered_mellin_margins():
+    c=Fraction(1,3)
+    rho=Fraction(1,1000)
+    eta=Fraction(1,200)
+    b=Fraction(1499,1000)
+    a=1-1/b
+    theta=Fraction(1,10**7)
+    sigma0=Fraction(7,40)
+    topgain=Fraction(1,10**5)
+    step=Fraction(1,10**6)
+    omega_lo,omega_hi=map(Fraction,(".1",".45"))
+    assert (1+rho)*(4*c-a-eta)<1
+    assert Fraction(1,6)<sigma0<(1-omega_hi)*c
+    assert (1+rho)*(2*sigma0-c-2*theta) > 2*sigma0-c+topgain
+    assert c-a-2*theta>topgain
+    for sigma in (sigma0, Fraction(3,10), c):
+        for omega in (omega_lo,omega_hi):
+            paid=sigma-omega*(2*(sigma-step)-c+topgain)
+            assert paid<(1-omega)*c
+    return (1+rho)*(4*c-a-eta),topgain,step
+
+
+def exact_layered_product_alias():
+    p=(11,13,17,19)
+    coef=Counter(a*b*c for a,b,c in product(p,repeat=3))
+    checks=0
+    for m in (2,5,7,8,11,22,39,65):
+        vals={z:c for z,c in coef.items() if gcd(z,m)==1}
+        r=Counter()
+        for z,c in vals.items():
+            r[z%m]+=c
+        diag=sum(c*c for c in vals.values())
+        nz=sum(c*d for (x,c),(z,d) in product(vals.items(),repeat=2)
+               if x!=z and (x-z)%m==0)
+        assert sum(c*c for c in r.values())==diag+nz
+        checks+=1
+    # Exact kernel tail convolved on nonzero multiples of the same modulus.
+    for R,Z in ((1,1),(7,11),(15,400),(120,175),(500,20)):
+        assert sum(Fraction(Z,Z+R*j)**3 for j in range(1,50))<Fraction(Z,2*R)
+        checks+=1
+    return checks
+
 def fine_digits():
     r=101
     c=(r-1)//2
@@ -438,5 +481,7 @@ if __name__=="__main__":
     print("restricted true-label trace margins:", *restricted_trace_margins())
     print("actual full-label, restricted-only and unit-peel checks:", *true_restricted_label_stock())
     print("true cycle half-lcm checks and density margins:", *true_marked_cycle())
+    print("exact layered Mellin spectral and contour margins:", *layered_mellin_margins())
+    print("layered real product alias/kernel controls:", exact_layered_product_alias())
     print("exact macro transfer, conditional trace and small-cap margins verified")
     print("fine cubic-base digit numerator and energy:",*fine_digits())
