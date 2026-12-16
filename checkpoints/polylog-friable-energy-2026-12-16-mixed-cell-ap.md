@@ -776,3 +776,28 @@ arbitrary multiple of the two-sign indicator is explicit.
 Passed 1,680 digit-slice estimates, 7,812 scalar congruence
 and power tests, 33 Laurent jet fixtures and 420 rounded modular
 phase checks. The preceding radial replay also passed again.
+
+## Verified addition at 23:09 UTC
+
+[Private ordinary quotient collisions](../notes/polylog-friable-energy-private-quotient-collisions.md)
+and [balanced endpoint jet trades](../notes/polylog-friable-energy-endpoint-jet-trades.md).
+A large true score menu gives a short collision preserving both signed
+products but changing a reciprocal moment. In either that setting
+or a large primitive sum row, one exact product fibre supports a
+positive-dimensional fraction of signed high-order endpoint trades;
+the proof uses independent blocks and a quotient-space sum count.
+The number of summands still costs a fixed power per slot.
+No fixed-power energy saving is inferred.
+
+    python3 -B experiments/polylog_friable_private_quotient_collisions.py
+    python3 -B experiments/polylog_friable_endpoint_jet_trades.py
+
+Passed the private-pole, lcm and root-rank fixtures (33 genuine rows,
+largest repeated triple fibre of size 16), exponent margin \(181/3750\),
+1,296 block sums, 15,552 sequential jet checks, double-endpoint
+difference rank two and three strict parameter ledgers.
+
+At 23:07 UTC the [official task](https://www.goldbach.tech/api/task?lemma=L-goldbach-polylog-friable-dyadic-additive-energy)
+was unresolved with no proof, active claim or pending verification.
+The [six-commit upstream comparison](https://github.com/CGandGameEngineLearner/goldbach-proofs/compare/fe351498989ea74b1b33117d0cb7d89c6acb845a...0fe3c7a2a63c75e2f72ac42f8d7d5db9269aed6b)
+did not modify this target.
