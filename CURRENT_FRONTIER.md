@@ -30,6 +30,16 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
+[Strict reciprocal additive moments](notes/polylog-friable-energy-reciprocal-entropy.md)
+(16 December, 17:38 UTC): for any polynomial-height menu of
+\(N\) positive integer denominators, the non-multiset-diagonal
+\(2k\)-term reciprocal equalities cost
+\(X^{o(1)}N^{k-k/(4k-3)}\) at each fixed \(k\ge2\).
+Matched pure-pair factors are recovered simultaneously and
+the contracted valuation layers still give a two-cover.
+This applies to the projective ratios of one literal sum row;
+it is **not** invariant under changing reciprocals back to roots.
+
 [Absolute short-dilate Gram](notes/polylog-friable-energy-absolute-dilation-gram.md)
 (16 December, 17:24 UTC): grouping the actual multiplier gcd
 before Cauchy gives the whole-circle fourth moment of the sum

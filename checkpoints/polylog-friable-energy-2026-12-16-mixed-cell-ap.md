@@ -311,3 +311,29 @@ and the exact exponent inequalities. This pays the indicated
 absolute receiver relative to \(K\), not \(K\) itself.
 The prior Plücker note now also explicitly credits the earlier
 common-dyad strict \(s>15/16\) result.
+
+## Verified addition at 17:38 UTC
+
+[Strict reciprocal entropy bound](../notes/polylog-friable-energy-reciprocal-entropy.md).
+After actual cancellations, every valuation layer of a
+denominator appears at least twice. On a perfect matching,
+the factors occurring only at one matched pair are pairwise
+coprime across pairs and each divides a fixed nonzero integer
+once the remaining layers are known. Contracting a matching
+therefore leaves a two-cover with only subpower information
+loss. Omitting a matching gives the strict exponent \(8/5\)
+for the four-term off-diagonal and a weighted version at
+every fixed even order. A common positive sum-row ratio
+\(x/y=h/y-1\) is an exact application.
+
+    python3 -B experiments/polylog_friable_reciprocal_entropy.py
+
+Passed 648 four-term and 2,322 six-term solutions without a
+canceling pair, 115 inhomogeneous no-pair cases, 39,408 matched
+divisibility checks and 299 contracted-cover and entropy tests.
+The coefficient-clearing and cancellation checks are exact;
+the Shannon sums are numerical checks of the finite inequalities.
+This is a reciprocal result, not a proof of the original additive
+energy. Next use the reciprocal mean on an actual score shore
+and distinguish individual frequency control from transfer
+through the signed two-root correlation.
