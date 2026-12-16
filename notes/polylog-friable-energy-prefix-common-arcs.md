@@ -66,3 +66,42 @@ cofactor multiplier directly contracts L2, not the signed
 fourth interaction, and generic norm interpolation loses
 the needed power. The surviving common-rational receiver
 remains unproved.
+
+
+## Making the four cofactor palettes on actual source words
+
+The palette identity can in fact be applied to a genuine portion
+of the source without polynomial loss. Before the cofactor rechart,
+trim large powerful parts and large root parts supported on
+\(p\le(\log X)^{1/2}\) by the fixed-cutoff multiplier estimates,
+and trim actual pair gcds at any sufficiently small fixed power
+\(T^\varepsilon\). Work with a target margin below .7498 small
+compared to these fixed losses. On each retained short cofactor,
+fold into its own genuine prefix the full powerful part, the
+part supported on the indicated small primes, and then all
+remaining shared prime factors. The last is squarefree and divides
+the product of the three real pair-gcds; the total transferred
+factor is \(T^{O(\varepsilon)}\) after choosing the trim thresholds.
+All original roots and the equality are unchanged.
+The enlarged d height changes exponent by only \(O(\varepsilon)\),
+which can be chosen much smaller than the fixed arc error margins.
+If necessary reapply the true short-cofactor relation trim at
+the new dyadic scales; no old determinant witness is inferred
+to hold for a different normal.
+
+The retained u's are pairwise coprime, and have only primes
+\(>(\log X)^{1/2}\). Independently color each prime into four
+palettes. For each actual word the probability of assignment
+to its four correct palettes is \(4^{-\sum_i\omega(u_i)}
+=T^{-o(1)}\), uniformly, because all their primes have logarithm
+≫loglog X. Thus one coloring preserves a genuine \(T^{-o(1)}\)
+fraction of the source. In the **positive** rational receiver
+one may then enlarge each short menu to all its genuine palette
+cofactors, without falsely asserting that the enlarged words
+retain the original dispersion or singleton condition. For
+q-units the joint short-character identity applies exactly to
+these independent expanded menus. Nonunit dyads need a separate
+real gcd reduction; a character is not extended by treating a
+nonunit as invertible. A surviving signed root/cofactor
+comparison on even just the fully unit palette stock is still
+the outstanding estimate.
