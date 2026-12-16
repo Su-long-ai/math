@@ -1,0 +1,373 @@
+# Macro promotion of a strict score, and active comparison cells
+
+2026-12-16 UTC. **An exact bare-to-tilted promotion and a
+conditional same-potential gain. No global upper bound.**
+
+Fix \(a=.334,\ \beta=.748\). All counts are at polynomial
+heights relative to \(X\), with the original prime cutoff
+\(y\le(\log X)^{3/2}\) frozen. A strict label is a genuine
+smooth divisor of a nonzero score, coprime to the four roots.
+Use a proper primitive energy potential \(\Phi_\Lambda(H)\)
+with a selected triple of pairwise coprime strict score
+labels \(S,D,E\) in the three actual orientations, combined
+cap \(SDE\le\Lambda\), and positive coefficient
+\(J_a(S)J_a(D)J_a(E)\). The bare label \(1\) is always
+included. The cap is common to the external height box,
+not an arbitrary per-edge matrix mask. If a candidate meets
+more than one sign orientation its score is the corresponding
+real sum or signed difference. All counts use a bounded
+number of orientations and orderings.
+
+## 1. Bare mass forces an inflated strict-score potential
+
+Let \(K_0(T)=\sup_{H\le T}H^{-\beta} E(H)\), with
+\(E\) the full unweighted smooth energy. In a fixed literal
+nonzero score \(h\) with genuine true books \((x,y)\),
+choose one smooth \(A\in[U,yU]\) dividing \(x\) and
+coprime to \(h\). Such \(A\) exists unless the part of \(x\)
+supported away from the primes of \(h\) is below \(U\).
+For fixed \(h\), the \(h\)-supported part of a positive
+root \(x\le T\) has \(X^{o(1)}\) choices:
+small primes at most \((\log X)^{1/2}\) have an Euler
+subpower count by valuations, and at higher primes
+of \(h\) there are \(O(\log X/\log\log X)\) possible
+distinct labels and at most that many prime units to
+assign, costing a stars-and-bars subpower.
+Thus there are at most \(U^{1/3}X^{o(1)}\) unavailable
+books per genuine literal row. The corresponding lost
+edges are at most \(T^{2/3}U^{1/3}X^{o(1)}\) by summing
+all actual opposite books across \(h\).
+
+Put \(U=T^\rho\), with \(0<\rho<3(\beta-2/3)\).
+At an actual macroscopic bare extremizing height for
+which \(E(T)=K_0(T)T^\beta\) and \(K_0(T)\ge1\), the
+lost edges are smaller by a fixed power. Re-pair books
+having the same actual \(h,A\); positive Cauchy over
+the at most \(U^{1/3}X^{o(1)}\) choices of \(A\) gives
+\(\gg E(T)U^{-1/3}X^{-o(1)}\) genuine marked words.
+Discard \(O(T^{2/3+o(1)})\) degenerate pairs, for each
+book has \(O(1)\) degenerate neighbors. No primitive
+condition is required at this intermediate step.
+
+Write \(x=A u,x'=A u'\), with true normalized
+difference \(\delta=u-u'\ne0\). The opposite true
+pair \(Q=(y,y')\) has score \(\pm A\delta\)
+according to the original sign convention and both
+its roots are units at \(A\). No unit condition at \(A\)
+is needed on \(u,u'\). Cauchy over \((A,\delta)\)
+places \(E(T/A)\) in the short leg. Its sum over \(A\)
+is at most \(K_0(T)T^\beta U^{1/3-\beta}X^{o(1)}\).
+Thus the long comparison proper mass is at least
+\(K_0(T)T^\beta U^{\beta-1}X^{-o(1)}\).
+The long degeneracy count summed over \(A\) is only
+\(T^{2/3}X^{o(1)}\): the actual nonzero long score
+contains every selected \(A\) as a divisor. The power
+\(\beta+\rho(\beta-1)>2/3\) follows from the chosen
+range of \(\rho\).
+
+Peel a genuine common smooth gcd from each proper long
+comparison. It is coprime to the retained \(A\).
+Recover \(A\) from the true native score up to
+divisor-many choices, or as the displayed label;
+the smooth \(m^{-\beta}\) Euler sum contributes
+\(X^{o(1)}\) when summing possible original dilations
+over homogeneous output heights. Therefore
+\[
+ \sup_{H\le T}H^{-\beta}\Phi_{yU}(H)
+ \ \gg\ K_0(T) U^{\beta+a-1}X^{-o(1)}.
+\]
+This is **inflation of a strict potential**, not an upper
+for it. The exponent \(\beta+a-1=.082\) is positive.
+
+## 2. Retaining old native and both old foreign score labels
+
+Use a fixed literal sum \(h=x+y=x'+y'\). Its strict
+native factor \(S\) is row-constant. The symmetric
+foreign rank-one kernel in the physical transport note
+can represent the remaining coprime chosen factors by
+actual residue-orbit classes. Re-pair within a true
+class with the same \(A\) (chosen on first roots away
+from \(h\)). A class can exchange which of the two
+foreign scores carries a selected prime; the full
+nonnegative coefficient of the selected product is
+retained. The two fixed-slot roots may also be chosen
+in the same *full* CRT residue vector within a class,
+paying at most \(2^{\omega(DE)}=X^{o(1)}\) sub-classes;
+then the old foreign product can all become an aligned
+difference label instead. Neither step asserts an
+unavailable partner on a singleton actual row.
+
+In the actual marked pair let
+\(\delta=u-u'\), \(x=A u,\ x'=A u'\),
+\(y=h-Au,\ y'=y+A\delta\).
+At its actual orientation the retained restrictions are
+\[
+ D\mid\delta,\qquad y\equiv-Au\pmod S,\qquad
+ y\equiv A(u-\delta)\pmod E.
+\]
+All labelled primes are units at the corresponding
+roots and \(A\) is coprime to \(SDE\). These are exact
+real constraints, not conditions on an independently
+completed residue model. Group the source by the actual
+data \((A,\delta,D,S,E,u\bmod SE)\). The sum sign
+could be replaced by signed difference with the obvious
+changes to the two true congruences.
+
+In a group write \(X_i\) for the number of eligible
+short actual books of gap \(\delta\) and first residue
+\(u\bmod SE\). Write \(Y_i\) for the long books at
+gap \(-A\delta\), with residue fixed by the two displayed
+congruences. One may complete the two arrays to these
+true books on **active cells** having at least one on
+each side. Such completion is a positive majorant for
+the incoming reconstructed marked words. In particular
+the physical original score \(h\) is determined by
+the two actual books, not a separately chosen value.
+
+Let \(w_i=J_a(SDE)\) in these coprime choices. Put
+\(L=\sum_i w_i X_iY_i\). Cauchy uses \(w_i/J_a(A)\)
+on the short leg and \(w_i J_a(A)\) on the long leg.
+In the proper short copies, \(D\) remains a native
+strict label and **\(SE\) merges into one genuine
+foreign difference label**. The long copies retain
+the identical merged label \(SE\) but now have native
+strict label \(AD\). Thus the short cap is \(\Lambda\);
+the long cap is at most \(\Lambda yU\). Strict unit
+guards ensure every label survives full actual
+primitive peeling. In the short inverse keep \(A\),
+then split \(SE\) divisor-many. In the long inverse
+recover \(AD\) as a genuine native score divisor and
+split it into \(A,D\), and recover \(S,E\) from their
+actual merged label. Residues and \(\delta\) follow
+from the output and these labels. The actual possible
+smooth common peels debit \(m^{-\beta}\), a subpower
+Euler sum. All input group weights and multiplicities
+therefore persist at the correct caps.
+
+At a fixed external \(T\) write
+\(K_\Lambda=\sup_{H\le T} H^{-\beta}\Phi_\Lambda(H)\).
+Proper leg sums satisfy
+\[
+ X_{\mathrm{pr}}\ll
+ K_\Lambda T^\beta U^{1/3-\beta-a}X^{o(1)},\qquad
+ Y_{\mathrm{pr}}\ll K_{\Lambda yU} T^\beta X^{o(1)}.
+\]
+The first sums \(A\) over the real smooth menu at scale
+\(U\); the second has an actual output divisor \(AD\),
+not a free menu of \(A\). Dyadizing \(A\) and \(J_a(A)\),
+if needed, does not change these fixed power exponents.
+
+## 3. Caps and the exact remaining tagged deficits
+
+One sufficient low-cap condition for the whole transfer is
+\[
+ (a+1/3)\log_T\Lambda
+       +a\log_T U <\beta-2/3
+\]
+by a fixed margin and \(K_\Lambda\ge1\).
+The old classes excluded because eligible books are scant,
+and the old row loss from unavailable \(A\), cost at most
+\(T^{2/3} U^{1/3}\Lambda^{a+1/3}X^{o(1)}\):
+the class-incidence trace before the actual prime mark
+is bounded by \(T^{2/3}\Lambda^{a+1/3}X^{o(1)}\);
+a missing book has a subpower \(h\)-support menu.
+Within each retained class use Cauchy over genuine
+\(A\)'s to lose at most \(U^{1/3}X^{o(1)}\), and
+discard \(O(1)\) degenerate partners per book.
+The short trace is at most
+\(T^{2/3}U^{-a-1/3}\Lambda^{a+1/3}X^{o(1)}\)
+and the long trace at most
+\(T^{2/3}U^a\Lambda^{a+1/3}X^{o(1)}\).
+For the latter, \(AD\) divides the actual nonzero
+long score even on a physical comparison diagonal.
+Only the now foreign-zero \(SE\) contributes an
+arbitrary coefficient menu. The strict inequality
+pays both trace ratios and the old source loss.
+Consequently at a macroscopic extremizing height for
+the incoming cap,
+\[
+ K_{\Lambda yU}\gg K_\Lambda U^{\beta+a-1}X^{-o(1)}.
+\]
+The cap itself grows; the trivial slope \(a\) is
+larger than this lower slope, so this is not a
+contradiction and not a bounded global potential.
+
+There is a stronger **active-cell** comparison at any
+cap, including the full nontruncated cap.
+In a fixed \(A\)-weight dyad let \(J\asymp J_a(A)\).
+If a physical row has at least one proper comparison,
+its entire square is at most a fixed constant times
+its proper square: each book has only \(O(1)\)
+degenerate partners, and bounded-size rows use
+existence of a proper pair. On cells where the short
+row is good in this sense, the entire short norm is
+paid by its proper upper and the long trace by
+\(O(J L)\), since \(X_i\ge1\) is part of the active
+cell definition. Provided such cells carry
+\(L\gg K_\Lambda T^\beta U^{-1/3}X^{-o(1)}\),
+the latter trace contribution after Cauchy is small
+by \(U^{2/3-\beta}\). The same full fixed-power
+gain follows, without the small-cap condition.
+On cells where only the long row is good, bound the
+short trace by \(O(L/J)\). If the proper short bound
+is not already decisive, this gives the weaker but
+positive promotion \(U^{a-1/3}\) on the output
+envelope under the same hypothesis on \(L\).
+
+Thus at a full cap the concrete remaining alternatives
+are: not enough weighted macromark supply on literal
+orbit classes, or active cells where **both** genuine
+projected rows have no proper comparison. The latter
+have \(O(1)\) actual witnesses on each side. The
+argument does not use a bare one-prime approximation,
+does not erase old labels, and does not count a
+singleton as having a true comparator. It still
+gives no universal bound on that genuine exceptional
+mass.
+
+## 4. A single signed-score potential: the complete projected traces pay
+
+There is a cleaner one-label variant. Work on the genuine signed
+smooth stock \(\{\pm x:x\le T\}\), retain distinct
+absolute roots on proper words, and include all signed four-term
+equalities in this auxiliary potential. This dominates the
+original positive target; it does not assert that arbitrary
+weighted signed energy equals positive energy. A selected label
+of any one true score can be turned into an aligned difference
+between the first coordinates of two signed books having another
+literal common score. For a sum label on \(a+b=c+d\), use
+\((a,-c),(-b,d)\) with common score \(a-c\);
+the aligned first-coordinate difference is \(a+b\).
+The other score choices are obtained by reordering and changing
+signs. The class now fixes exactly the residue modulo the one
+actual label \(D\), rather than mixing separate orbit signs.
+The support remains genuine and nonzero; for bounded
+multiplicative dyadic bands all four absolute roots may likewise
+be kept in their original common band.
+
+In a same-\(A\) copy the old aligned label holds on
+\(\delta=(x-x')/A\). Thus a single native score label \(D\)
+survives in the short comparison and \(AD\) is one native strict
+label in the long one. There is **no** arbitrary foreign-label
+menu on either projected diagonal. On proper comparison copies
+the old class is recovered by the actual grouping, with the
+same divisor losses as above. The total signed-pair trace needed
+to pay both diagonals can be controlled at a smaller exponent.
+
+Specifically take \(a_1=.270,\ \beta=.748,\ \kappa=.005\),
+and \(\beta_0=\beta-\kappa=.743\).
+Let \(K_R\) be the supremum of the signed proper homogeneous
+single-score potential with this \(a_1,\beta\), on all heights
+up to the fixed scale, allowing all strict label products.
+For a true **primitive pair** with nonzero score \(s\),
+every divisor \(S\) of its full smooth score part \(s_B\)
+is automatically strict. A row with more than \(H^\kappa\)
+primitive pairs contributes at most \(O(K_R H^{\beta_0})\)
+to the weighted pair trace summed over such rows, since
+all but \(O(1)\) partners per book are genuine proper
+primitive comparisons. Rows of smaller degree in a smooth
+score-part dyad \(S\) have trace at most
+\(H^{1+\kappa} S^{a_1-2/3}X^{o(1)}\):
+count the actual scores using their smooth part and their
+true integer quotient.
+
+Use the absolute-completion bootstrap in the physical
+transport note, with \(\beta_0\) in place of its old
+target. In the short-factor bound one may condition on the
+pair-trace envelope itself. The two valid ranges overlap
+because
+\[
+ \beta_0>5/9+2a_1/3+\kappa(a_1+1/3).
+\]
+For example choose the divisor-exponent cut \(.67\), strictly
+between \((1+\kappa-\beta_0)/(2/3-a_1)\) and
+\((\beta_0-1/3)/(a_1+1/3)\).
+At a macroscopic maximizing height, large fixed fission
+order gives a fixed power for the first half and the
+actual score-count saving for the second half. Include
+\(\max(1,K_R)\) in the maximization; heights below
+\(X^\epsilon\) are paid at \(X^{O(\epsilon)+o(1)}\)
+by the elementary bound, with \(\epsilon\) arbitrary.
+Consequently the **total primitive pair trace**
+is at most \(X^{o(1)}\max(1,K_R)H^{\beta_0}\)
+uniformly on the frozen-scale family. Imprimitive pairs
+of units at a selected modulus follow by dividing their
+actual gcd and using the summable smooth \(g^{-\beta_0}\)
+factor. All sign choices in the absolute short-factor
+norm require at most a unit twist.
+
+In the one-label macro comparison the short projected
+diagonal is therefore at most
+\[
+ X^{o(1)}\max(1,K_R)T^{\beta_0}
+                   U^{1/3-a_1-\beta_0},
+\]
+and the long one at most
+\(X^{o(1)}\max(1,K_R)T^{\beta_0}\).
+For the latter, \(AD\) is an actual divisor of the
+literal long score; each actual \(AD\) has divisor-many
+allocations. A signed nonzero score has only \(O(1)\)
+comparison partners sharing an absolute root, hence the
+same trace also pays those degeneracies.
+The lost powers relative to the proper leg bounds
+are \(T^{-\kappa}U^\kappa\) and \(T^{-\kappa}\).
+The proper macro gain \(\beta+a_1-1=.018\)
+still has a strict sign. Consequently this conditional
+promotion no longer needs any cap restriction or
+non-singleton condition **in the two projected norm
+legs**. It still needs a polynomial macromark supply
+on the **input aligned physical residue classes**.
+A hot weighted *native* row does not imply this
+in either alternate physical chart, and the total trace
+proof does not count those labelled alternate classes
+as rich. This distinction is essential.
+
+
+## 5. Initial outside-score factor availability is not the obstruction
+
+For the single-label signed variant, choose the labelled native
+pairing of the four original absolute roots, then take one of its
+paired books as the two first roots in an alternate physical
+chart. At a fixed macroscopic height dyad, at least two of
+the four absolute roots are macroscopic. Either two roots
+are bounded by \(T^\eta\), or some native book contains a
+macroscopic root together with one larger than \(T^\eta\):
+choose the book of the largest root if its mate is not
+small, and otherwise the other book. The former sector
+costs at most \(T^{1/3+2\eta/3+a_1+o(1)}\) in the
+single-score potential by choosing the two small roots and
+one other true root; the fourth is determined, and the
+actual divisor weights on the single chosen score are
+\(\le (2T)^{a_1}\). Take fixed small \(\eta\), and
+choose \(U=T^\rho\) with \(2\rho<\eta\).
+
+For each of the chosen first roots, failure of a large
+factor supported away from the literal score in one
+alternate chart means that its factor away from the
+prime support of its matched opposite root is below
+\(yU\). The two possible opposite supports inside this
+first root are disjoint by original primitivity and the
+true signed relation: a prime dividing three roots divides
+the fourth. Thus a given first root cannot fail against
+both partners, since its size exceeds \((yU)^2\).
+If both alternate charts fail, the failures are on
+different first roots and on the **same** opposite root.
+Fix that genuine opposite root in \(T^{1/3+o(1)}\) ways.
+Both first roots have an outside factor below \(yU\) and
+each has only \(X^{o(1)}\) choices for the part supported
+on the fixed opposite root. The fourth root is determined.
+The total contribution is
+\(T^{1/3+2\rho/3+a_1+o(1)}\), strictly below the target
+for small \(\rho\). This relative positioning uses
+actual signed charts, but the count does not need
+squarefree roots. It proves availability for almost
+all of the relevant weighted source; it does not
+enlarge the actual aligned residue class after the two
+roots are known to have available macro divisors.
+
+[Exact development replay](https://github.com/Su-long-ai/math/actions/runs/49742336903/job/153233722482)
+checked 68,668 proper true projected comparisons in
+11,092 active cells, including cells with neither
+proper leg, and the stated rational trace and cap
+margins. These are finite regressions, not an exponent
+upper on the original energy.

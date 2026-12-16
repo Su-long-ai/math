@@ -30,7 +30,9 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
-[Current resume checkpoint](checkpoints/polylog-friable-energy-2026-12-15-native-moments.md) (06:59 UTC, 16 December): true tagged singleton carriers through all three charts, and a paired inverse for proper native-owner transfers. The global weighted mass remains unpaid.
+[Current resume checkpoint](checkpoints/polylog-friable-energy-2026-12-15-native-moments.md) (07:19 UTC, 16 December): real macromark promotion, projected traces at the single-label parameters, and a synthetic weighted-tail boundary. The actual input aligned-class mass remains unpaid.
+
+[Strict macro promotion](notes/polylog-friable-energy-strict-macromark.md): same-source score labels survive the true factorized comparisons, diagonal traces pay in the one-label parameters, and outside-score divisor availability pays. No rich input-class supply is asserted. [Synthetic weighted tail](notes/polylog-friable-energy-synthetic-tagged-mass.md) separates absolute and relative bars.
 
 [Genuine tagged singleton and native owner transport](notes/polylog-friable-energy-tagged-singleton-transport.md): at the actual cutoff (p=23) every chart is a tagged singleton even in the full permitted stock, with strictly unit score labels alone. Two crossed proper comparisons on the same true class recover their full divisor history exactly.
 

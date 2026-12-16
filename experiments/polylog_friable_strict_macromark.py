@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Audit actual conditional score transfer and exact synthetic exponent margins."""
+
+from collections import Counter, defaultdict
+from fractions import Fraction
+from itertools import product
+from math import gcd
+
+
+def factor_ymask(n, primes):
+    a={}
+    for p in primes:
+        e=0
+        while n%p==0:
+            n//=p
+            e+=1
+        if e: a[p]=p**e
+    return a,n
+
+
+def primitive(w):
+    return gcd(gcd(w[0],w[1]),gcd(w[2],w[3]))
+
+
+def all_distinct(w):
+    return len(set(map(abs,w)))==4
+
+
+def sample_projection():
+    T=160
+    ps=(2,3,5,7,11,13)
+    F={u for u in range(1,T+1) if factor_ymask(u,ps)[1]==1}
+    rows=defaultdict(list)
+    for x,y in product(F,repeat=2):
+        rows[x+y].append(x)
+    cells={}
+    signed=0
+    for h,xx in rows.items():
+        for x,z in product(xx,repeat=2):
+            y,w=h-x,h-z
+            if not all_distinct((x,y,z,w)):
+                continue
+            t,b=x-z,x+z-h
+            assert b!=0 and t!=0
+            # Exact signed rechart for the old positive sum label.
+            assert x-z == -y+w and x-(-y)==h
+            signed+=1
+            A=gcd(x,z)
+            if A<=1 or gcd(A,h)!=1:
+                continue
+            unit={}
+            for p in ps:
+                if x*y*z*w%p:
+                    unit[p]=None
+            S=D=E=1
+            for i,v in enumerate((h,t,b)):
+                ff,_=factor_ymask(abs(v),ps)
+                for p,e in ff.items():
+                    if p not in unit: continue
+                    if i==0: S*=e
+                    if i==1: D*=e
+                    if i==2: E*=e
+                    del unit[p]
+            if S*D*E==1:
+                continue
+            assert gcd(A,S*D*E)==1
+            u,up=x//A,z//A
+            actual_delta=u-up
+            assert actual_delta!=0 and actual_delta%D==0
+            assert y-w==-A*actual_delta
+            mod=S*E
+            rr=u%mod
+            key=A,actual_delta,D,S,E,rr
+            if key not in cells: cells[key]=set()
+            cells[key].add((u,y))
+    checked=active=bothgood=shortgood=longgood=bothbad=0
+    for (A,d,D,S,E,r),orig in cells.items():
+        mod=S*E
+        X=[(u,u-d) for u in F if u<=T//A and u-d in F and u-d<=T//A
+           and (u-r)%mod==0 and gcd(u*(u-d),D*mod)==1]
+        Y=[(y,y+A*d) for y in F if y+A*d in F and
+           (y+A*r)%S==0 and (y-A*(r-d))%E==0
+           and gcd(y*(y+A*d),A*D*mod)==1]
+        assert all((u,u-d) in X and (y,y+A*d) in Y for u,y in orig)
+        active+=1
+        for side,ds,book,ret in ((X,d,D,mod),(Y,-A*d,A*D,mod)):
+            raw=len(side)**2
+            good=0
+            for B,C in product(side,repeat=2):
+                if not all_distinct(B+C): continue
+                m=primitive(B+C)
+                assert gcd(m,book*ret)==1
+                o=tuple(x//m for x in B+C)
+                assert primitive(o)==1 and ds%m==0
+                assert (ds//m)%book==0
+                assert (o[0]-o[2])%ret==0
+                good+=1
+                checked+=1
+            if good:
+                assert raw<=25*good
+            if side is X: gx=good
+            else: gy=good
+        if gx and gy: bothgood+=1
+        elif gx: shortgood+=1
+        elif gy: longgood+=1
+        else: bothbad+=1
+    assert min(checked,active,bothgood,bothbad,signed)>0
+    return checked,active,bothgood,shortgood,longgood,bothbad,signed
+
+
+def rational_margins():
+    c=Fraction(1,3)
+    b=Fraction(748,1000)
+    a=Fraction(334,1000)
+    a1=Fraction(27,100)
+    lam,U=Fraction(8,100),Fraction(2,100)
+    assert b+a-1==Fraction(82,1000)
+    assert b+a1-1==Fraction(18,1000)
+    assert (a+c)*lam+a*U<b-2*c
+    k=Fraction(5,1000)
+    b0=b-k
+    cut=Fraction(67,100)
+    assert (1+k-b0)/(2*c-a1)<cut<(b0-c)/(a1+c)
+    assert b0>Fraction(5,9)+2*a1/3+k*(a1+c)
+
+
+def fine_digits():
+    r=101
+    c=(r-1)//2
+    uv=Counter(u+v for u,v in product(range(r),repeat=2))
+    t=sum(n for f,n in uv.items() if 0<=f-c<r)
+    assert t==7651
+    ef=sum(n*n for n in uv.values())
+    assert ef==((2*r**3+r)//3)==686901
+    assert min(uv[s] for s in range(c,c+r))==c+1
+    assert t**17000 > r**(3*10977)
+    # Relative exponent lambda/3 + sigma log_base(ef/t), .216 < x < .218.
+    lo=(Fraction(216,1000)-Fraction(32,100)/3)/Fraction(34,100)
+    hi=(Fraction(218,1000)-Fraction(32,100)/3)/Fraction(34,100)
+    assert ef**lo.denominator > t**lo.denominator * r**(3*lo.numerator)
+    assert ef**hi.denominator < t**hi.denominator * r**(3*hi.numerator)
+    return t,ef
+
+
+if __name__=="__main__":
+    print("proper projection checks, active cells, both good, short good, long good, both bad, signed rechart audits:",
+          *sample_projection())
+    rational_margins()
+    print("exact macro transfer, conditional trace and small-cap margins verified")
+    print("fine cubic-base digit numerator and energy:",*fine_digits())

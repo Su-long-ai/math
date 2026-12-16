@@ -1,0 +1,22 @@
+name: Strict score macro promotion and synthetic tagged bound
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/polylog-strict-macromark-transfer
+      - main
+    paths:
+      - 'experiments/polylog_friable_strict_macromark.py'
+      - '.github/workflows/polylog-strict-macromark.yml'
+permissions:
+  contents: read
+jobs:
+  strict-macromark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Audit actual marked projection and exact rational margins
+        run: python3 experiments/polylog_friable_strict_macromark.py
