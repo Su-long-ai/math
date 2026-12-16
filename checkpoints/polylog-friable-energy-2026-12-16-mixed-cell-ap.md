@@ -588,3 +588,24 @@ Read-only audit: [the task record](https://www.goldbach.tech/api/task?lemma=L-go
 was still unproved with no active or pending claims at 20:18 UTC.
 [Upstream 139038c](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/139038cee0f0c8fdd98dc16209427385e26aec16)
 only changed TriangleLogSaving/Wmj3.lean.
+
+## Verified addition at 20:40 UTC
+
+[Full residue-tree estimate](../notes/polylog-friable-energy-bracket-residue-tree.md).
+Reroot at a contributing edge of any \(p\)-adic residue tree and
+straighten the perturbed matching expansion integrally. Every
+positive-degree correction pays for all ancestor label increases.
+The residual top-child matching symbols inject in every characteristic.
+This adds all branches for fixed ordinary coefficients; the stronger
+web labels are local to their chosen cyclic order.
+
+    python3 -B experiments/polylog_friable_bracket_residue_tree.py
+
+Passed the whole modular jet kernel at precision 40 in 60 cases over
+\(p=2,3,5,7\), including 56 trees with three disjoint clusters.
+Of 3,600 matching coordinates, 1,844 had a positive predicted bound
+and 226 attained it. Also checked 165,888 contributing monomials.
+
+Read-only [upstream comparison](https://github.com/CGandGameEngineLearner/goldbach-proofs/compare/139038cee0f0c8fdd98dc16209427385e26aec16...4de077c10937297f8edb02735a6a0b3878d0738e)
+covered Brownian buried points, Erdős P124 and a triangle log-saving
+target, not the active smooth energy estimate.
