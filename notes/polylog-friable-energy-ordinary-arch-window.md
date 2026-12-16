@@ -47,7 +47,7 @@ loss is bounded by
 \]
 with fixed margin: use u≤.253, θ≤.27, b/2≤.009,
 θ≥.24, and hence v≤.009+(.395−.24)/3<.061. The displayed
-upper exponent is then <.489, versus e≥.497764. Each score can
+upper exponent is then <.490, versus e≥.497764. Each score can
 be included with its actual d,j,q multiplicity (divisor-many
 at any single integer), and all true original gap books survive.
 
