@@ -1,0 +1,19 @@
+name: Genuine high-label same-gap exact fixture
+on:
+  push:
+    branches: [research/astra63-genuine-high-label-20261216]
+    paths:
+      - 'experiments/polylog_friable_true_high_label_fixture.cpp'
+      - '.github/workflows/polylog-genuine-high-label-fixture.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and enumerate exact high-tag words
+        run: |
+          c++ -std=c++17 -O3 -Wall -Wextra -Werror experiments/polylog_friable_true_high_label_fixture.cpp -o "${RUNNER_TEMP}/polylog-high-label-fixture"
+          "${RUNNER_TEMP}/polylog-high-label-fixture"
