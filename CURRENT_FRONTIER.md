@@ -30,9 +30,11 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
-[Current resume checkpoint](checkpoints/polylog-friable-energy-2026-12-15-native-moments.md) (06:16 UTC, 16 December): stronger exact sector bounds and genuinely erased valuation-one singleton rows.
+[Current resume checkpoint](checkpoints/polylog-friable-energy-2026-12-15-native-moments.md) (06:28 UTC, 16 December): genuine residual score stars and a two-low relative payment; the global potentials still do not close.
 
-[Real score singleton bounds](notes/polylog-friable-energy-score-singletons.md): all profiles paid for primary (G\ge T^{.78}) in the unit-tilted potential, native smooth quotient low rows paid, and real literal-cutoff erased-owner witnesses and compatible two-neighbor stars.
+[Actual residual score stars](notes/polylog-friable-energy-score-graph-stars.md): real common-neighbor inverse counts and smooth prefixes pay both-low bare source relative to the residual envelope. The one-sided degree-one branch is counted separately, not treated as having a fake neighbor.
+
+[Real score singleton bounds](notes/polylog-friable-energy-score-singletons.md): all profiles paid for primary \(G\ge T^{.78}\) in the unit-tilted potential, native smooth quotient low rows paid, and real literal-cutoff erased-owner witnesses and compatible two-neighbor stars.
 
 [Finite padded score window](notes/polylog-friable-energy-finite-score-window.md): a common positive primitive height cutoff with hard support and subpower buffer, a separate fast strict-unit variant, and a stronger low-private power bound from both enumeration orders.
 

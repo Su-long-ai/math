@@ -729,3 +729,23 @@ second real compatible neighbor exists. The degree-one words remain
 genuine. [Exact development CI](https://github.com/Su-long-ai/math/actions/runs/49732981623/job/153203261002)
 passed both witnesses, the real two-neighbor transfer, and the
 rational LP. The global target remains open.
+
+
+## 06:28 UTC: genuine common-neighbor score stars
+
+[Residual score graph stars](../notes/polylog-friable-energy-score-graph-stars.md)
+use exact normalized vertices and actual scores \(gA,gB\),
+not arbitrary residue boxes. If both degree directions are
+polynomial, the two real-star gains sum to
+\((3(\beta-a)-1)(d_L+d_R)>0\) after a small margin. The inverse
+multiplicity uses the actual other-side degree once the old
+literal \(g\) is decoded among divisors. A degree-one direction
+has no star and is counted directly. Both-low bare input is
+therefore paid relative to the larger native residual envelope;
+in the residual potential a genuinely degree-thin direction
+is paid for \(\rho\ge.36\), and the unfavorable one-sided case
+for \(\rho\ge.52\). The intermediate weighted potential and
+private increment are not closed.
+[Development CI](https://github.com/Su-long-ai/math/actions/runs/49734946069/job/153209679466)
+passed genuine primitive transports in both score signs and the
+exact exponent arithmetic. No global proof or external action.
