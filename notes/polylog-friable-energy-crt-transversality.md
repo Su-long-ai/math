@@ -262,3 +262,68 @@ that term. A dense unmarked receiver can have a surviving
 constant Laurent coefficient of size one, or use a coupled
 b-weight on all complement factors at once; the estimate
 does not replace either by mean zero.
+
+## 6. True prefix cofactor readout and its actual Gram
+
+Let the short smooth four-palette factorization on an actual equality
+word be \(x_i=d_i u_i\) with positive \(u_i\le U=T^{.0001}\).
+Each \(u_i\) and each test-menu member \(t_i\le U\) have prime support
+within the same assigned palette for lane i, with the four palettes
+disjoint. Use §4's selected word and modulus. Include \(u_1u_2u_3u_4\)
+among the finite unit conditions if necessary (it already divides
+the root product).
+
+For \(Z_t=\sum_i \sigma_i d_i t_i\), \(\sigma=(1,1,-1,-1)\),
+multiplying by \(L_0=\operatorname{lcm}(u_1,\ldots,u_4)\) converts it
+into the linear form \(\sum_i \sigma_i (L_0t_i/u_i)x_i\) in the
+actual roots. In the equality coordinates \((x_1,x_1-x_3,x_1-x_4)\)
+the coefficient vector has norm \(O(U^5)\); the same holds for
+\(Z_t-Z_v\). Both are inside the §4 short relation menu, and
+multiplication by \(L_0\) preserves all mod-m gcds. There is
+no new integer-zero exceptional tuple hidden in the test:
+the coefficient vector for \(Z_t\) vanishes identically
+precisely if \(t_1/u_1=\cdots=t_4/u_4\), and disjoint prime
+palettes force that common positive ratio to equal 1.
+
+Consequently for every actual selected source and arbitrary
+probability weights \(\mu_i\) on the genuine short palettes,
+\[
+ \mathbb E_{b\bmod m}^{*}\prod_i\sum_{t_i}\mu_i(t_i)
+                      e_m(\sigma_i b d_i t_i)
+    = \prod_i\mu_i(u_i) + O(T^{-.11+o(1)}).
+\]
+For nonidentity t the actual coefficient vector is nonzero,
+has gcd with m at most \(T^{.24}\), and the *exact* linear
+Ramanujan bound gives \((m,Z_t)/\phi(m)\).
+The error does not multiply the normalized menu size. In particular,
+the true cofactor word is identified by an additive unit sideread
+without aligning prime phases or treating d as independent of u.
+
+More generally the actual \(t\)-Gram on this same source has
+\[
+ \mathbb E_b^{*} e_m(b(Z_t-Z_v))=
+     \mathbf1_{t-v\in\mathbb Z u}+O(T^{-.11+o(1)})
+       \mathbf1_{t-v\notin\mathbb Z u}.
+\]
+For the degeneracy use the same coefficient cancellation, now with
+a signed rational common ratio, and \(\gcd(u_i)=1\) by disjointness,
+which makes the ratio an integer. It is an explicit row block,
+not generic operator control. On menus \(t_i\) in real intervals
+of width strictly smaller than \(u_i\) (all four suffices; one
+also rules out each nonzero shift k u), the Gram diagonal is
+literal identity. On any such menu the operator error is
+\(T^{-.1096+o(1)}\) by the row sum and \(\#\{t\}\le U^4\).
+Without this width restriction one must keep the actual integer
+translation class in the Gram. The singleton \(u\) is the only
+member of the positive test menu with zero scalar \(Z_t\).
+
+This gives an exact-design **positive readout** for the real
+cofactor source, even though the tested norm is signed. Summing the
+identity only over known true words still presupposes the very
+supply one wants to bound. Enlarging to all prefixes d and asserting
+the same Gram would be invalid: the short-vector certificates came
+from an actual equality \(d u\), not from arbitrary prefixes.
+A next independent comparison would bound the squared global
+prefix matched-filter score under the *exact* source-valued marks
+without introducing a large false-prefix term. Merely having a
+near-orthogonal readout on already true sources does not do that.
