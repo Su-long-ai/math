@@ -143,6 +143,8 @@ The [linked two-orientation square](notes/polylog-friable-energy-linked-squared-
 [Selection evidence](checkpoints/2026-12-15-upstream-selection.md) is
 historical. No external claim or submission was made.
 
+[Latest actual signed carriers](notes/polylog-friable-energy-ordinary-squarefree-source.md) remove the ordinary squares and all wild restrictions without changing the true score stock. A [single-prime interval carrier](notes/polylog-friable-energy-ordinary-prime-interval-source.md) restores the whole ordinary quotient interval, and a [real arch-window carrier](notes/polylog-friable-energy-ordinary-arch-window.md) decreases the prime scale further on the upper band. The [literal paired Mellin estimate](notes/polylog-friable-energy-layered-close-pairs.md) improves both the root's and factored score's near-window budgets. These are signed source and false-alias improvements, not a signed upper on the surviving true term. [Exact regressions](https://github.com/Su-long-ai/math/actions/runs/49849573523) cover the phase and arithmetic margins, not the analytic proofs.
+
 ## Read order
 
 1. This file for the current selection and status.
