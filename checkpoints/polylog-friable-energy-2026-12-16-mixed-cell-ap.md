@@ -867,3 +867,29 @@ feature regression passed again.
 The [seven-commit upstream comparison](https://github.com/CGandGameEngineLearner/goldbach-proofs/compare/c4c46e18a070765a95bad2a43b8e6bf36235d60f...359608e233514bdc3342c38924c12374f1c559b2)
 includes three Goldbach results for irreducible polynomials over
 the field of three elements, not the integer smooth-energy target.
+
+## Verified addition at 23:53 UTC
+
+[Private midpoint extraction and one universal integer test](../notes/polylog-friable-energy-midpoint-filter.md).
+Taking a scale supremum of the *sum* over relative cells permits
+simultaneous private pruning with no additional fixed-power loss.
+For \(0<\epsilon<1/24\) the surviving row has log-ratio width
+\(O(h^{-\epsilon})\) and exponent \(1/12-5\epsilon/3-o(1)\).
+Symmetry gives a single matching modular row with integer
+coefficients bounded by \((2k+1)^{6e^2}\) in the auxiliary
+polynomial. The angular estimate is uniform over the short lifts
+satisfying that row. This does not supply a lift with a sufficiently
+large relative constant coordinate.
+
+    python3 -B experiments/polylog_friable_midpoint_filter.py
+    python3 -B experiments/polylog_friable_designated_coordinate.py
+    python3 -B experiments/polylog_friable_common_feature_lift.py
+
+Passed 162 relative-cell dilations, 43 exact midpoint stencils,
+3,010 unit Laurent tests and every projected degree check. Both
+earlier regressions passed again.
+
+The [upstream change](https://github.com/CGandGameEngineLearner/goldbach-proofs/compare/359608e233514bdc3342c38924c12374f1c559b2...1fe803ffa09449411467e083f874d74c848b1615)
+concerned a triangle log-saving cut. The [official task](https://www.goldbach.tech/api/task?lemma=L-goldbach-polylog-friable-dyadic-additive-energy)
+remains unresolved with no proof, refutation, active claim or
+pending verification at this check.
