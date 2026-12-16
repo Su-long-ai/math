@@ -654,3 +654,26 @@ still had no proof, active claim or pending verification.
 The [upstream comparison](https://github.com/CGandGameEngineLearner/goldbach-proofs/compare/349d97fa4ab2e21a12571ccfe340896670293624...cbe602e6f557ca359e48a5407cbb76d1a784a444)
 changed the toroidal four-connected and OEIS A237720 targets
 only.
+
+## Verified addition at 21:52 UTC
+
+[Assignment determinant](../notes/polylog-friable-energy-assignment-determinant.md).
+A nonzero minor costs the mask Hilbert degree sum in total
+prime transport, with an extra archimedean gain for clustered
+columns. The rank and determinant tests work for common product
+residues even at composite moduli and without factorial losses.
+Principal binary minors have a positivity certificate. Simple
+presence / absence designs and full bilinear cubes have separate
+barriers. No family beating the cost has been constructed.
+
+    python3 -B experiments/polylog_friable_assignment_determinant.py
+
+Passed all 255 nonempty three-bit principal families and their
+overlap polynomials, three composite grids, sixteen full bilinear
+assignments and twelve common-residue fibres.
+
+At 21:49 UTC the [official task](https://www.goldbach.tech/api/task?lemma=L-goldbach-polylog-friable-dyadic-additive-energy)
+reported no proof, active claim or pending verification. The
+[eleven-commit upstream comparison](https://github.com/CGandGameEngineLearner/goldbach-proofs/compare/cbe602e6f557ca359e48a5407cbb76d1a784a444...fe8668954a56e23f891d0c19098c474cd8c48456)
+concerned triangle log-saving, Erdős 269, twin primes, OEIS A391791
+and orchard density, not the smooth-energy target.
