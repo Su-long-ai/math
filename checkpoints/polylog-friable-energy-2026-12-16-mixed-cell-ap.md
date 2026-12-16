@@ -699,3 +699,22 @@ At 22:14 UTC the [official task](https://www.goldbach.tech/api/task?lemma=L-gold
 still had no proof, active claim or pending verification. The
 [upstream head](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/fe8668954a56e23f891d0c19098c474cd8c48456)
 was unchanged.
+
+## Verified addition at 22:21 UTC
+
+[Whole signed rough-ray shell](../notes/polylog-friable-energy-rough-ray-shell.md).
+At rank one a small smooth prefix and a primitive rough ray
+are recovered together from a congruence. At rank two the
+residual label gcd has a separate dyad, cancelling a possible
+loss in the primitive linear-equation step. The result also
+covers arbitrarily unequal smooth parts and all signs.
+At equal thresholds at least \(T^{3/4}\) the nonzero gated
+difference square is \(\lesssim T\), unconditionally.
+The full mixed correlation is relative to the proper primitive
+envelope; the energy problem without these gates remains open.
+
+    python3 -B experiments/polylog_friable_rough_ray_shell.py
+
+Passed three single-band fixtures, genuine short/large rays,
+rank-two step checks including nontrivial residual gcd, and
+5,448 signed pairs over 290 gaps with 4,292 four-root words.
