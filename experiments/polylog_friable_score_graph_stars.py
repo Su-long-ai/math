@@ -48,7 +48,7 @@ def enumerate_stars():
     n0=ndiff=ncoprime=0
     for sign in (1,-1):
         pairs=[(a,b) for a,b in product(stock,repeat=2)
-               if gcd(a,b)==1 and score((a,b),sign)>0]
+               if a!=b and gcd(a,b)==1 and score((a,b),sign)>0]
         for Y,Z in combinations(pairs,2):
             v,w=score(Y,sign),score(Z,sign)
             if v==w:
