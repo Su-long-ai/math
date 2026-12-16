@@ -389,3 +389,63 @@ label multiplicities collectively** or an independent matched
 carrier sensitized to a relation beyond \(du\)'s existing
 equality. Replacing R by zero or prescribing arbitrarily
 incoherent blocks cannot address this rank term.
+
+## 8. Transfer to the genuine smooth-gap tilted source without charging the tilt on integer exceptions
+
+The construction also applies **relative to the proper strict
+one-score envelope**, not just to the unweighted energy. This
+uses a better zero count adapted to the real difference book.
+Use the frozen \(\beta=.7498,\beta_0=.7496,\gamma=.29\)
+and the existing primitive weighted pair trace
+\(\ll K_\gamma T^{\beta_0+o(1)}\) (the actual primitive score
+setup in
+[strict macromark §8](polylog-friable-energy-strict-macromark.md#8-the-genuine-cross-axis-sector-from-the-full-native-unit-core)).
+Take the real nonzero score \(h=x_1-x_3=x_4-x_2\).
+Let \(N_h\) be the genuine primitive ordered pair count at h.
+In the strict unit comparison any eligible smooth label is
+coprime to the roots; after keeping genuinely primitive pairs,
+the full smooth part \(h_B\) has this property, so summing label
+weights at fixed h loses only \(T^{o(1)}\), and the pair trace
+states \(\sum_{h\ne0}h_B^\gamma N_h\ll K_\gamma T^{\beta_0+o(1)}\).
+This argument is directly for primitive pair books; it need
+not remove physical diagonal comparators artificially.
+
+For any real homogeneous polynomial \(P\) of fixed degree,
+not zero on the equality plane, the restricted polynomial
+\[
+              (a,b)\longmapsto P(a,b,a-h,b+h)
+\]
+is nonzero for **every** nonzero real h. If it vanished
+identically for one such h, homogeneity and scaling a,b,h
+would force it to vanish identically for all nonzero h and then
+on the equality plane. At a given genuine h the two free roots
+range over the two oriented native difference lists, each of
+size \(N_h\). The grid root bound therefore gives at most
+\(O_{\deg P}(N_h)\) actual zero words there, rather than a
+bound by a bare \(T^{2/3}\) to which the maximum tilt would
+have to be appended. Thus any menu of size \(T^\nu\) costs at
+most \(K_\gamma T^{\beta_0+\nu+o(1)}\) tilted mass on its
+integer-zero exceptional words. This remains valid on any
+subset of the primitive comparisons with genuine signed
+weights dominated in absolute value by the smooth gap tilt.
+
+Take for example \(\nu=.00015+o(1)\) (coefficient vectors up
+to \(T^{.00005}\)), so the zero term costs an exponent .74975
+relative to the strict envelope. In the outer CRT step
+also impose \((m,h)=1\) via §1's finite unit product. Genuine
+h is never zero here and has polynomial height; the uniform
+subpower unweighted retention proof works with the actual
+positive tilted mass of each source word unchanged. Hence the
+same CRT selection pays the marked nonlinear or Laurent sector
+on the **actual strict excess itself**, rather than on an
+unweighted surrogate. With \(\eta=.35,\zeta=.002\) it gives
+a T^(-.174+o(1)) single Laurent phase bound without a d-packet,
+and the linear exact Ramanujan bound is stronger.
+Taking \(U\le T^{.000005}\) places §6's real cofactor mark
+coefficient vectors \(O(U^5)\) inside this tighter menu.
+The cost in comparison with the unweighted proof is the
+smaller short-multiplier range, not a thrown-away genuine
+weighted zero. This does not bound \(K_\gamma\): the constant
+or true label-count term of the signed receiver survives as
+in §7. An independent price for that term, not simply an
+unweighted norm improvement elsewhere, is still required.
