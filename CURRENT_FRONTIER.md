@@ -30,7 +30,9 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
-[Current resume checkpoint](checkpoints/polylog-friable-energy-2026-12-15-native-moments.md) (04:57 UTC, 16 December): verified source revisions, the arch-free ordinary prime-power gate, and the still-open signed same-source step.
+[Current resume checkpoint](checkpoints/polylog-friable-energy-2026-12-15-native-moments.md) (05:10 UTC, 16 December): verified source revisions, the true arch-free gate and two-fresh-prime comparison, and the still-open high-conductor step.
+
+[True two-fresh-prime comparison](notes/polylog-friable-energy-bernoulli-second-variation.md): separates private source marks from repeated-pair output marks with an exact finite radial kernel. Real polylog-width AP sparsity and short residual shape maps are available; the relative repeated-gcd moment is still unpaid.
 
 [Ordinary prime-power arch gate](notes/polylog-friable-energy-primepower-arch-gate.md): a true ordinary gap gate and deep unit probe give sub-target exact offeq RMS with no real window. The completed gate has a low-total-conductor Gauss tensor, not an upper on actual nonprincipal old characters.
 

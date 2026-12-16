@@ -604,7 +604,30 @@ ordinary-completion principal-\(n\) branch is paid separately,
 not claimed to already be the same large no-wrap bank.
 
 The [official read-only check at 04:47:11 UTC](https://github.com/Su-long-ai/math/actions/runs/49721018656/job/153164331888)
-returned ready, \`proved=false\`, \`resolved=false\`, \`latest=null\`,
+returned ready, `proved=false`, `resolved=false`, `latest=null`,
 claims open, zero active claims and pending verifications.
 Two reported users are not claims. No creation/publication
 fields are present, and the exact upstream PR search remained empty.
+
+
+## 05:10 UTC: weighted high-mode barrier and exact second variation
+
+[Prime-power gate §6](../notes/polylog-friable-energy-primepower-arch-gate.md#6-true-lower-old-conductors-on-the-deep-merged-receiver)
+pays low old primitive-conductor projections
+up to about \(T^{5/8}\) on the actual deep
+ordinary gate. The largest true primitive
+old conductor retains essentially all of
+the actual literal source, so the high
+part cannot be removed as a guessed
+mean-zero residual.
+
+[True Bernoulli second variation](../notes/polylog-friable-energy-bernoulli-second-variation.md)
+records the exact private-to-two-repeated-pair
+Cauchy comparison and a near-lossless finite-height
+radial primitive kernel. It also records the
+genuine \(P^{1/3+o(1)}\) AP count at polylog-width
+for good roots, and an actual short-remainder
+same-height shape map with its sign and
+supply limits. Required weighted repeated-gcd
+moment is not paid. No global exponent
+or official proof status changes.

@@ -257,3 +257,84 @@ Averaging those remaining digits **inside an
 upper** would once again just impose \(h=0\).
 One still needs a genuine signed upper on the
 actual vectors in a compatible frequency bank.
+
+## 6. True lower old conductors, on the deep merged receiver
+
+In the chronological setup the physical roots all use
+primes \(\le p\); actual squarefree \(n\) uses only future
+primes \(>p\). Thus there is no hidden \(n\)-dependent
+unit guard on the enlarged physical stock. Expand its
+true old gate by characters on \(n\), then group by their
+actual primitive conductor \(d\mid n\). Before any
+absolute value, one may sum the primitive characters
+at given \(d\):
+\[
+ \sum_{\chi\ {\rm primitive}\bmod d}\chi(c/b)
+   =\sum_{e\mid d}\mu(d/e)\varphi(e)\,
+                         {\bf1}_{e\mid(c-b)}.                   \tag{3}
+\]
+For each \(e\) the \(d\)-multiplicity is divisor-many
+per \(n\); the original \(w_n/\varphi(n)\) and actual
+count of future smooth \(n/e\)'s bound the final coefficient
+by
+\[
+                  T^{-\nu(\beta-1/3)+o(1)}e^{2/3}.
+\]
+This derivation works *on* the original weighted
+\(1_{P^r\mid h}e_{P^m}(t_P h/U)\) receiver of §1:
+the phase does not depend on the old character.
+It is not regularization of the actual shape.
+
+For \(e\le T^\kappa\), the genuine \(h=0\) term is at
+most
+\(K T^{\beta-\nu(\beta-1/3)+2\kappa/3+o(1)}\) under
+the envelope \(E(T)\le K T^\beta\): the old gap is
+nonzero, so its actual \(e\)'s are divisor-many.
+For \(h\ne0\), ordinary \(P\)-averaging costs
+\(T^{-\lambda+o(1)}\) by the true divisibility of
+that finite integer; use the actual old pair
+inverse at polynomial \(e\), or the trivial
+\(T^{2/3+o(1)}\) sum for subpolynomial \(e\) with
+the genuinely smaller \(e\) weight. The resulting
+offeq positive upper on a polynomial \(e\) bin is
+\(T^{4/3-\eta_c-\lambda-\nu(\beta-1/3)+2\kappa/3+o(1)}\).
+Thus a choice \(\lambda>4/3-\beta\) and
+\(\kappa<\frac32\nu(\beta-1/3)\) with margins pays
+the whole low \(e\) part without a small auxiliary
+completion assumption. Near \(\nu=1,\beta=3/4\)
+this cutoff approaches \(5/8\). No use is made
+of the nonexistent \(b=c\) diagonal in this physical
+stock.
+
+This does not pay the high primitive terms.
+On a true \(n\mid c-b,\ h=0\) word the single
+largest primitive conductor \(d=n\) contributes the
+exact fraction
+\(\prod_{\ell\mid n}(\ell-2)/(\ell-1)\),
+which is \(T^{-o(1)}\) and tends to 1 on the
+usual large future palette. Low conductor terms
+on such a word sum to at most \(T^{o(1)}T^\kappa/n\).
+Consequently the high primitive correction is not
+centered on the actual source by subtracting \(b=c\).
+Moreover if one imposes \(d\) also on the mixed
+gap with \(dP>4T\), it forces the real \(h=0\)
+exactly; removing the residue diagonal would
+remove the desired source.
+
+An auxiliary check on the size of that remainder:
+for actual \(e\asymp D\) and nonzero \(g=e j\),
+the total possible real \(g\)'s is at most
+\(T D^{-2/3+o(1)}\), with divisor-many duplicate
+labels. Therefore the raw first moment of the
+smooth old pair stock on these labels is bounded
+under the extremal envelope by
+\(K^{1/2} T^{\beta/2+1/2+o(1)}D^{-1/3}\).
+At the near-full tag scale this is about
+\(K^{1/2}T^{13/24}\) near \(\beta=3/4\), whereas
+the target weighted one-new-prime comparison
+would need an aggregate matched-gap upper
+below \(T^{1/2}\) after removing the outer
+\(T^{1/4+o(1)}\) weight. Even an unrealistic
+unit-fiber assumption would leave a first-moment
+gap. No theorem here bounds the required high
+real mode.
