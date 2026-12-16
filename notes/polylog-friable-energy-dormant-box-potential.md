@@ -303,3 +303,39 @@ ledger in the frozen main source 85badfa4; both that
 job and the pre-existing exact suite passed. The new
 48-case matching audit is kept separately at its verified
 development commit.
+
+
+## 7. Literal sum regrouping: partial rescue, same comparison
+
+For exactly the same words with \(n\mid a-pd\), regroup by
+the real sum \(s=a+b=c+pd\) and residue \(r=a\equiv pd\bmod n\).
+The old row now records \((a,b)\) and the new/old row records
+\((pd,c)\). Two independent old representations of a fixed
+sum and residue read the very same \(E_n^{\rm off}\) after
+opposite-edge exchange. A nonself mixed comparison has
+\(c'-c=p(d-d')\ne0\) divisible by \(pn\); it yields the
+same opposite-axis mixed difference sum as in the original
+difference-oriented grouping. Thus one can keep the words
+non-singleton in **either** orientation, splitting a true
+word set before applying the positive upper. Only simultaneous
+matches evade the two off-diagonal parts (with separate
+ordinary mixed self-pair errors still as above).
+
+[Alternate-grouping checkout 99cc97a2](https://github.com/Su-long-ai/math/commit/99cc97a21ee87c12e45daf54255fcb140d93d44d)
+and [exact CI 49708009515](https://github.com/Su-long-ai/math/actions/runs/49708009515/job/153121331138)
+decoded the **same** words in eight legal cases. In the
+\(T=16384,p=19,n=23\) full-prefix case, 497456 old
+difference-singletons fell to 263924 simultaneous ones
+in the sum grouping (46.95% really moved into a non-singleton
+row). The dyadic analogue fell by only 6.83%.
+The two legal product witnesses with \(G_{p,n}^{\rm off}=0\)
+keep all 580 and 149 simultaneous singletons, each with both
+old counts at most 4. In those exact witnesses the short
+physical width is too small for a nonzero short gap divisible
+by \(n\); the surviving property also follows directly from
+the absence of a nonzero old gap in \(pn\mathbb Z\).
+Neither transpose can manufacture such a gap. At asymptotic
+heights, the part \(n>T/p\) likewise has this exact feature;
+a true marked nonzero difference there has a quotient
+\(|a-pd|/n<p\) bounded by the original cutoff, and so is an
+actual smooth difference, not a fictitious modular word.

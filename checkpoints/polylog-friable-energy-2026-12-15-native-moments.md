@@ -411,3 +411,15 @@ two legal future-product cases where every matching cell is a
 small singleton and the nonzero old comparison is zero. This is
 a concrete audit of the missing sparse-row correction, not an
 asymptotic obstruction or a new global estimate.
+
+
+## 03:14 UTC — same-word sum rescue and a remaining exact common singleton
+
+[Literal sum regrouping](../notes/polylog-friable-energy-dormant-box-potential.md#7-literal-sum-regrouping-partial-rescue-same-comparison)
+keeps the same earned cutoff comparison and moves part of
+the difference-matched stock onto legitimate nonsingleton
+sum rows. [Exact dev run 49708009515](https://github.com/Su-long-ai/math/actions/runs/49708009515/job/153121331138)
+checks eight legal cases with exact same-word intersection:
+the strongest full-prefix prime fixture moves 46.95%, but
+both legal product witnesses are still simultaneous singleton
+stocks. No change to the open global bound.
