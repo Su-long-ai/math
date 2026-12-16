@@ -145,6 +145,9 @@ historical. No external claim or submission was made.
 
 [Latest actual signed carriers](notes/polylog-friable-energy-ordinary-squarefree-source.md) remove the ordinary squares and all wild restrictions without changing the true score stock. A [single-prime interval carrier](notes/polylog-friable-energy-ordinary-prime-interval-source.md) restores the whole ordinary quotient interval, and a [real arch-window carrier](notes/polylog-friable-energy-ordinary-arch-window.md) decreases the prime scale further on the upper band. The [literal paired Mellin estimate](notes/polylog-friable-energy-layered-close-pairs.md) improves both the root's and factored score's near-window budgets. These are signed source and false-alias improvements, not a signed upper on the surviving true term. [Exact regressions](https://github.com/Su-long-ai/math/actions/runs/49849573523) cover the phase and arithmetic margins, not the analytic proofs.
 
+
+The [mixed integer Mellin window](notes/polylog-friable-energy-ordinary-mixed-window.md) sharpens the positive score moment without a separate ordinary time average. It preserves the full marked excess on polynomial real windows at a single ordinary prime of size $T^{.26}$ (window $T^{.01}$) or $T^{.29}$ (window $T^{.10}$) throughout the medium band. A genuine signed local opposite-weight vector is still uncontracted, so this does not settle the true root/score interaction.
+
 ## Read order
 
 1. This file for the current selection and status.
