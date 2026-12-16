@@ -30,7 +30,9 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
-[Current resume checkpoint](checkpoints/polylog-friable-energy-2026-12-15-native-moments.md) (22:34 UTC): verified code and source revisions, the strict fixed-order true ratio moments, and a precise signed native-gap continuation target.
+[Current resume checkpoint](checkpoints/polylog-friable-energy-2026-12-15-native-moments.md) (00:35 UTC, 16 December): verified source revisions, the latest primitive conductor work, and the signed same-source continuation target.
+
+[Compensated one-shore tangent](notes/polylog-friable-energy-compensated-tangent-gram.md): the highest old Fourier key reads only the next total-score digit; a genuinely deeper quadratic gate has an exact primitive average and an explicit coarse same-score floor for arbitrary joint restrictions. Its full weighted mark ledger is still above the target exponent.
 
 [True affine squareclasses](notes/polylog-friable-energy-affine-squareclasses.md) pay each fixed mixed class at the product-diagonal scale and exclude the obvious elliptic orbit as a new large genuine source. [Native dilation and two-high-mark receivers](notes/polylog-friable-energy-dilation-alias-receivers.md) pay exact physical dilation aliases, leave only signed nonzero aliases on the same high-conductor term, and derive a second near-unwrapped two-mark chart. Neither closes the original energy target.
 

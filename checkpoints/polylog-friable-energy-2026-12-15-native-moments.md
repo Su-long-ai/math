@@ -196,3 +196,34 @@ an independent signed upper for a packed carrier on
 a paid-density angle/probe region, or an arithmetic bound
 on the original high-multiplicity unit-score crossings.
 No global exponent improvement and no external submission.
+
+
+## Continuation at 00:35 UTC, 16 December
+
+The direct official task API has no newer confirmed snapshot after
+23:20:54 UTC. Exact upstream GitHub ID search at 00:05:35 UTC found
+only the historical mention in [issue #9721 §5](https://github.com/goldbach-lean/goldbach/issues/9721)
+and no pull request for this ID; GitHub search is not live official
+status. The global target remains OPEN.
+
+- [Primitive Mellin lift](../notes/polylog-friable-energy-primitive-mellin-lift.md):
+  valid primitive-only p³ support, exact signed Teichmüller gate, and
+  a normalized p^(-7/52) one-side bound on a fixed context. Main
+  [49682517354](https://github.com/Su-long-ai/math/actions/runs/49682517354)
+  passed at 803cc7c0.
+- [Higher-depth support](../notes/polylog-friable-energy-native-high-depth-context.md):
+  the high convolution norm is p^(-1) on at most p² keys for fixed
+  genuine lower digits. Completion of the actual low conductors
+  already imposes those raw context constraints; do not use them
+  a second time. Main d8b47e5d
+  [49683712979](https://github.com/Su-long-ai/math/actions/runs/49683712979/job/153039472137)
+  passed the exact 592-support-key replay and the original primitive checks.
+- [Compensated tangent](../notes/polylog-friable-energy-compensated-tangent-gram.md):
+  after restoring true factors the older high key reads the next
+  same-score relation, not a second simultaneous cofactor digit.
+  At deeper conductor the genuine adaptive tangent does read an
+  invertible same-shore cofactor phase; exact primitive Gram and
+  restricted joint-mode decomposition expose the remaining same-S
+  floor. No improved global exponent. Continue on a genuinely
+  nonsymmetric or distinct-word source before the same-score
+  completion; do not multiply local gains from the same filter.

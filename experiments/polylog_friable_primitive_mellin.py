@@ -140,6 +140,123 @@ def wild_full(p, j, v):
     return total%(p**(j-1))
 
 
+
+def vp(x, p, cap):
+    if not x:
+        return cap
+    n = 0
+    while n < cap and x % p == 0:
+        x //= p
+        n += 1
+    return n
+
+
+def adaptive_tangent_check(p, s):
+    tests = 0
+    j, depth = 3*s+1, p**s
+    q = p**j
+    A = 2*p
+    inv = lambda n: pow(n, -1, q)
+    for S in range(1, 3*p):
+        if S % p == 0:
+            continue
+        for x in range(1, 2*p):
+            if x % p == 0:
+                continue
+            b = S-A*x
+            for U in (0, 1, p-1, p+2, depth-1):
+                H = depth*U
+                lhs = p*(b*(wild_full(p,j,b)-wild_full(p,j,b-H))
+                         - S*(wild_full(p,j,S)-wild_full(p,j,S-H)))
+                xi = (A//p)*x*inv(2*b*S)
+                assert (lhs-p**(2*s+1)*xi*U*U) % q == 0
+                tests += 1
+            for u in (0, 1, 3, p+2):
+                # The free highest key detects the literal score, not x.
+                xp = x+p**(s-1)
+                Sp = S+depth*u
+                bp = Sp-A*xp
+                bd = (wild_full(p,s+1,b)-wild_full(p,s+1,bp))//p**(s-1)
+                assert (bd+(A//p)*(x-xp)//p**(s-1)*inv(b)+u*inv(b))%p == 0
+                # On the true same-S shore the first compensator is one
+                # digit flatter than the actual cofactor, but not two.
+                xp = x+p**s
+                bp = S-A*xp
+                a = wild_full(p,j,b)+(A//p)*x*inv(b)
+                ap = wild_full(p,j,bp)+(A//p)*xp*inv(bp)
+                assert vp(a-ap,p,j-1) == s+1
+                tests += 1
+    return tests
+
+
+def local_legendre(x, p):
+    z = pow(x%p,(p-1)//2,p)
+    return -1 if z == p-1 else z
+
+
+def completed_tangent_gram_check(p, s):
+    depth = p**s
+    primitive = [l for l in range(depth) if l%p]
+    tests = 0
+    # Represent all relative-depth possibilities plus unequal unit phases.
+    differences = {0, 1, 2, *[p**d for d in range(s)],
+                  *[2*p**d for d in range(s)]}
+    for dx in differences:
+        x = 1
+        xp = (x-dx) % depth
+        if not xp%p:
+            continue
+        for du in differences:
+            d, t = vp(dx,p,s), vp(du,p,s)
+            if d==s:
+                target = depth if t==s else 0
+            elif t<d:
+                target = 0
+            elif (s-d)%2==0:
+                target = p**((s+d)//2) if 2*t-d>=s else 0
+            elif 2*t-d==s-1:
+                target = local_legendre(x*xp,p)*p**((s+d+1)//2)/(p-1)
+            else:
+                target = 0
+            G = sum(e(depth,l*(x*v*v-xp*(v-du)**2))
+                    for l in primitive for v in range(depth))/len(primitive)
+            assert abs(G-target) < 1e-7
+            tests += 1
+    return tests
+
+
+def restricted_tangent_gram_check(p, q):
+    from itertools import product
+    V = {(u,v) for u in range(p) for v in range(q) if (3*u+v)%5<2}
+    diff = list(product(range(p),range(q)))
+    # Arbitrary non-product complex weights on the actual context array.
+    a = {z: (1+z[0]*z[1]%3)*e(p*q,3*z[0]+2*z[1]) for z in diff}
+    tests = 0
+    for u in diff:
+        complete = 0
+        for v in V:
+            for l, m in product(range(1,p),range(1,q)):
+                w = sum(a[z]*e(p,l*z[0]*(u[0]-v[0])**2)
+                        *e(q,m*z[1]*(u[1]-v[1])**2) for z in diff)
+                complete += abs(w)**2/((p-1)*(q-1))
+        # Projectors P_j = I-constant, Q_j = constant.
+        modes = [(i,j) for i in (0,1) for j in (0,1)]
+        predicted = 0
+        for i,j in modes:
+            support = sum((u[0]!=v[0])==i and (u[1]!=v[1])==j for v in V)
+            eigen = p*q*support/((p-1)**i*(q-1)**j)
+            projection = 0
+            for z in diff:
+                cell = sum(a[t]*((int(z[0]==t[0])-1/p) if i else 1/p)
+                            *((int(z[1]==t[1])-1/q) if j else 1/q)
+                            for t in diff)
+                projection += abs(cell)**2
+            predicted += eigen*projection
+        assert abs(complete-predicted)<1e-7
+        tests += 1
+    return tests
+
+
 def main():
     itotal=etotal=hs_total=0
     for p in (5,7,11):
@@ -165,6 +282,11 @@ def main():
              for p in (5,7) for s in (2,3) for low in (1,2)
              for part in (1,min(3,p-1)))
     print("PASS: high-depth exact Fourier support keys:",high)
+    tangents = sum(adaptive_tangent_check(p,s) for p in (5,7,11) for s in (1,2,3))
+    grams = sum(completed_tangent_gram_check(p,s) for p,s in ((5,1),(5,2),(5,3),(7,1),(7,2)))
+    restricted = restricted_tangent_gram_check(5,7)
+    print("PASS: same-shore tangent / completed Gauss / joint restricted Gram:",
+          tangents, grams, restricted)
     assert itotal and etotal and hs_total
     print("PASS: primitive inner / exterior / joint signed HS cases:",
           itotal, etotal, hs_total)
