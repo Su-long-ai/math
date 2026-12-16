@@ -7,7 +7,7 @@ Read [CURRENT_FRONTIER.md](../CURRENT_FRONTIER.md) for the existing
 project and [the previous checkpoint](polylog-friable-energy-2026-12-15-native-moments.md)
 for the upstream scope. The task remains \(E^+(F_X)\ll X^{3/4-\delta}\)
 for the even smooth dyad with \(y=(\log X)^{3/2}\).
-The new files below are local mathematical work, not an upstream
+The new files below are research-branch work, not an upstream
 submission, not a Lean build, and not a claim of a global proof.
 
 ## Results checked in this pass
@@ -234,3 +234,29 @@ exclude such a row, but separate prime-wise Bézout certificates
 do not control its height. Neither a short vector supported
 elsewhere nor a common multiple over all transversals gives
 the required bound. Keep the main target open.
+
+## Verified addition at 16:49 UTC
+
+The first five stages have been published as
+[one research-branch snapshot](https://github.com/Su-long-ai/math/commit/b2d6cf60d180618c5da2222e836f9fe4895e2160).
+No change to the main branch is part of this checkpoint.
+
+[Partial-label height obstruction](../notes/polylog-friable-energy-partial-label-height-barrier.md):
+for any \(1/2<a<3/4\) the elementary partial-smooth
+construction produces polynomially many primitive books
+of one actual sum, with marked mass \(a\log h+o(\log h)\)
+on each side. Keeping the genuine primes and adding **formal**
+ones can reproduce full label mass, small individual
+deficiencies, the unit projection ideal, and the numerical
+common-prime overlap inequality, yet force normalized lift
+height \(h^{(a-1/2-o(1))\rho k}\). The formal additions do
+not divide the roots. Do not seek a converse using only
+these coarse incidence properties.
+
+    python3 -B experiments/polylog_friable_partial_label_height.py
+
+Checked eight genuine primitive books, all 28 pairwise
+overlap inequalities (eight formal overlap products do not
+divide), 70 normalized masks, and 140 projection ideals.
+The intended next step must retain exact label-to-root
+arithmetic or use another route. Main energy bound still open.

@@ -30,6 +30,14 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
+[Partial-label obstruction](notes/polylog-friable-energy-partial-label-height-barrier.md)
+(16 December, 16:49 UTC): an incidence-only converse to the
+height obstruction below is false. Honest partially smooth
+books plus explicitly artificial completion labels retain
+the small normalized divisibilities and pairwise overlap
+bounds but force large lifts. Full **genuine** factorization
+is still needed; this is not a smooth counterexample.
+
 [Simultaneous height at a bracket coordinate](notes/polylog-friable-energy-adelic-bracket-height.md)
 (16 December, 16:40 UTC): adaptive entropy splitting produces
 two genuine separated clusters with all middle-layer prime
