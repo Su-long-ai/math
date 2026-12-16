@@ -114,3 +114,33 @@ mean improves the actual score-window second moment by \(T^{-c'/2}\);
 the genuine root-window second moment improved by \(T^{-c}\) above.
 This is a two-sided improvement of the very same false-receiver
 budget, not a same-window signed upper on the true matches.
+
+
+## Positive cross-frame consequence at arbitrary additive offset
+
+Although the Mellin contour itself is centered at zero (or in a
+multiplicative rechart), its positive squared local-stock consequence
+does bound a long shifted *window*. For any fixed literal offset h0
+and residue s mod m, consider actual unit roots in the condition
+\[
+      |x-x'-h_0|\le H,\qquad x-x'\equiv s\bmod m .
+\]
+Partition each root stock by its real H-cell index and actual residue
+mod m. The candidate partners' indices differ from the first index
+minus \(\lfloor h_0/H\rfloor\) by one of a fixed number of integers;
+the second residue is the first minus s. For each such index offset
+Cauchy on this literal block-index and residue permutation bounds
+the count by the product of their squared-stock norms. Each squared
+norm is a subset of the positive near-diagonal unit congruence
+count already proved. At common height T this gives the same
+\(T^{1/3}(H/m)^{1/3}T^{-c+o(1)}\) upper uniformly in h0 and s.
+It applies also to separate genuine subcollections because all
+bounds here are positive. With unequal heights satisfying both
+scale-margin conditions, use the geometric mean of the two
+height-dependent bounds. This is not a shifted Mellin transform,
+nor an estimate for the exact single integer h when H/m lacks a
+polynomial margin. It also does not give a signed comparison of
+distinct windows. This consequence corrects the narrower wording
+in the original statement about additive offsets: the analytic
+kernel is near diagonal, the positive cross-frame bound follows
+afterwards by Cauchy.
