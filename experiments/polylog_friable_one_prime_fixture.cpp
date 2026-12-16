@@ -147,11 +147,100 @@ static i128 primitive(const Sieve& s,const std::vector<int>& stock,int h,int p,i
     }
     return out;
 }
-static void run(const Sieve& sieve,int t,int p,int y,bool dyadic=false) {
+static long double frac(i128 a,i128 b) {
+    return b ? static_cast<long double>(a)/static_cast<long double>(b) : 0;
+}
+static void gcd_ledger(const Sieve& sieve,int t,int p,bool dyadic,
+                       const std::vector<int>& a_full,const std::vector<int>& b,
+                       const std::vector<int>& b_full,const std::vector<u64>& gap,
+                       i128 energy_donor,i128 primitive_short,i128 expected_offdiag) {
+    const int h=t/p,lo=(dyadic ? h/2 : 0);
+    std::vector<i128> direct(h+1);
+    for(std::size_t i=0;i<b.size();++i) for(std::size_t j=0;j<i;++j) {
+        const int g=std::gcd(b[i],b[j]),k=p*(b[i]-b[j]);
+        assert(g<=h/2 && sieve.lp[g]<p);
+        direct[g]+=i128(gap[t+k])+gap[t-k];
+    }
+    i128 total=0,one=0,le4=0,le16=0,le64=0,primitive1=0;
+    i128 bands[4]={}; // g=17..32, 33..64, 65..256, and >256.
+    int gcd_with_pairs=0,gcd_with_hits=0;
+    long double sum_donor_upper=0,max_donor_utilization=0,max_cauchy_utilization=0;
+    for(int g=1;g<=h/2;++g) if(sieve.lp[g]<p) {
+        const int cut=h/g,low=lo/g,step=p*g;
+        // Independent source: normalized primitive short pairs. Build the
+        // positive-gap half; reflection is accounted for explicitly below.
+        const auto normalized=tail(sieve.stock(cut,p),low);
+        const auto normalized_from_full=std::upper_bound(b_full.begin(),b_full.end(),cut);
+        assert(normalized.size()==std::size_t(normalized_from_full-
+                                     std::upper_bound(b_full.begin(),b_full.end(),low)));
+        std::vector<u64> primitive_gaps(cut+1);
+        for(std::size_t i=0;i<normalized.size();++i)
+            for(std::size_t j=0;j<i;++j)
+                if(std::gcd(normalized[i],normalized[j])==1)
+                    ++primitive_gaps[normalized[i]-normalized[j]];
+        i128 mixed=0,short_primitive_offdiag=0,long_gap_offdiag=0;
+        for(int j=1;j<=cut;++j) {
+            const u64 left_plus=gap[t+step*j],left_minus=gap[t-step*j],s=primitive_gaps[j];
+            mixed+=(i128(left_plus)+left_minus)*s;
+            short_primitive_offdiag+=2*i128(s)*s;
+            long_gap_offdiag+=i128(left_plus)*left_plus+i128(left_minus)*left_minus;
+        }
+        assert(mixed==direct[g]); total+=mixed;
+        if(short_primitive_offdiag) ++gcd_with_pairs;
+        if(mixed) ++gcd_with_hits;
+        assert(mixed*mixed<=long_gap_offdiag*short_primitive_offdiag);
+        const i128 psi=std::upper_bound(a_full.begin(),a_full.end(),step)-a_full.begin();
+        if(g==1) {
+            assert(short_primitive_offdiag<=primitive_short);
+            primitive1=short_primitive_offdiag;
+        }
+        // Each shortened equal-gap quadruple has gcd one, since each
+        // shortened pair is coprime. Multiplication by any of the psi
+        // old smooth factors <= p*g gives a distinct full-prefix donor
+        // with that factor as its actual gcd. This uses full-prefix E
+        // even in dyadic mode; the donor need not remain in the window.
+        assert(psi*short_primitive_offdiag<=energy_donor);
+        assert(mixed*mixed*psi<=long_gap_offdiag*energy_donor);
+        max_donor_utilization=std::max(max_donor_utilization,
+                                      frac(psi*short_primitive_offdiag,energy_donor));
+        max_cauchy_utilization=std::max(max_cauchy_utilization,
+                                      frac(mixed*mixed,long_gap_offdiag*short_primitive_offdiag));
+        if(short_primitive_offdiag)
+            sum_donor_upper+=std::sqrt(frac(long_gap_offdiag*energy_donor,psi));
+        if(g==1) one=mixed;
+        if(g<=4) le4+=mixed;
+        if(g<=16) le16+=mixed;
+        if(g<=64) le64+=mixed;
+        if(g>16) bands[g<=32?0:g<=64?1:g<=256?2:3]+=mixed;
+        if(g==1 || g==2 || g==4 || g==8 || g==16)
+            std::cout<<"GCD_PART T="<<t<<" mode="<<(dyadic ? "dyadic" : "full")
+                <<" p="<<p<<" g="<<g<<" mixed="<<dec(mixed)
+                <<" short_pair_primitive_gap_energy="<<dec(short_primitive_offdiag)
+                <<" long_gap_offdiag="<<dec(long_gap_offdiag)<<" psi_pg="<<dec(psi)
+                <<" donor_energy_full_prefix="<<dec(energy_donor)
+                <<" primitive_donor_share="<<frac(psi*short_primitive_offdiag,energy_donor)
+                <<" centered_gap_cauchy_sq_share="<<frac(mixed*mixed,long_gap_offdiag*short_primitive_offdiag)
+                <<" donor_cauchy_sq_share="<<frac(mixed*mixed*psi,long_gap_offdiag*energy_donor)<<"\n";
+    }
+    assert(total==expected_offdiag && le16+bands[0]+bands[1]+bands[2]+bands[3]==total);
+    std::cout<<"GCD_LEDGER T="<<t<<" mode="<<(dyadic ? "dyadic" : "full")
+        <<" p="<<p<<" B_p_offdiagonal="<<dec(total)<<" gcd1="<<dec(one)
+        <<" gcd_le4="<<dec(le4)<<" gcd_le16="<<dec(le16)<<" gcd_le64="<<dec(le64)
+        <<" share_gcd1="<<frac(one,total)<<" share_gcd_le4="<<frac(le4,total)
+        <<" share_gcd_le16="<<frac(le16,total)<<" share_gcd_le64="<<frac(le64,total)
+        <<" tail_17_32_share="<<frac(bands[0],total)<<" tail_33_64_share="<<frac(bands[1],total)
+        <<" tail_65_256_share="<<frac(bands[2],total)<<" tail_gt256_share="<<frac(bands[3],total)
+        <<" short_pair_primitive_g1_fraction="<<frac(primitive1,primitive_short)
+        <<" max_donor_utilization="<<max_donor_utilization
+        <<" max_gap_cauchy_sq_share="<<max_cauchy_utilization
+        <<" B_over_sum_donor_upper="<<(sum_donor_upper ? static_cast<long double>(total)/sum_donor_upper:0)
+        <<" gcd_with_pairs="<<gcd_with_pairs<<" gcd_with_hits="<<gcd_with_hits<<"\n";
+}
+static i128 run(const Sieve& sieve,int t,int p,int y,bool dyadic=false,i128 full_eo=0) {
     int h=t/p, lo=(dyadic ? h/2 : 0);
     // For dyadic mode, d>floor(T/(2p)) iff p*d>T/2. Both long and fourth
     // physical roots then lie in (T/2,T]; the present ledger does not impose parity.
-    auto a=tail(sieve.stock(t,p),dyadic ? t/2 : 0);
+    const auto a_full=sieve.stock(t,p),a=tail(a_full,dyadic ? t/2 : 0);
     const auto b_full=sieve.stock(h,p),b=tail(b_full,lo);
     u64 n=a.size(),m=b.size();
     if(dyadic) {
@@ -249,6 +338,8 @@ static void run(const Sieve& sieve,int t,int p,int y,bool dyadic=false) {
         <<" reservoir_donor_count="<<dec(donor)<<" reservoir_future_energy="<<dec(ef)
         <<" reservoir_utilization="<<(ef?static_cast<long double>(donor)/static_cast<long double>(ef):0)
         <<" reservoir_norm_ceiling="<<(future.empty()?0:std::pow(static_cast<long double>(future.size()),-.25L))<<"\n";
+    assert(!dyadic || full_eo>=eo);
+    gcd_ledger(sieve,t,p,dyadic,a_full,b,b_full,gap,dyadic ? full_eo : eo,ep,bp-bp_diagonal);
     for(int q:sieve.primes) if(2*q>=p && q<p) {
         std::vector<int> bq;
         i128 cq=0,cq_independent=0,mixed_q_gap=0,long_q_gap=0,short_q_gap=0;
@@ -295,6 +386,7 @@ static void run(const Sieve& sieve,int t,int p,int y,bool dyadic=false) {
             <<" off_share_mixed_q_both_endpoints="<<fraction(mixed_q_endpoints-qdiag,bp-bp_diagonal)
             <<"\n";
     }
+    return eo;
 }
 int main() {
     constexpr int largest=1<<17;
@@ -303,9 +395,9 @@ int main() {
         int t=1<<exp, y=int(std::pow(std::log(static_cast<long double>(t)),1.5L));
         auto it=std::upper_bound(sieve.primes.begin(),sieve.primes.end(),y);
         for(int j=1;j<=3;++j) {
-            run(sieve,t,*(it-j),y);
-            run(sieve,t,*(it-j),y,true);
+            const auto full_eo=run(sieve,t,*(it-j),y);
+            run(sieve,t,*(it-j),y,true,full_eo);
         }
     }
-    std::cout<<"PASS: 18 exact full or dyadic old-cutoff cases and all q-divisibility ledgers.\n";
+    std::cout<<"PASS: 18 exact cutoff cases, all q-divisibility, gcd-partition and donor checks.\n";
 }
