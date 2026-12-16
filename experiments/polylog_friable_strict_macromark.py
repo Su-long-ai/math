@@ -662,3 +662,29 @@ if __name__=="__main__":
         assert e-(row+nu/6+(2*g+Fraction(".002"))/4+Fraction(".004")-Fraction(".345"))>Fraction(".04")
         assert e-(row+nu/3+(2*g+Fraction(".002"))/2-Fraction(".46"))>Fraction(".03")
     print("exact primitive local agreement, positive complement and auxiliary character gates passed")
+
+    # Exact phase histograms for shortened wild vectors and tame diagonal.
+    checked_short=0
+    for p,x,y in ((53,384,13),(59,72,13),(61,77,16)):
+        h=x-y
+        assert h%p==0 and gcd(x*y,p)==1
+        m=p*p
+        for lam,t in product((1,2,5,11),(h//p,2,7)):
+            base=lam*pow(x,-1,p)%p
+            direct=Counter((a*(h-p*t)//p)%p for a in range(1,m)
+                           if a*x%p==a*y%p==lam)
+            assert direct=={base*(h//p-t)%p:p}
+            agreement=Counter()
+            for a in range(1,m):
+                if a%p==0: continue
+                k=base*pow(a,-1,p)%p
+                teich=pow(k,p,m)
+                assert pow(teich,p-1,m)==1 and teich%p==k
+                agreement[(a*teich*h//p-a*t)%p]+=1
+            missing=(base*(h//p))%p
+            assert agreement=={z:p for z in range(p) if z!=missing}
+            checked_short+=2
+    for nu in (Fraction(".62"),Fraction(".754")):
+        assert (Fraction(2,3)+Fraction(".008")+(1-nu)/5-Fraction(".23")
+                  < Fraction(".7496")-Fraction(".334")*nu-Fraction(".003"))
+    print("exact short wild packet phase histogram checks:", checked_short)
