@@ -427,3 +427,28 @@ Passed 13,720 reciprocal lifts through depth seven (1,582 at
 \(h\equiv2\bmod4\)), 1,844 negative-index rows, 1,062 true
 mixed minors including 877 nonzero determinants, and 4,200
 exact directional jet divisibilities on a model reciprocal line.
+
+## Verified addition at 18:46 UTC
+
+[Smooth-shell window without an auxiliary prime](../notes/polylog-friable-energy-smooth-shell-window.md).
+The genuine smooth divisor at the root difference controls the
+nonzero-shift score population. For each fixed shift, separating its
+full supported prime part and selecting one extra greedy divisor
+leaves \(T^{1/3+o(1)}\) words. The fixed-difference local maximum
+then gives every signed band down to width \(T^{-.055}\) with
+a square-root root gate, or \(T^{-.12}\) with the full gate.
+Only the proper primitive envelope is used at weight .334.
+One must still exploit the pairing, not just a score maximum.
+
+    python3 -B experiments/polylog_friable_smooth_shell_window.py
+
+Passed 525 scores, 794 true modular recoveries including repeated
+shared factors, 730 short marks, the finite primitive Möbius
+expansion and three centered-band quadrature comparisons. The
+minimum exact high-row exponent margin before enlargement is
+\(3173/1500000\). The bands are tested numerically on finite data.
+
+Read-only check at 18:45 UTC: [the official task record](https://www.goldbach.tech/api/task?lemma=L-goldbach-polylog-friable-dyadic-additive-energy)
+still has no proof, resolution, active claim or pending verification.
+The latest inspected [Goldbach main merge](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/72e86e5f9262e5cb8e897183bf1bff4d768133a0)
+and adjacent verification commits concerned other targets.
