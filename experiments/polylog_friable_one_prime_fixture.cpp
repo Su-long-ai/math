@@ -9,6 +9,7 @@
 #include <map>
 #include <numeric>
 #include <string>
+#include <utility>
 #include <vector>
 using i64 = std::int64_t;
 using u64 = std::uint64_t;
@@ -118,20 +119,25 @@ static std::vector<u64> indicator(const std::vector<int>& a,int h) {
 static i128 squared(const std::vector<u64>& a) {
     i128 z=0; for(u64 x:a) z+=i128(x)*x; return z;
 }
-static i128 energy_small(const std::vector<int>& a,int h) {
+static std::vector<int> tail(const std::vector<int>& a,int lo) {
+    return {std::upper_bound(a.begin(),a.end(),lo),a.end()};
+}
+static i128 energy_small(const std::vector<int>& a,int h,int lo=0) {
     std::vector<u64> s(2*h+1);
-    for(int x:a) { if(x>h) break;
-        for(int y:a) { if(y>h) break; ++s[x+y]; }
-    }
+    const auto begin=std::upper_bound(a.begin(),a.end(),lo);
+    const auto end=std::upper_bound(begin,a.end(),h);
+    for(auto x=begin;x!=end;++x)
+        for(auto y=begin;y!=end;++y) ++s[*x+*y];
     return squared(s);
 }
-static i128 primitive(const Sieve& s,const std::vector<int>& b,int h,int p) {
-    std::map<int,i64> mass;
-    for(int g=1;g<=h;++g) if(s.lp[g]<p && s.mu[g]) mass[h/g]+=s.mu[g];
+static i128 primitive(const Sieve& s,const std::vector<int>& stock,int h,int p,int lo=0) {
+    std::map<std::pair<int,int>,i64> mass;
+    for(int g=1;g<=h;++g) if(s.lp[g]<p && s.mu[g]) mass[{h/g,lo/g}]+=s.mu[g];
     i128 out=0;
-    for(auto [t,k]:mass) if(k) out+=i128(k)*energy_small(b,t);
+    for(auto [bounds,k]:mass) if(k) out+=i128(k)*energy_small(stock,bounds.first,bounds.second);
     assert(out>=0);
     if(h<=170) {
+        const auto b=tail(stock,lo);
         auto f=indicator(b,h); i128 brute=0;
         for(int a:b) for(int b0:b) for(int c:b) {
             int d=a+b0-c;
@@ -141,17 +147,24 @@ static i128 primitive(const Sieve& s,const std::vector<int>& b,int h,int p) {
     }
     return out;
 }
-static void run(const Sieve& sieve,int t,int p,int y) {
-    int h=t/p;
-    auto a=sieve.stock(t,p),b=sieve.stock(h,p);
+static void run(const Sieve& sieve,int t,int p,int y,bool dyadic=false) {
+    int h=t/p, lo=(dyadic ? h/2 : 0);
+    // For dyadic mode, d>floor(T/(2p)) iff p*d>T/2. Both long and fourth
+    // physical roots then lie in (T/2,T]; the present ledger does not impose parity.
+    auto a=tail(sieve.stock(t,p),dyadic ? t/2 : 0);
+    const auto b_full=sieve.stock(h,p),b=tail(b_full,lo);
     u64 n=a.size(),m=b.size();
+    if(dyadic) {
+        assert(lo==(t/2)/p);
+        for(int d:b) assert(t/2<p*d && p*d<=t);
+    }
     auto f=indicator(a,t), rev=f; std::reverse(rev.begin(),rev.end());
     auto ss=conv(f,f,n);
     auto gap=conv(f,rev,n);
     auto triple=conv(ss,rev,u128(n)*n); // signed score H uses triple[t+H].
     auto tetra=conv(gap,gap,u128(n)*n*n); // signed score H uses tetra[2*t+H].
     assert(gap[t]==n && squared(ss)==squared(gap));
-    i128 eo=squared(ss),es=energy_small(b,h),ep=primitive(sieve,b,h,p);
+    i128 eo=squared(ss),es=energy_small(b_full,h,lo),ep=primitive(sieve,b_full,h,p,lo);
     auto bf=indicator(b,h), br=bf; std::reverse(br.begin(),br.end());
     auto bg=conv(bf,br,m); assert(squared(bg)==es);
 
@@ -198,7 +211,7 @@ static void run(const Sieve& sieve,int t,int p,int y) {
     assert(c3*c3<=(eo-gp)*bp);
 
     std::vector<int> future;
-    for(int q:sieve.primes) if(q>p && q<=y && 2*q<=3*p) future.push_back(q);
+    if(!dyadic) for(int q:sieve.primes) if(q>p && q<=y && 2*q<=3*p) future.push_back(q);
     i128 donor=0,ef=0;
     int future_h=0;
     if(!future.empty()) {
@@ -218,7 +231,7 @@ static void run(const Sieve& sieve,int t,int p,int y) {
     const long double center_22=std::sqrt(static_cast<long double>(eo-gp)*bp_ld);
     assert(bp_ld>0 && den>0);
     std::cout<<std::setprecision(11)
-        <<"T="<<t<<" p="<<p<<" y_floor="<<y<<" N="<<n<<" Nshort="<<m
+        <<"T="<<t<<" mode="<<(dyadic ? "dyadic" : "full")<<" p="<<p<<" y_floor="<<y<<" N="<<n<<" Nshort="<<m
         <<" C_p="<<dec(c3)<<" E_old="<<dec(eo)<<" E_short="<<dec(es)
         <<" E_primitive_short="<<dec(ep)
         <<" G_p="<<dec(gp)<<" G_short_p="<<dec(gsp)
@@ -267,7 +280,7 @@ static void run(const Sieve& sieve,int t,int p,int y) {
         auto fraction=[](i128 a0,i128 b0) {
             return b0 ? static_cast<long double>(a0)/static_cast<long double>(b0) : 0;
         };
-        std::cout<<"MARGINAL T="<<t<<" p="<<p<<" q="<<q
+        std::cout<<"MARGINAL T="<<t<<" mode="<<(dyadic ? "dyadic" : "full")<<" p="<<p<<" q="<<q
             <<" C_p_q_div_d="<<dec(cq)<<" N_q_div_d="<<bq.size()
             <<" density_word="<<fraction(cq,c3)<<" density_short="<<fraction(bq.size(),m)
             <<" word_over_short="<<fraction(cq*m,c3*bq.size())
@@ -289,7 +302,10 @@ int main() {
     for(int exp:{11,14,17}) {
         int t=1<<exp, y=int(std::pow(std::log(static_cast<long double>(t)),1.5L));
         auto it=std::upper_bound(sieve.primes.begin(),sieve.primes.end(),y);
-        for(int j=1;j<=3;++j) run(sieve,t,*(it-j),y);
+        for(int j=1;j<=3;++j) {
+            run(sieve,t,*(it-j),y);
+            run(sieve,t,*(it-j),y,true);
+        }
     }
-    std::cout<<"PASS: nine exact old-cutoff cases and all q-divisibility ledgers; all checks held.\n";
+    std::cout<<"PASS: 18 exact full or dyadic old-cutoff cases and all q-divisibility ledgers.\n";
 }
