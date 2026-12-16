@@ -147,3 +147,5 @@ The [ordinary-denominator absolute reciprocal receiver](notes/polylog-friable-en
 The primitive mixed receiver now also records the exact typed (p^3) lift. Its actual vector loads reach the diagonal order through the paid depth sector; the signed bilinear pairing and the coherent physical same-score term are still the missing upper, not an ordinary interval character-sum theorem.
 
 [Primitive Mellin lift](notes/polylog-friable-energy-primitive-mellin-lift.md) now has a same-source exact all-primitive four-factor expansion and a signed (p^{-7/52+o(1)}) local Heilbronn contraction. The remaining stationary-context cost is not paid by this local saving; it is not a new global exponent.
+
+[Higher-depth stationary support](notes/polylog-friable-energy-native-high-depth-context.md) sharpens the normalized local high convolution to (p^{-1}) on at most (p^2) keys. The apparent high-digit filters and completed raw contexts overlap; the true cross-context matrix is not yet bounded.

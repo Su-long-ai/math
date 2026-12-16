@@ -89,6 +89,57 @@ def hs(p, x, y, k, tab):
         assert parameter%p
 
 
+
+def higher_support_check(p, s, low, part, M=2):
+    m = p**s
+    fresh = [part+p**(s-1)*w0 for w0 in range(p)]
+    roots = [(v*pow(M*(low+p*v),-1,m)) % m for v in fresh]
+    assert len(set(roots))==p
+    for v,z in zip(fresh,roots):
+        assert (low*M*z*pow(1-p*M*z,-1,m)-v)%m == 0
+    def exterior_phase(z):
+        zsum=0
+        for degree in range(1,4*s+5):
+            pp, bare = 0,degree
+            while bare%p==0:
+                pp+=1
+                bare//=p
+            e0=degree-1-pp
+            if e0<s:
+                zsum += p**e0*pow(M*z,degree,m)*pow(bare,-1,m)
+        return zsum%m
+    base = exterior_phase(roots[0])
+    for w0,z in enumerate(roots):
+        assert (exterior_phase(z)-base-p**(s-1)*w0*pow(low,-1,p))%m==0
+    logs=[wild_full(p,s+1,z) for z in roots]
+    classes = {v%p**(s-1) for v in logs}
+    assert len(classes)==p
+    assert len({v%p**(s-2) for v in logs})==1
+    if s<=3:
+        # The free phase depending only on the low digit is arbitrary.
+        weights=[e(p,w0*w0+2*w0) for w0 in range(p)]
+        for k in range(m):
+            val=sum(weights[W%p]*e(m,(k-logs[W%p])*W) for W in range(m))
+            want=p**(s-1) if k%p**(s-1) in classes else 0
+            assert abs(abs(val)-want)<1e-7
+    return len(classes)*p
+
+
+def wild_full(p, j, v):
+    m=p**j
+    z=(v*pow(teich(p,j,v),-1,m)-1)%m//p
+    total=0
+    for degree in range(1,4*j+5):
+        pp,bare=0,degree
+        while bare%p==0:
+            pp+=1
+            bare//=p
+        power=degree-1-pp
+        if power<j-1:
+            total+=(-1)**(degree+1)*p**power*pow(z,degree,m)*pow(bare,-1,m)
+    return total%(p**(j-1))
+
+
 def main():
     itotal=etotal=hs_total=0
     for p in (5,7,11):
@@ -110,6 +161,10 @@ def main():
                 if y%p:
                     hs(p,x,y,2,tab)
                     hs_total+=1
+    high=sum(higher_support_check(p,s,low,part)
+             for p in (5,7) for s in (2,3) for low in (1,2)
+             for part in (1,min(3,p-1)))
+    print("PASS: high-depth exact Fourier support keys:",high)
     assert itotal and etotal and hs_total
     print("PASS: primitive inner / exterior / joint signed HS cases:",
           itotal, etotal, hs_total)
