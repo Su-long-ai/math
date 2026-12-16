@@ -345,3 +345,11 @@ The [single-new-prime note §5](../notes/polylog-friable-energy-one-prime-increm
 ## 02:16 UTC — exact current-index reservoir and raw phase obstruction
 
 The [one-prime receiver §6–7](../notes/polylog-friable-energy-one-prime-increment.md#6-raw-termwise-preserving-polynomial-phases-are-formally-trivial) now shows that a fixed-degree raw termwise-preserving phase is formally trivial at every prime-power depth on the full true dyadic stock. It also moves the future reservoir to the contemporaneous primitive-core cutoff via actual common tags, but incurs the exact tag-layer multiplicity or a factorial boundary cost. Neither is a same-source global upper. Docs only.
+
+
+## 02:24 UTC — real finite 3+1 test and limits of cutoff bookkeeping
+
+[One-prime §§8–9](../notes/polylog-friable-energy-one-prime-increment.md#8-height-corrected-reservoir-and-an-arbitrary-order-bookkeeping-obstruction)
+records the positive soft-height same-index donor, its harmless terminal palette extension, and a formal arbitrary-prime-order obstruction: the existing gap ledger and exact gcd-multiplier bookkeeping alone allow fixed-power growth. The formal obstruction is not a true smooth additive word family.
+
+Standalone development commit [56160d71](https://github.com/Su-long-ai/math/commit/56160d71d8354635ac460459c618cc5d07f8d613) passed [exact Actions 49700631804](https://github.com/Su-long-ai/math/actions/runs/49700631804/job/153096805725) on nine genuine smooth cutoff pairs. At these finite and much denser-than-asymptotic heights, the normalized mixed $3+1$ ratio is 0.388–0.485 and the centered projected cubic $L^2$ inequality is close to saturated. The explicit true two-by-two dilation-gap receiver is a separate possible source. No global exponent improvement or new main code test.

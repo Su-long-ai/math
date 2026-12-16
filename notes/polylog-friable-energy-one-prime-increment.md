@@ -431,3 +431,110 @@ This exact tagged-current-cutoff identity has not led to
 a triangular bound for the whole stock. It separates the
 real common-tag obstacle from the artificial forward-index
 lag of the untagged reservoir.
+
+
+## 8. Height-corrected reservoir and an arbitrary-order bookkeeping obstruction
+
+Put a positive soft height on each actual four-root word, with weight
+\((1+\max_i a_i/T)^{-A}\), for fixed \(A>4\). This is exactly a
+positive integral of the sharp energies at height \(H\) against
+\((A/T)(1+H/T)^{-A-1}dH\). All the preceding multilinear inequalities
+may use the same height integral and Hölder. A bank lift by \(q/p\in
+[1,2]\), from short center \(T/p\) to full center \(T\), now costs
+between \(2^{-A}\) and \(1\) at the **same** center, so the sharp-height
+shift is not required in the exact tagged donor inequality. If
+\(p\) approaches the final physical cutoff \(y\), allow auxiliary
+common-gcd multipliers up to \(2y\), while keeping the primitive core
+cutoff bounded by \(y\). The endpoint then dominates the original
+energy. There is no mixed increment to pay for an auxiliary prime.
+These fixes leave the common-tag multiplicity unchanged.
+
+More specifically, the following is a **formal counting obstruction**,
+not a smooth-additive counterexample. Let \(L=\log X\),
+\(P\asymp L^{3/2}\), \(M\asymp P/\log P\) top primes, and
+\(K\asymp cL/\log P\) with small fixed \(c>0\). Fix \(\beta<3/4\)
+near \(3/4\) and \((\beta+1/3)/4<\alpha<1/3\); put
+\(\mu=P^{-\alpha}\). Model a primitive sector of exact support
+\(J\) in the top-prime bank by \(H^\beta\mu^{|J|}\) when
+\(|J|\le K\). A palette \(I\) then has primitive mass
+\[
+ H^\beta F(|I|),\qquad F(k)=\sum_{j\le K}\binom{k}{j}\mu^j.
+\]
+For **any** insertion order \(F(k+1)-F(k)\le\mu F(k)\).
+Yet the \(j=K\) term gives \(F(M)\ge X^{c(1/3-\alpha)+o(1)}\)
+if \(K\sim cL/\log P\). Add positive common-gcd orbits by an exact
+convolution over actual smooth multipliers; on polynomial heights
+the model has the usual \(P^{-\beta}\) short/full scale. For instance,
+take \(H\ge X^\zeta\) and \(c\ll\zeta\), so the top-support product
+threshold \((2P)^{|J|}\) stays far below the active height. The
+omitted multiplier tail has relative power decay by taking a
+Rankin exponent strictly between \(2/3\) and \(\beta\) for this
+top-prime bank (a direct \(g^{-\beta'}\) Euler factor also works
+for any fixed \(\beta'>2/3\)).
+
+A modeled primitive event can additionally be marked by all
+\(R\)-element selections of future gap tags outside its own prime
+support \(J\), with equal mass, where
+\(R\asymp M P^{\beta-4\alpha}=o(K)\) (choose the constant large).
+Represent each tag set by the actual product of its distinct bank
+primes. Every such product is \(X^{o(1)}\) and the p-divisibility
+fraction for an unused prime is comparable to \(P^{\beta-4\alpha}\).
+Thus the generic divisor budget and the centered cubic bound with
+the short scale \(P^{-\beta}\) permit the relative increment \(\mu\)
+at every insertion. There is no contradiction to positive gcd
+convolution, true multiplier donor counting, the soft height, or
+permuting the order of insertion. But the tags and masses here are
+**not shown to arise from a single actual additive quartet**.
+A useful stronger bound must couple the shorter common factors
+to genuine congruences of the old roots, or introduce other
+arithmetical information beyond these scalar ledgers.
+
+## 9. Finite exact fixture on real smooth stocks
+
+[Standalone source at 56160d71](https://github.com/Su-long-ai/math/blob/56160d71d8354635ac460459c618cc5d07f8d613/experiments/polylog_friable_one_prime_fixture.cpp)
+and [GitHub Actions exact run](https://github.com/Su-long-ai/math/actions/runs/49700631804/job/153096805725)
+use all positive \(<p\)-smooth integers up to the literal long and
+short heights, not a random or residue-selected subset. For each
+of three top cutoff choices at \(T=2^{11},2^{14},2^{17}\), exact
+integer NTT/CRT, direct sums and low-height brute force check the
+unbalanced \(3+1\) ledger, both true energies, p-divisible gaps,
+Möbius primitive short energy, and projected-cubic variance.
+The ratios \(C_p/(E^{3/4}E_{\rm short}^{1/4})\), by increasing \(T\), were
+\[
+ \begin{array}{c|c|c}
+ T &p& \text{ratio}\\ \hline
+ 2048&19,17,13&.455112,\ .462361,\ .485364\\
+ 16384&29,23,19&.410205,\ .432770,\ .450705\\
+ 131072&37,31,29&.387611,\ .403787,\ .407695
+ \end{array}
+\]
+Here \(pG_p/E\) is \(1.117\)--\(1.365\), the normalized
+projected cubic squared \(L^2\) relative to \(\int AV\) is
+\(0.99377\)--\(0.99953\), and the primitive fraction of short
+energy is \(0.320\)--\(0.598\). For the six nonempty future
+banks, the exact donor utilization in the actual larger
+future-cutoff energy is only \(0.00457\)--\(0.00652\).
+The normalized cubic times \(p^{7/48}\) lies in \(0.656\)--\(0.706\).
+These are **finite** observations. For example at \(131072,37\)
+the long stock contains 6948 roots, vastly denser than its
+asymptotic cardinal exponent \(1/3\). A featureless finite dense
+model would already produce a similar normalized scale
+\(p^{-1/4}\); neither the promising ratio nor the observed
+nearly saturated \(L^2\) inequality is asymptotic evidence.
+
+A distinct exact receiver uses the actual two-by-two gap
+\[
+ B_p=\sum_j r_{A-A}(p j)r_{B-B}(j)
+    =\int |F|^2|G(p\theta)|^2
+\]
+for long \(A\) and short \(B\), retaining raw physical shifts
+\(p j\) and \(j\); this is not the fixture's sixth-order
+\(D_p=\int P_p|F|^4\,|G(p\theta)|^2\). Orthogonality
+\(P_pF=0\) gives \(C_p^2\le(E-G_p)B_p\): subtract
+\(P_p|F|^2\) in \(\int |F|^2F\overline{G(p\theta)}\) and apply
+Cauchy. The term \(j=0\) is just \(|A||B|\) and lies below
+the target power. For \(p\asymp L^{3/2}\) on a comparable
+common height/energy bench, a bound on the off-diagonal
+\(\sum_p B_p/E\ll L^{1/2-\epsilon}\) would pay the top-bank
+aggregate by Cauchy. This is an analytic target on true
+pair-dilation couplings, not a proved estimate.
