@@ -162,6 +162,34 @@ def real_gram_and_native_diagonal():
     assert native_diag>0 and false_diagonal>0 and native_nonzero>0
     print("true mark diagonal, nonzero, false unmarked diagonal",native_diag,native_nonzero,false_diagonal)
 
+    # Reindex each genuine color histogram separately, rather than
+    # requiring two different colors' top physical addresses to match.
+    native_rows=defaultdict(lambda:defaultdict(dict))
+    for (h,S,r,a,b), entries in buckets.items():
+        native_rows[h,S][a,b][r]=len(entries)
+    gained=0
+    disjoint_champion=0
+    for (h,S),colors in native_rows.items():
+        B=sum(sum(vals.values()) for vals in colors.values())
+        physical=defaultdict(int)
+        aligned=defaultdict(int)
+        heads=[]
+        for vals in colors.values():
+            ordered=sorted(vals,key=lambda r:(-vals[r],r))
+            heads.append(ordered[0])
+            for rank,r in enumerate(ordered):
+                physical[r]+=vals[r]
+                aligned[rank]+=vals[r]
+        PA=sum(v*v for v in physical.values())
+        AA=sum(v*v for v in aligned.values())
+        assert AA>=PA and B*B<=len(aligned)*AA
+        gained+=AA-PA
+        disjoint_champion+=int(len(set(heads))>1)
+        if len(aligned)==1:
+            assert AA==B*B
+    assert gained>0 and disjoint_champion>0
+    print("true color rank-alignment gain and distinct champions",gained,disjoint_champion)
+
 if __name__=="__main__":
     V=[]
     for T in (96,192,512,1024,2048):
