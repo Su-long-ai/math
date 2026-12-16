@@ -355,15 +355,65 @@ static void orthogonal_gap_ledger(const Sieve& sieve,int t,int p,int cutoff,bool
     }
 }
 
+struct AltSumCell {
+    int residue;
+    u64 aa,bb;
+};
 struct MatchAxisRow {
     int modulus;
     std::vector<u64> a_counts,b_counts;
+    std::vector<int> b_root;
+    std::vector<std::vector<AltSumCell>> sum_cells;
+    bool alternate=false;
+    i128 sum_c=0,sum_single=0,sum_single_small=0,sum_b_off=0,sum_donor_gpn=0;
+    i128 h_single_iter=0,h_single_small_iter=0,dual_single=0;
+    i128 dual_h_small=0,dual_sum_small=0,dual_both_small=0;
     i128 c=0,independent=0,b1=0,b_ge2_error=0;
     i128 active_cells=0,single_cells=0,multi_cells=0,a_off_active_multi=0,b_off_active_multi=0;
     i128 b_off_all=0,donor_gpn=0,donor_gpn_ref=0,b_off_reference=0;
     std::array<i128,7> k_cum{};
-    MatchAxisRow(int n):modulus(n),a_counts(n),b_counts(n) {}
+    MatchAxisRow(int n):modulus(n),a_counts(n),b_counts(n),b_root(n) {}
 };
+static void build_sum_matching(MatchAxisRow& row,int t,int p,
+                               const std::vector<int>& a,const std::vector<u64>& f,
+                               const std::vector<std::vector<int>>& b_by_sum) {
+    const int n=row.modulus,pn=p*n;
+    row.sum_cells.resize(2*t+1);
+    std::vector<u64> pn_count(pn);
+    std::vector<int> touched;
+    for(int sum=2;sum<=2*t;++sum) {
+        const auto& b_first=b_by_sum[sum];
+        std::fill(row.a_counts.begin(),row.a_counts.end(),0);
+        std::fill(row.b_counts.begin(),row.b_counts.end(),0);
+        const int min_first=std::max(1,sum-t),max_first=std::min(t,sum-1);
+        touched.clear();
+        for(auto it=std::lower_bound(a.begin(),a.end(),min_first);it!=a.end()&&*it<=max_first;++it) {
+            const int x=*it;
+            if(!f[sum-x]) continue;
+            if(!b_first.empty()) ++row.a_counts[x%n];
+            const int u=x%pn;
+            if(!pn_count[u]) touched.push_back(u);
+            // Increment counts ordered nonself pairs in the same residue mod pn.
+            row.sum_donor_gpn+=2*i128(pn_count[u]);
+            ++pn_count[u];
+        }
+        for(int u:touched) pn_count[u]=0;
+        if(b_first.empty()) continue;
+        for(int x:b_first) ++row.b_counts[x%n];
+        auto& cells=row.sum_cells[sum];
+        for(int res=0;res<n;++res) {
+            const u64 aa=row.a_counts[res],bb=row.b_counts[res];
+            if(!bb) continue;
+            cells.push_back({res,aa,bb});
+            row.sum_c+=i128(aa)*bb;
+            row.sum_b_off+=i128(bb)*(bb-1);
+            if(bb==1) {
+                row.sum_single+=aa;
+                if(aa<=4) row.sum_single_small+=aa;
+            }
+        }
+    }
+}
 static void matching_axis_ledger(const Sieve& sieve,int t,int p,int y,bool dyadic,
                                   const std::vector<int>& a,const std::vector<int>& b,
                                   const std::vector<u64>& f,const std::vector<u64>& gap,
@@ -376,17 +426,27 @@ static void matching_axis_ledger(const Sieve& sieve,int t,int p,int y,bool dyadi
     constexpr std::array<int,7> limits{1,2,4,8,16,32,64};
     std::vector<MatchAxisRow> rows;
     for(int n:{1,q,r,q*r}) rows.emplace_back(n);
+    // Two legitimate products and nearby legitimate prime controls.
+    const bool test_alternate=(t==2048 && p==13) || (t==16384 && p==19);
+    if(test_alternate) {
+        assert(r<=y);
+        for(auto& row:rows) row.alternate=(row.modulus==q || row.modulus==q*r);
+    }
     // B pairs: from the new corner to an old corner with oriented gap h.
-    std::vector<std::vector<int>> b_by_gap(2*t+1);
+    std::vector<std::vector<int>> b_by_gap(2*t+1),b_by_sum;
+    if(test_alternate) b_by_sum.resize(2*t+1);
     for(int d:b) for(int x:a) {
         const int new_root=p*d, hh=new_root-x;
         assert(hh && hh%p!=0);
         b_by_gap[t+hh].push_back(new_root);
+        if(test_alternate) b_by_sum[new_root+x].push_back(new_root);
         // Completely independent horizontal-vs-vertical orientation:
         // the axis k=new-old is the one required to be divisible by n.
         const i128 old_gap_count=gap[t-hh];
         for(auto& row:rows) if(hh%row.modulus==0) row.independent+=old_gap_count;
     }
+    if(test_alternate)
+        for(auto& row:rows) if(row.alternate) build_sum_matching(row,t,p,a,f,b_by_sum);
     std::vector<int> a_first;
     a_first.reserve(a.size());
     for(int hh=-t;hh<=t;++hh) {
@@ -405,7 +465,10 @@ static void matching_axis_ledger(const Sieve& sieve,int t,int p,int y,bool dyadi
             std::fill(row.a_counts.begin(),row.a_counts.end(),0);
             std::fill(row.b_counts.begin(),row.b_counts.end(),0);
             for(int x:a_first) ++row.a_counts[x%n];
-            for(int x:b_first) ++row.b_counts[x%n];
+            for(int x:b_first) {
+                ++row.b_counts[x%n];
+                if(row.alternate) row.b_root[x%n]=x;
+            }
             for(int res=0;res<n;++res) {
                 const u64 aa=row.a_counts[res],bb=row.b_counts[res];
                 if(bb>1) row.b_off_all+=i128(bb)*(bb-1);
@@ -421,6 +484,27 @@ static void matching_axis_ledger(const Sieve& sieve,int t,int p,int y,bool dyadi
                     row.a_off_active_multi+=i128(aa)*(aa-1);
                     row.b_off_active_multi+=i128(bb)*(bb-1);
                 }
+            }
+            if(row.alternate) for(int x:a_first) {
+                const int residue=x%n;
+                if(row.b_counts[residue]!=1) continue;
+                ++row.h_single_iter;
+                const bool h_small=row.a_counts[residue]<=4;
+                if(h_small) ++row.h_single_small_iter;
+                const int new_root=row.b_root[residue], old_b=new_root-hh, old_c=x-hh;
+                const int sum=x+old_b;
+                assert(old_b>=1 && old_b<=t && f[old_b] && old_c>=1 && old_c<=t && f[old_c]);
+                assert(sum==new_root+old_c && sum>=2 && sum<=2*t);
+                const auto& cells=row.sum_cells[sum];
+                const auto cell=std::lower_bound(cells.begin(),cells.end(),residue,
+                    [](const AltSumCell& cell0,int r0){return cell0.residue<r0;});
+                assert(cell!=cells.end() && cell->residue==residue && cell->aa>0 && cell->bb>0);
+                if(cell->bb!=1) continue;
+                ++row.dual_single;
+                const bool sum_small=cell->aa<=4;
+                if(h_small) ++row.dual_h_small;
+                if(sum_small) ++row.dual_sum_small;
+                if(h_small && sum_small) ++row.dual_both_small;
             }
         }
     }
@@ -460,6 +544,30 @@ static void matching_axis_ledger(const Sieve& sieve,int t,int p,int y,bool dyadi
             <<" G_p_n_share="<<frac(row.donor_gpn,gp-i128(nold)*nold)
             <<" matching_over_G_p_n="<<frac(row.b1,row.donor_gpn)
             <<" nonzero_match_no_G="<<(row.b1>0 && row.donor_gpn==0)<<"\n";
+        if(row.alternate) {
+            assert(row.sum_c==row.c && row.sum_b_off==row.b_off_all);
+            assert(row.sum_donor_gpn==row.donor_gpn);
+            assert(row.h_single_iter==row.b1 && row.h_single_small_iter==row.k_cum[2]);
+            assert(row.dual_single<=std::min(row.b1,row.sum_single));
+            assert(row.dual_single>=row.b1+row.sum_single-row.c);
+            assert(row.dual_h_small<=row.h_single_small_iter && row.dual_sum_small<=row.sum_single_small);
+            assert(row.dual_both_small<=std::min(row.dual_h_small,row.dual_sum_small));
+            std::cout<<"MATCH_ALTERNATE T="<<t<<" mode="<<(dyadic ? "dyadic" : "full")
+                <<" p="<<p<<" n="<<n<<" legal_future=1"
+                <<" C_n="<<dec(row.c)<<" C_alt_sum="<<dec(row.sum_c)
+                <<" h_single="<<dec(row.b1)<<" sum_single="<<dec(row.sum_single)
+                <<" h_single_A_le4="<<dec(row.k_cum[2])<<" sum_single_A_le4="<<dec(row.sum_single_small)
+                <<" both_single="<<dec(row.dual_single)
+                <<" both_single_A_h_le4="<<dec(row.dual_h_small)
+                <<" both_single_A_sum_le4="<<dec(row.dual_sum_small)
+                <<" both_single_both_A_le4="<<dec(row.dual_both_small)
+                <<" h_single_rescued_by_sum="<<dec(row.b1-row.dual_single)
+                <<" sum_single_rescued_by_h="<<dec(row.sum_single-row.dual_single)
+                <<" h_single_rescued_by_sum_share="<<frac(row.b1-row.dual_single,row.b1)
+                <<" both_single_share_all="<<frac(row.dual_single,row.c)
+                <<" B_off_difference="<<dec(row.b_off_all)<<" B_off_sum="<<dec(row.sum_b_off)
+                <<" G_p_n_off_difference="<<dec(row.donor_gpn)<<" G_p_n_off_sum="<<dec(row.sum_donor_gpn)<<"\n";
+        }
     }
 }
 static i128 run(const Sieve& sieve,int t,int p,int y,bool dyadic=false,i128 full_eo=0) {
@@ -627,5 +735,5 @@ int main() {
             run(sieve,t,*(it-j),y,true,full_eo);
         }
     }
-    std::cout<<"PASS: 18 exact cutoff cases; marginal, gcd, donor, orthogonal gaps and 48 moderate matching-axis ledgers.\n";
+    std::cout<<"PASS: 18 exact cutoff cases; 48 matching-axis ledgers and 8 same-word alternate-sum audits.\n";
 }
