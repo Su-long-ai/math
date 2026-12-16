@@ -811,3 +811,7 @@ The [cycle supplier](../notes/polylog-friable-energy-trace-marked-cycles.md) use
 ### 08:19 UTC: a uniform real progression gain to the square-root index scale
 
 The [layered contour proof](../notes/polylog-friable-energy-layered-mellin-short-ap.md) uses genuine short product moments over the *same* time and unit residue bank. It saves a fixed power relative to real index capacity on every polynomial interval/AP width H/m>V^(1/2+fixed margin), not just a near-full shortness window. The sharper top moment and its Markov loss both use the enlarged product height. This result is distinct from an assertion at the square-root endpoint or a global energy gain.
+
+### 08:24 UTC: surviving literal rough valuation-one factors and full-cycle count
+
+[Whole-path true trace](../notes/polylog-friable-energy-trace-marked-cycles.md) now uses a bipartite degree dyad to preserve E/N losslessly up to logs, pays concrete low-union cycles and the entire .62–.76 short quotient band on actual low score rows. Genuine quotient size, small-prime mass, and powerful mass exclusions force a valuation-one ordinary (>log²) divisor >T^.02 on every retained excess edge, unit to both full roots and the remaining cofactor. [Restricted native labels](../notes/polylog-friable-energy-restricted-label-trace.md) now pay the full powerful part at the higher weight; the remaining native labels also contain a genuine lower-top singleton product. Ordinary unmasked sign/alias and coupling of singleton rows are still unpaid.

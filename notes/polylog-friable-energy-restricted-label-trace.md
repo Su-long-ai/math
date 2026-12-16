@@ -117,11 +117,18 @@ Equation (1) holds with room; one may put the cut at
   Rankin exponent is \(1/6\); the remaining smooth
   cofactor costs exponent \(1/3\). In each actual size
   bin the count is \(X^{o(1)}D^{1/3}V^{-1/6}\).
-* Labels divisible by an actual square \(v^2\ge d^{.26}\).
-  The true \(v\) is smooth. Its size bin and the remaining
-  smooth cofactor have product count
-  \(X^{o(1)}V^{1/3}(D/V^2)^{1/3}\). Again the aggregate
-  saving is \(D^{-.26/6}\).
+* Labels whose entire powerful part
+  \(\prod_{p:v_p(d)\ge2}p^{v_p(d)}\) is at least
+  \(d^{.26}\). A true smooth powerful number
+  of height \(V\) can be written \(u^2v^3\)
+  with both factors smooth and \(v\) squarefree.
+  Its count is at most \(X^{o(1)}V^{1/6}
+  \sum_{v\ {\rm smooth}}v^{-1/2}\ll X^{o(1)}V^{1/6}\).
+  The remaining smooth cofactor of the label
+  then costs \((D/V)^{1/3}X^{o(1)}\), giving
+  the same total \(D^{-.26/6}\) gain. This
+  includes, but is not restricted to, a single
+  actual square divisor of that size.
 
 The finite union of the two families still has that count,
 so (2) applies to it. In particular if the **full** smooth
@@ -130,8 +137,8 @@ the restricted score weight is exactly \(h_B^{.334}\).
 A near-critical total trace at that weight can therefore
 be reduced to the complementary actual score parts:
 they are mostly supported above the small prime cutoff,
-and have no square divisor occupying .26 of their
-logarithmic size. Neither statement requires the cutoff
+and their full powerful part occupies less than
+.26 of their logarithmic size. Neither statement requires the cutoff
 on roots to be weakened, and neither gives a sparse count
 for the full top-squarefree bank.
 

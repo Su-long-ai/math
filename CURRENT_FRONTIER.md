@@ -46,6 +46,9 @@ The [restricted true-label trace](notes/polylog-friable-energy-restricted-label-
 
 A [true marked-cycle supplier](notes/polylog-friable-energy-trace-marked-cycles.md) shows that a medium-bank failure of the higher pair trace produces genuine primitive 24-cycles whose labels contribute a fixed new prime mass against a whole half-path, not just against one neighboring label. The actual lcm is large, but the distinct edge congruences cannot be combined into one scalar reading without a new argument.
 
+The [genuine rough ordinary factor](notes/polylog-friable-energy-trace-marked-cycles.md#on-the-low-rows-a-uniform-genuinely-rough-ordinary-carrier) is now forced on the same surviving medium trace edges: the short-quotient sectors and powerful/low-palette tails are paid, leaving a coprime valuation-one rough component of size (>T^{.02}). The bipartite cycle count preserves the original edge normalization, and the actual full low-union cycles are separately paid. No common ordinary residue across trace rows follows.
+
+
 An [actual layered Mellin contour](notes/polylog-friable-energy-layered-mellin-short-ap.md) strengthens the genuine uniform smooth interval/AP cap over its whole polynomial index range above the square-root scale with a fixed margin. Both the product height and its Markov cost use the same factor length, and every layer pays its true bad-set width. This is not a whole-angle energy bound.
 
 

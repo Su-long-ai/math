@@ -349,7 +349,7 @@ def true_restricted_label_stock():
             while q%p==0:
                 q//=p
                 e+=1
-            sq*=p**(2*(e//2))
+            if e>=2: sq*=p**e
         if lo**50>=d**13 or sq**50>=d**13:
             ds.append(d)
     tags={h:max(d for d in ds if h%d==0) for h in sm}
@@ -450,6 +450,46 @@ def exact_layered_product_alias():
         checks+=1
     return checks
 
+
+def low_trace_ordinary_margins():
+    c=Fraction(1,3)
+    b0,gamma,k=map(Fraction,(".7496",".334",".001"))
+    vals=[]
+    for nu in map(Fraction,(".62",".65",".75",".76")):
+        cutoff=2*(b0-c-(gamma+c/2)*nu)-k-Fraction(".002")
+        g=max(0,1+k+(gamma-2*c)*nu-b0)
+        assert c+(gamma+c/2)*nu+(cutoff+k)/2==b0-Fraction(".001")
+        ordinary=cutoff-4*g-Fraction(".004")
+        assert cutoff>Fraction(".06") and ordinary>Fraction(".0241")
+        vals.append(ordinary)
+    a=b0-c-gamma*Fraction(".65")
+    assert 3*(24*a-8+Fraction(23,3)*Fraction(".65"))==Fraction("5.29")
+    assert 72*a==Fraction("14.34")
+    return (*vals,3*(24*a-8+Fraction(23,3)*Fraction(".65")),72*a)
+
+
+def actual_ordinary_valuation_one():
+    a,b=384,13
+    ps=(2,3,5,7,11,13,17)
+    T=1024
+    assert log(T)**1.5>max(ps)
+    assert all(factor_ymask(x,ps)[1]==1 for x in (a,b))
+    d,q=7,53
+    h=a-b
+    assert log(T)**2<q and h==d*q and gcd(a*b*d,q)==1 and h%(q*q)
+    assert a*pow(b,-1,q*q)%(q*q)==(1+q*d*pow(b,-1,q*q))%(q*q)
+    k=53**3*59
+    pp,ord_part,rr=1,1,k
+    for p in (53,59):
+        a0=0
+        while rr%p==0:
+            rr//=p
+            a0+=1
+        if a0==1: ord_part*=p
+        elif a0>=2: pp*=p**a0
+    assert rr==1 and pp*ord_part==k and ord_part==59 and gcd(ord_part,k//ord_part)==1
+    return q,ord_part
+
 def fine_digits():
     r=101
     c=(r-1)//2
@@ -483,5 +523,7 @@ if __name__=="__main__":
     print("true cycle half-lcm checks and density margins:", *true_marked_cycle())
     print("exact layered Mellin spectral and contour margins:", *layered_mellin_margins())
     print("layered real product alias/kernel controls:", exact_layered_product_alias())
+    print("low trace ordinary factor and union exponent margins:", *low_trace_ordinary_margins())
+    print("actual ordinary unit and valuation-one witnesses:", *actual_ordinary_valuation_one())
     print("exact macro transfer, conditional trace and small-cap margins verified")
     print("fine cubic-base digit numerator and energy:",*fine_digits())
