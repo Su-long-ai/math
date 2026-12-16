@@ -631,3 +631,30 @@ same-height shape map with its sign and
 supply limits. Required weighted repeated-gcd
 moment is not paid. No global exponent
 or official proof status changes.
+
+
+## 05:38 UTC: exact weighted owner-pose transfer and genuine diagonal obstruction
+
+[Finite owner-pose tilt](../notes/polylog-friable-energy-owner-tilt.md)
+compares the two actual owner poses at each prime-power depth
+and proves the proper weighted cross first moment at finite
+height **including its physical diagonals**. In a separate
+absolute count, primitive imbalanced words with too few private
+valuation-one marks pay \(T^{2/5+a+O(\epsilon+\kappa)+o(1)}\)
+under the bank tilt \(p^a\), \(1/3<a<.35\). Choose the smaller
+internal gcd and its two powerful residual roots first; the
+literal score pins the larger gcd among actual divisors,
+and a binary quadratic norm completes the other pair.
+
+Deleting both ordered and reversed pair diagonals does not
+preserve the weighted comparison. The complete genuine
+\(5\)-smooth height-8 score-11 inventory already has all four
+two-prime owner profiles isolated and a positive mixed-pose
+coefficient with no matching nontrivial comparator.
+[Exact development CI](https://github.com/Su-long-ai/math/actions/runs/49727601455/job/153185770080)
+verified 379 score cells, including genuine unequal valuation
+depths and common powers. The large primitive self trace can
+exceed the whole target by a fixed power. A height cap on
+selected gcd products pays the resulting trace only until
+the primary degree saturates; the intermediate singleton
+degree is the next test, not a claimed proof.

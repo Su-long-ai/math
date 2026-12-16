@@ -1,0 +1,22 @@
+name: Smooth owner-pose tilt ledger
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/polylog-owner-tilt
+      - main
+    paths:
+      - 'experiments/polylog_friable_owner_tilt.py'
+      - '.github/workflows/polylog-owner-tilt.yml'
+permissions:
+  contents: read
+jobs:
+  exact-owner-tilt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check exact PSD and refute a collision-free comparison on the full genuine smooth fixture
+        run: python3 experiments/polylog_friable_owner_tilt.py

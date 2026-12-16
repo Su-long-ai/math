@@ -30,7 +30,9 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
-[Current resume checkpoint](checkpoints/polylog-friable-energy-2026-12-15-native-moments.md) (05:10 UTC, 16 December): verified source revisions, the true arch-free gate and two-fresh-prime comparison, and the still-open high-conductor step.
+[Current resume checkpoint](checkpoints/polylog-friable-energy-2026-12-15-native-moments.md) (05:38 UTC, 16 December): exact owner-pose first moment, unconditional low-private sector, and the outstanding diagonal deficit.
+
+[Finite owner-pose tilt](notes/polylog-friable-energy-owner-tilt.md): the desired weighted cross first moment is exact with both physical diagonals retained. The low-private imbalanced sector is below the target by a separate binary powerful count. The exact full smooth singleton fixture rules out deleting the tilted comparator diagonal.
 
 [True two-fresh-prime comparison](notes/polylog-friable-energy-bernoulli-second-variation.md): separates private source marks from repeated-pair output marks with an exact finite radial kernel. Real polylog-width AP sparsity and short residual shape maps are available; the relative repeated-gcd moment is still unpaid.
 
