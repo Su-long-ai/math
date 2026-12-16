@@ -690,3 +690,47 @@ signed kernel only if that kernel's variables and lower
 transfer use these actual same-color books. It is not a signed
 four-factor bound and does not yet remove the coherent native
 rank term.
+
+## 13. A native signed moment consequence (not a constant-mode comparison)
+
+For a good true row from §12, let \(\mu_c\) be the normalized
+actual first-root distribution in color c. If \(F_c\) is any
+fixed bounded weight of magnitude at most 1 on this actual
+book list, set
+\(U_c(a)=\int F_c(x)e_R(ax)\,d\mu_c(x)\).
+For any fixed \(1\le k\le4\) and any divisor \(R\mid S\)
+with \(S/R\le T^{.000001}\),
+\[
+ \mathbb E_{c\sim b_c/B}\ \mathbb E_{a\bmod R}^{*}
+                        |U_c(a)|^{2k}\ll T^{-.000002+o(1)}.
+\]
+Indeed expand the signed \(2k\)-fold product on independent
+actual books of the common color, then evaluate the complete
+unit average by the *literal* Ramanujan sum at their signed
+linear combination \(Z\) of first roots. For the fixed
+coefficient vector in this expansion, the probability of
+\(g=(S,Z)\ge S/T^{.000005}\) is
+\(T^{-.000002+o(1)}\) by the §12 conditional residue bound
+and the divisor-many eligible g choices. On the other tuples
+\((R,Z)\le g\le R T^{-.000004}\); hence the exact normalized
+Ramanujan absolute is \(T^{-.000004+o(1)}\).
+The original dependent color law and literal Fourier
+coefficients are maintained throughout. Jensen gives the
+same bound for the full normalized primitive h-row after
+mixing colors with their actual weights. This yields a
+genuine **energy-weighted signed angular moment on the
+near-full native labels** (the bad rows have already lost a
+fixed power of the true excess).
+
+Two transfers are still missing. First the protected native
+common-frequency diagonal of the original strict comparison
+has \(Z=0\) identically by its own equality; it cannot be
+replaced by independent first-root draws from this lemma.
+Second choosing a subpower divisor Q of S at random doesn't
+automatically give a power \(Q^{-c}\) at the small label:
+a fixed positive fraction of separating primes yields only
+\(\exp(-\Omega(\omega(Q)))\) for the event of choosing
+none of them, which is \(Q^{-o(1)}\) at the top-prime scale.
+Thus the present power improvement is genuinely on full
+or near-full native labels and is not an asserted completion
+of the subpower-label full-angle route.
