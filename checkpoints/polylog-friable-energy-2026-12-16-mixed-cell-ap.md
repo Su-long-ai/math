@@ -801,3 +801,36 @@ At 23:07 UTC the [official task](https://www.goldbach.tech/api/task?lemma=L-gold
 was unresolved with no proof, active claim or pending verification.
 The [six-commit upstream comparison](https://github.com/CGandGameEngineLearner/goldbach-proofs/compare/fe351498989ea74b1b33117d0cb7d89c6acb845a...0fe3c7a2a63c75e2f72ac42f8d7d5db9269aed6b)
 did not modify this target.
+
+## Verified addition at 23:24 UTC
+
+[Common weighted feature lifts](../notes/polylog-friable-energy-common-feature-lift.md).
+With \(k/\sqrt{\log h}\to\infty\) of polylogarithmic size, a
+hypothetical large actual row supplies many bounded matching
+weighted vectors on any polynomial-in-log binary feature family.
+The proof uses the projection trace across all variable primes,
+then only a packet of prime powers in the pivot quotient count.
+For the digits of all reciprocal residues the image is nonzero
+in many directions. A two-piece real sign test still leaves open
+whether the constant component can be large enough for a
+contradiction. No upper bound below the target is claimed.
+
+The [ordinary-pole result](../notes/polylog-friable-energy-private-quotient-collisions.md)
+now supplies one pair with a large denominator for every eligible
+polynomial moment, conditionally across the feasible medium band.
+
+    python3 -B experiments/polylog_friable_common_feature_lift.py
+    python3 -B experiments/polylog_friable_private_quotient_collisions.py
+    python3 -B experiments/polylog_friable_endpoint_jet_trades.py
+
+Passed 20 prime scopes, the local minor-torsion checks modulo
+3 and 9, 49 common images, 23 signed powers, five jet divisibilities,
+405 sign polynomials and the medium pole-gap margin \(18121/9375000\).
+The preceding endpoint-jet regression passed again.
+
+At 23:24 UTC the [official task](https://www.goldbach.tech/api/task?lemma=L-goldbach-polylog-friable-dyadic-additive-energy)
+still had no proof, active claim or pending verification.
+The [five-commit upstream comparison](https://github.com/CGandGameEngineLearner/goldbach-proofs/compare/0fe3c7a2a63c75e2f72ac42f8d7d5db9269aed6b...c4c46e18a070765a95bad2a43b8e6bf36235d60f)
+did not modify this target. The official payload now had a nonzero
+reported-user count, with no supporting public proof or refutation
+identified in the repository search.

@@ -12,15 +12,23 @@ Assume \(X^c\le T\le X^{C_1}\) for fixed \(c,C_1>0\); thus the \(X^{o(1)}\) loss
 Select one such book per \(k\); no multiplicities or synthetic roots are used. Put
 \(\lambda_k=x_k/y_k,\ z_k=y_k/k\). Primitivity gives \((|y_k|,dk)=1\). A reduced signed ratio \(x_k/y_k\) determines the primitive roots up to simultaneous negation, and \(k>0\) fixes that remaining sign since \(x_k-y_k=dk>0\). Thus the \(\lambda_k\) are distinct, and so are the \(z_k\) by \(\lambda_k=1+d/z_k\).
 
-The actual score-menu bound (4) in [trace-marked cycles](polylog-friable-energy-trace-marked-cycles.md#actual-short-quotient-graph-upper-without-cycle-regularization) describes when this input is relevant. In its normalized large-trace branch, ruling out all menus of size \(T^{\lambda_*-\epsilon}\) forces at least one authentic label above that menu size. Select a book for each distinct signed score at this label, and reverse negatively oriented pairs or keep a majority sign. Here \(u=1-\nu\) up to a uniform \(o(1)\) and \(\kappa<\lambda_*=2\beta'-\beta-(\gamma+1/3)\nu\) can be taken with fixed slack on a sufficiently narrow band. At \(\nu=.75,\ (\beta',\beta,\gamma)=(.7496,.7498,.334)\), one has \(u=.25,\ \lambda_*=.2489\), so the example below uses \(\kappa=.2488\). This conditional use is only near the top trace band, not across all \(\nu\). The proof below does not require the separate squarefree ordinary-stock trim of that note.
+The actual score-menu bound (4) in [trace-marked cycles](polylog-friable-energy-trace-marked-cycles.md#actual-short-quotient-graph-upper-without-cycle-regularization) describes when this input is relevant. In its normalized large-trace branch, ruling out all menus of size \(T^{\lambda_*-\epsilon}\) forces at least one authentic label above that menu size. Select a book for each distinct signed score at this label, and reverse negatively oriented pairs or keep a majority sign. Here \(u=1-\nu\) up to a uniform \(o(1)\) and \(\kappa<\lambda_*=2\beta'-\beta-(\gamma+1/3)\nu\) can be taken with fixed slack on a sufficiently narrow band. At \(\nu=.75,\ (\beta',\beta,\gamma)=(.7496,.7498,.334)\), one has \(u=.25,\ \lambda_*=.2489\), so the example below uses \(\kappa=.2488\). The choices below also cover the medium band conditionally on the same score-menu input. The proof below does not require the separate squarefree ordinary-stock trim of that note.
 
 Fix \(0<a<1/2,\ s=\lfloor L^a\rfloor,\ M=L^C\) with \(C>3/2\), and denote \(g=u-\kappa\), \(\theta=(1-2a)/3\). Choose constants \(\rho,\alpha\) satisfying
 \[
-  0<\rho<u,\qquad 0<\alpha<1,\qquad C\alpha>1+a,\qquad
+  0<\rho<u,\qquad 0<\alpha<1,\qquad C\alpha>a,\qquad
   (u-\rho)/C>g,\qquad
   \kappa>2\theta,\qquad (1-\alpha)\rho>2g+2\theta.       \tag{1}
 \]
 For example \(a=.40,\ C=20,\ \rho=.20,\ \alpha=.08\), \(u=.25,\ \kappa=.2488\) give all inequalities strictly. The strictness allows small fixed slacks and all \(T^{o(1)}\) factors.
+
+On the whole feasible medium band \(.62\le\nu\le .76\), take
+\[
+ a=.40,\quad C=1.6,\quad\alpha=.255,\quad
+ \kappa=\lambda_*(\nu)-.0001,\quad
+ u=1-\nu,\quad \rho=u-1.6g-.004 .
+\]
+If \(\kappa>u\) the hypothetical menu lower bound already exceeds the real menu. Otherwise \(g=.2507-(1-\gamma-1/3)\nu\ge0\), \((u-\rho)/C=g+.0025\), and \(C\alpha=.408>a\). The margin \((1-\alpha)\rho-2g-2\theta\) increases with \(\nu\). At \(\nu=.62\), \(g=.0444466\ldots\), \(\rho=.3048853\ldots\), and the margin exceeds \(.0049\). The other inequalities in (1) hold throughout the feasible interval.
 
 **Theorem.** There are two distinct \(s\)-subsets \(I,J\) of the true row with
 \[
@@ -32,7 +40,19 @@ Deleting their common intersection produces a balanced \(\{0,\pm1\}\) relation w
 \[
    \exp\!\left((\min\{\kappa,(1-\alpha)\rho-2g\}-2\theta-o(1))sL\right)  \tag{3}
 \]
-distinct reciprocal sums. For each prescribed positive-degree integer polynomial \(P\) whose leading coefficient is nonzero and has absolute value \(<M\), one may replace \(z\) in (2)–(3) by \(P(z)\). This last statement is for one prescribed polynomial at a time.
+distinct reciprocal sums. For each prescribed positive-degree integer polynomial \(P\) whose leading coefficient is nonzero and has absolute value \(<M\), one may replace \(z\) in (2)–(3) by \(P(z)\). This abundance statement is for one prescribed polynomial at a time.
+
+There is a stronger **single-pair** conclusion, simultaneous over all such \(P\). Choose fixed \(c_0,\beta>0\) with
+\[
+   c_0<1-\frac{2\theta}{\kappa},\qquad
+   (1-\alpha)(\rho-\beta)>2g+2\theta.                         \tag{4}
+\]
+After cancellation the pair can be taken with \(j>c_0s\) rows on each side. For each ordinary prime \(p>M\), let \(m_1(p)\ge m_2(p)\) be the two largest valuations among the \(2j\) uncancelled scores, counting multiplicity and zeros. The pair can be chosen with
+\[
+ E:=\sum_{p>M}\bigl(m_1(p)-m_2(p)\bigr)\log p>2j\beta L.
+                                                                    \tag{5}
+\]
+The reduced denominator of \(\sum_{i\in I}P(z_i)-\sum_{i\in J}P(z_i)\) is then at least \(\exp((\deg P)E)>T^{2c_0\beta(\deg P)s}\). The medium ledger allows \(c_0=.40,\ \beta=.004\) uniformly.
 
 ## 2. Trim the small-prime part of the actual score
 
@@ -73,16 +93,22 @@ For any fixed preceding rows, their large-prime pool has \(O(sL/\log L)\) primes
 \[
    \sum_{\substack{b\ge T^w\\p\mid b\Rightarrow p\text{ in pool}}}
         \frac{T^{u+o(1)}}{b}
-   \le T^{u-(1-\alpha)w+o(1)}.                              \tag{4}
+   \le T^{u-(1-\alpha)w+o(1)}.                              \tag{6}
 \]
 At \(w=0\) the same bound is valid, and each score determines at most one of our selected rows.
 
-Round \(w_i\) down on a fixed grid of step \(\eta>0\). There are \(O_\eta(1)^{2j}\) sequences of rounded values, since \(w_i\le u+o(1)\); the rounded sum is at least \(j(\rho-2\eta)\). Summing (4) gives at most
+Round \(w_i\) down on a fixed grid of step \(\eta>0\). There are \(O_\eta(1)^{2j}\) sequences of rounded values, since \(w_i\le u+o(1)\); the rounded sum is at least \(j(\rho-2\eta)\). Summing (6) gives at most
 \[
  \exp\!\big((\kappa(s-j)+2ju-(1-\alpha)j(\rho-2\eta)+o(s))L\big)
 \]
 equal-moment ordered pairs with \(j\) uncancelled terms per side, including the choice of their \(s-j\) common rows. Choices of signs/order can cost at most \(\exp(O(s\log s))\); this is absorbed. This formula also bounds the genuine diagonal \(j=0\). Taking the maximum over \(j\) and letting the fixed \(\eta\) decrease proves an upper exponent
 \(\max\{\kappa,2u-(1-\alpha)\rho\}sL+o(sL)\). Both endpoint exponents are strictly below the product-collision lower exponent by (1). This proves (2). Cauchy applied to pairs of joint keys (product key, reciprocal sum) lower-bounds their number by the square of the total subset count divided by the equal-moment upper bound. Divide by the number of product keys to obtain (3).
+
+For the stronger assertion, on any collection of \(2j\) uncancelled scores the local inequality
+\[
+  2m_1(p)\le \sum_i v_p(k_i)+\bigl(m_1(p)-m_2(p)\bigr)
+\]
+gives \(\sum_i w_i L\ge (\sum_i\log (k_i)_{>M}-E)/2\). Hence \(E\le 2j\beta L\) implies \(\sum_i w_i\ge j(\rho-\beta)\). The identical sequential count has upper exponent \(\max\{\kappa,2u-(1-\alpha)(\rho-\beta)\}sL+o(sL)\), strictly below the product-collision exponent by (4). Product collisions with \(j\le c_0s\) can likewise be discarded: choose the first subset and its at most \(c_0s\) replacements, for at most \(\exp((\kappa(1+c_0)+o(1))sL)\) ordered pairs. A pair survives with (5). Whenever \(m_1(p)>m_2(p)\), the corresponding signed summand has unique least valuation \(-(\deg P)m_1(p)\), because \(p\) divides neither its \(y_i\) nor the leading coefficient of \(P\). The reduced denominator contains \(p^{(\deg P)m_1(p)}\) for every such prime; their product is at least \(\exp((\deg P)E)\).
 
 ## 5. A nearly full span of true endpoint curves
 
@@ -96,4 +122,4 @@ In one product fiber all \(F_I(0)\) agree and all \(F_I(d)\) agree. The \(s\) si
 
 The rank statement alone does not control short integer relations with a prescribed nonzero remaining jet. Nor does the nonzero reciprocal moment itself force the putative row to be smaller. To get a trace bound one still needs a high-order arithmetic implication that contradicts this exact diversity with a viable height ledger.
 
-[Finite exact replay](../experiments/polylog_friable_private_quotient_collisions.py) checks an actual product-fiber collision, ordinary prime-pole exclusions, the lcm overlap ledger, the root-rank bound, and the strict parameter inequalities. It does not substitute for the asymptotic counting argument.
+[Finite exact replay](../experiments/polylog_friable_private_quotient_collisions.py) checks an actual product-fiber collision, ordinary prime-pole exponents, the quantitative lcm overlap ledger, the root-rank bound, and the strict parameter inequalities. It does not substitute for the asymptotic counting argument.
