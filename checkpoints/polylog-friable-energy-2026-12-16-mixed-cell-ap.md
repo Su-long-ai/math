@@ -677,3 +677,25 @@ reported no proof, active claim or pending verification. The
 [eleven-commit upstream comparison](https://github.com/CGandGameEngineLearner/goldbach-proofs/compare/cbe602e6f557ca359e48a5407cbb76d1a784a444...fe8668954a56e23f891d0c19098c474cd8c48456)
 concerned triangle log-saving, Erdős 269, twin primes, OEIS A391791
 and orchard density, not the smooth-energy target.
+
+## Verified addition at 22:15 UTC
+
+[Product trades and moment rank](../notes/polylog-friable-energy-profile-moment-rank.md).
+The Jacobian of an additive polynomial map and an elementary
+regular-fibre bound give near-full moment rank for actual short
+equal-product trades. The same proof after normalization works
+at high prime-power precision, and simultaneous residue selection
+bounds the large-prime part of the bulk Smith factors. Neither
+full rank nor small integral representatives are implied.
+A Taylor and congruence test specifies the missing converse.
+
+    python3 -B experiments/polylog_friable_profile_moment_rank.py
+
+Passed 529 product trades, 266 fixed-list field tests, 36 rank
+tests, 14,700 regular prime-power tuples, 16,053 CRT cells and
+24 two-place products.
+
+At 22:14 UTC the [official task](https://www.goldbach.tech/api/task?lemma=L-goldbach-polylog-friable-dyadic-additive-energy)
+still had no proof, active claim or pending verification. The
+[upstream head](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/fe8668954a56e23f891d0c19098c474cd8c48456)
+was unchanged.
