@@ -30,6 +30,8 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
+[True-source CRT transversality, strict tilted lift and cofactor Gram](notes/polylog-friable-energy-crt-transversality.md) retains a subpower fraction of real equality/marked-gap mass with genuine polynomial unit conditions, controls three-dimensional joint-orbit box discrepancy and signed Laurent marks, and reads the unique true short cofactor from a unit Ramanujan bank. The exact global prefix Gram pays its nonzero off-source part and isolates a surviving physical rank term from true label multiplicities. The strict tilted pair-trace pays the extra exact algebraic exceptions; the main bound remains open. [Exact finite CRT regression](https://github.com/Su-long-ai/math/actions/runs/49859825718) passed.
+
 [Current resume checkpoint](checkpoints/polylog-friable-energy-2026-12-15-native-moments.md) (07:37 UTC, 16 December): asymmetric same-axis strict/owner envelope and a small cross-label sector. Macromark transport no longer needs projected comparisons in the aligned chart, but actual low-overlap aligned input supply remains unpaid.
 
 [High-overlap product-pair and lattice inverse](notes/polylog-friable-energy-overlap-lattice.md): the genuine weighted sector at (J\gtrsim T) and additional retained-score slices are paid without any tagged-neighbor assumption. [Rough-shape transports](notes/polylog-friable-energy-rough-shape-transports.md) give separate actual fixed-cofactor and short-mismatch sectors.
