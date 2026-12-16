@@ -492,6 +492,73 @@ static void same_mark_crossgap_ledger(int t,int p,bool dyadic,int n,bool legal,
         <<" G_cross_axis_nonzero_swap="<<dec(old_axis_swap)
         <<" E_cross_short_nonzero="<<dec(e_returned)<<"\n";
 }
+static i64 reduce_rate(i64 x,i64 m) { x%=m; return x<0 ? x+m : x; }
+static i64 inverse_rate(i64 x,i64 m) {
+    i64 a=m,b=reduce_rate(x,m),v=0,w=1;
+    while(b) { const i64 q=a/b,r=a%b; a=b;b=r; const i64 z=v-q*w;v=w;w=z; }
+    assert(a==1);return reduce_rate(v,m);
+}
+static i64 actual_square_rate(int n,int conductor,int lhs,int rhs) {
+    assert(std::gcd(n,lhs)==1&&std::gcd(n,rhs)==1&&lhs!=rhs&&(lhs-rhs)%n==0);
+    const i64 M=i64(conductor)*conductor;
+    i64 crt=0;
+    int rest=conductor;
+    // This separately reads each literal q^3 quotient; it does not construct
+    // the local rate directly from the known short quotient j.
+    for(int q=2;q<=rest;++q) if(rest%q==0) {
+        rest/=q;assert(rest%q!=0);
+        const i64 q2=i64(q)*q,q3=q2*q;
+        const i64 q3quot=i64(lhs)*inverse_rate(rhs,q3)%q3;
+        assert(q3quot>=1&&(q3quot-1)%q==0);
+        const i64 r=(q3quot-1)/q*inverse_rate(n/q,q2)%q2;
+        const i64 e=M/q2;
+        crt=i64((i128(crt)+i128(r)*e*inverse_rate(e,q2))%M);
+    }
+    assert(crt==reduce_rate(i64((lhs-rhs)/n)*inverse_rate(rhs,M),M));
+    return crt;
+}
+static std::pair<int,int> decode_rate_pair(i64 rate,i64 M,int max_j,int t,int sign) {
+    assert(M>2*i64(max_j)*t && M>t && std::gcd(rate,M)==1);
+    std::pair<int,int> answer{0,0};
+    const i64 inv=inverse_rate(rate,M);
+    for(int k=1;k<=max_j;++k) if(std::gcd(i64(k),M)==1) {
+        const i64 x=reduce_rate(sign*i64(k)*inv,M);
+        if(x>0&&x<=t&&std::gcd(i64(k),x)==1) {
+            assert(answer.first==0);
+            answer={sign*k,int(x)};
+        }
+    }
+    assert(answer.first!=0);
+    return answer;
+}
+struct PrimitiveDoubleRate {
+    std::map<std::array<i64,3>,std::array<int,4>> high,low;
+    i64 checked=0,primitive=0,positive=0,negative=0,low_aliases=0;
+    void take(int t,bool dyadic,int n,int a,int b,int c,int x) {
+        assert((a-x)%n==0&&a+b==x+c&&a!=x);
+        if(n==1) return;
+        const int j=(a-x)/n,D=n/std::gcd(n,std::abs(j));
+        const int max_j=(dyadic ? (t-1)/2 : t-1)/n;
+        const i64 M=i64(D)*D;
+        if(M<=2*i64(max_j)*t||M<=t) return;
+        const i64 r1=actual_square_rate(n,D,a,x),r2=actual_square_rate(n,D,c,b);
+        const int sign=j>0 ? 1 : -1;
+        auto [j1,x1]=decode_rate_pair(r1,M,max_j,t,sign);
+        auto [j2,b2]=decode_rate_pair(r2,M,max_j,t,sign);
+        const int da=std::gcd(a,x),db=std::gcd(c,b),common=std::gcd(da,db);
+        assert(j1==j/da&&x1==x/da&&j2==j/db&&b2==b/db);
+        const int j0=sign*std::lcm(std::abs(j1),std::abs(j2));
+        assert(j0==j/common);
+        const int rx=x1*(j0/j1),rb=b2*(j0/j2);
+        const std::array<int,4> word{rx+n*j0,rb,rb+n*j0,rx};
+        assert((word==std::array<int,4>{a/common,b/common,c/common,x/common}));
+        const auto hi=high.emplace(std::array<i64,3>{D,r1,r2},word);
+        assert(hi.second||hi.first->second==word);
+        const auto lo=low.emplace(std::array<i64,3>{D,r1%D,r2%D},word);
+        low_aliases+=(!lo.second&&lo.first->second!=word);
+        ++checked;primitive+=(common==1);positive+=(sign>0);negative+=(sign<0);
+    }
+};
 static void matching_axis_ledger(const Sieve& sieve,int t,int p,int y,bool dyadic,
                                   const std::vector<int>& a,const std::vector<int>& b,
                                   const std::vector<u64>& f,const std::vector<u64>& gap,
@@ -526,6 +593,7 @@ static void matching_axis_ledger(const Sieve& sieve,int t,int p,int y,bool dyadi
     if(test_alternate)
         for(auto& row:rows) if(row.alternate) build_sum_matching(row,t,p,a,f,b_by_sum);
     std::vector<i128> raw_both(rows.size()),raw_b(rows.size());
+    std::vector<PrimitiveDoubleRate> rates(rows.size());
     std::vector<int> a_first;
     a_first.reserve(a.size());
     for(int hh=-t;hh<=t;++hh) {
@@ -583,6 +651,7 @@ static void matching_axis_ledger(const Sieve& sieve,int t,int p,int y,bool dyadi
                 const int k=new_root-x;
                 assert(k!=0 && k%n==0);
                 const auto row_idx=std::size_t(&row-rows.data());
+                rates[row_idx].take(t,dyadic,n,x,old_b,old_c,new_root);
                 if(b_by_gap[t+k].size()>=2) {
                     ++raw_b[row_idx];
                     if(gap[t+k]>=2) ++raw_both[row_idx];
@@ -634,6 +703,14 @@ static void matching_axis_ledger(const Sieve& sieve,int t,int p,int y,bool dyadi
             const auto row_idx=std::size_t(&row-rows.data());
             same_mark_crossgap_ledger(t,p,dyadic,n,true,a,b,f,gap,b_by_gap,row.c,raw_both[row_idx],raw_b[row_idx]);
             assert(raw_b[row_idx]<=row.dual_single);
+            const auto& rate=rates[row_idx];
+            assert(rate.checked<=row.dual_single);
+            if(n==q*r&&(t==2048 ? !dyadic : dyadic)) assert(rate.checked==row.dual_single);
+            std::cout<<"MATCH_DOUBLE_RATE T="<<t<<" p="<<p<<" n="<<n
+               <<" dyadic="<<dyadic<<" q3_readings="<<rate.checked
+               <<" primitive="<<rate.primitive<<" positive="<<rate.positive
+               <<" negative="<<rate.negative<<" normalized_distinct="<<rate.high.size()
+               <<" q2_aliases="<<rate.low_aliases<<"\n";
             assert(row.sum_c==row.c && row.sum_b_off==row.b_off_all);
             assert(row.sum_donor_gpn==row.donor_gpn);
             assert(row.h_single_iter==row.b1 && row.h_single_small_iter==row.k_cum[2]);
@@ -824,5 +901,5 @@ int main() {
             run(sieve,t,*(it-j),y,true,full_eo);
         }
     }
-    std::cout<<"PASS: 18 exact cutoff cases; 48 matching-axis ledgers 8 same-word alternate-sum audits, and 8 exact raw-gap alternate comparisons.\n";
+    std::cout<<"PASS: 18 exact cutoff cases; 48 matching-axis ledgers, 8 same-word alternate-sum audits, 8 exact raw-gap alternate comparisons, and primitive double-rate reconstruction.\n";
 }
