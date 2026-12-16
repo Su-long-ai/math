@@ -919,7 +919,7 @@ static void mixed_level_exact_readings(const Sieve& sieve) {
     }
     PrimitiveDoubleRate genuine;
     for(int x:mixed) for(int b:old) genuine.take(T,false,n,x+k,b,b+k,x);
-    assert(genuine.checked==i64(mixed.size())*old.size());
+    assert(genuine.checked==i64(mixed.size())*i64(old.size()));
     assert(genuine.checked>0&&genuine.nonunit==genuine.checked&&genuine.zero_local_plane==0);
     const int n2=11*13*17*19,k2=n2*11*11;
     // Exact synthetic arithmetic test for a fully zero local rate mod 11^2
