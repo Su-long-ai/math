@@ -249,3 +249,31 @@ it does not bound the truly singleton sector. These two open barriers
 are not interchangeable. Resume either by finding a sparse signed
 upper for the actual crossed operator, or by treating the single
 short-triple solution with its actual fourth cofactor retained.
+
+
+## Continuation at 00:56 UTC, 16 December
+
+Main 431e6f22 is the exact inverse-score/cyclic/rank-two source;
+the development replay [49687195821](https://github.com/Su-long-ai/math/actions/runs/49687195821/job/153051457354)
+passed 9,080 inverse words, 107,748 direct residual words,
+612 cyclic lines and 3,841,945 rank-two witnesses. These finite
+tests do not certify an asymptotic exponent.
+
+- [Natural scalar line](../notes/polylog-friable-energy-scalar-mellin-line.md):
+  optimal exact integer-rate RMS after denominator/true-gcd
+  bookkeeping on every fixed pure power, and fixed-degree
+  bounded-height polynomial retunes. The true off-equality
+  minus degeneration is separately paid. A genuinely
+  nondegenerate completed Mellin Hessian exists off the
+  double diagonal, but completing the sparse atomic pair
+  weights still overpays. Do not exchange large prime-grid
+  sampling for real integer time at pair-dependent inverses.
+- [All-four-odd carrier](../notes/polylog-friable-energy-four-odd-carrier.md):
+  an exact algebraic same-word sign with four odd residue
+  deviations and clean real protected zeros. Genuine sign
+  reflections produce nonzero modular shadows in the local
+  ring, so small-ring cancellation cannot be imported into
+  the large-resolution phase without an independent coupling.
+- Still OPEN: only the repeated-short-triple Type III sector
+  is below \(X^{3/4}\); the singleton sector needs arithmetic
+  before dropping the retained fourth-root mask. No submission.

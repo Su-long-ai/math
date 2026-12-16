@@ -359,6 +359,53 @@ def direct_residual_check(height, y):
     return words
 
 
+
+def scalar_residual_check(height,y):
+    from fractions import Fraction
+    from itertools import product
+    from math import gcd
+
+    def smooth(n):
+        for p in range(2,y+1):
+            while n%p==0:
+                n//=p
+        return n==1
+
+    roots=[a for a in range(height//2+1,height+1) if smooth(a)]
+    pairs=[(a,b,a+b) for a,b in product(roots,repeat=2)]
+    tests=0
+    for (a,b,S),(c,d,T) in product(pairs,repeat=2):
+        H=S-T
+        if not H:
+            continue
+        g=gcd(S,T)
+        u,v=S//g,T//g
+        t=u-v
+        x,y0=b*u,d*v
+        for m in (1,2,3):
+            for sign in (-1,1):
+                D=H*(Fraction(1,(b*S)**m)+sign*Fraction(1,(d*T)**m))
+                if not D:
+                    assert sign==-1 and x==y0
+                    assert b%v==d%u==0 and b//v==d//u
+                    continue
+                B=D.denominator
+                if m==1 and sign==1:
+                    assert gcd(u,d)%(u//gcd(u,B))==0
+                    assert gcd(v,b)%(v//gcd(v,B))==0
+                elif m>=2:
+                    miss_u=u//gcd(u,B)
+                    miss_v=v//gcd(v,B)
+                    miss_b=b//gcd(b,B)
+                    assert gcd(u,d)%miss_u==gcd(v,b)%miss_v==0
+                    assert miss_b%miss_v==0
+                    assert (gcd(b,t)*gcd(b,d))%(miss_b//miss_v)==0
+                    rat=D/t
+                    assert (rat.numerator*g**(m-1)*x**m-rat.denominator)*y0**m == sign*rat.denominator*x**m
+                tests+=1
+    return tests
+
+
 def cyclic_cell_check(Q,q0,y):
     from math import gcd
     def smooth(n):
@@ -427,6 +474,34 @@ def rank_two_check():
     return tests
 
 
+
+def odd_quartic_carrier_check():
+    from itertools import product
+    tests=0
+    for a,b,c,d in product(range(9,17),repeat=4):
+        def read(a,b,c,d):
+            P,Q=b*c,a*d
+            dx=a*a+d*d-b*b-c*c
+            L=(dx*dx-4*(Q-P)**2)*(dx*dx-4*(Q+P)**2)
+            J=(4*(Q*Q+P*P)-dx*dx)*P*Q
+            return L,J
+
+        L,J=read(a,b,c,d)
+        s,h=a+d,a-d
+        u,v=b+c,b-c
+        assert L==(s*s-u*u)*(h*h-u*u)*(s*s-v*v)*(h*h-v*v)
+        assert (L==0)==(s==u or abs(h)==abs(v))
+        assert read(-a,b,c,d)==(L,-J) and read(a,-b,c,d)==(L,-J)
+        assert read(a,b,-c,d)==(L,-J) and read(a,b,c,-d)==(L,-J)
+        if L==0:
+            assert J==8*(a*b*c*d)**2
+            for p in (3,7,11):
+                if (a*b*c*d)%p:
+                    assert local_legendre(J,p)==local_legendre(8,p)
+        tests+=1
+    return tests
+
+
 def main():
     itotal=etotal=hs_total=0
     for p in (5,7,11):
@@ -459,6 +534,9 @@ def main():
           tangents, grams, restricted)
     words=sum(inverse_score_check(h,y,l) for h,y,l in ((30,7,67),(42,11,89),(60,13,127)))
     residual=sum(direct_residual_check(h,y) for h,y in ((30,7),(42,11),(60,13)))
+    scalars=sum(scalar_residual_check(h,y) for h,y in ((24,7),(36,11),(50,13)))
+    print("PASS: unwrapped scalar residual / four-odd carrier cases:",
+          scalars, odd_quartic_carrier_check())
     cells=sum(cyclic_cell_check(Q,q0,y) for Q,q0,y in ((128,131,7),(192,193,11),(256,257,11)))
     rank=rank_two_check()
     assert cells
