@@ -327,3 +327,65 @@ A next independent comparison would bound the squared global
 prefix matched-filter score under the *exact* source-valued marks
 without introducing a large false-prefix term. Merely having a
 near-orthogonal readout on already true sources does not do that.
+
+## 7. Exact global prefix Gram: nonzero off-source part paid
+
+There is an independent actual cross-source payoff, not the
+pointwise (one fixed prefix) Gram from §6. Use the same selected
+primitive real words/palettes, with one word kept per genuine prefix
+row \(d=(d_i)\). The set of such rows is \(\mathcal D\). Work with
+finite Cartesian menu \(\mathcal U\), size \(K\le U^4\), containing
+all the genuine chosen words' cofactors. Write \(u(d)\) for their
+true witness. By §6, covering the real integer zero exceptions
+first, \(Z_t(d)=0\) within this menu exactly when \(t=u(d)\).
+There is **no** signed Fourier claim for unselected prefix rows.
+
+The complete global Gram of the functions
+\((t,\theta)\mapsto e(\theta Z_t(d))\) on the uniform menu and
+unit circle is exactly
+\[
+ G(d,d')=\frac1K\#\{t: Z_t(d)=Z_t(d')\}
+        =\frac1K\,\mathbf1_{\{u(d)=u(d')\}}+R(d,d').
+\]
+Here \(R\) consists precisely of **nonzero real frequency**
+coincidences. It is positive semidefinite (it is the Gram after
+deleting the literal constant \(\theta\)-frequency in each t),
+symmetric, and has nonnegative entries. The same exact identity
+holds in a full additive residue bank of modulus \(>4T\);
+the unit-prime bank differs only by the exact Ramanujan
+renormalization and constant subtraction. In particular this
+claim never bounds a signed congruence as though false aliases
+were absent at the smaller transversality modulus.
+
+In fact
+\[
+                       \|R\|_{\ell^2\to\ell^2}\ \le K |S|^2 .
+\]
+Fix one true row d, and fix one test t. If a matching d′ with a
+nonzero score has genuine label v, necessarily \(v\ne t\).
+The true target roots \(y_i=d'_i v_i\) then satisfy the **two**
+real linear equations
+\(\sum\sigma_i y_i=0\) and
+\(\sum\sigma_i(t_i/v_i)y_i= Z_t(d)\).
+Their coefficient rows are independent: if parallel the ratios
+\(t_i/v_i\) agree, and the private palettes force \(t=v\).
+Choose an invertible pair of columns; the other two actual
+smooth roots uniquely determine that pair. At most \(|S|^2\)
+target rows are possible at this (t,v), and each determines its
+prefix row. Sum over v and average over t. The displayed norm
+follows from the actual row sums and symmetry. No unweighted
+class bound was applied to fake or unrestricted stock.
+
+Consequently the only possible eigenvalues of G above this error
+scale come from the true label multiplicities: for each label v,
+the zero-frequency block eigenvalue is the number of actual
+rows with that label divided by K, and all ordered eigenvalues
+change by at most \(K|S|^2\). This supplies a precise barrier
+to simply using Bessel on the matched readout. The same labels
+that make the test signal large create the positive low-rank
+piece exactly, and Bessel against the constant t test cannot
+remove it. One needs a second comparison estimating the **true
+label multiplicities collectively** or an independent matched
+carrier sensitized to a relation beyond \(du\)'s existing
+equality. Replacing R by zero or prescribing arbitrarily
+incoherent blocks cannot address this rank term.
