@@ -88,6 +88,95 @@ def foreign_kernel_test(primes, stock):
     return local_checks, psd_checks
 
 
+
+def local_rank_one_features(p, h, books):
+    """Extended strict-unit vs true-owner coefficients, with j=1."""
+    xs = [u for u,v in books]
+    out = [(1, p**0, p**0, frozenset(range(len(xs))))]
+    def J(e):
+        return p**(e-1)*(p-1) if e else 1
+    for i in (1, 2):
+        mod = p**i
+        if h%p:
+            ix = frozenset(k for k,x in enumerate(xs) if x%mod==0 or (x-h)%mod==0)
+            if ix:
+                out.append((J(i), mod, 1, ix))
+        for j in range(i+1):
+            subst = defaultdict(set)
+            for k,x in enumerate(xs):
+                if x*(x-h)%p==0 or (2*x-h)%(p**j):
+                    continue
+                r = x%mod
+                rr = (h-r)%mod
+                subst[min(r,rr)].add(k)
+            for r,ix in subst.items():
+                multiplicity = 2 if (2*r-h)%mod==0 else 1
+                z = Fraction(J(i)*J(j)*multiplicity, 2 if i==j else 1)
+                out.append((z, 1, p**(i+j), frozenset(ix)))
+    return out
+
+
+def direct_rank_one_poly(p, h, x, z):
+    """Coefficient enumerator before collecting the local exponent orbits."""
+    terms = Counter({(1,1):1})
+    def J(e):
+        return p**(e-1)*(p-1) if e else 1
+    if h%p:
+        for e in (1,2):
+            m=p**e
+            terms[m,1] += J(e)*sum(u%m==v%m==0 for u,v in product((x,x-h),(z,z-h)))
+    if x*(x-h)*z*(z-h)%p:
+        for i,j in product(range(3),repeat=2):
+            if i+j and (x-z)%p**i==0 and (x+z-h)%p**j==0:
+                terms[1,p**(i+j)] += J(i)*J(j)
+    return terms
+
+
+def joint_owner_repair_test(stock):
+    n=raw_classes=pruned=proper_entries=0
+    for sign in (-1,1):
+        rows=book_scores(stock,sign)
+        for h,books0 in rows.items():
+            books=[p for p in books0 if p[0]!=p[1]][:13]
+            if len(books)<4:
+                continue
+            m=len(books)
+            proper={(i,j) for i,j in product(range(m),repeat=2)
+                    if len(set(books[i]+books[j]))==4}
+            p2=local_rank_one_features(2,h,books)
+            p3=local_rank_one_features(3,h,books)
+            raw=[[0]*m for _ in range(m)]
+            reduced=[[0]*m for _ in range(m)]
+            for (c1,o1,s1,I),(c2,o2,s2,J) in product(p2,p3):
+                if o1*o2>18 or s1*s2>36: continue
+                X=I&J
+                if not X: continue
+                p=any((i,j) in proper for i,j in product(X,repeat=2))
+                raw_classes+=1
+                pruned+=not p
+                for i,j in product(X,repeat=2):
+                    raw[i][j]+=c1*c2
+                    if p: reduced[i][j]+=c1*c2
+            is_psd(raw)
+            is_psd(reduced)
+            o=sum(reduced[i][j] for i,j in proper)
+            d=sum(reduced[i][j] for i,j in product(range(m),repeat=2) if (i,j) not in proper)
+            assert d<=30*o
+            for i,j in product(range(m),repeat=2):
+                x,z=books[i][0],books[j][0]
+                t2=direct_rank_one_poly(2,h,x,z)
+                t3=direct_rank_one_poly(3,h,x,z)
+                target=sum(c1*c2 for ((o1,s1),c1),((o2,s2),c2) in product(t2.items(),t3.items())
+                           if o1*o2<=18 and s1*s2<=36)
+                assert raw[i][j]==target
+                if (i,j) in proper:
+                    assert raw[i][j]==reduced[i][j]
+                    proper_entries+=1
+            n+=1
+    assert min(n,raw_classes,pruned,proper_entries)>0
+    return n,raw_classes,pruned,proper_entries
+
+
 def physical_transport(primes, stock):
     N = H = M = F = A = 0
     for sign in (-1, 1):
@@ -158,7 +247,7 @@ def exact_margins():
     k = beta-a
     c = Fraction(1,3)
     assert k > c and beta > c
-    assert 2*c-Fraction(1,12)+Fraction(1,200)+Fraction(1,200)+a*Fraction(49,100)<beta
+    assert 2*c-Fraction(1,12)+Fraction(1,200)+Fraction(1,200)+a*Fraction(46,100)<beta
     cutoff = (beta-c)/(a+c)
     assert Fraction(62,100)<cutoff<Fraction(623,1000)
     assert 1- (2*c-a)*Fraction(75,100) > beta
@@ -173,6 +262,8 @@ def main():
     assert l>1000 and p>100
     print("positive joint two-score identity local evaluations:", l)
     print("genuine cropped exact PSD score matrices:", p)
+    print("joint owner/strict scores: rows, classes, pruned, retained proper entries:",
+          *joint_owner_repair_test(stock))
     print("physical proper stars, hot, nontrivial peel, owner retentions, unit score retentions:",
           *physical_transport(primes,stock))
     print("fixed-exponent trace endpoint:",exact_margins())

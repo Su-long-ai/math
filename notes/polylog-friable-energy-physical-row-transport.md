@@ -175,7 +175,81 @@ from \(\Lambda/p\) to \(\Lambda\). A newly inserted repeated
 \(p\) uses the unguarded term or the corresponding repeated-owner
 term, not the strict unit guard for that new prime.
 
-## 4. An absolute-completion trace threshold, not a global trace proof
+
+## 4. Joint owner and unit tilt, and exact removal of the raw trace
+
+At a prime \(p\nmid h\) at most one root of each physical
+book is divisible by \(p\). For \(e\ge1\), sum the four
+ways of placing the same owner label \(p^e\) in the four
+possible cross gcds. The local matrix is exactly
+\[
+ [1_{p^e\mid x}+1_{p^e\mid x-h}]
+ [1_{p^e\mid z}+1_{p^e\mid z-h}],
+\]
+a rank-one nonnegative block. On a primitive word no two
+of the four actual cross gcd factors can carry this prime.
+At \(p\mid h\) the owner bonus is disabled on the entire
+ambient matrix: if an owner label occurred across the two
+books of a primitive word, it would divide all four roots.
+Thus this disabling does not change any proper primitive
+coefficient. At the same prime a strict unit-score bonus is
+disjoint from any genuine owner bonus. Combine these local
+blocks with the strict-unit groupings from section 3.
+Independently capping the total owner label product \(O\)
+and the combined strict-unit label product \(U\) is permitted:
+the restrictions are symmetric at each prime under the
+relevant score-orientation swap, and remain nonnegative.
+On genuine primitive words this equals the capped divisor
+expansion of the four true relevant owner gcds and two true
+unit-score levels. On the full physical stock it is the
+specified construction, not an assertion about imprimitive
+owner arithmetic. All marked labels survive same-row output
+primitive reduction, as no selected prime divides the new
+common gcd.
+
+There is an exact trace repair **for this full, unmarked
+kernel**. Each local block just displayed, or each grouped
+foreign-score block, is a positive sum of rank-one indicators
+of actual residue-orbit classes. In fact the matrix \(I+J_i\)
+is one all-ones block on each orbit of size two, and twice
+the singleton block at a fixed residue. The additional
+masks only restrict these classes. Intersections across
+the primes retain the same description on the actual
+literal row. In this expansion discard precisely the
+classes that contain **no genuine proper physical pair of
+books**. This is still PSD and changes no proper
+offdiagonal coefficient. Each physical book has only \(O(1)\)
+degenerate neighbors in that same row, even including
+three-root chains in the difference chart. If a retained
+class has size \(r\), it contributes \(O(r)\) diagonal or
+degenerate entries and \(\gg r\) proper entries: for
+large \(r\) use \(r(r-O(1))\), for bounded \(r\) use the
+existence of at least one proper pair. After multiplying
+by the nonnegative class weights the statement is still
+true. The comparison here counts unweighted attendance, or
+comparable per-book weights, in the fixed actual stock.
+
+This is not a license to delete the diagonal in a **marked**
+Cauchy leg. A class with many unmarked pairs can have exactly
+one \(p\)-carrier. Removing its marked diagonal buys nothing
+unless one also removes the genuine source incidences into
+that carrier. For \(r\) actual books and \(M\) possible
+top labels there are at most \(Mr\) incidences into
+singleton carriers across all source partners; hence they
+are negligible compared to \(K r(r-O(1))\) when the class
+has private mark supply \(K\) and \(r\gg M/K\).
+No such weighted dominance of rich classes follows from
+a globally hot literal row or from the unmarked trace repair.
+Likewise a joint height-and-cap envelope
+\(\sup_{H,\Lambda} H^{-\beta}\Lambda^{-\zeta}\Phi(H,\Lambda)\)
+with \(\zeta<a-1/3\) would pay the change of cap
+\(\Lambda\mapsto p\Lambda\) while leaving sufficient
+\(p^{a-\zeta}\) gain **at its actual extremizer**.
+It may itself be dominated by the unpaid small marked
+classes. This is a concrete remaining arithmetic question,
+not an unexplained positive-semidefiniteness failure.
+
+## 5. An absolute-completion trace threshold, not a global trace proof
 
 The diagonal bottleneck appears independently if one tries to
 bootstrap a total weighted primitive **pair** trace
