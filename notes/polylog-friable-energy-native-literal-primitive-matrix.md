@@ -208,3 +208,94 @@ for this same unit-residue lag matrix or pay the
 primitive typed score-crossings after the diagonal
 literal pair cost—not a generic smoothing of its
 nonphysical aliases.
+
+## 4. A typed wild p-cubed lift, with the residual signed requirement
+
+The two genuine marks \(A,D\) are now taken from private
+primes of valuation one when needed (the previous squarepart
+and private-radical trims permit this). Put \(q=AD\),
+\(s=a+b,t=c+d,H=s-t\). Keep the genuine native q-divisibility
+and raw common unit residue of s,t. The following local
+calculation is exact on this chart.
+
+For \(p\ge5\) dividing A, write \(a=pM x\), \(M=A/p\),
+and choose the same raw representative \(r\pmod p\)
+for \(s=r+p s_1+p^2s_2,\ t=r+p t_1+p^2t_2\) modulo
+\(p^3\). The truncated normalized p-adic logarithm gives
+\[
+ p^{-1}\log\frac{s-a}{t-a}
+  =\frac{s_1-t_1}{r}
+    +p\left[\frac{s_2-t_2}{r}
+          -\frac{s_1^2-t_1^2}{2r^2}
+          +\frac{M x_0(s_1-t_1)}{r^2}\right]\pmod{p^2}.
+\]
+Use r and the differences on the right as literal
+lifts with invertible denominators; base-digit carries
+are known pure single-source terms. The expansion
+follows by applying \(\log(1+w)=w-w^2/2\bmod p^3\)
+to two numbers with the same raw residue before
+subtracting. A primitive wild frequency \(\lambda_0\)
+therefore gives the genuinely cross-typed Fourier
+term \(e_p(-\lambda_0 M x_0t_1/r^2)\) between opposite
+cofactor and sum-lift slots. For \(p\mid D\) exchange
+s,t and use d to get the other typed direction.
+Choosing the upper digit of the wild rate
+\(\lambda=\lambda_0+p k x_0\), with x unit,
+tunes that coefficient independently at each p,
+without changing the highest-lift nuisance on the
+right. Cancelling the tuned cross entirely also
+cancels the corresponding pure x-term and loses
+the useful deep cofactor measurement; it is not a
+free diagonalization.
+
+For fixed raw r mod q, gauge the separated terms
+into the left \((x\bmod A,\ s\hbox{ high mod }D^2)\)
+and right \((t\hbox{ high mod }A^2,\ z\bmod D)\)
+vectors. In the real-angle squared left load,
+orthogonality retains s=s' exactly. The additional
+x feature forces \(x\equiv x'\bmod A\); a nontrivial
+coincidence is therefore exactly the paid deep
+mixed gap \(b-b'=A(x'-x)\) with \(A\mid(x'-x)\).
+At \(\alpha=.24,\beta=.75\) its averaged exponent
+is at most \(.58\), below the genuine \(NM\) diagonal
+scale \(.5866\ldots\), by §2's depth calculation.
+Likewise for the right. But the complete tensor
+bilinear kernel has norm \(\sqrt{AD}\); even this
+diagonal load improvement cannot pay that factor.
+A **signed** Frobenius-level pairing of the actual
+lift vectors would be sufficient, not the arbitrary
+weight operator inequality. Completing the whole
+tunable-rate average merely tests a deeper native
+congruence; it does not supply the signed upper.
+
+Equivalently fix literal a,d and \(h_0=d-a\).
+Before completing the physical equality, on native
+\(q\mid b-c-h_0\), the same corrected kernel separates
+in the two **actual inner roots** as
+\[
+ [\chi_{A^3}(b)\overline{\chi_{D^3}(b-h_0)}]\,
+ [\chi_{D^3}(c)\overline{\chi_{A^3}(c+h_0)}] .
+\]
+This follows from \(t-a=c+h_0,\ s-d=b-h_0\).
+On true equality both pairs match and the product is
+1. Full wild projection on a fixed old raw ratio
+class has a useful separate injectivity property:
+on \(b-c=h\) with q-unit h, \(b/c=1+h/c\)
+determines c mod \(q^2\) from its raw residue and
+its entire wild digit. Retained true roots thus have
+atom multiplicity at most \(T^{o(1)}(1+T/q^2)^{1/3}\),
+even under bounded thinning of each genuine row.
+This does not flatten the actual *compensated*
+two-root coefficient including the protected equality.
+Ideal square-root signed correlation of the raw
+matched \(N^2/q\) inner pairs, at
+\(\log_T q>1/2\), would beat the target after both
+outer stocks are summed. Separate upper bounds for
+either one-root shifted-character sum do not imply it.
+
+The nearby [prime-modulus shifted-smooth result,
+Shparlinski (2007), Thm. 5](https://www.ams.org/journals/proc/2007-135-09/S0002-9939-07-08785-0/)
+and [mixed short intervals with smooth moduli](https://arxiv.org/abs/2601.10927)
+do not supply that same fixed-\(y\), genuinely paired
+signed correlation. The relevant rank and energy
+estimates are not inferred from those papers.

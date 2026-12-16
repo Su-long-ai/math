@@ -143,3 +143,5 @@ The [ordinary-denominator absolute reciprocal receiver](notes/polylog-friable-en
 [Genuine packed symplectic and triple-edge carriers](notes/polylog-friable-energy-symplectic-carrier.md) retain the original zero term and pay off-equality noise at the (n^2) norm scale for every fixed order. Complete fields retain a coherent same-gap component; the sign-flipped modular trace is not the positive source. A signed upper on a paid phase region is still missing.
 
 [True private coverage and the primitive literal matrix](notes/polylog-friable-energy-native-literal-primitive-matrix.md) now justify the actual unit/cofactor cover without assuming squarefree roots, pay large opposing gcd products and deep marked gaps, and isolate the remaining signed matrix criterion with its real determinant aliases.
+
+The primitive mixed receiver now also records the exact typed (p^3) lift. Its actual vector loads reach the diagonal order through the paid depth sector; the signed bilinear pairing and the coherent physical same-score term are still the missing upper, not an ordinary interval character-sum theorem.
