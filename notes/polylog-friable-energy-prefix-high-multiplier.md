@@ -116,3 +116,35 @@ projections (and extend the estimate to the actual small
 nonunit reductions). Merely using their multiplier bound on
 L² followed by generic interpolation does not give the
 necessary signed fourth upper. No target proof is claimed.
+
+
+## Larger genuine denominators and the precise absolute barrier
+
+The hyperbolic arc argument does not require the old fixed upper
+scale D^.62. With Dirichlet ceiling \(\mathcal Q=D^B\), allow
+centers \(q\le \mathcal Q D^{-\epsilon_1}\) real width
+\(U/(q\mathcal Q)\) in the scaled d angle. The diagonal fraction
+is \(O(U D^{-\epsilon_1})\) and the absolute offzero cost
+\(D^{4/3+o(1)}U/\mathcal Q\), directly from the genuine ledger.
+With U short relative to the fixed \(\epsilon_1\), the whole
+one-role arc contribution is paid as before. On the surviving
+angles all reduced denominators exceed \(D^{B-\epsilon_1}\);
+the real rational replacement is even better. This can use
+\(B>1\): the character and divisor formulas do not presume
+q below the physical root height. For \(q>D\) there is of
+course no claim that the congruence fourth moment is easier
+than the original one; it may already be the exact real count.
+
+The large short-multiplier projection argument nevertheless
+applies at these larger dyads with fixed (larger) integer
+moments. Given any fixed \(a<1/12\), choose B sufficiently
+large that \(4/3-\theta+(12\theta-4)a\) is below the root
+envelope exponent by a fixed margin uniformly across the
+remaining θ-band. Then the same proof pays the high
+multiplier sector up to that a. The bound itself has an
+exact barrier: at \(a=1/12\) its displayed exponent is 1
+independent of the denominator scale, so merely enlarging
+the modulus cannot turn it into the wanted fourth bound.
+Neither this enlarged receiver nor the larger paid spectral
+sector supplies the still missing signed comparison of the
+four residual low multipliers.
