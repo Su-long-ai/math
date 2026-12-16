@@ -495,3 +495,35 @@ It remains unproved, unresolved and ready, with zero active
 claims or pending verifications, reported_users=1, and all
 three public timestamp fields absent. Exact upstream PR/issue
 search finds no PR and only historical #9721 §5.
+
+
+## 04:09 UTC — uniform high-label signed off-equality error
+
+The [actual signed-carrier note](../notes/polylog-friable-energy-high-tag-signed-carrier.md)
+uses two forward and one reversed contrast from the same
+literal q^3 ratios. On each true denominator/gcd slice they
+recover every offeq word. A second count using the existing
+same-stock smooth gap pair saving gives a uniform RMS power
+margin below \(T^{3/4}\) for the full high label range
+\(\nu>2/3\) with a fixed lower margin, **including the upper
+endpoint**; choose the target \(\beta<3/4\) close enough.
+A deterministic two-axis packing also works for \(\nu>7/8\).
+This preserves the true zero-frequency equality mass; the
+same-form diagonal-containing signed upper is still missing.
+The new finite scan includes 42 genuine extreme prefix
+dual-singleton words with both whole gap rows plural,
+plus nonvacuous high even-dyad controls; no asymptotic claim.
+
+Main db156f45 passed both jobs in
+[49714039318](https://github.com/Su-long-ai/math/actions/runs/49714039318),
+including the mixed-depth and new same-j exact moments.
+A [full gcd-weight donor identity](../notes/polylog-friable-energy-dormant-gcd-donor.md)
+shows why the short reference can pack with factorial weights,
+and exactly why truncated caps or a later donor bank do not
+by themselves close the original prime recursion.
+No global theorem or third-party submission.
+
+[Offeq exact scan](https://github.com/Su-long-ai/math/actions/runs/49715542256/job/153146243133)
+checked 226,838 original unequal-gap candidates, including
+native nonunit choices, with no claimed natural whole-prime
+loss or cross-label frequency collision in those finite banks.
