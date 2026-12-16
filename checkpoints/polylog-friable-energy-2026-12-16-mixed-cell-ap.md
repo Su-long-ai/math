@@ -735,3 +735,24 @@ needed simultaneous integral construction.
 Passed 256 bit tests, 126 complementary scopes, exact deletion
 and covariance checks, and 18,451 harmonic-chain instances
 including 49 dense cases.
+
+## Verified addition at 22:48 UTC
+
+[One-window signed interpolation](../notes/polylog-friable-energy-radial-interpolation.md).
+Arbitrary signed integer book coefficients, shifted windows,
+and individual denominator contributions are allowed. Two Taylor
+expansions, one in the radial approximation error and one in
+the log of the true monomial, recover a full gap power even for a
+tiny real separation. The short interpolation rule, equivalently
+a height-sensitive separation from the lower-moment space,
+has not been constructed.
+
+    python3 -B experiments/polylog_friable_radial_interpolation.py
+
+Passed 56 signed grids, 728 records and 10,106 mixed jet tests,
+4,176 shifted affine lines and 4,832 modular-clock records.
+
+At 22:47 UTC the [official task](https://www.goldbach.tech/api/task?lemma=L-goldbach-polylog-friable-dyadic-additive-energy)
+was unresolved with no proof, active claim or pending verification.
+The [nineteen-commit upstream comparison](https://github.com/CGandGameEngineLearner/goldbach-proofs/compare/fe8668954a56e23f891d0c19098c474cd8c48456...fe351498989ea74b1b33117d0cb7d89c6acb845a)
+did not modify this target.
