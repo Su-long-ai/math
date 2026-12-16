@@ -24,6 +24,10 @@ def gcd4(w):
     return gcd(gcd(w[0],w[1]),gcd(w[2],w[3]))
 
 
+def all_distinct(w):
+    return len(set(map(abs,w)))==4
+
+
 def scaled_dot(x,y,g0,h0):
     return x[0]*y[0]*h0*h0+x[1]*y[1]*g0*g0
 

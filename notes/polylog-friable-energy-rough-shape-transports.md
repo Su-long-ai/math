@@ -217,3 +217,65 @@ For instance the bare inequality is strict at
 This is another rigorously bounded parameter sector,
 not an assertion that actual rough quotients must fall
 inside it.
+
+
+### Keep integer coefficients, or keep the literal sum
+
+The paired short-mismatch source also admits a direct **bare
+mixed norm** encoding that does not assume smoothness of
+a difference of scales and avoids the dilation height tax.
+For fixed actual \(p,q\), use the true raw relations
+\(q(c_1-c_2)=p(d_1-d_2)\), and apply Cauchy to the
+two fourth norms under the fixed integer dilations \(p,q\).
+They are unchanged by those dilations, so the full
+output count at each \(p,q\) is \(\le E(T)\).
+Sum the actual smooth \(p,q\) menu of size
+\(T^{(\pi+\nu)/3+o(1)}\). The original differences
+recover \(g\) divisor-many, the same menu for \(\Delta\)
+applies, and then \(a\) is determined exactly. No extra
+unsigned properness claim about the mixed norm is
+necessary. The resulting strict sufficient condition is
+\[
+ a_1\tau+
+ \tfrac12\bigl[\beta+1/3+\xi/3
+             +2(\pi+\nu)/3+2\delta\bigr]<\beta .
+\]
+
+Alternatively keep an **actual literal sum \(s\)** on each
+group in place of \(a\). The equation becomes
+\[
+ (p+q)c-(q-p)a=p s+gpq\Delta.
+\]
+Two distinct words here give the mixed raw relation
+\((q-p)(a_1-a_2)=(p+q)(c_1-c_2)\).
+Both coefficients are fixed nonzero integers for each
+actual \(p,q\). There is no need for either \(p+q\) or
+\(q-p\) to be smooth, since they are frequency dilations,
+not proposed smooth roots. Recover \(g\) as a divisor of
+the true nonzero difference
+\((a_1-c_1)-(a_2-c_2)\); it is nonzero because \(p>0\)
+and the two \(a_i\)'s are distinct. Guess the actual
+short \(\Delta\) and recover \(s\) from the displayed
+equation. At most \(T^\eta\) choices for the genuine
+literal \(s\) lead to the sufficient bound
+\[
+ a_1\tau+
+ \tfrac12\bigl[\beta+\eta+\xi/3
+             +2(\pi+\nu)/3+2\delta\bigr]<\beta .
+\]
+This can pay an individual true weighted high-label
+score even with two rough quotients individually large.
+It does not license omitting the genuine score menu
+when many different scores matter.
+
+If \(p=q=1\), then \(\Delta=(c-d)/g\).
+For each real \(g,\Delta\), choose the actual pair
+\((c,d)\) on that fixed difference, at cost at most
+\(T^{1/3+o(1)}\). Count \(a\equiv c\bmod g\) by the
+genuine smooth AP bound; \(b\) is then determined.
+The \(g\) menu cancels the \(g^{-1/3}\) from this
+bound. Hence this sector costs
+\(T^{2/3+\delta+a_1\tau+o(1)}\) in the strict
+single-label potential. A genuine uniform affine
+pair saving, where applicable, improves that last
+absolute sector, not every score simultaneously.
