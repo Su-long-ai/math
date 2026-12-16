@@ -398,3 +398,16 @@ The already audited development fixture is copied byte-for-byte
 from [5ce7be39](https://github.com/Su-long-ai/math/commit/5ce7be391582f838ef4d2eb0cea20f837dc68e79)
 to the ordinary main research workflow as a separate exact job.
 No mathematical completion or global exponent upgrade.
+
+
+## 03:09 UTC — legal matching witnesses and both main jobs green
+
+Main research source [85badfa4](https://github.com/Su-long-ai/math/commit/85badfa49829b92c2374515202a950ec71d0d6cd)
+passed both jobs in [49706932495](https://github.com/Su-long-ai/math/actions/runs/49706932495):
+the independent exact suite and the now integrated 18-case mixed-cutoff
+fixture. [Development matching audit 49707306219](https://github.com/Su-long-ai/math/actions/runs/49707306219/job/153118971165)
+verified 48 exact ledgers and found 729 real sole-new words across
+two legal future-product cases where every matching cell is a
+small singleton and the nonzero old comparison is zero. This is
+a concrete audit of the missing sparse-row correction, not an
+asymptotic obstruction or a new global estimate.

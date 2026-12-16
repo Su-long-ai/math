@@ -268,3 +268,38 @@ comparison. The other insertion patterns, when
 estimated in a zero-free potential, also need their
 mixed self-pair error carried; the ordinary full
 one-axis norm bound alone does not pay those errors.
+
+
+## 6. Exact legal matching witnesses at the actual cutoff
+
+[Development fixture dca21601](https://github.com/Su-long-ai/math/commit/dca2160114ffed2844c302b3e8cc1f7eb6a7f3b0)
+and [Actions 49707306219](https://github.com/Su-long-ai/math/actions/runs/49707306219/job/153118971165)
+check 48 exact moderate-height matching ledgers. The
+weighted-axis count is independently recomputed from the
+literal mixed pair gap and its old-pair multiplicity,
+not inferred from a residue histogram. The \(B\)
+nonzero-square term is also separately checked against
+the exact opposite difference-axis coefficient.
+
+Two legal future-prime products give an exact nonzero
+sole-new mass **entirely** in singleton new/old cells,
+all with old cell count at most 4, while the indicated
+\(G_{p,n}^*\) and the \(B\ge2\) active correction both
+vanish:
+\[
+ (T,p,n)=(2048,13,17\cdot19)\text{ on the full prefix: }580;
+ \qquad
+ (16384,19,23\cdot29)\text{ on the dyad: }149.
+\]
+For the within-cutoff prime-only subcases, the singleton
+share is 50.35--79.78% on prefixes and 93.59--99.34%
+on dyads; these are finite observations, not estimates
+on asymptotic magnitude. They exclude wholesale deletion
+of the matching contribution even for composite labels
+formed entirely in the permitted bank. The ordinary
+main fixture [49706932495](https://github.com/Su-long-ai/math/actions/runs/49706932495)
+checked all 18 cutoff cases and the genuine orthogonal
+ledger in the frozen main source 85badfa4; both that
+job and the pre-existing exact suite passed. The new
+48-case matching audit is kept separately at its verified
+development commit.
