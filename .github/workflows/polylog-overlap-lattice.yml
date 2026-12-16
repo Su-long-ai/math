@@ -1,0 +1,22 @@
+name: True product pair and overlap lattice transport
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/polylog-overlap-lattice-transport
+      - main
+    paths:
+      - 'experiments/polylog_friable_overlap_lattice.py'
+      - '.github/workflows/polylog-overlap-lattice.yml'
+permissions:
+  contents: read
+jobs:
+  actual-lattice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify literal root transforms, reduced lattice and actual trace margins
+        run: python3 experiments/polylog_friable_overlap_lattice.py
