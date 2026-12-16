@@ -1,0 +1,22 @@
+name: Proper primitive score graph stars
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/polylog-score-graph-stars
+      - main
+    paths:
+      - 'experiments/polylog_friable_score_graph_stars.py'
+      - '.github/workflows/polylog-score-graph-stars.yml'
+permissions:
+  contents: read
+jobs:
+  exact-score-graph-stars:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify actual star transports, primitive scales and rational gap margins
+        run: python3 experiments/polylog_friable_score_graph_stars.py
