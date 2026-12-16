@@ -122,7 +122,7 @@ transversal mask by itself gives no saving.
 
 ## Unpaid global step
 
-The receiver supplies a modulus with almost all original equality
+The receiver supplies a modulus with a subpower fraction of original equality
 mass on a nonsingular real source and a literal mask to preserve it
 in any signed calculation. The polynomial avoidance does not by
 itself bound dense phase interactions over these good CRT factors.
@@ -134,3 +134,73 @@ bounding a synthetic local block operator, assuming independent
 root digits, or deleting a tuple-dependent set of bad primes and
 then treating the new modulus as common would not finish this
 step. The target energy bound remains open.
+
+## 4. Three-dimensional same-word box discrepancy with units
+
+This resolves one concrete signed sector without a generic local norm.
+Set \(u=(x_1,x_1-x_3,x_1-x_4)\), three independent linear coordinates
+on the actual equality plane. Retain the true unit-root condition.
+Use §2 with the menu \(w\cdot u\), \(0<\|w\|_\infty\le T^{.026}\),
+and \((\eta,\zeta)=(.35,.24)\). The menu exponent is .078,
+so its integer-zero cost is \(T^{.744667+o(1)}\), and
+\(.24>3(.078)\). On every remaining true word and for every
+\(m'\mid m\) with \(m'>T^{.24}\) there is no such nonzero w with
+\(w\cdot u=0\bmod m'\). These properties are invariant under the
+common mod-m unit action.
+
+Let \(I_i\) be arbitrary real intervals on the normalized unit circle,
+of lengths between \(T^{-.02}\) and \(2T^{-.02}\). Their centers may
+depend on the **actual fixed word**, but not on the unit \(b\).
+For each retained word,
+\[
+ \frac{\#\{b\bmod m:(b,m)=1,\ b u_i/m\bmod1\in I_i\ (1\le i\le3)\}}
+ {\phi(m)}
+ = \bigl(1+O(T^{-.006+o(1)})\bigr)\prod_{i=1}^3 |I_i|.
+\]
+Here the count is over the genuine **joint** orbit, not the product
+of its individual coordinates by assumption. A proof:
+
+* With \(m'\mid m\) above the threshold, let
+  \(\Lambda=\{v\in\mathbb Z^3:v\bmod m'\in\langle u\rangle\}\).
+  Since \(u_1\) is a unit, \(\det\Lambda=(m')^2\), and
+  \(m'\Lambda^\ast=\{w\in\mathbb Z^3:w\cdot u\equiv0\bmod m'\}\).
+  Unwrap the box, or work with a lifted interval in each axis
+  (each interval has length <1 in normalized coordinates).
+* Rescale by \(D=\operatorname{diag}((m'|I_i|)^{-1})\).
+  In the dual of \(D\Lambda\) a nonzero point is
+  \((|I_i|w_i)_i\); its shortest norm is
+  \(\gg T^{.006}\). For completeness, in dimension 3 take the
+  cross product of two independent shortest vectors of the
+  scaled primal lattice and divide by its determinant. This is
+  a nonzero dual vector of norm \(O(\lambda_1\lambda_2/\det)\).
+  Minkowski's second theorem gives
+  \(\lambda_1\lambda_2\lambda_3\ll\det\), hence
+  \(\lambda_3\ll T^{-.006}\).
+  Three independent vectors of that length span a sublattice
+  with covering radius \(O(T^{-.006})\), so the original lattice
+  has no larger covering radius. Enlarge and shrink the unit
+  box by that amount and partition into Voronoi cells.
+  Relative error \(O(T^{-.006})\) follows; the main count is
+  \(m'\prod|I_i|\). This is the all-residue orbit for \(m'\).
+* Recover true units mod m by Möbius in \(d\mid m\).
+  The term \(b=dc\) has orbit modulus \(m'=m/d\) with the same
+  normalized box. For \(m'>T^{.24}\) use the last estimate,
+  summing relative errors with \(\sum_{d\mid m}m/d\le mT^{o(1)}\).
+  For smaller \(m'\) use the total orbit size \(m'\) instead;
+  all such errors sum to \(T^{.24+o(1)}\), whereas the required
+  main count is \(T^{.29+o(1)}\). The main Möbius sum is
+  \(\phi(m)\prod|I_i|\) exactly.
+
+It follows by partitioning into boxes of comparable side at
+\(T^{-.02}\) that **every bounded, box-constant signed weight
+of zero continuous mean** has normalized average
+\(\ll T^{-.006+o(1)}\) on each retained true orbit
+(times the bound on the weight). The table of box coefficients
+may be selected using the fixed actual word; the estimate is
+pointwise and uniform. If a signed expansion of the receiver
+produces a zero-mean weight of this form, its entire contribution
+therefore loses a fixed power *against the same source's true
+stock*. A general actual root Fourier factor may fluctuate below
+this box scale, or its box mean may not be zero. Neither may be
+replaced by this estimate without a proof. The unsmoothed
+four-low-multiplier term is not yet transferred to this class.
