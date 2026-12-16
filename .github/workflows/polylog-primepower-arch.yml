@@ -1,0 +1,21 @@
+name: Smooth energy prime-power arch gate
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'experiments/polylog_friable_primepower_arch.py'
+      - '.github/workflows/polylog-primepower-arch.yml'
+permissions:
+  contents: read
+jobs:
+  exact-primepower-arch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify exact complete gate tensors in independent finite field
+        run: python3 experiments/polylog_friable_primepower_arch.py

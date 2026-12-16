@@ -30,7 +30,9 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
-[Current resume checkpoint](checkpoints/polylog-friable-energy-2026-12-15-native-moments.md) (04:45 UTC, 16 December): verified source revisions, the exact windowed scalar probe and arch notch, and the still-open signed same-source step.
+[Current resume checkpoint](checkpoints/polylog-friable-energy-2026-12-15-native-moments.md) (04:57 UTC, 16 December): verified source revisions, the arch-free ordinary prime-power gate, and the still-open signed same-source step.
+
+[Ordinary prime-power arch gate](notes/polylog-friable-energy-primepower-arch-gate.md): a true ordinary gap gate and deep unit probe give sub-target exact offeq RMS with no real window. The completed gate has a low-total-conductor Gauss tensor, not an upper on actual nonprincipal old characters.
 
 [Protected real-window scalar](notes/polylog-friable-energy-windowed-moderate-retune.md): removes one mixed residue gate, uses genuine fixed-numerator smooth auxiliary probes with offeq RMS below target, and exactly notches the common-drift product resonance. The true literal zero still has no independent global upper.
 

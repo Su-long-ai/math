@@ -582,3 +582,29 @@ multiplicative Gauss factorization are checked on paper.
 vectors still has not been proved. The global problem is open.**
 [Development Actions 49720310608](https://github.com/Su-long-ai/math/actions/runs/49720310608)
 passed both jobs with exact scalar/real-window fixtures.
+
+
+## Resumed 2026-12-16 04:57 UTC: ordinary high-digit arch gate
+
+The [actual prime-power arch gate](../notes/polylog-friable-energy-primepower-arch-gate.md)
+retains every literal zero without a real short window.
+Include actual \(P^r\mid h\) at an independently varied ordinary
+\(P\) and a unit numerator at sufficient \(P\)-adic depth on
+the same literal \(h/(xabc)\). For one exact nonzero rational
+the true smooth root-product multiplier is at most \(T/P^r\),
+so the averaged nonzero RMS has a fixed power below the target
+for \(\lambda>2/(r+6)\) near the high label endpoint.
+The complete twisted local tensor is an exact four-Gauss shear
+with low total conductor and primitive individual shifted
+characters; [dev finite job 153168456431](https://github.com/Su-long-ai/math/actions/runs/49722283740/job/153168456431)
+checked both nonzero and vanishing modes. This eliminates the
+local common-arch resonance but does not provide a global
+upper for the genuine nonprincipal old characters. A small
+ordinary-completion principal-\(n\) branch is paid separately,
+not claimed to already be the same large no-wrap bank.
+
+The [official read-only check at 04:47:11 UTC](https://github.com/Su-long-ai/math/actions/runs/49721018656/job/153164331888)
+returned ready, \`proved=false\`, \`resolved=false\`, \`latest=null\`,
+claims open, zero active claims and pending verifications.
+Two reported users are not claims. No creation/publication
+fields are present, and the exact upstream PR search remained empty.
