@@ -757,3 +757,10 @@ exact exponent arithmetic. No global proof or external action.
 - The joint foreign score/owner product has a finite PSD decomposition into actual residue-orbit class indicators; discard a class only if it carries no proper physical edge. This retains all proper offdiagonal coefficients and pays the unmarked raw diagonal, including physical three-root chains. The same argument does **not** pay tagged carrier singletons.
 - Conditional absolute fission improves the singleton trace to an exponent above .77822 relative to a proper residual envelope, not to .748. The genuine centered mid-conductor band and small weighted marked classes are the new precise goals. Main smooth-energy theorem **OPEN**, existing unconditional global exponent unchanged.
 - [Exact development run](https://github.com/Su-long-ai/math/actions/runs/49738122340/job/153220050063). [Proof and finite identities](../notes/polylog-friable-energy-physical-row-transport.md).
+
+
+## 06:59 UTC, 16 December: genuine top-cutoff marked singleton and paired native inverse
+
+- At physical X=4000, the primitive true word (1173,1445;1250,1368) uses private p=23 at the actual cutoff. Its three literal rows have 91, 182, and 185 ordered books in the full allowed stock. Strict unit labels alone leave the original dyad as the only marked physical carrier in every chart, checking both possible owner slots. This refutes automatic recharting on an individual genuine word; no claim about aggregate bad mass.
+- Different actual native owner masks can be compared through the common positive foreign kernel; on each proper copy, peeling the actual gcd retains the opposite owner as a strict native unit label. Two crossed proper comparisons within a single same-class square decode both full gcds from their two real scores. Cross-class terms and tagged same-mask degenerates are still unpaid.
+- [Proof, exact scopes, and reproducible tests](../notes/polylog-friable-energy-tagged-singleton-transport.md). [Exact branch run](https://github.com/Su-long-ai/math/actions/runs/49739473735/job/153224467491) checks 15,786 paired native inverses. Main theorem **OPEN**.

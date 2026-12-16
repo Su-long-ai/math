@@ -1,0 +1,22 @@
+name: Actual tagged singleton carrier search
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/polylog-tagged-singleton-search
+      - main
+    paths:
+      - 'experiments/polylog_friable_tagged_singleton_search.py'
+      - '.github/workflows/polylog-tagged-singleton-search.yml'
+permissions:
+  contents: read
+jobs:
+  genuine-witness-search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Search all genuine ordered dyadic charts
+        run: python3 experiments/polylog_friable_tagged_singleton_search.py
