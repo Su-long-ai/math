@@ -29,6 +29,7 @@ on:
       - 'experiments/polylog_friable_symplectic_carrier.py'
       - 'experiments/polylog_friable_primitive_mellin.py'
       - 'experiments/polylog_friable_one_prime_fixture.cpp'
+      - 'experiments/polylog_friable_windowed_retune.py'
       - '.github/workflows/polylog-friable-energy.yml'
 permissions:
   contents: read
@@ -108,6 +109,9 @@ jobs:
 
       - name: Verify primitive inner, exterior and signed lifted Mellin identities
         run: python3 experiments/polylog_friable_primitive_mellin.py
+
+      - name: Verify protected late real windows with true moderate-field retunes
+        run: python3 experiments/polylog_friable_windowed_retune.py
 
   exact-one-prime:
     runs-on: ubuntu-latest

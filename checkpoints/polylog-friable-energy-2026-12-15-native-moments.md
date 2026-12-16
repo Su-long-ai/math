@@ -556,3 +556,29 @@ expansion loses the density gain. Fixed-residue inverse moments
 can still be exactly diagonal where their genuine digit heights
 allow no wrap. None of these inputs supplies the required joint
 signed upper. No new global exponent.
+
+
+## Resumed 2026-12-16 04:45 UTC: one scalar, real window, and exact arch notch
+
+[Windowed moderate retunes](../notes/polylog-friable-energy-windowed-moderate-retune.md)
+prove a protected one-gate wide stock containing the same literal
+mixed equality mass. The simplest receiver is the one actual
+rational \(h/(xabc)\). A true nonzero old tagged gap gives a root
+of polynomial height, so different readings have true polynomial
+denominators. At one equal nonzero frequency an \(O(H)\) choice
+of \(h'\) fixes the actual root product; all roots and its true
+old labels then have only divisor-many choices. Repeated
+fixed-numerator genuine smooth auxiliary probes, by reciprocity,
+therefore beat the target on the offeq noise without any native
+frequency axis, mixed AP gate, or cofactor gcd guard.
+The unrolled field phase uses the actual same-shore
+difference/product map; a product-dependent exact real-window
+Fourier notch deletes its otherwise large complete common-drift
+resonance without losing the protected zero except for the known
+\(\varphi(\mathfrak P)/\mathfrak P\) multiplier. A local
+twisted hyper-Kloosterman bound and the unshifted exact
+multiplicative Gauss factorization are checked on paper.
+**The independent signed upper on the actual weighted root
+vectors still has not been proved. The global problem is open.**
+[Development Actions 49720310608](https://github.com/Su-long-ai/math/actions/runs/49720310608)
+passed both jobs with exact scalar/real-window fixtures.

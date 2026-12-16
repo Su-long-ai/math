@@ -30,7 +30,9 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
-[Current resume checkpoint](checkpoints/polylog-friable-energy-2026-12-15-native-moments.md) (01:53 UTC, 16 December): verified source revisions, the latest primitive conductor work, and the signed same-source continuation target.
+[Current resume checkpoint](checkpoints/polylog-friable-energy-2026-12-15-native-moments.md) (04:45 UTC, 16 December): verified source revisions, the exact windowed scalar probe and arch notch, and the still-open signed same-source step.
+
+[Protected real-window scalar](notes/polylog-friable-energy-windowed-moderate-retune.md): removes one mixed residue gate, uses genuine fixed-numerator smooth auxiliary probes with offeq RMS below target, and exactly notches the common-drift product resonance. The true literal zero still has no independent global upper.
 
 [Compensated one-shore tangent](notes/polylog-friable-energy-compensated-tangent-gram.md): the highest old Fourier key reads only the next total-score digit; a genuinely deeper quadratic gate has an exact primitive average and an explicit coarse same-score floor for arbitrary joint restrictions. Its full weighted mark ledger is still above the target exponent.
 

@@ -177,3 +177,53 @@ residue class. At \(h=2\) this holds in the high bank
 \(\nu>2/3\) with a strict margin. This is an exact
 conditional moment, not a positive coherent source or an
 upper for the joint field with both old and marked pairs.
+
+
+## 4. Genuine polynomial twists
+
+The same fixed-power statement in §1 allows
+\(e(P_{\rm arch}(x))\) with any fixed degree \(D\)
+and arbitrary real coefficients in \(P_{\rm arch}\),
+uniformly over the coefficients. Choose the fixed
+number \(r\) of active multilinear variables from the
+product theorem **before** increasing the total number
+\(R\) of canonical roughly equal real factor blocks.
+Freeze all but the first \(r\) blocks in each separable
+term of the exact product-window expression. Multiplying
+by their true product changes the reciprocal coefficient
+by a unit and the real polynomial coefficients by
+fixed real multipliers. Set \(H=V^{1/R}\) with
+subpower slacks as in §1.
+
+After the same fixed repeated separate Hölder,
+on each active block retain the joint real replicas
+\[
+ D_i=\sum\bar v-\sum\bar v',\qquad
+ W_{i,\ell}=\sum v^\ell-\sum(v')^\ell,\quad 1\le\ell\le D.
+\]
+The phase is then \(e_M(A'\prod_i D_i)\) times
+\(e(\sum_\ell\theta_\ell'\prod_i W_{i,\ell})\).
+This follows by iterated multiplicative differences of
+each actual product monomial. The menu of one whole
+integer vector \((W_{i,\ell})_{\ell\le D}\) has
+at most \(T^{o(1)}H^{D(D+1)/2}\) choices. Discard
+atoms below \(H^{-D(D+1)/2-2}T^{-o(1)}\)
+(the total cost saves a fixed power for fixed \(R\)).
+Condition on the others separately on each block.
+The real phase is fixed after conditioning and the
+\(D_i\)'s remain independent. For all the divisors
+needed in the product theorem, the cost of conditioning
+in each \(D_i\)-fiber is at most \(H^{D(D+1)/2+2}T^{o(1)}\).
+Choose \(R\) sufficiently large so this loss is smaller
+than the original fixed fiber-decay margin on the
+relevant divisors \(Q\ge M^\epsilon\), and then fix
+the sufficiently large difference-moment order \(k\).
+Applying the same product estimate and taking the
+fixed root gives uniform fixed-power cancellation.
+
+The extra independent real polynomial twist does not
+produce cancellation under a common high native residue
+mask. The [windowed retune](polylog-friable-energy-windowed-moderate-retune.md)
+describes a genuine way to remove one such mask without
+touching the true zero, but the sum over the remaining
+outer stock is not paid by this lemma.
