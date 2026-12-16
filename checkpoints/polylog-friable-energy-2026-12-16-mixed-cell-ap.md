@@ -566,3 +566,25 @@ partial prime components. Also checked 500 exponent choices.
 
 Read-only check: [upstream b7b48cf](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/b7b48cfd7fd4461e8d040cb5151ccdc462da484f)
 changed two Erdős/Beal16 targets, not the smooth energy question.
+
+## Verified addition at 20:29 UTC
+
+[Nested prime layers on a bracket jet](../notes/polylog-friable-energy-bracket-profile-path.md).
+With defect \(D\), a balanced bracket coefficient has valuation at
+least one half the sum of \((|\mathrm{discrepancy}|-D)_+\) over the
+positive and negative layers of the valuation profile. The same
+exchange recurrence works over the reals after charging for the
+number of exchanges. This is a necessary condition; large defects
+can still exceed the relevant scope discrepancies.
+
+    python3 -B experiments/polylog_friable_bracket_profile_path.py
+
+Passed 54 literal substitution jets, 472 forward/reverse exchange
+recurrences with 15,932 terms, and 1,134 literal coefficient checks,
+including 28 simultaneous opposite-shore gains. The chart checks
+include 56 multilevel, 72 rounding and eight nontrivial real cases.
+
+Read-only audit: [the task record](https://www.goldbach.tech/api/task?lemma=L-goldbach-polylog-friable-dyadic-additive-energy)
+was still unproved with no active or pending claims at 20:18 UTC.
+[Upstream 139038c](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/139038cee0f0c8fdd98dc16209427385e26aec16)
+only changed TriangleLogSaving/Wmj3.lean.
