@@ -260,3 +260,28 @@ With the fixed level and orientation partitions,
 the same raw-coordinate count applies. This marker
 couples only one root with the exact physical error
 and is not assumed independent of the two typed edges.
+
+A simpler one-family receiver also gives a fixed-power
+noise margin, though not the full \(n^2\) scale. Use
+\(\Phi(s)-\Phi(t)+aG(H)\), with G again packing powers
+1 through k. The exact s/t match has k pair labels;
+write \(F\ge n^2\) for a common bound on the two
+true sum energies. Each unconditioned pair label
+has total weight at most F by Cauchy, and a specified
+value has pointwise weight at most \(n^2\).
+If at least \(k/3\) distinct nonzero H-levels occur,
+select at least half that many levels with the
+anchor a_i on distinct s-label variables: each such
+variable appears at most twice, so simple greedy
+selection works. The Vandermonde anchor fixes one
+a at each selected level (all other translations fixed),
+deleting one sum multiplicity factor at each selected
+label and replacing its F budget by \(n^2\).
+If fewer H-levels occur, the rank at least \(k/2\)
+of the H-incidence map forces at least \(k/6\)
+independent label restrictions; after fixing free
+labels each pivot value is forced at cost \(n^2\).
+Both cases give \(O_k(F^k(n^2/F)^{k/6})\) for the
+complete offzero moment. This version factors one pair
+entirely through the literal sum t; it is a potential
+signed receiver, not independent control on a special angle.

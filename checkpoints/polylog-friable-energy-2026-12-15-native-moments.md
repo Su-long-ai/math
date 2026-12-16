@@ -162,3 +162,37 @@ not claims, verifications, or proofs. The target remains OPEN.
   variance, rule out proof steps that would silently extend
   high-conductor estimates to arbitrary imprimitive fixed
   stocked charts.
+
+
+## Continuation at 00:02 UTC, 16 December
+
+The last directly verified task API snapshot remains
+23:20:54 UTC on 15 December (still OPEN). Later search
+could not read the JSON endpoint; no fresh positive claim
+or proof is inferred. The exact separable-carrier chart
+is in main `e570b4b2` with [main CI 49676500196](https://github.com/Su-long-ai/math/actions/runs/49676500196)
+success. The fixed genuine imprimitive-core counterexample
+shows that lowering the all-nonprincipal variance before
+splitting named modes is too broad; the true signed cubic
+pays that same fixed mode directly.
+
+The latest [packed symplectic and edge work](../notes/polylog-friable-energy-symplectic-carrier.md)
+proves an (n^2)-scale off-equality bound at every fixed
+moment without modifying the physical equality. The
+equally real finite two-prime construction removes ghost
+words at once, while the full-field trace sign must be
+(UVU^*V^T), not the tempting wrong sign. [Exact development CI](https://github.com/Su-long-ai/math/actions/runs/49678838223)
+verified 6,261 completed packed-flow moment entries,
+6,261 triple-edge entries and 2,400 finite no-ghost probes;
+these are finite identities, not acceptance for the theorem.
+
+The [actual private/cofactor matrix carrier](../notes/polylog-friable-energy-native-literal-primitive-matrix.md)
+provides a separate non-squarefree source cover, new
+paid literal gcd-product and actual marked-depth sectors,
+and an explicit moduli-preserving determinant alias for
+a quadratic retune. Keep the chosen actual rows, h, and
+cofactors throughout. Remaining sufficient directions are
+an independent signed upper for a packed carrier on
+a paid-density angle/probe region, or an arithmetic bound
+on the original high-multiplicity unit-score crossings.
+No global exponent improvement and no external submission.
