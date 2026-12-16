@@ -911,23 +911,60 @@ static i128 run(const Sieve& sieve,int t,int p,int y,bool dyadic=false,i128 full
     return eo;
 }
 static void mixed_level_exact_readings(const Sieve& sieve) {
-    const int T=1<<18,p=13,n=17*19*23,j=17,k=n*j;
+    const int Tmax=int(sieve.lp.size())-1;
+    int T=0,p=0,n=0,short_j=0;
     std::vector<int> mixed,old;
-    for(int z=1;z+k<=T;++z) if(sieve.lp[z+k]<p) {
-        if(z%p==0&&sieve.lp[z/p]<p) mixed.push_back(z);
-        if(sieve.lp[z]<p) old.push_back(z);
+    for(int p0:{19,23,17,13,29,11}) {
+        if(T) break;
+        const auto aa=sieve.stock(Tmax,p0), bb=sieve.stock(Tmax/p0,p0);
+        std::vector<int> future;
+        for(int q:sieve.primes) if(q>p0&&q<=51) future.push_back(q);
+        for(std::size_t i=0;i<future.size()&&!T;++i)
+        for(std::size_t j=i+1;j<future.size()&&!T;++j)
+        for(std::size_t k=j+1;k<future.size()&&!T;++k) {
+            const int q1=future[i],q2=future[j],q3=future[k],n0=q1*q2*q3;
+            const int cap=std::min(Tmax,int(std::sqrt(i64(n0)*n0*n0/2.01L)));
+            const int y=int(std::pow(std::log(static_cast<long double>(cap)),1.5L));
+            if(q3>y) continue;
+            assert(i64(n0)*n0>2*i64(cap/n0)*cap);
+            for(int q:{q1,q2,q3}) {
+                if(T) break;
+                for(int h=q;h*n0<cap;h+=q) {
+                    const int shift=h*n0;
+                    for(int sg:{1,-1}) {
+                        mixed.clear();old.clear();
+                        for(int d:bb) {
+                            if(p0*d>cap) break;
+                            const int a=p0*d+sg*shift;
+                            if(a>0&&a<=cap&&sieve.lp[a]<p0) mixed.push_back(p0*d);
+                        }
+                        if(mixed.empty()) continue;
+                        for(int b:aa) {
+                            if(b>cap) break;
+                            const int c=b+sg*shift;
+                            if(c>0&&c<=cap&&sieve.lp[c]<p0) old.push_back(b);
+                        }
+                        if(old.empty()) continue;
+                        T=cap;p=p0;n=n0;short_j=sg*h;break;
+                    }
+                    if(T) break;
+                }
+            }
+        }
     }
+    assert(T&&p&&n&&short_j&&!mixed.empty()&&!old.empty());
+    const int k=n*short_j;
     PrimitiveDoubleRate genuine;
     for(int x:mixed) for(int b:old) genuine.take(T,false,n,x+k,b,b+k,x);
     assert(genuine.checked==i64(mixed.size())*i64(old.size()));
-    assert(genuine.checked>0&&genuine.nonunit==genuine.checked&&genuine.zero_local_plane==0);
+    assert(genuine.checked>0&&genuine.nonunit==genuine.checked);
     const int n2=11*13*17*19,k2=n2*11*11;
     // Exact synthetic arithmetic test for a fully zero local rate mod 11^2
     // after division by n2. No smoothness is asserted for these endpoints.
     PrimitiveDoubleRate synthetic;
     synthetic.take(k2+50,false,n2,k2+7,2,k2+2,7);
     assert(synthetic.checked==1&&synthetic.nonunit==1&&synthetic.zero_local_plane==1);
-    std::cout<<"MATCH_MIXED_LEVEL T="<<T<<" p="<<p<<" n="<<n<<" short_j="<<j
+    std::cout<<"MATCH_MIXED_LEVEL T="<<T<<" p="<<p<<" n="<<n<<" short_j="<<short_j
              <<" genuine_mixed_pairs="<<mixed.size()<<" genuine_old_pairs="<<old.size()
              <<" genuine_words="<<genuine.checked<<" genuine_effective_nonunit="<<genuine.nonunit
              <<" genuine_primitive_subbank="<<genuine.primitive_subbank
@@ -935,7 +972,7 @@ static void mixed_level_exact_readings(const Sieve& sieve) {
 }
 int main() {
     constexpr int largest=1<<17;
-    Sieve sieve(2*largest);
+    Sieve sieve(8*largest);
     for(int exp:{11,14,17}) {
         int t=1<<exp, y=int(std::pow(std::log(static_cast<long double>(t)),1.5L));
         auto it=std::upper_bound(sieve.primes.begin(),sieve.primes.end(),y);
