@@ -86,3 +86,31 @@ improving its false-window budget by \(T^{-c/2}\) after Cauchy.
 The proof concerns close pairs centered at zero. It is not an
 arbitrary long shifted smooth pair estimate and does not bound
 the genuine signed interaction inside the surviving windows.
+
+
+## Fixed multiplicative recharting of the true score pairs
+
+The same kernel and proof apply to \(|A x-B x'|\le K\) for any fixed
+positive coefficients of comparable magnitudes \(A,B\asymp C_0\),
+with the effective short length \(H=K/C_0\) and the same scale
+margins. In the logarithmic rechart center the difference variable
+at the literal constant \(\log(A/B)\) (instead of zero), and use the
+actual cutoff \(\psi((A e^{z_1}-B e^{z_2})V/K)\). The shifts in the
+pair kernel are fixed phases of modulus one; the kernel stays at
+\(t_1+t_2=O(1)\) with transverse length \(V/H\). Coefficients of
+bounded ratio may be chosen differently at every actual dyad.
+No analogous statement for an arbitrary *additive* offset follows.
+
+In the alternate upper count for nearby score pairs in the moving
+window note, fix the genuine q,q′ and the actual permissible j,j′.
+The inequality \(|qjd-q'j'd'|\le H_{\rm win}\) is precisely this
+positive multiplicative chart at the two smooth d heights; the effective
+short length is \(H_{\rm win}/(QJ)\). In the stated upper band with
+\(\sigma=.395\), \(\theta\in[.24,.27]\), and \(b\le.018\), this length
+and its ratio to D have fixed polynomial margins. Thus the alternate
+gcd count \(T^{u+2\theta-\xi+v}\) improves by a fixed \(T^{-c'}\)
+without changing the first unique-rational bound. Their geometric
+mean improves the actual score-window second moment by \(T^{-c'/2}\);
+the genuine root-window second moment improved by \(T^{-c}\) above.
+This is a two-sided improvement of the very same false-receiver
+budget, not a same-window signed upper on the true matches.
