@@ -627,3 +627,38 @@ if __name__=="__main__":
             assert gcd((1+a*q)*r+c0*q*q,q*q*r)==1
             checks+=1
     print("actual ordinary primitive frequency/path control count:", checks)
+
+    # Exact local kernels: off-diagonal signed decomposition on the true rough edge.
+    p,q,r=53,53*59,61
+    def cprime(p,z):
+        return p-1 if z%p==0 else -1
+    def local_full(p,h,qt):
+        z=h-qt
+        return Fraction(cprime(p,z//p),p) if z%p==0 else Fraction(0)
+    def local_agreement(p,h):
+        # p^2 primitive orthogonality, times the actual unit score's additive sum.
+        prim=p*(p-1)*(h%(p*p)==0)-(p-1)*(h%p==0)
+        return Fraction(-p*prim,(p*(p-1))**2)
+    for p in (53,59,61):
+        for t in (1,7,13,17):
+            d=local_agreement(p,p*t)
+            f=local_full(p,p*t,p*t)
+            assert d/f==Fraction(1,(p-1)**2) and f>d>0
+            assert local_agreement(p,p*p)==-Fraction(1,p)
+            assert local_agreement(p,1)==0
+    for x,y,t in ((384,13,7),(77,16,1),(72,13,1)):
+        q0=53 if x==384 else 59
+        L=q0*t
+        # Principal/nonprincipal cross after summing c != 0.
+        actual_complement=Fraction(cprime(r,-y-L),r)+Fraction(cprime(r,-L),r*(r-1))
+        assert actual_complement==Fraction((y+L)%r==0)-Fraction(1,r-1)
+        # The r-character diagonal excludes the principal character.
+        assert Fraction(cprime(r,-L)*((r-1)*((x-y)%r==0)-1),(r-1)**2)==(
+                    -Fraction((r-1)*((x-y)%r==0)-1,(r-1)**2))
+    for nu in map(Fraction,(".62","2/3",".754")):
+        g=max(0,1-nu-(Fraction(".7494")-(Fraction(".334")+Fraction(1,3))*nu))
+        e=Fraction(".7496")-Fraction(".334")*nu
+        row=max(Fraction(2,3),Fraction(4,3)-nu)
+        assert e-(row+nu/6+(2*g+Fraction(".002"))/4+Fraction(".004")-Fraction(".345"))>Fraction(".04")
+        assert e-(row+nu/3+(2*g+Fraction(".002"))/2-Fraction(".46"))>Fraction(".03")
+    print("exact primitive local agreement, positive complement and auxiliary character gates passed")
