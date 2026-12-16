@@ -30,7 +30,52 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
-[Current resume checkpoint](checkpoints/polylog-friable-energy-2026-12-15-native-moments.md) (07:37 UTC, 16 December): asymmetric same-axis strict/owner envelope and a small cross-label sector. Macromark transport no longer needs projected comparisons in the aligned chart, but actual low-overlap aligned input supply remains unpaid.
+[Simultaneous height at a bracket coordinate](notes/polylog-friable-energy-adelic-bracket-height.md)
+(16 December, 16:40 UTC): adaptive entropy splitting produces
+two genuine separated clusters with all middle-layer prime
+deficiencies controlled. The selected projection ideal has
+the expected generator, yet every nonzero lift must pay an
+additional height factor exponential in
+\(k\log h/(\log\log h)^3\). A converse small-lift theorem
+is missing; this is not a closure of the main bound.
+
+[Integer continuation of balanced brackets](notes/polylog-friable-energy-bracket-continuation.md)
+(16 December, 16:18 UTC): on a genuine clustered row, the
+simultaneous arithmetic zeros at 0 and 1 propagate to
+exponentially many consecutive powers at a controlled pin
+cost. An isolated leading term on a moderately pinned face
+is impossible. Existence of such a term for a constrained
+short vector is still open.
+
+[Weighted shattering and affine rank](notes/polylog-friable-energy-shattered-rank.md)
+(16 December, 15:53 UTC): a near-target family forces a broad
+bank of genuine three-color frames at product exponent near
+9/4 or larger. Every sufficiently heavy switched subface has
+three independent actual differences, by the saturated lattice
+index. A fixed pivot triple has full permitted modular rank
+on prime mass at least about 3/2. The bare determinant ceiling
+remains exponent 3. No estimate yet excludes smooth completions.
+
+[Balanced bracket jets](notes/polylog-friable-energy-balanced-bracket-jets.md)
+(16 December, 15:10 UTC): a hypothetical large primitive positive row
+forces simultaneous high-order integer identities on an almost full
+rank family of small signed bracket tensors, including nonconstant
+power patterns. The missing step is a genuine nonvanishing estimate,
+not a dimension count. See the
+[resume point](checkpoints/polylog-friable-energy-2026-12-16-mixed-cell-ap.md#verified-addition-at-1510-utc).
+
+[Local mixed-cell checkpoint](checkpoints/polylog-friable-energy-2026-12-16-mixed-cell-ap.md) (16 December, 14:26 UTC):
+a [single prescribed unit AP](notes/polylog-friable-energy-mixed-cell-ap.md)
+now saves a fixed power past square root, and a
+[primitive projective cell](notes/polylog-friable-energy-projective-mixed-cells.md)
+does so past linear index in balanced boxes.
+The [pooled address estimate](notes/polylog-friable-energy-pooled-unit-aliases.md)
+is relative to the strict score envelope. The
+[joint quotient moments](notes/polylog-friable-energy-joint-quotient-moments.md)
+are long-window bounds, not a pointwise estimate at zero.
+The full four-root energy is still open.
+
+[Earlier resume checkpoint](checkpoints/polylog-friable-energy-2026-12-15-native-moments.md) (07:37 UTC, 16 December): asymmetric same-axis strict/owner envelope and a small cross-label sector. Macromark transport no longer needs projected comparisons in the aligned chart, but actual low-overlap aligned input supply remains unpaid.
 
 [High-overlap product-pair and lattice inverse](notes/polylog-friable-energy-overlap-lattice.md): the genuine weighted sector at (J\gtrsim T) and additional retained-score slices are paid without any tagged-neighbor assumption. [Rough-shape transports](notes/polylog-friable-energy-rough-shape-transports.md) give separate actual fixed-cofactor and short-mismatch sectors.
 

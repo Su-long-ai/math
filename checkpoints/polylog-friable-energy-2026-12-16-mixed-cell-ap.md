@@ -1,0 +1,236 @@
+# Local smooth-energy research checkpoint: 2026-12-16 14:07 UTC
+
+**OPEN** · L-goldbach-polylog-friable-dyadic-additive-energy
+
+Frozen checkout base [524c1ee](https://github.com/Su-long-ai/math/commit/524c1ee31018867c7ff552416ff6fa61e0b5690a).
+Read [CURRENT_FRONTIER.md](../CURRENT_FRONTIER.md) for the existing
+project and [the previous checkpoint](polylog-friable-energy-2026-12-15-native-moments.md)
+for the upstream scope. The task remains \(E^+(F_X)\ll X^{3/4-\delta}\)
+for the even smooth dyad with \(y=(\log X)^{3/2}\).
+The new files below are local mathematical work, not an upstream
+submission, not a Lean build, and not a claim of a global proof.
+
+## Results checked in this pass
+
+1. [Joint quotient and all fixed even moments](../notes/polylog-friable-energy-joint-quotient-moments.md):
+   re-use the **same** quotient scale for the rough squarefree part
+   and its bad complement. The surviving medium-band low rows have
+   \(q^2/|k|>T^{.201}\) and \(dq^2>T^{1.201}\) after fixed slack.
+   Their reduced angular polynomial has normalized long-window
+   \(L^{2s}\le T^{.62647+o(1)}\) for every fixed \(s\).
+   This does **not** bound the actual zero frequency.
+2. [Mixed cells and a prescribed AP past square root](../notes/polylog-friable-energy-mixed-cell-ap.md):
+   using the existing genuine nonzero gap exponent \(\theta<1/3\),
+   the cell self-square saves a fixed power at joint resolution
+   \(V^\kappa\le R=mW\le V^{1-\eta}\). A single prescribed unit AP
+   in a real window of width \(V/W\) saves a fixed power over
+   \((V/R)^{1/3}\) on compact subranges of
+   \(0<\log_V R<1/(1+3\theta)\); the upper endpoint is strictly
+   above \(1/2\). The crucial inverse recovers a same-mark divisor
+   from one residual root, the fixed unit residue and the real window.
+   The zero cofactor gap was removed **before** invoking the gap bound.
+
+Run from the checkout root:
+
+    python3 -B experiments/polylog_friable_joint_quotient.py
+    python3 -B experiments/polylog_friable_mixed_cells.py
+
+The first passed exact endpoint inequalities, 1,072 primitive signed
+rows, 3,486 genuine fourth-order angle relations and 260,044 synthetic
+sixth-order stress relations. The second passed exact symbolic
+power margins at eight sample inputs, 3,400,450 equal-cell ordered
+pairs, 44,148 unit cells and 11,268 same-mark offdiagonals, of which
+9,878 are above square root. These finite checks are not a proof
+of a uniform asymptotic bound.
+
+## Next steps and failure modes
+
+* For primitive projective lattice pairs \(x\equiv a y\bmod m\),
+  compare distinct pairs sharing actual marks. The residual
+  determinant \(u v'-u'v\) is a nonzero multiple of the modulus.
+  It is a difference of genuine smooth products. In the balanced
+  translated case keep the two small residuals as additional
+  labels, so the translation gives just a prescribed affine
+  shift. Audit the inversion, nonunit content and actual height
+  loss before using any resulting plane estimate.
+* On a smooth modulus bank, pool the above same-mark offdiagonals
+  **before** applying the weighted proper-score estimate. This
+  gives information about one chosen address per modulus, not all
+  its addresses for free. The unresolved generic medium trace
+  still contains sparsely occupied true addresses.
+* A near-saturating AP supplies many genuine simultaneous-shift
+  smooth roots after fixing several short index differences.
+  A bound gaining with the number of such shifts would extend the
+  range. No such uniform gain has been established here.
+* No conclusion follows for a three-dimensional rank fibre merely
+  by applying a two-dimensional determinant bound. Similarly the
+  reduced rational angles do not telescope along a physical
+  cycle; the actual integer differences do.
+
+## Verified additions at 14:26 UTC
+
+[Projective and translated extensions](../notes/polylog-friable-energy-projective-mixed-cells.md):
+primitive smooth pairs in a genuine ratio window with a simultaneous
+projective unit congruence save a fixed power over \((PQ/R)^{1/3}\)
+through the square-root crossover in the area \(PQ\).
+A translated unit congruence near linear height also improves,
+giving a uniform \(S^{2/3-c}\) bound for each private balanced
+four-coordinate equation with fixed coefficients of size \(S\).
+Summing that over all coefficient vectors still costs
+\(S^{2-c}\), not the required \(S^{3/2-\delta}\).
+For ordinary index lattices with tiny reduced modulus the extra
+physical coordinate is essential; without it a lattice fixing
+one coordinate to a multiple of the index can saturate the cap.
+
+[Pooled maximal unit addresses](../notes/polylog-friable-energy-pooled-unit-aliases.md):
+at strict proper score parameters \(\beta=.7498,\gamma=.334\),
+the bank-normalized RMS maximum residue saves a fixed power relative
+to \(K^{1/4}(T/Q)^{1/3}\) for modulus exponent below
+\(.889917\ldots\) on the exponent-full smooth bank. This is not
+an unconditional bound on \(K\). The rare-character exponent
+obtainable at these parameters is \(1/2+\epsilon\);
+the actual singleton ledger caps the test height at \(Q^{3/2}\).
+
+Additional finite checks:
+
+    python3 -B experiments/polylog_friable_projective_cells.py
+    python3 -B experiments/polylog_friable_pooled_aliases.py
+
+Passed 28,900 projective paired witnesses, 598 translated pairs,
+91,120 cyclic lattice points, plus 35 maximizing modulus addresses
+with 5,266 nonzero aliases and 798 genuine gcd rows.
+
+The [official task](https://www.goldbach.tech/api/task?lemma=L-goldbach-polylog-friable-dyadic-additive-energy)
+was directly rechecked at about 14:24 UTC. It gave proved=false,
+resolved=false, zero active claims and pending verifications, three
+released claims, and the exact same Lean quantifiers. Main still
+pointed to the frozen checkout base at the 14:21 UTC check.
+
+## Verified addition at 15:10 UTC
+
+The [balanced bracket jets note](../notes/polylog-friable-energy-balanced-bracket-jets.md)
+uses a hot literal positive row supplied by the primitive extremizer.
+Its new arithmetic condition is not just existence of a formal
+auxiliary polynomial: **every** small integral bracket combination
+on the specified balanced support has simultaneous jets vanishing
+up to order \((1/2-o(1))k\) at the actual books, including prescribed
+nonconstant powers. The support deletion and a Boolean-cube
+pigeonhole produce a family of rank \((1-o(1))\) times the
+central bracket dimension. This is not a contradiction: even
+the number of prescribed jet equations is small compared with
+that dimension. In particular, a nonzero formal bracket
+combination need not evaluate nontrivially.
+
+    python3 -B experiments/polylog_friable_bracket_jets.py
+
+Passed 73,350 finite bracket/jet checks, including 32,429 nonzero
+evaluations, 44,010 powered evaluations and 22,014 nonzero values
+where both the \(h\)-factor and a coprime prime divisor were active.
+The fixture has no claim of asymptotically strong height margins.
+
+Next question: can one certify a low-height combination with
+nonzero evaluation (or a low-order jet), using the actual arithmetic
+of many distinct representations? Merely giving every coordinate
+a balanced marginal, or counting the dimension of the deleted
+support, does not certify this. On a disjoint-palette row, imposing
+balance separately on the two halves of one target monomial
+can already delete that monomial; that circular argument must
+not be treated as a nonvanishing proof.
+
+## Verified addition at 15:53 UTC
+
+[Shattered frames and genuine affine rank](../notes/polylog-friable-energy-shattered-rank.md):
+the projected masks of **any three** private colors are injective;
+weighted shattering gives distinct actual frames at
+\(Q\ge R^3 T^{-o(1)}\), for a family of \(R\) words. If \(R\)
+is close to \(T^{3/4}\), these have exponent close to 9/4 or
+larger. For all but the chosen pivot primes, each free prime
+divides the index of the pivot-difference lattice in its
+saturation. This forces three independent true differences
+on every switched face of free weight \(>2y^2T^2\).
+Removing at most three markers then gives a common physical
+frame with four affinely independent actual completions.
+The modular-rank refinement (3) and a simultaneous scalar
+certificate are proved in the same note.
+
+    python3 -B experiments/polylog_friable_shattered_rank.py
+
+Verified 298 actual smooth words, 13,982 shattered masks across
+four projections, 173,314 / 325,233 / 230,591 / 83,854 tested
+faces of ranks 0 / 1 / 2 / 3, and 458,752 exact scalar bit
+checks over 65,536 **non-smooth** CRT stress masks. The latter
+explain why bare divisibility and the hyperplane are insufficient.
+
+Next: subface rank is not yet a count on the complete smooth
+fillers. In a fixed sum row, weighted shattering supplies
+\(M T^{-o(1)}\), not \(M^2\), near-matching pairs with large
+real overlap for \(M\) books. In a split word \(h=A u+B v\)
+with \(u-u'=B k,\ v'-v=A k\), the old strict label \(S\mid h\)
+persists exactly in the invariant address
+\(u/B\equiv-v/A\bmod S\). Grouping by this address and \(k\)
+does not require a free opposite prefix, but two different
+same-side prefixes produce a crossed label and actual owners
+on distinct orientations. The same-axis owner bound cannot
+be applied to that mixed potential. Fourier pointwise Cauchy
+over \(k\) also creates a large decoupled zero mode unrelated
+to the physical diagonal.
+
+## Verified addition at 16:18 UTC
+
+[Integer powers and isolated leaders](../notes/polylog-friable-energy-bracket-continuation.md):
+with a fixed common prime-divisor budget \(W=o(k/\log k)\)
+on a genuine row cluster of width \(T^{-\delta}\), real
+Hermite interpolation propagates the arithmetic zeros at
+0 and 1 through \(2^s\) while consuming only
+\(O_\delta((s+1)W)\) pins out of \(m=k/2\).
+A simple second interpolation excludes every isolated
+leading frequency of relative separation at least
+\(1000 k^2/2^s\) on such a pinned support. This also
+excludes a Hamming region near a two-clump leader.
+
+    python3 -B experiments/polylog_friable_bracket_continuation.py
+
+Verified 285,096 exact integer pins (166,348 nonzero), 8,568
+formal derivative expansions (5,712 nonzero), and 216
+conservative scalar margin checks. As before, this is not
+a test of the asymptotic energy estimate.
+
+Next obstruction: a typical middle-layer coordinate is at
+Hamming distance \(m+O(\sqrt k)\) from a given leader,
+whereas the affordable pin count is \(m-O_\delta(W\log k)\)
+with \(W\gg\sqrt k\). Do not infer a contradiction by
+dimension alone. A related full-cube formulation asks for a
+short signed measure supported on prime-balanced words,
+annihilating all low-degree polynomials but nonzero at a
+specified geometrically exposed balanced word. Over the
+rationals this is dual to ruling out a low-degree polynomial
+equal to the point indicator on the balanced support. A
+height estimate would still be needed in that formulation.
+
+## Verified addition at 16:40 UTC
+
+[Simultaneous height at one selected coordinate](../notes/polylog-friable-energy-adelic-bracket-height.md):
+sample two geometrically separated and internally regular
+clumps by a joint entropy tree. For \(k=2m\asymp (\log h)^4\),
+\(\rho\asymp(\log\log h)^{-3}\), the normalized diagonal
+requirements \(D'_S\) of (6) are **all** \(h^{o(\rho k)}\),
+with \(D'_{S_0}=1\). The allowed matching-bracket lattice
+projects onto the whole integer line at \(S_0\), by optimizing
+matchings separately at each prime. But every vector with
+nonzero \(S_0\)-coefficient has height at least
+\(h^{(1/2-o(1))\rho k}\), by the real two-clump chart and
+arithmetic pins. This compares simultaneous lift height to
+individual divisibilities, not just to rank or projection gcd.
+
+    python3 -B experiments/polylog_friable_adelic_bracket_height.py
+
+Passed 280 exact projected ideal checks, 210 matchings,
+53,760 chart substitution tests, including 7,290 nonzero
+transformed products. These checks concern the finite identities,
+not the asymptotic sampling or a solution of the open task.
+
+Next: a small lift nonzero at the selected coordinate would
+exclude such a row, but separate prime-wise Bézout certificates
+do not control its height. Neither a short vector supported
+elsewhere nor a common multiple over all transversals gives
+the required bound. Keep the main target open.
