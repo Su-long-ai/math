@@ -834,3 +834,36 @@ The [five-commit upstream comparison](https://github.com/CGandGameEngineLearner/
 did not modify this target. The official payload now had a nonzero
 reported-user count, with no supporting public proof or refutation
 identified in the repository search.
+
+## Verified addition at 23:38 UTC
+
+[Designated-coordinate lifting](../notes/polylog-friable-energy-designated-coordinate.md).
+A height-minimizing extension controls the loss of extra paired
+directions. The mixed projection has small rational height; a
+dominant-power estimate forces a nonzero constant coordinate even
+under arbitrary modular tests, with the finite bank fixed before
+the exponent tends to infinity. Neither the order of these limits
+nor the relative size is yet the one needed for the earlier
+angular contradiction.
+
+[Adaptive fresh poles](../notes/polylog-friable-energy-fresh-pole-rank.md).
+In the normalized band \(.7495\le\nu\le .7515\), a hypothetical
+large genuine menu supplies up to \(\lfloor(\log T)^{20}\rfloor\)
+independent reciprocal-moment witnesses, all pairs inside a
+single exact product fibre, each supported on at most
+\(2\lfloor\sqrt{\log T}\rfloor\) rows. An upper on that rank
+would suffice for this branch. The main proof remains open.
+
+    python3 -B experiments/polylog_friable_designated_coordinate.py
+    python3 -B experiments/polylog_friable_fresh_pole_rank.py
+    python3 -B experiments/polylog_friable_common_feature_lift.py
+
+Passed 18 complementary-volume identities, 45 paired inequalities,
+four dominant-minor fixtures, a nonzero constant coordinate of
+\(-26\) with exact half-window cancellation, the fixed key
+\((520,1)\) and adaptive poles 43 then 17. The earlier common
+feature regression passed again.
+
+The [seven-commit upstream comparison](https://github.com/CGandGameEngineLearner/goldbach-proofs/compare/c4c46e18a070765a95bad2a43b8e6bf36235d60f...359608e233514bdc3342c38924c12374f1c559b2)
+includes three Goldbach results for irreducible polynomials over
+the field of three elements, not the integer smooth-energy target.
