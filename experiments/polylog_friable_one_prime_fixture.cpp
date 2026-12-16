@@ -414,6 +414,84 @@ static void build_sum_matching(MatchAxisRow& row,int t,int p,
         }
     }
 }
+static void same_mark_crossgap_ledger(int t,int p,bool dyadic,int n,bool legal,
+                                      const std::vector<int>& a,const std::vector<int>& b,
+                                      const std::vector<u64>& f,const std::vector<u64>& gap,
+                                      const std::vector<std::vector<int>>& b_by_gap,
+                                      i128 count_c,i128 both_routed_first,i128 both_routed_b) {
+    // First regroup on the physically marked nonzero edge k.
+    i128 c=0, c_raw_a_ge2=0,c_raw_b_ge2=0,c_raw_both_ge2=0,
+        a_first=0,b_first=0,b_active=0;
+    for(int k=-t;k<=t;++k) if(k && k%n==0) {
+        const i128 aa=gap[t+k],bb=b_by_gap[t+k].size();
+        c+=aa*bb;
+        b_first+=bb*(bb-1);
+        if(aa) b_active+=bb*(bb-1);
+        if(aa>=2) c_raw_a_ge2+=aa*bb;
+        if(bb>=2) c_raw_b_ge2+=aa*bb;
+        if(aa>=2 && bb>=2) {
+            c_raw_both_ge2+=aa*bb;
+            a_first+=aa*(aa-1);
+        }
+    }
+    assert(c==count_c && c_raw_both_ge2<=c_raw_a_ge2 && c_raw_both_ge2<=c_raw_b_ge2);
+    assert(both_routed_first<=c_raw_both_ge2 && both_routed_b<=c_raw_b_ge2);
+    assert(c_raw_both_ge2*c_raw_both_ge2<=4*a_first*b_active);
+    // Second regroup after two DISTINCT mixed representations. The future
+    // label n stays exactly on original k, while p is on the new edge h.
+    const int hcap=t/p;
+    std::vector<unsigned char> bf(hcap+1);
+    for(int d:b) bf[d]=1;
+    std::vector<u64> al(n),bl(n),gp_res(p);
+    i128 d_again=0, d_rich=0,g_returned=0,e_returned=0,mixed_single_short=0,mixed_single_long=0;
+    for(int j=1;j<=hcap;++j) {
+        const int h=p*j;
+        std::fill(al.begin(),al.end(),0);std::fill(bl.begin(),bl.end(),0);
+        for(int x:a) {
+            if(x+h>t) break;
+            if(f[x+h]) ++al[x%n];
+        }
+        for(int d:b) {
+            if(d+j>hcap) break;
+            if(bf[d+j]) ++bl[(p*d)%n];
+        }
+        for(int r=0;r<n;++r) {
+            const i128 aa=al[r],bb=bl[r],ab=2*aa*bb;
+            d_again+=ab;
+            g_returned+=2*aa*(aa-1);e_returned+=2*bb*(bb-1);
+            if(aa>=2 && bb>=2) d_rich+=ab;
+            if(aa==1)mixed_single_long+=ab;
+            if(bb==1)mixed_single_short+=ab;
+        }
+    }
+    assert(d_again==b_first);
+    assert(d_rich*d_rich<=4*g_returned*e_returned);
+    i128 old_axis_swap=0;
+    for(int k=n;k<=t;k+=n) {
+        std::fill(gp_res.begin(),gp_res.end(),0);
+        for(int x:a) {
+            if(x+k>t) break;
+            if(f[x+k]) ++gp_res[x%p];
+        }
+        for(u64 u:gp_res) old_axis_swap+=2*i128(u)*(u-1);
+    }
+    assert(old_axis_swap==g_returned);
+    std::cout<<"MATCH_RAW_AXIS T="<<t<<" mode="<<(dyadic ? "dyadic" : "full")
+        <<" p="<<p<<" n="<<n<<" legal_future="<<legal
+        <<" C="<<dec(c)<<" raw_A_ge2="<<dec(c_raw_a_ge2)
+        <<" raw_B_ge2="<<dec(c_raw_b_ge2)<<" raw_both_ge2="<<dec(c_raw_both_ge2)
+        <<" raw_both_ge2_share="<<frac(c_raw_both_ge2,c)
+        <<" dual_single_to_raw_B_ge2="<<dec(both_routed_b)
+        <<" dual_single_to_raw_both_ge2="<<dec(both_routed_first)
+        <<" B_nonself_raw="<<dec(b_first)<<" B_nonself_crossed="<<dec(d_again)
+        <<" comparison_rich_both="<<dec(d_rich)
+        <<" comparison_rich_share="<<frac(d_rich,d_again)
+        <<" comparison_short_single="<<dec(mixed_single_short)
+        <<" comparison_long_single="<<dec(mixed_single_long)
+        <<" G_cross_axis_nonzero="<<dec(g_returned)
+        <<" G_cross_axis_nonzero_swap="<<dec(old_axis_swap)
+        <<" E_cross_short_nonzero="<<dec(e_returned)<<"\n";
+}
 static void matching_axis_ledger(const Sieve& sieve,int t,int p,int y,bool dyadic,
                                   const std::vector<int>& a,const std::vector<int>& b,
                                   const std::vector<u64>& f,const std::vector<u64>& gap,
@@ -447,6 +525,7 @@ static void matching_axis_ledger(const Sieve& sieve,int t,int p,int y,bool dyadi
     }
     if(test_alternate)
         for(auto& row:rows) if(row.alternate) build_sum_matching(row,t,p,a,f,b_by_sum);
+    std::vector<i128> raw_both(rows.size()),raw_b(rows.size());
     std::vector<int> a_first;
     a_first.reserve(a.size());
     for(int hh=-t;hh<=t;++hh) {
@@ -501,6 +580,13 @@ static void matching_axis_ledger(const Sieve& sieve,int t,int p,int y,bool dyadi
                 assert(cell!=cells.end() && cell->residue==residue && cell->aa>0 && cell->bb>0);
                 if(cell->bb!=1) continue;
                 ++row.dual_single;
+                const int k=new_root-x;
+                assert(k!=0 && k%n==0);
+                const auto row_idx=std::size_t(&row-rows.data());
+                if(b_by_gap[t+k].size()>=2) {
+                    ++raw_b[row_idx];
+                    if(gap[t+k]>=2) ++raw_both[row_idx];
+                }
                 const bool sum_small=cell->aa<=4;
                 if(h_small) ++row.dual_h_small;
                 if(sum_small) ++row.dual_sum_small;
@@ -545,6 +631,9 @@ static void matching_axis_ledger(const Sieve& sieve,int t,int p,int y,bool dyadi
             <<" matching_over_G_p_n="<<frac(row.b1,row.donor_gpn)
             <<" nonzero_match_no_G="<<(row.b1>0 && row.donor_gpn==0)<<"\n";
         if(row.alternate) {
+            const auto row_idx=std::size_t(&row-rows.data());
+            same_mark_crossgap_ledger(t,p,dyadic,n,true,a,b,f,gap,b_by_gap,row.c,raw_both[row_idx],raw_b[row_idx]);
+            assert(raw_b[row_idx]<=row.dual_single);
             assert(row.sum_c==row.c && row.sum_b_off==row.b_off_all);
             assert(row.sum_donor_gpn==row.donor_gpn);
             assert(row.h_single_iter==row.b1 && row.h_single_small_iter==row.k_cum[2]);
@@ -735,5 +824,5 @@ int main() {
             run(sieve,t,*(it-j),y,true,full_eo);
         }
     }
-    std::cout<<"PASS: 18 exact cutoff cases; 48 matching-axis ledgers and 8 same-word alternate-sum audits.\n";
+    std::cout<<"PASS: 18 exact cutoff cases; 48 matching-axis ledgers 8 same-word alternate-sum audits, and 8 exact raw-gap alternate comparisons.\n";
 }
