@@ -470,3 +470,25 @@ spokes), 219 exceptional zero triples, 832 leaf covers, 4,116
 recovery menus and 838 mutual-information covers. The entropy
 arithmetic uses floating point with tolerance; the divisor
 identities are exact.
+
+## Verified addition at 19:24 UTC
+
+[Collective CRT overlap and smaller smooth gates](../notes/polylog-friable-energy-shifted-shells.md).
+Freeze the pair gcds from all shifted smooth labels. Their lcm
+is the second-largest valuation prime by prime; the residual
+factors are pairwise coprime but can still share primes with it.
+A single greedy partial product recovers the actual integer
+in any real interval up to two choices when the full lcm is
+long enough. The short-lcm error can be averaged over shifts.
+This reduces the root gate from the earlier square-root example
+to \(T^{.27}\) at band width \(T^{-.001}\). The one-shore
+energy saving is not a signed true-pair estimate.
+
+    python3 -B experiments/polylog_friable_shifted_shells.py
+
+Passed 973 exact CRT classes, 1,490 cases with a residual
+prime dividing the overlap lcm and 533 collective overlaps
+larger than any pair gcd. The 129-element finite score set
+had energy 407,417 by both enumerations. The smallest rational
+power margin including Schwartz-window enlargement was
+\(277/500000\).
