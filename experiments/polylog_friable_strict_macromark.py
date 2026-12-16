@@ -720,3 +720,28 @@ if __name__=="__main__":
                 decay=-a-aa-w*(Fraction(1,3)-2*a+c0)
                 assert decay<=-w/3-w*c0
     print("squarefree, prime and true arch-window carriers; layered close-pair checks passed")
+
+    # Exact coupled upper envelope for ordinary 2k Mellin windows.
+    for k,nu0,width,rho in ((2,".62",".10",".325"),(3,".73",".10",".30"),
+                             (4,".753",".01",".26")):
+        w0=Fraction(width)
+        nu0,rho=Fraction(nu0),Fraction(rho)
+        assert nu0-(k-1)*(1-nu0)-w0>0
+        mu=1-Fraction(1,k)
+        for nu in (nu0,Fraction(".754")):
+            assert nu>mu*(1-w0)
+            score=1-nu/3-mu*(1-w0)/3
+            roots=1+w0/3
+            e=Fraction(".7496")-Fraction(".334")*nu
+            assert (score+roots)/2-rho<e-Fraction(".005")
+    # Actual score kernel in one bin: it is not a spectral contraction.
+    h1=384-13
+    h2=484-119
+    r=37
+    assert h1==7*53 and h2==5*73
+    assert 360<=h2<h1<376
+    ps=(2,3,5,7,11,13,17)
+    assert all(factor_ymask(x,ps)[1]==1 for x in (384,13,484,119))
+    mat=[[Fraction(cprime(r,x-y),r) for y in (h1,h2)] for x in (h1,h2)]
+    assert [row[0]-row[1] for row in mat]==[1,-1]
+    print("ordinary interval moments and genuine arch-window norm obstruction replayed")
