@@ -277,3 +277,40 @@ tests do not certify an asymptotic exponent.
 - Still OPEN: only the repeated-short-triple Type III sector
   is below \(X^{3/4}\); the singleton sector needs arithmetic
   before dropping the retained fourth-root mask. No submission.
+
+
+## Continuation at 01:18 UTC, 16 December
+
+Main 4dc31b69
+[49688711841](https://github.com/Su-long-ai/math/actions/runs/49688711841/job/153056618760)
+passed the exact scalar source (515,862 unwrapped scalar checks
+and 4,096 four-odd checks in the development run), and the full
+cyclic/Type III suite. No source submission or claim.
+
+- [Actual fourth cofactor and unpaid angles](../notes/polylog-friable-energy-actual-fourth-cofactor-arcs.md):
+  the sharper rank-two count for $V\ge Q$ is
+  $X^{1-\nu/3+\sigma+o(1)}$. Preserve genuine fourth row $w$
+  by literal divisibility, removing $h=0$ before using divisor
+  overlap. Outside already paid hyperbolic arcs, actual rotated
+  neighbors in the congruence modulo $g$ cost
+  $(Q/g^2)^{1/3+o(1)}$, not just $(Q/g)^{1/3+o(1)}$.
+  The weighted common-$q$-gcd and $w/g$ tail dispose of the
+  corresponding common-dilation extremizers. Remaining low
+  sharing where $g$ exceeds the common $q$ gcd still costs,
+  and no genuine repeated common-long-frame source has been
+  proved from the original excess.
+- [Genuine Gram paths](../notes/polylog-friable-energy-true-gram-paths.md):
+  joint height/cardinality extremality gives divisor gains
+  without assuming the extremizer has full stock size.
+  Trim all raw-root large gcd locations on the SAME
+  genuine rainbow trace. For short open Perron paths choose
+  length before the gcd threshold; this is the way to obtain
+  actual private palettes without a hidden long-length loss.
+  Exact multiplicatively twisted moments are small even
+  for correlated polynomial-density prime-torus laws; a
+  real same-word signed transfer is missing.
+
+Last directly verified official API at 23:20:54 UTC on
+15 December; last exact upstream GitHub issue/PR ID search
+at 00:35 UTC, 16 December, found only historical #9721 §5
+and no PR. The global target is still OPEN.
