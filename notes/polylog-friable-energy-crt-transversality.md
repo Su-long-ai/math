@@ -204,3 +204,61 @@ stock*. A general actual root Fourier factor may fluctuate below
 this box scale, or its box mean may not be zero. Neither may be
 replaced by this estimate without a proof. The unsmoothed
 four-low-multiplier term is not yet transferred to this class.
+
+## 5. Same true-source Laurent phase with arbitrary hybrid twist
+
+There is also a stronger test for algebraic signed marks. Fix a
+bounded degree \(D_0\), set
+\(f_x(b)=\sum_{0<|j|\le D_0}C_j(x)b^j\bmod m\), where each
+\(C_j(x)\) is a true integer polynomial value of polynomial
+height (or that value divided mod m by a true fixed unit).
+No product of smooth coefficient weights over primes is assumed.
+For the selected words suppose that a nonzero coefficient has
+\((m,C_j(x))\le T^\zeta\); the finite-list or menu rule above
+makes this an honest same-source selection. For any divisor
+\(d\mid m\), any function \(H(b\bmod d)\) with \(|H|\le1\),
+and any multiplicative character \(\chi\bmod m\), one has
+\[
+ \left|\frac1{\phi(m)}
+ \sum_{b\bmod m}^{*}H(b\bmod d)\chi(b)e_m(f_x(b))\right|
+ \ll T^{o(1)}
+       \left(\frac{d\,T^\zeta}{m}\right)^{1/2}.
+\]
+A bound larger than 1 is of course discarded. Everything may
+depend on the true fixed word and its invariant labels; H must
+only depend on b through the indicated d residue.
+
+Indeed CRT first splits the d packet, including its arbitrary
+H, and all complementary primes. At a prime \(p\nmid d\)
+where some coefficient is a unit, the Laurent polynomial is
+nonconstant with a pole of order between 1 and \(D_0<p\) at
+zero or infinity, so is not additive Artin–Schreier degenerate.
+The classical mixed Weil bound on the multiplicative group
+is \(O_{D_0}(\sqrt p)\), uniformly in the local character and
+in the CRT unit on the exponential. For the untwisted case
+see the explicit rational-function criterion and Kloosterman
+example in [D. H. J. Polymath, Section 4](https://msp.org/ant/2014/8-9/ant-v8-n9-p.pdf#page=73);
+the mixed version is the same rank-one bound (the tame
+multiplicative twist cannot remove a wild additive pole).
+For the linear-quadratic case with trivial character this is
+also the elementary linear and quadratic Gauss-sum bound.
+The other primes have product at most \((m,C_j(x))\); using the
+trivial bound there, and \(O_{D_0}(1)^{\omega(m)}=T^{o(1)}\),
+gives the displayed statement. A uniform coefficient menu
+can be summed with the literal total \(\ell^1\) of its phase
+weights. There is no assumption that the genuine root- or
+difference-digit distributions factorize into local ones.
+
+With \(\eta=.35,\zeta=.24\) and \(d\le T^{.05}\), any one such
+nondegenerate marked phase loses at least \(T^{-.03+o(1)}\)
+of the genuine equality stock even under an arbitrary bounded
+d-packet and arbitrary hybrid multiplicative twist. With a
+fixed single coefficient, one can instead impose unit
+survival and take \(\zeta=0\). For linear phases alone and
+trivial character, exact Ramanujan gives a stronger first
+power. The result is an upper for the explicitly marked
+term, not a lower comparison of true unmarked energy with
+that term. A dense unmarked receiver can have a surviving
+constant Laurent coefficient of size one, or use a coupled
+b-weight on all complement factors at once; the estimate
+does not replace either by mean zero.
