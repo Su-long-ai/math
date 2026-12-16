@@ -595,3 +595,35 @@ if __name__=="__main__":
     print("actual disjoint combined bad-part witness:", *actual_joint_bad_part())
     print("exact macro transfer, conditional trace and small-cap margins verified")
     print("fine cubic-base digit numerator and energy:",*fine_digits())
+
+    # Exact checks of conductor / cycle margins at every piecewise-linear endpoint.
+    c=Fraction(1,3)
+    bp,b,gam=map(Fraction,(".7496",".7498",".334"))
+    for nu in (Fraction(".62"), Fraction(".754"),(1-2*bp+b)/(1-gam-c)):
+        lam=2*bp-b-(gam+c)*nu
+        g=max(0,1-nu-lam)
+        e=bp-gam*nu
+        a=e-c
+        u=nu/6+(g+Fraction(".002"))/2
+        assert Fraction(".24")+22*(a-u)-(2*c-e)>Fraction(".90")
+        assert Fraction(".24")+10*(a-u)-(2*c-e)>Fraction(".447")
+        assert Fraction(".24")+5*(a-u)-(2*c-e)+nu-2*g-Fraction(".002")>Fraction("1.011")
+        assert nu/3+2*g+Fraction(".002")-lam<Fraction(".0072")
+        assert 2*c+Fraction(".008")-Fraction(".178")<e
+    from math import lcm
+    roots=(384,13,72,125,18,77,16,243)
+    qs=(53,59,53,107,59,61,227)
+    assert all(factor_ymask(z,(2,3,5,7,11,13,17))[1]==1 for z in roots)
+    assert lcm(*qs)>2048
+    checks=0
+    for x,z,q in zip(roots,roots[1:],qs):
+        h=x-z
+        assert gcd(x,z)==1 and h%q==0 and h%(q*q)!=0
+        w=(h//q)*pow(z,-1,q)%q
+        assert (x*pow(z,-1,q*q))%(q*q)==1+q*w
+        assert ((h//q)*pow(w,-1,q)+roots[0]-z)%q==roots[0]%q
+        for a,c0 in ((0,1),(1,2),(q-1,60)):
+            r=61 if q!=61 else 67
+            assert gcd((1+a*q)*r+c0*q*q,q*q*r)==1
+            checks+=1
+    print("actual ordinary primitive frequency/path control count:", checks)
