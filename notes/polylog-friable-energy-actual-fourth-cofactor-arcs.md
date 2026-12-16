@@ -175,3 +175,78 @@ These are subtotals, **not** energy bounds. No argument
 forces the genuine energy excess to contain enough
 off-parent comparisons with all three long labels
 identical. No fixed winning-angle density is assumed.
+
+
+## 5. Pay the whole same-\(w\) frame comparison by using both moving roots
+
+For the same genuine affine line of §4, its integer direction is
+\(n=(u\times u')/\gcd(u\times u')\), \(\|n\|_\infty\ll W_s^2\).
+At least two coordinates \(i,j\) move: a vector with only one
+nonzero coordinate cannot be perpendicular to the actual nonzero
+short triple. Choose such \(i,j\). On the true line
+\[
+                        n_j v_i-n_i v_j=C .
+\]
+If \(C=0\), the two actual long roots have gcd
+\(\gg V/W_s^2\), since their primitive ratio has both terms at
+most \(O(W_s^2)\). This is absent in a true private-palette
+chart, or under the usual pair-gcd deletion on that physical
+word. If \(C\ne0\), the already proved
+[uniform fixed affine short-root estimate](polylog-friable-energy-smooth-gap-pairs.md#fixed-affine-readings-with-a-genuinely-shorter-root)
+applies to the two genuinely smooth moving coordinates.
+Their heights are \(V=X^{1-\sigma}\ge X^{1/2}\), all coefficients
+and the intercept have fixed polynomial height, and one of these
+coordinates fixes the point on the whole line. Thus the true
+line cost is \(V^{1/3-\eta_0}X^{o(1)}\) for a uniform
+\(\eta_0>0\), independent of the small choice of \(\sigma\).
+Do not insert the old ST normal-height weight: simply pay the
+\(W_s^{2+o(1)}\) possible ordered short triples.
+
+In the actual common-grid aggregate in §3, retain the general
+\(\max(Q/d,D_0)\) bound (not the stronger first estimate at
+\(2\nu-1>\log_X D_0\)). It is always \(O(Q)\) at
+\(\nu=3/4+4\sigma\) with \(\sigma\) small. After the actual
+\(d\) and \(h_1\) sums under the same orbit weight, the angular
+label census is \(X^{o(1)}Q^{2/3}W^{-1/3}\). Multiplying
+by \(W_s^2 V^{1/3-\eta_0}\) gives exponent
+\[
+                \nu+\tfrac53\sigma-(1-\sigma)\eta_0 .
+\]
+For instance choose \(\sigma<\eta_0/12\), also small enough
+for the other fixed scale inequalities. Then the whole
+\(q\ne q'\) common-\(w\), same-long-frame angular subtotal
+saves a fixed power below \(3/4\), even in the low-shared,
+short-line angular sector. The \(2\nu-1>\log_X D_0\) assumption
+is not needed here; the general lattice argument uses
+\(D_0^2\gg QW\), the actual orbit representative, and
+\(W\ll D_0\). The separate same-\(q\) repeated-short
+bound of §1 then has exponent \(3/4-\sigma/3\).
+
+There is also a simple true-rank restriction on any fixed same
+\(w\), same literal \(v\) frame: all its short witnesses span
+at most a rational two-plane if \(w\gg W_s^3\) and some fixed
+moving long coordinate is a \(w\)-unit. Three independent
+short rows would give an integer determinant \(\Delta\ne0\)
+of size \(O(W_s^3)\), with \(\Delta v=0\bmod w\) by the
+adjugate, forcing \(w\mid\Delta\). For three distinct fourth
+cofactors the same argument only gives the restriction on
+their **common gcd** (under its true unit condition).
+
+One can count distinct raw fourth roots \(x=q w,x'=q'w'\)
+even at unequal \(w,w'\) under a different, plain angle
+**average**: the actual weight
+\({\bf1}_{\|(x-x')\theta\|\le C/W}\) has Haar mean \(O(1/W)\)
+for each nonzero integer difference, regardless of the gcd.
+The two roots have at most \(X^{2/3+o(1)}\) choices, with
+subpower true split multiplicities. The same affine line
+bound gives \(X^{\nu+5\sigma/3-(1-\sigma)\eta_0+o(1)}\)
+for this comparison average. It is not a pointwise bound
+at the original winning angle, or the same-\(w\) projection
+with its genuine periodic weight. It says nothing about
+coincident raw roots; those may instead use a canonical
+fourth factor where a fixed private chart permits one.
+
+None of these statements supplies the positive off-parent
+comparisons with three identical long labels. The singleton
+sector and the genuinely weighted cross-\(w\) transfer are
+still open.

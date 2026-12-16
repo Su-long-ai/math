@@ -502,6 +502,82 @@ def odd_quartic_carrier_check():
     return tests
 
 
+def rooted_late_realignment_check(height,y):
+    from collections import Counter, defaultdict
+    from itertools import product
+    from math import gcd
+
+    def smooth(n):
+        for p in range(2,y+1):
+            while n%p==0:
+                n//=p
+        return n==1
+
+    roots={a for a in range(height//2+1,height+1) if a%2==0 and smooth(a)}
+    cases=0
+    for a in sorted(roots):
+        u=next((p for p in (3,5,7,11,13) if a%p==0),0)
+        if not u:
+            continue
+        M=u**7
+        rows=defaultdict(dict)
+        ck={}
+        for b,c in product(roots,repeat=2):
+            d=b+c-a
+            if d not in roots or len({a,b,c,d})!=4:
+                continue
+            k,h=a-b,a-c
+            P=(2*k-u)*(2*k-2*u)*(2*k-3*u)
+            if gcd(P,M)!=1:
+                continue
+            ck[k]=8*k*pow(P,-1,M)%M
+            rows[k][h]=(-1,1,2)[(3*k+h)%3]
+        edges={(k,h):w for k,row in rows.items() for h,w in row.items()}
+        Hs={h for k,h in edges}
+        Ls={k+h for k,h in edges}
+        zh=lambda h: (1,-1,2,-2)[(a+h)%4]
+        tl=lambda l: (2,-1,1,-2)[(a+3*l)%4]
+        original=Counter()
+        diff=Counter()
+        sums=Counter()
+        total=0
+        for k,row in rows.items():
+            for h,hp in product(row,repeat=2):
+                if h==hp:
+                    continue
+                t=ck[k]*(h-hp)%M
+                original[t]+=row[h]*row[hp]*zh(h)*zh(hp)*tl(k+h)*tl(k+hp)
+                total+=1
+        wanted=0
+        for delta in {h-hp for h,hp in product(Hs,repeat=2) if h!=hp}:
+            for h,l in product(Hs,Ls):
+                k=l-h
+                hp,lp=h-delta,l-delta
+                if (k,h) not in edges or (k,hp) not in edges:
+                    continue
+                assert lp==k+hp and a-lp in roots
+                t=ck[k]*delta%M
+                diff[t]+=edges[k,h]*edges[k,hp]*zh(h)*zh(hp)*tl(l)*tl(lp)
+                wanted+=1
+        crossings=0
+        for s in {h+l for h,l in product(Hs,Ls)}:
+            cell={h for h in Hs if s-h in Ls}
+            for h,hp in product(cell,repeat=2):
+                k=s-h-hp
+                if h==hp or (k,h) not in edges or (k,hp) not in edges:
+                    continue
+                assert s-hp==k+h and s-h==k+hp
+                c,cp,d,dp=a-h,a-hp,a-(s-hp),a-(s-h)
+                assert c+dp==cp+d==2*a-s and c-d==cp-dp==k
+                t=ck[k]*(h-hp)%M
+                assert ck[k]*(hp-h)%M==(-t)%M
+                sums[t]+=edges[k,h]*edges[k,hp]*(zh(h)*tl(s-h))*(zh(hp)*tl(s-hp))
+                crossings+=1
+        assert original==diff==sums and total==wanted==crossings
+        cases+=total
+    return cases
+
+
 def main():
     itotal=etotal=hs_total=0
     for p in (5,7,11):
@@ -542,6 +618,9 @@ def main():
     assert cells
     print("PASS: inverse words / direct residual words / cyclic smooth lines / rank-two witnesses:",
           words, residual, cells, rank)
+    late=sum(rooted_late_realignment_check(h,y) for h,y in ((100,11),(160,13),(240,17)))
+    assert late>0
+    print("PASS: rooted off-diagonal comparisons on both genuine late axes:",late)
     assert itotal and etotal and hs_total
     print("PASS: primitive inner / exterior / joint signed HS cases:",
           itotal, etotal, hs_total)
