@@ -360,3 +360,22 @@ Standalone development commit [56160d71](https://github.com/Su-long-ai/math/comm
 [Mixed gcd receiver](../notes/polylog-friable-energy-gcd-mixed-receiver.md) now proves a same-cutoff (p^{-1}) donor on the literal short-pair coprime comparison, and pays small short-pair gcd and unrestricted tiny-prime powers in the common-bank budget. A distinct two-donor Cauchy comparison retains the actual double-shared-pair fraction on the same gap. Its clean long-pair sector has an injective lift at a larger height under a separate reference bound; the genuine shared-prime long-pair cross and varying envelope still remain.
 
 [Exact dev Actions 49702537130](https://github.com/Su-long-ai/math/actions/runs/49702537130/job/153103128492) passed 18 full/dyadic cases, exact gcd splits and full-prefix donor inequalities. At the largest case, gcd (1) alone accounts for only 17.64% / 10.30% of the off-diagonal comparison, so fixed small-g capture is not assumed. This checkpoint is a docs-only main change; no global bound upgrade.
+
+
+## 02:45 UTC — exact primitive Mellin transfer and chronology
+
+The [Mellin cutoff transport](../notes/polylog-friable-energy-mellin-cutoff-transport.md)
+cancels the common Euler gcd factor in the centered Cauchy
+receiver, after a common physical-height integral or with
+homogeneous product weights. On the full primitive mixed
+comparison, every donor multiplier is reconstructed as the
+actual intersection of the two lifted pair gcds, including
+non-prime multipliers. This is not a sharp-height primitive
+Cauchy claim. The resulting references remain full. The exact
+Bernoulli chronological derivative avoids assuming earlier
+cutoff energies are comparable, but its present coefficient
+is above the endpoint. The [own-mark partials](../notes/polylog-friable-energy-gcd-mixed-receiver.md#4-prime-local-own-mark-sectors-of-the-two-donor-comparison)
+pay two favorable true ratios and a cleaner branch with both
+arms marked; the large common-factor cross is still missing.
+These are docs-only additions and there is no change to the
+global unconditional exponent.

@@ -195,3 +195,55 @@ prime factors of a random integer, does not establish it.
   The \(g>256\) tails are 1.39% or 2.82%, respectively.
   All are finite diagnostics, not an inference about asymptotic
   capture or the remaining relative aggregate.
+
+
+## 4. Prime-local own-mark sectors of the two-donor comparison
+
+If the long pair at \(p q_1t\) shares its own mark \(q_1\),
+write its count \(U=r_{A/q_1}(pt)\) exactly. Put
+\(R=r_A(pq_2t)\), \(J=r_{A/(q_1q_2)}(t)\), and \(d=r_A(q_1q_2t)\);
+the comparison is \(URJ/d\).
+* If \(R/d\le\Lambda\), multiply the \(U\)-pair by \(q_1\),
+  and the \(J\)-pair by \(p q_1\). Both are actual pairs
+  at gap \(p q_1t\) at height at most \(2T\). The unique
+  largest prime appearing in the new four roots is \(p\).
+  The label \(q_1\) is an actual common divisor of the
+  four roots, and \(q_2\) can be omitted at a cost of at
+  most \(M\). For common height envelopes this comparison
+  sum costs at most
+  \(\Lambda M\sum_{q_1}E_{\rm full}(2T/q_1)
+     \ll\Lambda M^2 P^{-\beta}E_{\rm ref}\).
+  This pays the sector for \(\Lambda\le P^{5/12-\epsilon}\)
+  in the limiting budget.
+* If \(U/d\le\Lambda'\), keep the \(R\)-pair unchanged
+  and scale the \(J\)-pair by \(p q_2\). The same physical
+  height bound and recoverable largest \(p\) apply; \(q_2\)
+  divides the second pair, and \(q_1\) is omitted at cost
+  \(M\). For fixed \(q_2\) the true pair-divisible
+  contribution is at most
+  \(\sqrt{E_{\rm full}(2T)E_{\rm full}(2T/q_2)}\).
+  This pays the sector for \(\Lambda'\le P^{1/24-\epsilon}\).
+  When the other arm also shares its own \(q_2\), that
+  divisor is common to all four and this improves to the
+  same \(P^{5/12-\epsilon}\) threshold.
+* If both arms are own-marked, their normalized old
+  pairs have the **same** physical gap \(pt\). Scale both
+  by \(q_1\); the label belongs to the output gcd of
+  whichever normalized pair has the smaller bank gcd
+  support, so there are at most \(J_0+1\) possibilities
+  if that support has at most \(J_0\) primes. Omit \(q_2\)
+  at cost \(M\) and count the at most \(O(L/\log P)\)
+  actual gap divisors \(p\). This gives an endpoint
+  square-root bank budget with \(J_0\le(\log L)^{3-\epsilon}\).
+  This part does not require the favorable ratios.
+  In the remaining both-own case, for the physical
+  output gap \(H=pq_1t\) and fixed \(q_2\), the original
+  donor denominator is \(r_A(q_2H/p)\), independent of
+  the label \(q_1\). The candidate labels form an exact
+  common-prime statistic of the output four-root gcd
+  and an actual donor pair on that gap, rather than a
+  lost independent divisor cap. The two-large-ratio,
+  large shared-bank support sector is still open.
+
+The common-sharp-height and primitive transfer issues are
+separated in the [Mellin cutoff note](polylog-friable-energy-mellin-cutoff-transport.md).
