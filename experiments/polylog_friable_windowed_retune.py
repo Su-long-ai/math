@@ -94,6 +94,9 @@ def decode(roots, tags, smalls, field, packed_field, window):
 
     future_primes = future(p,2*xx[-1])
     full = {}
+    raw_off = Counter()
+    sample_ratios = []
+    probe = prod(choose_primes(2*max(future_primes)+1,2))
     expected_zero = actual_zero = candidates = beyond_mixed = 0
     removed = lost_primes = 0
     for n in tags:
@@ -129,6 +132,20 @@ def decode(roots, tags, smalls, field, packed_field, window):
                     h = a-target
                     G = gcd(D,Y)
                     J = xx[-1]//n + 1
+                    if h:
+                        kx = Fraction(h*(a-x),x*a)
+                        kb = Fraction(h*(c-b),b*c)
+                        assert kx and kb
+                        raw_off[kx,kb] += 1
+                        if len(sample_ratios) < 120:
+                            sample_ratios.extend((kx,kb))
+                            for r in (kx,kb):
+                                num,den = r.numerator,r.denominator
+                                assert gcd(probe,den) == 1
+                                rr = (Fraction(num * iv(den,probe),probe)
+                                      + Fraction(num * iv(probe,den),den)
+                                      - Fraction(num,probe*den))
+                                assert rr.denominator == 1
                     if G > J:
                         assert h
                         removed += 1
@@ -176,8 +193,14 @@ def decode(roots, tags, smalls, field, packed_field, window):
           "packed collisions",sum(sum(v*v for v in cs.values()) for cs in hbins.values()),
           "largest packed fiber",max(v for cs in hbins.values() for v in cs.values()),
           "generic crossed nonzero/radial/horizontal",cross_counts)
-    assert cross_counts[0] and cross_counts[2]
-    return actual_zero, removed, lost_primes
+    assert cross_counts[0] and sum(raw_off.values()) == len(full)+removed
+    for r,r2 in combinations(sample_ratios,2):
+        if r != r2:
+            assert 8*window*(r-r2).denominator >= min(aa[0],xx[0])
+    print("without domain guard or native phase",sum(raw_off.values()),
+          "distinct pairs of genuine rational readings",len(raw_off),
+          "exact fixed-numerator reciprocity checks",len(sample_ratios))
+    return actual_zero, removed, lost_primes, cross_counts[2]
 
 
 def test(height,p,tag_menus,window):
@@ -195,6 +218,6 @@ def test(height,p,tag_menus,window):
 
 
 if __name__ == "__main__":
-    a = test(2**17, 17, [(19,23,29),(19,23,31),(19,29,31),(23,29,31)], 421)
+    a = test(2**17, 17, [(19,23),(19,23,29),(19,23,31),(19,29,31),(23,29,31)], 421)
     b = test(2**18, 19, [(23,29,31),(23,29,37),(23,31,37),(29,31,37)], 613)
-    assert a[0]+b[0] > 50 and a[2]+b[2] > 0
+    assert a[0]+b[0] > 50 and a[2]+b[2] > 0 and a[3]+b[3] > 0

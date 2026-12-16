@@ -193,6 +193,18 @@ lines) or \(j=j'=k=k'\) (the actual horizontal
 equal-count block). Coincident or vertical cases
 are not silently included in this generic statement.
 
+Writing (A=jx'-j'x, B=kb'-k'b, P_0=x'-x, Q_0=b'-b),
+the three crossed zero conditions are
+(A Q_0-P_0 B=0, A Q_0-(a'-a)B=0, A(c'-c)-P_0 B=0). Subtracting gives
+(n(j'-j)B=n(k'-k)A=0). This also settles the
+nongeneric cases: two zero numerators are radial;
+exactly one zero numerator forces a repeated physical
+slot on the opposite side; with both nonzero one gets
+the literal horizontal block, with both denominators
+nonzero. The actual (n^2) depth need not be no-wrap,
+so it cannot simply replace the sufficiently deep
+native modulus discussed above.
+
 There is an exact signed-matrix obstruction to
 discarding the horizontal block using ordinary box
 Cauchy. For any complex matrix \(M\) on the two
@@ -305,3 +317,96 @@ the two tied native-to-ordinary coefficient pairs
 \((t,-t),(s,-s)\). On this **same** valid
 two-dimensional ordinary bank we still need an
 independent bound that can see the common zero.
+
+
+## 6. Drop all native frequency axes; use genuine small
+fixed-numerator smooth probes
+
+There is a cleaner, differently parameterized variant.
+Keep the genuine \(n\mid c-b\ne0\), the same real window
+and literal \(h=a+b-c-x\), but **no native frequency axis
+and no cofactor gcd guard**. Use the actual rational pair
+\[
+        r_M=h(1/x-1/a),\qquad r_A=h(1/b-1/c).                   \tag{4}
+\]
+On \(h=0\) both are zero, exactly as required. On \(h\ne0\)
+both are nonzero: \(x\) is the sole \(p\)-new root whereas
+\(a\) is old; \(c-b\ne0\) by the actual old gate.
+On comparable dyads both rationals are \(O(H/T)\).
+Therefore any nonzero difference of two readings has
+**true reduced denominator \(\gg T/H\)**, just from the
+real size and the integer numerator. Its denominator is
+composed entirely of the genuine old primes (and possibly
+the single new prime \(p\)); it is always polynomially
+bounded above.
+
+Choose independent auxiliary probes \(P_i\) in a literal
+dyad \(P_i\asymp T^\omega\) for any fixed \(\omega>0\),
+using only primes in a fixed band just above the frozen
+root cutoff, e.g. \([2y,3y]\). They are actual integers
+with coprime denominators for (4), not labels or factors
+in the physical roots. The constant multiple cutoff on
+the auxiliary palette is allowed by the smooth AP and
+fixed-power reciprocal arguments; a true dense band also
+supplies the required \(T^{\omega/3+o(1)}\) stock.
+For a true rational \(A/Q\) in lowest terms define its
+\(P\)-probe phase by \(e_P(A\bar Q)\). Reciprocity is exact:
+\[
+           e_P(A\bar Q)= e_Q(-A\bar P)\,e(A/(QP)).
+\]
+For every nonzero difference in (4), \((A,Q)=1\) and
+\(T^{c_1}\ll Q\ll T^{c_2}\) with fixed positive margins.
+The [genuine unmasked reciprocal theorem](polylog-friable-energy-unmasked-reciprocal.md#1-fixed-power-reciprocal-cancellation-on-a-genuine-smooth-dyad)
+on this independent **actual auxiliary palette** bounds
+its normalized probe average by \(T^{-\epsilon_\omega}\).
+The final real factor is absorbed by partial summation or
+by its \(O(H/(TP))\) deviation from one. Every probe
+has fixed numerator multiplier one; \(A\) is the actual
+input numerator, not an independently chosen angle.
+
+For each of the two coordinates multiply \(k\) such phases
+with independent genuine probe choices, fixing \(k\) large
+after all the original margins. In the squared norm over
+the two probe banks, pairs of words with at least one
+distinct rational coordinate cost \(T^{-k\epsilon_\omega}\)
+times total squared stock; take \(k\) large enough to
+pay these soft comparisons. If both rational coordinates
+coincide, choose the other word's nonzero \(h'\) in
+\(O(H)\) ways. Each rational now gives a prescribed
+nonzero true inverse difference. As in §5, its literal
+two roots have only divisor-many choices. The restored
+\(n'\) divides the actual nonzero old gap, and hence
+also has only divisor-many choices. Thus the exact
+joint frequency multiplicity is at most \(H T^{o(1)}\).
+The unchanged actual Cartesian window inventory is
+\(T^{1-\eta_c+o(1)}H^{1/3}\), so
+\[
+       \|S_{\ne0}\|_2
+          \ll W T^{1/2-\eta_c/2+o(1)}H^{2/3}.                    \tag{5}
+\]
+There is no native frequency averaging, no lost-layer
+loss and no high-dimensional angle search. The
+weighted \(n\)-sum can be performed **before** probing
+as the genuine positive divisor weight on \(c-b\).
+
+If four separate small linear short factors would
+help an upper receiver, there is an optional real
+retune: use \(D,Y,V,Z\) in (4) instead, with independent
+canonical old factor cuts at height \(T^{\rho+o(1)}\)
+for arbitrarily small fixed \(\rho>0\), keeping \(p\)
+in \(D\). Mixed \(D\ne Y\) follows from \(p\)-valuation,
+and old \(V\ne Z\) follows from
+\((b,c)\mid j\) and \(V,Z\gg J\) since \(\rho<\nu\).
+The real arch size still forces the nonzero difference
+conductor to be polynomial. At fixed \(h'\) and the
+two cofactor pairs, specify three actual short factors
+(\(T^{\rho+o(1)}\) total) and solve linearly for the
+fourth, then pay divisor-many actual labels. This
+multiplies (5) by only \(T^{\rho/2+o(1)}\).
+For \(\beta=3/4-\delta\), choose
+\(\rho,\kappa,\delta\) small compared with \(\eta_c\).
+This preserves and detects the true zero in a particularly
+simple global form. It does **not** claim that the
+product of all auxiliary moduli stays small (the
+fixed \(k\) can be large), nor a small uniform upper
+for the whole signed form. Those are separate problems.
