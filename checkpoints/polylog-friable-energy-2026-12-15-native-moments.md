@@ -227,3 +227,25 @@ status. The global target remains OPEN.
   floor. No improved global exponent. Continue on a genuinely
   nonsymmetric or distinct-word source before the same-score
   completion; do not multiply local gains from the same filter.
+
+
+## Continuation at 00:50 UTC, 16 December
+
+Main d9a73afc
+[49685459067](https://github.com/Su-long-ai/math/actions/runs/49685459067/job/153045490637)
+passed the complete tangent regression. Current exact ID search last
+checked 00:35 UTC; the last directly verified task API remains the
+23:20:54 UTC open snapshot. No completion or upstream submission.
+
+The [new different-score note](../notes/polylog-friable-energy-inverse-score-cyclic-rank.md) gives actual integer-rate
+frequencies with exact (X^{2/3+o(1)}) off-equality RMS and true
+same-source fixed moments, including a direct residual whose
+decoder needs no coprimality assumption. A signed upper independent
+of those moments is still needed. The same note proves arbitrary
+shifted cyclic occupancy for original smooth marks and the genuine
+rank-two Type III factorial upper. The latter pays the non-singleton
+sector below the requested exponent at an explicit parameter choice;
+it does not bound the truly singleton sector. These two open barriers
+are not interchangeable. Resume either by finding a sparse signed
+upper for the actual crossed operator, or by treating the single
+short-triple solution with its actual fourth cofactor retained.

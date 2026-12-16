@@ -257,6 +257,176 @@ def restricted_tangent_gram_check(p, q):
     return tests
 
 
+
+def inverse_score_check(height,y,packing):
+    # Genuine coprime smooth dyadic pairs, not random inverse rows.
+    from collections import Counter
+    from fractions import Fraction
+    from itertools import product
+    from math import gcd
+
+    def smooth(n):
+        for v in range(2,y+1):
+            while n%v==0:
+                n//=v
+        return n==1
+
+    roots=[a for a in range(height//2+1,height+1) if smooth(a)]
+    rows=[]
+    for a,b in product(roots,repeat=2):
+        if gcd(a,b)!=1:
+            continue
+        S=a+b
+        k=pow(a,-1,b)
+        ell=(a*k-1)//b
+        r=k+ell
+        assert r==pow(a,-1,S)
+        assert Fraction(k,b)-Fraction(ell,a)==Fraction(1,a*b)
+        assert Fraction(k,b)-Fraction(r,S)==Fraction(1,b*S)
+        assert Fraction(r,S)-Fraction(ell,a)==Fraction(1,a*S)
+        rows.append((a,b,S,r))
+    assert len({Fraction(r,S) for a,b,S,r in rows})==len(rows)
+    code={}
+    coverage=Counter()
+    words=0
+    for left,right in product(rows,repeat=2):
+        a,b,S,r=left
+        c,d,T,z=right
+        H=S-T
+        if not H:
+            continue
+        g=gcd(S,T)
+        u,v=S//g,T//g
+        A,B=Fraction(H*r,S),Fraction(H*z,T)
+        assert (A.denominator,B.denominator)==(u,v)
+        assert (A.numerator,B.numerator)==((u-v)*r,(u-v)*z)
+        assert (a*r-1)%g==0 and a*r>1
+        tag=A+packing*B
+        assert tag.denominator==u*v
+        assert tag.numerator%(packing)==((u-v)*v*r)%packing
+        assert gcd((u-v)*v,packing)==1
+        got_r=tag.numerator*pow((u-v)*v,-1,packing)%packing
+        assert got_r==r
+        assert tag not in code or code[tag]==(A,B)
+        code[tag]=(A,B)
+        coverage[(A,B)]+=1
+        words+=1
+    assert words>0 and max(coverage.values())>0
+    return words
+
+
+
+def direct_residual_check(height, y):
+    from collections import defaultdict
+    from fractions import Fraction
+    from itertools import product
+    from math import gcd,lcm
+
+    def smooth(n):
+        for p in range(2,y+1):
+            while n%p==0:
+                n//=p
+        return n==1
+
+    roots=[a for a in range(height//2+1,height+1) if smooth(a)]
+    pairs=[(a,b,a+b) for a,b in product(roots,repeat=2)]
+    exact=defaultdict(set)
+    words=0
+    for (a,b,S),(c,d,T) in product(pairs,repeat=2):
+        H=S-T
+        if not H:
+            continue
+        g=gcd(S,T)
+        u,v=S//g,T//g
+        A,B=Fraction(H,b*S),Fraction(H,d*T)
+        L=lcm(abs(A.numerator),abs(B.numerator))
+        delta=gcd(abs(u-v),b,d)
+        assert L*delta==abs(u-v)
+        assert Fraction(L,1)/abs(A)==(b//delta)*u
+        assert Fraction(L,1)/abs(B)==(d//delta)*v
+        assert abs(A)<Fraction(2,height) and abs(B)<Fraction(2,height)
+        exact[(A,B)].add((u,v,b,d))
+        words+=1
+    for (A,B),keys in exact.items():
+        L=lcm(abs(A.numerator),abs(B.numerator))
+        X,Y=Fraction(L,1)/abs(A),Fraction(L,1)/abs(B)
+        for u,v,b,d in keys:
+            assert X.denominator==Y.denominator==1
+            assert X.numerator%u==Y.numerator%v==0
+            delta=abs(u-v)//L
+            assert b==delta*X.numerator//u and d==delta*Y.numerator//v
+    assert words
+    return words
+
+
+def cyclic_cell_check(Q,q0,y):
+    from math import gcd
+    def smooth(n):
+        for p in range(2,y+1):
+            while n%p==0:
+                n//=p
+        return n==1
+
+    dmax=2*Q
+    roots=[n for n in range(Q,2*Q+1) if smooth(n)]
+    checked=0
+    for H in (2,3,5,7):
+        for a in (1,2,3,5,11,19,27,43,63):
+            if gcd(a,q0)!=1:
+                continue
+            for shift in range(0,q0,7):
+                rows=[(n,shift+(a*n-shift+q0//2)%q0-q0//2)
+                      for n in roots if abs((a*n-shift+q0//2)%q0-q0//2)<=H]
+                for d in range(8*H,dmax+1):
+                    if not smooth(d):
+                        continue
+                    pts=[(n//d,r) for n,r in rows if n%d==0]
+                    if len(pts)<2:
+                        continue
+                    u0,r0=pts[0]
+                    u1,r1=pts[1]
+                    for w,z in pts[2:]:
+                        det=(u1-u0)*(z-r0)-(w-u0)*(r1-r0)
+                        assert det%q0==0 and abs(det)<q0 and det==0
+                    du,dr=u1-u0,r1-r0
+                    m=d*du
+                    db=(a*m-dr)//q0
+                    assert a*m-db*q0==dr
+                    g=gcd(m,db)
+                    assert dr%g==0
+                    if dr:
+                        assert d//gcd(d,g)>0 and (m//g)%(d//gcd(d,g))==0
+                    checked+=1
+    return checked
+
+
+def rank_two_check():
+    from itertools import combinations, product
+    from math import gcd,lcm
+    tests=0
+    bank=(5,7,11,15,21,35)
+    shorts=[u for u in product(range(2,9),repeat=3) if gcd(*u)==1]
+    vs=(2,3,4,5,6,7,8,9,10,11,12,14,15,16)
+    for q in bank:
+        for v in product(vs,repeat=3):
+            if any(gcd(t,q)!=1 for t in v):
+                continue
+            vv=(v[0],v[1],-v[2])
+            actual=[u for u in shorts if sum(a*b for a,b in zip(u,vv))%q==0]
+            for (a,b,c),(d,e,f) in combinations(actual,2):
+                cross=(b*f-c*e,c*d-a*f,a*e-b*d)
+                g=gcd(*cross)
+                assert g>0
+                m=q//gcd(q,g)
+                n=tuple(x//g for x in cross)
+                assert all(gcd(x,m)==1 for x in n)
+                assert (n[0]*vv[1]-n[1]*vv[0])%m==0
+                assert (n[0]*vv[2]-n[2]*vv[0])%m==0
+                tests+=1
+    assert tests
+    return tests
+
+
 def main():
     itotal=etotal=hs_total=0
     for p in (5,7,11):
@@ -287,6 +457,13 @@ def main():
     restricted = restricted_tangent_gram_check(5,7)
     print("PASS: same-shore tangent / completed Gauss / joint restricted Gram:",
           tangents, grams, restricted)
+    words=sum(inverse_score_check(h,y,l) for h,y,l in ((30,7,67),(42,11,89),(60,13,127)))
+    residual=sum(direct_residual_check(h,y) for h,y in ((30,7),(42,11),(60,13)))
+    cells=sum(cyclic_cell_check(Q,q0,y) for Q,q0,y in ((128,131,7),(192,193,11),(256,257,11)))
+    rank=rank_two_check()
+    assert cells
+    print("PASS: inverse words / direct residual words / cyclic smooth lines / rank-two witnesses:",
+          words, residual, cells, rank)
     assert itotal and etotal and hs_total
     print("PASS: primitive inner / exterior / joint signed HS cases:",
           itotal, etotal, hs_total)
