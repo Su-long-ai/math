@@ -30,7 +30,9 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
-[Current resume checkpoint](checkpoints/polylog-friable-energy-2026-12-15-native-moments.md) (05:38 UTC, 16 December): exact owner-pose first moment, unconditional low-private sector, and the outstanding diagonal deficit.
+[Current resume checkpoint](checkpoints/polylog-friable-energy-2026-12-15-native-moments.md) (05:51 UTC, 16 December): primitive exact-height score kernel, high-primary sector, and the two actual singleton remainders.
+
+[Primitive normalized scores](notes/polylog-friable-energy-primitive-score.md): exact true-max homogeneous kernel, a genuine non-PSD sharp-height counterexample, a finite bound on the very-high-primary sector for the unit-score tilt, and an invertible two-secondary-edge comparison on rich rows.
 
 [Finite owner-pose tilt](notes/polylog-friable-energy-owner-tilt.md): the desired weighted cross first moment is exact with both physical diagonals retained. The low-private imbalanced sector is below the target by a separate binary powerful count. The exact full smooth singleton fixture rules out deleting the tilted comparator diagonal.
 

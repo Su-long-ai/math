@@ -1,0 +1,22 @@
+name: Primitive smooth score and cross transport
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/polylog-primitive-score
+      - main
+    paths:
+      - 'experiments/polylog_friable_primitive_score.py'
+      - '.github/workflows/polylog-primitive-score.yml'
+permissions:
+  contents: read
+jobs:
+  exact-primitive-score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify unbounded-score kernel and real cross products with rough and smooth coefficients
+        run: python3 experiments/polylog_friable_primitive_score.py

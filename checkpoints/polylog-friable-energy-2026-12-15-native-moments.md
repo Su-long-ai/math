@@ -658,3 +658,22 @@ exceed the whole target by a fixed power. A height cap on
 selected gcd products pays the resulting trace only until
 the primary degree saturates; the intermediate singleton
 degree is the next test, not a claimed proof.
+
+
+## 05:51 UTC: genuine primitive scores and high-primary payment
+
+[Primitive normalized scores](../notes/polylog-friable-energy-primitive-score.md)
+have an exact PSD kernel at the actual maximum homogeneous height,
+with no common-gcd blowup or opposite-book height assumption.
+The sharp cap itself fails PSD on three actual pairs; finite
+rectangular prime caps have a separate positive form.
+For the unit-score-tilted potential all normalized-row degree
+patterns are paid for primary product \(G\ge T^{.98}\), and
+the rich-rich Schur comparison alone pays any polynomial \(G\)
+with fixed positive margin. A real cross-product move strips
+both secondary gcds and has an exact inverse, even with a rough
+coefficient. Its rich-rich comparison can use proper factorial
+energies without the tilted trace, but intermediate singleton
+rows remain unpaid. These are separate estimates, not a global
+recursion. The official read-only status at 05:45:33 UTC remained
+ready and open, with no active claims or pending verifications.
