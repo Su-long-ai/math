@@ -1,0 +1,22 @@
+name: Finite padded primitive score window
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/polylog-finite-score-window
+      - main
+    paths:
+      - 'experiments/polylog_friable_finite_score_window.py'
+      - '.github/workflows/polylog-finite-score-window.yml'
+permissions:
+  contents: read
+jobs:
+  exact-finite-score-window:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify exact rational common padding and finite PSD on real primitive pair books
+        run: python3 experiments/polylog_friable_finite_score_window.py
