@@ -133,6 +133,43 @@ def check_cross():
     print('primitive real cross products and injective inverse:',dict(counts))
 
 
+
+def sharp_cap_obstruction():
+    # For fixture beta/2=a=1, old bank includes every score prime.
+    # Thus the only normalized Gram factor inside the cap is the arch ratio.
+    pairs=[(2,3),(1,5),(3,4)]
+    rows=[]
+    for x in pairs:
+        row=[]
+        for y in pairs:
+            u,v=sum(x),sum(y)
+            l,r=F(max(x),u),F(max(y),v)
+            height=lcm(u,v)*max(l,r)
+            row.append((min(l,r)/max(l,r)) if height<=25 else F(0))
+        rows.append(row)
+    assert rows==[[F(1),F(18,25),F(20,21)],
+                  [F(18,25),F(1),F(0)],
+                  [F(20,21),F(0),F(1)]]
+    det=1-rows[0][1]**2-rows[0][2]**2
+    assert det<0
+    print('actual sharp primitive height cap is not PSD at permitted boundary:',det)
+
+
+def rectangular_cap():
+    for p,cap,beta,a in [(2,4,3,1),(3,5,2,1),(5,3,4,1)]:
+        G=[]
+        for i in range(cap+1):
+            row=[]
+            for j in range(cap+1):
+                row.append(p**(a*abs(i-j))*sum(
+                    (F(1,p**(beta*e)) for e in range(max(i,j),cap+1)),F(0)))
+            G.append(row)
+        exact_psd(G)
+    print('un-tilted common-scale rectangular prime caps: checked')
+
+
 if __name__ == '__main__':
     check_kernel()
     check_cross()
+    sharp_cap_obstruction()
+    rectangular_cap()
