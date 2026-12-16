@@ -285,3 +285,76 @@ falsify a relative absorption of these same classes,
 and no full root smoothness or closure is asserted.
 
 [Exact fine digit constants and exponent inequalities](https://github.com/Su-long-ai/math/actions/runs/49742336903/job/153233722482) are tested by integer arithmetic. The grid construction and probability estimates are their own proof, not a simulation assertion.
+
+## Appendix. Single-label source obstruction at \(a_1=.270\)
+
+This is a different model. It tests the *aligned input macro
+supply* in the genuine single-label transfer, not an artificial
+projected norm diagonal.
+
+Let \(T=4n,\ n=2^m\), and \(I=(2n+n/8,2n+n/6)\).
+Choose two common coprime, odd, squarefree actual
+\(y\)-smooth numbers \(A_0,B_0\in[T^\rho,yT^\rho]\),
+\(\rho=.008\), each a product of primes in a disjoint
+fixed top bank. Take odd \(x\) in \(I\) with
+\(x\equiv0\pmod{A_0},\ x+n\equiv0\pmod{B_0}\);
+the CRT progression has \(H=T^{1-2\rho+o(1)}\) terms.
+A fixed positive proportion of these \(x\) have both
+\(x,x+n\) squarefree. For \(p\mid A_0 B_0\) there is
+at most one forbidden progression residue modulo \(p\)
+for an additional \(p\) in the assigned root, total
+\(o(1)\) in density because the primes are in the top
+bank; \(p=2\) does not occur. Any other odd \(p\le\sqrt T\)
+forbids at most two residues modulo \(p^2\), costing
+at most \(2\sum_{k\ge3}k^{-2}+O(\sqrt T/H)<1-o(1)\).
+The uniform distribution over the resulting eligible
+set has atom \(O(1/H)\).
+
+Sample \(N=\lfloor T^{.243}\rfloor\) such \(x\)'s
+independently. By fixing all but a variable with a
+nonzero coefficient, the first moment of repetitions
+or nontrivial Sidon sum collisions is \(O(N^4/H)=o(1)\).
+Any progression with \(J\) terms has sample mean
+\(O(NJ/H)\le T^{.243+2\rho-1/3+o(1)}J^{1/3}\).
+By a Chernoff bound and union over polynomially many
+relevant APs, the sample \(X\) satisfies the same true
+\(J^{1/3}T^{o(1)}\) cap, simultaneously for all
+ordinary APs; so does \(X\cup(X+n)\). Its bare energy
+is \(O(N^2)\), since its three sum bands are disjoint
+and \(X\) is Sidon. Both bands lie in the genuine
+dyad. Roots are squarefree, but their **full** prime
+factor cutoff is not claimed.
+
+For \(i\ne j\) the exact words
+\((x_i+n,x_j;x_i,x_j+n)\) are proper and primitive:
+\((x_i,x_i+n)=1\). The native score \(n\) is a true
+strict smooth label, all roots being odd. This native
+row has \(N\) actual books. Its coefficient
+\(J_{a_1}(n)=(1-2^{-a_1})n^{a_1}\) gives source
+weighted mass \(\gg T^{.486+.270}=T^{.756}\).
+In either alternative literal chart, the actual
+common score is, up to sign, \(x_i-x_j\) or
+\(x_i+x_j+n\). The signed books at the small difference
+can only be mixed signs within one band; Sidon
+gives the low pair and its high translate, and slot
+reversals. The residues \(x_i\bmod n\)
+lie in \((n/8,n/6)\), disjoint from their negatives,
+so a fixed **aligned** residue class has only the
+two genuine books, with first roots (up to common
+sign) \(x_i,x_i+n\) or their \(j\) counterparts.
+For the mixed-band sum, only positive mixed-band
+books contribute; Sidon and the two distinct
+residue classes again give exactly these two
+possibilities in the chosen aligned class.
+Their first roots have gcd one. Thus no actual
+nontrivial shared-\(A\) mark can be created in
+either aligned class. Nonetheless both books have
+available actual macros in the sum chart, one
+divisible by the full \(A_0\) and the other by the
+full \(B_0\) in the first slot; the partner is
+a unit on that macro because it is congruent to
+\(\pm n\) there. This model excludes deriving
+initial macromark supply from native heat,
+squarefreeness, genuine outside-score availability
+and ordinary AP cap alone. It does not exclude any
+stronger statement using complete root smoothness.

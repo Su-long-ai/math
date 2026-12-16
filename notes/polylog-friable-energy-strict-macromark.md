@@ -371,3 +371,67 @@ checked 68,668 proper true projected comparisons in
 proper leg, and the stated rational trace and cap
 margins. These are finite regressions, not an exponent
 upper on the original energy.
+
+
+## 6. The full native score and its strict potential are comparable
+
+At \(a_1=.270,\beta=.748,\beta_0=.743\), the conditional
+weighted primitive pair trace of section 4 also closes
+the previous **envelope mismatch**. Write
+\(G_1,G_2\) for the actual internal gcds in a native
+score chart of a primitive word, hence coprime. Its
+normalized literal nonzero scores are
+\(u=s/G_1=G_2 k,\ v=s/G_2=G_1 k\).
+The true residual weight factors exactly as
+\[
+ s_B^{a_1}=(G_1G_2)^{a_1/2}(u_Bv_B)^{a_1/2}.
+\]
+At a fixed \(G_1\)-dyad \(D_1\) and \(G_2\)-dyad \(D_2\),
+the actual normalized score graph has degree
+\(D_1^{1/3}X^{o(1)}\) out of a fixed \(u\)
+and degree \(D_2^{1/3}X^{o(1)}\) out of a fixed
+\(v\): one scale is a divisor of the known true score
+and the other is an actual smooth number.
+On high normalized rows the squared norm is paid
+by proper signed comparisons; primitive
+normalized books are automatically units on their
+own true nonzero score. Each book has only a
+bounded number of partners sharing an absolute
+root, which does not affect this high-row Schur estimate.
+The resulting native two-high dyad charge is
+\[
+ K_R T^\beta (D_1D_2)^{(a_1-\beta)/2+1/6}X^{o(1)} ,
+\]
+where \(K_R\) is the **strict single-score** envelope.
+The exponent of the genuine native gcd product is negative.
+
+If even one of the two full normalized rows has at most
+\(T^\epsilon\) books, choose its opposite book first.
+For fixed actual \(G_1\) it is a true primitive book
+at score \(u\) and height at most \(T/G_1\).
+The other \(G_2\) is a divisor of \(u\), and we use
+at most \(T^\epsilon\) true second books at its
+genuine normalized score. The source coefficient
+is exactly \(G_1^{a_1}u_B^{a_1}\).
+The weighted primitive **pair** trace now pays the
+first book by \(K_R(T/G_1)^{\beta_0}X^{o(1)}\).
+Summing the smooth \(G_1\)'s costs the convergent
+\(\beta_0-a_1>1/3\) factor. If \(T/G_1\) falls
+below a small fixed power of the outer scale, one
+can use the trivial pair trace in its dyad, which
+gives \(T^{a_1+1/3}(T/G_1)^{1/3}X^{o(1)}\)
+before the \(T^\epsilon\) factor, already below
+the target. Thus all one-low or two-low full
+native profiles cost \(K_R T^{\beta_0+\epsilon+o(1)}\).
+This does not apply to a small arbitrary selected
+subrow of a rich native row.
+
+It follows that, at these parameters, the full native residual
+envelope is bounded relative to the strict single-score
+one up to subpowers. In near extremal native weight
+both normalized native rows are genuinely polynomially
+rich (take, for example, \(\epsilon=.002\)) and macroscopic
+native \(G_1G_2\) is negligible. It does not give rich
+alternate **aligned congruence** classes after switching
+a large old unit-score label. The latter remains a genuine
+low-overlap source obstruction.
