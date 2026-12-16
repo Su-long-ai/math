@@ -819,3 +819,7 @@ The [layered contour proof](../notes/polylog-friable-energy-layered-mellin-short
 ### 08:25 UTC: the same paired real drift up to the two-thirds scale
 
 [Layered pair Young](../notes/polylog-friable-energy-large-paired-mellin.md) now controls the genuine shared real log phase far past the previous tiny-polynomial window: at effective U=W·epsilon for split heights (or U=WV/H for a truly localized small gap), each real layer and the mixed bottom terms save for U below V_small^(2/3−fixed margin). Horizontal joins are explicitly spread only inside their adjacent actual t-cells. This is a real L² estimate, not the needed literal-equality extraction, and it is not multiplied by an independent native-residue saving.
+
+### 08:29 UTC: sharpened ordinary factor from the actual score menu
+
+[Same-d score Cauchy](../notes/polylog-friable-energy-trace-marked-cycles.md#on-the-low-rows-a-uniform-genuinely-rough-ordinary-carrier) keeps the exact proper score square plus the stock's own linear diagonal. It pays the upper sliver ν≥.754; the combined bad part has a subpower reciprocal half-moment, so every still-excess physical edge has q>T^.24 squarefree valuation-one ordinary, j<T^.091 coprime, h=±d q j. Its native-plus-ordinary square d q² exceeds real height and gives exact no-wrap **on that edge only**. This strengthens, but does not close, the genuine signed receiver.

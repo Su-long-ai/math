@@ -348,54 +348,110 @@ the genuinely short quotient sector is
 At \(\delta=.06\), (3) is below \(\beta'\) on
 the **whole** \(.62\le\nu\le.76\) band.
 
-There is a genuine positive consequence on the same
-surviving long-quotient stock. Put
+There is a stronger actual score-menu argument that
+should be used for the ordinary-part size. For a fixed
+dyad \(D\), permit at most \(K\) actual signed quotient
+values per true label. Let \(B\) be the unweighted
+book count of the selected tagged stock, with a single
+chosen tag per book. There are at most
+\(X^{o(1)} D^{1/3}K\) actual \((d,h)\) scores.
+Its own true squared score ledger is
 \[
- g_\nu=[1+\kappa_1+(\gamma-2/3)\nu-\beta']_+,\qquad
- \delta_\nu=2(\beta'-1/3-(\gamma+1/6)\nu)
-                                      -\kappa_1-.002 .
+     \sum_{d,h} r_d(h)^2
+         \ll X^{o(1)}K_\gamma T^\beta D^{-\gamma}+O(B).
 \]
-Use (3) to discard \(|k|\le T^{\delta_\nu}\).
-Also discard \(k\)'s whose whole prime part below
-\((\log X)^2\) is at least \(T^{2g_\nu+.002}\).
-Indeed a combined small-prime part of size \(U\)
-has only \(U^{1/2} X^{o(1)}\) choices by the
-actual cutoff Rankin estimate; its true integer
-cofactor has at most \(T^{1-\nu}/U\) choices.
-Thus the quotient menu size loses \(g_\nu+.001\).
-The same size loss holds if the actual entire
-powerful part \(\prod_{p:v_p(k)\ge2}p^{v_p(k)}\)
-is at least \(T^{2g_\nu+.002}\).
-Every powerful integer has shape \(u^2v^3\)
-with \(v\) squarefree, so the number without a
-smoothness restriction up to \(B\) is
-\(O(\sqrt B\sum_v v^{-3/2})=O(\sqrt B)\).
-The tail of its reciprocal sum above \(B\) is
-\(O(B^{-1/2})\), which pays all actual integer
-multiples in the quotient budget. These are
-literal actual factor conditions, not a
-distribution conjecture on rough cofactors.
-With \(D^{1/3}\) true labels and the native row
-cap, each discarded menu costs at most
-\(X^{o(1)}T^{\beta'-.001}\) after the weight.
-
-For every retained edge, take the **product of primes above
-\((\log X)^2\) of actual valuation exactly one in \(k\)**. Its size is at least the quotient
-of \(|k|\) by the two full parts just bounded.
-A possible overlap of those two parts only weakens
-this valid lower estimate. Hence its size is
+The first term counts proper comparisons of genuine
+primitive books at one actual nonzero score, retaining
+their same strict label \(d\). Allocation multiplicities
+are divisor-many. The second is only the stock's own
+diagonal and shared-absolute-root pairs, since each
+book has \(O(1)\) such partners at a fixed signed score.
+Cauchy over the actual scores and absorption of the
+linear \(B\) give the weighted upper
 \[
-                 \ge T^{\delta_\nu-4g_\nu-.004}
-                     > T^{.02}
+ D^\gamma B\ll X^{o(1)}
+ \left(K_\gamma^{1/2}T^{\beta/2}D^{(\gamma+1/3)/2}K^{1/2}
+                 +D^{\gamma+1/3}K\right).                    \tag{4}
 \]
-uniformly on \(.62\le\nu\le.76\); the exact
-minimum of the affine pieces is greater than .0241 at the
-lower endpoint. This gives an actual ordinary
-squarefree divisor of the **same literal gap**,
-coprime to its remaining cofactor, to its smooth label,
-and to **both full genuine roots**, not merely an independently
-chosen ordinary probing modulus.
+In particular the full real interval \(K\asymp T/D\)
+is already paid with a fixed margin when
+\(\nu\ge .754\) at the stated \(\beta,\beta'\).
+An additive large sieve over small divisors of the
+actual quotients gives the same real support length
+\(T/D\) in this upper sliver, not an extra power.
 
+Write
+\[
+ \lambda_*=2\beta'-\beta-(\gamma+1/3)\nu,\qquad
+ g_\nu=[\,1-\nu-\lambda_*\,]_+.
+\]
+Equation (4) pays any true menu
+\(K\le T^{\lambda_*-\epsilon}\) for fixed
+\(\epsilon>0\), in particular the ordinary short
+quotient window \(|k|\le T^{\lambda_*-\epsilon}\).
+
+The two previous bad-factor conditions can be
+combined into just **one actual bad part**:
+\[
+ B(k)=\prod_{p\le(\log X)^2}p^{v_p(k)}
+       \prod_{\substack{p>(\log X)^2\\v_p(k)\ge2}}
+                                          p^{v_p(k)} .
+\]
+For the admissible bad-part numbers \(b\) up to a
+polynomial bound the sum of \(b^{-1/2}\) is \(X^{o(1)}\).
+The whole small-prime Euler part has logarithm
+\(O((\log X)/\log\log X)\) at \(1/2\).
+For larger primes the Euler logarithm is at most
+\(O(\sum_{p\le X^{O(1)}}1/p)=O(\log\log X)\), because
+only powers with exponent at least 2 are allowed.
+Thus the actual quotient menu with
+\(B(k)\ge T^{2g_\nu+2\epsilon}\) has size at most
+\[
+      \sum_b O((T/D)/b)
+                     \ll X^{o(1)}T^{1-\nu-g_\nu-\epsilon}
+                     \le X^{o(1)}T^{\lambda_*-\epsilon}.
+\]
+This is a single reciprocal tail estimate; adding
+the log sizes of two separately bounded bad parts
+would lose half the ordinary mass. Apply (4) to it.
+
+For every retained excess word \(h=d k\), the
+quotient now has the genuine physical form
+\[
+ k=\pm q j,\qquad
+ q=\prod_{\substack{p>(\log X)^2\\v_p(k)=1}}p,\qquad
+ j=B(k),\qquad(q,j)=1.
+\]
+After the paid upper sliver and with
+\(\epsilon=.001\), the actual \(q\) satisfies
+\[
+ q\ge T^{\lambda_*-2g_\nu-3\epsilon}>T^{.24},
+       \qquad 1\le j\le T^{2g_\nu+.002}<T^{.091}.
+\]
+On the part with \(g_\nu>0\) the first exponent
+before the fixed slack is exactly \( .2482-.002\nu\);
+the remaining tiny range with \(g_\nu=0\) also
+has the stated strict margin. All primes of \(q\)
+are units on both full genuine roots and it is
+coprime to the genuine smooth label \(d\).
+This both strengthens the earlier low-row carrier
+and succeeds without an independent imposed
+ordinary modulus.
+
+For this **same** \(d,q,j\) one has \(dq^2>T^{1.10-o(1)}\)
+and \(|h|\le2T\). Hence the actual \(h\) is
+uniquely read by its residue at \(dq^2\);
+already \(k\bmod q^2\) has no wrap on its real height
+range. At a prime \(p\mid q\), the literal depth-one
+coefficient is nonzero: in the unit group modulo
+\(p^2\), \(x/y=1+p(h/p)y^{-1}\) with \(p\nmid(h/p)\).
+This produces genuine jointly native and ordinary
+readings, but their nonzero signed average still
+depends on the same smooth endpoints. Trimming
+powerful quotients is not a license to drop deeper
+aliases of an unmasked complete kernel. No
+cancellation is obtained merely by noting the
+ordinary parts' sizes.
 In the cycle conflict test one may now also put
 the **whole literal absolute gaps** into the
 fixed half-path ledger, and demand that the

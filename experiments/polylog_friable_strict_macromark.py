@@ -522,6 +522,39 @@ def paired_large_mellin_margins():
             checks+=1
     return checks,-2*a0+w1/2
 
+
+def optimized_ordinary_menu_margins():
+    beta,beta0,gamma,c,eta=map(Fraction,(".7498",".7496",".334","1/3",".001"))
+    vals=[]
+    for nu in map(Fraction,(".62",".65",".75",".754")):
+        L=2*beta0-beta-(gamma+c)*nu
+        g=max(0,1-nu-L)
+        ordinary=L-2*g-3*eta
+        assert ordinary>Fraction(".24") and 2*g+2*eta<Fraction(".091")
+        assert nu+2*ordinary>Fraction("1.10")
+        assert nu+L-eta>Fraction(".95")
+        if g:
+            assert ordinary==Fraction(".2482")-Fraction(".002")*nu-3*eta
+        vals.append(ordinary)
+    nu=Fraction(".754")
+    assert (beta+1+(gamma-2*c)*nu)/2<beta0
+    assert 1+(gamma-2*c)*nu<beta0
+    return vals
+
+
+def actual_joint_bad_part():
+    # Both small support and powerful LARGE support are removed in one factor.
+    q,r=53,59
+    k=2**3*5*q**3*r
+    fullbad=2**3*5*q**3
+    assert k%fullbad==0 and k//fullbad==r
+    assert gcd(fullbad,r)==1 and k%(r*r)
+    h=7*17*r
+    # Literal single residue over a full native-plus-ordinary-square modulus.
+    mod=7*r*r
+    assert 0<h<mod and mod>2*h and (h//7)%r==0 and (h//7)%(r*r)
+    return fullbad,r
+
 def fine_digits():
     r=101
     c=(r-1)//2
@@ -558,5 +591,7 @@ if __name__=="__main__":
     print("low trace ordinary factor and union exponent margins:", *low_trace_ordinary_margins())
     print("actual ordinary unit and valuation-one witnesses:", *actual_ordinary_valuation_one())
     print("paired large Mellin kernel controls and bottom margin:", *paired_large_mellin_margins())
+    print("optimized ordinary valuation-one menu margins:", *optimized_ordinary_menu_margins())
+    print("actual disjoint combined bad-part witness:", *actual_joint_bad_part())
     print("exact macro transfer, conditional trace and small-cap margins verified")
     print("fine cubic-base digit numerator and energy:",*fine_digits())
