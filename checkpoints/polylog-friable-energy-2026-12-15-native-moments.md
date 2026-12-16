@@ -423,3 +423,17 @@ checks eight legal cases with exact same-word intersection:
 the strongest full-prefix prime fixture moves 46.95%, but
 both legal product witnesses are still simultaneous singleton
 stocks. No change to the open global bound.
+
+
+## 03:22 UTC — paid small labels and genuine short-height matching obstruction
+
+[Dormant potential §8](../notes/polylog-friable-energy-dormant-box-potential.md#8-a-polynomial-low-label-sector-and-a-genuine-short-height-family)
+pays the matching correction for polynomial label height
+\(n\le T^{1/7-\epsilon}\) near the endpoint. When \(n>T/p\)
+both singleton conditions are automatic and the two
+comparison pairs are true smooth ternary equations after
+polylogarithmic primitive reduction. A growing legal
+original-palette even fixture gives \(p^{4-o(1)}\)
+matching words at frozen \(T\asymp p^2\), not at the
+required polynomial master-height. It invalidates
+uniform zero-error removal, not the target.

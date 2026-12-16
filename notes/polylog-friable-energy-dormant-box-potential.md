@@ -339,3 +339,91 @@ heights, the part \(n>T/p\) likewise has this exact feature;
 a true marked nonzero difference there has a quotient
 \(|a-pd|/n<p\) bounded by the original cutoff, and so is an
 actual smooth difference, not a fictitious modular word.
+
+
+## 8. A polynomial low-label sector and a genuine short-height family
+
+For fixed \(p,n\) the actual singleton correction is injective
+in one actual old pair (plus its orientation): the old pair
+fixes the real \(h\) and the residue, and the new/old pair on
+an active singleton is unique. Thus the count is
+\(O(T^{2/3+o(1)})\) for a single label. For \(p\asymp P\) at
+the top bank and \(\lambda=P^{1-\beta}\), squarefree dormant
+labels \(n\le Q\) contribute at most
+\[
+      T^{2/3+o(1)} Q^{4/3-\beta+o(1)} .
+\]
+The first \(1/3\) in the \(Q\) exponent is the true smooth
+label count; the rest bounds \(\lambda^{\omega(n)}\) using
+the actual minimum prime in the top bank. This pays all
+\(n\le T^\nu\) for
+\(\nu<(\beta-2/3)/(4/3-\beta)\), arbitrarily close to \(1/7\)
+as \(\beta\uparrow3/4\). It does not use a modulus
+randomness assumption or bind high and low labels to the
+same pointwise AP bound.
+
+At the other end \(n>T/p\), both new/old rows are automatically
+singleton, since two physical new roots in the same residue
+mod \(n\) differ by a multiple of \(pn>T\). Their marked
+gap is \(k=n j\) with \(0<|j|<p\), hence actually smooth.
+Moreover \(n\) is exactly the product of the primes of \(k\)
+above \(p\) whenever a legal such label exists: the remaining
+cofactor is smaller than \(p\). The gcd of either real pair
+on this gap divides \(j\), since future \(n\) is coprime to
+the roots. Thus both are genuine primitive smooth ternary
+equations after dividing only a polylogarithmic common factor.
+If the total such primitive smooth triple count were
+\(T^{\tau+o(1)}\), the product of the two genuine triple
+inventories would pay this extreme weighted sector whenever
+\(\tau<\beta-1/2\), close to \(1/4\). Alternatively, the
+present \(T^{1/3-\epsilon_{\rm gap}}\) per-gap count yields
+a sufficient threshold \(\tau<2\beta-4/3+\epsilon_{\rm gap}\).
+These are conditional reductions; the known weak
+[fixed-power smooth triple upper](polylog-friable-energy-inverse-bootstrap.md#3-a-separate-literal-triple-consequence)
+does not approach the needed exponents. The intermediate
+\(T^{1/7}\ll n\le T/p\) residue sector is not included.
+
+There is a genuine growing short-height obstruction to
+a **zero-error** off-diagonal comparison, not just the
+little finite fixture. Freeze \(y\) at the master largescale
+and take \(p\asymp y/2\), \(T=.4p^2\). For each prime
+\(q=p+v\) with \(v/p\in[.30,.32]\), take an even \(g=2r\)
+with prime \(r\) and \(g/p\in[.025,.035]\). Choose an odd
+integer \(k/p\in[.05,.06]\), and \(j/p\in[.015,.025]\), with
+\[
+     k(v+j)\equiv g v\pmod p,\qquad a=(p-k)(v+j),\quad x=a+gq .
+\]
+Then \(p\mid x\), and \(x/p<p\), while \(a\) uses only
+factors \(<p\). For an independent even \(j'/p\in[.01,.02]\),
+put \(u'=p-g-j'\), \(v'=v+j'\), and
+\(b=u'v'\), \(c=(u'+g)(v'+g)\). Both are old and
+\(x-a=c-b=gq\). All four physical roots are even and lie
+in \((.2p^2,.4p^2]\). Removing the \(O(1)\) choices per
+\(r\) with \(r\mid a\), the gcd of the four roots is
+exactly 2: it divides \(gq\), the large \(q\) divides no
+root, and \(g=2r\). Thus the halves give primitive words.
+The future \(n=q\) is legal and \(pq>T\), so both
+orientations are genuine singleton even on the full
+old prefix. Its nonzero \(pq\)-gap old reference is zero.
+
+For each \(q\), the congruence has \(\gg p^2/\log p\)
+choices of \((k,j,r)\). Multiplicative orthogonality modulo
+\(p\) gives the main term \(|K|\,|J|\,|R|/(p-1)\);
+Cauchy on two factors and an ordinary
+Pólya--Vinogradov interval bound on the third give
+\(O(p^{3/2}\log p)\). The odd-\(k\) progression is an
+interval translated and dilated by a unit for this bound.
+For a fixed \(g\), if \(r\mid a\) either \(p-k\) or \(v+j\)
+is a multiple of \(r\); the corresponding interval
+has length \(<r\), and the congruence determines the
+other coordinate. Recover \(q,g\) from the true gap
+\(x-a=gq\) (since \(q>p>g\)), pay at most divisor-many
+\((k,j)\) for a fixed \(a\), and recover \(j'\) from the
+strictly increasing \(b=(p-g-j')(v+j')\) on the selected
+interval. Genuine ordinary prime counts for \(q\) then
+give \(p^{4-o(1)}\) distinct matching words.
+The count is at \(T\asymp p^2\), **polylogarithmic in the
+master height**, with \(y\) frozen and much larger than
+the target cutoff at that short \(T\). It is not an
+asymptotic counterexample at polynomial master-height,
+nor a comparable normalized-energy lower bound there.
