@@ -236,6 +236,123 @@ static void gcd_ledger(const Sieve& sieve,int t,int p,bool dyadic,
         <<" B_over_sum_donor_upper="<<(sum_donor_upper ? static_cast<long double>(total)/sum_donor_upper:0)
         <<" gcd_with_pairs="<<gcd_with_pairs<<" gcd_with_hits="<<gcd_with_hits<<"\n";
 }
+struct OrthogonalGapRow {
+    int modulus;
+    std::vector<u64> long_counts,short_counts,by_p;
+    i128 cross_direct=0,cross_direct_diag=0,cross_orth=0,cross_orth_diag=0;
+    i128 g_orth=0,g_orth_diag=0,e_orth=0,e_orth_diag=0;
+    i128 same_axis=0,g_same=0,e_same=0;
+    OrthogonalGapRow(int m,int p):modulus(m),long_counts(m),short_counts(m),by_p(p) {}
+};
+static void orthogonal_gap_ledger(const Sieve& sieve,int t,int p,int cutoff,bool dyadic,
+                                  const std::vector<int>& a,const std::vector<int>& b,
+                                  const std::vector<u64>& f,const std::vector<u64>& bf,
+                                  const std::vector<u64>& ap,const std::vector<u64>& bg,
+                                  i128 bp,i128 g_p,i128 e_short) {
+    const int h=t/p;
+    const auto next_p=std::upper_bound(sieve.primes.begin(),sieve.primes.end(),p);
+    assert(sieve.primes.end()-next_p>=2);
+    const int q=*next_p,r=*(next_p+1);
+    assert(std::gcd(q,r)==1 && std::gcd(p,q*r)==1);
+    std::vector<OrthogonalGapRow> rows;
+    for(int m:{q,r,q*r}) rows.emplace_back(m,p);
+    std::vector<u64> cross(2*t+1);
+    // Direct route: opposite true long/short difference, before choosing
+    // any pair of words. Its zero bin is empty because all long roots are p-units.
+    for(int x:a) for(int d:b) ++cross[t+x-p*d];
+    assert(cross[t]==0 && squared(cross)==bp);
+    assert(std::accumulate(cross.begin(),cross.end(),u64(0))==u64(a.size())*b.size());
+    for(auto& row:rows) for(int z=-t;z<=t;++z) if(z%row.modulus==0) {
+        const u64 c=cross[t+z];
+        row.cross_direct+=i128(c)*c;
+        row.cross_direct_diag+=c;
+    }
+    // Orthogonal route: fix the common INTERNAL step j, then classify the
+    // old endpoint of each pair modulo m. The other endpoint residue is
+    // determined by j, so a length-m vector is the full (r,r') array.
+    std::vector<int> ends_a,ends_b;
+    ends_a.reserve(a.size()); ends_b.reserve(b.size());
+    for(int j=0;j<=h;++j) {
+        ends_a.clear(); ends_b.clear();
+        for(int x:a) {
+            if(x+p*j>t) break;
+            if(f[x+p*j]) ends_a.push_back(x);
+        }
+        for(int d:b) {
+            if(d+j>h) break;
+            if(bf[d+j]) ends_b.push_back(d);
+        }
+        assert(ends_a.size()==ap[h+j] && ends_b.size()==bg[h+j]);
+        if(j==0) assert(ends_a.size()==a.size() && ends_b.size()==b.size());
+        int mult=(j==0 ? 1 : 2);
+        for(auto& row:rows) {
+            int m=row.modulus;
+            std::fill(row.long_counts.begin(),row.long_counts.end(),0);
+            std::fill(row.short_counts.begin(),row.short_counts.end(),0);
+            for(int x:ends_a) ++row.long_counts[x%m];
+            for(int d:ends_b) ++row.short_counts[(p*d)%m];
+            i128 mixed=0,g=0,e=0;
+            for(int res=0;res<m;++res) {
+                const u64 u=row.long_counts[res],v=row.short_counts[res];
+                mixed+=i128(u)*v; g+=i128(u)*u; e+=i128(v)*v;
+            }
+            row.cross_orth+=mult*mixed; row.g_orth+=mult*g; row.e_orth+=mult*e;
+            if(j==0) {
+                row.cross_orth_diag=mixed; row.g_orth_diag=g; row.e_orth_diag=e;
+            }
+            // Comparison only: this instead puts m on the SAME internal step.
+            if(j%m==0) {
+                const u64 u=ap[h+j],v=bg[h+j];
+                row.same_axis+=mult*i128(u)*v;
+                row.g_same+=mult*i128(u)*u;
+                row.e_same+=mult*i128(v)*v;
+            }
+        }
+    }
+    for(auto& row:rows) {
+        const int m=row.modulus;
+        const i128 raw_diag=i128(a.size())*b.size();
+        assert(row.cross_orth==row.cross_direct && row.cross_orth_diag==row.cross_direct_diag);
+        assert(row.cross_orth*row.cross_orth<=row.g_orth*row.e_orth);
+        const i128 off=row.cross_orth-row.cross_orth_diag;
+        const i128 goff=row.g_orth-row.g_orth_diag,eoff=row.e_orth-row.e_orth_diag;
+        assert(off*off<=goff*eoff);
+        assert(row.cross_orth<=bp && row.g_orth<=g_p && row.e_orth<=e_short);
+        assert(row.same_axis>=raw_diag && row.same_axis<=bp);
+        assert(row.e_orth==row.e_same);
+        // Third long-axis audit by real swap: m now fixes the ordinary
+        // long difference; two pairs also share the STARTING residue mod p.
+        i128 g_swapped=0;
+        for(int j=0;j<=t/m;++j) {
+            const int step=m*j;
+            std::fill(row.by_p.begin(),row.by_p.end(),0);
+            for(int x:a) {
+                if(x+step>t) break;
+                if(f[x+step]) ++row.by_p[x%p];
+            }
+            for(u64 c:row.by_p) g_swapped+=(j ? 2 : 1)*i128(c)*c;
+        }
+        assert(g_swapped==row.g_orth);
+        std::cout<<"ORTH_GAP T="<<t<<" mode="<<(dyadic ? "dyadic" : "full")
+            <<" p="<<p<<" m="<<m<<" prime_m="<<(m!=q*r)
+            <<" all_modulus_primes_within_y="<<(m==q ? q<=cutoff : r<=cutoff)
+            <<" B_m="<<dec(row.cross_orth)<<" B_m_direct="<<dec(row.cross_direct)
+            <<" B_m_cross_diag="<<dec(row.cross_orth_diag)<<" B_m_off="<<dec(off)
+            <<" G_orth="<<dec(row.g_orth)<<" G_orth_diag="<<dec(row.g_orth_diag)
+            <<" G_orth_swapped="<<dec(g_swapped)
+            <<" E_B_m="<<dec(row.e_orth)<<" E_B_m_diag="<<dec(row.e_orth_diag)
+            <<" G_same_axis="<<dec(row.g_same)<<" E_same_axis="<<dec(row.e_same)
+            <<" B_same_axis="<<dec(row.same_axis)<<" B_same_axis_off="<<dec(row.same_axis-raw_diag)
+            <<" orth_over_all="<<frac(row.cross_orth,bp)
+            <<" same_over_all="<<frac(row.same_axis,bp)
+            <<" orth_off_over_all_off="<<frac(off,bp-raw_diag)
+            <<" same_off_over_all_off="<<frac(row.same_axis-raw_diag,bp-raw_diag)
+            <<" m_times_orth_off_share="<<frac(m*off,bp-raw_diag)
+            <<" m_times_same_off_share="<<frac(m*(row.same_axis-raw_diag),bp-raw_diag)
+            <<" orth_cauchy_sq_share="<<frac(row.cross_orth*row.cross_orth,row.g_orth*row.e_orth)
+            <<" orth_off_cauchy_sq_share="<<frac(off*off,goff*eoff)<<"\n";
+    }
+}
 static i128 run(const Sieve& sieve,int t,int p,int y,bool dyadic=false,i128 full_eo=0) {
     int h=t/p, lo=(dyadic ? h/2 : 0);
     // For dyadic mode, d>floor(T/(2p)) iff p*d>T/2. Both long and fourth
@@ -340,6 +457,7 @@ static i128 run(const Sieve& sieve,int t,int p,int y,bool dyadic=false,i128 full
         <<" reservoir_norm_ceiling="<<(future.empty()?0:std::pow(static_cast<long double>(future.size()),-.25L))<<"\n";
     assert(!dyadic || full_eo>=eo);
     gcd_ledger(sieve,t,p,dyadic,a_full,b,b_full,gap,dyadic ? full_eo : eo,ep,bp-bp_diagonal);
+    orthogonal_gap_ledger(sieve,t,p,y,dyadic,a,b,f,bf,ap,bg,bp,gp,es);
     for(int q:sieve.primes) if(2*q>=p && q<p) {
         std::vector<int> bq;
         i128 cq=0,cq_independent=0,mixed_q_gap=0,long_q_gap=0,short_q_gap=0;
@@ -399,5 +517,5 @@ int main() {
             run(sieve,t,*(it-j),y,true,full_eo);
         }
     }
-    std::cout<<"PASS: 18 exact cutoff cases, all q-divisibility, gcd-partition and donor checks.\n";
+    std::cout<<"PASS: 18 exact cutoff cases; marginal, gcd, donor and all orthogonal-gap checks.\n";
 }
