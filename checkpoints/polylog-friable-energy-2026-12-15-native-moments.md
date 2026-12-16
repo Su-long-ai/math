@@ -803,3 +803,7 @@ The [combined genuine bound](../notes/polylog-friable-energy-strict-macromark.md
 ### 08:07 UTC: sparse genuine label families at the higher weight
 
 The [restricted self-bootstrap](../notes/polylog-friable-energy-restricted-label-trace.md) reuses its own maximum true divisor label, not the complete short score's prime profile. With score exponent .334, it yields a relative pair trace at .7496 under the verified cardinal saving .26/6. This pays specific genuine families and strengthens native/cross weights when their relevant true normalized parts lie in those families. It does not cover the unrestricted predominantly squarefree top-bank trace, and it is not a proof of the requested bound.
+
+### 08:13 UTC: exact half-bank marked cycles on trace failure
+
+The [cycle supplier](../notes/polylog-friable-energy-trace-marked-cycles.md) uses the same real primitive pair trace and a whole-path extension of the Janzer local-conflict count. A putative near-critical medium-bank trace yields 24 distinct absolute real roots and genuine labels with a .15 polynomial fresh factor against each following and preceding half. One thirteen-label run thereby has a true lcm above T²; each modulus still belongs to its own edge. A same-source upper on those cycles, not a scalar CRT substitution, is now the falsifiable next task.

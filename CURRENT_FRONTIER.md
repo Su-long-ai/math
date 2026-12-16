@@ -44,6 +44,9 @@ The [small-owner full profile bound](notes/polylog-friable-energy-strict-macroma
 
 The [restricted true-label trace](notes/polylog-friable-energy-restricted-label-trace.md) handles weights .334 above the unrestricted trace crossover on actual sparse label families, including large repeated-power content, appreciable lower-cutoff content, or fixed thin top-prime palettes. Short aliases keep the same actual label and need not have their full smooth score in that family. The unrestricted top-squarefree bank remains unpaid.
 
+A [true marked-cycle supplier](notes/polylog-friable-energy-trace-marked-cycles.md) shows that a medium-bank failure of the higher pair trace produces genuine primitive 24-cycles whose labels contribute a fixed new prime mass against a whole half-path, not just against one neighboring label. The actual lcm is large, but the distinct edge congruences cannot be combined into one scalar reading without a new argument.
+
+
 
 
 

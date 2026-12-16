@@ -373,6 +373,40 @@ def true_restricted_label_stock():
     assert min(good,promoted,unit)>0
     return good,promoted,unit
 
+
+def true_marked_cycle():
+    T=1024
+    ps=(2,3,5,7,11,13,17)
+    v=(8,11,16,5,12,25)
+    assert max(ps)<log(T)**1.5 and max(v)<=T
+    assert all(factor_ymask(x,ps)[1]==1 for x in v)
+    gaps=tuple(x-v[(i+1)%len(v)] for i,x in enumerate(v))
+    labels=tuple(abs(d) for d in gaps)
+    assert labels==(3,5,11,7,13,17) and sum(gaps)==0
+    assert all(gcd(x,v[(i+1)%len(v)])==1 and gcd(x,labels[i])==1
+               for i,x in enumerate(v))
+    checks=0
+    for i,A in enumerate(labels):
+        for step in (-1,1):
+            B=1
+            for j in range(1,4):
+                d=labels[(i+j*step)%len(labels)]
+                B=B*d//gcd(B,d)
+            assert gcd(A,B)==1
+            checks+=1
+    beta,gamma=map(Fraction,(".7496",".334"))
+    L=12
+    private=Fraction(".15")
+    margins=[]
+    for nu in map(Fraction,(".62",".65",".76")):
+        xi=nu-private
+        edge=beta-gamma*nu
+        needed=(2-xi+Fraction(1,L))/3
+        assert edge-needed>Fraction(".004")
+        assert nu+L*private>2
+        margins.append(edge-needed)
+    return checks,*margins
+
 def fine_digits():
     r=101
     c=(r-1)//2
@@ -403,5 +437,6 @@ if __name__=="__main__":
     print("synthetic exact lattice words, AP tests, nonfriable controls:", *exact_synthetic_lattice())
     print("restricted true-label trace margins:", *restricted_trace_margins())
     print("actual full-label, restricted-only and unit-peel checks:", *true_restricted_label_stock())
+    print("true cycle half-lcm checks and density margins:", *true_marked_cycle())
     print("exact macro transfer, conditional trace and small-cap margins verified")
     print("fine cubic-base digit numerator and energy:",*fine_digits())
