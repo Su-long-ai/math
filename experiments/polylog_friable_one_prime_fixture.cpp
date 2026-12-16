@@ -1,0 +1,235 @@
+// Finite, exact 3+1 cutoff ledger. All ordered tuples; not an asymptotic test.
+// No local execution is required: see the branch-restricted companion workflow.
+#include <algorithm>
+#include <cassert>
+#include <cmath>
+#include <cstdint>
+#include <iomanip>
+#include <iostream>
+#include <map>
+#include <numeric>
+#include <string>
+#include <vector>
+using i64 = std::int64_t;
+using u64 = std::uint64_t;
+using i128 = __int128_t;
+using u128 = __uint128_t;
+constexpr int P1=998244353, P2=469762049;
+constexpr u64 CRT_MOD=u64(P1)*P2;
+
+static std::string dec(i128 v) {
+    if (!v) return "0";
+    bool neg=v<0; if (neg) v=-v;
+    std::string s;
+    while(v) { s.push_back(char('0'+int(v%10))); v/=10; }
+    if(neg) s.push_back('-');
+    std::reverse(s.begin(),s.end()); return s;
+}
+template<int P> static int mpow(int a,int n) {
+    int r=1;
+    while(n) { if(n&1) r=int(i64(r)*a%P); a=int(i64(a)*a%P); n>>=1; }
+    return r;
+}
+template<int P> static void ntt(std::vector<int>& a,bool inv) {
+    int n=int(a.size()); assert((P-1)%n==0);
+    for(int i=1,j=0;i<n;++i) {
+        int b=n>>1;
+        while(j&b) { j^=b; b>>=1; }
+        j^=b;
+        if(i<j) std::swap(a[i],a[j]);
+    }
+    for(int len=2;len<=n;len*=2) {
+        int root=mpow<P>(3,(P-1)/len);
+        if(inv) root=mpow<P>(root,P-2);
+        for(int i=0;i<n;i+=len) {
+            int w=1;
+            for(int j=0;j<len/2;++j) {
+                int u=a[i+j],v=int(i64(a[i+j+len/2])*w%P);
+                int z=u+v; if(z>=P) z-=P;
+                int t=u-v; if(t<0) t+=P;
+                a[i+j]=z; a[i+j+len/2]=t; w=int(i64(w)*root%P);
+            }
+        }
+    }
+    if(inv) {
+        int n_inv=mpow<P>(n,P-2);
+        for(int& z:a) z=int(i64(z)*n_inv%P);
+    }
+}
+template<int P> static std::vector<int> conv_mod(
+    const std::vector<u64>& a,const std::vector<u64>& b) {
+    std::size_t need=a.size()+b.size()-1,n=1;
+    while(n<need) n*=2;
+    std::vector<int> x(n),y;
+    for(std::size_t i=0;i<a.size();++i) x[i]=int(a[i]%P);
+    ntt<P>(x,false);
+    if(&a==&b) {
+        for(int& z:x) z=int(i64(z)*z%P);
+    } else {
+        y.resize(n); for(std::size_t i=0;i<b.size();++i) y[i]=int(b[i]%P);
+        ntt<P>(y,false);
+        for(std::size_t i=0;i<n;++i) x[i]=int(i64(x[i])*y[i]%P);
+    }
+    ntt<P>(x,true); x.resize(need); return x;
+}
+static std::vector<u64> conv(const std::vector<u64>& a,
+                             const std::vector<u64>& b, u128 bound) {
+    assert(bound<CRT_MOD);
+    auto x=conv_mod<P1>(a,b);
+    std::vector<u64> out(x.size());
+    if(bound<P1) {
+        for(std::size_t i=0;i<x.size();++i) out[i]=u64(x[i]);
+    } else {
+        auto y=conv_mod<P2>(a,b);
+        static const int inv=mpow<P2>(P1%P2,P2-2);
+        for(std::size_t i=0;i<x.size();++i) {
+            int delta=y[i]-x[i]%P2; if(delta<0) delta+=P2;
+            out[i]=u64(x[i])+u64(P1)*u64(i64(delta)*inv%P2);
+        }
+    }
+    for(u64 z:out) assert(u128(z)<=bound);
+    return out;
+}
+struct Sieve {
+    std::vector<int> spf, lp, mu, primes;
+    explicit Sieve(int n):spf(n+1),lp(n+1),mu(n+1) {
+        lp[1]=1; mu[1]=1;
+        for(int i=2;i<=n;++i) {
+            if(!spf[i]) { spf[i]=i; primes.push_back(i); }
+            int p=spf[i],q=i/p; lp[i]=std::max(p,lp[q]);
+            mu[i]=(q%p==0)?0:-mu[q];
+            for(int r:primes) {
+                if(r>p || i64(r)*i>n) break;
+                spf[r*i]=r;
+            }
+        }
+    }
+    std::vector<int> stock(int h,int exclusive) const {
+        std::vector<int> a;
+        for(int n=1;n<=h;++n) if(lp[n]<exclusive) a.push_back(n);
+        return a;
+    }
+};
+static std::vector<u64> indicator(const std::vector<int>& a,int h) {
+    std::vector<u64> f(h+1);
+    for(int x:a) { assert(x>=1 && x<=h); f[x]=1; }
+    return f;
+}
+static i128 squared(const std::vector<u64>& a) {
+    i128 z=0; for(u64 x:a) z+=i128(x)*x; return z;
+}
+static i128 energy_small(const std::vector<int>& a,int h) {
+    std::vector<u64> s(2*h+1);
+    for(int x:a) { if(x>h) break;
+        for(int y:a) { if(y>h) break; ++s[x+y]; }
+    }
+    return squared(s);
+}
+static i128 primitive(const Sieve& s,const std::vector<int>& b,int h,int p) {
+    std::map<int,i64> mass;
+    for(int g=1;g<=h;++g) if(s.lp[g]<p && s.mu[g]) mass[h/g]+=s.mu[g];
+    i128 out=0;
+    for(auto [t,k]:mass) if(k) out+=i128(k)*energy_small(b,t);
+    assert(out>=0);
+    if(h<=170) {
+        auto f=indicator(b,h); i128 brute=0;
+        for(int a:b) for(int b0:b) for(int c:b) {
+            int d=a+b0-c;
+            if(d>0 && d<=h && f[d] && std::gcd(std::gcd(a,b0),std::gcd(c,d))==1) ++brute;
+        }
+        assert(out==brute);
+    }
+    return out;
+}
+static void run(const Sieve& sieve,int t,int p,int y) {
+    int h=t/p;
+    auto a=sieve.stock(t,p),b=sieve.stock(h,p);
+    u64 n=a.size(),m=b.size();
+    auto f=indicator(a,t), rev=f; std::reverse(rev.begin(),rev.end());
+    auto ss=conv(f,f,n);
+    auto gap=conv(f,rev,n);
+    auto triple=conv(ss,rev,u128(n)*n); // signed score H uses triple[t+H].
+    auto tetra=conv(gap,gap,u128(n)*n*n); // signed score H uses tetra[2*t+H].
+    assert(gap[t]==n && squared(ss)==squared(gap));
+    i128 eo=squared(ss),es=energy_small(b,h),ep=primitive(sieve,b,h,p);
+    auto bf=indicator(b,h), br=bf; std::reverse(br.begin(),br.end());
+    auto bg=conv(bf,br,m); assert(squared(bg)==es);
+
+    i128 c3=0, c2=0;
+    for(int d:b) {
+        c3+=triple[t+p*d];
+        for(int c:a) c2+=ss[c+p*d];
+    }
+    assert(c3==c2);
+    if(t<=2048) {
+        i128 direct=0;
+        for(int a0:a) for(int b0:a) for(int d:b) {
+            int c=a0+b0-p*d;
+            if(c>0 && c<=t) direct+=f[c];
+        }
+        assert(direct==c3);
+    }
+    i128 gp=0,gsp=0,projected_cubic_l2sq=0;
+    std::vector<u64> ap(2*h+1);
+    for(int j=-h;j<=h;++j) {
+        ap[h+j]=gap[t+p*j]; gp+=i128(ap[h+j])*ap[h+j];
+        if(j%p==0) gsp+=i128(bg[h+j])*bg[h+j];
+    }
+    for(int j=-h;j<=(2*t)/p;++j) projected_cubic_l2sq+=i128(triple[t+p*j])*triple[t+p*j];
+    auto apsq=conv(ap,ap,u128(n)*n*n);
+    i128 av=0,dp=0,dp_centered=0;
+    for(int j=-h;j<=h;++j) {
+        assert(tetra[2*t+p*j]>=apsq[2*h+j]);
+        u64 v=tetra[2*t+p*j]-apsq[2*h+j];
+        av+=i128(ap[h+j])*v; // Integral A V; V=P_p|F|^4-A^2.
+        dp+=i128(bg[h+j])*tetra[2*t+p*j]; // Integral P_p|F|^4 times |F_short(p theta)|^2.
+        dp_centered+=i128(bg[h+j])*v; // Integral V times |F_short(p theta)|^2.
+    }
+    assert(gp<=eo && gsp<=es && ep<=es);
+    // Separate direct-Cauchy checks, with integer arithmetic throughout.
+    assert(c3*c3<=projected_cubic_l2sq*m);
+    assert(projected_cubic_l2sq<=av);
+
+    std::vector<int> future;
+    for(int q:sieve.primes) if(q>p && q<=y && 2*q<=3*p) future.push_back(q);
+    i128 donor=0,ef=0;
+    int future_h=0;
+    if(!future.empty()) {
+        int q0=future.back(); future_h=q0*h;
+        donor=i128(future.size())*es;
+        auto fa=sieve.stock(future_h,q0+1);
+        auto fi=indicator(fa,future_h);
+        ef=squared(conv(fi,fi,fa.size()));
+        // Distinct q lifts are disjoint by their unique prime above p.
+        assert(donor<=ef);
+        for(int q:future) for(int d:b)
+            assert(q*d<=future_h && sieve.lp[q*d]==q && q*d%q==0);
+    }
+    long double e=static_cast<long double>(eo), e_short=static_cast<long double>(es);
+    long double den=std::pow(e,.75L)*std::pow(e_short,.25L), g=static_cast<long double>(gp)/e;
+    std::cout<<std::setprecision(11)
+        <<"T="<<t<<" p="<<p<<" y_floor="<<y<<" N="<<n<<" Nshort="<<m
+        <<" C_p="<<dec(c3)<<" E_old="<<dec(eo)<<" E_short="<<dec(es)
+        <<" E_primitive_short="<<dec(ep)
+        <<" G_p="<<dec(gp)<<" G_short_p="<<dec(gsp)
+        <<" D_p="<<dec(dp)<<" D_p_centered="<<dec(dp_centered)
+        <<" D_orbit_AV="<<dec(av)<<" cubic_projection_L2_sq="<<dec(projected_cubic_l2sq)
+        <<" ratio="<<static_cast<long double>(c3)/den
+        <<" p_power_fit="<<(c3 ? -std::log(static_cast<long double>(c3)/den)/std::log(p) : 0)
+        <<" centered_ratio_bound="<<std::pow(g,.25L)*std::sqrt(1-g)
+        <<" primitive_short_fraction="<<static_cast<long double>(ep)/e_short
+        <<" future_count="<<future.size()<<" future_height="<<future_h
+        <<" reservoir_donor_count="<<dec(donor)<<" reservoir_future_energy="<<dec(ef)
+        <<" reservoir_utilization="<<(ef?static_cast<long double>(donor)/static_cast<long double>(ef):0)
+        <<" reservoir_norm_ceiling="<<(future.empty()?0:std::pow(static_cast<long double>(future.size()),-.25L))<<"\n";
+}
+int main() {
+    constexpr int largest=1<<17;
+    Sieve sieve(3*largest/2);
+    for(int exp:{11,14,17}) {
+        int t=1<<exp, y=int(std::pow(std::log(static_cast<long double>(t)),1.5L));
+        auto it=std::upper_bound(sieve.primes.begin(),sieve.primes.end(),y);
+        for(int j=1;j<=3;++j) run(sieve,t,*(it-j),y);
+    }
+    std::cout<<"PASS: nine exact old-cutoff cases; all independent checks held.\n";
+}
