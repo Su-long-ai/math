@@ -26,14 +26,19 @@ def experiment(T):
     y=int(log(2*T)**1.5)
     primes=prime_list(y)
     root={}
-    for x in range(T//2+1,T+1):
+    for x in range(1,T+1):
         f,r=factors(x,primes)
         if r==1: root[x]=f
+    dyad = [x for x in root if x > T//2]
     rows={1:defaultdict(list),-1:defaultdict(list)}
+    entire_rows={1:defaultdict(list),-1:defaultdict(list)}
     for x in root:
         for v in root:
-            rows[1][x+v].append(x)
-            if x!=v: rows[-1][x-v].append(x)
+            entire_rows[1][x+v].append(x)
+            if x!=v: entire_rows[-1][x-v].append(x)
+            if min(x,v)>T//2:
+                rows[1][x+v].append(x)
+                if x!=v: rows[-1][x-v].append(x)
 
     @lru_cache(None)
     def signed_smooth_part(h):
@@ -72,13 +77,13 @@ def experiment(T):
         for ptag in allgood:
             rig=[]
             for x,xp,z,zp,sign,h,r,D1,D2,native,strict,owners in chart_specs:
-                old=[v for v in r if root[v].get(ptag,0)==1
+                old=[v for v in entire_rows[sign][h] if root[v].get(ptag,0)==1
                      and root[sign*(h-v)].get(ptag,0)==0]
                 alternate=[v for v in old if len(set((v,sign*(h-v),x,xp)))==4]
                 if not alternate: break
-                def filterclass(v):
+                def filterclass(v, strict_only=False):
                     w=sign*(h-v)
-                    if gcd(v,w)%D1 or gcd(v*w,D2)!=1:
+                    if not strict_only and (gcd(v,w)%D1 or gcd(v*w,D2)!=1):
                         return False
                     if any(v*w%p==0 for p in native):
                         return False
@@ -86,21 +91,24 @@ def experiment(T):
                         if v*w%p==0 or ((v-x)%pe and (v+x-h)%pe):
                             return False
                     for p,pe in owners.items():
-                        if v%pe and w%pe:
+                        if not strict_only and v%pe and w%pe:
                             return False
                     return True
                 eligible=[v for v in old if filterclass(v)]
+                record_strict=[v for v in old if filterclass(v,strict_only=True)]
                 assert x in eligible
                 if eligible!=[x]: break
                 rig.append(dict(h=h,sign=sign,row=len(r),old_carriers=len(old),
                                 unlabeled_alternates=alternate[:4],
-                                eligible=eligible,original=(x,xp,z,zp),A=D1,B=D2,
+                                eligible=eligible,strict_only_eligible=record_strict,
+                                full_row=len(entire_rows[sign][h]),
+                                original=(x,xp,z,zp),A=D1,B=D2,
                                 native_strict=native,foreign_strict=strict,owner=owners))
             if len(rig)==3:
                 return {"T":T,"physical_X":2*T,"literal_y":y,
-                        "primitive_word":(a,b,c,d),"p":ptag,"charts":rig,"stock":len(root)}
+                        "primitive_word":(a,b,c,d),"p":ptag,"charts":rig,"stock":len(dyad),"full_stock":len(root)}
 
-    best=None
+    best=best_strict=None
     totals=defaultdict(int)
     for h,r in rows[1].items():
         if len(r)<7: continue
@@ -119,7 +127,11 @@ def experiment(T):
                           sum(q["row"] for q in z["charts"]))
                     if best is None or rank>best[0]:
                         best=(rank,z)
-    return dict(T=T,y=y,stock=len(root),counts=dict(totals),best=best)
+                    if all(q['strict_only_eligible']==q['eligible'] for q in z['charts']):
+                        totals['strict_only_witnesses']+=1
+                        if best_strict is None or rank>best_strict[0]:
+                            best_strict=(rank,z)
+    return dict(T=T,y=y,stock=len(dyad),full_stock=len(root),counts=dict(totals),best=best,best_strict_only=best_strict)
 
 
 if __name__=='__main__':
