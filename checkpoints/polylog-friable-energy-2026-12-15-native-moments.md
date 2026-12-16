@@ -791,3 +791,7 @@ exact exponent arithmetic. No global proof or external action.
 ### 07:46 UTC: a broader genuine crossed-label sector
 
 The [true unit-core calculation](../notes/polylog-friable-energy-strict-macromark.md#8-the-genuine-cross-axis-sector-from-the-full-native-unit-core) avoids the arbitrary foreign-label diagonal by keeping the crossed label as a dyadic ratio to the true native smooth score core. All four genuine row profiles obey the same relative exponent. At beta=.7498, gamma=.29 and owner exponent .3334 it pays sigma−q<119(g+h)/1740 with a fixed margin. The original objective remains OPEN, including the large-crossed-label, rough-native-core sector. Finite exact checks are in the strict macro regression, not an asymptotic proof of the open sector.
+
+### 07:48 UTC: rich crossed-address self-promotion
+
+[The true address-norm comparison](../notes/polylog-friable-energy-strict-macromark.md#9-a-genuinely-rich-crossed-address-can-promote-itself) uses polynomially rich actual normalized address cells to match a real unit outside its exact score. Every proper copy retains the old crossed label with a new true owner in the same orientation; relative gain is U^(-.0199) on that one squared norm. Combining both possible promoted legs with the native unit-core charges pays another larger crossed-label region. The genuinely small address cells and the global bound remain open.

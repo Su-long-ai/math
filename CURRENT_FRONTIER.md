@@ -38,6 +38,9 @@ not an input that already implies it.
 
 The [full native unit-core comparison](notes/polylog-friable-energy-strict-macromark.md#8-the-genuine-cross-axis-sector-from-the-full-native-unit-core) now pays a larger genuine crossed-label sector across all normalized row degrees, including rough cores with larger owner products. It remains relative to the strict single-score envelope, not a closed induction on all old marks.
 
+The [rich crossed-address receiver](notes/polylog-friable-energy-strict-macromark.md#9-a-genuinely-rich-crossed-address-can-promote-itself) now pays a genuine larger-label sector by creating a same-axis strict label plus a real owner inside each already-rich normalized address. It does not manufacture that richness on the surviving sparse address rows.
+
+
 
 [Genuine tagged singleton and native owner transport](notes/polylog-friable-energy-tagged-singleton-transport.md): at the actual cutoff (p=23) every chart is a tagged singleton even in the full permitted stock, with strictly unit score labels alone. Two crossed proper comparisons on the same true class recover their full divisor history exactly.
 

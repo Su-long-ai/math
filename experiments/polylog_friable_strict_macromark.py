@@ -193,6 +193,48 @@ def true_cross_core():
     return full,marked,rough,covered,skipped
 
 
+
+def rich_address_margins():
+    beta,gamma,b=map(Fraction,("0.7498","0.290","0.3334"))
+    m=(beta+gamma)/2-b-Fraction(1,6)
+    theta=b-Fraction(1,3)+m
+    C=b+Fraction(1,6)-beta/2
+    g,h,q,s,nu,nv=map(Fraction,(".02",".01","0",".12",".22",".22"))
+    old=C*(g+h)-gamma*(max(0,h+q-s)+max(0,g+q-s))/2
+    new=C*(g+h)-(max(gamma*(h+q-s),theta*nu)+
+                   max(gamma*(g+q-s),theta*nv))/2
+    assert theta==Fraction(199,10000) and old>0 and new<0
+    return old,new
+
+
+def rich_address_transport():
+    T=384
+    ps=(2,3,5,7,11,13)
+    sm={n:n//factor_ymask(n,ps)[1] for n in range(1,2*T+1)}
+    F={n for n in range(1,T+1) if sm[n]==n}
+    cells=defaultdict(list)
+    for x,y in product(F,repeat=2):
+        if x<=y or gcd(x,y)!=1: continue
+        u=x-y
+        for S in (2,3,4,5,7):
+            if gcd(x*y,S)==1:
+                cells[u,S,x%S].append(x)
+    checks=0
+    for (u,S,r),xs in cells.items():
+        for x,xx in product(xs,repeat=2):
+            y,yy=x-u,xx-u
+            if not all_distinct((x,y,xx,yy)): continue
+            A,B=gcd(x,xx),gcd(y,yy)
+            if A<=1: continue
+            assert gcd(A,S*u)==1
+            t=x-xx
+            assert t==y-yy and t%S==0 and t%(A*B)==0
+            assert gcd(x*xx*y*yy,S)==1 and gcd(A,B)==1
+            assert sm[abs(t)//(A*B)]%S==0
+            checks+=1
+    assert checks>0
+    return checks
+
 def fine_digits():
     r=101
     c=(r-1)//2
@@ -217,5 +259,7 @@ if __name__=="__main__":
     rational_margins()
     print("exact cross-axis margin and slope:", *cross_core_margins())
     print("actual cross-core words, tags, rough core, covered, uncovered:", *true_cross_core())
+    print("old and promoted rich-address exponents:", *rich_address_margins())
+    print("genuine rich-address internal owner transfers:", rich_address_transport())
     print("exact macro transfer, conditional trace and small-cap margins verified")
     print("fine cubic-base digit numerator and energy:",*fine_digits())

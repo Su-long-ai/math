@@ -679,3 +679,80 @@ gain over the color count uses \(b>1/3\).
 A comparison with the unrestricted strict envelope at a
 higher weight does not give a closed iteration at a fixed
 capped label; no such iteration is inferred here.
+
+## 9. A genuinely rich crossed address can promote itself
+
+Equation (8) deliberately discarded all addresses. For a
+different sector there is a stronger bound using actual
+address-row degrees, even when \(S\) dominates both native
+unit factors. Use the optimized fixed parameters of section 8,
+and write
+\[
+ \vartheta=b-1/3+m=(\beta+\gamma-1)/2=.0199,\qquad
+ C=b+1/6-\beta/2 .
+\]
+All exponents in this section are dyadic absolute exponents
+relative to the same outer true height \(T\).
+
+In the X normalized book \((x,x-u)\) at literal
+\(u=Hk\), fix the genuine address \(x\bmod S\).
+Each book is primitive and the two roots are units at \(S\).
+It follows that \(x\) is a unit at \(uS\). Let \(R_X\)
+be the actual degree of this normalized address row, and
+suppose \(R_X\ge T^{\nu_X/3+\epsilon}\) for fixed
+\(\nu_X,\epsilon>0\). There are at most
+\(T^{\nu_X/3}X^{o(1)}\) first roots of magnitude below
+\(U_X=T^{\nu_X}\). For every other true first root, choose
+a divisor \(A\in[U_X,yU_X]\). Those are at most
+\(U_X^{1/3}X^{o(1)}\) actual colors, all units at \(uS\).
+Cauchy on these genuine colors gives
+\(R_X^2 U_X^{-1/3}X^{-o(1)}\) comparisons. Discarding
+\(O(R_X)\) shared-absolute-root partners leaves the same
+lower bound with a fixed height margin.
+
+Every remaining comparison has \(t=x-x'\ne0\), \(S\mid t\),
+and genuine actual owner gcd \(\gcd(x,x')\ge U_X\)
+in its true \(t\)-orientation. The opposite two roots are
+units at \(A\), so this is an actual owner, not a common
+global scale. All four roots remain units at \(S\), so
+\(S\) is strict on the **same** \(t\)-orientation. Apply
+the same-axis mixed estimate, including its full negative
+owner-product exponent \(-m\) from section 8. The old
+\(H\) is recovered as a divisor of the true normalized
+score \(u\), \(S\) as a divisor of the true nonzero \(t\),
+and the address directly from \(x\); possible orientations
+are bounded. Any surplus choices of \(A\) are also
+divisor-many. At a fixed actual \(G\), the entire X squared
+norm on such rows is thus bounded by
+\[
+ X^{o(1)}\max(1,K_R)(T/G)^\beta
+                     S^{-\gamma} U_X^{-\vartheta}.
+\]
+This pays the output at \((T/G)^\beta\), not at the
+unreduced outer height. The proof did not require the
+original source to consist of diverse prime palettes.
+
+The ordinary proper X receiver with full native weight
+\((H Q)^\gamma\) is simultaneously available on this rich
+profile: when dropping its \(S\)-weight, recover \(S\)
+as a divisor of \(t\) on a proper comparison. Therefore
+the two-high Schur exponent relative to \(K_R T^\beta\)
+is at most
+\[
+ C(g+h)
+ -\tfrac12\max\big(\gamma(h+q-\sigma),\vartheta\nu_X\big)
+ -\tfrac12\max\big(\gamma(g+q-\sigma),\vartheta\nu_Y\big).       \tag{9}
+\]
+Here the true Y row is treated by the reverse construction.
+If a row is merely high enough to pay shared-root partners
+but is not polynomially rich, take its \(\nu\) to be zero
+and use the unpromoted proper address receiver on that row.
+Neither choice assumes that rows are rich. For example,
+\(g=.02,h=.01,q=0,\sigma=.12,\nu_X=\nu_Y=.22\)
+makes (9) strictly negative, with address degree hypotheses
+\(R_X,R_Y\ge T^{.22/3+\epsilon}\). Equation (8) would
+not pay this dyad. The positive result is a **genuinely rich
+address** sector beyond the prior rough-core gate; it does
+not create richness in the remaining one-low or both-low
+actual address profiles. In particular the finite genuine
+singleton examples are not discarded.
