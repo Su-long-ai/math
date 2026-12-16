@@ -30,6 +30,14 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
+[Full Plücker debit for repeated prefix witnesses](notes/polylog-friable-energy-prefix-plucker-average.md)
+(16 December, 17:08 UTC): average the exact saturated index over
+two true cofactor words, including primitive normals with nonprimitive
+projected pairs. All multiple-witness prefixes now cost at most
+\(X^{o(1)}D^{2/3}U^2\) for \(D\ge U\), with a fixed power of \(U\)
+saved if \(D\ge U^{2+\epsilon}\). This pays \(s=15/16\) and a fixed
+neighborhood below it. Singleton normals are still open.
+
 [Partial-label obstruction](notes/polylog-friable-energy-partial-label-height-barrier.md)
 (16 December, 16:49 UTC): an incidence-only converse to the
 height obstruction below is false. Honest partially smooth

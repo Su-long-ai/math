@@ -260,3 +260,26 @@ overlap inequalities (eight formal overlap products do not
 divide), 70 normalized masks, and 140 projection ideals.
 The intended next step must retain exact label-to-root
 arithmetic or use another route. Main energy bound still open.
+
+## Verified addition at 17:08 UTC
+
+[Average primitive Plücker debit](../notes/polylog-friable-energy-prefix-plucker-average.md)
+strengthens the upstream large-prefix argument for two or more
+genuine witnesses. The exact projection lattice has index
+\(J=\max|\Delta|/\gcd|\Delta|\); the gcd of an actual projected
+pair divides \(J\) even without pairwise coprimality. The
+cofactor sum \(\sum J^{-1/3}\ll X^{o(1)}U^2\) follows from the
+largest pivot and a shared congruence. Near equality, switching
+to the maximal minor retains a large permutation modulus; the
+mixed-cell estimate then gives a strict saving for \(D\gg
+U^{2+\epsilon}\). This does not bound the singleton inventory.
+
+    python3 -B experiments/polylog_friable_prefix_plucker_average.py
+
+Passed 6,162 ordered row pairs, 9,612 maximal projections,
+37,968 primitive completions (5,616 with projected gcd greater
+than one), 21,588 scalar preimages, 2,050,401 pivot triples and
+1,035,351 anchor triples. Finite checks cover the algebra and a
+grid of exponents, not the asymptotic estimates. Next: the true
+single-witness and signed ordinary-score sectors need a mechanism
+that retains the arithmetic of the roots as well as the labels.
