@@ -563,3 +563,57 @@ included. Neither a nonoverlapping crossed label nor the
 general large native-label singleton sector has been
 manufactured by this calculation; the unmarked target is
 not proved.
+
+## 11. Align actual residue histograms across colors: the strict low-spread source
+
+A useful improvement is that §10's **address need not be the same
+physical residue across different colors**. At fixed true \(h,S,R\)
+and dyad/gcd bin, let each actual color \((a,b)\) independently
+embed its genuine residue classes \(ad\bmod R\) into a common
+label set by any injective map. The map may use its entire
+finite real book list, but must be fixed before making comparisons
+and must be applied to both books. Cauchy over colors at fixed
+new label then uses only equality of labels inside **one** color;
+injectivity gives the same \(R\mid k\) as before. The nonzero
+and physical-diagonal proofs are unchanged. The map can be
+different for different \(h,S,R\); there is no assumption of
+alignment between their actual residue representatives.
+
+Order each color's occupied residue classes by decreasing actual
+multiplicity, arbitrarily breaking ties, and assign the common
+labels \(1,2,\ldots\) in that order. Suppose some retained actual
+substock has at most \(L\) distinct occupied residue classes per
+color at each \(h,S\) (take \(R=S\), and drop the high-spread colors
+if necessary). This imposes no condition on individual residue
+class degree. Cauchy in these L reindexed addresses gives its **whole
+strict native comparison** (no crossed residue condition),
+at a cost L times the bound of §10:
+\[
+ X^{o(1)} K_\gamma L
+       \bigl(D^\beta U^{1-\gamma}
+                     +T^{\beta_0}U^{2/3}\bigr).
+\]
+The finite dyad/gcd sorting is independent of the rank labels,
+so one may first split the total book count by these
+logarithmically many bins using ordinary Cauchy. Book weights
+with harmless subpower variations may be dominated by the
+corresponding actual unweighted counts at the beginning.
+Every singleton color is now automatically aligned even if
+its physical residue differs from the residue of every other
+color. One can also retain only the L most populous classes of
+any color, pay their full strict comparison by the same bound,
+and treat the complementary books independently.
+
+For \(U=T^{.00028}\), the nonzero and diagonal exponents are
+.749788856 and .749786667 before the rank-address cost.
+Thus \(L=T^{.000010}\) still pays a genuine power below .7498.
+Unlike §10 this also applies to properly crossed words with
+**disjoint** native and crossed labels, as long as their parent
+native colors occupy few residue classes. It does not assume
+that a real high-degree color has a short address list.
+In particular a color with many actual singletons in *distinct*
+residues is not paid by this bound. The unpaid sector after
+discarding the paid low-spread books is the genuinely diffuse
+native color tail on the same large marked h; using a common
+relabelling *per pair* or silently bounding its support by L
+would invalidate the calculation.
