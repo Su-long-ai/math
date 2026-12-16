@@ -27,6 +27,7 @@ on:
       - 'experiments/polylog_friable_pow_reciprocal_carrier.py'
       - 'experiments/polylog_friable_separable_carrier.py'
       - 'experiments/polylog_friable_symplectic_carrier.py'
+      - 'experiments/polylog_friable_primitive_mellin.py'
       - '.github/workflows/polylog-friable-energy.yml'
 permissions:
   contents: read
@@ -103,3 +104,6 @@ jobs:
 
       - name: Verify packed symplectic flow, triple-edge rank and finite no-ghost identities
         run: python3 experiments/polylog_friable_symplectic_carrier.py
+
+      - name: Verify primitive inner, exterior and signed lifted Mellin identities
+        run: python3 experiments/polylog_friable_primitive_mellin.py
