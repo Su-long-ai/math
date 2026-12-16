@@ -77,8 +77,9 @@ def experiment(T):
         for ptag in allgood:
             rig=[]
             for x,xp,z,zp,sign,h,r,D1,D2,native,strict,owners in chart_specs:
-                old=[v for v in entire_rows[sign][h] if root[v].get(ptag,0)==1
-                     and root[sign*(h-v)].get(ptag,0)==0]
+                old=[v for v in entire_rows[sign][h]
+                     if sorted((root[v].get(ptag,0),
+                                root[sign*(h-v)].get(ptag,0))) == [0,1]]
                 alternate=[v for v in old if len(set((v,sign*(h-v),x,xp)))==4]
                 if not alternate: break
                 def filterclass(v, strict_only=False):
@@ -97,10 +98,14 @@ def experiment(T):
                 eligible=[v for v in old if filterclass(v)]
                 record_strict=[v for v in old if filterclass(v,strict_only=True)]
                 assert x in eligible
-                if eligible!=[x]: break
-                rig.append(dict(h=h,sign=sign,row=len(r),old_carriers=len(old),
+                physical_eligible={tuple(sorted((v,sign*(h-v)))) for v in eligible}
+                physical_strict={tuple(sorted((v,sign*(h-v)))) for v in record_strict}
+                if physical_eligible!={tuple(sorted((x,xp)))}: break
+                rig.append(dict(h=h,sign=sign,row=len(r),old_carriers=len({tuple(sorted((v,sign*(h-v)))) for v in old}),
                                 unlabeled_alternates=alternate[:4],
                                 eligible=eligible,strict_only_eligible=record_strict,
+                                physical_eligible=sorted(physical_eligible),
+                                physical_strict=sorted(physical_strict),
                                 full_row=len(entire_rows[sign][h]),
                                 original=(x,xp,z,zp),A=D1,B=D2,
                                 native_strict=native,foreign_strict=strict,owner=owners))
@@ -127,7 +132,7 @@ def experiment(T):
                           sum(q["row"] for q in z["charts"]))
                     if best is None or rank>best[0]:
                         best=(rank,z)
-                    if all(q['strict_only_eligible']==q['eligible'] for q in z['charts']):
+                    if all(q['physical_strict']==q['physical_eligible'] for q in z['charts']):
                         totals['strict_only_witnesses']+=1
                         if best_strict is None or rank>best_strict[0]:
                             best_strict=(rank,z)
