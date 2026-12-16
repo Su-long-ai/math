@@ -318,3 +318,116 @@ mean on every prime coordinate, yet its global cubic
 mean is 1 and its fourth mean is 6 independently of the
 number of coordinates. That is a projection obstruction,
 not a true smooth-root comparison.
+
+
+## 6. Raw termwise-preserving polynomial phases are formally trivial
+
+For any fixed degree \(D\), sufficiently large \(p\), and any
+depth \(k\), suppose a polynomial \(P(a,b,c,d)\) of degree
+at most \(D\) over \(\mathbb Z/p^k\) has phase
+\(e_{p^k}(P)=1\) on every true \(p\)-free \(3+1\) word.
+One can test only genuine words in the same true dyad of physical
+roots \(a,b,c,pd\) at height \(T\gg p^2\).
+Then the restriction of \(P\) to \(a+b-c-pd=0\) is the
+zero polynomial modulo \(p^k\). Thus a bounded-degree raw
+phase cannot separate those true words from the formal
+\(p^k\)-hyperplane while preserving each of them.
+
+For \(j=1,\ldots,D+1\) put \(\ell=j+1\), choose integer
+\(u,v\in[.70p,.74p]\) on fixed classes modulo \(\ell\)
+with \(\ell\mid j u+v\), and set
+\[
+ w=(j u+v)/\ell,\qquad
+ a=(p-j)u,\quad b=(p-1)v,\quad c=(p-\ell)w,\quad
+ d=(u+jv)/\ell .
+\]
+Every factor lies below \(p\), the four unscaled roots are units
+at \(p\), and the equality is exact. The physical roots are in
+one common tight shell at order \(p^2\).
+A common \(p\)-unit smooth scale \(g\asymp T/p^2\) places
+the shell at the desired height; multipliers of the form
+\(2^n b_0\) with \(8\le b_0\le16\) give bounded
+successive ratios less than the shell allowance.
+Do not assert any small global gcd for these scaled words.
+
+Substitute \(Q(r,s,d)=P(r+pd,s,r+s,d)\), with the exact
+integer coordinates \(r=a-pd,\ s=b\).
+Modulo \(p\), \(r=-ju,\ s=-v\), and hence \(d\) lies on
+the homogeneous plane
+\[
+              d=-r/(j\ell)-j s/\ell .
+\]
+Scaling by \(g\) preserves these relations and the large
+independent grids in \(r,s\bmod p\).
+On each of the \(D+1\) distinct planes, two-variable
+interpolation gives the zero polynomial after substitution;
+division by the respective monic linear plane polynomial
+then shows \(Q=0\bmod p\). Divide all coefficients of \(Q\)
+by \(p\) and repeat: the same actual values still vanish
+modulo \(p^{k-1}\). This proves the all-depth claim.
+For a fixed-degree rational phase with prescribed unit
+denominators, discard the bounded number of identically
+singular planes unless the denominator itself restricts
+identically to zero mod \(p\). On the remaining planes
+Schwartz–Zippel leaves enough unit grid points to interpolate
+the numerator; use more planes than the sum of the degrees,
+and iterate the same divisibility argument.
+This obstructs universal raw termwise phases, not phases
+on a genuinely private high-height stock, real-angle-dependent
+weights, or a signed aggregate.
+
+In particular \(e_{p^k}(J(a+b-c-pd))\), with \(J\) chosen
+after seeing a fixed actual outer row, is a common real
+translation by \(J/p^k\) inside that row. The short factor
+is translated in its own argument by \(J/p^{k-1}\).
+On a complete compatible grid the exact row change of
+variable returns the original integrated \(3+1\) form.
+Keeping the short factor unchanged by imposing
+\(p^{k-1}\mid J\) gives phase 1 on the genuine
+\(p\mid a+b-c\) projection. It does not create a free
+unmatched short phase.
+
+## 7. Move the cutoff to the primitive core: a tagged derivative
+
+There is an exact way to remove the future **cutoff index**
+at the price of a new common-tag multiplicity. Let \(E^*_p(T)\)
+count the full-\(y\) equalities whose primitive tuple has all
+primes below \(p\). Factoring out the entire common smooth
+part supported at primes \(\ge p\) gives the exact positive
+identity
+\[
+             E^*_p(T)=\sum_{g:\,P^-(g)\ge p} E_{<p}(T/g).
+\]
+Advancing \(p\) counts only a genuinely new \(p\) in the
+primitive tuple. In particular simultaneous pure \(p\)-dilates
+were already present. Write \(E_k(p,T)\) for the \(k\)-th
+layer of this identity with \(\Omega(g)=k\).
+For a genuine bank of \(M_*\) future primes
+\(q\in[p,(1+\epsilon)p]\cap[1,y]\), the same-index donor
+inequality is
+\[
+ M_* \sum_{\substack{g:\,P^-(g)\ge p\\\Omega(g)=k}}
+               E_{<p}(T/(p g))
+       \le (k+1)E_{k+1}(p,(1+\epsilon)T).
+\]
+Indeed scale a short word by \(q\); its physical common
+high-prime part is now \(gq\), and a destination of
+degree \(k+1\) has at most \(k+1\) actual prime donor labels.
+No raw primitive count or height law has been substituted.
+Summing against \(z^k\) turns the right side into the
+\(z\)-derivative of the exact generating envelope.
+
+A formal factorial weight \(k!\) cancels the overlap
+exactly, and pure \(p\)-migrations only decrease that
+weight. But the untrimmed initial weighted budget is
+not subpower: at fixed near-top bank size \(M\) the
+ordered words of \(j\) distinct labels have a
+\((M/p^\beta)^j\) weight in a homogeneous model.
+At the subpower height boundary the same issue becomes
+concentration near the last retained grade, where donors
+exit. Normalizing by \(\tau^k\) with \(\tau\gtrsim M/p^\beta\)
+returns the original \(p^{-\beta}\) loss.
+This exact tagged-current-cutoff identity has not led to
+a triangular bound for the whole stock. It separates the
+real common-tag obstacle from the artificial forward-index
+lag of the untagged reservoir.

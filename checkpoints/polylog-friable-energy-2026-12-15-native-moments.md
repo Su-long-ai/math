@@ -341,3 +341,7 @@ The [single-new-prime note §5](../notes/polylog-friable-energy-one-prime-increm
 ## 02:06 UTC — true critical-block rigidity
 
 [Long true product tapes](../notes/polylog-friable-energy-long-product-tapes.md) now give the universal critical-scale low-cut aggregation, two independently verified true-word rigidity statements for short changes and active light edges, and a smooth-edge affine comparison showing why exact local completions cannot be multiplied. This is not a signed upper or an exclusion of genuine giant components. Docs only.
+
+## 02:16 UTC — exact current-index reservoir and raw phase obstruction
+
+The [one-prime receiver §6–7](../notes/polylog-friable-energy-one-prime-increment.md#6-raw-termwise-preserving-polynomial-phases-are-formally-trivial) now shows that a fixed-degree raw termwise-preserving phase is formally trivial at every prime-power depth on the full true dyadic stock. It also moves the future reservoir to the contemporaneous primitive-core cutoff via actual common tags, but incurs the exact tag-layer multiplicity or a factorial boundary cost. Neither is a same-source global upper. Docs only.
