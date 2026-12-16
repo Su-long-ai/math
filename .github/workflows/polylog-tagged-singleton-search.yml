@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - research/polylog-tagged-singleton-search
+      - main
     paths:
       - 'experiments/polylog_friable_tagged_singleton_search.py'
       - '.github/workflows/polylog-tagged-singleton-search.yml'

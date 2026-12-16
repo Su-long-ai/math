@@ -22,6 +22,39 @@ def factors(n, primes):
     return ans,n
 
 
+
+def native_paired_inverse_checks(rows):
+    checked=nontrivial=0
+    for sign in (-1,1):
+        for h,params in rows[sign].items():
+            groups=defaultdict(list)
+            for x in params:
+                y=sign*(h-x)
+                if x!=y:
+                    groups[gcd(x,y)].append((x,y))
+            choices={}
+            for d,books in groups.items():
+                ans=next(((p,q) for p in books for q in books if len(set(p+q))==4),None)
+                if ans: choices[d]=ans
+            for A,P in choices.items():
+                for B,Q in choices.items():
+                    if gcd(A,B)!=1 or any(len(set(P[i]+Q[i]))!=4 for i in (0,1)):
+                        continue
+                    m=gcd(gcd(*P[0]),gcd(*P[1]))
+                    n=gcd(gcd(*Q[0]),gcd(*Q[1]))
+                    assert (m,n)==(A,B)
+                    ha,hb=h//m,h//n
+                    g=gcd(ha,hb)
+                    assert abs(hb)//g==m and abs(ha)//g==n and ha*m==hb*n==h
+                    assert ha%B==0 and hb%A==0
+                    assert all(gcd(x//m,B)==1 for p in P for x in p)
+                    assert all(gcd(x//n,A)==1 for q in Q for x in q)
+                    checked+=1
+                    nontrivial+=A*B>1
+    assert checked>0 and nontrivial>0
+    return checked,nontrivial
+
+
 def experiment(T):
     y=int(log(2*T)**1.5)
     primes=prime_list(y)
@@ -136,11 +169,20 @@ def experiment(T):
                         totals['strict_only_witnesses']+=1
                         if best_strict is None or rank>best_strict[0]:
                             best_strict=(rank,z)
-    return dict(T=T,y=y,stock=len(dyad),full_stock=len(root),counts=dict(totals),best=best,best_strict_only=best_strict)
+    return dict(T=T,y=y,stock=len(dyad),full_stock=len(root),counts=dict(totals),
+                best=best,best_strict_only=best_strict,native_pairs=native_paired_inverse_checks(rows))
 
 
 if __name__=='__main__':
     import json
     for T in (420,720,1000,1440,2000):
         r=experiment(T)
+        if T==2000:
+            fixture=r['best_strict_only'][1]
+            assert fixture['primitive_word']==(1173,1445,1250,1368)
+            assert fixture['p']==fixture['literal_y']==23 and fixture['full_stock']==562
+            assert [(z['h'],z['row'],z['full_row'],z['old_carriers']) for z in fixture['charts']] == [
+                (2618,43,91,9), (-77,44,182,33), (-195,48,185,35)]
+            assert [z['physical_strict'] for z in fixture['charts']] == [
+                [(1173,1445)],[(1173,1250)],[(1173,1368)]]
         print(json.dumps(r,sort_keys=True),flush=True)
