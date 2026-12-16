@@ -490,6 +490,38 @@ def actual_ordinary_valuation_one():
     assert rr==1 and pp*ord_part==k and ord_part==59 and gcd(ord_part,k//ord_part)==1
     return q,ord_part
 
+
+def paired_large_mellin_margins():
+    w0,w1,a0,c=map(Fraction,(".1",".65",".166333333333",".00001"))
+    h=Fraction(1,3)
+    for w in (w0,Fraction(1,2),w1):
+        assert -2*a0+w/2<0
+        for a in (Fraction(0),a0/2,a0):
+            assert (2*w-1)*a-a0+w/6-c*w<0
+            for ap in (a,a0):
+                ell=h-2*a+c
+                ellp=h-2*ap+c
+                real=-a-ap+w*(Fraction(1,2)-max(ell+ellp/2,ell/2+ellp))
+                reduced=(2*w-1)*a+(w-1)*ap-Fraction(3,2)*c*w
+                assert real==reduced<0
+    checks=0
+    for eps in (Fraction(1,1000),Fraction(1,8),Fraction(1,2)):
+        for z in (Fraction(1,2),Fraction(1),Fraction(3,2)):
+            for sign in (-1,1):
+                aa=1+sign*eps*z
+                assert aa>0
+                c2=abs(sign*eps*z/aa**2)
+                assert eps/8<c2<25*eps
+                checks+=1
+        for a in (Fraction(1,2),Fraction(1),Fraction(3,2)):
+            d=1-a*eps
+            assert 0<d<1
+            # Near-difference second derivative in r/eps.
+            c2=eps**2*d/(1-d)**2
+            assert Fraction(1,10)<c2<=4
+            checks+=1
+    return checks,-2*a0+w1/2
+
 def fine_digits():
     r=101
     c=(r-1)//2
@@ -525,5 +557,6 @@ if __name__=="__main__":
     print("layered real product alias/kernel controls:", exact_layered_product_alias())
     print("low trace ordinary factor and union exponent margins:", *low_trace_ordinary_margins())
     print("actual ordinary unit and valuation-one witnesses:", *actual_ordinary_valuation_one())
+    print("paired large Mellin kernel controls and bottom margin:", *paired_large_mellin_margins())
     print("exact macro transfer, conditional trace and small-cap margins verified")
     print("fine cubic-base digit numerator and energy:",*fine_digits())

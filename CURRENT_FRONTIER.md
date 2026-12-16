@@ -51,6 +51,9 @@ The [genuine rough ordinary factor](notes/polylog-friable-energy-trace-marked-cy
 
 An [actual layered Mellin contour](notes/polylog-friable-energy-layered-mellin-short-ap.md) strengthens the genuine uniform smooth interval/AP cap over its whole polynomial index range above the square-root scale with a fixed margin. Both the product height and its Markov cost use the same factor length, and every layer pays its true bad-set width. This is not a whole-angle energy bound.
 
+The [large paired real Mellin bound](notes/polylog-friable-energy-large-paired-mellin.md) transports those layers to a genuine two-root logarithmic sum or difference. Its normalized L² saves throughout the effective smaller-stock drift range below exponent 2/3 by a fixed margin, with precise split-height and near-cancellation rescalings. True equality-resolution frequencies are still outside this bound.
+
+
 
 
 

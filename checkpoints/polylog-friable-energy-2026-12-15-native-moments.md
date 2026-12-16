@@ -815,3 +815,7 @@ The [layered contour proof](../notes/polylog-friable-energy-layered-mellin-short
 ### 08:24 UTC: surviving literal rough valuation-one factors and full-cycle count
 
 [Whole-path true trace](../notes/polylog-friable-energy-trace-marked-cycles.md) now uses a bipartite degree dyad to preserve E/N losslessly up to logs, pays concrete low-union cycles and the entire .62–.76 short quotient band on actual low score rows. Genuine quotient size, small-prime mass, and powerful mass exclusions force a valuation-one ordinary (>log²) divisor >T^.02 on every retained excess edge, unit to both full roots and the remaining cofactor. [Restricted native labels](../notes/polylog-friable-energy-restricted-label-trace.md) now pay the full powerful part at the higher weight; the remaining native labels also contain a genuine lower-top singleton product. Ordinary unmasked sign/alias and coupling of singleton rows are still unpaid.
+
+### 08:25 UTC: the same paired real drift up to the two-thirds scale
+
+[Layered pair Young](../notes/polylog-friable-energy-large-paired-mellin.md) now controls the genuine shared real log phase far past the previous tiny-polynomial window: at effective U=W·epsilon for split heights (or U=WV/H for a truly localized small gap), each real layer and the mixed bottom terms save for U below V_small^(2/3−fixed margin). Horizontal joins are explicitly spread only inside their adjacent actual t-cells. This is a real L² estimate, not the needed literal-equality extraction, and it is not multiplied by an independent native-residue saving.
