@@ -200,3 +200,71 @@ moduli are not silently treated as legal new cutoff
 primes. These finite facts check the needed orientation
 and show the same-axis substitution is invalid.
 They are not evidence that matching rows are negligible.
+
+
+## 5. One-axis version leaves only the first active matching error
+
+It is enough to weight the axis joining the new corner to one
+adjacent old corner, say \(k\). Rectangle reflections fixing the
+two axis names can bring any marked corner to that position.
+For \(n\mid k\), group instead by the other gap \(h\ne0\) and
+a residue \(r\bmod n\) of the two aligned pair endpoints. In
+that cell \(A\) is the old-pair mass, \(B\) the new/old-pair
+mass. On an active cell write
+\(A_2=\sum_i a_i^2,\ B_2=\sum_j b_j^2\) for the actual
+self-pairs. Then
+\[
+ AB\le \sqrt{(A^2-A_2)(B^2-B_2)}+
+                       (\max_i a_i) B+(\max_j b_j) A .
+\]
+Indeed \(A_2/A^2\le\max_i a_i/A\) and likewise for \(B\),
+and \(\sqrt{(1-u)(1-v)}\ge1-u-v\) for \(0\le u,v\le1\).
+For integer unit weights the correction is \(A+B\);
+for physically comparable windows the rescaled estimates
+give the same form with absolute constants.
+
+After Cauchy over the actual label and active row, the
+first old square is the true \(E_w^{\rm off}\) with \(k\ne0\).
+The second square, with self-pair removed, is **exactly**
+\[
+          \sum_{\ell\ne0:p\mid\ell}
+                        w(\ell) r_A(\ell)r_B(\ell/p)
+\]
+if the new roots' physical weights are represented using
+the unscaled \(B\) and their explicit \(p^{-s}\) factors.
+The nonzero difference \(\ell\) arises between two new
+endpoints in the very same residue mod \(n\). Thus the
+\(n\)-tag transports to \(\ell\) itself, not to a second
+independent residue. Now scalar Cauchy over \(\ell\)
+bounds it by
+\(\sqrt{G_{p,w}^{\rm off}(A) E_w^{\rm off}(B)}\) because
+all dormant primes in \(w\) are distinct from \(p\).
+There is no second active-row correction and neither
+reference artificially creates \(w(0)\).
+The paid cubic contribution still has the exact
+\(w'\)-loss \(\lambda G_{p,w'}^{\rm off}\) of §2.
+For product weighting, the homogeneous norms again
+admit a common-Euler-factor cancellation, but the
+matching correction must be separately bounded;
+no such factorization of the correction is assumed.
+
+On any fixed label and row, before that label dies,
+each actual new/old pair has a unique first-new prime
+(as its first or second endpoint becomes available).
+The correction from true singleton new rows over one
+bank is at most \(O(Md)\) in a cell of terminal size
+\(d\), and hence is \(O(MT^{-\epsilon}d^2)\) on
+terminally rich cells \(d\ge T^\epsilon\). A label
+dies when its first marked prime is inserted, so
+this terminal size can refer to that exact earlier
+stock rather than silently using unrelated final
+cutoff density. At the last unmarked energy endpoint
+the genuinely sparse final cells are bounded by
+\(O(T^\epsilon|A|^2)\). Still missing a matching
+account for heavily tagged sparse cells during the
+insertion, with the required richest stock or
+terminal condition preserved by the reoriented
+comparison. The other insertion patterns, when
+estimated in a zero-free potential, also need their
+mixed self-pair error carried; the ordinary full
+one-axis norm bound alone does not pay those errors.

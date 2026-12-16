@@ -28,6 +28,7 @@ on:
       - 'experiments/polylog_friable_separable_carrier.py'
       - 'experiments/polylog_friable_symplectic_carrier.py'
       - 'experiments/polylog_friable_primitive_mellin.py'
+      - 'experiments/polylog_friable_one_prime_fixture.cpp'
       - '.github/workflows/polylog-friable-energy.yml'
 permissions:
   contents: read
@@ -107,3 +108,15 @@ jobs:
 
       - name: Verify primitive inner, exterior and signed lifted Mellin identities
         run: python3 experiments/polylog_friable_primitive_mellin.py
+
+  exact-one-prime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check genuine cutoff and dyadic mixed gaps, gcd donors and opposite-edge projections
+        run: |
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror experiments/polylog_friable_one_prime_fixture.cpp -o /tmp/friable_one_prime
+          /tmp/friable_one_prime

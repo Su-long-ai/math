@@ -386,3 +386,15 @@ global unconditional exponent.
 [Two-axis dormant-prime box potential](../notes/polylog-friable-energy-dormant-box-potential.md) retains both literal rectangle gaps. Its second Cauchy puts the newly inserted prime on an axis actually weighted by the potential, so deleting the dormant mark gives a real negative debit. The formal bank coefficient now reaches the endpoint, but full zero-gap weights are too large. Active-row corrections remove those spurious weights at the price of real matching rows; a true finite smooth (3+1) word with zero nonzero (p)-gap reference proves that a pure off-diagonal estimate is impossible. No quantitative matching upper is claimed. [Exact Actions 49705277647](https://github.com/Su-long-ai/math/actions/runs/49705277647/job/153112265832) verifies the literal opposite-edge identities in 54 finite cases.
 
 Public exact task metadata rechecked at 02:48:00.459548 UTC in [read-only Actions 49704588589](https://github.com/Su-long-ai/math/actions/runs/49704588589/job/153109960501): unproved, unresolved, ready, with zero active claims or pending verifications; official timestamp fields still absent. Exact upstream GitHub results again show no PR and only historical #9721. Main global exponent unchanged.
+
+
+## 03:04 UTC — integrated exact mixed fixture and single-axis debit
+
+The [single-axis refinement](../notes/polylog-friable-energy-dormant-box-potential.md#5-one-axis-version-leaves-only-the-first-active-matching-error)
+uses the genuine opposite-edge swap to avoid a second matching correction,
+while keeping the same (p)-weighted axis for the negative debit.
+First active matching and the mixed self-pair errors are unclosed.
+The already audited development fixture is copied byte-for-byte
+from [5ce7be39](https://github.com/Su-long-ai/math/commit/5ce7be391582f838ef4d2eb0cea20f837dc68e79)
+to the ordinary main research workflow as a separate exact job.
+No mathematical completion or global exponent upgrade.
