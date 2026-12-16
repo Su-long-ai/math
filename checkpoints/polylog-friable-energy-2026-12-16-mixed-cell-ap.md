@@ -631,3 +631,26 @@ Read-only audit: the [official task](https://www.goldbach.tech/api/task?lemma=L-
 remained unproved with no active or pending claims at 20:42 UTC.
 The [upstream comparison](https://github.com/CGandGameEngineLearner/goldbach-proofs/compare/4de077c10937297f8edb02735a6a0b3878d0738e...349d97fa4ab2e21a12571ccfe340896670293624)
 only changed the triangle log-saving Wmb2 target.
+
+## Verified addition at 21:20 UTC
+
+[Filtered two-cap estimate](../notes/polylog-friable-energy-filtered-bracket-lifts.md).
+For the two caps within \(r\asymp k\) exchanges of the actual
+anchor or its complement, a nonzero anchor still requires
+\(\log_h\) height at least \((2-o(1))\rho r\) on these caps.
+No size or divisibility tests are needed on the middle band.
+The chart change uses the rank-one degeneration of its matrix;
+the filtered object is not itself asserted to be invariant. The
+required simultaneous integral lift is not established.
+
+    python3 -B experiments/polylog_friable_filtered_bracket_lifts.py
+
+Passed 101 filters with 5,097 pinned integer sums, 4,072 gap
+coefficients, 401 recovered coordinates and a further 975
+positive scalar tests.
+
+At 21:19 UTC the [official task](https://www.goldbach.tech/api/task?lemma=L-goldbach-polylog-friable-dyadic-additive-energy)
+still had no proof, active claim or pending verification.
+The [upstream comparison](https://github.com/CGandGameEngineLearner/goldbach-proofs/compare/349d97fa4ab2e21a12571ccfe340896670293624...cbe602e6f557ca359e48a5407cbb76d1a784a444)
+changed the toroidal four-connected and OEIS A237720 targets
+only.
