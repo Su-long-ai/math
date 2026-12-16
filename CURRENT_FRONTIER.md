@@ -36,6 +36,9 @@ not an input that already implies it.
 
 [Strict macro promotion](notes/polylog-friable-energy-strict-macromark.md): same-source score labels survive the true factorized comparisons, diagonal traces pay in the one-label parameters, and outside-score divisor availability pays. No rich input-class supply is asserted. [Synthetic weighted tail](notes/polylog-friable-energy-synthetic-tagged-mass.md) separates absolute and relative bars.
 
+The [full native unit-core comparison](notes/polylog-friable-energy-strict-macromark.md#8-the-genuine-cross-axis-sector-from-the-full-native-unit-core) now pays a larger genuine crossed-label sector across all normalized row degrees, including rough cores with larger owner products. It remains relative to the strict single-score envelope, not a closed induction on all old marks.
+
+
 [Genuine tagged singleton and native owner transport](notes/polylog-friable-energy-tagged-singleton-transport.md): at the actual cutoff (p=23) every chart is a tagged singleton even in the full permitted stock, with strictly unit score labels alone. Two crossed proper comparisons on the same true class recover their full divisor history exactly.
 
 [Literal physical score transport](notes/polylog-friable-energy-physical-row-transport.md): true same-row primitive replacements preserve selected CRT labels, and a joint owner/unit kernel removes the unmarked trace without removing any proper entry. The marked singleton-carrier tail is not paid.

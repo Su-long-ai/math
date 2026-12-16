@@ -133,6 +133,66 @@ def rational_margins():
     assert -k*(1-g)+z/3<0 and -k*(1-h)+z/3<0
 
 
+
+def cross_core_margins():
+    c=Fraction(1,3)
+    beta,k,gamma,b=map(Fraction,("0.7498","0.0002","0.290","0.3334"))
+    beta0=beta-k
+    assert beta0>Fraction(5,9)+2*gamma/3+k*(gamma+c)
+    assert (1+k-beta0)/(2*c-gamma)<(beta0-c)/(gamma+c)
+    m=(beta+gamma)/2-b-c/2
+    assert m==Fraction(119,6000) and m/gamma==Fraction(119,1740)
+    assert 0<m/gamma<Fraction(1,14) and b>c
+    examples=[("0.4","0.4","0.045","0"),("0.23","0.25","0.185","0.16")]
+    for vals in examples:
+        g,h,sigma,q=map(Fraction,vals)
+        base=-m*(g+h)+gamma*(sigma-q)
+        assert g+h+q<1 and base<0
+        low2=base-k*(1-(g+h)/2)
+        lh=base-k*(1-h)/2
+        hl=base-k*(1-g)/2
+        assert max(low2,lh,hl)<base
+    assert -Fraction(1,120)*Fraction(8,10)+Fraction(27,100)*Fraction(23,1000)<0
+    return m,m/gamma
+
+
+def true_cross_core():
+    T=384
+    ps=(2,3,5,7,11,13)
+    sm={n:n//factor_ymask(n,ps)[1] for n in range(1,2*T+1)}
+    F={n for n in range(1,T+1) if sm[n]==n}
+    rows=defaultdict(list)
+    for x,y in product(F,repeat=2):
+        if gcd(x,y)==1 and x!=y:
+            rows[x+y].append(x)
+    full=marked=rough=covered=skipped=0
+    for h,xx in rows.items():
+        hp,_=factor_ymask(h,ps)
+        for x,z in product(xx,repeat=2):
+            y,w=h-x,h-z
+            if not all_distinct((x,y,z,w)):
+                continue
+            G,H=gcd(x,z),gcd(y,w)
+            if G*H==1: continue
+            s=x-z
+            assert s==w-y and gcd(G,H)==1 and s%(G*H)==0
+            u,v,k=s//G,s//H,s//(G*H)
+            Q=sm[abs(k)]
+            assert sm[abs(u)]==H*Q and sm[abs(v)]==G*Q
+            assert gcd(x//G,z//G)==1 and gcd(y//H,w//H)==1
+            full+=1
+            for p,e in hp.items():
+                assert gcd(x*y*z*w,p)==1
+                assert h%e==0 and gcd(G*H,e)==1
+                assert (G*(x//G)+H*(y//H))%e==0
+                marked+=1
+                if Q==1: rough+=1
+                if e**1740<=Q**1740*(G*H)**119: covered+=1
+                else: skipped+=1
+    assert min(full,marked,rough,covered,skipped)>0
+    return full,marked,rough,covered,skipped
+
+
 def fine_digits():
     r=101
     c=(r-1)//2
@@ -155,5 +215,7 @@ if __name__=="__main__":
     print("proper projection checks, active cells, both good, short good, long good, both bad, signed rechart audits:",
           *sample_projection())
     rational_margins()
+    print("exact cross-axis margin and slope:", *cross_core_margins())
+    print("actual cross-core words, tags, rough core, covered, uncovered:", *true_cross_core())
     print("exact macro transfer, conditional trace and small-cap margins verified")
     print("fine cubic-base digit numerator and energy:",*fine_digits())

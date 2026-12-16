@@ -579,3 +579,103 @@ cross-mixed terms are paid. There is no implication
 for large \(S\) at balanced scales: if \(S\) is
 already larger than both normalized heights their
 tagged residue rows can genuinely be singletons.
+
+## 8. The genuine cross-axis sector from the full native unit core
+
+There is a larger, particularly simple cross-axis sector that does
+not make any claim about same-address proper neighbors. Fix any
+actual one-orientation primitive word, with native owner gcds
+\(G,H\), normalized scores \(u=Hk,v=Gk\), and true smooth part
+\(Q=|k|_B\). Let \(S\) be any strict smooth label on one of the
+**other** two literal scores, and dyadize by
+\[
+ G\asymp T^g,\quad H\asymp T^h,\quad
+ Q\asymp T^q,\quad S\asymp T^\sigma .
+\]
+The character \(q\) here is a size exponent, not a modulus.
+For a fixed true word, the possible \(S\) are divisors of
+its genuine nonzero crossed score; this is only \(X^{o(1)}\)
+even before imposing the strict unit condition. No separate
+label inventory needs to be attached to an output row.
+
+Keep the \(S\)-dyad only as a scalar bound on the input weight.
+The identity is
+\[
+ (GH)^b S^\gamma
+ =
+ (GH)^b Q^\gamma \left(S/Q\right)^\gamma ,
+ \qquad u_B=H Q,\quad v_B=G Q.
+\]
+Apply section 7 to the first factor on the right, with its
+**full actual normalized rows**, not their arbitrary selected
+residue subrows. This drops the actual crossed congruence from
+the receiver but not its input cost; the all-\(S\) multiplicity
+is already a divisor bound on each original word. Write
+\[
+ m=(\beta+\gamma)/2-b-1/6,\qquad \kappa=\beta-\beta_0.
+\]
+On two high actual rows the relative height power is
+\(-m(g+h)+\gamma(\sigma-q)\).
+On two low rows it differs from this by
+\(-\kappa(1-(g+h)/2)\). On a mixed profile, using one trace
+and the proper reverse charge, the difference is
+\(-\kappa(1-h)/2\) or \(-\kappa(1-g)/2\).
+Here \(G H\) divides the whole true nonzero native score,
+so \(g+h\le1+o(1)\) and both differences have the correct
+sign. The pair trace is uniform down to small heights with
+its \(X^{o(1)}\) loss from section 4. This pays **all actual
+degree profiles** in the dyad up to
+\[
+ X^{o(1)}\max(1,K_R) T^\beta
+          T^{-m(g+h)+\gamma(\sigma-q)}.                     \tag{8}
+\]
+There is no arbitrary \(S^{1/3}\) degeneracy factor here:
+the compared rows do not use \(S\) at all. For instance at the
+older parameters \((\beta,\gamma,b)=(.748,.270,.334)\),
+two actual owner exponents \(.4,.4\) with totally rough
+unit core still pay an opposite strict exponent \(.023\)
+with a fixed margin. Larger old labels are also paid
+when the true native core carries a competing smooth part.
+
+The parameter window can be widened without changing
+the pair-trace proof. For example take
+\[
+ \beta=.7498,\quad \kappa=.0002,\quad
+ \beta_0=.7496,\quad \gamma=.290,\quad b=.3334 .
+\]
+Then the short-factor/direct overlap condition is
+\(\beta_0>5/9+2\gamma/3+\kappa(\gamma+1/3)\).
+The two divisor-scale endpoints still overlap, even though
+one may take the cut \(.667\) rather than the previous
+\(.67\). Equation (8) has \(m=119/6000\), so any fixed
+margin inside
+\[
+             \sigma-q < (119/1740)(g+h)
+\]
+is paid, including a genuinely crossed label larger than
+those covered by the bounded-address argument. By letting
+\(\beta\uparrow3/4\), \(\gamma\uparrow7/24\),
+\(\kappa\downarrow0\), \(b\downarrow1/3\) inside the strict
+range of the trace comparison, the slope obtainable by this
+particular method approaches \(1/14\) from below. This is a
+relative cross-sector estimate against its single-score
+envelope. It does **not** compare a lower-weight envelope
+to an independently bounded one at these new parameters.
+It gives no universal bound on a much larger crossed
+label when the actual native unit core is almost rough.
+
+In particular, on a strict native input \(D\) row of genuine
+primitive books, every first root is unit at the literal
+score. Roots of magnitude at least \(U\) can therefore select
+a genuine divisor in \([U,yU]\) outside the score. In a high
+full row, equal selected divisors cost at most
+\(U^{1/3}X^{o(1)}\) colors; this direct matching retains
+the full native label \(D\), and in the **other** orientation
+the shared divisor is a true new owner. The simple dyadic
+bound (8) now handles such a move whenever the initial
+\(D\) is small enough compared to that owner product (or the
+new unit core is sufficiently smooth). The matched source
+gain over the color count uses \(b>1/3\).
+A comparison with the unrestricted strict envelope at a
+higher weight does not give a closed iteration at a fixed
+capped label; no such iteration is inferred here.
