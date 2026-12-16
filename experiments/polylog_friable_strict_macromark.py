@@ -799,3 +799,30 @@ if __name__=="__main__":
     s=Fraction(".956")
     assert Fraction(2,3)*s+(Fraction(8,3)-Fraction(8,43))*(1-s)<Fraction(3,4)
     print("real primitive prefix pencils and full scaled congruence witness count:",checks)
+
+    # Real arc margins and exact joint character product diagonal.
+    s=Fraction(".998")
+    beta=Fraction(".7498")
+    target=Fraction(".74979")
+    assert s*(beta-Fraction(".004"))+(1-s)*Fraction(4,3)<target
+    err=Fraction(4,3)+(1-s)/s-Fraction(".58")-Fraction(".61")
+    assert err<Fraction(".1454")
+    assert s*(err+3*beta/4)+(1-s)*Fraction(4,3)<target
+    assert Fraction(".61")-Fraction(".60")>(1-s)/s
+    q=65537
+    bs=[Counter(a*b for a,b in product((1,p0),repeat=2)) for p0 in (2,3,5,7)]
+    assert 7**4<q
+    rows=[[(l,r,bl*br) for l,bl in bank.items() for r,br in bank.items()]
+          for bank in bs]
+    joint=0
+    for t1,t2,t3,t4 in product(*rows):
+        l1,r1,w1=t1
+        l2,r2,w2=t2
+        l3,r3,w3=t3
+        l4,r4,w4=t4
+        if ((l1*l4-r1*r4)%q==0 and (l2*l4-r2*r4)%q==0
+                and (l3*r4-r3*l4)%q==0):
+            assert l1==r1 and l2==r2 and l3==r3 and l4==r4
+            joint+=w1*w2*w3*w4
+    assert joint==6**4
+    print("shared rational arc margins and actual independent palette product moment verified")
