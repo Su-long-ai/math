@@ -540,3 +540,19 @@ cutoff range. Combined with the earlier low-label
 bound, the remaining challenge is a genuine
 diagonal-containing signed upper, not uncontrolled
 false equalities at polynomial labels.
+
+
+## 04:22 UTC — reciprocal cancellation and its same-mask obstruction
+
+The [genuine unmasked reciprocal note](../notes/polylog-friable-energy-unmasked-reciprocal.md)
+now gives a strict fixed-power saving on literal smooth dyads
+with factorizable weights, using exact canonical factor cuts,
+inverse additive moments before composite multilinear
+expansion, and a separate true averaged old-prime spectrum
+bound over future smooth labels. The first real congruence
+\(x\equiv a\bmod n\) is not covered: keeping it literally freezes
+short block directions, while the absolute complete-character
+expansion loses the density gain. Fixed-residue inverse moments
+can still be exactly diagonal where their genuine digit heights
+allow no wrap. None of these inputs supplies the required joint
+signed upper. No new global exponent.
