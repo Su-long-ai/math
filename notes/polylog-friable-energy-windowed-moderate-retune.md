@@ -410,3 +410,92 @@ simple global form. It does **not** claim that the
 product of all auxiliary moduli stays small (the
 fixed \(k\) can be large), nor a small uniform upper
 for the whole signed form. Those are separate problems.
+
+
+## 7. A single scalar on the full heterogeneous stock
+
+In fact use just the literal reciprocal residual
+\[
+                       r_*=\frac{h}{xabc}.
+\]
+No cofactor cuts, axis pairing choices, primality
+of a receiver modulus, or gcd guard are required.
+All four roots are literal, and if \(h\ne0\) then
+\(r_*\ne0\). On the retained actual nonzero old
+\(n\)-divisible gap, \(\max(b,c)\ge n\ge T^{c_0}\)
+for the fixed polynomial tag range. The real
+\(O(H/T^{c_0})\) size of \(r_*\) thus bounds
+every nonzero difference's reduced denominator
+below by \(\gg T^{c_0}/H\), **even if the other
+roots are arbitrarily short**. Its primes still
+all belong to the genuine root palette.
+For a fixed nonzero \(r_*\) choose the other
+true integer \(h'\) in \(O(H)\) ways. Its
+actual four-root product is exactly \(h'/r_*\).
+An integer product of height \(T^{4+o(1)}\)
+has divisor-many ordered factorizations; the
+actual \(n'\) divides the restored nonzero old
+gap and is also divisor-many. Hence the same RMS
+as (5) holds on **one** bank of fixed-numerator
+smooth probes and on the entire heterogeneous
+height stock, with \(\kappa<c_0\). Each
+rational equality is exact; no CRT no-wrap
+condition on an ordinary probe itself is used.
+
+For a fixed genuine probe tuple the phase can
+be combined into a single phase modulo the lcm
+of the probes with the corresponding complete
+integer numerator. Its reciprocal-variable
+polynomial form is particularly simple. Put
+\(X=1/x,A=1/a,B=1/b,C=1/c\) in the proper
+field or ring. Then
+\[
+         r_*=(X-A)BC+(C-B)XA.
+\]
+The first shore uses \((X-A,XA)\) and the old
+shore uses \((BC,C-B)\); **all** the positive
+actual divisor weight of \(c-b\) stays on the old
+shore. The triangular real window splits exactly
+under Fourier as \(e(\theta(a-x))e(\theta(b-c))\).
+At a prime \(P\), the literal reciprocal
+difference/product map has at most two preimages:
+the second branch is the negative exchange of
+the two slots, and both preserve the physical
+gap modulo \(P\). At \(P>H\) this and the real
+window on a squared feature coefficient force
+the same true gap. A typical \(P\) pays nonidentical
+root aliases by the genuine same-gap square divided
+by \(P\) (each nonzero coordinate difference or
+sum is an integer of size \(O(T)\)), with the
+physical diagonal still present.
+
+These exact decompositions make naive Hilbert-space
+completion transparent, not adequate. The complete
+bilinear operator on the two-dimensional field has
+unnormalized norm \(P\). Even granting ideal
+diagonal-only feature norms, the two shore square
+roots are of sizes \(T^{1/3}\) and
+\(WT^{1/3-\eta_c/2}\) at their worst-case stocks.
+At the top label scale this incurs \(WT^{2/3-\eta_c/2}\)
+before the factor \(P\), still above the target
+for the available small \(\eta_c\). More
+fundamentally, in actual gap/product coordinates
+the carrier is \((s-t)/(xabc)\) with \(s=a-x\),
+\(t=c-b\). At \(s=t\) the whole physical matched
+block is exactly one. No uniform normalized
+operator bound on true pair atoms can be below
+one whenever a true match exists. This only
+rules out a generic operator-norm upper using
+these shore sizes, not a joint signed estimate
+for the actual complete stock vectors.
+
+There is an exact uncompensated prime replacement
+formula on a true original zero: replacing
+\(x=pd\) by \(x'=qd\) gives
+\(h'=(p-q)d\) and \(r_*'=(p-q)/(qabc)\).
+The old gap weight is preserved and the fourth
+cofactor \(d\) cancels. For \(q\ne p\) this is a
+genuine three-old-product spectrum, but no
+independent lower bound at a common nonzero
+probe has been established, so it is not a
+replacement for the protected zero.

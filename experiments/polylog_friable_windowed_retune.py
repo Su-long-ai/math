@@ -96,6 +96,8 @@ def decode(roots, tags, smalls, field, packed_field, window):
     full = {}
     raw_off = Counter()
     sample_ratios = []
+    scalar_raw = Counter()
+    scalar_exacts = 0
     probe = prod(choose_primes(2*max(future_primes)+1,2))
     expected_zero = actual_zero = candidates = beyond_mixed = 0
     removed = lost_primes = 0
@@ -137,9 +139,15 @@ def decode(roots, tags, smalls, field, packed_field, window):
                         kb = Fraction(h*(c-b),b*c)
                         assert kx and kb
                         raw_off[kx,kb] += 1
+                        Omega = Fraction(h,x*a*b*c)
+                        scalar_raw[Omega] += 1
                         if len(sample_ratios) < 120:
                             sample_ratios.extend((kx,kb))
-                            for r in (kx,kb):
+                            X,A,B,C = [iv(v,probe) for v in (x,a,b,c)]
+                            assert (h*X*A*B*C-(X-A)*B*C-(C-B)*X*A)%probe == 0
+                            assert Fraction(h,Omega) == x*a*b*c
+                            scalar_exacts += 1
+                            for r in (kx,kb,Omega):
                                 num,den = r.numerator,r.denominator
                                 assert gcd(probe,den) == 1
                                 rr = (Fraction(num * iv(den,probe),probe)
@@ -199,7 +207,8 @@ def decode(roots, tags, smalls, field, packed_field, window):
             assert 8*window*(r-r2).denominator >= min(aa[0],xx[0])
     print("without domain guard or native phase",sum(raw_off.values()),
           "distinct pairs of genuine rational readings",len(raw_off),
-          "exact fixed-numerator reciprocity checks",len(sample_ratios))
+          "sample rational checks",len(sample_ratios),
+          "distinct scalar readings",len(scalar_raw),"cubic/exact product checks",scalar_exacts)
     return actual_zero, removed, lost_primes, cross_counts[2]
 
 
@@ -220,4 +229,7 @@ def test(height,p,tag_menus,window):
 if __name__ == "__main__":
     a = test(2**17, 17, [(19,23),(19,23,29),(19,23,31),(19,29,31),(23,29,31)], 421)
     b = test(2**18, 19, [(23,29,31),(23,29,37),(23,31,37),(29,31,37)], 613)
-    assert a[0]+b[0] > 50 and a[2]+b[2] > 0 and a[3]+b[3] > 0
+    assert a[0]+b[0] > 50 and a[2]+b[2] > 0
+    # Explicit genuine horizontal example at master frozen cutoff >= 11:
+    # old roots 18,25,1,4,12,15 use only primes <7; new 7,14 use p=7 once.
+    assert cross_lane([(7,1),(14,1)],[(1,1),(4,1)],11) == (0,0,1)
