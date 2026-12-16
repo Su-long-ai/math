@@ -391,3 +391,21 @@ was not found in the
 do not infer a status change from that absence. The official
 API still supplied the exact quantified statement. No claim or
 submission has been made to the upstream project.
+
+## Verified addition at 18:22 UTC
+
+[Adaptive native packets](../notes/polylog-friable-energy-adaptive-native-packets.md).
+The random small-divisor obstacle in CRT §13 has an adaptive
+alternative: first select real digit packets by conditional entropy,
+then prune genuine books, then draw the frequencies. One packet keeps
+a fixed fraction on each good row. The deep prime-power version uses
+short frequency sets at the original modulus and takes no root-digit
+independence. A fixed common divisor at subpower loss is conditional
+on a common top-prime cluster. No coherent-diagonal estimate follows.
+
+    python3 -B experiments/polylog_friable_native_packets.py
+
+Three genuine finite primitive smooth test lists, one reused for
+two different schedules, test 29 packet choices, 43 surviving
+color groups and 4,430 frequency choices. The character comparisons
+use numerical complex arithmetic, not a symbolic equality oracle.
