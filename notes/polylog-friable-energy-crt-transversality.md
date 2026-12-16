@@ -734,3 +734,45 @@ none of them, which is \(Q^{-o(1)}\) at the top-prime scale.
 Thus the present power improvement is genuinely on full
 or near-full native labels and is not an asserted completion
 of the subpower-label full-angle route.
+
+## 14. Exact coupling to twisted full angles and the remaining rank deficit
+
+For a fixed true \(S\), and a fixed real stock with weights and a
+multiplicative twist \(\chi\bmod S\), let
+\(F_a(\theta)=\sum_x w_x\chi(x)e((\theta+a/S)x)\).
+The \(h\)-Fourier coefficient of \(F_a\overline F_c\) when
+\(S\mid h\) is exactly
+\[
+     e_S(ah)\sum_{x-y=h}w_x\overline w_y\,e_S((a-c)y),
+\]
+on actual unit roots; \(\chi(x)\bar\chi(y)=1\). Thus the same
+native signed-row moment in §13 controls precisely the
+nonprincipal side-frequency part on the selected actual
+rows (if a source-specific color or primitive mask is
+needed it must be kept at the Fourier-coefficient level;
+it is not necessarily the product of two fixed root sums).
+There is no different h and no multiset reinterpretation.
+
+For the unmasked true stock, projecting \(F_a\overline F_c\)
+onto the \(S\)-multiple h harmonics gives the matrix
+\(S^{-1}\sum_{j\bmod S}F(\theta+j/S)F(\theta+j/S)^*\).
+It is circulant, with eigenvalues
+\(S\left|\sum_{x\equiv r\bmod S}w_x\chi(x)e(\theta x)\right|^2\).
+The common diagonal retains the whole native energy. The
+generic rank upper is the number \(J\) of actual occupied
+root residues; Hilbert--Schmidt lower only forces a
+normalized side-frequency mass \(\ge J^{-1}\) times the
+unmasked native diagonal mass (before subtracting the
+common diagonal additive frequency). The gain established
+here is much smaller than \(J^{-1}\) would require for a
+contradiction when \(J=T^{1/3+o(1)}\).
+Moreover the §13 estimate itself is on the good selected
+genuine h rows and primitive differences \(a-c\); one
+must not insert it directly as a bound for all entries of
+this unmasked matrix. A useful next independent comparison
+would have to preserve the h-selection and achieve a
+much smaller actual effective rank, or transfer every
+retained diagonal mode into a nonprincipal signed carrier
+with a genuine lower. Rank-one at each unprojected angle
+or completion on an arbitrary generic block doesn't
+provide that step.
