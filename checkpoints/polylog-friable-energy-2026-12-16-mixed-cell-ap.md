@@ -756,3 +756,23 @@ At 22:47 UTC the [official task](https://www.goldbach.tech/api/task?lemma=L-gold
 was unresolved with no proof, active claim or pending verification.
 The [nineteen-commit upstream comparison](https://github.com/CGandGameEngineLearner/goldbach-proofs/compare/fe8668954a56e23f891d0c19098c474cd8c48456...fe351498989ea74b1b33117d0cb7d89c6acb845a)
 did not modify this target.
+
+## Verified addition at 23:00 UTC
+
+[Single scalar, binary logarithm slices and two signs](../notes/polylog-friable-energy-scalar-window.md).
+A single generator of the principal residue subgroup controls
+all integer powers with \(r\) binomial congruences. The positive
+window uses \(O(r^3\log h)\) exact integer digit rows and
+\(O(r^4\log h)\) congruences, with the same leading cost as
+the full prime-coordinate argument. A separate Laurent filter
+uses one real clump and only the base \(r\) congruences.
+Even when the rational selector is guaranteed, the short
+integer selector is not. A rounded dual phase close to an
+arbitrary multiple of the two-sign indicator is explicit.
+
+    python3 -B experiments/polylog_friable_scalar_window.py
+    python3 -B experiments/polylog_friable_radial_interpolation.py
+
+Passed 1,680 digit-slice estimates, 7,812 scalar congruence
+and power tests, 33 Laurent jet fixtures and 420 rounded modular
+phase checks. The preceding radial replay also passed again.
