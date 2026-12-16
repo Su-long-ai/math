@@ -283,3 +283,31 @@ than one), 21,588 scalar preimages, 2,050,401 pivot triples and
 grid of exponents, not the asymptotic estimates. Next: the true
 single-witness and signed ordinary-score sectors need a mechanism
 that retains the arithmetic of the roots as well as the labels.
+
+## Verified addition at 17:24 UTC
+
+[Absolute mixed-dilation estimate](../notes/polylog-friable-energy-absolute-dilation-gram.md):
+with the strict signed single-score envelope \(K\), all
+\(y\)-smooth cofactor dilates through \(U\) and fixed subpower
+root weights through \(D\) satisfy
+\[
+ \int\left(\sum_u |F_u(\alpha)|\right)^4\,d\alpha
+ \ll X^{o(1)}\big(D^{2/3}U^{4/3}+K D^{.7498}U^{.710}\big).
+\]
+The true gcd bin saves in the Cauchy color count, offsetting
+the shorter reduced multipliers. A separated sampling argument
+at the level of a pair of dilated polynomials handles the
+primitive rational receiver, including gcd-dependent root masks.
+The strictly tilted variant (8) still has a large-label
+address diagonal: it cannot be omitted by setting a measured
+nonzero difference to zero.
+
+    python3 -B experiments/polylog_friable_absolute_dilation_gram.py
+
+Checked 467 color squares including 228 noncoprime colors,
+46,248 non-diagonal terms, 291 gcd blocks, 2,988 addresses,
+264 reduced rational samples, 2,376 gcd-mask inversions,
+and the exact exponent inequalities. This pays the indicated
+absolute receiver relative to \(K\), not \(K\) itself.
+The prior Plücker note now also explicitly credits the earlier
+common-dyad strict \(s>15/16\) result.

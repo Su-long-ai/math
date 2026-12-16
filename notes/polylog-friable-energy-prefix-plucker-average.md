@@ -2,7 +2,12 @@
 
 16 December 2026 UTC. This improves the multiple-witness sector of
 [large smooth prefixes](https://github.com/Su-long-ai/math/blob/92e644da0619b292a52ebb34ec926f788cc3ac28/notes/polylog-friable-energy-large-prefix-pencils.md).
-It does **not** supply a second witness for a singleton normal.
+The [earlier six-minor argument](polylog-friable-energy-repeated-cofactor-planes.md)
+already gives the strict range \(s>15/16\) on a common positive
+product dyad. The improvements here are a uniform treatment of
+arbitrary short cofactor heights and projected contents, and a
+fixed power gain including \(s=15/16\) and a neighborhood below.
+This does **not** supply a second witness for a singleton normal.
 
 Freeze \(y\le C(\log X)^{3/2}\), let \(T\) have fixed polynomial
 size in \(X\), and write \(D=T^s,\ U=T^{1-s}\), with \(0<s<1\)

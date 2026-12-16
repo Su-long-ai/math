@@ -30,6 +30,16 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
+[Absolute short-dilate Gram](notes/polylog-friable-energy-absolute-dilation-gram.md)
+(16 December, 17:24 UTC): grouping the actual multiplier gcd
+before Cauchy gives the whole-circle fourth moment of the sum
+of absolute root amplitudes, and the same bound at separated
+rational samples. At \(s=.998\) the common rational receiver now
+costs \(X^{o(1)}K T^{.7497204}\) before any spectral split.
+This is relative to the strict envelope \(K\), not a bound for
+it. In the tilted comparison the nonzero terms keep both actual
+divisors but the large-label address diagonal is still unpaid.
+
 [Full Plücker debit for repeated prefix witnesses](notes/polylog-friable-energy-prefix-plucker-average.md)
 (16 December, 17:08 UTC): average the exact saturated index over
 two true cofactor words, including primitive normals with nonprimitive
