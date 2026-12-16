@@ -224,3 +224,47 @@ fibers. A next test is to use the actual smoothness of
 every \(b,c,d_i\) in the rainbow cycle above, or of all
 unmarked cofactors in the high-label sector, in an
 upper which cannot be duplicated by the synthetic model.
+
+
+## 3. A high-label graph when the true opposite gap multiplicity is thin
+
+There is a different genuine source in a high label bin
+\(n=T^{\nu+o(1)}\), applicable when the original **whole**
+fixed gap \(k\) has at most \(T^\sigma\) opposite old-pair
+representations (not just a singleton in one residue row).
+If such words carry tagged mass \(T^{\beta-o(1)}\), then
+after choosing one real \(p\) make the bipartite graph
+between physical old \(a\) and physical marked \(pd\)
+with edge \(k=a-pd\ne0\). Each edge forgets at most
+\(T^{\sigma+o(1)}\) old partners and labels, by the genuine
+gap multiplicity and the divisor bound on \(k\).
+Choose one actual label per edge. For that label, at any
+vertex at most \(T^{(1-\nu)/3+o(1)}\) neighbors are possible
+by the true AP cap and the unit \(p\bmod n\).
+A greedy matching thinning within each color loses at most
+twice its maximum label degree. The signed exact \(k\)
+is already a proper second edge color. The resulting
+graph has average degree at least
+\[
+        T^{(\beta-2/3)(1+\nu)-\sigma-o(1)}.
+\]
+If this exponent is positive, the same Janzer conflict
+theorem gives a bounded-length even cycle with all
+labels \(n_i\) and shifts \(k_i=n_i j_i\) separately
+distinct. The actual relation is
+\(\sum_i(-1)^i n_i j_i=0\), with \(|j_i|\ll T/n_i\);
+each edge can still name its genuine original four-root
+witness. No independence or coprimality of labels and
+no signed cancellation of this stock are asserted.
+This compensates for the low-\(\nu\) threshold of the
+fixed-\(a\) graph on this separate thin-gap sector.
+
+In a dyadic physical stock, even an arbitrarily high
+label is cheaply paid when \(|k|\) is within \(H\) of the
+maximum physical gap in the window. Its four roots are
+then in the boundary strips of width \(O(H)\), so three
+free original coordinates cost \(H\,T^{o(1)}\); the
+last root is forced and the tag has divisor-many choices.
+The budget is \(H\,T^{\nu(1-\beta)+o(1)}\), which saves
+near \(\nu=1\) for \(H\le T^{2\beta-1-\epsilon}\).
+This does not pay a generic gap comparable to \(T\).

@@ -453,3 +453,21 @@ cancellation on distinct short smooth roots. The existing
 uniform gap estimate pays a slightly larger sector on thin raw
 residue fibers, not every residue fiber. Docs only; the global
 bound is unchanged.
+
+
+## 03:43 UTC — exact raw marked-axis check and high-label receivers
+
+[Raw marked-axis comparison](../notes/polylog-friable-energy-dormant-raw-axis.md)
+moves 576 of 580 and 122 of 149 of the two legal product
+witnesses from original dual singles into first-stage
+rich cells. [Exact development run 49712064252](https://github.com/Su-long-ai/math/actions/runs/49712064252/job/153134747230)
+shows that the next short array is singleton throughout
+both witnesses; this is a real second obstruction, not
+a paid sector. The true high-label two-menu count is
+below the target on its restricted stock for
+\(\nu>7/9\) near the endpoint, but no menu coverage is
+proved. A high-label bipartite source under thin true
+gap multiplicities extends the [matching graph](../notes/polylog-friable-energy-matching-synthetic.md#3-a-high-label-graph-when-the-true-opposite-gap-multiplicity-is-thin).
+The verified development experiment is integrated into
+the ordinary main fixture with its short-width zero check.
+No global exponent improvement.
