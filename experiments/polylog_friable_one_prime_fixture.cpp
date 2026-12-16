@@ -1,6 +1,7 @@
 // Finite, exact 3+1 cutoff ledger. All ordered tuples; not an asymptotic test.
 // No local execution is required: see the branch-restricted companion workflow.
 #include <algorithm>
+#include <array>
 #include <cassert>
 #include <cmath>
 #include <cstdint>
@@ -353,6 +354,114 @@ static void orthogonal_gap_ledger(const Sieve& sieve,int t,int p,int cutoff,bool
             <<" orth_off_cauchy_sq_share="<<frac(off*off,goff*eoff)<<"\n";
     }
 }
+
+struct MatchAxisRow {
+    int modulus;
+    std::vector<u64> a_counts,b_counts;
+    i128 c=0,independent=0,b1=0,b_ge2_error=0;
+    i128 active_cells=0,single_cells=0,multi_cells=0,a_off_active_multi=0,b_off_active_multi=0;
+    i128 b_off_all=0,donor_gpn=0,donor_gpn_ref=0,b_off_reference=0;
+    std::array<i128,7> k_cum{};
+    MatchAxisRow(int n):modulus(n),a_counts(n),b_counts(n) {}
+};
+static void matching_axis_ledger(const Sieve& sieve,int t,int p,int y,bool dyadic,
+                                  const std::vector<int>& a,const std::vector<int>& b,
+                                  const std::vector<u64>& f,const std::vector<u64>& gap,
+                                  const std::vector<u64>& short_gap,i128 c3,i128 gp,u64 nold) {
+    const int hcap=t/p;
+    const auto next_p=std::upper_bound(sieve.primes.begin(),sieve.primes.end(),p);
+    assert(sieve.primes.end()-next_p>=2);
+    const int q=*next_p,r=*(next_p+1);
+    assert(std::gcd(q,r)==1 && std::gcd(p,q*r)==1);
+    constexpr std::array<int,7> limits{1,2,4,8,16,32,64};
+    std::vector<MatchAxisRow> rows;
+    for(int n:{1,q,r,q*r}) rows.emplace_back(n);
+    // B pairs: from the new corner to an old corner with oriented gap h.
+    std::vector<std::vector<int>> b_by_gap(2*t+1);
+    for(int d:b) for(int x:a) {
+        const int new_root=p*d, hh=new_root-x;
+        assert(hh && hh%p!=0);
+        b_by_gap[t+hh].push_back(new_root);
+        // Completely independent horizontal-vs-vertical orientation:
+        // the axis k=new-old is the one required to be divisible by n.
+        const i128 old_gap_count=gap[t-hh];
+        for(auto& row:rows) if(hh%row.modulus==0) row.independent+=old_gap_count;
+    }
+    std::vector<int> a_first;
+    a_first.reserve(a.size());
+    for(int hh=-t;hh<=t;++hh) {
+        const auto& b_first=b_by_gap[t+hh];
+        if(b_first.empty()) continue;
+        assert(hh!=0);
+        // A ordered pairs have the SAME true oriented h; first endpoints
+        // a (old) and pd (new) must be aligned modulo the actual n.
+        a_first.clear();
+        const int min_first=std::max(1,1+hh),max_first=std::min(t,t+hh);
+        for(auto it=std::lower_bound(a.begin(),a.end(),min_first);it!=a.end()&&*it<=max_first;++it)
+            if(f[*it-hh]) a_first.push_back(*it);
+        assert(a_first.size()==gap[t+hh]);
+        for(auto& row:rows) {
+            const int n=row.modulus;
+            std::fill(row.a_counts.begin(),row.a_counts.end(),0);
+            std::fill(row.b_counts.begin(),row.b_counts.end(),0);
+            for(int x:a_first) ++row.a_counts[x%n];
+            for(int x:b_first) ++row.b_counts[x%n];
+            for(int res=0;res<n;++res) {
+                const u64 aa=row.a_counts[res],bb=row.b_counts[res];
+                if(bb>1) row.b_off_all+=i128(bb)*(bb-1);
+                if(!aa || !bb) continue;
+                ++row.active_cells;
+                row.c+=i128(aa)*bb;
+                if(bb==1) {
+                    ++row.single_cells; row.b1+=aa;
+                    for(std::size_t i=0;i<limits.size();++i)
+                        if(aa<=u64(limits[i])) row.k_cum[i]+=aa;
+                } else {
+                    ++row.multi_cells; row.b_ge2_error+=bb;
+                    row.a_off_active_multi+=i128(aa)*(aa-1);
+                    row.b_off_active_multi+=i128(bb)*(bb-1);
+                }
+            }
+        }
+    }
+    for(auto& row:rows) {
+        const int n=row.modulus;
+        for(int k=p*n;k<=t;k+=p*n) row.donor_gpn+=2*i128(gap[t+k])*gap[t+k];
+        for(int j=n;j<=hcap;j+=n) {
+            row.b_off_reference+=2*i128(gap[t+p*j])*short_gap[hcap+j];
+            row.donor_gpn_ref+=2*i128(gap[t+p*j])*gap[t+p*j];
+        }
+        assert(row.c==row.independent && row.c<=c3);
+        if(n==1) assert(row.c==c3 && row.donor_gpn==gp-i128(nold)*nold);
+        assert(row.donor_gpn==row.donor_gpn_ref && row.donor_gpn<=gp-i128(nold)*nold);
+        assert(row.b_off_all==row.b_off_reference && row.b_off_active_multi<=row.b_off_all);
+        assert(row.active_cells==row.single_cells+row.multi_cells && row.b1<=row.c);
+        const i128 multi_minus_error=row.c-row.b1-row.b_ge2_error;
+        assert(multi_minus_error>=0);
+        // For B>=2, (A-1)B <= sqrt(2 A(A-1) B(B-1)), then true-cell
+        // Cauchy. No inactive B contribution has been assigned to the error.
+        assert(multi_minus_error*multi_minus_error<=2*row.a_off_active_multi*row.b_off_active_multi);
+        std::cout<<"MATCH_AXIS T="<<t<<" mode="<<(dyadic ? "dyadic" : "full")
+            <<" p="<<p<<" n="<<n<<" n_kind="<<(n==1 ? "unit" : n==q*r ? "product" : "prime")
+            <<" all_modulus_primes_within_y="<<(n==1 || (n==q ? q<=y : r<=y))
+            <<" C_n="<<dec(row.c)<<" C_n_independent="<<dec(row.independent)
+            <<" match_B1="<<dec(row.b1);
+        for(std::size_t i=0;i<limits.size();++i)
+            std::cout<<" match_B1_A_le"<<limits[i]<<"="<<dec(row.k_cum[i])
+                <<" match_lowA_share_le"<<limits[i]<<"="<<frac(row.k_cum[i],row.b1);
+        std::cout<<" B_ge2_error="<<dec(row.b_ge2_error)
+            <<" C_share="<<frac(row.c,c3)<<" match_B1_share="<<frac(row.b1,row.c)
+            <<" B_ge2_error_share="<<frac(row.b_ge2_error,row.c)
+            <<" active_cells="<<dec(row.active_cells)<<" B1_cells="<<dec(row.single_cells)
+            <<" B_ge2_cells="<<dec(row.multi_cells)
+            <<" A_off_active_multi="<<dec(row.a_off_active_multi)
+            <<" B_off_active_multi="<<dec(row.b_off_active_multi)
+            <<" B_off_all="<<dec(row.b_off_all)<<" G_p_n_off="<<dec(row.donor_gpn)
+            <<" G_p_n_share="<<frac(row.donor_gpn,gp-i128(nold)*nold)
+            <<" matching_over_G_p_n="<<frac(row.b1,row.donor_gpn)
+            <<" nonzero_match_no_G="<<(row.b1>0 && row.donor_gpn==0)<<"\n";
+    }
+}
 static i128 run(const Sieve& sieve,int t,int p,int y,bool dyadic=false,i128 full_eo=0) {
     int h=t/p, lo=(dyadic ? h/2 : 0);
     // For dyadic mode, d>floor(T/(2p)) iff p*d>T/2. Both long and fourth
@@ -458,6 +567,7 @@ static i128 run(const Sieve& sieve,int t,int p,int y,bool dyadic=false,i128 full
     assert(!dyadic || full_eo>=eo);
     gcd_ledger(sieve,t,p,dyadic,a_full,b,b_full,gap,dyadic ? full_eo : eo,ep,bp-bp_diagonal);
     orthogonal_gap_ledger(sieve,t,p,y,dyadic,a,b,f,bf,ap,bg,bp,gp,es);
+    if(t<=16384) matching_axis_ledger(sieve,t,p,y,dyadic,a,b,f,gap,bg,c3,gp,n);
     for(int q:sieve.primes) if(2*q>=p && q<p) {
         std::vector<int> bq;
         i128 cq=0,cq_independent=0,mixed_q_gap=0,long_q_gap=0,short_q_gap=0;
@@ -517,5 +627,5 @@ int main() {
             run(sieve,t,*(it-j),y,true,full_eo);
         }
     }
-    std::cout<<"PASS: 18 exact cutoff cases; marginal, gcd, donor and all orthogonal-gap checks.\n";
+    std::cout<<"PASS: 18 exact cutoff cases; marginal, gcd, donor, orthogonal gaps and 48 moderate matching-axis ledgers.\n";
 }
