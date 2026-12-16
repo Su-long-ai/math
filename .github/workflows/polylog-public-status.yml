@@ -1,0 +1,51 @@
+name: Public task status probe (read only)
+on:
+  push:
+    branches:
+      - research/polylog-public-status-probe
+    paths:
+      - .github/workflows/polylog-public-status.yml
+permissions: {}
+jobs:
+  public-status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Read exact public Goldbach task metadata without credentials
+        env:
+          TASK_ID: L-goldbach-polylog-friable-dyadic-additive-energy
+        run: |
+          set -eu
+          for host in www.goldbach.tech goldbach.tech; do
+            if curl --silent --show-error --fail --proto '=https' --connect-timeout 8 --max-time 15 --max-filesize 524288 --get --data-urlencode "lemma=$TASK_ID" "https://$host/api/task" -o /tmp/goldbach-task.json; then
+              if python3 - <<'PYTHON'
+          import datetime, json, os
+          task = json.load(open("/tmp/goldbach-task.json"))
+          target = os.environ["TASK_ID"]
+          def candidates(data):
+              if isinstance(data, dict):
+                  if any(value == target for value in data.values() if isinstance(value, str)):
+                      yield data
+                  for sub in data.values():
+                      yield from candidates(sub)
+              elif isinstance(data, list):
+                  for sub in data:
+                      yield from candidates(sub)
+          keys = ("id","lemma","lemma_id","proved","resolved","latest","claims_closed",
+                  "claims_closed_reason","readiness","active_claims","pending_verifications",
+                  "created_at","published_at","opened_at","reported_users")
+          matches = list(candidates(task))
+          record = max(matches, key=lambda obj: len(set(obj).intersection(keys)), default=None)
+          if record is None or not any(k in record for k in ("proved","resolved","readiness")):
+              raise SystemExit("Exact public task record not present in response")
+          print(json.dumps({"checked_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                            "task": {k: record[k] for k in keys if k in record},
+                            "absent_timestamp_fields": [k for k in ("created_at","published_at","opened_at") if k not in record]}, sort_keys=True))
+          PYTHON
+              then
+                exit 0
+              fi
+            fi
+          done
+          echo 'No live official status verified; no open/closed conclusion drawn from this failure.'
+          exit 1
