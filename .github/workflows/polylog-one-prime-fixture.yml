@@ -1,0 +1,20 @@
+name: Exact one-prime 3+1 fixture
+on:
+  push:
+    branches:
+      - research/astra63-one-prime-fixture-20261216
+    paths:
+      - experiments/polylog_friable_one_prime_fixture.cpp
+      - .github/workflows/polylog-one-prime-fixture.yml
+permissions:
+  contents: read
+jobs:
+  exact-fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run exact ordered ledger
+        run: |
+          g++ -O2 -std=c++17 -Wall -Wextra -Werror experiments/polylog_friable_one_prime_fixture.cpp -o /tmp/polylog-one-prime-fixture
+          /tmp/polylog-one-prime-fixture
