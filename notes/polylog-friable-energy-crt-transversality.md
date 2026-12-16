@@ -449,3 +449,43 @@ weighted zero. This does not bound \(K_\gamma\): the constant
 or true label-count term of the signed receiver survives as
 in §7. An independent price for that term, not simply an
 unweighted norm improvement elsewhere, is still required.
+
+## 9. Strict weighted cross-prefix Gram with the same label as its only large rank
+
+Keep §8's genuine marked primitive source, and let \(w(d)\) be its
+actual subpower dominated positive gap weight on the selected row
+(single witness). In the weighted Hilbert space on these rows the
+§7 Gram still has the exact kernel decomposition into the same
+true label block \(K^{-1}\mathbf1_{u(d)=u(d')}\) and the positive
+nonzero-frequency Gram R. Moreover,
+\[
+  \|R\|_{\ell^2(w)\to\ell^2(w)}
+       \ll K\,K_\gamma\,T^{\beta_0+o(1)}.
+\]
+The kernel acts using the measure w. To prove it, fix source d and
+test t, and take target witness v with nonzero matching score, so
+\(t\ne v\). Put \(r_i=t_i/v_i\). In the genuine target
+coordinates \((a,b,h)=(y_1,y_2,y_1-y_3)\), its tested score is
+\[
+       (r_1-r_3)a+(r_2-r_4)b+(r_3-r_4)h.
+\]
+It is never just a function of h when \(t\ne v\): that would
+require \(r_1=r_3,\ r_2=r_4\), and each equality is between
+rationals from disjoint prime palettes, thus forces both ratios
+to be one. At every fixed h the affine score condition on
+\((a,b)\) is therefore a nonconstant linear equation, with
+at most \(N_h\) actual target rows from the two genuine
+difference lists. Sum using the weighted **primitive pair
+trace** as in §8, then over the true menu v, and average t.
+This is a weighted row bound independent of the reference
+source; kernel symmetry and weighted Schur give the claim.
+There is no multiplication by the largest gap tilt.
+
+The only potential larger eigenvalues are thus the weighted
+actual label totals \(K^{-1}\sum_{d:u(d)=v}w(d)\),
+up to the displayed error. With \(U\le T^{.000005}\) the
+error exponent is at most .74962 before subpowers and the
+factor \(K_\gamma\). This pays the strict **cross-source**
+nonzero kernel, not the same-source physical rank.
+In particular it does not turn the relative absolute moment
+estimate into an absolute bound for the tilt.
