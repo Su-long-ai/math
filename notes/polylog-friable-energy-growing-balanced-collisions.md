@@ -134,3 +134,5 @@ Consequently the forced giant exact reallocations cannot be
 clustered into small balanced-size blocks with low genuine
 cut prime mass. This is an expansion-type supply, not
 a universal graph contradiction or an arithmetic upper.
+
+[Critical block width and actual local uniqueness](polylog-friable-energy-long-product-tapes.md) separate genuine cutoff-preserving root rigidity from a local-to-global entropy argument.

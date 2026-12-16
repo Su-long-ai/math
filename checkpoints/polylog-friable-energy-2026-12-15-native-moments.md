@@ -337,3 +337,7 @@ No global exponent improvement or third-party submission.
 ## 02:02 UTC — precise effect of cutoff closure
 
 The [single-new-prime note §5](../notes/polylog-friable-energy-one-prime-increment.md#5-exact-closure-lifts-and-why-their-norm-does-not-yet-match) records two exact no-overlap expansions: a contemporaneous primitive/rough short-stock expansion, and a genuine all-short-stock future-cutoff expansion. The former still does not bound the untrimmed short norm; the latter has a future-envelope dependence. Neither improves the global exponent. Docs only; no new code replay is implied.
+
+## 02:06 UTC — true critical-block rigidity
+
+[Long true product tapes](../notes/polylog-friable-energy-long-product-tapes.md) now give the universal critical-scale low-cut aggregation, two independently verified true-word rigidity statements for short changes and active light edges, and a smooth-edge affine comparison showing why exact local completions cannot be multiplied. This is not a signed upper or an exclusion of genuine giant components. Docs only.
