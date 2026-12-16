@@ -32,3 +32,29 @@ Here the c-unit sum of the t coefficient is −1. Its mean absolute size is also
 ## Exact surviving requirement
 
 The remaining auxiliary characters are distinct and both nonprincipal. The q² characters have matching wild components, but agree tamely only on an actual divisor a<T^.085. Their tame quotient therefore has conductor supported on a true factor of q exceeding T^.155. The complete quotient conductor including r exceeds T^.385. Its global signed correlation against the genuine capped t-menu remains unproved. In particular completing a primitive Gauss sum at this quotient conductor alone is not a power saving on the weighted smooth sums.
+
+
+## Strengthening: no ordinary tame agreement survives
+
+In fact no power threshold on a is required. Define B_full as the
+number of true matches of the **complete actual capped menu** U_q
+on the actual smooth endpoint stock, not just the previously
+selected positive subgraph. It is at least the selected population
+and the unprojected true source is B_full times X^-o(1), term by term.
+At a true match, the unrestricted local q factor at p is
+(p−1)/p, and the tame-agreement projection above is 1/[p(p−1)].
+Thus the precise ratio is (p−1)^(-2), and the complementary
+projection is also nonnegative on these same true matches.
+The union of all local agreements therefore takes at most
+\(\sum_{p|q}(p-1)^{-2}=o(1)\) of the *actual true weighted source*;
+this uses p>(log X)^2 and ω(q)≪log X. Do not compare this loss to
+a different lower inventory. Inclusion-exclusion and the same
+row proof still bound the entire false contribution by
+\(T^{2/3+.008-.23+o(1)}\); divisor-many projections cost only
+subpower. The auxiliary r-sector intersections were already
+paid absolutely. It follows that the **unique surviving
+correlation has fully primitive quotient character modulo qr**:
+tame characters differ at every ordinary prime p|q, both root
+characters at r are nonprincipal and distinct, and the two root
+characters still have the same wild q components. No assertion
+of cancellation of this nonprincipal quotient trace is made.
