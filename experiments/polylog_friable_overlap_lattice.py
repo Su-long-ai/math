@@ -127,8 +127,21 @@ def check_genuine(T=500):
             assert (c1-c2)%g==0 and (d1-d2)%g==0
             assert (c1*q-d1*p-g*p*q*delta)//(q-p)==a
             paired+=1
-    assert min(total,unit_inv,id_class,rankone,extra,native,shift,paired)>0
-    return total,unit_inv,id_class,rankone,extra,native,shift,paired
+    assert min(total,unit_inv,id_class,rankone,extra,native,shift)>0
+    # Literal selected-divisor short-mismatch fixture; r and v in the
+    # sector need only be actual integer quotients, not y-rough.
+    a,g,p,q,dr=109,1,3,5,3
+    c1,d1,c2,d2=106,89,97,74
+    b1,b2=c1+d1-a,c2+d2-a
+    bank=(2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109)
+    assert all(ypart(x,bank)[1]==1 for x in (a,b1,c1,d1,b2,c2,d2))
+    assert min(a,b1,c1,d1,b2,c2,d2)>a/2 and gcd(p*q,a*b1*c1*d1*b2*c2*d2)==1
+    assert (a-d1)//q-(a-c1)//p==(a-d2)//q-(a-c2)//p==dr
+    out=(c1*q,d2*p,c2*q,d1*p)
+    assert all_distinct(out) and out[0]+out[1]==out[2]+out[3]
+    assert gcd(gcd4(out),p*q)==1 and (out[0]-out[2])%(p*q)==0
+    assert (c1*q-d1*p-g*p*q*dr)//(q-p)==a
+    return total,unit_inv,id_class,rankone,extra,native,shift,paired+1
 
 
 def margins():

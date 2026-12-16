@@ -213,7 +213,7 @@ subtract \(a(\pi+\nu)/2\) from the displayed left-hand
 side; that stronger output is not strict at \(p,q\).
 For instance the bare inequality is strict at
 \(a_1=.270,\beta=.748,\tau=.23,\xi=.01,\pi=\nu=.17,
-\delta=.005\), giving \(.735013\ldots\) on the left.
+\delta=.005\), giving \(.72968\) on the left.
 This is another rigorously bounded parameter sector,
 not an assertion that actual rough quotients must fall
 inside it.
