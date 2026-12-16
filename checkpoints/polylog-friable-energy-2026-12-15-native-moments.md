@@ -527,3 +527,16 @@ No global theorem or third-party submission.
 checked 226,838 original unequal-gap candidates, including
 native nonunit choices, with no claimed natural whole-prime
 loss or cross-label frequency collision in those finite banks.
+
+
+## 04:09 UTC — same-carrier offeq scope now all polynomial tags
+
+The [fixed-depth extension](../notes/polylog-friable-energy-high-tag-signed-carrier.md#7-fixed-deeper-native-reads-extend-the-same-estimate-to-every-polynomial-tag)
+uses the same physical forward/reverse ratios at \(q^{m+1}\)
+with fixed \((m+1)c_0>2\). The uniform three-axis offeq
+saving then covers every \(n\ge T^{c_0}\), not just
+\(n>T^{2/3}\). A single fixed depth serves the chosen
+cutoff range. Combined with the earlier low-label
+bound, the remaining challenge is a genuine
+diagonal-containing signed upper, not uncontrolled
+false equalities at polynomial labels.

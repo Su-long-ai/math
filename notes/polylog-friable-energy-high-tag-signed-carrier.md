@@ -341,3 +341,48 @@ and there are \(O(\log T/\log\log T)\) local constraints.
 This is a genuine linked signed lower at diagonal norm
 scale for a **fixed line**. It is not a common large
 witness for the full original stock and not an upper.
+
+
+## 7. Fixed deeper native reads extend the same estimate to every polynomial tag
+
+Fix any \(c_0>0\), allow \(n\ge T^{c_0}\), and choose one
+fixed integer \(m\ge2\) with \((m+1)c_0>2\).
+Replace the per-prime read by the actual forward and
+reverse pair ratios modulo \(q^{m+1}\).
+Subtract 1, divide by \(q\), and remove the same unit
+\(n/q\); this gives the original \(j/x,j/b,j/a\bmod q^m\).
+CRT thus uses \(n^m\), not an unrelated modulus.
+Set \(B=(n^m,j_1)=(n^m,j_2)\),
+\(F=(n^m,\Delta)\), \(C=n^m/B\), \(Q=n^m/F\).
+The exact same carriers (1) have their literal
+\(\Delta=0\) zero state and true nonzero denominator \(Q\).
+On a common \(Q\) bin their determinant bound is now
+\(O(TJQ/N^m)<Q\) uniformly, because \(J\ll T/N\).
+Thus the exact slice reconstruction in §1 still holds.
+
+In (2) the only change is \(F=d_0^m e\), where
+\(n=\operatorname{rad}(Q)d_0\) and \(e\) accounts for
+partially lost powers of primes that remain in \(Q\).
+There are at most \((m+1)^{\omega(n)}=T^{o(1)}\)
+choices of \(Q\) per \(n\). The previous factors
+\(d_0^{1/3}F^{-1/3}\le1\) and
+\(d_0^{1/3}\delta^{1/3}\ll J^{1/3}\) still apply.
+Nothing in the genuine AP stock count or the smooth-gap
+pair inverse input changes. Consequently (3), (4) and
+the uniform power saving for the offeq RMS hold **for
+every polynomial tag range**, with \(m\) fixed first.
+Different label size bins cost only a logarithmic sum
+and can use a single common read depth. This does not
+assert the sharper fixed \(\lambda=1\) two-axis chart
+at those depths (it expressly used \(n^2=0\bmod Q\)).
+Nor does it produce an upper on the diagonal-containing
+same-ratio form.
+
+All of these RMS statements allow any fixed bounded
+weights on the actual Cartesian words, independent of
+the complete Fourier indices. In particular they still
+pay the noise on any prescribed auxiliary grouping
+that can be named before the common frequency, if that
+grouping subsequently supplies an independent signed
+upper. They do not justify frequency-dependent masks
+that can read and cancel their own carrier.
