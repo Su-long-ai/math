@@ -169,10 +169,11 @@ static void run(const Sieve& sieve,int t,int p,int y) {
         }
         assert(direct==c3);
     }
-    i128 gp=0,gsp=0,projected_cubic_l2sq=0;
+    i128 gp=0,gsp=0,bp=0,projected_cubic_l2sq=0;
     std::vector<u64> ap(2*h+1);
     for(int j=-h;j<=h;++j) {
         ap[h+j]=gap[t+p*j]; gp+=i128(ap[h+j])*ap[h+j];
+        bp+=i128(ap[h+j])*bg[h+j]; // physical mixed gap, including j=0.
         if(j%p==0) gsp+=i128(bg[h+j])*bg[h+j];
     }
     for(int j=-h;j<=(2*t)/p;++j) projected_cubic_l2sq+=i128(triple[t+p*j])*triple[t+p*j];
@@ -189,6 +190,12 @@ static void run(const Sieve& sieve,int t,int p,int y) {
     // Separate direct-Cauchy checks, with integer arithmetic throughout.
     assert(c3*c3<=projected_cubic_l2sq*m);
     assert(projected_cubic_l2sq<=av);
+    const i128 bp_diagonal=i128(n)*m;
+    assert(bp>=bp_diagonal && bp*bp<=gp*es);
+    // P_p F=0 because <p-smooth positive roots are p-units. Subtracting
+    // P_p |F|^2 from |F|^2 therefore leaves C_p unchanged. The two L2
+    // squared factors of the resulting Cauchy bound are E_old-G_p and B_p.
+    assert(c3*c3<=(eo-gp)*bp);
 
     std::vector<int> future;
     for(int q:sieve.primes) if(q>p && q<=y && 2*q<=3*p) future.push_back(q);
@@ -207,11 +214,18 @@ static void run(const Sieve& sieve,int t,int p,int y) {
     }
     long double e=static_cast<long double>(eo), e_short=static_cast<long double>(es);
     long double den=std::pow(e,.75L)*std::pow(e_short,.25L), g=static_cast<long double>(gp)/e;
+    const long double bp_ld=static_cast<long double>(bp);
+    const long double center_22=std::sqrt(static_cast<long double>(eo-gp)*bp_ld);
+    assert(bp_ld>0 && den>0);
     std::cout<<std::setprecision(11)
         <<"T="<<t<<" p="<<p<<" y_floor="<<y<<" N="<<n<<" Nshort="<<m
         <<" C_p="<<dec(c3)<<" E_old="<<dec(eo)<<" E_short="<<dec(es)
         <<" E_primitive_short="<<dec(ep)
         <<" G_p="<<dec(gp)<<" G_short_p="<<dec(gsp)
+        <<" B_p="<<dec(bp)<<" B_p_diagonal="<<dec(bp_diagonal)
+        <<" B_p_offdiagonal="<<dec(bp-bp_diagonal)
+        <<" centered_22_upper="<<center_22<<" centered_22_over_holder="<<center_22/den
+        <<" C_over_centered_22="<<(center_22 ? static_cast<long double>(c3)/center_22 : 0)
         <<" D_p="<<dec(dp)<<" D_p_centered="<<dec(dp_centered)
         <<" D_orbit_AV="<<dec(av)<<" cubic_projection_L2_sq="<<dec(projected_cubic_l2sq)
         <<" ratio="<<static_cast<long double>(c3)/den
@@ -222,6 +236,52 @@ static void run(const Sieve& sieve,int t,int p,int y) {
         <<" reservoir_donor_count="<<dec(donor)<<" reservoir_future_energy="<<dec(ef)
         <<" reservoir_utilization="<<(ef?static_cast<long double>(donor)/static_cast<long double>(ef):0)
         <<" reservoir_norm_ceiling="<<(future.empty()?0:std::pow(static_cast<long double>(future.size()),-.25L))<<"\n";
+    for(int q:sieve.primes) if(2*q>=p && q<p) {
+        std::vector<int> bq;
+        i128 cq=0,cq_independent=0,mixed_q_gap=0,long_q_gap=0,short_q_gap=0;
+        for(int d:b) if(d%q==0) {
+            bq.push_back(d); cq+=triple[t+p*d];
+            for(int c:a) cq_independent+=ss[c+p*d];
+            assert(sieve.lp[d/q]<p);
+        }
+        assert(cq==cq_independent && cq<=c3 && bq.size()<=m);
+        for(int j=-h;j<=h;++j) if(j%q==0) {
+            mixed_q_gap+=i128(ap[h+j])*bg[h+j];
+            long_q_gap+=i128(ap[h+j])*ap[h+j];
+            short_q_gap+=i128(bg[h+j])*bg[h+j];
+        }
+        // Distinguish a divisible gap from both short endpoints divisible.
+        const auto bqf=indicator(bq,h);
+        auto bqr=bqf; std::reverse(bqr.begin(),bqr.end());
+        const auto bqg=conv(bqf,bqr,bq.size());
+        i128 mixed_q_endpoints=0;
+        for(int j=-h;j<=h;++j) {
+            if(j%q!=0) assert(bqg[h+j]==0);
+            mixed_q_endpoints+=i128(ap[h+j])*bqg[h+j];
+        }
+        const i128 qdiag=i128(n)*bq.size();
+        assert(qdiag<=mixed_q_endpoints && mixed_q_endpoints<=mixed_q_gap);
+        assert(bp_diagonal<=mixed_q_gap && mixed_q_gap<=bp);
+        assert(long_q_gap<=gp && short_q_gap<=es);
+        assert(cq*cq<=(eo-gp)*mixed_q_endpoints);
+        auto fraction=[](i128 a0,i128 b0) {
+            return b0 ? static_cast<long double>(a0)/static_cast<long double>(b0) : 0;
+        };
+        std::cout<<"MARGINAL T="<<t<<" p="<<p<<" q="<<q
+            <<" C_p_q_div_d="<<dec(cq)<<" N_q_div_d="<<bq.size()
+            <<" density_word="<<fraction(cq,c3)<<" density_short="<<fraction(bq.size(),m)
+            <<" word_over_short="<<fraction(cq*m,c3*bq.size())
+            <<" G_long_pq="<<dec(long_q_gap)<<" G_short_q="<<dec(short_q_gap)
+            <<" B_p_q_div_gap="<<dec(mixed_q_gap)
+            <<" B_p_q_div_gap_off="<<dec(mixed_q_gap-bp_diagonal)
+            <<" B_p_q_div_both_endpoints="<<dec(mixed_q_endpoints)
+            <<" B_p_q_div_both_endpoints_off="<<dec(mixed_q_endpoints-qdiag)
+            <<" off_share_long_gap="<<fraction(long_q_gap-i128(n)*n,gp-i128(n)*n)
+            <<" off_share_short_gap="<<fraction(short_q_gap-i128(m)*m,es-i128(m)*m)
+            <<" off_share_mixed_gap="<<fraction(mixed_q_gap-bp_diagonal,bp-bp_diagonal)
+            <<" off_share_mixed_q_both_endpoints="<<fraction(mixed_q_endpoints-qdiag,bp-bp_diagonal)
+            <<"\n";
+    }
 }
 int main() {
     constexpr int largest=1<<17;
@@ -231,5 +291,5 @@ int main() {
         auto it=std::upper_bound(sieve.primes.begin(),sieve.primes.end(),y);
         for(int j=1;j<=3;++j) run(sieve,t,*(it-j),y);
     }
-    std::cout<<"PASS: nine exact old-cutoff cases; all independent checks held.\n";
+    std::cout<<"PASS: nine exact old-cutoff cases and all q-divisibility ledgers; all checks held.\n";
 }
