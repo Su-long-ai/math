@@ -333,3 +333,7 @@ The exact research main source `26a0ec4552b9e909e730c636b5787fb0cf45c42a` passed
 * [One-prime cutoff increments](../notes/polylog-friable-energy-one-prime-increment.md) isolate the literal four-root term with only one new prime to exponent one. A small genuinely signed logarithmic-scale gain there would solve the fixed-power goal. Exact insertion, a genuine shortened cofactor and height envelope do not force the gain without full smooth roots; the digital $3+1$ affine model makes this explicit.
 
 No global exponent improvement or third-party submission.
+
+## 02:02 UTC — precise effect of cutoff closure
+
+The [single-new-prime note §5](../notes/polylog-friable-energy-one-prime-increment.md#5-exact-closure-lifts-and-why-their-norm-does-not-yet-match) records two exact no-overlap expansions: a contemporaneous primitive/rough short-stock expansion, and a genuine all-short-stock future-cutoff expansion. The former still does not bound the untrimmed short norm; the latter has a future-envelope dependence. Neither improves the global exponent. Docs only; no new code replay is implied.
