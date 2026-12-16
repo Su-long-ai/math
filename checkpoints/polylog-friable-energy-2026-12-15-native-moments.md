@@ -201,8 +201,8 @@ No global exponent improvement and no external submission.
 ## Continuation at 00:35 UTC, 16 December
 
 The direct official task API has no newer confirmed snapshot after
-23:20:54 UTC. Exact upstream GitHub ID search at 00:05:35 UTC found
-only the historical mention in [issue #9721 §5](https://github.com/goldbach-lean/goldbach/issues/9721)
+23:20:54 UTC. Exact upstream GitHub ID search repeated at 00:35 UTC found
+only the historical mention in [issue #9721 §5](https://github.com/CGandGameEngineLearner/goldbach-proofs/issues/9721)
 and no pull request for this ID; GitHub search is not live official
 status. The global target remains OPEN.
 

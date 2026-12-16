@@ -83,7 +83,7 @@ rows \(\xi\in\Xi\) before taking a norm gives
 \((p^s|\Xi|)^{1/2}\), not another low-context enumeration.
 
 Averaging primitive \(\ell\bmod p^s\) costs no new raw context.
-The true factor weights are fixed in the real Fourier angle;
+The true factor weights are fixed in the real Fourier angle.
 For two rows set \(d=v_p(\xi-\xi')<s,\ t=v_p(u-u')\).
 The complete \(v\)-Gram is zero unless \(t\ge d\); then complete
 the square. With \(s-d\) even its primitive average is
