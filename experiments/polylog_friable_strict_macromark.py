@@ -766,3 +766,36 @@ if __name__=="__main__":
                 power=nu*(Fraction(2,3)-2*a)+(nu-sig)*(-Fraction(1,3)+2*a)
                 assert power==nu/3+sig/3-2*a*sig
     print("mixed integer coefficient moments and whole-band arch exponents checked")
+
+    # Real primitive cofactor pencils, full modulus after divisor peel.
+    from itertools import combinations
+    ds=(5,7,11,13)
+    dsigned=(5,7,-11,-13)
+    us=[n for n in range(1,26) if factor_ymask(n,(2,3,5,7,11,13,17))[1]==1]
+    words=[u for u in product(us,repeat=4)
+           if sum(a*b for a,b in zip(u,dsigned))==0
+           and primitive(tuple(a*b for a,b in zip(u,ds)))==1]
+    assert len(words)>2
+    checks=0
+    for u,v in zip(words[:200],words[1:201]):
+        minor=lambda i,j:u[i]*v[j]-u[j]*v[i]
+        pairs=list(combinations(range(4),2))
+        i,j=max(pairs,key=lambda ij:abs(minor(*ij)))
+        delta=abs(minor(i,j))
+        assert delta>0
+        g=primitive(tuple(abs(minor(k,l)) for k,l in pairs))
+        gi=primitive(tuple(abs(minor(i,k)) for k in range(4) if k!=i))
+        assert (g*gcd(u[i],v[i]))%gi==0
+        k,l=tuple(z for z in range(4) if z not in (i,j))
+        A,B=minor(i,k),minor(i,l)
+        a,b=gcd(A,delta),gcd(B,delta)
+        c=gcd(a,b)
+        assert c==gi
+        assert dsigned[k]%(b//c)==0 and dsigned[l]%(a//c)==0
+        step=delta*c//(a*b)
+        assert (a//c)*(b//c)*step==delta//c
+        assert (A//a*(dsigned[k]//(b//c))+B//b*(dsigned[l]//(a//c)))%step==0
+        checks+=1
+    s=Fraction(".956")
+    assert Fraction(2,3)*s+(Fraction(8,3)-Fraction(8,43))*(1-s)<Fraction(3,4)
+    print("real primitive prefix pencils and full scaled congruence witness count:",checks)
