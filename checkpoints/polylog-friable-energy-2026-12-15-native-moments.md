@@ -471,3 +471,27 @@ gap multiplicities extends the [matching graph](../notes/polylog-friable-energy-
 The verified development experiment is integrated into
 the ordinary main fixture with its short-width zero check.
 No global exponent improvement.
+
+
+## 03:55 UTC — native mixed-conductor recovery and moment
+
+Both jobs of [49712400337](https://github.com/Su-long-ai/math/actions/runs/49712400337)
+passed on a2a85385. The [new double-rate note](../notes/polylog-friable-energy-high-tag-double-rate.md)
+uses true q^3 primitive rates and their common known effective
+loss to reconstruct a marked word up to its actual common gcd
+for \(\nu>2/3\). At fixed \(j\), complete joint multiplicative
+moments have an integer smooth product-residue upper, near
+diagonal as \(\nu\uparrow1\). A real high-label line supplies
+many distinct primitive rates, but a stronger synthetic
+fixed-\(j\) line shows why only controlling single-residue
+occupancy and short-factor scale does not pay it. Development
+[49713651565](https://github.com/Su-long-ai/math/actions/runs/49713651565)
+checked the earlier 729 and five actual nonunit words.
+Global bound unchanged; signed transfer still missing.
+
+The official task was read at 03:47:23.575240 UTC in
+[read-only 49712896945](https://github.com/Su-long-ai/math/actions/runs/49712896945/job/153137467962).
+It remains unproved, unresolved and ready, with zero active
+claims or pending verifications, reported_users=1, and all
+three public timestamp fields absent. Exact upstream PR/issue
+search finds no PR and only historical #9721 §5.
