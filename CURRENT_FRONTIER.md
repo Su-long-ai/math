@@ -30,6 +30,15 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
+[Hybrid reciprocal maxima on the ordinary window](notes/polylog-friable-energy-hybrid-reciprocal-window.md)
+(16 December, 17:46 UTC): a single prime near \(T^{.28}\)
+pays the real-window false budget, and for **every** common
+unit \(B\) the actual \(M\) score factors \(t=dj\) satisfy
+\(\sum_t\sup_{|\tau|\le T}|S_{B/t}(\tau)|\ll X^{o(1)}QM^{11/12}\)
+on the unit stock, with adaptive Mellin twists and one common
+unit-bounded ordinary coefficient vector. This is a score-side
+saving, not the missing signed root transfer.
+
 [Strict reciprocal additive moments](notes/polylog-friable-energy-reciprocal-entropy.md)
 (16 December, 17:38 UTC): for any polynomial-height menu of
 \(N\) positive integer denominators, the non-multiset-diagonal

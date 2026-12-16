@@ -337,3 +337,24 @@ This is a reciprocal result, not a proof of the original additive
 energy. Next use the reciprocal mean on an actual score shore
 and distinguish individual frequency control from transfer
 through the signed two-root correlation.
+
+## Verified addition at 17:46 UTC
+
+[Hybrid reciprocal window](../notes/polylog-friable-energy-hybrid-reciprocal-window.md).
+A common good prime controls adaptive 1-separated Mellin samples
+at all reciprocal frequencies. The rational diagonal uses the
+preceding entropy estimate; all other terms are averaged over
+actual divisors of nonzero cleared numerators localized by
+product height. The elementary gcd-window argument gives a
+false-term exponent margin at least \(15073/750000\) and
+retains the literal root and score phases.
+
+    python3 -B experiments/polylog_friable_hybrid_reciprocal_window.py
+
+Checked 1,010,000 product pairs including 356 strict reciprocal
+equalities, 1,848 score books, both enumerations of 64 unequal
+close comparisons, 61,550 primitive-kernel evaluations and the
+adaptive Hölder and parameter inequalities. The Fourier integral
+checks use finite numerical quadrature. This is not a pointwise
+upper for the paired root source. Next look for a way to retain
+its sign or to control the diffuse native address tail separately.
