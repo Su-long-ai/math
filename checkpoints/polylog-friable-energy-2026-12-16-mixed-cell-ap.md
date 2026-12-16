@@ -609,3 +609,25 @@ and 226 attained it. Also checked 165,888 contributing monomials.
 Read-only [upstream comparison](https://github.com/CGandGameEngineLearner/goldbach-proofs/compare/139038cee0f0c8fdd98dc16209427385e26aec16...4de077c10937297f8edb02735a6a0b3878d0738e)
 covered Brownian buried points, Erdős P124 and a triangle log-saving
 target, not the active smooth energy estimate.
+
+## Verified addition at 21:00 UTC
+
+[Regular clumps and a literal marker obstruction](../notes/polylog-friable-energy-regular-marker-sampling.md).
+Symmetrization and contraction lower the sampling power to any
+\(\alpha>1/2\) in the height obstruction. A separate construction
+using shared shattered banks, refinement by packet rank, and
+redundantly spanning balanced marker columns gives genuine
+regular samples where hard support deletion cannot preserve a
+nonzero anchor. The latter is an obstruction to one argument,
+not an upper bound on the number of true books.
+
+    python3 -B experiments/polylog_friable_regular_marker_sampling.py
+
+Passed 96 single-column deletions, ten swap-count identities,
+6,950 exact support-mask isolations and twelve full Boolean
+multilinear degree checks.
+
+Read-only audit: the [official task](https://www.goldbach.tech/api/task?lemma=L-goldbach-polylog-friable-dyadic-additive-energy)
+remained unproved with no active or pending claims at 20:42 UTC.
+The [upstream comparison](https://github.com/CGandGameEngineLearner/goldbach-proofs/compare/4de077c10937297f8edb02735a6a0b3878d0738e...349d97fa4ab2e21a12571ccfe340896670293624)
+only changed the triangle log-saving Wmb2 target.
