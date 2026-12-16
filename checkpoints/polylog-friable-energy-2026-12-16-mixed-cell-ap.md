@@ -452,3 +452,21 @@ Read-only check at 18:45 UTC: [the official task record](https://www.goldbach.te
 still has no proof, resolution, active claim or pending verification.
 The latest inspected [Goldbach main merge](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/72e86e5f9262e5cb8e897183bf1bff4d768133a0)
 and adjacent verification commits concerned other targets.
+
+## Verified addition at 19:13 UTC
+
+[Two-spoke reciprocal recovery](../notes/polylog-friable-energy-reciprocal-stars.md).
+After removing the zero-triple exceptions, any two missing pure
+spokes at a center are recovered up to a divisor menu. An entropy
+cover using only the leaves gives the stronger four- and five-term
+bounds. Conditioning on a denominator extends the gain to six
+terms. The projective transform is essential in this argument;
+there is still no estimate of the requisite strength on raw roots.
+
+    python3 -B experiments/polylog_friable_reciprocal_stars.py
+
+Passed 29,766 factorizations (including 1,148 pairs of nonunit
+spokes), 219 exceptional zero triples, 832 leaf covers, 4,116
+recovery menus and 838 mutual-information covers. The entropy
+arithmetic uses floating point with tolerance; the divisor
+identities are exact.
