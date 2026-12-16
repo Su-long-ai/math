@@ -46,6 +46,8 @@ not an input that already implies it.
 
 [One-prime cutoff increments](notes/polylog-friable-energy-one-prime-increment.md): all terms with two marked roots or a squared newly added prime are paid by ordinary fourth-norm Hölder. A small signed gain on the exact unbalanced single-new-prime term would suffice via the cutoff recursion. A literal nonsmooth affine model even preserves a genuine $p$-insertion and actual maximizing height but not smaller-cutoff smooth closure.
 
+[Literal short-pair gcd mixed receiver](notes/polylog-friable-energy-gcd-mixed-receiver.md): a true contemporaneous primitive donor pays the short-pair coprime and small-gcd comparison sectors. The honest cross-weight is the joint two-donor shared-prime fraction on the same physical gap; clean long pairs lift injectively, contaminated ones are untreated. Exact finite prefix and dyadic ledgers are separately reproduced.
+
 [True Gram paths and rainbow cycles](notes/polylog-friable-energy-true-gram-paths.md): a joint extremal envelope, row-adaptive gcd trimming even on the same masked trace, and fixed-length private Perron paths with an exact multiplicatively twisted receiver. No transfer from the honest preserved PC source to a signed sparse upper.
 
 [True affine squareclasses](notes/polylog-friable-energy-affine-squareclasses.md) pay each fixed mixed class at the product-diagonal scale and exclude the obvious elliptic orbit as a new large genuine source. [Native dilation and two-high-mark receivers](notes/polylog-friable-energy-dilation-alias-receivers.md) pay exact physical dilation aliases, leave only signed nonzero aliases on the same high-conductor term, and derive a second near-unwrapped two-mark chart. Neither closes the original energy target.

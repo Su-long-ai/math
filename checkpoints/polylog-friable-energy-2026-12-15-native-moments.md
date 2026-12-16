@@ -353,3 +353,10 @@ The [one-prime receiver §6–7](../notes/polylog-friable-energy-one-prime-incre
 records the positive soft-height same-index donor, its harmless terminal palette extension, and a formal arbitrary-prime-order obstruction: the existing gap ledger and exact gcd-multiplier bookkeeping alone allow fixed-power growth. The formal obstruction is not a true smooth additive word family.
 
 Standalone development commit [56160d71](https://github.com/Su-long-ai/math/commit/56160d71d8354635ac460459c618cc5d07f8d613) passed [exact Actions 49700631804](https://github.com/Su-long-ai/math/actions/runs/49700631804/job/153096805725) on nine genuine smooth cutoff pairs. At these finite and much denser-than-asymptotic heights, the normalized mixed $3+1$ ratio is 0.388–0.485 and the centered projected cubic $L^2$ inequality is close to saturated. The explicit true two-by-two dilation-gap receiver is a separate possible source. No global exponent improvement or new main code test.
+
+
+## 02:34 UTC — primitive short-pair receiver, genuine distinct-donor cross
+
+[Mixed gcd receiver](../notes/polylog-friable-energy-gcd-mixed-receiver.md) now proves a same-cutoff (p^{-1}) donor on the literal short-pair coprime comparison, and pays small short-pair gcd and unrestricted tiny-prime powers in the common-bank budget. A distinct two-donor Cauchy comparison retains the actual double-shared-pair fraction on the same gap. Its clean long-pair sector has an injective lift at a larger height under a separate reference bound; the genuine shared-prime long-pair cross and varying envelope still remain.
+
+[Exact dev Actions 49702537130](https://github.com/Su-long-ai/math/actions/runs/49702537130/job/153103128492) passed 18 full/dyadic cases, exact gcd splits and full-prefix donor inequalities. At the largest case, gcd (1) alone accounts for only 17.64% / 10.30% of the off-diagonal comparison, so fixed small-g capture is not assumed. This checkpoint is a docs-only main change; no global bound upgrade.
