@@ -520,3 +520,27 @@ Read-only audit at 19:26 UTC: [the official task record](https://www.goldbach.te
 was still unresolved, unproved, with zero current claims and
 pending verifications. [Goldbach upstream merge 93ae290](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/93ae2905f1a1c5d1ae291e5d5fd4b548a9663561)
 concerned two triangle-log-saving records, not the active question.
+
+## Verified addition at 19:55 UTC
+
+[Centered Gram and ordinary score lattices](../notes/polylog-friable-energy-centered-score-lattice.md).
+For arbitrary sparse multipliers with complex weights, the centered
+quadratic Gram is controlled by a single divisor count on nonzero
+frequencies. Use the resulting ordinary fourth moment at the
+shortest-vector scale inside each rank-one or rank-two lattice;
+support-two mergers are absorbed against the original moment.
+For \(D=T^{.754}\) the resulting difference correlation has
+exponent \(<.977\) with the factor \(K^{5/6}\) for the bare
+energy envelope. This does not yet control the sparse paired
+trace or the full envelope.
+
+    python3 -B experiments/polylog_friable_centered_score_lattice.py
+
+Passed six exact moment and weighted-centering fixtures, 2,356
+true words across all three ranks, and the rational exponent
+comparisons. Rank two contained 592 zero and 136 proper mergers,
+16 support-three and 24 full-support cases.
+
+Read-only check: [Goldbach upstream 10d701b](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/10d701bc55afa36623e75397ab330707c34f7dd8)
+adds a binary digit weight energy result and triangle-log-saving
+files, not the requested smooth dyadic estimate.
