@@ -379,3 +379,10 @@ pay two favorable true ratios and a cleaner branch with both
 arms marked; the large common-factor cross is still missing.
 These are docs-only additions and there is no change to the
 global unconditional exponent.
+
+
+## 02:59 UTC — an exact two-axis debit and its missing matching bound
+
+[Two-axis dormant-prime box potential](../notes/polylog-friable-energy-dormant-box-potential.md) retains both literal rectangle gaps. Its second Cauchy puts the newly inserted prime on an axis actually weighted by the potential, so deleting the dormant mark gives a real negative debit. The formal bank coefficient now reaches the endpoint, but full zero-gap weights are too large. Active-row corrections remove those spurious weights at the price of real matching rows; a true finite smooth (3+1) word with zero nonzero (p)-gap reference proves that a pure off-diagonal estimate is impossible. No quantitative matching upper is claimed. [Exact Actions 49705277647](https://github.com/Su-long-ai/math/actions/runs/49705277647/job/153112265832) verifies the literal opposite-edge identities in 54 finite cases.
+
+Public exact task metadata rechecked at 02:48:00.459548 UTC in [read-only Actions 49704588589](https://github.com/Su-long-ai/math/actions/runs/49704588589/job/153109960501): unproved, unresolved, ready, with zero active claims or pending verifications; official timestamp fields still absent. Exact upstream GitHub results again show no PR and only historical #9721. Main global exponent unchanged.
