@@ -427,3 +427,8 @@ master height**, with \(y\) frozen and much larger than
 the target cutoff at that short \(T\). It is not an
 asymptotic counterexample at polynomial master-height,
 nor a comparable normalized-energy lower bound there.
+
+
+## 9. Further tests on simultaneous matching
+
+See the [polynomial-height matching note](polylog-friable-energy-matching-synthetic.md) for a synthetic obstruction respecting AP caps, exact cutoff scaling, height extremality and private old factors; the model does not have the genuine smooth divisor closure. That note separately gives actual rainbow integer cycles on the true intermediate-label stock and a small improvement when its raw residue fibers are thin.

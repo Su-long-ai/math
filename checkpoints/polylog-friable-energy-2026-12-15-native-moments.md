@@ -437,3 +437,19 @@ original-palette even fixture gives \(p^{4-o(1)}\)
 matching words at frozen \(T\asymp p^2\), not at the
 required polynomial master-height. It invalidates
 uniform zero-error removal, not the target.
+
+
+## 03:30 UTC — height-extreme matching obstruction and a genuine graph source
+
+[Simultaneous matching notes](../notes/polylog-friable-energy-matching-synthetic.md)
+separate an explicit polynomial-height synthetic obstruction
+from the actual smooth stocks. It respects the native cutoff
+multiples, both singleton readings, AP caps, the height envelope,
+and (in a variant) private old smooth marks in every real root.
+Unmarked cofactors need not be smooth, so it is not a target
+counterexample. The genuine intermediate labels give a dense
+bipartite matching graph and short rainbow cycles with literal
+cancellation on distinct short smooth roots. The existing
+uniform gap estimate pays a slightly larger sector on thin raw
+residue fibers, not every residue fiber. Docs only; the global
+bound is unchanged.
