@@ -314,3 +314,11 @@ Last directly verified official API at 23:20:54 UTC on
 15 December; last exact upstream GitHub issue/PR ID search
 at 00:35 UTC, 16 December, found only historical #9721 §5
 and no PR. The global target is still OPEN.
+
+## 01:44 UTC — two exact comparison orientations and paid genuine planes
+
+* [Two actual late-weight orientations](../notes/polylog-friable-energy-rooted-late-sum.md) regroup the same physical nonzero Cauchy comparisons by crossed sum or difference, allowing both independently adapted late masks in degree-balanced pieces. Development run [49694416524](https://github.com/Su-long-ai/math/actions/runs/49694416524/job/153075951580) checked 43,446 exact true off-diagonal comparisons.
+* The [literal fourth cofactor](../notes/polylog-friable-energy-actual-fourth-cofactor-arcs.md#5-pay-the-whole-same-w-frame-comparison-by-using-both-moving-roots) now pays the whole genuine same-cofactor, same-long-frame cross-label angular comparison. The different-cofactor raw-angle average is a different test; no common long-frame supply is known.
+* The [balanced plane census](../notes/polylog-friable-energy-balanced-plane-height.md) treats independent small kernel vectors and very high genuine rank-two rows, plus the supporting geometry. The [growing exact product supply](../notes/polylog-friable-energy-growing-balanced-collisions.md) forces giant genuine balanced components, while the [top-prime obstruction](../notes/polylog-friable-energy-top-prime-autocorrelation-obstruction.md) retains the desired AP and private-prime features without full smooth cofactors.
+
+The selected target remains open. The best global bound is unchanged. No third-party claim or submission was made.

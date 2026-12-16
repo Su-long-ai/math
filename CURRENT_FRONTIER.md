@@ -30,7 +30,7 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
-[Current resume checkpoint](checkpoints/polylog-friable-energy-2026-12-15-native-moments.md) (01:18 UTC, 16 December): verified source revisions, the latest primitive conductor work, and the signed same-source continuation target.
+[Current resume checkpoint](checkpoints/polylog-friable-energy-2026-12-15-native-moments.md) (01:44 UTC, 16 December): verified source revisions, the latest primitive conductor work, and the signed same-source continuation target.
 
 [Compensated one-shore tangent](notes/polylog-friable-energy-compensated-tangent-gram.md): the highest old Fourier key reads only the next total-score digit; a genuinely deeper quadratic gate has an exact primitive average and an explicit coarse same-score floor for arbitrary joint restrictions. Its full weighted mark ledger is still above the target exponent.
 
@@ -39,6 +39,10 @@ not an input that already implies it.
 [One natural scalar line](notes/polylog-friable-energy-scalar-mellin-line.md): a genuine untrimmed integer-time carrier has optimal off-equality squared noise for every fixed pure power and a bounded-degree polynomial family. The plus/mixed signs and completed Mellin geometry do not yet give a signed sparse upper. [All-four-odd carrier](notes/polylog-friable-energy-four-odd-carrier.md) is an independently exact algebraic alternative with an explicit local-to-large-phase alias barrier.
 
 [Actual fourth cofactor and unpaid angular cells](notes/polylog-friable-energy-actual-fourth-cofactor-arcs.md): sharper full-modulus pivoting in the repeated-short-triple estimate, a literal $w$-divisibility projection, and an improved combined progression/rotation cap. This still lacks positive common-long-frame supply.
+
+[Two rooted late-weight orientations](notes/polylog-friable-energy-rooted-late-sum.md): an exact crossed-sum realignment, with a signed square-root degree bound on balanced blocks, complements the existing difference graph. [Actual fourth cofactor §5](notes/polylog-friable-energy-actual-fourth-cofactor-arcs.md#5-pay-the-whole-same-w-frame-comparison-by-using-both-moving-roots) pays every same-$w$, same-long-frame cross-$q$ comparison by the true two-coordinate affine bound. Neither produces the missing source.
+
+[Balanced rational planes](notes/polylog-friable-energy-balanced-plane-height.md) pay low-height private kernel planes, very high primitive rank-two planes, and genuine supporting or shallow rows. [Growing balanced reallocations](notes/polylog-friable-energy-growing-balanced-collisions.md) show that actual product matching at order near $\sqrt{\log T}$ must use giant mostly distinct-root balanced components; there is no exclusion of those components. [Literal top-prime norm obstruction](notes/polylog-friable-energy-top-prime-autocorrelation-obstruction.md) matches true integer autocorrelation, AP caps and even polynomial private top-bank factors, but not full smooth root cofactors or the extremal law.
 
 [True Gram paths and rainbow cycles](notes/polylog-friable-energy-true-gram-paths.md): a joint extremal envelope, row-adaptive gcd trimming even on the same masked trace, and fixed-length private Perron paths with an exact multiplicatively twisted receiver. No transfer from the honest preserved PC source to a signed sparse upper.
 
