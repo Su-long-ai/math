@@ -358,3 +358,36 @@ adaptive Hölder and parameter inequalities. The Fourier integral
 checks use finite numerical quadrature. This is not a pointwise
 upper for the paired root source. Next look for a way to retain
 its sign or to control the diffuse native address tail separately.
+
+## Verified addition at 18:12 UTC
+
+[Exact product-profile pins](../notes/polylog-friable-energy-exact-profile-pins.md).
+Using the same real cluster, increase the sample size to
+\(k\asymp L^\alpha,\ \alpha>7/2\). Track only the high inclusion
+pins and allow their derivative budget to vary during the doublings.
+The log of the number of true product profiles is \(O(L^{3/2})\);
+the resulting exact Vandermonde recovery costs \(o(k)\) pins.
+A prime-power Newton filter gives a cheaper exact projection for
+small modular addresses. The almost full-rank supply does not
+on its own provide a vector violating a projected test.
+
+    python3 -B experiments/polylog_friable_exact_profile_pins.py
+
+Passed 1,471 integer expansions, including 288 nonzero evaluations,
+106 profile pins, 1,880 pin extensions, 64 integer Vandermonde
+rows and 4,550 prime-power Newton filters. These are algebra checks,
+not a proof of the main asymptotic claim.
+
+Public upstream check: at 17:51 UTC the
+[official record](https://www.goldbach.tech/api/task?lemma=L-goldbach-polylog-friable-dyadic-additive-energy)
+still returned unproved, unresolved, zero active claims, zero pending
+verifications and three historical releases. In the
+[Goldbach upstream repository](https://github.com/CGandGameEngineLearner/goldbach-proofs)
+the exact-ID PR search returned no result; the
+[issue mention in §5](https://github.com/CGandGameEngineLearner/goldbach-proofs/issues/9721)
+is finite enumeration, not a counterexample or a proof. The ID
+was not found in the
+[pinned public catalogue snapshot](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/f2cd408e3591a71fa2985829072077e64aceec01/research/gaps.json);
+do not infer a status change from that absence. The official
+API still supplied the exact quantified statement. No claim or
+submission has been made to the upstream project.
