@@ -489,3 +489,77 @@ factor \(K_\gamma\). This pays the strict **cross-source**
 nonzero kernel, not the same-source physical rank.
 In particular it does not turn the relative absolute moment
 estimate into an absolute bound for the tilt.
+
+## 10. Relative absolute dilation bound with a native mark kept on the physical diagonal
+
+This is a restricted reuse of the independent
+[absolute short-dilation comparison](https://github.com/Su-long-ai/math/blob/5f52faacc53126bce99e75193b2af9b452a315b4/notes/polylog-friable-energy-absolute-dilation-gram.md),
+not a modification of that branch. It pays a genuinely large-label
+sector for which its standalone address estimate would charge the
+entire diagonal label menu.
+
+Use primitive true native difference books \((ad,be)\),
+\(h=ad-be\ne0\), with actual smooth factors \(a,b\le U\) and
+\(d,e\le D\), and fix a smooth label \(S\mid h\) on units.
+Choose an additional address modulus \(R\mid S\) in this
+book, with \(S/R\le T^\epsilon\). Count two true books with
+the same \((h,S,R,ad\bmod R)\), weighted by \(S^\gamma\).
+Thus this section only treats those inputs where nearly all
+of the **native** label also divides the true crossed score
+of the comparison. The physically identical books are allowed.
+Write \(T\) for actual outer height (ignore subpower slack in
+\(DU\asymp T\)).
+
+As in the independent bound, group the books by the two
+multiplier dyads and the dyad of \(g=(a,b)\), and use Cauchy
+over the ordered color \((a,b)\) **inside** each such group
+at a fixed \((h,S,R,\text{address})\). Its color count is
+\(\ll X^{o(1)}(V_1V_2/G)^{1/3}\); grouping before Cauchy
+keeps the honest gcd cost when \(G\) is large. In a same-color
+comparison,
+\[
+ d-d'=b_0k,\qquad e-e'=a_0k,\qquad a_0=a/g,\quad b_0=b/g .
+\]
+The fixed address implies \(R\mid k\), because \(a,b\)
+are units at \(R\). For \(k\ne0\), the literal differences
+\(n_1=b_0k,n_2=a_0k\) therefore retain \(R b_0\mid n_1\)
+and \(R a_0\mid n_2\), respectively. More explicitly, after
+replacing \(S^\gamma\) by \(T^{\gamma\epsilon}R^\gamma\),
+for each actual same-color pair the number of possible S's
+on its actual h and of their addresses is divisor-many.
+Similarly the possible R's divide the actual nonzero k.
+A pointwise positive enlargement may now drop the native
+\(S\)-congruence **in this nonzero term only**. The same
+sum using \(R^\gamma\le(n_1)_B^\gamma b_0^{-\gamma}\)
+and its reverse, Cauchy over the two difference arrays,
+and the genuine weighted difference square count give
+\(X^{o(1)}K_\gamma D^\beta U^{1-\gamma}
+T^{\gamma\epsilon}\), exactly the nonzero gcd-bin
+calculation of the independent comparison.
+
+For \(k=0\), the comparison is one literal book and **still**
+has \(S\mid h\ne0\); this mark is not an arbitrary address
+on a physical diagonal. Restoring actual products (any
+multiple factorizations are divisor-many) pays it by the
+primitive tilted pair trace \(X^{o(1)}K_\gamma T^{\beta_0}\).
+The color count is at most \(X^{o(1)}U^{2/3}\).
+Thus the whole selected receiver is bounded by
+\[
+ X^{o(1)}K_\gamma
+   \bigl(D^\beta U^{1-\gamma}T^{\gamma\epsilon}
+         +T^{\beta_0}U^{2/3}\bigr).
+\]
+The first term needs the higher envelope; the diagonal
+does not encode an independent new claim about it.
+
+For example \(U=T^{.00012}\), \(D=T^{.99988}\), and
+\(\epsilon=.000005\) give the two exponents .749796674
+and .74968 (up to subpowers). Both are strictly below .7498.
+There is no upper restriction on the native size of S in
+this sector. For \(R=S\) the result reads: if all four
+root values are congruent at an arbitrary large strict
+native label, the actual tilted receiver pays, diagonals
+included. Neither a nonoverlapping crossed label nor the
+general large native-label singleton sector has been
+manufactured by this calculation; the unmarked target is
+not proved.
