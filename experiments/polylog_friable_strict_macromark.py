@@ -4,7 +4,7 @@
 from collections import Counter, defaultdict
 from fractions import Fraction
 from itertools import product
-from math import gcd
+from math import gcd, isqrt, log
 
 
 def factor_ymask(n, primes):
@@ -235,6 +235,86 @@ def rich_address_transport():
     assert checks>0
     return checks
 
+
+def closed_small_owner_margin():
+    beta,gamma,b=map(Fraction,("0.7498","0.29","0.3334"))
+    C=b+Fraction(1,6)-beta/2
+    theta=(beta+gamma-1)/2
+    g,h,sigma=map(Fraction,(".005",".005",".09"))
+    sX=beta-Fraction(2,3)-b*g-(b-Fraction(1,3))*h-(gamma+Fraction(1,3))*sigma
+    sY=beta-Fraction(2,3)-(b-Fraction(1,3))*g-b*h-(gamma+Fraction(1,3))*sigma
+    gap=sX+sY-2*C*(g+h)/(3*theta)
+    assert min(sX,sY)>0 and gap>Fraction(8,1000)
+    # Independent spread check with small addresses but high full rows.
+    m=(beta+gamma)/2-b-Fraction(1,6)
+    g,h,sigma,r=map(Fraction,(".02",".01",".12",".09"))
+    spread=-m*(g+h)+gamma*sigma-max(0,r-sigma/3)
+    assert -m*(g+h)+gamma*sigma>0 and spread<0
+    return sX,sY,gap,spread
+
+
+def exact_synthetic_lattice():
+    A,B,k=4,25,257
+    primes=(11,13,17)
+    S=11*13*17
+    M=10*k
+    depth=2
+    T=M*S*27**depth*B*16
+    y=int(log(T)**1.5)
+    assert max(primes)<y<k and all(k%a for a in range(2,isqrt(k)+1))
+    rs=[]
+    for p in primes:
+        loc=[r for r in range(p) if (M*r+1)%p not in (0,B*k%p)][:2]
+        assert len(loc)==2
+        rs.append(loc)
+    inv=pow(B*M,-1,S)
+    ctr_x=(3*T//(4*A*M*S))*S
+    ctr_y=(3*T//(4*B*M*S))*S
+    digs=[sum(c*27**j for j,c in enumerate(rr))
+          for rr in product(range(3),repeat=depth)]
+    values_x,values_y=set(),set()
+    words=checks=not_smooth=0
+    pair_set=set()
+    for residue in product(*rs):
+        r=sum(z*(S//p)*pow(S//p,-1,p)
+              for p,z in zip(primes,residue))%S
+        w=(-(A*(M*r+1)+B)*inv)%S
+        xs=[M*(ctr_x+r+S*n)+1 for n in digs]
+        ys=[M*(ctr_y+w+S*n)+1 for n in digs]
+        values_x.update(xs)
+        values_y.update(ys)
+        for x,z in product(xs,ys):
+            a,b,c,d=A*x,B*z,A*(x-B*k),B*(z+A*k)
+            assert T//2<min(a,b,c,d)<=max(a,b,c,d)<=T
+            assert a+b==c+d and a-c==d-b==A*B*k
+            assert (a+b)%S==0 and gcd(a*b*c*d,S)==1
+            assert gcd(a,c)==A and gcd(b,d)==B
+            assert primitive((a,b,c,d))==1 and all_distinct((a,b,c,d))
+            assert ((A*x-B*z)**2+4*A*B*x*z)%(S*S)==0
+            assert (x,z) not in pair_set
+            pair_set.add((x,z))
+            words+=1
+    for p in primes:
+        sq={t*t%(p*p) for t in range(p*p) if t%p}
+        vals={-4*A*B*(t*pow(2*A,-1,p*p))*(-t*pow(2*B,-1,p*p))%(p*p)
+              for t in range(p*p) if t%p}
+        assert vals==sq and len(vals)==(p*p-p)//2
+    factor_primes=[i for i in range(2,y+1)
+                   if all(i%j for j in range(2,isqrt(i)+1))]
+    for stock in (values_x,values_y):
+        assert len(stock)==len(digs)*2**len(primes)
+        for x in stock:
+            if factor_ymask(x,factor_primes)[1]!=1:
+                not_smooth+=1
+            for d in (1,3,9,27,11,13,17,S,3*S,9*S,27*S,S*M,27*S*M):
+                for J in (1,3,9,27,100):
+                    n=sum(x+d*i in stock for i in range(J))
+                    assert n**3<=216*y*J
+                    checks+=1
+    assert words==len(digs)**2*2**len(primes)
+    assert not_smooth>0 and checks>0
+    return words,checks,not_smooth
+
 def fine_digits():
     r=101
     c=(r-1)//2
@@ -261,5 +341,7 @@ if __name__=="__main__":
     print("actual cross-core words, tags, rough core, covered, uncovered:", *true_cross_core())
     print("old and promoted rich-address exponents:", *rich_address_margins())
     print("genuine rich-address internal owner transfers:", rich_address_transport())
+    print("all-profile small-owner margins and spread:", *closed_small_owner_margin())
+    print("synthetic exact lattice words, AP tests, nonfriable controls:", *exact_synthetic_lattice())
     print("exact macro transfer, conditional trace and small-cap margins verified")
     print("fine cubic-base digit numerator and energy:",*fine_digits())

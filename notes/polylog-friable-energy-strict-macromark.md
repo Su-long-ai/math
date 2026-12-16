@@ -756,3 +756,90 @@ address** sector beyond the prior rough-core gate; it does
 not create richness in the remaining one-low or both-low
 actual address profiles. In particular the finite genuine
 singleton examples are not discarded.
+
+## 10. Small owners: the absolute low-address budget closes the split
+
+The rich-address hypotheses in section 9 can be removed in
+another genuine parameter region. Retain all its fixed
+parameters, put \(\rho=g+h\), and dyadize actual normalized
+address degrees \(R_X\asymp T^{r_X}\),
+\(R_Y\asymp T^{r_Y}\). These count the true unit books of
+an address, rather than arbitrary extra vertices of a
+sum-compatible graph.
+
+There is an **absolute** one-low-address charge:
+\[
+ E_{\rm slice}\ll X^{o(1)}
+ T^{2/3+(b-1/3)g+b h+(\gamma+1/3)\sigma+r_Y},               \tag{10}
+\]
+and its reverse. Fix actual \(G\) and the first actual
+normalized book at height \(T/G\); there are at most
+\((T/G)^{2/3}X^{o(1)}\) signed pairs. The other \(H\) is an
+actual divisor of that book's nonzero score \(u\); \(S\)
+has the honest \(S^{1/3}X^{o(1)}\) smooth menu, and the
+matching address on Y is uniquely pinned by the actual
+cross congruence. Use the genuine Y address degree as an
+upper bound. Summing the actual \(G\) bank proves (10).
+Alternatively, in a dyad of full primitive Y degree
+\(T^{d_Y}\), one may replace \(\sigma/3+r_Y\) by
+\(\min(\sigma/3+r_Y,d_Y)\): choose the whole Y book
+instead and recover \(S\) from the literal true nonzero
+crossed score of the original proper word.
+
+Consequently trajectories not already paid with a fixed
+absolute margin in (10) and its reverse must have
+\[
+ r_X+r_Y\ge
+ 2(\beta-2/3)-(2b-1/3)\rho-2(\gamma+1/3)\sigma
+                   -O(\epsilon)
+\]
+for an arbitrarily small fixed slack. The individual
+thresholds differ by at most \(\rho/3\).
+If, with fixed margin,
+\[
+ 2(\beta-2/3)-2(\gamma+1/3)\sigma
+       > \left(2b-\frac13+\frac{2C}{3\vartheta}\right)\rho,
+                                                                  \tag{11}
+\]
+both surviving actual address rows are polynomially rich.
+Indeed the sum threshold then exceeds
+\(2C\rho/(3\vartheta)>\rho/3\), so both individual
+thresholds are positive. At \(\rho=0\) use the equal
+thresholds. Choose \(\nu_X,\nu_Y\) arbitrarily slightly
+below \(3r_X,3r_Y\) in (9). Keeping just the two
+promoted legs turns (9) into
+\(C\rho-(3\vartheta/2)(r_X+r_Y)+O(\epsilon)<0\).
+This proves a relative fixed saving on **all genuine
+address profiles** in (11), with the low-address parts
+paid absolutely. For example \(\rho=.01,\sigma=.09\)
+is inside this new range even if \(q=0\); for these
+values the excess on the left of (11) is more than .008.
+No claim is made that all very large strict labels satisfy
+this height inequality.
+
+A separate spread gate can be useful even when (11) fails.
+Let \(T^{d_X},T^{d_Y}\) be the true **full normalized**
+row degrees and assume the retained address degrees
+are at most \(T^{-e_X},T^{-e_Y}\) times the corresponding
+full degrees. For fixed \(G,H,k,S\), Cauchy on the
+bijectively matched addresses gives a factor
+\(T^{-(e_X+e_Y)/2}\) relative to the product of full
+row degrees: on a retained arm,
+\(\sum_r X_r^2\le T^{-e_X}R_{\text{full},X}^2\), and
+similarly on Y. Summing over the genuine full \(S\)-bank
+costs at most \(T^{\sigma/3+o(1)}\). One can also
+drop address restrictions and use the divisor bound on
+the original literal crossed score as in section 8.
+Taking the better of these two separate estimates gives
+relative exponent
+\[
+ -m\rho+\gamma(\sigma-q)
+          -\big[(e_X+e_Y)/2-\sigma/3\big]_+.
+\]
+This step specifically includes the \(S\)-bank loss;
+a gain for one fixed \(S\) is not a free gain for all
+labels. In particular it pays some genuinely small
+address cells on rich full normalized rows without
+treating their diagonal as proper. It does not pay the
+entire both-small-full-row or intermediate large-label
+range.

@@ -40,6 +40,9 @@ The [full native unit-core comparison](notes/polylog-friable-energy-strict-macro
 
 The [rich crossed-address receiver](notes/polylog-friable-energy-strict-macromark.md#9-a-genuinely-rich-crossed-address-can-promote-itself) now pays a genuine larger-label sector by creating a same-axis strict label plus a real owner inside each already-rich normalized address. It does not manufacture that richness on the surviving sparse address rows.
 
+The [small-owner full profile bound](notes/polylog-friable-energy-strict-macromark.md#10-small-owners-the-absolute-low-address-budget-closes-the-split) now pays low genuine address rows absolutely and the surviving rich rows relatively, covering another crossed-label domain without an address-degree hypothesis. The [genuine integer lattice shadow](notes/polylog-friable-energy-crossed-lattice-shadow.md) calibrates the bare AP/product baseline, not the fully friable bound.
+
+
 
 
 [Genuine tagged singleton and native owner transport](notes/polylog-friable-energy-tagged-singleton-transport.md): at the actual cutoff (p=23) every chart is a tagged singleton even in the full permitted stock, with strictly unit score labels alone. Two crossed proper comparisons on the same true class recover their full divisor history exactly.
