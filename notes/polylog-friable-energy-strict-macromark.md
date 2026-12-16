@@ -435,3 +435,147 @@ native \(G_1G_2\) is negligible. It does not give rich
 alternate **aligned congruence** classes after switching
 a large old unit-score label. The latter remains a genuine
 low-overlap source obstruction.
+
+
+## 7. Asymmetric native owner and strict exponents
+
+One can place exponent \(b=.334>1/3\) on the actual two
+internal native gcd factors while keeping \(\gamma=.270\)
+on the actual smooth unit score component. This stronger
+same-axis potential is still bounded up to subpowers
+relative to the strict single-score envelope at
+\(\beta=.748\), using the primitive weighted trace
+of section 4 at \(\beta_0=.743\).
+
+Write \(G_1,G_2\) and \(u,v\) as in section 6. Exact
+native mixed weight is \((G_1G_2)^b(k_B)^\gamma\).
+On two high normalized rows the same Schur bound applies,
+since
+\(u_B v_B=G_1G_2(k_B)^2\);
+the exponent of \(G_1G_2\) is
+\(b+1/6-(\beta+\gamma)/2=-1/120\).
+These are genuine primitive normalized rows at the true
+reduced heights; only a bounded number of pair partners
+are degenerate when a row is high.
+
+At height \(T\) and fixed dyads \(D_1,D_2\) of the two
+actual gcds, suppose the second normalized row has at most
+\(R\) witnesses. Choosing the first normalized actual book
+and using the **total true strict pair trace** gives
+\[
+ K_R T^{\beta_0} R
+        D_1^{b+1/3-\beta_0} D_2^{b-\gamma}X^{o(1)} .
+\]
+Indeed \(G_2\mid u\) divisor-many, and
+\((G_1G_2)^b(k_B)^\gamma
+=G_1^b G_2^{b-\gamma}(u_B)^\gamma\).
+The actual \(G_1\)-menu was summed at its stated smooth
+size. The reverse bound is also true.
+If both rows are bounded, the geometric mean has exponent
+\((2b+1/3-\beta_0-\gamma)/2<0\) on each gcd.
+At a very small first normalized height the elementary
+pair trace suffices with the fixed exponent margin.
+
+If the first row is bounded and the second has degree
+dyad \(R\) high enough to pay improper neighbors,
+the direct proper reverse charge gives
+\[
+ K_R T^\beta R^{-1}
+        D_1^{b-\gamma}D_2^{b+1/3-\beta}X^{o(1)} .
+\]
+For each actual \(G_2,v\), the other \(G_1\mid v\)
+divisor-many and its low normalized first book is
+bounded. The many second books are paid by their
+proper same-score square, losing \(R^{-1}\);
+their strict unit score has true smooth weight \(v_B^\gamma\).
+This proves the reverse charge without postulating a
+uniform density in arbitrary modular rows. Combine it
+with the total-trace bound by geometric mean. The height
+exponent is \((\beta+\beta_0)/2=.7455\); the two gcd
+exponents are
+\((2b+1/3-\gamma-\beta_0)/2\) and
+\((2b+1/3-\gamma-\beta)/2\), both strictly negative.
+All normalized row degrees here are those of the actual
+book stock, and one may bound a substock by its full row.
+
+Consequently there is an even simpler conditional
+promotion on an **old aligned input chart**. Start with
+a strict label \(D\) on the aligned first-coordinate
+difference and genuine same-\(A\) macromark supply
+in the old physical residue classes. After that physical
+re-pairing, the new literal difference has both the
+strict \(D\) and a genuine native owner \(A\) in the
+**same orientation**: the two first roots are multiples of
+\(A\) and the opposite roots are units at \(A\) since
+\(A\) was taken outside the literal old score. Any true
+primitive common peel is a unit at \(AD\).
+The mixed same-axis upper thus pays the source comparison
+with an extra \(U^b\) in weight. With incoming macromark
+count \(\gg K_R T^\beta U^{-1/3}X^{-o(1)}\), this alone
+gives a contradiction by \(b>1/3\), without the two
+projected diagonal steps. The proof does not show that
+the aligned classes supply this many actual macromarks.
+In particular when one instead starts from a native
+hot \(D\)-score class, a new owner on another orientation
+is **not** in this same-axis mixed envelope. That candidate
+cross-weight merge is still open.
+
+
+### A restricted cross-axis envelope
+
+There is a separate small-label sector where the old strict
+label on the alternate axis can be retained. It does not
+follow directly from the same-axis bound. In a signed
+difference chart take the actual owner scales \(G,H\),
+then the normalized scores \(u=Hk,v=Gk\).
+A strict label \(S\) on the crossed sum links the two
+true root addresses by
+\(G x+ H z\equiv0\pmod S\), where \(x,z\) are the
+corresponding first/second normalized roots. Thus the
+address class modulo \(S\) of one side pins the other
+one exactly. Same-address comparisons keep \(S\) as
+a genuine foreign difference of units, while the
+two normalized native scores retain the strict \(H\)
+and \(G\) labels respectively. On proper rows one may
+pay \(\max(S,H)^\gamma\) in the short norm and
+\(\max(S,G)^\gamma\) in the long. If paying \(H\)
+or \(G\) alone instead of \(S\), recover old \(S\)
+as a divisor of the genuine **nonzero** foreign
+difference, not as an arbitrary class label.
+
+Writing \(g,h,\sigma\) for the size exponents of
+\(G,H,S\), the resulting proper Schur exponent
+relative to \(K_R T^\beta\) is
+\[
+ (b+1/6-\beta/2)(g+h)
+ -\frac{\gamma}{2}([g-\sigma]_++[h-\sigma]_+).
+\]
+For example it is strictly negative for
+\(g>0,\ \sigma\le .03g\) at the stated parameters,
+independently of \(h\). This calculation alone
+does not pay the same-address diagonals.
+
+For moderate owner scales and sufficiently small \(S\)
+the diagonals can also be paid. On the \(X\) leg with
+height \(T/G\), if \(H\ge S\) its actual native
+unit score is divisible by \(H\), so the conditional
+strict pair trace bounds the degeneracies by
+\[
+ K_R (T/G)^{\beta_0} (S/H)^\gamma
+        S^{1/3} X^{o(1)}.
+\]
+At fixed true book the \(H\) menu is divisor-many;
+the \(S^{1/3}\) factor is the arbitrary foreign
+label menu on a degeneracy. Relative to the proper
+norm bound this costs
+\(T^{-(\beta-\beta_0)(1-g)+\sigma/3}\).
+If \(H<S\), use the ordinary pair inventory instead:
+the relative power is at most
+\(T^{-(\beta-2/3)(1-g)+(\gamma+1/3)\sigma}\).
+Reverse \(G,H\) for the other leg. Thus, for example,
+if \(g,h\le.5,\ \sigma\le .005,\ \sigma\le .03g\)
+and \(g\) is bounded below, all of these actual
+cross-mixed terms are paid. There is no implication
+for large \(S\) at balanced scales: if \(S\) is
+already larger than both normalized heights their
+tagged residue rows can genuinely be singletons.

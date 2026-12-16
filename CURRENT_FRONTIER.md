@@ -30,7 +30,7 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
-[Current resume checkpoint](checkpoints/polylog-friable-energy-2026-12-15-native-moments.md) (07:31 UTC, 16 December): strict/full native-envelope comparison, a weighted high-overlap product-pair inverse, and genuine rough-shape sectors. The actual input aligned-class mass in low overlap remains unpaid.
+[Current resume checkpoint](checkpoints/polylog-friable-energy-2026-12-15-native-moments.md) (07:37 UTC, 16 December): asymmetric same-axis strict/owner envelope and a small cross-label sector. Macromark transport no longer needs projected comparisons in the aligned chart, but actual low-overlap aligned input supply remains unpaid.
 
 [High-overlap product-pair and lattice inverse](notes/polylog-friable-energy-overlap-lattice.md): the genuine weighted sector at (J\gtrsim T) and additional retained-score slices are paid without any tagged-neighbor assumption. [Rough-shape transports](notes/polylog-friable-energy-rough-shape-transports.md) give separate actual fixed-cofactor and short-mismatch sectors.
 

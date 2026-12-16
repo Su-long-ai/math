@@ -780,3 +780,10 @@ exact exponent arithmetic. No global proof or external action.
 - Four-edge true product pair (ad/J,bc/J) has nonzero score s h/J and preserves the original strict tag. Its inverse is a genuine rank-two congruence lattice with smooth AP cost (1+J/max(|s|,|h|))^{2/3}, paying all j≥1 at macroscopic selected score and an extra retained-unit-factor band. This is all row degrees, not a singleton presumption.
 - Short rough parts, exact same rough quotient, and paired short true rough mismatch produce separate positive transformed sectors. A second exact synthetic model tests the specific one-label source with no aligned same-A witness despite hot real native rows, arbitrary-step AP cap and available actual macros; its squarefree roots are not asserted fully smooth.
 - [Exact branch regressions](https://github.com/Su-long-ai/math/actions/runs/49744226364/job/153239897268) checked 33,160 real product maps, the reduced lattice, and actual shape transforms. Main smooth-energy target **OPEN**.
+
+
+## 07:37 UTC, 16 December: asymmetric native owner transfer and its exact scope
+
+- The single strict score envelope at .748 also pays the full native mixed potential with owner exponent .334 and unit exponent .270. Both high real Schur and low real row profiles have an exact negative label exponent via the .743 primitive pair trace; one-low/high uses geometric mean of the true trace and a proper norm.
+- Therefore same-A comparisons in an aligned source class already produce owner A and old unit D in the same real score. The positive .334−1/3 gain needs no projected comparison. It still does not furnish the incoming same-A comparisons.
+- Cross orientation owner/strict weights are separate. Only a small-foreign-label, moderate-owner sector has been paid, including its actual tagged trace using the same conditional .743 bound. The more general cross-active labels or old aligned singleton mass remains open. [Strict macro proof](../notes/polylog-friable-energy-strict-macromark.md#7-asymmetric-native-owner-and-strict-exponents).

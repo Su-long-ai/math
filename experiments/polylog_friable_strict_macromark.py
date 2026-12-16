@@ -122,6 +122,15 @@ def rational_margins():
     cut=Fraction(67,100)
     assert (1+k-b0)/(2*c-a1)<cut<(b0-c)/(a1+c)
     assert b0>Fraction(5,9)+2*a1/3+k*(a1+c)
+    # Mixed owner + native strict single-score estimates on all row degrees.
+    assert a+c/2-(b+a1)/2 == -Fraction(1,120)
+    assert (2*a+c-b0-a1)/2 == -Fraction(7,1200)
+    assert (b+b0)/2==Fraction(1491,2000)<b
+    # Small foreign strict tag sector: even the genuine two diagonals pay.
+    g,h,z=Fraction(4,100),Fraction(1,2),Fraction(1,1000)
+    proper=(a+c/2-b/2)*(g+h)-a1*(max(0,g-z)+max(0,h-z))/2
+    assert z<=Fraction(3,100)*g and proper<0
+    assert -k*(1-g)+z/3<0 and -k*(1-h)+z/3<0
 
 
 def fine_digits():
