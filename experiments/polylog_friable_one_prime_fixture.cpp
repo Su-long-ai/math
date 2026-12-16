@@ -534,17 +534,35 @@ static std::pair<int,int> decode_rate_pair(i64 rate,i64 M,int max_j,int t,int si
 struct PrimitiveDoubleRate {
     std::map<std::array<i64,3>,std::array<int,4>> high,low;
     i64 checked=0,primitive=0,positive=0,negative=0,low_aliases=0;
+    i64 nonunit=0,zero_local_plane=0,primitive_subbank=0;
     void take(int t,bool dyadic,int n,int a,int b,int c,int x) {
         assert((a-x)%n==0&&a+b==x+c&&a!=x);
         if(n==1) return;
         const int j=(a-x)/n,D=n/std::gcd(n,std::abs(j));
         const int max_j=(dyadic ? (t-1)/2 : t-1)/n;
-        const i64 M=i64(D)*D;
+        const i64 M=i64(n)*n;
         if(M<=2*i64(max_j)*t||M<=t) return;
-        const i64 r1=actual_square_rate(n,D,a,x),r2=actual_square_rate(n,D,c,b);
+        const i64 r1=actual_square_rate(n,n,a,x),r2=actual_square_rate(n,n,c,b);
         const int sign=j>0 ? 1 : -1;
-        auto [j1,x1]=decode_rate_pair(r1,M,max_j,t,sign);
-        auto [j2,b2]=decode_rate_pair(r2,M,max_j,t,sign);
+        const i64 H=std::gcd(r1,M),C=M/H;
+        assert(H==std::gcd(r2,M)&&H==std::gcd(i64(std::abs(j)),M));
+        assert(H<=max_j&&C>t);
+        auto [j1,x1]=decode_rate_pair(r1/H,C,int(max_j/H),t,sign);
+        auto [j2,b2]=decode_rate_pair(r2/H,C,int(max_j/H),t,sign);
+        j1*=int(H);j2*=int(H);
+        if(H>1) ++nonunit;
+        int rest=n;
+        for(int q=2;q<=rest;++q) if(rest%q==0) {
+            rest/=q;
+            if(H%(i64(q)*q)==0) { ++zero_local_plane;break; }
+        }
+        const i64 M_sub=i64(D)*D;
+        if(M_sub>2*i64(max_j)*t&&M_sub>t) {
+            const auto sub1=decode_rate_pair(actual_square_rate(n,D,a,x),M_sub,max_j,t,sign);
+            const auto sub2=decode_rate_pair(actual_square_rate(n,D,c,b),M_sub,max_j,t,sign);
+            assert(sub1.first==j1&&sub1.second==x1&&sub2.first==j2&&sub2.second==b2);
+            ++primitive_subbank;
+        }
         const int da=std::gcd(a,x),db=std::gcd(c,b),common=std::gcd(da,db);
         assert(j1==j/da&&x1==x/da&&j2==j/db&&b2==b/db);
         const int j0=sign*std::lcm(std::abs(j1),std::abs(j2));
@@ -552,9 +570,9 @@ struct PrimitiveDoubleRate {
         const int rx=x1*(j0/j1),rb=b2*(j0/j2);
         const std::array<int,4> word{rx+n*j0,rb,rb+n*j0,rx};
         assert((word==std::array<int,4>{a/common,b/common,c/common,x/common}));
-        const auto hi=high.emplace(std::array<i64,3>{D,r1,r2},word);
+        const auto hi=high.emplace(std::array<i64,3>{n,r1,r2},word);
         assert(hi.second||hi.first->second==word);
-        const auto lo=low.emplace(std::array<i64,3>{D,r1%D,r2%D},word);
+        const auto lo=low.emplace(std::array<i64,3>{n,r1%n,r2%n},word);
         low_aliases+=(!lo.second&&lo.first->second!=word);
         ++checked;primitive+=(common==1);positive+=(sign>0);negative+=(sign<0);
     }
@@ -709,7 +727,9 @@ static void matching_axis_ledger(const Sieve& sieve,int t,int p,int y,bool dyadi
             std::cout<<"MATCH_DOUBLE_RATE T="<<t<<" p="<<p<<" n="<<n
                <<" dyadic="<<dyadic<<" q3_readings="<<rate.checked
                <<" primitive="<<rate.primitive<<" positive="<<rate.positive
-               <<" negative="<<rate.negative<<" normalized_distinct="<<rate.high.size()
+               <<" negative="<<rate.negative<<" effective_nonunit="<<rate.nonunit
+               <<" all_zero_local_rate="<<rate.zero_local_plane<<" primitive_subbank="<<rate.primitive_subbank
+               <<" normalized_distinct="<<rate.high.size()
                <<" q2_aliases="<<rate.low_aliases<<"\n";
             assert(row.sum_c==row.c && row.sum_b_off==row.b_off_all);
             assert(row.sum_donor_gpn==row.donor_gpn);
@@ -890,9 +910,32 @@ static i128 run(const Sieve& sieve,int t,int p,int y,bool dyadic=false,i128 full
     }
     return eo;
 }
+static void mixed_level_exact_readings(const Sieve& sieve) {
+    const int T=1<<18,p=13,n=17*19*23,j=17,k=n*j;
+    std::vector<int> mixed,old;
+    for(int z=1;z+k<=T;++z) if(sieve.lp[z+k]<p) {
+        if(z%p==0&&sieve.lp[z/p]<p) mixed.push_back(z);
+        if(sieve.lp[z]<p) old.push_back(z);
+    }
+    PrimitiveDoubleRate genuine;
+    for(int x:mixed) for(int b:old) genuine.take(T,false,n,x+k,b,b+k,x);
+    assert(genuine.checked==i64(mixed.size())*old.size());
+    assert(genuine.checked>0&&genuine.nonunit==genuine.checked&&genuine.zero_local_plane==0);
+    const int n2=11*13*17*19,k2=n2*11*11;
+    // Exact synthetic arithmetic test for a fully zero local rate mod 11^2
+    // after division by n2. No smoothness is asserted for these endpoints.
+    PrimitiveDoubleRate synthetic;
+    synthetic.take(k2+50,false,n2,k2+7,2,k2+2,7);
+    assert(synthetic.checked==1&&synthetic.nonunit==1&&synthetic.zero_local_plane==1);
+    std::cout<<"MATCH_MIXED_LEVEL T="<<T<<" p="<<p<<" n="<<n<<" short_j="<<j
+             <<" genuine_mixed_pairs="<<mixed.size()<<" genuine_old_pairs="<<old.size()
+             <<" genuine_words="<<genuine.checked<<" genuine_effective_nonunit="<<genuine.nonunit
+             <<" genuine_primitive_subbank="<<genuine.primitive_subbank
+             <<" synthetic_zero_local_only="<<synthetic.zero_local_plane<<"\n";
+}
 int main() {
     constexpr int largest=1<<17;
-    Sieve sieve(3*largest/2);
+    Sieve sieve(2*largest);
     for(int exp:{11,14,17}) {
         int t=1<<exp, y=int(std::pow(std::log(static_cast<long double>(t)),1.5L));
         auto it=std::upper_bound(sieve.primes.begin(),sieve.primes.end(),y);
@@ -901,5 +944,6 @@ int main() {
             run(sieve,t,*(it-j),y,true,full_eo);
         }
     }
+    mixed_level_exact_readings(sieve);
     std::cout<<"PASS: 18 exact cutoff cases; 48 matching-axis ledgers, 8 same-word alternate-sum audits, 8 exact raw-gap alternate comparisons, and primitive double-rate reconstruction.\n";
 }
