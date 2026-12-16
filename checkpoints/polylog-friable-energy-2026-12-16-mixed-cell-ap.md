@@ -718,3 +718,20 @@ envelope; the energy problem without these gates remains open.
 Passed three single-band fixtures, genuine short/large rays,
 rank-two step checks including nontrivial residual gcd, and
 5,448 signed pairs over 290 gaps with 4,292 four-root words.
+
+## Verified addition at 22:30 UTC
+
+[Two-sided incidence operator](../notes/polylog-friable-energy-scope-normalization.md).
+A mixed prime-and-bit channel, entropy-maximizing posterior
+decomposition, and deterministic synchronized deletion yield
+two separated clumps with smaller-side normalization of every
+prime. For every harmonic level up to a twentieth of a clump,
+the sum of the local coupling depths has operator norm
+\(O(rL^{1-\xi})\). This is a real operator estimate, not the
+needed simultaneous integral construction.
+
+    python3 -B experiments/polylog_friable_scope_normalization.py
+
+Passed 256 bit tests, 126 complementary scopes, exact deletion
+and covariance checks, and 18,451 harmonic-chain instances
+including 49 dense cases.
