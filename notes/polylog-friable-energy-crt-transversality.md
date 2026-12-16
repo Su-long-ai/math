@@ -617,3 +617,76 @@ discarding the paid low-spread books is the genuinely diffuse
 native color tail on the same large marked h; using a common
 relabelling *per pair* or silently bounding its support by L
 would invalidate the calculation.
+
+## 12. Forced true same-color dispersion on the native marked modulus
+
+The previous bounds also give a concrete contrapositive supply for a
+genuine strict excess, without choosing an external random modulus.
+Use \(U=T^{.00028}\) and allow any \(R\mid S\) with \(S/R\le T^{.00001}\).
+At each actual \((h,S)\) and fixed dyad/gcd bin, let \(b_c\) be the
+true count of books in its ordered color c, \(B=\sum_c b_c\), and
+\[
+ A(h,S)=\max_{R\mid S,\ S/R\le T^{.00001}}
+          \sum_c \max_{r\bmod R}\#\{\text{true c-books with }x=r\bmod R\}.
+\]
+At each row choose the maximizing R and align just the heaviest
+genuine class of each c as in §11. Such R may depend on \((h,S)\)
+and the bin. §10 applies with this selection: distinct R labels
+on any retained real input were already divisor-many, and
+the physical diagonal still keeps the original native S.
+Consequently
+\[
+ \sum_{h,S}S^\gamma A(h,S)^2
+          \ll X^{o(1)}K_\gamma T^{.749792}.
+\]
+The exponent .749792 is a slightly slack upper for .749791756,
+the first exponent of §10 for this U and epsilon; the diagonal
+obeys it as well.
+
+In a bin carrying true tilted mass
+\(\sum_{h,S}S^\gamma B^2\ge K_\gamma T^{.749799-o(1)}\),
+the rows with \(A>T^{-.000002}B\) have only
+\(T^{-.000003+o(1)}\) of that mass. Such a bin follows up to
+subpowers from a true near-extremizer at this height and the
+dyad/gcd partition; the assertion does not supply a
+near-extremizer if none exists. On every remaining actual row,
+choose one common color with probability \(b_c/B\), then sample
+a fixed number of actual books independently within that same
+color. For any eligible R and each pair of draws, the
+probability their first roots coincide mod R is at most
+\(\sum_c(b_c/B)(\max_r b_{c,r}/b_c)\le T^{-.000002}\).
+One can union over all eligible true divisors R at only a
+subpower cost. This conclusion pairs actual books with the
+same h,S and cofactor color, but never moves one book to an
+invented address.
+
+The same argument gives a genuine finite short-relation
+avoidance. For up to eight books in the common color and any
+nonzero integer coefficient vector of height \(T^{.0000001}\),
+condition on all but one draw with nonzero coefficient a.
+If a congruence is possible mod a divisor \(R\mid S\)
+with \(S/R\le T^{.000005}\), it puts that draw in a single
+physical class mod \(R/(R,a)\); this is an eligible modulus
+above because \((R,a)\le |a|\). The probability bound just
+proved applies to that class even if its location depends on
+all other draws. Union over the coefficient menu costs at
+most \(T^{.0000008+o(1)}\), leaving a fixed power.
+Thus almost every genuine sampled tuple avoids every such
+nonzero homogeneous integer relation modulo every such R.
+The same holds in the first normalized root coordinates:
+a fixed common color's multiplier of that coordinate is a unit at S.
+
+If S is squarefree, for any of these relations the actual
+good-prime product in S upon which it is nonzero exceeds
+\(T^{.000005}\) (otherwise its gcd with S contains an
+excluded divisor). A fixed finite list of J such relations
+therefore admits disjoint true prime packets each of size
+\(T^{.000005/(2J)+o(1)}\) from the corresponding good-prime
+sets: choose greedily, and the previously removed product is
+at most \(T^{.000005/2+o(1)}\). Individual primes are
+subpower-sized. This is a local nondegeneracy **supply** on
+the true native mark; it can be combined with a completed
+signed kernel only if that kernel's variables and lower
+transfer use these actual same-color books. It is not a signed
+four-factor bound and does not yet remove the coherent native
+rank term.
