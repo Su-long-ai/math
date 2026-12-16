@@ -705,3 +705,27 @@ primary repeat erased from both roots of the lower
 normalized book; the set of possible p can still have no
 second witnessed pivot, and the true comparator trace is
 not controlled by the new height cutoff.
+
+
+## 06:16 UTC: genuine erased-owner rows and tighter sector LP
+
+[Score singletons](../notes/polylog-friable-energy-score-singletons.md)
+shows a direct \(R^{-1}\) payment from actual proper pairs of
+pairs at the high normalized score. The exact LP improves
+the all-profile unit-tilted high-primary region to \(G\ge T^{.78}\);
+one-low repeat-only source is paid relative to the distinct unit-score
+envelope at all scales. If the true residual score quotient is
+smooth or its rough part is at most \(T^{.06}\), low rows also pay.
+Neither different envelope nor rough residual is silently removed.
+
+The complete literal-cutoff stock at \(T=154\) has a true middle-height
+erased valuation-one prime and both transported profiles singleton,
+even with both secondary gcds 1. The \(T=1375\) word also has both
+profiles singleton with a selected gcd product less than \(T\)
+and its erased transported book physically shorter. Exact compatible
+stars can preserve selected foreign labels, and with native strict
+unit tilt \(\gamma=a\) pay a polynomial opposite scale whenever a
+second real compatible neighbor exists. The degree-one words remain
+genuine. [Exact development CI](https://github.com/Su-long-ai/math/actions/runs/49732981623/job/153203261002)
+passed both witnesses, the real two-neighbor transfer, and the
+rational LP. The global target remains open.

@@ -1,0 +1,22 @@
+name: Genuine smooth score-singleton ledger
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/polylog-score-singletons
+      - main
+    paths:
+      - 'experiments/polylog_friable_score_singletons.py'
+      - '.github/workflows/polylog-score-singletons.yml'
+permissions:
+  contents: read
+jobs:
+  exact-score-singletons:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify actual smooth full-row singleton witnesses and exponent LP
+        run: python3 experiments/polylog_friable_score_singletons.py
