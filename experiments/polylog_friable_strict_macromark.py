@@ -784,7 +784,7 @@ if __name__=="__main__":
         delta=abs(minor(i,j))
         assert delta>0
         g=gcd(*(abs(minor(k,l)) for k,l in pairs))
-        gi=primitive(tuple(abs(minor(i,k)) for k in range(4) if k!=i))
+        gi=gcd(*(abs(minor(i,k)) for k in range(4) if k!=i))
         assert (g*gcd(u[i],v[i]))%gi==0
         k,l=tuple(z for z in range(4) if z not in (i,j))
         A,B=minor(i,k),minor(i,l)
