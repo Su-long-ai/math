@@ -688,3 +688,35 @@ if __name__=="__main__":
         assert (Fraction(2,3)+Fraction(".008")+(1-nu)/5-Fraction(".23")
                   < Fraction(".7496")-Fraction(".334")*nu-Fraction(".003"))
     print("exact short wild packet phase histogram checks:", checked_short)
+
+    for nu in map(Fraction,(".62",".73",".754")):
+        beta,gamma=map(Fraction,(".7496",".334"))
+        lam=Fraction(".7494")-(gamma+Fraction(1,3))*nu
+        g=max(0,1-nu-lam)
+        e=beta-gamma*nu
+        u=nu/3+g+Fraction(".001")
+        assert Fraction(2,3)+u-Fraction(".43")<e-Fraction(".008")
+        assert Fraction(5,3)-2*nu/3-Fraction(".72")<e-Fraction(".009")
+        if nu>=Fraction(".73"):
+            assert Fraction(2,3)+u-Fraction(".452")<e-Fraction(".029")
+            assert Fraction(2,3)+Fraction(".008")+(1-nu)/10-Fraction(".205")<e
+    arch=Fraction(".395")
+    a=(3*Fraction(".253")+2*Fraction(".27")+Fraction(".061"))/2
+    assert (a+1+arch/3)/2-Fraction(".416")<Fraction(".490")
+    true_scores={5*210,7*147,11*91,13*81,17*63}
+    for r in (37,41,43,47):
+        for h in range(960,1081):
+            for t in true_scores:
+                if h//31!=t//31: continue
+                assert Fraction(cprime(r,h-t),r)==(
+                        Fraction(r-1,r) if h==t else Fraction(-1,r))
+    # The layered pair LP, including the mixed and two-bottom endpoints.
+    for w in map(Fraction,(".05",".50",".75",".95")):
+        c0=Fraction(".001")
+        a0=Fraction(".165")
+        assert -2*a0<-w/3
+        for a in (Fraction(0), a0/2,a0):
+            for aa in (a,a0):
+                decay=-a-aa-w*(Fraction(1,3)-2*a+c0)
+                assert decay<=-w/3-w*c0
+    print("squarefree, prime and true arch-window carriers; layered close-pair checks passed")
