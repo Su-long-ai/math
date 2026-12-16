@@ -148,6 +148,9 @@ historical. No external claim or submission was made.
 
 The [mixed integer Mellin window](notes/polylog-friable-energy-ordinary-mixed-window.md) sharpens the positive score moment without a separate ordinary time average. It preserves the full marked excess on polynomial real windows at a single ordinary prime of size $T^{.26}$ (window $T^{.01}$) or $T^{.29}$ (window $T^{.10}$) throughout the medium band. A genuine signed local opposite-weight vector is still uncontracted, so this does not settle the true root/score interaction.
 
+
+The independent [large-prefix pencil route](notes/polylog-friable-energy-large-prefix-pencils.md) pays all actual multiple-witness books above $s=893/936$. The [genuine dissociated cofactor reduction](notes/polylog-friable-energy-prefix-cofactor-dispersion.md) pays a concrete short relation menu on singleton books. Its [common-rational receiver](notes/polylog-friable-energy-prefix-common-arcs.md) uses actual reduced numerators with independent true short-factor palettes. The [root-weighted high multiplier](notes/polylog-friable-energy-prefix-high-multiplier.md) and [actual small gcd frames](notes/polylog-friable-energy-prefix-high-multiplier-nonunit.md) pay genuine signed high spectra, while the [rational filtering identity](notes/polylog-friable-energy-prefix-rational-filter.md) records a real positivity mechanism and its cost. Four low multipliers on the same ordinary core remain open. [Real prefix regression](https://github.com/Su-long-ai/math/actions/runs/49853985099) and [common arc regression](https://github.com/Su-long-ai/math/actions/runs/49855245597) passed; neither checks the target theorem.
+
 ## Read order
 
 1. This file for the current selection and status.
