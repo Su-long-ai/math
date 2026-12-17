@@ -1,0 +1,191 @@
+# Marked gaps of high ordinary primitive multiplicity
+
+**A necessary condition for failure, not a proof of S01.** A fourth
+moment with variational weights is not itself an unweighted row count.
+Here we obtain ordinary row lower bounds by an *upper* comparison for
+the weighted quantity, keeping the same actual mark through gcd
+division. One can restrict the rows to primitive pairs of large
+height. The bounds needed to rule them out remain open.
+
+## Statement
+
+Use the frozen smoothness cutoff \(y=(\log X)^{3/2}\) throughout. Let
+\(S(U)\) be the positive squarefree \(y\)-smooth integers at most \(U\).
+For \(k>0\) put
+\[
+ R_U^{>V}(k)=\#\{u,v\in S(U):u-v=k,\ (u,v)=1,\ u>V\};
+ \qquad R_U(k)=R_U^{>0}(k).
+\]
+The rows in this note are **positive differences**, not midpoint sums.
+
+Choose fixed \(16/9<q<2\), its conjugate \(q'\), and
+\[
+ \gamma=3-4/q,\quad 0<\kappa<3/4-4/(3q),\quad
+ a_*=\kappa/\gamma,\quad \theta=\kappa q'/4,\quad 0<\rho<2a_*.
+\]
+If S01 fails for every fixed power saving, there are arbitrarily
+large \(X\) and \(X^c\le T\le X\) with \(c>0\) fixed such that the
+following hold. Write \(L=\log T\),
+\(r=\lfloor\rho L/\log L\rfloor\), \(d=\rho(\gamma/2-\kappa)\).
+Only gaps \(k\) divisible by at least \(r\) distinct primes at most
+\(y\) are considered below.
+
+1. For any fixed \(0<\eta<1\) with \(\kappa\eta>d\), there are a
+   positive integer \(g\) and such a \(k\) with
+   \[
+     R_{T/g}^{>T^{1-\eta}}(k)
+          \ \ge\ g^\theta T^{a_*-d-o(1)}.                         \tag{A}
+   \]
+   In particular \(g<T^\eta\). If no height filter is desired,
+   (A) holds for \(R_{T/g}\) without a choice of \(\eta\).
+2. For some \(t\) with
+   \(\theta\rho-o(1)\le t\le\rho/2+o(1)\), at least
+   \(T^{t-o(1)}\) **distinct** such \(k\) have, for some \(g\)
+   depending on \(k\),
+   \[
+     R_{T/g}(k)\ \ge\ g^\theta
+               T^{a_*+\kappa\rho-(1+\gamma)t-o(1)}.               \tag{B}
+   \]
+   The \(g,k\) in (A) need not occur among those in (B).
+
+For example, take \(\rho=1/20\). For any sufficiently small fixed
+\(\epsilon>0\), taking \(q\) close to two and \(\kappa\) just below
+its endpoint gives in (A) a row with at least
+\(g^{1/24-\epsilon}T^{1/16-\epsilon}\) pairs, all with
+\(u>T^{3/4-\epsilon}\). In (B) at least \(T^{1/480-\epsilon}\)
+distinct gaps have at least \(g^{1/24-\epsilon}T^{3/80-\epsilon}\)
+pairs each. All these gaps have the indicated \(r\) distinct small
+prime factors, and the counted roots are units at all of them.
+These are simultaneous necessary conditions. The constants describe
+limits of *fixed* choices of parameters, not the forbidden \(q=2\)
+endpoint or a uniform estimate as \(q\) varies.
+
+## 1. A height-maximal norm pays for genuine divisible roots
+
+Let \(K(U)=\max_{\|a\|_q=1}\int|\sum_{n\in S(U)}a_n e(n\alpha)|^4
+\,d\alpha\). Under failure the square-part decomposition in
+[the variational marks note, §3](polylog-friable-energy-variational-marks.md)
+gives \(K(X)\ge X^{3/4-4/(3q)-o(1)}\). Choose an integer \(T\le X\)
+maximizing \(K(T)/T^\kappa\). Then \(T\ge X^c\) since
+\(K(T)\le |S(T)|^{3-4/q}\le T^\gamma\) by Young's convolution
+inequality. For every real \(1\le U\le T\),
+\[
+ K(U)/K(T)\le (U/T)^\kappa.                                      \tag{1}
+\]
+Here \(K(U)=K(\lfloor U\rfloor)\). In particular \(K(T)\ge T^\kappa\)
+by comparing at height one.
+
+Use one nonnegative maximizing \(a\) on \(S(T)\), write \(K=K(T)\),
+\(\mu(n)=a_n^q\), \(b=K^{-1/\gamma}\le T^{-a_*}\), and
+\(\delta=2/q-1\). The equality law with word weights
+\(a_xa_ya_za_w/K\) on \(x-y=z-w\) has all four marginals \(\mu\).
+The preceding note proves \(\max\mu\le b\) and
+\(M_U:=\sum_{n\in U}a_n^2\le b^\delta\mu(U)\) for every substock
+\(U\). In particular \(b^{2\delta}/K=b\).
+
+For any substock \(A\) consisting of multiples of \(m\le T\), put
+\(p=\mu(A)\). Dividing its roots by \(m\) preserves fourth moment,
+and yields a substock of \(S(T/m)\). Consequently
+\[
+ \mathcal E(a1_A)/K\le m^{-\kappa}p^{4/q},\qquad
+ p\le m^{-\theta}.                                                 \tag{2}
+\]
+For the second inequality use the unrestricted first-coordinate
+marginal \(p\), not a marked subevent: Hölder bounds the associated
+mixed fourth moment divided by \(K\) by
+\((\mathcal E(a1_A)/K)^{1/4}\). This proves (2) including \(p=0\).
+
+## 2. Lower bounds on the same genuinely marked weighted mass
+
+Apply [§§4–5 of the preceding note](polylog-friable-energy-variational-marks.md)
+at \(T\). Its selection and binomial estimates use
+\(y\ll L^{3/2}\), which holds with a fixed constant since \(T\ge X^c\).
+Choose \(\rho<\sigma<2a_*\) there. Use \(H=\binom{\lfloor\sigma
+L/\log L\rfloor}{r}=T^{o(1)}\). Let \(D\) range over the selected
+squarefree labels, \(p_D\) be the mass of roots selecting all its
+primes, \(B_D=\{n:(n,D)=1\}\cap S(T)\), and
+\[
+ r_D(h)=\sum_{x-y=h,\ x,y\in B_D}a_xa_y,\qquad
+ W_D=K^{-1}\sum_{h\ne0,\ D\mid h}r_D(h)^2 .
+\]
+On a good collection \(\mathcal G\) the preceding note has
+\(\sum_{\mathcal G}p_D\ge H e^{-o(r)}\),
+\(C_D\ge e^{-o(r)}p_D\), \(bp_D=o(C_D^2)\) uniformly, and at most
+\(H T^{\rho/2+o(1)}\) labels in total. Its two Cauchy comparisons,
+now with the first bound in (2) for the selected-root self energy,
+give
+\[
+ W_D\ge e^{-o(r)} D^\kappa p_D^{1+\gamma}
+       \quad(D\in\mathcal G).                                     \tag{3}
+\]
+Indeed \(Z_D\ge C_D^2-bp_D\), \(Z_D^2\le W_D J_D\) and
+\(J_D\le D^{-\kappa}p_D^{4/q}\), so the exponent is
+\(4-4/q=1+\gamma\). Since \(D\ge r!\ge T^{\rho-o(1)}\), power-mean
+on \(\mathcal G\) gives
+\[
+             \sum_{D\in\mathcal G} W_D\ge T^{-d-o(1)}.             \tag{4}
+\]
+The same facts supply a dyadic \(p_D=T^{-t+o(1)}\) class of mass
+\(T^{-o(1)}\) or larger, containing \(T^{t-o(1)}\) distinct labels.
+For precision on the upper endpoint of \(t\), if
+\(M=\sum_{\mathcal G}p_D\) and \(N_{\rm labels}\) counts all
+candidate labels, discard \(p_D<M/(2 N_{\rm labels})\) first.
+This loses at most \(M/2\), and the threshold is
+\(T^{-\rho/2-o(1)}\) or larger. For the lower endpoint use (2) and
+\(D\ge r!\). There are \(O(L)\) remaining dyadic bins.
+
+## 3. Independent ordinary-row upper comparison
+
+Write \(Q=\max_{1\le j\le T}\tau(j)=T^{o(1)}\) and
+\(p_g=\mu\{n:g\mid n\}\). For any collection \(\mathcal D\) of
+our labels, an unnormalized pair with difference \(h\ne0\),
+\(\gcd(x,y)=g\) and \(D\mid h,\ x,y\in B_D\) yields the **actual**
+primitive pair \((x/g,y/g)\); its positive gap is \(k=|h|/g\).
+As \((g,D)=1\), \(D\mid k\). Reversal takes care of negative \(h\).
+Always \(g\mid h\), and for a fixed \(h\) at most \(Q\) distinct
+labels can occur.
+
+Allow a cutoff \(V\ge0\); keep only pairs with
+\(\max(x,y)>gV\) in \(r_D^{>V}(h)\). Define \(B\) to be the
+maximum of \(g^{-\theta}R_{T/g}^{>V}(|h|/g)\) over all genuine
+retained \(D,h,g\) (zero if empty). Cauchy over the at most \(Q\)
+values of \(g\), then over the ordinary pairs at each \(g\), gives
+\[
+ K^{-1}\sum_{D\in\mathcal D}\sum_{h\ne0,\ D\mid h}
+      r_D^{>V}(h)^2
+ \ \le\ Q^2 B K^{-1}\sum_{x,y} a_x^2a_y^2 (x,y)^\theta
+ \ \le\ Q^3 B b.                                                  \tag{5}
+\]
+For the first inequality the number in a fixed \(D,h,g\) cell is
+at most \(R_{T/g}^{>V}(|h|/g)\), with no independent recoupling of
+labels and normalized roots. For the second, fix \(x\). Using (2),
+\[
+ \sum_y a_y^2(x,y)^\theta
+ \le \sum_{g\mid x}g^\theta M_{\{g\mid y\}}
+ \le b^\delta\sum_{g\mid x}g^\theta p_g
+ \le b^\delta Q .
+\]
+The other squared-weight sum is at most \(b^\delta\).
+
+The complementary contribution with both primitive roots \(\le V\)
+is at most \(Q^3(V/T)^\kappa\) after normalization, for \(1\le V\le T\).
+In fact use Cauchy over \(g\mid h\), drop unit constraints inside
+each nonnegative sum and pay at most \(Q\) labels for each \(h\).
+The remaining self-energies at each \(g\), divided by \(K\), are
+at most \((V/T)^\kappa p_g^{4/q}\) after dividing the roots by \(g\)
+and applying (1). Finally \(\sum_g p_g^{4/q}\le\sum_g p_g\le Q\).
+Splitting each \(r_D\) into its two parts costs at most two on the
+sum of squares. With \(V=T^{1-\eta}\), the complementary budget
+is negligible compared to (4) if \(\kappa\eta>d\).
+Combining (4) with (5) proves (A).
+
+For (B) use (3) and (5) with a **single** \(D\) in the dyadic bin
+and \(V=0\). Each resulting \(k\) can serve at most \(\tau(k)\le Q\)
+distinct \(D\). This proves the claimed count without assuming
+that one gcd or one mark works for every row.
+
+The [exact finite replay](../experiments/polylog_friable_marked_primitive_rows.mjs)
+checks the marked primitive injection and two Cauchy comparisons,
+including nontrivial gcd collisions and actual cutoff removal.
+It does not test either an asymptotic upper bound or the S01
+conclusion. No claim of a closed upstream task follows from this note.
