@@ -1161,3 +1161,32 @@ remained ready and unresolved without active claims or pending
 verifications. The observed
 [upstream revision](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/41b4584b90a683fc451e01b9df8b6a9a200cde0b)
 is a status reference, not a verification of this argument.
+
+## Verified additions on 17 December at 09:52 UTC
+
+[Progression-normalized short-trade quotients](../notes/polylog-friable-energy-relative-smith.md).
+Maximizing the progression population times a small power of the
+step gives a single substock with a concentration bound at every
+modulus. The affine step cancels in the relative lattice quotient.
+Together with the regular-fibre argument this bounds the product
+of the large-prime parts after the first
+\(\lceil L^{1/2+\eta}\rceil-1\) positions by
+\(\exp(O(L^{3/2}\log L))\) for trade cutoff equal to the degree,
+where \(L=\log h\). No reverse short trade or energy bound follows yet.
+
+    python3 -B experiments/polylog_friable_relative_smith.py
+    python3 -B experiments/polylog_friable_profile_moment_rank.py
+    python3 -B experiments/polylog_friable_midpoint_filter.py
+    python3 -B experiments/polylog_friable_common_feature_lift.py
+    python3 -B experiments/polylog_friable_shattered_rank.py
+
+All five local replays passed. In 36 quotient tests the relative
+factors stayed fixed while eight absolute Smith lists changed.
+The new replay also checked 597 residue caps and 8,688 regular
+lifting steps in a two-prime example with relative factors
+\(539,539,11\) in descending order. At 09:51 UTC the
+[official S01 task](https://www.goldbach.tech/api/task?lemma=L-goldbach-polylog-friable-dyadic-additive-energy)
+was ready, unresolved, with zero active claims and zero pending
+verifications. The observed
+[upstream head](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/d6d47c68e8bea7f27c0cb41144a2b7a59d039f81)
+is a status reference only.
