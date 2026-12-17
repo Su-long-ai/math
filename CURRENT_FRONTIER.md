@@ -30,6 +30,8 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
+[Near-critical marks pay the forced-common-center region](notes/polylog-friable-energy-asymmetric-centers.md): a fixed power in both real gcd-weighted AP second moments improves the joint Ramanujan bound, even at high amplitudes. With the private mark order moved just below $1/12$, this pays asymmetric products of resolutions through the forced-common-center cutoff. Distinct-center and deeper shells remain open.
+
 [Joint low rational shells and narrow resonance sectors are paid](notes/polylog-friable-energy-joint-low-shell.md): expand both actual cofactor autocorrelations on their common rational centers. Simultaneous signed Ramanujan summation pays all common low resolutions up to $T^{.405}$ in the worst bin. Several genuine prefix and slope resonance sectors are also paid; the joint intermediate and higher frequencies, including the nonzero-quotient label-constant mode, remain open.
 
 [Two genuine short rows on the same original long gap](notes/polylog-friable-energy-coupled-marked-rows.md): under failure, two disjoint private smooth labels and a common literal quotient produce linked primitive rows with both long cofactors genuinely smooth, on at least $T^{1/75-\varepsilon}$ distinct original gaps with arbitrarily small fixed slack. An additional $T^{3/400+\varepsilon}$ gain over the stated dilation Schur estimate would suffice; it is not proved. The one-mark many-row threshold is strengthened, and all repeated macroscopic prefix labels on the marked comparisons are paid globally.
