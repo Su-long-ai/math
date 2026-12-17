@@ -893,3 +893,26 @@ The [upstream change](https://github.com/CGandGameEngineLearner/goldbach-proofs/
 concerned a triangle log-saving cut. The [official task](https://www.goldbach.tech/api/task?lemma=L-goldbach-polylog-friable-dyadic-additive-energy)
 remains unresolved with no proof, refutation, active claim or
 pending verification at this check.
+
+## Verified addition on 17 December at 00:14 UTC
+
+[Real prime-fibre core](../notes/polylog-friable-energy-prime-fibre-core.md).
+The positive cubic pairing, followed by two projection budgets
+and a joint peeling, forces one large real level with many prime
+directions at every surviving point. At the limiting top band,
+each point needs at least \(L^{21/16-o(1)}\) directions, each
+with at least \(L^{5/8-o(1)}\) points, and the common cofactor
+sum has prescribed size and positive alignment. These are
+necessary conditions, not exclusion of that configuration.
+The high Fourier-support premise alone is insufficient even on
+a product of unequal prime-size coordinates.
+
+    python3 -B experiments/polylog_friable_prime_fibre_core.py
+    python3 -B experiments/polylog_friable_midpoint_filter.py
+
+Passed the numerical projection and orthogonality checks on
+247 prime fibres, 533 positive bins, 12 whole-grid moments
+and 5,005 unequal-alphabet inputs, plus the exact 7,234 path
+checks. The midpoint-filter regression passed again.
+The [upstream change](https://github.com/CGandGameEngineLearner/goldbach-proofs/compare/1fe803ffa09449411467e083f874d74c848b1615...b2bab083e1b6cbea21bf0b77df82944d1f1e7328)
+only updated the triangle log-saving H9 proof.
