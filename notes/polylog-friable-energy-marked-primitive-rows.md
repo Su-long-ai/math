@@ -189,3 +189,169 @@ checks the marked primitive injection and two Cauchy comparisons,
 including nontrivial gcd collisions and actual cutoff removal.
 It does not test either an asymptotic upper bound or the S01
 conclusion. No claim of a closed upstream task follows from this note.
+
+## 4. Sharpening: located primes, both roots large, and no short marked gaps
+
+Here are stronger restrictions on the **same** necessary rows. They
+do not use an unweighted full-row bound. Write \(L=\log T\) and keep
+the notation of §§1–3. Suppose also that \(1<\lambda<3/2\) and some
+fixed \(\rho<\sigma<2a_*\) satisfy
+\[
+ z+\sigma(3/(2\lambda)-1)<a_*,\qquad z=1-1/\lambda.               \tag{6}
+\]
+Then every one of our \(r\) selected primes can be taken in
+\((L^\lambda,y]\). In fact choose the rarity exponent \(\xi>0\)
+sufficiently small, in particular \(\xi<\lambda-1\). Put in the
+base palette all primes up to \(L^\lambda\) and all nonrare primes
+(marginal divisibility probability \(>L^{-\xi}\)). There are at
+most \(O(L^{1+\xi}/\log L)\) of the latter by the distinct-factor
+bound. The Rankin Euler cost at \(z\) of squarefree products from
+this palette is \(\exp(o(L))\): by Chebyshev and partial summation
+\(\sum_{p\le L^\lambda}p^{-z}=O(L/\log L)\), while the other primes
+cost \(O(L^{1+\xi-\lambda z})=o(L)\). Thus the number of roots with
+fewer than \(\lfloor\sigma L/\log L\rfloor\) remaining primes is
+\[
+ \le T^z e^{o(L)}
+       \sum_{j\le \sigma L/\log L}
+          \frac{(\sum_{p\le y}p^{-z})^j}{j!}
+ \le T^{z+\sigma(3/(2\lambda)-1)+o(1)}.
+\]
+For the last inequality use \(\sum_{n\le y}n^{-z}\ll L^{3/(2\lambda)}\)
+and Stirling; this majorant's terms increase up to the stated
+cutoff. By the atom bound these exceptional roots have vanishing
+power mass. The private selection argument otherwise remains
+unchanged. Omitting the extra lower endpoint for the primes gives
+the results below with \(\lambda=1\) without requiring (6).
+
+**A joint scale and probability bin.** In §2 bin both \(D\) and
+\(p_D\), with \(D=T^{v+o(1)}\), \(p_D=T^{-t+o(1)}\). Only
+\(O(L^2)\) bins are needed, so one bin has total label mass at
+least \(T^{-o(1)}\), and at most \(H=T^{o(1)}\). Its size is
+\(T^{t+o(1)}\). The product constraint gives a better menu count:
+\[
+ \sum_{\omega(D)=r,\ P^+(D)\le y,\ D\ {\rm squarefree}}D^{-1}
+ \le \frac{(\sum_{n\le y}1/n)^r}{r!}\le T^{-\rho+o(1)}.
+\]
+It follows that \(t\le v-\rho+o(1)\). Conversely the actual
+nonzero-gap law has \(\sum_D W_D\le Q\), since a nonzero score has
+at most \(Q\) divisors. Applying (3) on this same bin therefore
+gives the stronger \(t\ge a_*v-o(1)\), not just \(\theta v-o(1)\).
+Thus, up to \(o(1)\),
+\[
+   \max(\lambda\rho,\rho/(1-a_*))\le v\le 3\rho/2,\quad
+   a_*v\le t\le v-\rho,\quad
+   0\le e:=\gamma t-\kappa v\le d':=\rho(\gamma/2-3\kappa/2).
+                                                                    \tag{7}
+\]
+Harmless vanishing errors in the definition of \(e\) need not be
+positive. Each good label in this bin has \(W_D\ge T^{-e-t-o(1)}\);
+their sum is at least \(T^{-e-o(1)}\).
+
+**Separating the heights of both primitive roots.** For a true gcd
+\(g\), write \(S_g=\{n:g\mid n\}\cap S(T)\) and
+\(A_g(V)=\{n\in S_g:n/g\le V\}\). The unrestricted marginal
+calculation in (2) gives
+\(\mu(A_g(V))\le(V/T)^\theta\): divide by \(g\), then use (1)
+at \(V\). Let \(M_1,M_2\) denote the weighted square-gap mass,
+summed over these labels and normalized by \(K\), of the truncated
+pair sums in which respectively **one or both** normalized roots
+are \(\le V\). The expressions are *squares of truncated sums*,
+not differences of energies. Uniformly for \(1\le V\le T\),
+\[
+ M_1\ll Q^3 (V/T)^{2\theta},\qquad
+ M_2\ll Q^3 (V/T)^{3\theta}.                                     \tag{8}
+\]
+As in (5) pay two \(Q\)'s for gcd Cauchy and the number of labels
+per nonzero \(h\). For the second inequality the remaining
+normalized self-energies sum to at most
+\((V/T)^\kappa\sum_g\mu(A_g(V))^{4/q}
+ \le Q (V/T)^{\kappa+\theta(4/q-1)}\).
+For the first, either coordinate can be the small one; the squared
+mixed-difference norm is at most the geometric mean of the two
+self-energies by Parseval and Cauchy. Thus the remaining sum costs
+at most \(4(V/T)^{\kappa/2}\sum_g\mu(A_g(V))^{2/q}p_g^{2/q}
+ \le 4Q(V/T)^{\kappa/2+2\theta/q}\).
+The exponents are \(3\theta\) and \(2\theta\), respectively.
+
+**Small primitive gaps: a unit-AP upper, not a density heuristic.**
+For a single fixed genuine label the normalized squared mass of
+the pair sum restricted to \(0<|h|/g\le J\) satisfies
+\[
+ W_{D,\mathrm{short}}\ \le\
+       T^{o(1)} b(1+J/D)^{1/3}.                                   \tag{9}
+\]
+For each \(g\) put \(u=x/g,v=y/g\). Then \((g,D)=1\), \(u,v\)
+are units at \(D\), \(u\equiv v\bmod D\) and the possible \(v\)
+for a specified \(u\) lie in a real interval of length \(2J\).
+Their number is \(\ll (1+J/D)^{1/3}T^{o(1)}\).
+Indeed set \(U=1+\lceil 2J/D\rceil\). Assign each such \(v\ge U\)
+a true divisor in \([U,Uy]\) by multiplying prime factors, and
+assign smaller \(v\) itself. The large assigned divisors are
+coprime to \(D\); repeats would force a nonzero difference divisible
+by \(D\) times the assigned divisor, larger than \(2J\). The
+small assignments are distinct. Rankin at \(1/3\) bounds this
+divisor inventory by \((Uy)^{1/3}T^{o(1)}\), with the Euler cost
+subpower by Chebyshev. At fixed \(g,k\), the weighted pair sum is
+at most \(M_{S_g}\). Its sum over all allowed \(k\) is at most the
+same quantity times the displayed local degree bound, by
+\(a_xa_y\le(a_x^2+a_y^2)/2\). Use gcd Cauchy and
+\(\sum_g M_{S_g}^2/K\le b\sum_g p_g^2\le bQ\), proving (9).
+
+**Simultaneous conclusion in a concrete interior case.**
+Take \(\rho=1/20,\lambda=17/16\). For any sufficiently small fixed
+\(\epsilon>0\), choose \(q\) sufficiently close to two and
+\(\kappa\) sufficiently close to its endpoint. Condition (6) holds,
+since its left side is \((1+7\sigma)/17\) and \(\sigma\) can be
+chosen just above \(1/20\). One marked primitive gap satisfies
+\[
+    R_{T/g}^{\rm kept}(k)\ \ge\
+                 g^{1/24-\epsilon}T^{31/480-\epsilon}.            \tag{10}
+\]
+In addition there are at least \(T^{1/220-\epsilon}\) distinct
+marked primitive gaps each with, for some \(g\),
+\[
+    R_{T/g}^{\rm kept}(k)\ \ge\
+                 g^{1/24-\epsilon}T^{19/480-\epsilon}.            \tag{11}
+\]
+In both bounds all \(r\) mark primes are \(>L^{17/16}\); here
+“kept” requires **all three** inequalities
+\[
+    u>T^{17/20-\epsilon},\qquad
+    v>T^{31/40-\epsilon},\qquad k=u-v>T^{31/160-\epsilon}.
+                                                                    \tag{12}
+\]
+
+For the details, (8) makes the combined discarded mass for the two
+height conditions negligible against \(T^{-e-o(1)}\) when
+\(3\theta(1-\log_T V_{\max})>d'\) and
+\(2\theta(1-\log_T V_{\min})>d'\). For the gap condition, (9)
+is negligible compared with the **individual** lower
+\(T^{-e-t-o(1)}\) if \(a_*-e-t>0\) and
+\(\log_T J<v+3(a_*-e-t)\), with fixed slack. Uniformly in (7)
+the latter endpoint is at least
+\[
+   3a_*+[\,3/2 +(9/2)\kappa -(3/2)(1+\gamma)\,]\rho-o(1).
+\]
+Indeed \(v+3(a_*+\kappa v-(1+\gamma)t)\) is minimized on
+\(t\le v-\rho,\ v\le 3\rho/2\) at their joint upper corner.
+At the limiting parameters \(d'=3/160,\ a_*=1/12,\theta=1/24\);
+the gap endpoint is \(31/160\). The two limiting height endpoints
+are \(17/20\) and \(31/40\).
+
+One must not subtract the squares of the low components directly.
+Use the triangle inequality on the Hilbert space indexed by
+\((D,h)\), and by \(h\) alone for a single label. Nonnegative
+coefficients allow covering the union of the three discarded sets
+by their separate upper bounds. Moreover dropping labels with any
+discarded component norm larger than a fixed small multiple of
+\(T^{(-e-t-o(1))/2}\) loses only \(O(T^{t-c})\) labels for a fixed
+margin \(c>0\), by the aggregate bounds. Thus \(T^{t-o(1)}\) labels
+each retain their individual lower order, as well as the aggregate
+lower order \(T^{-e-o(1)}\). Formula (5) is valid with the kept
+set throughout, so the single-row exponent is at least \(a_*-d'\)
+and the per-label row exponent at least
+\(a_*+\frac32\kappa\rho-\frac12(1+\gamma)\rho\).
+Each resulting \(k\) serves \(T^{o(1)}\) labels, while
+\(t\ge \rho a_* /(1-a_*)-o(1)\). Taking strict interior parameters
+and absorbing the vanishing errors gives (10)–(12). No upper bound
+for rows outside the excluded short or low sectors is proved.

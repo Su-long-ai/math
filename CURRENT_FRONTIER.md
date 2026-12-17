@@ -30,7 +30,7 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
-[Many marked gaps with high unweighted primitive multiplicity](notes/polylog-friable-energy-marked-primitive-rows.md): maximizing the fourth-moment norm over heights pays for genuine divisible roots. A failure forces a gap with at least `floor(log T/(20 log log T))` distinct small prime factors and at least `T^(1/16−ε)` primitive squarefree representations even with the larger root above `T^(3/4−ε)`; it also forces polynomially many distinct rich gaps. The independent unweighted upper on these rows is open.
+[Many primitive gaps with both roots large and primes in a located band](notes/polylog-friable-energy-marked-primitive-rows.md#4-sharpening-located-primes-both-roots-large-and-no-short-marked-gaps): if S01 fails, one true gap has at least `T^(31/480−ε)` ordinary coprime squarefree representations, and at least `T^(1/220−ε)` distinct gaps each have `T^(19/480−ε)` representations. Both roots are large, each gap exceeds `T^(31/160−ε)` and has at least `floor(log T/(20 log log T))` prime divisors above `(log T)^(17/16)` from the smoothness palette. The complementary upper at these scales remains open.
 
 [One extremal equality law at every private mark order](notes/polylog-friable-energy-variational-marks.md) (17 December, 11:11 UTC): a possible obstruction now forces **individual** nonzero-gap comparisons with all four roots coprime to the mark. The same weighted law has high factorial moments of its genuine unit-prime count up to a fixed multiple of \(\log X/\log\log X\). The first-order necessary exponent approaches \(5/8\); the independent weighted tail bound is open.
 
