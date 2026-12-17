@@ -153,8 +153,55 @@ def check_actual_scope_extension():
     return len(scopes), allocation_count
 
 
+
+def check_primitive_ratios():
+    lo, hi, mark_lo = 500, 4000, 2
+    stock = [n for n in smooths(hi) if n >= lo]
+    totals = []
+    for q, d0 in ((1, 1001), (1009, 1), (101, 11)):
+        m = q * d0
+        assert gcd(q, d0) == 1 and (Y * mark_lo) ** 2 < m
+        units = [n for n in stock if gcd(n, m) == 1]
+        inverse = {n: pow(n, -1, m) for n in units}
+        marks = {n: greedy_mark(n, mark_lo) for n in units}
+        source = defaultdict(list)
+        for x, y in product(units, repeat=2):
+            if gcd(x, y) != 1:
+                continue
+            l1, l2 = marks[x], marks[y]
+            source[x * inverse[y] % m, l1, l2].append((x // l1, y // l2))
+
+        count = 0
+        seen = defaultdict(set)
+        for (address, l1, l2), books in source.items():
+            assert gcd(l1, l2) == 1
+            for (u1, v1), (u2, v2) in combinations(books, 2):
+                left, right = u1 * v2, u2 * v1
+                assert left != right and (left - right) % m == 0
+                g = gcd(left, right)
+                assert gcd(g, m) == 1 and ((left - right) // m) % g == 0
+                assert ((left - right) // g) % d0 == 0
+                assert gcd(d0, left // g) == gcd(d0, right // g) == 1
+                seen[address, u1, v1, u2, v2].add((l1, l2))
+                count += 1
+        assert count > 0
+        for (address, u1, v1, _, _), mark_pairs in seen.items():
+            assert len(mark_pairs) == 1
+            target = address * v1 * pow(u1, -1, m) % m
+            recovered = [
+                (l1, l2)
+                for l1, l2 in product(range(mark_lo, Y * mark_lo + 1), repeat=2)
+                if gcd(l1, l2) == gcd(l1 * l2, m) == 1
+                and (l1 - target * l2) % m == 0
+            ]
+            assert len(recovered) == 1 and mark_pairs == set(recovered)
+        totals.append(count)
+    return totals
+
+
 if __name__ == "__main__":
     margins = check_parameters()
     print("exact native, ordinary, joint exponent margins:", *margins)
     print("same-mark genuine pair counts:", *check_recovery_and_gcd())
     print("actual scopes and allocation count:", *check_actual_scope_extension())
+    print("primitive crossed-product counts:", *check_primitive_ratios())

@@ -151,3 +151,57 @@ rational checks are in
 These are conditional AP suppliers on surviving physical labels.
 They do not by themselves bound simultaneous correlation between
 many nonempty addresses or the signed ordinary receiver.
+
+## 4. Primitive ratio extension
+
+The same bad-tag and removal bounds hold for a **primitive ratio
+address**, not just a single-root address. Set `W=1`,
+`r=ω+δ`, and split `a=a₁+a₂` with `a_i>0`. Fix positive
+dyadic stocks `x∼T^{a₁}, y∼T^{a₂}` of smooth roots.
+Count pairs with `(x,y)=1` and `x≡b y mod m` at one unit
+address `b`. Such pairs are automatically units at `m`. Call a
+tag bad if this count exceeds `T^{(a−r)/3-c}` at some address.
+Use the same conditions on `t,c,r,a`, with the strict extra margin
+`a-r-t<r`. In particular the conclusions apply when both individual
+root heights are below the modulus.
+
+Choose separate greedy mark heights `L_i` between 1 and the
+respective root heights, with `L₁L₂=T^{a-r-t}`. For example split
+the logarithmic mark height in proportion to `a₁,a₂`. Write
+`(x,y)=(l₁u,l₂v)` with `l_i∈[L_i,Y L_i]`, where
+`Y` denotes the smoothness cutoff in this paragraph.
+The cofactor product height is `H=T^{r+t}`. The mark-pair
+inventory `(L₁L₂)^{1/3}X^{o(1)}` gives at least
+`T^Θ X^{-o(1)}` distinct ordered same-mark-pair book pairs for
+each bad tag, by the same diagonal absorption as in §1.
+
+For two such books the crossed products
+`U=u₁v₂` and `U'=u₂v₁` are smooth of height `O(H)`,
+are units at `m`, and satisfy `m|(U−U')`. Their difference is
+nonzero: each cofactor pair is primitive, so equality of its
+positive real ratio would make the two cofactor pairs and then
+the two original books identical. The actual crossed product pair
+recovers its cofactor quadruple divisor-many ways. For fixed tag
+and cofactor quadruple the ratio `l₁/l₂` is determined modulo
+`m` by the unit address. If two candidate mark ratios agree
+modulo `m`, their crossed difference is divisible by `m` and
+has magnitude `O(Y² L₁L₂)<m` by the strict margin.
+Their rational ratios are equal, and primitiveness of the
+original books makes the marks coprime, so the mark pair is
+unique. Thus no mark-pair menu is lost in projecting to
+`(U,U')`.
+
+Divide the actual smooth gcd of the crossed products, which is
+coprime to `m` and divides the original short quotient
+`(U−U')/m`. The normalized book has the same genuine strict
+`d₀`. All remaining estimates in (A) and the exceptional
+scope extension in §2 apply unchanged.
+
+For instance take the **joint** parameters in §3 with `ζ=0` and
+`a₁=a₂=.30` (or any fixed positive split of `.60`).
+After removing exceptional actual source tags the number of
+primitive smooth pairs in any one unit ratio address at the
+surviving joint modulus `qd₀∼T^.43` is at most
+`T^{(.60−.43)/3−.002}`. Bounded dyadic or smooth-cutoff factors
+are absorbed by the strict margins. The replay also tests genuine
+crossed product recovery and this rational mark separation.

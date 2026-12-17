@@ -951,3 +951,35 @@ The [two upstream commits](https://github.com/CGandGameEngineLearner/goldbach-pr
 updated only the triangle log-saving Mx10 file. The [official task](https://www.goldbach.tech/api/task?lemma=L-goldbach-polylog-friable-dyadic-additive-energy)
 was still unresolved and without a proof, refutation, active claim
 or pending verification at the 00:32 UTC check.
+
+## Verified additions on 17 December at 00:48 UTC
+
+[Sharp high moments and a real minor-arc estimate](../notes/polylog-friable-energy-high-restriction.md).
+At every fixed logarithmic smoothness exponent \(B>1\), the rational
+grid Gram first forces a near-sharp moment at a fixed high order.
+Sampling the shorter stock at the real denominator scale and an
+exact sorted factorization then give a power saving in
+\(Q_X(\theta)=\min_{q\ge1}(q+X\|q\theta\|)\) for the original sum.
+The exponent is uniform for bounded multiplicative twists. This
+yields sharp high-moment exponents, arbitrary-weight restriction at
+a higher fixed order, and a character-average estimate summable over
+all smooth moduli up to a prescribed fixed power. There is no
+numerical low-order threshold from this argument. The missing
+fourth exponent is not a consequence of interpolation at the
+available orders. Separately, [primitive projective addresses](../notes/polylog-friable-energy-average-ap-supplier.md)
+use nonzero crossed products and unique recovery of the marked
+ratio to extend the medium trace supplier.
+
+    python3 -B experiments/polylog_friable_high_restriction.py
+    python3 -B experiments/polylog_friable_macro_fibre_gram.py
+    python3 -B experiments/polylog_friable_average_ap_supplier.py
+
+The new finite replay passed the exact marked count of 57,197,941
+six-term words, 93 translated grid checks, 670 unique sorted
+factorizations, 61 interval transforms, 955 complexity tests,
+364 sampling tests and 39 character/prime-boundary checks. The
+earlier Gram regression passed again. The new primitive crossed
+product inventories contain 2, 5,796 and 748 witnesses respectively.
+These checks do not prove the asymptotic theorem.
+The [latest four upstream commits](https://github.com/CGandGameEngineLearner/goldbach-proofs/compare/edf6696c68db5b52e2d066168519a4129ab00ae5...01eb628f8660fc0caedf0e513b399c9ac2e81ec5)
+update TriangleLogSaving Fr4 and Mbr07 only.
