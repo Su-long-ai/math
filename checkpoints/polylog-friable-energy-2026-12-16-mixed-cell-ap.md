@@ -916,3 +916,38 @@ and 5,005 unequal-alphabet inputs, plus the exact 7,234 path
 checks. The midpoint-filter regression passed again.
 The [upstream change](https://github.com/CGandGameEngineLearner/goldbach-proofs/compare/1fe803ffa09449411467e083f874d74c848b1615...b2bab083e1b6cbea21bf0b77df82944d1f1e7328)
 only updated the triangle log-saving H9 proof.
+
+## Verified additions on 17 December at 00:33 UTC
+
+[One Fourier level at every macro scale](../notes/polylog-friable-energy-macro-fibre-gram.md).
+A homogeneous squarefree profile allows exact pointwise supply by
+the actual projected cofactors, at any fixed exponent below the
+zero-frequency threshold. Centering on incident fibres gives
+\(W_\tau\ge E T^{-\min(\Delta,\tau(1-\beta))-o(1)}\) for the
+true nonzero smooth-divisible gap square. The enlarged weighted
+inventory in the Gram excludes a fixed strip at the very top
+of the amplitude range, without a continuous minor-arc estimate.
+Near the lower endpoint a strict smooth label survives on a
+primitive near-diagonal difference row with a multiplicity gain.
+The remaining weighted gap bound has not been proved.
+
+[Average unit AP suppliers](../notes/polylog-friable-energy-average-ap-supplier.md).
+The strict-envelope trace can discard exceptional native,
+ordinary and joint moduli for a single worst address, even
+beyond square-root cofactor resolution. This is relative to
+the same envelope, not an upper on the envelope itself.
+
+    python3 -B experiments/polylog_friable_macro_fibre_gram.py
+    python3 -B experiments/polylog_friable_average_ap_supplier.py
+    python3 -B experiments/polylog_friable_prime_fibre_core.py
+    python3 -B experiments/polylog_friable_mixed_cells.py
+
+Passed 47 profile/mark checks, 108 centered high fibres, 40 Gram
+checks on 1,284 packed points, 2,100 strict divisor checks and
+6,072 exponent fixtures. The exact AP margins were \(9/2000\)
+and twice \(199/75000\); the scope replay gave 2,657 actual
+scopes and 2,935 allocations. Both earlier regressions passed.
+The [two upstream commits](https://github.com/CGandGameEngineLearner/goldbach-proofs/compare/b2bab083e1b6cbea21bf0b77df82944d1f1e7328...edf6696c68db5b52e2d066168519a4129ab00ae5)
+updated only the triangle log-saving Mx10 file. The [official task](https://www.goldbach.tech/api/task?lemma=L-goldbach-polylog-friable-dyadic-additive-energy)
+was still unresolved and without a proof, refutation, active claim
+or pending verification at the 00:32 UTC check.
