@@ -30,6 +30,8 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
+[Aligned two-axis rectangles and rooted determinant dispersion](notes/polylog-friable-energy-aligned-rectangles.md): both common-neighbor fans can be aligned on one actual rainbow rectangle. Genuine two-shift residue transposition and independent modulus averaging force at least any fixed power below \(T^{7/192}\) of distinct rooted cofactor determinant values. Concentration of a root's whole central family below this scale is paid; the plentiful dispersed receiver remains open.
+
 [Aggregate row moments force polynomial rainbow bicliques](notes/polylog-friable-energy-polynomial-bicliques.md): the true nonzero opposite-label divisor sum gives a fixed-power (3/2)-moment saving. A stable core has genuine rainbow \(K_{2,T^\eta}\) through every edge in both orientations for any fixed \(\eta<1/96\) before small modulus costs. This drastically shortens the forced receiver; the abundant-rectangle upper is still open.
 
 [Opposite-edge bridge cuts and native quotient-power tests](notes/polylog-friable-energy-opposite-bridge.md): a genuine glued-walk cut pays arbitrary four-ratio polynomial tests on opposite edges, and cleared reciprocals can be tested modulo powers of the literal common quotient without unit assumptions. An exact cross-menu factorial transpose bounds repeated cells, not coherent singleton menus. The generic nondegenerate path contribution remains open.
