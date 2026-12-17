@@ -30,6 +30,8 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
+[Joint low rational shells and narrow resonance sectors are paid](notes/polylog-friable-energy-joint-low-shell.md): expand both actual cofactor autocorrelations on their common rational centers. Simultaneous signed Ramanujan summation pays all common low resolutions up to $T^{.405}$ in the worst bin. Several genuine prefix and slope resonance sectors are also paid; the joint intermediate and higher frequencies, including the nonzero-quotient label-constant mode, remain open.
+
 [Two genuine short rows on the same original long gap](notes/polylog-friable-energy-coupled-marked-rows.md): under failure, two disjoint private smooth labels and a common literal quotient produce linked primitive rows with both long cofactors genuinely smooth, on at least $T^{1/75-\varepsilon}$ distinct original gaps with arbitrarily small fixed slack. An additional $T^{3/400+\varepsilon}$ gain over the stated dilation Schur estimate would suffice; it is not proved. The one-mark many-row threshold is strengthened, and all repeated macroscopic prefix labels on the marked comparisons are paid globally.
 
 [A planted determinant row calibrates the matrix shortcut](notes/polylog-friable-energy-planted-determinant.md): true squarefree smooth prefixes, primitive squarefree roots, uniform AP capacity and bounded full-menu matrix degrees can coexist with a marked long row of size $T^{1/10-o(1)}$ if the long cofactors are allowed to be nonfriable. This synthetic obstruction and the primary-source bilinear audit do not bound the true smooth rows.
