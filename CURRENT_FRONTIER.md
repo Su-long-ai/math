@@ -30,6 +30,8 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
+[Opposite-edge bridge cuts and native quotient-power tests](notes/polylog-friable-energy-opposite-bridge.md): a genuine glued-walk cut pays arbitrary four-ratio polynomial tests on opposite edges, and cleared reciprocals can be tested modulo powers of the literal common quotient without unit assumptions. An exact cross-menu factorial transpose bounds repeated cells, not coherent singleton menus. The generic nondegenerate path contribution remains open.
+
 [Private-factor dual moments and genuine bridge tests](notes/polylog-friable-energy-private-dual-moments.md): proves single-end as well as pair-product anti-concentration, true triangular output moment bounds, and pairwise algebraic conflict savings on endpoint-tied paths. The nondegenerate low-overlap sector is still unpaid.
 
 [True auxiliary-menu moments and all-menu shifted overlap bounds](notes/polylog-friable-energy-witness-averages.md): exact nonzero transposition prevents adjustable compression of moderate-factor witness menus and pays sparse joint relations. A second shifted residue transpose gives a fixed local saving on genuine two-edge overlap even after summing all factor choices. The generic independent witness mass is still unpaid.
