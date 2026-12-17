@@ -30,6 +30,8 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
+[Aggregate row moments force polynomial rainbow bicliques](notes/polylog-friable-energy-polynomial-bicliques.md): the true nonzero opposite-label divisor sum gives a fixed-power (3/2)-moment saving. A stable core has genuine rainbow \(K_{2,T^\eta}\) through every edge in both orientations for any fixed \(\eta<1/96\) before small modulus costs. This drastically shortens the forced receiver; the abundant-rectangle upper is still open.
+
 [Opposite-edge bridge cuts and native quotient-power tests](notes/polylog-friable-energy-opposite-bridge.md): a genuine glued-walk cut pays arbitrary four-ratio polynomial tests on opposite edges, and cleared reciprocals can be tested modulo powers of the literal common quotient without unit assumptions. An exact cross-menu factorial transpose bounds repeated cells, not coherent singleton menus. The generic nondegenerate path contribution remains open.
 
 [Private-factor dual moments and genuine bridge tests](notes/polylog-friable-energy-private-dual-moments.md): proves single-end as well as pair-product anti-concentration, true triangular output moment bounds, and pairwise algebraic conflict savings on endpoint-tied paths. The nondegenerate low-overlap sector is still unpaid.
