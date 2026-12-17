@@ -1060,3 +1060,39 @@ was 146 commits ahead of the previous check. An exact-ID search
 found no new solution. The [official task](https://www.goldbach.tech/api/task?lemma=L-goldbach-polylog-friable-dyadic-additive-energy)
 at 08:02 UTC remained unresolved, without an accepted proof,
 refutation, active claim or pending verification.
+
+## Verified additions on 17 December at 08:38 UTC
+
+[Simultaneous monomial products](../notes/polylog-friable-energy-product-monomials.md).
+A fixed number of independent factors with power cap on all divisor
+fibres gives a power saving against a primitive additive phase on
+any fixed list of distinct positive powers. The only critical
+induction step is two coordinates. There a graph of popular
+sums yields many arithmetic dilators; the induced almost additive
+map must equal the identity on most prime-power components,
+contradicting the original distinct-power dilators. The argument
+uses Bourgain's one-coordinate arbitrary-modulus theorem as input.
+
+[Real polynomial estimates](../notes/polylog-friable-energy-polynomial-restriction.md).
+Applied to the actual smooth stock these give minor-arc decay
+and sharp high moments of the polynomial sums, including bounded
+multiplicative twists. The two-angle energy transform itself has
+sharp high moments with exponent \(4p/3-4\); a common linear shift
+also allows the signed all-label modulus averages. This still
+does not rule out a nearly constant part of size \(X^{3/4}\).
+The main proof is open.
+
+    python3 -B experiments/polylog_friable_polynomial_restriction.py
+    python3 -B experiments/polylog_friable_high_restriction.py
+    python3 -B experiments/polylog_friable_signed_chirp.py
+
+The new finite checks passed 126,624 power-class cases, 142
+smoothing characters, 674 ring ledger checks, 1,852 correction
+checks, 36,698 real sampling pairs and 1,011 grid/trace checks.
+The two earlier replays passed again. The finite examples do
+not prove the asymptotic estimates.
+The [upstream head](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/bfdf422584dc43ad78f252f187cc508d4a6af01c)
+advanced 24 commits; the changed Goldbach conjecture files did
+not include this task. The [official task](https://www.goldbach.tech/api/task?lemma=L-goldbach-polylog-friable-dyadic-additive-energy)
+at 08:37 UTC remained unresolved, without an accepted proof,
+refutation, active claim or pending verification.
