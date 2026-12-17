@@ -1259,3 +1259,23 @@ had advanced, but S01 remained ready, unproved and unresolved with
 zero active claims or pending verifications. Neither the weighted
 large-height row estimate nor the primitive positive-gap tail is
 proved. No upstream claim or submission was made.
+
+## Variational marks on 17 December at 11:11 UTC
+
+[One equality law, from prime labels to growing orders](../notes/polylog-friable-energy-variational-marks.md).
+Optimize the fourth moment on the squarefree smooth stock against
+an \(\ell^q\) constraint with \(16/9<q<2\). The exact marginal
+law gives a common payment for the largest atom and the zero-gap
+term. For any \(\kappa<3/4-4/(3q)\) positive, a failure forces
+individual marked nonzero-gap lower bounds and factorial moments
+for every order \(1\le r\le\rho\log X/\log\log X\) with
+\(0<\rho<2\kappa/(3-4/q)\). The mark is selected privately on
+the input word and all four output roots are units on the same
+nonzero difference.
+
+    node experiments/polylog_friable_variational_marks.mjs
+
+Exact BigInt replay in V8: 15,171 weighted word instances across
+three weight choices and 63 label checks, with 47 nonzero unit-gap
+cases and 35 nonzero mixed cases. These check the finite identities,
+not the still-missing upper for the weighted tails or the S01 theorem.
