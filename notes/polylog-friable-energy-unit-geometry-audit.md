@@ -35,9 +35,9 @@ would already imply \(r(h)\le X^{o(1)}\), uniformly in arbitrary
 optimization. The actual fixed-\(\epsilon\) result does not give this:
 \(r\asymp L^{3/2}/\log L\) substantially exceeds \(L\).
 Choosing \(\epsilon\) depending on \(X\) without controlling the constant
-does not justify any exponent. A bound only for the unit-group equation
-with no coefficient/coset uniformity is not sufficient for arbitrary
-non-smooth gaps.
+does not justify any exponent. For the fixed palette one cannot simply discard primes dividing the
+non-smooth gap. The correction below shows that enlarging a thinned
+palette by those primes removes the need for coefficient uniformity.
 
 The same limitation appears in Goel's contact compression (Lemma 2.5):
 a fixed pruning parameter \(\delta\) can lose
@@ -268,3 +268,86 @@ with sufficiently small fixed \(A>0\), to obtain (4).
 No hypothesis on the gcd of an individual ratio is used
 here, and the shift from the raw ratio to \(z\) changes
 the points being tested, not \(W_m,D_m\) or its cut data.
+
+## Correction (17 December): ordinary primitive S-units suffice after palette thinning
+
+No theorem uniform in *coefficients* is needed here. Write \(U(s)\) for
+the supremum, over sets \(S\) of at most \(s\) rational primes, of the
+number of ordered coprime positive triples \(A+B=C\) on those primes.
+Including the primes of one fixed sum or gap in \(S\) is cheap. The
+[1988 Erdős–Stewart–Tijdeman conjecture, §2, p. 49](https://www.numdam.org/item/CM_1988__66_1_37_0.pdf#page=14)
+asserts \(U(s)\le \exp(s^{2/3+\eta})\) for every fixed \(\eta>0\) and all
+large \(s\). The **upper** direction in that paper ranges over arbitrary
+sets of primes, not just initial segments. It is a conjecture, not an
+input to any unconditional proof below.
+
+**Finite transfer.** Fix a row of \(R>0\) pairs of positive \(y\)-smooth
+integers \(a,b\le X\), all with the same \(a+b=m\) or all with the
+same positive \(a-b=m\). Set \(L=\log X,\ y\le C L^{3/2}\). For any
+fixed \(0<t<1/3\), sample each \(p\le y\) independently with probability
+\(p^{-t}\). Let \(\mu=\sum_{p\le y}p^{-t}\ll_t y^{1-t}\) and
+\(K=\lfloor 2\log X/\log 2\rfloor+\lceil2\mu\rceil\). For any one
+pair, all primes of \(ab\) survive with probability
+\(\operatorname{rad}(ab)^{-t}\ge X^{-2t}\). Conditional on that event
+at most \(2\log X/\log 2\) primes have been forced, and the expected
+number of other sampled primes is at most \(\mu\). By Markov, with
+conditional probability at least \(1/2\) the sampled set has at most
+\(K\) primes. Summing the indicators, some single sample of size at most
+\(K\) retains at least \(RX^{-2t}/2\) row pairs. No assumption about
+independence between different pairs is made.
+
+Adjoin **all** prime divisors of \(m\), including those exceeding \(y\).
+Their number is \(O(L)\), since \(m\le2X\). If \(g=(a,b)\), then in
+the sum row the triples are \((a/g,b/g,m/g)\), and in the difference
+row they are \((b/g,m/g,a/g)\). They are coprime positive ordinary
+solutions, on a *single* prime set for this row. The marked coordinate
+\(m/g\) fixes \(g\) because \(m\) is fixed, so both maps are injective
+even across different gcds. Adjoining the prime divisors of a fixed
+shift and dividing by the gcd already occur in the proof of EST
+Theorem 4; thinning is what improves the exponent here. Hence, for a constant \(C'_{t,C}>0\),
+\[
+           R\le 2X^{2t}\,
+              U\!\left(\left\lceil C'_{t,C}
+                           (L+L^{(3/2)(1-t)})\right\rceil\right).       \tag{5}
+\]
+This bound is uniform in the actual sum or nonzero difference. The
+[finite replay](../experiments/polylog_friable_unit_palette.mjs)
+checks the conditional sampling and the primitive maps on real rows.
+
+**Conditional consequences and the obstruction.**
+If \(\log U(s)\ll s^\theta\) for a fixed \(2/3<\theta<16/23\),
+choose
+\[
+                  1-\frac{2}{3\theta}<t<\frac1{24}.
+\]
+Then the argument of the exponential in (5) is \(o(L)\), so
+\(R\le X^{2t+o(1)}\). Since \(\sum_m r_+(m)=N^2\), the true energy
+is at most \(N^2\sup_m r_+(m)\le X^{2/3+2t+o(1)}\), a fixed saving
+below \(3/4\). More strongly, **under the ordinary EST upper
+conjecture**, for each arbitrarily small fixed \(t>0\) one may choose
+\(\eta>0\) with \((3/2)(1-t)(2/3+\eta)<1\). Hence \(R\le X^{2t+o(1)}\)
+for every such fixed \(t\); since it is arbitrarily small, uniformly
+\(R\le X^{o(1)}\) and \(E\le X^{2/3+o(1)}\).
+All choices are fixed before \(X\) tends to infinity. In fact at this
+conditional endpoint, rowwise Cauchy gives the coefficient-uniform
+estimate for arbitrary complex weights on the original stock:
+\[
+ \int_0^1\left|\sum_n c_n e(n\alpha)\right|^4d\alpha
+ \le (\sup_m r_+(m))\left(\sum_n|c_n|^2\right)^2
+ \le X^{o(1)}\left(\sum_n|c_n|^2\right)^2.
+\]
+
+Conversely, failure of S01 would give, for every fixed
+\(2/3<\gamma<16/23\), arbitrarily
+large prime sets of size \(s\) with \(\log U(s)\ge s^\gamma\)
+already witnessed by actual retained pairs in *one* row. Indeed failure
+supplies rows of size \(X^{1/12-o(1)}\) from \(E/N^2\); choose
+\(t<1/24\) close enough that \((3/2)(1-t)\gamma<1\).
+Their retained logarithmic count is \(\gg_t L\), while \(s^\gamma=o(L)\).
+The prime sets can if necessary be padded to size of order
+\(L^{(3/2)(1-t)}\). This would exceed the conjectural \(2/3+\eta\)
+for small fixed \(\eta\). For scale, [Konyagin–Soundararajan,
+Theorem 1](https://arxiv.org/abs/math/0604453) gives an unconditional
+construction with exponent \(2-\sqrt2-\epsilon\), **not** this
+counterfactual exponent. Neither a new unconditional S-unit lower bound
+nor the missing S01 upper bound follows from the transfer.
