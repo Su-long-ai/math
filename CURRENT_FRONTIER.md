@@ -30,6 +30,8 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
+[Cross-fiber determinant energy and outer prime banks](notes/polylog-friable-energy-outer-determinants.md): simultaneous gcd pruning gives a better actual determinant point bound in one orientation, and literal product recovery disperses distinct true times. Independent-bank and same-prime nonresonant energies now control genuine address concentration; a general unnormalized double-time upper is still open.
+
 [Augmented genuine background shapes and two true times](notes/polylog-friable-energy-augmented-double-time.md): high augmented shapes really force many second background anchors sharing large actual time fibers. The exact independent double-time factorial ledger pays specified axis-thin and aligned sectors; the true cross determinant controls narrow addresses. The unrestricted joint time mass remains open.
 
 [Genuine same-time background projections](notes/polylog-friable-energy-background-projection.md): asymmetric high-row estimates force actual common background anchors when parallel fibers are thin; genuine thin shift shapes pay part of the thick fibers by higher factorial transposition. The numerical low-row obstruction and the generally rich thick shapes are explicit; S01 remains open.
