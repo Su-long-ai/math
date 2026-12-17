@@ -30,6 +30,8 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
+[True auxiliary-menu moments and all-menu shifted overlap bounds](notes/polylog-friable-energy-witness-averages.md): exact nonzero transposition prevents adjustable compression of moderate-factor witness menus and pays sparse joint relations. A second shifted residue transpose gives a fixed local saving on genuine two-edge overlap even after summing all factor choices. The generic independent witness mass is still unpaid.
+
 [Fresh private factors beyond the real box on true rich paths](notes/polylog-friable-energy-private-path-factors.md): preserves high actual background witnesses, forcing above-height private factor products at each rich edge. The two-edge fixed-factor CRT box saves a power on internal path vertices; an exact rank obstruction and shared-background-anchor alternative explain what the general upper still needs.
 
 [Internal counts for true shared-endpoint paths](notes/polylog-friable-energy-theta-paths.md): absolute and relative determinant profiles recover the true time step and labels, and exact inward CRT preserves both time layers. A closed-walk count pays actual large-overlap conflicts within the same-endpoint moment; general low-interference path mass is still open.
