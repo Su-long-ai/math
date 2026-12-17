@@ -30,6 +30,8 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
+[Genuine common quotients retain two rich physical axes after positive pruning](notes/polylog-friable-energy-arithmetic-quotients.md): aggregated true-divisor transposition pays all six large root gcds and the genuine short-root sectors. The same surviving comparisons have rich intercept and two rich primitive rows; true short AP/CRT subsectors and low-end native marks are paid separately. The general long-quotient positive upper remains open.
+
 [Two-sided sampling pays unequal centers beyond the geometric transition](notes/polylog-friable-energy-unequal-centers.md): retains true cofactor fourth moments and the exact nonzero determinant. Pays all unequal boxes up to a fixed power below $1/64$ past the product threshold, farther at balanced resolutions, plus several locally deep arithmetic sectors and equal centers with a small residual denominator. The generic deep two-shore sector remains open.
 
 [Near-critical marks pay the forced-common-center region](notes/polylog-friable-energy-asymmetric-centers.md): a fixed power in both real gcd-weighted AP second moments improves the joint Ramanujan bound, even at high amplitudes. With the private mark order moved just below $1/12$, this pays asymmetric products of resolutions through the forced-common-center cutoff. Distinct-center and deeper shells remain open.
