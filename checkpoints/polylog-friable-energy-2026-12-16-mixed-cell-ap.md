@@ -983,3 +983,44 @@ product inventories contain 2, 5,796 and 748 witnesses respectively.
 These checks do not prove the asymptotic theorem.
 The [latest four upstream commits](https://github.com/CGandGameEngineLearner/goldbach-proofs/compare/edf6696c68db5b52e2d066168519a4129ab00ae5...01eb628f8660fc0caedf0e513b399c9ac2e81ec5)
 update TriangleLogSaving Fr4 and Mbr07 only.
+
+## Verified additions on 17 December at 01:16 UTC
+
+[Reduced rational shells](../notes/polylog-friable-energy-rational-shells.md).
+Use reduced numerators and separate the single zero difference
+before estimating the convolution multiplier. At \(B=3/2\)
+the high-moment and arbitrary-weight thresholds become
+\(2+4/(3c)\) and \(2+8/(3c)\). A second AP restriction on
+the earlier roots pays singular quadratic roots for composite
+product moduli. In particular the actual six-term equal-sum,
+equal-unit-product count is \(\le X^{5/3+o(1)}D^{-1/3}\)
+through \(D\le X^{1+3c}\). On the homogeneous profile the
+denominator-growth argument allows overlap with the new label
+and forces \(v\le1/3-c/2\). At \(\Delta=0\) the child and
+parent denominator complexities both have maximal exponent.
+
+[Linear-order binomial filter](../notes/polylog-friable-energy-binomial-filter.md).
+A finite difference with a zero buffer gives the full normalization
+\(L_d\binom{2k}d2^{2k-d}\) and an exact binomial generating
+function for each angular error. Integer-valued coefficients
+suffice. The fixed-bank linear order now works when the angle
+is small compared with the square root of the affordable order
+fraction. The relative lower bound is still missing. The original
+unrestricted fourth moment remains open.
+
+    python3 -B experiments/polylog_friable_rational_shells.py
+    python3 -B experiments/polylog_friable_binomial_filter.py
+    python3 -B experiments/polylog_friable_high_restriction.py
+    python3 -B experiments/polylog_friable_midpoint_filter.py
+    python3 -B experiments/polylog_friable_macro_fibre_gram.py
+
+The new checks passed 435 arc gaps, 6,300 Ramanujan sums, 72
+hybrid inventories with 133,418 words, 158,158 CRT splits
+(including 9,242 singular), 13,440 reduced denominator checks,
+1,160 growth margins, 275 filters, 6,072 moments, 1,375 exact
+derivative identities and 39,974 two-half congruences.
+The previous three regressions passed again.
+The [upstream head](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/01eb628f8660fc0caedf0e513b399c9ac2e81ec5)
+was unchanged. At 01:07 UTC the [official task](https://www.goldbach.tech/api/task?lemma=L-goldbach-polylog-friable-dyadic-additive-energy)
+was still unresolved without a proof, refutation, active claim
+or pending verification.
