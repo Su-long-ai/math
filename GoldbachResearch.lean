@@ -29,3 +29,4 @@ import GoldbachResearch.Lang.Vertical
 import GoldbachResearch.Upstream.EulerLossUnitDisc
 
 import GoldbachResearch.SmoothEnergy.Tail
+import GoldbachResearch.SmoothEnergy.Midpoint

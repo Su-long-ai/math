@@ -1,4 +1,4 @@
-"""Check the S01 Lean *reduction* at the pinned versions; no network lookup.
+"""Check the S01 Lean *reductions* at the pinned versions; no network lookup.
 
 Run from a checkout whose dependencies were prepared by Lake.
 This is not an audit of an unconditional solution of the open target.
@@ -17,6 +17,12 @@ NAMES = (
     "FrozenGoal", "energy_eq_gap", "mass_subpower", "sum_dilates_sq_le",
     "gapRep_weighted_le", "energy_le_primitive", "primitiveEnergy_le_tail",
     "of_primitive_bound", "of_tail_bound", "of_primitive_count",
+    "window_cover", "stock_prime_subpower", "card_le_real_scale", "of_dyadic_bound",
+    "card_short_le_mass", "multiples_short_le_mass", "card_divisors_subpower",
+    "energy_le_bins", "addRep_le_near", "energy_le_near_weighted",
+    "sum_bins_gcd_le", "sum_multiples_le", "nearPairs_short_le", "energy_le_cells",
+    "window_budget", "promote_near_bound", "of_midpoint_bound", "of_midpoint_620",
+    "crowded_midpoint_of_not_goal",
 )
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -45,11 +51,12 @@ def main():
     statement = src.split(marker, 1)[1].split("\n\n", 1)[0]
     require(sha256(statement.encode("utf-8")).hexdigest() == GOAL, "Frozen statement changed")
     print(lean, "\nmathlib", rev, "\ngoal SHA-256", GOAL)
-    print(run("lake", "build", MODULE + ".Tail").strip())
+    print(run("lake", "build", MODULE + ".Tail", MODULE + ".Midpoint").strip())
 
-    source = f"import {MODULE}.Tail\nopen {MODULE}\n"
+    source = f"import {MODULE}.Tail\nimport {MODULE}.Midpoint\nopen {MODULE}\n"
     source += "\n".join("#print axioms " + n for n in NAMES)
     source += "\n#check of_tail_bound\n#check of_primitive_count\n"
+    source += "#check of_midpoint_bound\n#check of_midpoint_620\n"
     out = run("lake", "env", "lean", "--stdin", source=source)
     print(out.strip())
     for name in NAMES:
@@ -58,7 +65,8 @@ def main():
         require(len(hits) == 1, "Missing/ambiguous audit for " + name)
         actual = {ax.strip() for ax in hits[0].split(",")}
         require(actual <= STANDARD, f"Unexpected axioms in {name}: {actual - STANDARD}")
-    print("PASS: pinned reduction and axiom checks; the primitive tail estimate is open.")
+    print(f"PASS: pinned reductions and {len(NAMES)} axiom checks; "
+          "the primitive tail and midpoint estimates are open.")
 
 
 if __name__ == "__main__":

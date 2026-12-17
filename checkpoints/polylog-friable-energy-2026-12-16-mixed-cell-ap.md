@@ -1235,3 +1235,27 @@ and public task were checked: S01 remained unresolved with no
 active claims or pending verifications. The separate
 [Lean build of the primitive-tail reduction](https://github.com/Su-long-ai/math/actions/runs/50028934338)
 has passed; the primitive tail remains open.
+
+## Verified additions on 17 December at 10:55 UTC
+
+The [Lean midpoint branch](../notes/polylog-friable-energy-lean-midpoint.md)
+proves the finite comparison, short-stock spacing, uniform divisor
+and prime-cutoff bounds, small-height absorption and an explicit
+conditional implication for the literal S01 goal. No new smoothness
+cutoff is applied after dividing by the gcd. Replay:
+
+    lake build
+    lake build GoldbachResearch.SmoothEnergy.Midpoint
+    python3 -B experiments/polylog_friable_lean_audit.py
+
+The local project build (18,394 jobs) succeeded. With Lean 4.36.0
+and mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842, all 29 audited
+declarations depend only on propext, Classical.choice and Quot.sound.
+The [task API](https://www.goldbach.tech/api/task?lemma=L-goldbach-polylog-friable-dyadic-additive-energy)
+again matched the frozen statement SHA-256
+875e8019cd441a820234fd0d84d2c3e1f476f590eb748567628f00ea519113f4.
+At this check [upstream main](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/4dca5a0457466263ea0880fbcfae5f2139d6d57c)
+had advanced, but S01 remained ready, unproved and unresolved with
+zero active claims or pending verifications. Neither the weighted
+large-height row estimate nor the primitive positive-gap tail is
+proved. No upstream claim or submission was made.

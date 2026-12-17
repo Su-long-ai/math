@@ -96,6 +96,6 @@ dependencies as in the repository Lean job, run
 
 The [audit](../experiments/polylog_friable_lean_audit.py) checks the
 frozen statement digest, builds the actual module, prints the
-remaining hypotheses and checks the transitive axioms of ten
-declarations. It checks the reduction, **not** an upstream
+remaining hypotheses and checks the transitive axioms of the ten
+original declarations and those of the [midpoint branch](polylog-friable-energy-lean-midpoint.md). It checks the reduction, **not** an upstream
 verification or a proof of (2).
