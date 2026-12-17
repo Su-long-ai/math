@@ -1128,3 +1128,36 @@ was recorded at the check. The
 was ready and unresolved with no active claims or pending
 verifications; its frozen statement still requires a strict
 saving below \(3/4\).
+
+## Verified additions on 17 December at 09:24 UTC
+
+[Short integral brackets](../notes/polylog-friable-energy-bracket-lattice.md).
+An integral inclusion-basis calculation gives average logarithmic
+covolume \(O(\sqrt{k})\) on the balanced bracket space. An exact
+two-chain rank count removes the factor \(k\) from the cost of a
+bad scope. Using positive pins first gives simultaneous vanishing
+on a near-full independent family even for \(k\le h^\theta\),
+fixed \(\theta<1\), with defect
+\(O(\sqrt{k}(\log h)^{1/4}\sqrt{\log\log h})\) for a family of
+bounded powers of cardinality polynomial in \(\log h\).
+This remains a necessary condition; no contradiction to S01's
+hypothetical large private row is claimed.
+
+    python3 -B experiments/polylog_friable_bracket_lattice.py
+    python3 -B experiments/polylog_friable_bracket_jets.py
+    python3 -B experiments/polylog_friable_bracket_continuation.py
+    python3 -B experiments/polylog_friable_bracket_profile_path.py
+    python3 -B experiments/polylog_friable_bracket_residue_tree.py
+    python3 -B experiments/polylog_friable_adelic_bracket_height.py
+    python3 -B experiments/polylog_friable_midpoint_filter.py
+    python3 -B experiments/polylog_friable_scope_normalization.py
+
+All eight replays passed. The new integer checks include 45
+unimodular layer bases, five exact squared covolumes, 90 scope
+restriction ranks, 550 pinned identities and 97 strict
+divisibility snaps. At 09:21 UTC the
+[official task](https://www.goldbach.tech/api/task?lemma=L-goldbach-polylog-friable-dyadic-additive-energy)
+remained ready and unresolved without active claims or pending
+verifications. The observed
+[upstream revision](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/41b4584b90a683fc451e01b9df8b6a9a200cde0b)
+is a status reference, not a verification of this argument.
