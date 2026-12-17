@@ -30,6 +30,8 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
+[Two-sided sampling pays unequal centers beyond the geometric transition](notes/polylog-friable-energy-unequal-centers.md): retains true cofactor fourth moments and the exact nonzero determinant. Pays all unequal boxes up to a fixed power below $1/64$ past the product threshold, farther at balanced resolutions, plus several locally deep arithmetic sectors and equal centers with a small residual denominator. The generic deep two-shore sector remains open.
+
 [Near-critical marks pay the forced-common-center region](notes/polylog-friable-energy-asymmetric-centers.md): a fixed power in both real gcd-weighted AP second moments improves the joint Ramanujan bound, even at high amplitudes. With the private mark order moved just below $1/12$, this pays asymmetric products of resolutions through the forced-common-center cutoff. Distinct-center and deeper shells remain open.
 
 [Joint low rational shells and narrow resonance sectors are paid](notes/polylog-friable-energy-joint-low-shell.md): expand both actual cofactor autocorrelations on their common rational centers. Simultaneous signed Ramanujan summation pays all common low resolutions up to $T^{.405}$ in the worst bin. Several genuine prefix and slope resonance sectors are also paid; the joint intermediate and higher frequencies, including the nonzero-quotient label-constant mode, remain open.
