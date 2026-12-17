@@ -1096,3 +1096,35 @@ advanced 24 commits; the changed Goldbach conjecture files did
 not include this task. The [official task](https://www.goldbach.tech/api/task?lemma=L-goldbach-polylog-friable-dyadic-additive-energy)
 at 08:37 UTC remained unresolved, without an accepted proof,
 refutation, active claim or pending verification.
+
+## Verified additions on 17 December at 08:52 UTC
+
+[Product-indexed quadratic phases](../notes/polylog-friable-energy-product-chirp.md).
+With \(D=x-y-z+w\), every nonzero frequency \(D(x+y)zw\)
+determines the four positive roots up to divisor multiplicity.
+The single-angle centered RMS is at most \(T^{o(1)}N^2\),
+improving the critical exceptional fraction from
+\(T^{-1/12+o(1)}\) to \(T^{-1/6+o(1)}\). Separating each
+distinct product by its first \(2k\) powers gives the fraction
+\(T^{-k/6+o(1)}\) for each fixed \(k\) on the corresponding
+family, also on an explicit integer line. A polynomial sampling
+transfer gives the sharp high-moment exponent
+\(4p/3-(r+1)(2r+3)\) in degree \(r\) on the full smooth stock.
+Neither result bounds the constant term independently.
+
+    python3 -B experiments/polylog_friable_product_chirp.py
+    python3 -B experiments/polylog_friable_polynomial_restriction.py
+    python3 -B experiments/polylog_friable_high_restriction.py
+    python3 -B experiments/polylog_friable_signed_chirp.py
+
+All four finite replays passed. The product replay checked
+1,110 and 686 nonzero scalar frequencies, 64,351 fourth-moment
+and 17,807 sixth-moment packed frequencies, 1,888 rational
+arc cases, 35,073 height inequalities and 1,515 exact Fejér
+histograms. These are finite checks only. The
+[upstream head](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/fe887d8301c67913f0f59089f9ba1c3ce3e37f90)
+was recorded at the check. The
+[official S01 task](https://www.goldbach.tech/api/task?lemma=L-goldbach-polylog-friable-dyadic-additive-energy)
+was ready and unresolved with no active claims or pending
+verifications; its frozen statement still requires a strict
+saving below \(3/4\).
