@@ -23,6 +23,8 @@ NAMES = (
     "sum_bins_gcd_le", "sum_multiples_le", "nearPairs_short_le", "energy_le_cells",
     "window_budget", "promote_near_bound", "of_midpoint_bound", "of_midpoint_620",
     "crowded_midpoint_of_not_goal",
+    "weightedModEnergy_eq_sumResidue", "weightedModEnergy_eq_signedGapSum",
+    "weightedModEnergy_eq_nonzero_add_diag", "weightedNonzeroModEnergy_div_le",
 )
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -51,9 +53,9 @@ def main():
     statement = src.split(marker, 1)[1].split("\n\n", 1)[0]
     require(sha256(statement.encode("utf-8")).hexdigest() == GOAL, "Frozen statement changed")
     print(lean, "\nmathlib", rev, "\ngoal SHA-256", GOAL)
-    print(run("lake", "build", MODULE + ".Tail", MODULE + ".Midpoint").strip())
+    print(run("lake", "build", MODULE + ".Tail", MODULE + ".Midpoint", MODULE + ".MarkedProjection").strip())
 
-    source = f"import {MODULE}.Tail\nimport {MODULE}.Midpoint\nopen {MODULE}\n"
+    source = f"import {MODULE}.Tail\nimport {MODULE}.Midpoint\nimport {MODULE}.MarkedProjection\nopen {MODULE}\n"
     source += "\n".join("#print axioms " + n for n in NAMES)
     source += "\n#check of_tail_bound\n#check of_primitive_count\n"
     source += "#check of_midpoint_bound\n#check of_midpoint_620\n"

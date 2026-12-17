@@ -30,3 +30,4 @@ import GoldbachResearch.Upstream.EulerLossUnitDisc
 
 import GoldbachResearch.SmoothEnergy.Tail
 import GoldbachResearch.SmoothEnergy.Midpoint
+import GoldbachResearch.SmoothEnergy.MarkedProjection
