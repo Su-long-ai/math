@@ -30,6 +30,8 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
+[Augmented genuine background shapes and two true times](notes/polylog-friable-energy-augmented-double-time.md): high augmented shapes really force many second background anchors sharing large actual time fibers. The exact independent double-time factorial ledger pays specified axis-thin and aligned sectors; the true cross determinant controls narrow addresses. The unrestricted joint time mass remains open.
+
 [Genuine same-time background projections](notes/polylog-friable-energy-background-projection.md): asymmetric high-row estimates force actual common background anchors when parallel fibers are thin; genuine thin shift shapes pay part of the thick fibers by higher factorial transposition. The numerical low-row obstruction and the generally rich thick shapes are explicit; S01 remains open.
 
 [Mixed residuals of true background witnesses](notes/polylog-friable-energy-mixed-witness-residuals.md): with no shared unmarked anchor, the actual defect and two witness determinants alone recover the dispersed rooted center up to divisors. The marginal joint law excludes small menus, and true factorization pays affine alignment and large common determinant factors. The general dispersed witness receiver remains open.
