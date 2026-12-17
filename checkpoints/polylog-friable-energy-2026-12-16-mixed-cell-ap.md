@@ -1024,3 +1024,39 @@ The [upstream head](https://github.com/CGandGameEngineLearner/goldbach-proofs/co
 was unchanged. At 01:07 UTC the [official task](https://www.goldbach.tech/api/task?lemma=L-goldbach-polylog-friable-dyadic-additive-energy)
 was still unresolved without a proof, refutation, active claim
 or pending verification.
+
+## Verified additions on 17 December at 08:05 UTC
+
+[Paired quadratic phases](../notes/polylog-friable-energy-signed-chirp.md).
+For \(h=x-y\) and nonzero \(s\) the two integer frequencies
+\((h-s)(x+y,s)\) recover each nonmatch up to divisor multiplicity.
+This retains the entire Cartesian product in common \(q\)-residues
+and gives RMS \(T^{.483+o(1)}\) for the false terms of the
+ordinary medium inventory. Averaging before squaring over
+\(T^{.09}\) ordinary moduli pays all false terms simultaneously
+for every smooth label, including the original .334 weights.
+The direct unrestricted version would have real part at least
+half the energy outside measure \(T^{-1/12+o(1)}\) in a putative
+counterexample. What is missing is an independent signed upper
+on such a set of angles. The main proof is open.
+
+[Inverse addresses](../notes/polylog-friable-energy-inverse-address-bilinear.md).
+A noncollinear reciprocal cofactor triple restricts the actual
+modulus to divisor-many possibilities, and the true mark ratio is
+then recoverable. In independent prime or primitive numerator
+averages the separated score bilinear sum saves .0265. This
+is not a .0265 saving on the paired trace.
+
+    python3 -B experiments/polylog_friable_signed_chirp.py
+    python3 -B experiments/polylog_friable_inverse_address_bilinear.py
+
+The quadratic replay checked 7,200 separated identities, 8,165
+nonzero two-angle frequencies in the energy example, 4,224
+ordinary triples and 1,343 exponent cases. The inverse replay
+checked prime and composite recovery, 8,800 retunings, 27,072
+aliases and all 289 quadratic coefficient pairs modulo 17.
+The [upstream head](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/3e3df5937120473210e4546de662fc47979cf672)
+was 146 commits ahead of the previous check. An exact-ID search
+found no new solution. The [official task](https://www.goldbach.tech/api/task?lemma=L-goldbach-polylog-friable-dyadic-additive-energy)
+at 08:02 UTC remained unresolved, without an accepted proof,
+refutation, active claim or pending verification.
