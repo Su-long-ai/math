@@ -1190,3 +1190,27 @@ was ready, unresolved, with zero active claims and zero pending
 verifications. The observed
 [upstream head](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/d6d47c68e8bea7f27c0cb41144a2b7a59d039f81)
 is a status reference only.
+
+## Verified additions on 17 December at 10:12 UTC
+
+[Lean reduction to the high-multiplicity primitive positive gaps](../notes/polylog-friable-energy-lean-primitive-tail.md).
+On the unchanged positive smooth stock, a gcd split and weighted
+dilation prove the finite energy inequality without a divisor loss.
+A finite Euler majorant gives subpower mass for each fixed
+\(1/3<s<1\). After low rows are removed the remaining sufficient
+condition is \(T_X(s,X^\theta)\ll X^\theta\), with
+\(0\le\theta<3/4-2s\). This last estimate is **not proved**.
+
+Local replay on Lean 4.36.0 and mathlib
+`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`:
+
+    lake build
+    lake build GoldbachResearch.SmoothEnergy.Tail
+    python3 -B experiments/polylog_friable_lean_audit.py
+
+The full build completed (18,372 jobs); the audit checked the
+literal statement digest and ten declarations using only standard
+axioms. The public S01 task remained ready and unresolved with no
+active claim or pending verification at 10:12 UTC; the
+[upstream revision](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/d5f508c32cdd01a334c64c36654eda9a36b75bab)
+is recorded for comparison. This is not a submission or a claim.

@@ -27,3 +27,5 @@ import GoldbachResearch.Lang.Charts
 import GoldbachResearch.Lang.Vertical
 
 import GoldbachResearch.Upstream.EulerLossUnitDisc
+
+import GoldbachResearch.SmoothEnergy.Tail
