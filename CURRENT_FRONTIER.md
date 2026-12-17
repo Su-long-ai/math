@@ -30,6 +30,8 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
+[Rich intercepts force true rainbow root patterns on the same common difference](notes/polylog-friable-energy-intercept-cycles.md): a positive two-axis core permits independent modulus constraints on both smooth shores; Janzer's even-cycle/theta exponent pays the rainbow-free sector. A separate exact higher-shape transpose pays sufficiently replicated thin shapes, and the true determinant permits new joint quotient cuts. No bound on the general cycle-bearing sector is claimed.
+
 [Genuine common quotients retain two rich physical axes after positive pruning](notes/polylog-friable-energy-arithmetic-quotients.md): aggregated true-divisor transposition pays all six large root gcds and the genuine short-root sectors. The same surviving comparisons have rich intercept and two rich primitive rows; true short AP/CRT subsectors and low-end native marks are paid separately. The general long-quotient positive upper remains open.
 
 [Two-sided sampling pays unequal centers beyond the geometric transition](notes/polylog-friable-energy-unequal-centers.md): retains true cofactor fourth moments and the exact nonzero determinant. Pays all unequal boxes up to a fixed power below $1/64$ past the product threshold, farther at balanced resolutions, plus several locally deep arithmetic sectors and equal centers with a small residual denominator. The generic deep two-shore sector remains open.
