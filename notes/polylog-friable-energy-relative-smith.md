@@ -174,3 +174,208 @@ of the corrections needed to cancel a specified moment vector.
 tests the common progression change, relative indices, residue
 caps, regular prime-power fibres and the product bound on finite
 examples. It is not a verification of the asymptotic theorem.
+
+## 4. A joint bound for the capped volume
+
+The same substock admits a stronger bound than (5). Increase
+\(C\) so that \(C\kappa>3A+6\). Fix **one** trade cutoff
+\(1\le S\le d\le L^A\), and in this section use the decreasing
+list \(g_1,\ldots,g_d\) for
+\(\mathcal L_d(B)/\Gamma_{d,S}(B)\). Define
+\[
+ b_j=\begin{cases}
+       \min(L,\log g_{j,>})&g_j\ne0,\\
+       L&g_j=0.
+     \end{cases}
+\]
+Then, without a smallness assumption on \(T_t\),
+\[
+       \boxed{\quad \sum_{j=1}^t b_j
+          \le \frac{2}{\kappa}\log(2T_t)
+             \qquad (1\le t\le S).\quad}                        \tag{6}
+\]
+This also treats the free positions, **at the cap only**.
+It is not a bound on the order of a free group, or on the
+uncapped order of an arbitrarily large cyclic factor.
+
+### Choosing a common finite list of primes
+
+Fix \(t\). The large-prime powers in the first \(t\) positions
+are nested prime by prime. It is possible to retain finite
+exponents \(e_{q,1}\ge\cdots\ge e_{q,t}\ge0\), no larger than
+the corresponding valuations (infinite at a free position), with
+\[
+ Q_j=\prod_q q^{e_{q,j}},\qquad \log\min(Q_j,h)=b_j,\qquad
+ \#\{q: e_{q,1}>0\}\le 1+2L/(C\log L).
+\]
+If no position reaches the cap, keep the whole first product
+and all the others. Otherwise let \(i\) be the **last** capped
+position among these \(t\). Keep all powers from the uncapped
+suffix, starting with \(i+1\) if it exists. At position \(i\)
+extend the product at \(i+1\) (or start at one) until it first
+reaches \(h\), adjoining the extra powers one prime at a time.
+At a free position one may add a single sufficiently large
+power of any permitted prime. Carry those exponents unchanged
+to every earlier position. This gives the assertion, since each
+new prime exceeds \(L^C\). In particular,
+\[
+        \omega(Q_j)\log(d+1)\le (\kappa/2)b_j                 \tag{7}
+\]
+for large \(h\), using the actual size of \(Q_j\) in the
+uncapped case and the displayed prime count otherwise.
+
+### Triangular lifting with unequal precisions
+
+For each retained prime let \(r_q\) be its last positive position.
+Choose the first \(r_q\) Smith coefficient directions in decreasing
+order as in §2. We obtain polynomials \(P_{q,j}\), independent
+modulo \(q\), with output
+\[
+           \sum_{l=1}^t P_{q,j}(z_l)
+              \quad\bmod q^{e_{q,j}}\quad (1\le j\le r_q)
+\]
+fixed by the sum of the \(t\) records. This uses \(t\le S\),
+not an assumption about generation by trades of smaller length.
+
+Require every leading \(j\)-by-\(j\) minor of the Jacobian, using
+the **first** \(j\) polynomial rows and **first** \(j\) variables,
+to be nonzero modulo \(q\) for each \(1\le j\le r_q\).
+Each determinant is nonzero as a polynomial by the argument in §2.
+The total exception probability for uniform independent inputs is
+\(O((1+L)d^3L^{-C\kappa})=o(1)\) by (2). Denote this regular
+event by \(\mathcal G\).
+
+In a fixed record-sum cell, expose \(z_t,z_{t-1},\ldots,z_1\)
+in that order. At step \(j\) the actual later inputs are already
+known. For each prime with \(r_q=j\), guess the residue vector
+of the first \(j\) inputs modulo \(q\). After subtracting the
+known later inputs from the first \(j\) outputs, the regular
+fibre bound gives at most \((d+1)^j\) options. For \(r_q>j\)
+the residues have already been guessed. For every \(r_q\ge j\)
+the first \(j\) output equations still hold to the common precision
+\(q^{e_{q,j}}\). By the leading Jacobian condition, each retained
+residue vector for these inputs lifts in **at most one way** to
+that precision. Thus in each branch the current \(z_j\) lies in
+one class modulo \(Q_j\).
+
+The cost of the branch is at most \(\exp(-\kappa b_j)\) for
+the current input by (2). More explicitly, use a backward tree of
+counts: for each fixed later tuple and previously guessed residues,
+sum over the new guesses, then over the at most
+\(|B|\exp(-\kappa b_j)\) choices of the current input, then bound
+the number of compatible earlier inputs recursively. There is no
+use of the marginal cap *conditioned on* belonging to a cell.
+Each prime incurs the residue-guess cost only **once**, not at
+every step where it is still present. Consequently
+\[
+ \Pr(\mathcal G\ \text{and this cell})
+      \le (d+1)^{\sum_q r_q}\exp(-\kappa\textstyle\sum_{j\le t} b_j)
+      \le \exp(-(\kappa/2)\textstyle\sum_{j\le t} b_j)
+\]
+by (7), since \(\sum_q r_q=\sum_{j\le t}\omega(Q_j)\).
+Sum over \(T_t\) cells and use \(\Pr(\mathcal G)\ge1/2\)
+to get (6).
+
+### At and beyond the square-root length
+
+For either of the actual record choices of §3, taking \(S=t=d\)
+gives \(O_{A,\kappa}(L^{3/2})\) for the total capped volume,
+removing the logarithmic loss from summing separate estimates.
+At \(t=\lceil\sqrt L\rceil\), provided \(t\le S\), we have the
+sharper
+\[
+        \log T_t=O(L^{3/2}/\log L),\qquad
+        \#\{1\le j\le d:b_j\ge\epsilon L\}
+                    =O_{\kappa,\epsilon}(\sqrt L/\log L)         \tag{8}
+\]
+for every fixed \(\epsilon>0\). Indeed the coordinates at primes
+\(\le\sqrt L\) cost \(O(\sqrt L\log L)\) in log count. Above that
+threshold there are \(O(L^{3/2}/\log L)\) coordinates and the
+sum of their nonnegative entries in a \(t\)-record sum is at
+most \(O(tL/\log L)\). Stars and bars proves the first assertion.
+The second follows from (6) and the decreasing order: the number
+in the prefix is already less than \(t\), so none occur beyond
+that prefix. The capped bound still leaves the small primes and
+the reverse lifting problem in §3 open.
+
+The [finite replay](../experiments/polylog_friable_relative_smith.py)
+also checks the reverse exposure with different precisions, new
+prime guesses at different steps and repeated complete CRT classes.
+
+## 5. A second cutoff that sees **all** primes
+
+There is a complementary tradeoff if the allowed trade length
+can exceed the polynomial degree. Keep the definition of the
+quotient with **any** positive \(S\), and the decreasing list
+\(g_1,\ldots,g_d\) including free positions; assume at least
+\(d+1\) distinct inputs. For every integer \(M\ge2\) put
+\(\tilde g_j(M)=\min(M,g_j)\) for a finite factor and
+\(\tilde g_j(M)=M\) for a free factor. We have the finite,
+record-independent inequality
+\[
+ \boxed{\qquad
+   \log T_t\ \ge\
+        \min\left(\sum_{j=1}^{d}\log\tilde g_j(M),\
+                        \frac{t\log M}{M-1}\right)
+                      \qquad(1\le t\le S).\qquad}               \tag{9}
+\]
+No progression normalization, restriction on prime divisors or
+regular-fibre assumption is needed here. The cap \(M\) will be
+much smaller than \(h\).
+
+Indeed, fix one base input. In the quotient \(G\) write \(R\)
+for the images of the moment differences from that base, including
+zero. These generate \(G\), and \(|tR|\le T_t\): equal sums of
+records differ by an allowed trade. Adjoin generators of \(R\)
+one at a time and write \(a_i\) for the order of the new generator
+modulo all previous ones, allowing infinity and order one.
+For integers \(1\le c_i\le a_i\), the sums taking each generator
+between zero and \(c_i-1\) times are distinct, by testing the last
+index where the coefficients differ. Their number is
+\(\prod_i c_i\), and they all lie in \(tR\) if
+\(\sum_i(c_i-1)\le t\), by padding with zero.
+
+We record why
+\[
+             \prod_i\min(M,a_i)\ge\prod_j\tilde g_j(M).         \tag{10}
+\]
+First let \(G\) be finite. For any \(b\) selected indices, the
+subgroup generated by those \(b\) generators has order at least
+the product of the corresponding \(a_i\), since restricting the
+preceding generators can only increase each successive order.
+The order of a \(b\)-generated subgroup is at most the product of
+the \(b\) largest invariant factors (pad with ones). To see this
+on a prime part, at each exponent \(v\ge1\) its number of factors
+of order at least \(p^v\) is at most \(b\), and is bounded by
+the same number for \(G\) by inclusion of the order-dividing-\(p\)
+subgroups of the \(p^{v-1}\) multiples. Multiply over all levels
+and primes. Thus the decreasing logs of the \(a_i\) have prefix
+sums no larger than those of the invariant factors and the same
+full sum. Subtracting the excess over \(\log M\) proves (10):
+the excess sum is the maximum of the prefix sums less the
+corresponding prefix length times \(\log M\), including length zero.
+
+In general the generators with infinite \(a_i\) are independent
+over the rationals and span \(G\otimes\mathbb Q\). Factor out
+their generated subgroup first. The new group is finite, contains
+the original torsion subgroup injectively and has successive
+orders for the remaining generators dividing the old \(a_i\).
+Apply the finite case and the prime-level inclusion above (the
+torsion factors divide the corresponding new ones, position by
+position). Restoring one factor \(M\) for each free generator gives
+(10) as stated.
+
+Take \(c_i=\min(M,a_i)\) if this fits the length budget.
+Otherwise decrease these integers until \(\sum_i(c_i-1)=t\);
+then \(\sum_i\log c_i\ge t\log M/(M-1)\) by concavity.
+This proves (9).
+
+In particular take \(M=\lceil L^\alpha\rceil\) for any fixed
+\(\alpha>0\) and allow \(S\ge t=\lceil M L^{3/2}\rceil\) on
+the actual row. As in §3, \(\log T_t=O_\alpha(L^{3/2})\),
+whereas \(t\log M/(M-1)\gg_\alpha L^{3/2}\log L\).
+So the log of the **all-prime** clipped product in (9) is
+\(O_\alpha(L^{3/2})\). This permits at most
+\(O_\alpha(L^{3/2}/\log L)\) positions reaching that polynomial
+cap. It does not bound the excess above the cap, and the
+trade cutoff is longer than in (6).

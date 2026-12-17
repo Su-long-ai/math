@@ -1214,3 +1214,24 @@ axioms. The public S01 task remained ready and unresolved with no
 active claim or pending verification at 10:12 UTC; the
 [upstream revision](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/d5f508c32cdd01a334c64c36654eda9a36b75bab)
 is recorded for comparison. This is not a submission or a claim.
+
+## Verified additions on 17 December at 10:39 UTC
+
+[Mixed precisions and the clipped group inequality](../notes/polylog-friable-energy-relative-smith.md#4-a-joint-bound-for-the-capped-volume)
+now charge each regular residue guess once while allowing different
+Smith powers in the same tuple. The new all-prime comparison also
+works for an abstract finitely generated group and includes a
+separate treatment of free generators.
+
+    python3 -B experiments/polylog_friable_relative_smith.py
+
+Replay: 36 relative quotient cases; 4,344 regular two-prime pairs;
+19,440 mixed-precision regular triples across 960 record cells;
+360 exact clipped-product comparisons including two groups with
+free directions. These are finite checks, not a verification of
+the asymptotic estimate needed for S01. The
+[upstream snapshot](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/f09066a70dc766cc240f6f1a6b712c66808bb26c)
+and public task were checked: S01 remained unresolved with no
+active claims or pending verifications. The separate
+[Lean build of the primitive-tail reduction](https://github.com/Su-long-ai/math/actions/runs/50028934338)
+has passed; the primitive tail remains open.
