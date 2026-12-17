@@ -30,6 +30,8 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
+[Genuine same-time background projections](notes/polylog-friable-energy-background-projection.md): asymmetric high-row estimates force actual common background anchors when parallel fibers are thin; genuine thin shift shapes pay part of the thick fibers by higher factorial transposition. The numerical low-row obstruction and the generally rich thick shapes are explicit; S01 remains open.
+
 [Mixed residuals of true background witnesses](notes/polylog-friable-energy-mixed-witness-residuals.md): with no shared unmarked anchor, the actual defect and two witness determinants alone recover the dispersed rooted center up to divisors. The marginal joint law excludes small menus, and true factorization pays affine alignment and large common determinant factors. The general dispersed witness receiver remains open.
 
 [Aligned two-axis rectangles and rooted determinant dispersion](notes/polylog-friable-energy-aligned-rectangles.md): both common-neighbor fans can be aligned on one actual rainbow rectangle. Genuine two-shift residue transposition and independent modulus averaging force at least any fixed power below \(T^{7/192}\) of distinct rooted cofactor determinant values. Concentration of a root's whole central family below this scale is paid; the plentiful dispersed receiver remains open.
