@@ -172,3 +172,114 @@ Neither relative contraction is proved here. The
 saves on the scale \(L/\log L\) relative to the cube of the
 smooth count, **not** relative to the actual \(M,D\) or to the
 energy at a genuine extremal height.
+
+## 4. Sharper relative loss by retaining the short-gap divisors
+
+If the diagonal cost is kept as an **additive** term, the
+coefficient multiplying the cross-coprime norm is smaller.
+For the same fixed \(\lambda\), choose fixed exponents
+\[
+ \kappa_0=\frac{6-3\lambda}{5}<\nu<1,\qquad
+ \tfrac32(1-\lambda/2)<\kappa_d<1 .
+\]
+Then, uniformly in the same frozen family,
+\[
+ \begin{split}
+ M&\le \exp(O(L^\nu))\,M_\perp+\exp(O(L^{\kappa_d})),\\
+ D&\le \exp(O(L^\nu))\,D_\perp+\exp(O(L^{\kappa_d})).
+ \end{split}                                                     \tag{7}
+\]
+In this application \(\kappa_0\) tends to \(3/4\) as
+\(\lambda\) increases to \(3/4\).
+
+First, for \(0<t<1\) and a **literal nonzero** integer \(d\)
+of absolute value at most \(V\),
+\[
+ \sum_{a\mid |d|}2^{\omega(a)}a^{-t}
+   \le \prod_{p\mid d}\left(1+\frac{2p^{-t}}{1-p^{-t}}\right)
+   \le \exp(O_t(L^{1-t})).                                       \tag{8}
+\]
+For \(p\le L\), bound the logarithm by the sum of \(n^{-t}\)
+over all integers \(2\le n\le L\). The number of prime factors
+\(p>L\) is at most \(L/\log L\), and their individual weights
+are \(O_t(L^{-t})\). This uses no smoothness of \(d\).
+
+Put \(\eta=(3\lambda-1)/5\). Then
+\(1-\eta=\tfrac32(1-\lambda+\eta)=\kappa_0\), and
+\(\lambda-\eta>1/3\). In (5), replace the two exponents
+\(\lambda/2\) by \(\eta\). For the first factor use (8) on
+the original \(h\ne0\), even ignoring its smooth divisor
+restriction. For the second use the genuine height change,
+leaving \(g^{\eta-\lambda}\), and the full frozen Euler
+sum at \(t=\lambda-\eta\). Together the outer loss is
+\(\exp(O(L^{\kappa_0}))\).
+
+For the large-\(rs\) tail, retain the two short-gap energies
+\[
+ \mathcal D_Z(b)=\sum_{j\ne0}\mathcal R_Z(bj)^2
+\]
+in (6) before enlarging to entire short-stock energies. With
+\(J=\exp(L^\nu)\), fix a sufficiently small \(\epsilon>0\).
+The same strictly nonzero physical \(k=rsj\) and the weighted
+Cauchy inequality give the following upper bound at height \(U\):
+\[
+ \sum_{\substack{r,s\text{ supported on }B\\rs>J}}
+    2^{\omega(r)+\omega(s)}
+         \sum_{j\ne0}\mathcal R_{U/r}(sj)\mathcal R_{U/s}(rj)
+ \le J^{-\epsilon}
+   \sum_{r,s\text{ supported on }B}
+       2^{\omega(r)+\omega(s)}r^{\eta+\epsilon}s^{\epsilon-\eta}
+               \mathcal D_{U/r}(s).                              \tag{9}
+\]
+Indeed multiply by \((rs/J)^\epsilon\) on the tail, then use
+\(2ab\le(r^\eta/s^\eta)a^2+(s^\eta/r^\eta)b^2\). The two
+sums agree after interchanging \(r,s\) on the symmetric enlarged
+domain. Legitimate compatible words have coprime \(r,s\) and
+were already mapped to the true common \(j\); no such relation
+is imposed on the artificial terms added only for this upper
+bound.
+
+For each fixed \(r\), a term of \(\mathcal D_{U/r}(s)\) has a
+literal **nonzero** short gap \(d=sj\). Thus the \(s\)-sum
+costs at most \(\exp(O(L^{1-\eta+\epsilon}))E_B(U/r)\) by
+(8) at \(t=\eta-\epsilon>0\). In either normalized norm,
+changing the actual height \(U/r\) leaves \(r^{-\lambda}\).
+The full weighted Euler sum in \(r\) costs
+\(\exp(O(L^{\frac32(1-\lambda+\eta+\epsilon)}))\).
+Choose \(\epsilon>0\) so that \(\eta-\epsilon>0\),
+\(\lambda-\eta-\epsilon>1/3\), and both displayed loss
+exponents are strictly below \(\nu\). The factor
+\(J^{-\epsilon}\) then pays (9) by a small relative multiple
+of the original norm even after the outer loss. Positivity
+allows all the integral upper truncations to stay at or
+below \(V\), and \(E_B(Z)=0\) for \(Z<1\) as before.
+
+The color weight for \(rs\le J\) still costs at most \(J\)
+per actual word. The true diagonal charges from Section 3
+are unchanged: choose there \(\sigma<\lambda/2\) close
+enough to \(\lambda/2\) that \(\tfrac32(1-\sigma)<\kappa_d\).
+They give the additive term in (7), including the new outer
+loss, not an extra factor on \(M_\perp,D_\perp\). Absorbing
+the large-\(rs\) term proves (7).
+
+The separation of the diagonal is meaningful at this scale.
+For the full palette at \(y=L^{3/2}\), let \(P\) count the
+primes in \([y/2,y]\) and \(m=\lfloor P y^{-\lambda/2}/4\rfloor\).
+Their squarefree \(m\)-fold products are at most \(H_0=y^m\le V\)
+for large \(V\). Since \(\binom Pm\ge(P/m)^m\),
+\[
+          H_0^{-\lambda}N_B(H_0)^2\ge 16^m .
+\]
+By the prime number theorem, \(m\) has order
+\(L^{\frac32(1-\lambda/2)}/\log L\). Thus the isolated
+diagonal can exceed \(\exp(O(L^\nu))\) for \(\nu\) below
+\(\tfrac32(1-\lambda/2)\). This does not assert that no
+other treatment of the diagonal is possible.
+
+In particular a relative
+contraction \(\exp(-c L^\mu)\) in either norm for any fixed
+\(c>0\) and \(\kappa_0<\mu<1\) would be enough, by choosing
+\(\kappa_0<\nu<\mu\). The remaining additive term is already
+subpower. This lowers the required relative scale but
+does not establish a contraction or an energy upper bound
+at the target exponent.
