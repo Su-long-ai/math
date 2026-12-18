@@ -30,6 +30,8 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
+[Whole-weight root–time transpose and private-modulus obstruction](notes/polylog-friable-energy-root-time-transpose.md): keeping both the actual color and offset synchronizes a real repeat difference, recovering both native labels; the resulting full mixed energy does not yet pay the receiver. Genuine shared prime powers are read from the two time/color differences, but private factors cannot be recovered from their residual congruences alone. The linked HMS audit distinguishes its subpower aggregate gain and a true geometric-only high-energy model from the missing smooth upper.
+
 [Coherent secondary native marks and bare determinant recovery](notes/polylog-friable-energy-secondary-marks.md): true paired background witnesses can carry genuinely new coprime native marks. The same bare determinant pair pays both label menus and a finer real time CRT. Independently a nonzero divisor inverse removes the physical-time enumeration from all bare-address histograms, paying small true menus across all times. General dispersed support remains open.
 
 [Unnormalized true addresses of original comparisons](notes/polylog-friable-energy-unnormalized-addresses.md): two actual integer products recover the marked comparison and background time up to divisors, giving raw square mass without a time-row multiplier. True rich-row thinning, centered large sieve and a separate fixed-time bare determinant ledger pay compressed positive sectors. A forced compression or unrestricted upper remains missing.
