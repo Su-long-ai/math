@@ -168,3 +168,92 @@ contraction \(\exp(-cL^{\kappa_{\rm sq}})\) relative to the full
 \(M_{\rm all}\) would be sufficient as well. Neither contraction
 is obtained here. This reduction does not treat the remaining
 arithmetic of the squarefree cross-coprime words.
+
+## 4. Remove the low primes and compare within the remaining stock
+
+Fix \(1<b<3/(3-\lambda)\), and keep only the prime bank
+\(B_{\rm r}=B\cap[L^b,\infty)\) in the squarefree stock. Denote
+its Mellin norm by \(M_{\rm r}\), and its strict cross-coprime
+norm by \(M_{\perp,\rm r}\), with exactly this palette and
+squarefree cutoff at every height. Then
+\[
+ M_{\rm r}\le M_{\rm sf}\le
+        \exp\!\left(O_{\lambda,b,C}\!\left(
+               \frac{L^{\kappa_{\rm low}}}{\log L}\right)\right)M_{\rm r},
+ \qquad \kappa_{\rm low}=\frac{1+b(3-\lambda)}4<1.                \tag{6}
+\]
+This comparison removes the low-prime bank entirely rather
+than restricting words with a large part supported on that bank.
+
+Start with all the genuinely retained primes and randomize
+the order of adding **only** the missing primes \(p<L^b\);
+all exponents remain at most one. At each arrival the new
+column is exactly \(p\) times the actual old stock at \(H/p\):
+the incoming \(p\) was absent, and both stocks are squarefree.
+Its weighted \(L^4\) bound is \(p^{-\lambda/4}M_T^{1/4}\), where
+\(M_T\) now denotes the squarefree Mellin energy on the current
+palette, including the fixed initial bank. Terms with two
+or more new slots again use positive physical Hölder and cost
+\(O(p^{-\lambda/2})\) relative to \(M_T\).
+
+For one new slot use the literal cubic on that same old stock
+and its nonzero \(p\)-divisibility projection, as in Sections
+1 and 2 with \(p\) instead of \(p^2\). The marked frequencies
+are positive, so the zero projection pairs to zero. Conditional
+on the arrival time \(t\), the other absent low primes have
+the Bernoulli law conditioned on the receiving \(p\) still
+being absent. The initial bank is held fixed and is never in
+the receiving menu. The same interpolation and the integrable
+factor \((1-t)^{-1/4}\) therefore give a band cost
+\(O_\lambda(L^{1/4}P^{(3-\lambda)/4}/\log P)\); the divisor
+bound is for the literal nonzero cubic frequency. Summing
+up to \(L^b\) gives the logarithm in (6), while the multi-slot
+cost sums to \(O(L^{b(1-\lambda/2)})\), of strictly smaller
+exponent for these parameters. The terminal energy is
+deterministic, so the expectation bounds its log ratio.
+Equations (1) and (6) together compare \(M_{\rm all}\) with
+\(M_{\rm r}\) at subpower cost.
+
+Inside **this already restricted stock**, there is a sharper
+version of the relative comparison. For any fixed
+\(\kappa_b<\nu<1\) and
+\(\tfrac32(1-\lambda/2)<\kappa_d<1\), it gives
+\[
+ M_{\rm r}\le \exp(O(L^\nu))\,M_{\perp,\rm r}
+                         +\exp(O(L^{\kappa_d})),\qquad
+ \eta_b=\frac{3\lambda-1}{2b+3},\quad
+ \kappa_b=1-b\eta_b.                                             \tag{7}
+\]
+In fact, in
+[the weighted proof](polylog-friable-energy-cross-coprime-reduction.md#4-sharper-relative-loss-by-retaining-the-short-gap-divisors),
+the actual divisor weights on **nonzero** \(d\) involve only
+primes in \(B_{\rm r}\). For a fixed positive weight exponent
+\(u\) their Euler product has log at most
+\[
+ O\!\left(\sum_{\substack{p\mid d\\p\ge L^b}}p^{-u}\right)
+                   =O_b(L^{1-bu}/\log L).
+\]
+There are at most \(L/(b\log L)\) such distinct primes for
+\(1\le |d|\le V\). Use this both in the outer genuine
+\(h\)-divisor weight and in the true short nonzero \(sj\)
+inside the high-\(rs\) tail. The two competing log exponents
+at weight \(\eta\) now are \(1-b\eta\) for literal divisors
+and \(\tfrac32(1-\lambda+\eta)\) for the full height Euler
+sum. They agree at the displayed \(\eta_b\). In the tail the
+losses are perturbed by \(b\epsilon,\tfrac32\epsilon\);
+take \(\epsilon>0\) sufficiently small so they stay below
+\(\nu\), and absorb the tail exactly as in the weighted proof.
+The diagonal is still an additive term, handled by weighted
+Rankin. All true divisions preserve the rough squarefree
+stock; no new small primes are introduced in a cofactor.
+
+As \(\lambda\uparrow3/4\) and \(b\uparrow4/3\) from the
+allowed side, \(\kappa_b\) tends to \(12/17\). Hence it would
+suffice to prove a contraction \(\exp(-cL^\mu)\) relative
+to the **same \(M_{\rm r}\)** for its \(M_{\perp,\rm r}\),
+with fixed \(c>0\), \(\kappa_b<\mu<1\). After that internal
+absorption (1) and (6) cost only subpower factors. The
+\(12/17\) limit is not the exponent of a direct multiplier
+from the full stock: such a comparison must also pay the
+separate squarefree and low-prime costs. No relative
+contraction or bound at the target exponent is proved.
