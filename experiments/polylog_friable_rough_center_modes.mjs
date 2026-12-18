@@ -137,3 +137,75 @@ for(const s of [0,0.11,1.12]){
 assert.ok(fullJacobi>0&&smallModeChecks>0&&angular>0);
 console.log({exactDyadic,ties,modes,fullJacobi,smallModeChecks,expansions,angular});
 
+
+let diffModes=0,properModes=0,oddShifts=0,evenIdentities=0,ratioChecks=0;
+for(const ps of [[5],[11],[5,7],[5,11]]){
+  const q=prod(ps),P=prod(ps.map(p=>p-1)),units=seq(q).filter(a=>gcd(a,q)===1);
+  const {chars,char,diff,neg}=setup(ps);
+  const sign=k=>Math.round(char(k,-1)[0]);
+  const one=chars[0];
+  const inv=new Map(units.map(r=>[r,units.find(s=>r*s%q===1)]));
+  for(const {A,D,roots} of boxes.values()){
+    const Rminus=new Map();
+    for(const n of roots)for(const m of roots)
+      Rminus.set(n-m,(Rminus.get(n-m)||0)+1);
+    const Z=k=>mul(sumC(A.map(u=>char(k,u))),sumC(D.map(v=>char(k,v))));
+    const Td=k=>sumC([...Rminus].map(([s,w])=>sc(w,char(k,s))));
+    const Ts=k=>sumC(roots.flatMap(n=>roots.map(m=>char(k,n+m))));
+    const Kabs2=new Map(units.map(a=>[a,abs2(sumC(roots.map(n=>e(a*n/q))))]));
+    for(const k of chars){
+      const mask=k.map(x=>x!==0),r=prod(ps.filter((p,i)=>mask[i]));
+      const d=q/r,Pr=prod(ps.filter((p,i)=>mask[i]).map(p=>p-1)),Pd=P/Pr;
+      const V=sumC([...Rminus].map(([s,w])=>sc(w*ram(d,s)/Pd,char(k,s,mask))));
+      const expected=r/(Pr*Pr)*abs2(V);
+      const empirical=sc(1/P,sumC(units.map(a=>sc(Kabs2.get(a),bar(char(k,a))))));
+      close(abs2(empirical),expected,1e-7);
+      if(sign(k)===-1)close(expected,0,1e-7);
+      if(r<q)properModes++;
+      diffModes++;
+
+      const zz=chars.map(l=>{
+        const m=diff(k,l);
+        const J=sumC(seq(q).map(t=>mul(char(neg(l),t),char(neg(m),1-t))));
+        return mul(J,mul(Z(l),Z(m)));
+      });
+      const plus=sumC(zz),minus=sumC(zz.map((z,i)=>sc(sign(chars[i]),z)));
+      closeC(sc(1/P,plus),Ts(k),1e-7);closeC(sc(1/P,minus),Td(k),1e-7);
+      let odd=0;
+      for(let i=0;i<chars.length;i++)for(let j=0;j<chars.length;j++)
+        if(sign(chars[i])!==sign(chars[j]))odd+=mul(zz[i],bar(zz[j]))[0];
+      close(odd,(abs2(plus)-abs2(minus))/2,1e-4);oddShifts++;
+
+      if(r===q&&sign(k)===1){
+        const ratio=set=>{
+          const m=new Map();
+          for(const x of set)for(const z of set){
+            const t=mod(z*inv.get(mod(x,q)),q);
+            m.set(t,add(m.get(t)||[0,0],char(k,x)));
+          }
+          return m;
+        };
+        const aa=ratio(A),dd=ratio(D);
+        const value=sumC([...aa].flatMap(([u,a])=>[...dd].map(([v,b])=>
+          mul(mul(a,b),char(k,1-u*v)))));
+        closeC(value,Td(k),1e-7);
+        const norm=(C)=>C.reduce((z,u)=>z+C.reduce((r,v)=>r+
+            C.reduce((s,w)=>s+C.filter(x=>mod(u*v-w*x,q)===0).length,0),0),0);
+        assert.ok(abs2(value)<=q*norm(A)*norm(D)+1e-7);
+        ratioChecks++;
+      }
+    }
+    const d=new Map();for(const [k,v] of Rminus)d.set(mod(k,q),(d.get(mod(k,q))||0)+v);
+    const centered=chars.filter(k=>sign(k)===1).reduce((w,k)=>w+abs2(Td(k)),0);
+    close(centered,P*units.reduce((s,u)=>s+(d.get(u)||0)**2,0),1e-7);
+    if(ps.length===1){
+      const cp=d.get(0)||0,N=roots.length;
+      const direct=units.reduce((s,a)=>s+Kabs2.get(a)**2,0)/P;
+      close(direct,((q*cp-N*N)/P)**2+q/(P*P)*(centered-abs2(Td(one))),1e-7);
+    }
+    evenIdentities++;
+  }
+}
+assert.ok(properModes&&oddShifts&&ratioChecks);
+console.log({diffModes,properModes,oddShifts,evenIdentities,ratioChecks});
+
