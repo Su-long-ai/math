@@ -236,3 +236,79 @@ There is no claim that the original angle receiver uses
 only these rational profiles, that its Dirichlet denominator
 avoids the excluded prime interval, or that any other part
 of its angles is paid here.
+
+## 5. An early actual prefix also reaches the fixed \(7/12\) scale
+
+This is only a time-restricted application to the same accepted
+denominator family. Use the
+[random arrival order](polylog-friable-energy-private-mellin-random-order.md#the-relative-projection-average-with-a-random-order)
+in which **all** allowed primes have independent uniform arrival
+times and the initial prime palette is empty. The arrival condition
+for a particular absent prime is already handled by the original
+relative ledger. Fix a macro lower end \(H\ge V^\gamma\) with
+\(\gamma>0\) fixed. Jointly for the same arrivals up to
+\(t_0=L^{-.003}\), we claim outside an event with probability
+\(O_A(e^{-AL})\) for every fixed \(A>0\) that
+\[
+                         N_{\mathcal B(t)}(H)\le H^{.3325}
+                 \quad(t\le t_0,\ H\ge V^\gamma).              \tag{6}
+\]
+Indeed take \(\sigma=.332\) and
+\(W_t=\sum_{p\in\mathcal B(t)}p^{-\sigma}\). The prime bound by
+partial summation gives
+\(\sum_{p\le y}p^{-\sigma}\ll L^{1.002}/\log L\).
+For any fixed \(J_0>0\), independence at \(t_0\) gives
+\[
+ \log\mathbf E e^{J_0 W_{t_0}}
+  \le t_0\sum_{p\le y}(e^{J_0 p^{-\sigma}}-1)
+  \ll_{J_0} L^{.999}/\log L .
+\]
+Choose \(J_0\) so that \(J_0(.0005\gamma)>A+1\).
+Markov then bounds the event \(W_{t_0}>.0005\gamma L\)
+by the stated probability. On its complement
+\(W_t\le W_{t_0}\) for every realized earlier prefix.
+The actual squarefree Euler upper
+\(N_{\mathcal B(t)}(H)\le H^\sigma\prod_{p\in\mathcal B(t)}(1+p^{-\sigma})
+\le H^\sigma e^{W_t}\) proves (6) at every such \(H\). No
+replacement by an expected inventory or by a full initial seed
+palette is used.
+
+Now use precisely \(Q\asymp H^{7/12}\), \(B\asymp H^{5/12}\)
+and the true widths \(B/(eH)\), with \(\lambda=.748\) in the
+original height integral. The kernel and volume estimates (4)
+and (5) still hold pointwise, for example with \(\eta=.01\).
+This application does not need (1), an energy lower bound, or
+the good-palette first-pair estimate: simply use the actual
+\(\sum |g|\le D_{\max}N^2\), even for an arbitrary subset of
+nonzero rows. On the event (6) the nonzero alias part of the
+\(|\widehat g|^2\) integral is at most
+\[
+    H^{-7/12}\exp(O(L^{.39}\log L))D_{\max}^2H^{4(.3325)} .
+\]
+Its full macro height integral, against \(H^{-.748}dH/H\), is
+\(O(V^{-c_\gamma})\) for some \(c_\gamma>0\), since
+\[
+                   4(.3325)-7/12-.748=-1/750.
+\]
+The diagonal contributes at most \(O(L^{.02})\) times the
+macro height integral of \(T_D\). Cauchy on the original
+height and angle measure, with the full \(\int E\ll X_{\cal B}\),
+then gives the angular contribution at most \(O(L^{-.04})\)
+times that same \(T_D\)-integral plus \(O(L^{.06}X_{\cal B})\).
+This remains a bound on the specified true arcs and their
+subset domains, not a bound on the complete marked term.
+
+On the bad Euler event keep the original positive estimate
+(7) of [the strict feedback note](polylog-friable-energy-strict-singleton-band-feedback.md#4-a-relative-squarefree-progression-bound-pays-the-thin-part-of-5)
+without an angular split. The bound is already divided by the
+actual \(X_{\cal B}\); its worst size is
+\(O(L^{(11-3\lambda)/8})\), and \(dt/(1-t)\) has bounded
+density for \(t\le t_0\). Equivalently, conditioning on a
+particular prime being absent increases the event bound by at most
+\((1-t)^{-1}\le2\) on this range. Therefore the bad contribution is
+negligible in the true random-order normalization. Below
+\(L^{-.11}\) the old ledger pays the entire early increment
+already. The newly useful time interval is
+\(L^{-.11}\le t\le L^{-.003}\), only for the accepted
+denominators and macro heights. Nothing here pays the
+general fixed \(7/12\) rectangle in later palettes.
