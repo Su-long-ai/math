@@ -81,3 +81,28 @@ On the retained thick \(p\)-orbits, after subtracting the paid positive referenc
        \right\rangle .
 \]
 There is no move of a \(q\)-rotation past the selected mask or its weights. The new certificate is **many genuine balanced second primes at this same orbit and radial layer**, not merely the possibility of subtracting a full-menu average. The medium part of the original argument has a different certificate, from actual angular cycles. The choice \(u=.55\) makes those two reductions compatible; its thick branch no longer has to be carried as an uncentered cubic. The fixed-masks version of the [long-rich transfer](polylog-friable-energy-singleton-long-rich-transfer.md) applies to both signed terms. No estimate of either resulting double-centered signed interaction is obtained here.
+
+## Full intensity RMS and a true long-rich menu
+
+There is a stronger balance certificate using the whole intensity, not just the source layer. In the thick argument test
+\[
+       b^X_{p,q}=[\mathcal U_p((\mathcal U_q X)^2)]^{1/2}
+                                     \le P^\delta v_{p,j}.
+\]
+This is a genuine RMS on the receiving \(p\)-orbit, not an upper bound at every shifted angle. The level count in the bad-bound argument is still only logarithmic in \(P\). At fixed \(p,q\) and actual \(p\)-orbit write \(b=b^X_{p,q}\). At failing layers \(a_j^2\alpha_{p,j}\ll bP^{-\delta}\), since \(v_{p,j}\gg a_j^2\alpha_{p,j}\). Layers with \(a_j^2\ll bP^{-\delta}\) cost at most \(O(b^2P^{-2\delta})\) by geometric summation. The others have \(a_j^2\ll bP^{1-u-\delta}\) on the thick source, so there are \(O(1+\log P)\) such layers; each contributes at most \(O(b^2P^{-2\delta+2(1-u)/3})\) to the projected \(4/3\)-power. If \(b=0\) there is no positive failing layer. For sources with at least half the other receiving primes failing, average this bound over the failures and then enlarge that positive upper bound. The \(m-1\) receiving-prime occurrences for each fixed \(q\) cancel their denominator after Haar integration, leaving the same \(\sum_q\|\mathcal U_qX\|_2^2\). Thus \(u+3\delta>7/6-\lambda/2\) still pays the bad source, with just another logarithmic factor in \(P\). In the good source the reference is on \(Y_j\), and \([\mathcal U_p((\mathcal U_qY_j)^2)]^{1/2}\le b^X_{p,q}\) since \(0\le Y_j\le X\). Its positive bound and the signed double-center identity stay valid.
+
+This certificate can instead be tested on the actual long-rich intensity. Use the [long-rich intensity transfer](polylog-friable-energy-singleton-long-rich-transfer.md) and, if desired, its [primitive witness pruning](polylog-friable-energy-singleton-primitive-gap-witnesses.md). Write \(X=R+L_B\), \(R_+=\max(R,0)\). Keep the original \(\Omega_j\) and its thick receiving \(p\)-condition. Use the original-anchor bad-coset test of that transfer, excluding a candidate source when for **any** candidate \(q\) its actual \(pq\)-coset has \(|L_B|>\eta a_j^2\) somewhere. One may choose \(\eta=P^{-C}\) for a fixed sufficiently large \(C\). Its cost uses the original amplitude supports at the anchor before rotating each \(|L_B|^2\) bound. The resulting error in the true pairing is negligible by joint Hölder in the late stage; it is not a pointwise smallness claim at every old height.
+
+On the nonbad coset, the original \(\Omega_j\) is contained in the padded \(R_+\)-level \(\widetilde\Omega_j\), and \(|X-R_+|\le\eta a_j^2\) everywhere on it. Put
+\[
+ \widetilde v_{p,j}=\mathcal U_p(R_+1_{\widetilde\Omega_j}),\qquad
+ b^R_{p,q}=[\mathcal U_p((\mathcal U_qR_+)^2)]^{1/2}.
+\]
+Then \(\widetilde v_{p,j}\ge(1-\eta)v_{p,j}\), and Minkowski gives \(|b^X_{p,q}-b^R_{p,q}|\le\eta a_j^2\) on the same coset. On a thick orbit \(v_{p,j}\gg P^{u-1}a_j^2\), so the additive error is \(O(\eta P^{1-u}\widetilde v_{p,j})\). Each original balanced \(q\) is in the new menu \(b^R_{p,q}\le P^{\delta'}\widetilde v_{p,j}\) for any fixed \(\delta'>\delta\) and sufficiently large \(P\). This menu and the nonbad event are still \(p\)-invariant. Thus outside the separately paid bad cosets, failure of the new half-menu test implies failure of the original half-menu test.
+
+In using the new menu, still pay the **original** \(Y_j\) reference: \(b_{Y_j}\le b^X\le P^{\delta'}\widetilde v_{p,j}+\eta a_j^2\) for its selected \(q\)'s. Absorb the last term as above and choose \(\delta'<\lambda/4-1/12\). The padded levels have bounded overlap in \(R_+\), so \(\sum_j\widetilde v_{p,j}\ll\mathcal U_p R_+\le V_p+\mathcal U_p|L_B|\). The extra integrated error is bounded by
+\[
+ \int |K_p|V_p^{1/2}\mathcal U_p|L_B|\,d\mu
+       \le p^{-\lambda/4}M^{1/2}\|L_B\|_2.
+\]
+Here \(K_p\) is invariant, so \(\|K_p V_p^{1/2}\|_2^2=\int |K_p|^2X\,d\mu\). This pays the extra term with the actual Mellin spectral-error norm, not by pointwise control of the full spectrum. Thus both this thick menu and the padded medium cycle menu can be certified from genuine long-rich gap intensity. Neither statement changes the original receiving layer to a truncated stock or pays the signed residual.
