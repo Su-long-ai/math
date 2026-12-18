@@ -282,3 +282,128 @@ the modulus \(aq\) is genuinely absent from \({\cal V}\) and
 both unshortened roots are units at it. This strengthens the
 arithmetic statement of the receiving two-branch moment.
 It does not pay its conditional second moment or close S01.
+
+## 5. A direct primitive-side payment within the same receiver
+
+The additional conclusions above allow a further **positive subregion
+payment**, not a general large-old-radical estimate for the strict
+second moment. Stay on the same macro-heavy source and actual \(H\)
+integration of §§3–4, with the same \(q\)-menu, the same chosen
+bank, and the same short-part bin. Use \(\nu=.621\) in §3.
+Then one can require \(\log R_{\cal V}(h)\gg L^{.620}\)
+on the actual outgoing gap. Here \(R_{\cal V}(h)\) denotes the
+radical from the long palette alone, not the whole old palette.
+
+To justify the deletion of the alternative, put a true dividing
+\(a\) in the short bank and fix the actual integer \(h\).
+Because \(\log a=O(L^{.515}\log L)\), conditional on \(a\subset
+{\cal U}\) the event \(\log R_{\cal U}(h)\ge L^{.621}/4\)
+requires \(\gg L^{.621}/\log L\) additional distinct actual
+primes of \(h\) to enter \({\cal U}\). The expected number
+of such independently selected primes is at most
+\(O(\gamma L/\log L)=O(L^{.515})\). The genuine binomial
+upper tail is \(\exp(-cL^{.621})\).
+Sum over the actual dividing \(a\)'s with their inclusion
+probabilities; their expectation is at most
+\((1+\gamma)^{\omega(|h|)}=\exp(o(Z))\).
+This pays that alternative in the second factor of (5) by
+the same simultaneous Markov argument, in the same bank
+and positive outgoing receiver. There is no conditioning
+on a random or independently chosen \(h\).
+
+We use the following first-pair estimate **in the actual**
+\({\cal V}\). It applies also after deleting the primes of
+a true divisor of size \(\le \exp(L^{.55})\), since the
+retained top old band still has \(\gg L^{1.19}\) primes.
+For a primitive squarefree pair \(x,y\) with difference
+\(k\ne0\) and \(\log R_{\cal V}(k)\gg L^{.620}\),
+some actual dyadic prime band contains
+\(D\ge L^{.620-o(1)}\) primes of this radical:
+there are \(O(\log L)\) bands and each prime logarithm is
+\(O(\log L)\). Write \(P_i=L^{b_i}\) for the lower
+endpoint and \(M_i\) for the actual number of long-bank
+primes in the selected band. Mark \(j_2=\lfloor L^{.58}\rfloor\)
+distinct true divisors from that band, with product \(q_{\rm old}\).
+Both primitive roots are units at it, because each of
+its primes divides their difference. **Remove exactly those
+primes from the actual long palette**, count the same
+unit witnesses, and apply the relative squarefree AP bound
+there. Its real height is the original height of this pair
+or, after the gcd division below, that actual shortened height.
+If \(q_{\rm old}\) is larger than the height, the nonzero
+difference contribution is zero.
+
+For \(M_i\ge L^{1.01}\), both the \(j_2\) real deletions
+and all further deletions in the relative AP induction are
+negligible compared with \(M_i\); the latter remove at most
+\(L/\log P_i\) true band primes by their product constraint.
+Use the remaining same-band primes and
+\(k_i=\lfloor\log q_{\rm old}/\log(2P_i)\rfloor
+=j_2-O(j_2/\log L)-O(1)\) in the binomial lower bound.
+Then the full actual menu \(\binom{M_i}{j_2}\) divided by
+this lower bound costs \(\exp(o(j_2\log L))\).
+All relevant bands have \(P_i\ge L^{.620-o(1)}\).
+
+For \(M_i<L^{1.01}\), use the genuinely retained top band
+\(P_*=L^{b_*}\), with \(b_*\le1.5+o(1)\). Its actual
+\(\gg L^{1.19}\) retained primes survive the same deletion
+charges, and the usable subset size is
+\(k_*=(b_i/b_*)j_2+O(j_2/\log L)-O(1)\).
+Since \(M_i\le\min(2P_i,L^{1.01})\), the logarithmic
+menu-to-denominator exponent in units of \(j_2\log L\)
+is at most
+\[
+ \min(b_i,1.01)-.58-\frac{.61}{1.5}b_i+o(1)
+ \ \le\ .019267+o(1).
+\]
+Dividing by the actual source factorial \(\binom{D}{j_2}\)
+gives an exponent \(-.040+o(1)\) in either case before
+the menu ratio. The one actual \(q_{\rm old}\) menu is now
+entirely accounted for. The AP prefactor and the number of
+bands are polynomial in \(L\). In particular a conservative
+uniform bound for the primitive pair marginal is
+\[
+ N_{\cal V}(W)^2\exp(-.015 L^{.58}\log L)
+\]
+at any actual pair height \(W\le X\), using the appropriately
+depleted actual palette in the proof and the original larger
+long palette only on the final positive upper bound.
+
+For the unshortened receiving pair \((u,u')\), if
+\(s=\gcd(u,u')\le e^{L^{.55}}\), divide both actual roots
+by this \(s\) and remove its primes from their palette
+(squarefreeness). The reduced pair is primitive and has height
+\(H/s\). Every prime dividing \(h=u-u'\) but not \(s\)
+still divides \(h/s\), so its surviving old radical loses
+at most \(\log s\). Thus it still exceeds a fixed multiple
+of \(L^{.620}\), and the same true dyad argument applies.
+Counting even all integer choices of \(s\) costs at most
+\(\exp(L^{.55})\).
+
+If also
+\[
+ r_B(h;H)\ \le\
+ \left(1+\frac{Q_H}{N_B(H)^2}\right)\exp(.004L^{.58}\log L),
+\]
+the entire corresponding outgoing subregion is paid.
+For each actual unshortened pair there are at most
+\(r_B(h;H)\) first-pair choices: if a first pair comes from
+\(x=ab,x'=ab'\) at the **true** height \(H/a\), it is an
+actual pair in \(A_{\cal B}(H)\), and its complete
+\({\cal U}\)-part \(a\) is unique. Thus there is no new
+\(a\)-menu, no extra charge for \(aq\), and the original
+missing \(q\)-weight costs at most \(\exp(O(L^{.515}\log L))\)
+once on \(h\). This is separate from the internal
+\(q_{\rm old}\) first-pair estimate. The remaining bound
+is at most
+\((Q_H+N_B(H)^2)\exp(-.009 L^{.58}\log L)\) for large \(L\).
+It pays this subregion in the same integrated lower ledger,
+with ample room over the short-part and source-selection costs.
+
+The surviving receiving branch therefore has **either**
+the more extreme true row multiplicity above **or**
+a genuine second-pair common factor \(s>e^{L^{.55}}\).
+This is in addition to the same high missing count and
+same-\({\cal V}\) structure of the two legs.
+No upper bound for these remaining branches follows.
+
