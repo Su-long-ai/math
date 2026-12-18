@@ -253,3 +253,119 @@ a genuine mark, not prediction of a short physical
 root displacement. The sample and the budget in (4)
 do not force most original words to match any such
 predictor.
+
+## 4. Arbitrary small menus and the actual row head
+
+The reverse-degree hypothesis in §3 is unnecessary if both factors are
+split into their diagonal and strict factorial parts. Keep the same
+actual books, signs, frozen palette and energy envelope
+\(\mathscr E_H=\mathcal K H^\beta\) as in §3. At each first book
+\((h,x)\), prescribe a list \(\mathcal J(h,x)\) of at most \(M\) actual
+smooth prefixes \(a'\asymp B\). It may use the complete actual row or the
+entire stock, but its choice cannot be made anew upon selecting the
+particular second book being matched. Write \(n(h,a')\) for the number
+of first books listing \(a'\), and \(U(h,a')\) for the number of actual
+second books with this prefix. For an upper bound, \(U\) may include
+every actual second book with \(a'\mid x'\), even if the original count
+uses a canonical prefix.
+
+For nonnegative integer counts one has
+\[
+ nU\le n+U+\sqrt{n(n-1)\,U(U-1)}.
+\]
+If either factor is zero or one, the linear terms suffice. Otherwise
+\(nU-n-U\le(n-1)(U-1)\le\sqrt{n(n-1)U(U-1)}\).
+The linear terms sum to at most \(M N_H^2\) and \(H^{o(1)}N_H^2\),
+respectively. In the second sum a true second book fixes \(h\), and its
+prefix must be a divisor of its true \(x'\), so there is no extra
+payment for the entire prefix menu. Distinct first books on the same
+true \(h\) share at most \(M\) listed prefixes:
+\[
+ \sum_{h,a'}n(h,a')(n(h,a')-1)\le M E(H).
+\]
+On the second side the transpose is the one in §3:
+\[
+ \begin{split}
+ \sum_{h,a'}U(h,a')(U(h,a')-1)
+ &\le\sum_{a'\asymp B}\sum_{t\ne0}r_{H/a'}(t)r_H(a't)\\
+ &\ll H^{o(1)}\mathscr E_H B^{(1/3-\beta)/2}.
+ \end{split}
+\]
+Indeed distinct books in one \(h,a'\) cell have different upper
+cofactors and \(t\ne0\); the two lower roots are at the true gap
+\(a't\). After Cauchy the first square sum is
+\(\ll H^{o(1)}\mathscr E_H B^{1/3-\beta}\), and the other is
+\(\ll H^{o(1)}E(H)\) by recovering \(a'\) as a divisor of the nonzero
+physical gap \(a't\). This is one Cauchy over the full row and prefix
+index; neither count is replaced by an independently invented stock.
+
+Consequently the total of the actual matches satisfies
+\[
+ \boxed{\quad H^{o(1)}
+ \left[H^{2/3}(M+1)+\mathscr E_H\sqrt M\,B^{(1/3-\beta)/4}\right].\quad} \tag{5}
+\]
+For \(B=H^\alpha\) and \(M\le H^{\mu+o(1)}\), both terms have a
+fixed relative power saving whenever
+\[
+ \mu<\min\{\beta-2/3,\ \alpha(\beta-1/3)/2\}.
+\]
+A preassigned width-\(L\) interval is a special case with
+\(M\ll H^{o(1)}(1+L)^{1/3}\), by the translated smooth-stock bound
+used in §1. For example, \(\beta=.7498\) and \(\alpha\ge .4\) allow
+a width exponent strictly below \(.2494\). Neither an inverse-degree
+bound nor use of the left book's lower root is needed for (5).
+
+An extra first-book bound is available for a window of width \(L\)
+centered at \(b(z)\), a deterministic genuine \(B\)-scale prefix of
+the first lower root. Two different first books with a shared listed
+label have \(b(z),b(z_1)\) within \(O(L)\) and share at most
+\(H^{o(1)}(1+L)^{1/3}\) labels. Their nonzero physical difference
+\(z-z_1=x-x_1\) is therefore in the one-shore window of §1, with the
+other two actual roots retained. Thus the first factorial sum also
+has upper bound
+\[
+ H^{1/3+o(1)}\sqrt{E(H)}(1+L)^{2/3}(1+H/B^2)^{1/6}.
+\]
+One may take the smaller of this and \(M E(H)\). This identity of the
+true first-book constraint is not an additional generic
+equal-scale window exponent beyond (5).
+
+**Actual row heads.** Assign a single deterministic true prefix to
+each actual second book, and choose for each \(h\) its \(M\) largest
+occupied prefix cells, using fixed tie-breaking. Prescribe *that same
+list* to all first books on the row. This uses actual full-row
+statistics, but never chooses a new list for an individual second
+book. The head is paid by (5). In the remaining canonical inventory
+every cell has at most \(r_H(h)/(M+1)\) books. No upper bound for the
+full remainder follows merely from this assertion.
+
+**Two endpoint labels and the remaining gap.** The same proof works
+for a canonical pair of labels \((p,q)\) with \(q\mid x'\) and
+\(p\mid z'\), \((p,q)=1\), and \(p,q\) in fixed short ranges at scales
+\(P,Q\) (polylogarithmic overshoot is allowed). Now an actual book
+pays at most its two divisor counts in \(\sum U\). The strict
+factorial second moment is the double-cofactor transpose: for two
+different books on the same \(h,p,q\), the common physical gap is
+\(pqt\ne0\), and their two actual cofactor gaps are \(pt\) and \(qt\).
+Cauchy in the common \(t\) and then divisor recovery in the two
+cofactor gap sums give
+\[
+ \sum U(U-1)\ll H^{o(1)}\mathscr E_H(PQ)^{(1/3-\beta)/2};
+\]
+the double-cofactor bound, retaining only the strict physical term.
+Thus \(PQ\) replaces \(B\) in (5).
+
+For clarity, applying physical Cauchy on the remaining **canonical**
+mark cells alone still has a gap. Their ordinary square sum is at
+most \(E(H)/(M+1)\), but the unrestricted opposite rows incur a copy
+of \(E(H)\) for each mark pair, a menu of size
+\(H^{o(1)}(PQ)^{1/3}\). At \(P=Q=H^{.01}\), the head allows
+\(\mu<.0041667\ldots\) in the limit \(\beta\uparrow3/4\) (at
+\(\beta=.7498\), \(\mu<.0041647\ldots\)); this particular tail argument
+would need \(\mu>.0066667\ldots\). The gap in the label exponent is
+about \(.00250\). Taking a minimum with the old factorial estimate
+does not multiply two independent improvements. Moreover the
+existing three-way CRT moment includes divisor labels of nonzero
+*cofactor gaps*, not just endpoint prefixes, and the singleton
+reduction requires a strict nonzero within-cell pair that small
+occupancy cannot force. Neither unsettled term is paid by (5).
