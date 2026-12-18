@@ -196,3 +196,196 @@ an application of the [HMS unit progression bound](https://arxiv.org/html/2612.0
 does not bound this weighted thick-row moment. The required
 correlation with strict row multiplicity and the full frozen
 old palette is still unproved.
+
+## 4. A relative squarefree progression bound pays the thin part of (5)
+
+This section removes a portion of the distinct-label term, including
+at early times and in bands with small actual menus. It does not bound
+the remaining thick rows of (5). All stocks are actual squarefree
+stocks with a frozen upper prime cutoff \(y\).
+
+**Relative progression lemma.** Fix \({\cal B}\), \(V\), and an
+integer \(2\le q\le V\) coprime to every prime of \({\cal B}\). Let
+\[
+ D_{\min}(q;{\cal B})=
+ \min_{\substack{R\subseteq{\cal B}\\\prod_{p\in R}p\le V}}
+       |A_{{\cal B}\setminus R}(q)|.
+\]
+The deletion constraint is essential; the minimum over all
+subpalettes would in general only be 1. For every such \(R\),
+\(B'={\cal B}\setminus R\), and \(q\le x\le V/\prod_{p\in R}p\),
+\[
+ \max_{a\bmod q}|\{n\in A_{B'}(x):n\equiv a\bmod q\}|
+ \ll (y+\log q)\log(2x)\,\frac{|A_{B'}(x)|}{D_{\min}(q;{\cal B})}.
+ \tag{6}
+\]
+It suffices to consider unit classes since all stock is coprime to
+\(q\). This is a squarefree, actual-palette adaptation of the
+logarithmic recursion for progressions. In particular the numerator
+is not enlarged to all smooth numbers with prime cutoff \(y\).
+
+For a proof write \(U_{B'}(x;a)\) for the progression count and \(N_{B'}(x)\)
+for the unrestricted count. The exact squarefree logarithmic recursion is
+\[
+ U_{B'}(x;a)\log x
+  =\int_1^x U_{B'}(u;a)\frac{du}{u}
+    +\sum_{\substack{p\in B'\\p\le x}}\log p\,
+                U_{B'\setminus\{p\}}(x/p;ap^{-1}).
+\]
+It follows by summing \(\log n=\sum_{p\mid n}\log p\) and
+\(\log(x/n)=\int_n^xdu/u\). The unrestricted count satisfies the
+same identity. Simultaneously induct on integer \(x\) for all the
+displayed descendants; the count is constant between integers so
+previous bounds extend to every real \(u<x\). If \(q\le x\le yq\),
+there are at most \(y+1\) integers in the class and
+\(N_{B'}(x)\ge D_{\min}(q;{\cal B})\). For \(x>yq\) all prime children
+have \(x/p\ge q\) and satisfy the new product bound, since
+\((x/p)\prod_{r\in R\cup\{p\}}r=x\prod_{r\in R}r\).
+Use the trial upper bound \(K\log x\,N_{B'}(x)/D_{\min}(q;{\cal B})\).
+For \(u\ge q\) in the integral use \(\log u\le\log x\);
+for \(u<q\) there is at most one count per class, contributing at most \(\log q\).
+In the prime sum the exact \(\log(x/p)=\log x-\log p\) saves
+\[
+ \frac{K}{D_{\min}(q;{\cal B})}
+ \sum_p(\log p)^2 N_{B'\setminus\{p\}}(x/p)
+ \ \ge\
+ K(\log 2)^2\,\frac{D_{\min}(q;{\cal B})-1}{D_{\min}(q;{\cal B})}.
+\]
+Here the unshifted prime sum with one \(\log p\) counts the actual
+\(\sum_{n\in A_{B'}(x)}\log n\).
+If \(D_{\min}(q;{\cal B})\ge 2\), \(K\gg y+\log q\) pays the low
+integral and completes the induction by the unrestricted identity.
+If \(D_{\min}(q;{\cal B})=1\), the claim is trivial. For \(H<q\) there is
+no nonzero difference divisible by \(q\); we will not use (6) there.
+
+**Actual receiving palettes.** Here is one fixed admissible
+choice of parameters:
+\[
+ \lambda=.748,\quad b_0=1.30,\quad \xi=.11,\quad a=.60,\quad \rho=.40.
+\]
+Let \(J\subset [P,2P]\) be the full actual receiving menu of
+potential primes, \(N_P=|J|\), \(J'=J\setminus{\cal B}(t)\), and
+\(m=|J'|\). The old palette is the actual Bernoulli-revealed
+\({\cal B}(t)\). The low bands \(P\le L^{b_0}\) already pay
+via §3. Write \(b=\log P/\log L\) and \(\tau=\log N_P/\log L\) for
+the other nonempty bands. With the literal bound
+\(d_{J'}(h)\le L/\log P\), the normalized distinct-label term of
+(4) is bounded by
+\[
+ C P^{-\lambda/4}m^{3/4}(L/\log P)^{1/4}.                      \tag{7}
+\]
+As always this bounds the term after division by the same actual
+\(X_{\cal B}\), because \({\cal Q}_{\cal B}\le X_{\cal B}\) and
+\({\cal T}_{P,{\cal B},J'}\le (L/\log P){\cal Q}_{\cal B}\).
+Thus \(\tau\le 1+b\lambda/3-.02\) pays with fixed \(L\)-power
+margin \(.015\) after integrating \(dt/(1-t)\), by
+\({\bf E}m^{3/4}\le [(1-t)N_P]^{3/4}\).
+An empty menu contributes nothing. For all remaining bands
+\(b>b_0\) and
+\[
+ \tau-\xi>1+b_0\lambda/3-.02-.11>1.19 .
+\]
+For \(t<L^{-\xi}\), using \(N_P\le 2P\) and \(P\ll L^{3/2}\)
+in (7) gives \(O(L^{(11-3\lambda)/8})=O(L^{1.0945})\);
+the early segment contributes \(O(L^{.9845})\) per band.
+For \(t\ge L^{-\xi}\), the event of fewer than \(tN_P/2\)
+old primes from \(J\) has probability at most
+\(\exp(-c tN_P)\) by the binomial tail bound. This pays even
+with the late hazard:
+\[
+ {\bf E}[m^{3/4}\mathbf1_{\rm bad}]
+ \le ((1-t)N_P)^{3/4}{\bf P}({\rm bad})^{1/4}.
+\]
+The resulting singularity is only \((1-t)^{-1/4}\).
+In particular no lower bound on the random strict energy, or ratio
+of expectations, was used to discard this event.
+
+**First pair mass in a good palette at any real height.**
+For the remaining actual old palettes fix \(H\in[1,V]\), put
+\(N=|A_{\cal B}(H)|\), and keep \(d(h)=d_{J'}(h)\) and the
+actual \(r(h)\). Set \(j=\lfloor L^\rho\rfloor\). The exact
+factorial moment of the first pair mass is
+\[
+ \sum_{h\ne0}\binom{d(h)}j r(h)
+ =\sum_{\substack{q=\prod_{p\in I}p\\ I\subset J',\ |I|=j}}
+            \ \sum_{\substack{h\ne0\\q\mid h}} r(h).
+\]
+A relevant \(q\) lies in \([P^j,(2P)^j]\) and is coprime to
+every old prime. For \(q\le H\) its inner sum is at most
+\(N\max_c U_{\cal B}(H;c)\) by using the actual residue of the
+first endpoint, and for \(q>H\) it is zero. Every descendant
+in (6) has deleted at most \(L/\log P\) primes in this
+band by its true product constraint. It retains at least
+\(M=\lfloor tN_P/3\rfloor\) old primes from \(J\). Thus with
+\(k_q=\lfloor\log q/\log(2P)\rfloor\),
+\[
+ D_{\min}(q;{\cal B})\ge \binom{M}{k_q},
+ \qquad j-O(j/\log L)-1\le k_q\le j.
+\]
+Indeed every such actual squarefree product is distinct and at
+most \(q\). The bound holds uniformly over descendants, not only
+at the original stock or a typical time.
+
+The \(q\) menu costs at most \(\binom{N_P}j\).
+Using \((M/k)^k\le\binom Mk\le(eM/k)^k\) gives uniformly
+\[
+ \frac{\binom{N_P}j}{\binom{M}{k_q}}
+       \le \exp((\xi+o(1))j\log L).
+\]
+The replacement of \(k_q\) by \(j\) in the exponent costs
+\(O(j+\log L)\), since \(b\) is bounded below and all stock
+counts in this expression are powers of \(L\).
+The prefactor in (6) is polynomial in \(L\) and does not
+affect this comparison at the given \(j\). Dividing by
+\(\binom{\lceil L^a\rceil}j\), whose logarithm is
+\((a-\rho+o(1))j\log L\), proves
+\[
+ \sum_{\substack{h\ne0\\d(h)\ge L^a}} r(h)
+    \ll N^2\exp(-c_1 L^\rho\log L).                           \tag{8}
+\]
+The fixed slack here is \(a-\rho-\xi=.09>0\).
+
+**Paid strict rows, and the remaining thick target.**
+For each same \(({\cal B},H)\) define the threshold
+\[
+ R_H=\left(1+\frac{Q(A_{\cal B}(H))}{N^2}\right)
+          \exp(c_1 L^\rho\log L/3).
+\]
+This threshold is computed with that same old palette and at
+that same height, including when used at the shortened height
+\(z\le V/P\) in (4). Since \(e_A(h)^2\le r(h)^2\),
+on the part \(d(h)\ge L^a,\ r(h)\le R_H\), the literal
+\(d(h)\le L/\log P\) and (8) give the pointwise bound
+\[
+ \sum_{\substack{h\ne0\\d(h)\ge L^a,\ r(h)\le R_H}}
+               d(h)e_A(h)^2
+ \ll \bigl(Q(A_{\cal B}(H))+N^2\bigr)
+                    \exp(-c_2 L^\rho\log L).
+\]
+The extra factor \(L/\log P\) is absorbed into \(c_2>0\).
+The part \(d(h)<L^a\) contributes at most \(L^aQ(A_{\cal B}(H))\).
+The actual \(N^2\) Mellin integral is paid by the same diagonal
+regularizer, with no change of cutoff. Since
+\(a=.60<(3\lambda-1)/2=.622\), both parts fit (5) with a fixed
+positive margin. The only undischarged part of this receiver is
+therefore, in the nontrivial bands and late good actual palettes,
+\[
+ \int_1^{V/P}\ \sum_{\substack{h\ne0\\
+              d(h)\ge L^a,\ r_{A_{\cal B}(z)-A_{\cal B}(z)}(h)>R_z}}
+       d(h)e_{A_{\cal B}(z)}(h)^2\,z^{-\lambda}\frac{dz}{z}.
+\]
+It is not controlled by (8).
+
+For comparison, [HMS Lemma 2.4](https://arxiv.org/html/2612.05935v1#S2.SS3)
+uses [Granville, Theorem 4](https://doi.org/10.1007/BF02392787) for a
+ratio with the full unrestricted coprime smooth stock in its
+numerator. Enlarging to that numerator does not give (8) relative to
+the actual squarefree old palette; the lost prime stock need not be
+comparable at the required stretched-exponential precision. The
+[fixed-power gap result](polylog-friable-energy-smooth-gap-pairs.md)
+starts with polynomial-sized smooth divisors. Here \(q\) has
+\(\log q=O(L^\rho\log L)=o(L)\), with the whole missing-prime
+menu counted and the first-pair estimate normalized by the same
+current \(N^2\). Neither comparison gives the thick strict
+second moment needed to conclude S01.
+
