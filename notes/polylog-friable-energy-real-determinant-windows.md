@@ -62,3 +62,150 @@ In fact [the single unit-address theorem](polylog-friable-energy-mixed-cell-ap.m
 In this edge application neither extreme root has to be lower than a fixed fraction of \(H\), and both adjacent gaps are \(\asymp H\). This distinguishes (5) from a low-root or a small-gap payment. The position restriction (3) is decisive: an arbitrary slope, an arbitrary large determinant, or a freely chosen physical window does not imply (3) in a predetermined interval.
 
 A finite integer check tested the signed determinant and edge inequalities on 372,040 actual bounded words (including coincident middle roots). It is a check of the identities, not of the asymptotic bounds.
+
+## 3. Two actual determinant windows, with an optional common modulus
+
+Retain the strict word in the opening notation, here written
+as \((u,u',v,v')\), and let
+\[
+ S=u+v'=u'+v,\quad h=u-v=u'-v',\quad k=u-u'=v-v'\ne0,\quad
+ D_+=uv-u'v'=kS,\quad D_-=uv'-u'v=-kh .
+\]
+In particular
+\[
+       D_+-D_-=u^2-u'^2,\qquad D_++D_-=v^2-v'^2.              \tag{3}
+\]
+Use an actual dyad with maximum root \(\asymp U\le H\)
+and \(K\le |k|\le2K\). Let \(I_+,I_-\) be fixed real
+intervals of lengths \(W_+,W_-\), and restrict
+\(D_\pm\in I_\pm\). Write
+\[
+ J_1=\min\{K,(W_++W_-)/U\},\qquad
+ J_2=\min\{U,\min(W_+,W_-)/K\}.
+\]
+Then the count is
+\[
+          \ll H^{o(1)} U^{1/3}(1+J_1)^{1/3}(1+J_2)^{1/3}.     \tag{4}
+\]
+This does not require coprimality. All \(y\)-smooth counts and
+subpower factors use the original frozen cutoff at \(H\).
+
+Indeed the two changes of orientation (swapping the witnesses,
+or exchanging the shores) let \(u'\) be a true maximum root.
+They reflect one or both fixed intervals and preserve the
+dyad of \(|k|\); sum only this constant orientation menu.
+Choose the real \(u\) first. Equation (3) puts \(u'^2\) in one
+translated interval of length \(W_++W_-\). Since \(u'\asymp U\),
+taking the positive square root gives a real window of length
+\(O((W_++W_-)/U)\), intersected with the \(O(K)\) window from
+the actual difference condition. With \(u'\) selected, \(k\)
+is fixed. Each determinant is affine in \(v\) with coefficient
+\(k\), so the narrower determinant window confines \(v\) to
+one interval of length \(O(J_2)\), and \(v'=v-k\) is forced
+and still required to be in the actual stock. The centers
+of these intervals are allowed to depend on the exposed roots,
+not on the root being counted.
+
+For clarity, the uniform real short-interval cap used here
+needs no short-interval asymptotic. Any actual smooth \(n\)
+above the interval length \(J\ge1\) has an actual divisor
+\(d\in[J,yJ]\), by a greedy factorization; each \(d\) gives
+at most two multiples in the interval. For roots below \(J\)
+count the genuine stock directly. Rankin at exponent \(1/3\)
+gives the \(H^{o(1)}(1+J)^{1/3}\) cap: the frozen Euler
+product has logarithm \(O(y^{2/3}/\log(2y))=o(\log H)\).
+For a shorter real window use the constant capacity. Truly
+smaller maximum roots can also be placed in a dyad of \(U\),
+using the same \(H^{o(1)}\), not replacing it by \(U^{o(1)}\)
+at subpolynomial heights.
+
+In particular at \(U,K\asymp H\), two equal widths
+\(H^\gamma\) with \(1\le\gamma\le2\) give exponent
+\((2\gamma-1)/3\), so \(\gamma<13/8\) with fixed slack
+pays strictly below \(3/4\). For example individual
+\(H^{1.6}\) windows are not paid by (1) in long-gap boxes,
+but this simultaneous restriction gives exponent \(11/15\).
+For the [cross-coprime reduction](polylog-friable-energy-cross-coprime-reduction.md),
+let \(r=\gcd(u,u')\), \(s=\gcd(v,v')\) be the literal
+same-shore gcds. The actual integral normalized determinants
+are \(D_\pm/(rs)\) since \(rs\mid k\). Imposing fixed windows
+on these normalized addresses gives the same power conclusion
+when \(rs=H^{o(1)}\): enumerate the actual small \(r,s\)
+at subpower cost and multiply the window widths by \(rs\).
+This does not apply the polynomial-height \(1/3\)-exponent
+menu to a smaller frozen inventory at stretched-exponential
+precision.
+
+One can also require **both** preassigned residues
+\(D_\pm\equiv d_\pm\pmod q\) at the same fixed odd \(q\le H^C\),
+where the true maximum root after orientation is a unit
+(e.g. \(q\) is \(y\)-rough). On the true box where
+\(g=\gcd(q,k)\) is fixed, (4) sharpens to
+\[
+    \ll H^{o(1)}U^{1/3}
+       (1+J_1/q)^{1/3}\,(1+J_2/(q/g))^{1/3}.                  \tag{5}
+\]
+The sign orientation reflects residues as well as windows.
+The first step uses
+\(u'^2\equiv u^2-(d_+-d_-)\pmod q\). Every actual solution
+is a unit, so each odd prime power has at most two classes
+by unique lifting of each unit root modulo the prime. Thus
+\(2^{\omega(q)}=H^{o(1)}\) classes suffice, uniformly without
+a squarefree restriction. Once \(k\) is known, the affine
+congruence for \(v\), if soluble, fixes one class modulo
+\(q/g\); the second residue does not give another independent
+modulus at this step. If \(g\) is hidden, use a true divisor
+menu, a fixed box, or a uniform bound for \(g\), not an
+unproved unit condition on \(k\).
+
+The capacity in (5) refers to the actual number of progression
+indices. In a nonunit progression divide the gcd of residue
+and step, which also divides the true smooth root. The actual
+reduced root is a unit at the reduced step. A genuine divisor
+at the threshold of the number of indices is therefore also
+coprime to that step and selects one class of indices; the
+same divisor argument bounds the smooth progression by
+\(H^{o(1)}(1+\text{length}/\text{step})^{1/3}\).
+In the special case of a rough modulus all the true roots
+are already units. At \(U,K\asymp H\), full width and
+\((k,q)=1\), a **fixed** \(q=H^\alpha\), \(\alpha<1\),
+costs \(H^{1-2\alpha/3+o(1)}\). If one were instead summing
+a full true smooth menu of moduli at that polynomial height
+and keeping the required root-unit conditions, its
+\(H^{\alpha/3+o(1)}\) cost would remove half that saving.
+No such menu, residue placement, or coverage is forced here.
+
+A variable modulus can instead be recovered without paying
+a whole menu in the second step. Work in a declared orientation
+with \(u'\asymp U\); retain a prescribed **first** window
+of width \(W_X\) for the real \(D_+-D_-\), independent of
+the hidden \(q\). Require \(D_\pm\equiv d_\pm(q)\pmod q\)
+with \(d_+(q)-d_-(q)\equiv c\pmod q\) for one preassigned
+integer \(c\) of polynomial height. The narrower window of
+width \(W_V\) for one \(D_\pm\) may now depend on the exposed
+\(u,u',q\), but not on \(v\). If \(q/(q,k)\ge Q\), the
+number of physical words admitting some such \(q\) is
+\[
+ \ll H^{o(1)}U^{1/3}
+  (1+\min\{K,W_X/U\})^{1/3}
+  (1+\min\{U,W_V/K\}/Q)^{1/3}+H^{o(1)}U^{1/3}.               \tag{6}
+\]
+In fact after the first real square window, \(q\) divides
+the actual \(u^2-u'^2-c\), so its nonzero branch recovers
+divisor-many \(q\)'s and the second step retains the true
+progression saving. At literal zero, \(c=0\) would force
+\(k=0\); for \(c\ne0\), factor
+\(c=(u-u')(u+u')\) to recover \((u,u')\), and count one
+true root \(v\) directly. The latter term counts physical
+words, not all possible modulus labels on that zero branch.
+This version does not open a square root modulo \(q\), so
+has no oddness or root-unit requirement. Its fixed first
+window and fixed residue difference are additional gates.
+
+The width windows in (4) are prescribed before the hidden
+endpoints. In particular covering the full two-address range
+by equal \(H^\gamma\) windows would cost \(H^{4-2\gamma+o(1)}\)
+boxes, and does not give a whole-stock energy bound. Neither
+high true row multiplicity nor the original angle selection
+is known to put a sufficient portion of the actual mass
+in any of the stated boxes.
