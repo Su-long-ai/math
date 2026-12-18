@@ -407,3 +407,83 @@ This is in addition to the same high missing count and
 same-\({\cal V}\) structure of the two legs.
 No upper bound for these remaining branches follows.
 
+## 6. A conditional dense-top first-pair bound for the large gcd
+
+This pays a **late dense-top moderate-row subregion** of the
+large-\(s\) alternative, not that whole alternative. Suppose the
+same actual long palette \({\cal V}\) contains \(M_*\ge L^{1.48}\)
+primes in an actual band \([P_*,2P_*]\), \(P_*\asymp L^{3/2}\).
+In the full top-band arrival model this holds for
+\(t\ge L^{-.019}\) with high probability, and persists when
+the selected long palette retains a fixed fraction of the
+old primes in that band: their expected old count is
+\(\gg L^{1.481}/\log L\).
+This condition is not asserted at the earlier or sparser
+stages of the feedback.
+
+Fix the true \(a,q\) and \(r=aq\), so every prime of \(r\)
+is actually absent from \({\cal V}\).
+Suppose \(u,u'\in A_{\cal V}(H)\) have a nonzero difference
+divisible by \(r\) and true gcd \(s\ge \exp(L^{.55})\).
+After genuine division write the ordered primitive pair
+\(u_0,u'_0\) at height \(H/s\) in its same squarefree palette;
+its roots are units and are congruent modulo \(r\).
+Let \(k=\lfloor\log s/\log(2P_*)\rfloor\).
+For this pair remove from the candidate top band all primes
+of the actual \(s,u_0,u'_0\). At most \(O(L/\log L)\)
+primes are removed; the primes of \(r\) were missing already.
+There remain at least \(M_*/2\) actual eligible primes.
+
+Choose two squarefree products \(b_1,b_2\), each from a
+\(k\)-element subset of that same eligible bank. They are
+\(\le s\) and are units modulo \(r\). Among the ordered
+choices at least
+\[
+                  \frac{\binom{\lfloor M_*/2\rfloor}{k}^{\,2}}{r}
+\]
+have \(b_1\equiv b_2\bmod r\), by Cauchy on the actual unit
+residue classes (at most \(r\)). Their outputs
+\(b_1u_0,b_2u'_0\) are distinct genuine squarefree old values
+at height at most \(H\) with difference divisible by \(r\).
+Indeed both products avoid the support of both original
+roots; equality would force the two primitive roots to
+coincide. To reverse an assignment at fixed \(s\), select
+a \(k\)-subset from the actual top-band prime support of
+each output root and divide. With
+\(K=\lfloor L/\log P_*\rfloor\), this gives multiplicity
+at most \(\binom Kk^2\). The output gcd need not be either
+multiplier and is not used in recovery.
+
+The number of the input ordered pairs at this fixed \(s\)
+is therefore at most
+\[
+ r\,N_{\cal V}(H)^2
+       \frac{\binom Kk^2}{\binom{\lfloor M_*/2\rfloor}k^2}
+ \ \le\ r\,N_{\cal V}(H)^2 s^{-.639}.
+\]
+For the last inequality the squared binomial ratio is
+\(\exp(-(.96+o(1))k\log L)\), and the floor loses only
+\(O(\log L)=o(\log s)\). Rankin over the genuine smooth
+\(s\)-menu at \(\sigma=.636\) charges its tail by
+\(\exp(-.003 L^{.55}+O(L^{.546}))\le\exp(-.002 L^{.55})\).
+The factor \(r\) and the actual \(a,q\) menus have logarithm
+\(O(L^{.515}\log L)\), strictly below this stretch.
+Consequently the same true receiving height bound
+\[
+ r_B(h;H)\le (1+Q_H/N_B(H)^2)\exp(.0005 L^{.55})
+\]
+pays the large-\(s\) branch under the stated dense-top condition,
+even after multiplying by the number of actual matching first
+pairs and integrating against the same Mellin weight.
+This row cutoff is weaker than the one in §5 but stronger
+than the original thin-row cutoff.
+
+This is a first-pair estimate: the physical output difference
+normally changes. In fact for the original primitive difference
+\(d_0=u_0-u'_0\), divisibility of \(b_1u_0-b_2u'_0\) by \(d_0\)
+requires \(d_0\mid(b_1-b_2)\), as \(\gcd(u'_0,d_0)=1\).
+When \(|d_0|>s\) this forces the two multipliers to be equal,
+so the squared first-pair gain cannot be attached to the
+original strict same-difference energy. More extreme rows
+and the earlier/sparser top-bank stages are not paid here.
+
