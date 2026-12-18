@@ -66,3 +66,109 @@ Indeed, in the integral \(U=H/g\) contributes exactly \(g^{-\lambda}\), with \(1
 For S01, take \(V=2T\), \(y=(\log T)^{3/2}\), and the full actual palette. A bound \(M_\perp=V^{o(1)}\) for a fixed \(\lambda<3/4\), or a uniform frozen estimate \(C_{\perp,B}(H)\le V^{o(1)}H^\beta\) for a fixed \(\beta<3/4\) (choose \(\max(\beta,2/3)<\lambda<3/4\)), would give the requested fixed power: integrate the nondecreasing \(E_B\) over the genuine interval \([T,2T]\), or use \(D\) directly. The original even dyadic stock is a subset of the stock at \(T\). The two-way comparison in (3) concerns the **same frozen** \(B,y,\lambda,V\); it is not a claim that a pointwise even-dyadic estimate at its own varying cutoff implies uniform bounds at every smaller height with a larger frozen cutoff.
 
 Neither a uniform bound on each fixed red/blue pair of palettes nor nonlinear averaging is necessary for this positive reduction. Conversely, no bound \(V^{o(1)}\) on the cross-coprime envelopes is proved here. The general strict words, with two true opposite prime supports and the same actual \(k\), remain to be estimated.
+
+## 3. Explicit loss below the Chebyshev scale
+
+The comparison in (3) is sharper than a divisor-maximum estimate
+suggests. Fix \(2/3<\lambda<3/4\) and
+\[
+                  \tfrac32(1-\lambda/2)<\nu<1 .
+\]
+Uniformly over the frozen family above, for \(L=\log V\) and all
+large \(V\),
+\[
+ M\le e^{O(L^\nu)}(1+M_\perp),\qquad
+ D\le e^{O(L^\nu)}(1+D_\perp).                                  \tag{4}
+\]
+The constants may depend on the fixed cutoff bound \(C\), \(\lambda\)
+and \(\nu\), not on \(B,y,H\). Both reverse inequalities remain trivial.
+
+Choose a fixed \(\sigma\) with \(1/3<\sigma<\lambda/2\) and
+\(a_\sigma=\tfrac32(1-\sigma)<\nu\). For \(j=0,1\) and
+\(\sigma\le t\le1/2\) the elementary Euler bound is
+\[
+ \sum_{g\text{ supported on }B}2^{j\omega(g)}g^{-t}
+   =\prod_{p\in B}\left(1+\frac{2^j p^{-t}}{1-p^{-t}}\right)
+   \le \exp(O(L^{\frac32(1-t)})).
+\]
+Indeed, the logarithm is \(O_t(\sum_{p\le y}p^{-t})\), bounded
+here even by the corresponding sum over all integers. No
+worst-case divisor count on an integer of height \(V\) is used.
+
+For each physical \(h\ne0\) use weighted Cauchy in the actual
+gcd bins instead of the unweighted bound in Section 2:
+\[
+ R_B(H,h)^2\le
+     \left(\sum_{g\mid |h|,\ g\text{ supported on }B}g^{-\lambda/2}\right)
+     \sum_{g\mid |h|,\ g\text{ supported on }B}g^{\lambda/2}r_g(H,h)^2 .
+                                                                    \tag{5}
+\]
+The first factor is at most the Euler sum at \(t=\lambda/2\).
+In the second factor \(U=H/g\) leaves weight \(g^{-\lambda/2}\)
+in either norm, hence costs that same Euler sum again. In each
+bin (2) still applies, with unchanged same-row Jensen and
+the unchanged literal transposition. No additional sum over
+physical difference addresses occurs.
+
+For a strict compatible word after division by \(g\), put
+\(r=\gcd(u,u')\) and \(s=\gcd(v,v')\). Compatibility implies
+\(\gcd(r,s)=1\); both divide the literal nonzero difference
+\(k=u-u'=v-v'\). Thus \(k=rsj\) for an integer \(j\ne0\).
+Write \(\mathcal R_Z(d)\) for the ordered true difference
+count at height \(Z\) in the frozen stock. For fixed \(r,s\),
+division by the two real gcds and then positive enlargement
+give at most
+\[
+ \sum_{j\ne0}\mathcal R_{U/r}(s j)\mathcal R_{U/s}(r j)
+      \le \sqrt{E_B(U/r)\,E_B(U/s)}.                            \tag{6}
+\]
+Put \(E_B(Z)=0\) for \(Z<1\). In the supremum norm (6) is at most
+\(D U^\lambda(rs)^{-\lambda/2}\). In the integral norm the
+Cauchy bound in the **same** variable \(U\), followed by the
+two height changes, gives at most \(M(rs)^{-\lambda/2}\).
+Each height range ends at most at \(V\), including \(U\le V/g\)
+inside (5).
+
+Let \(J=\exp(L^\nu)\). For \(rs\le J\), the weight in (2) is at
+most \(rs\le J\), and each word has its two gcds uniquely; charge
+its unweighted count to \(C_{\perp,B}(U)\), with no \(r,s\)
+menu cost. For \(rs>J\), use (6) and sum with its exact color
+weight (or a positive enlargement):
+\[
+ \sum_{\substack{r,s\text{ supported on }B\\rs>J}}
+            2^{\omega(r)+\omega(s)}(rs)^{-\lambda/2}
+ \le J^{-(\lambda/2-\sigma)}
+          \left(\sum_{r\text{ supported on }B}2^{\omega(r)}r^{-\sigma}\right)^2.
+\]
+This is \(\exp(-(\lambda/2-\sigma)L^\nu+O(L^{a_\sigma}))\).
+It is small enough to absorb the corresponding copy of the
+original \(M\) or \(D\), even after both outer Euler factors
+in (5), since \(a_\sigma<\nu\).
+
+The true \(k=0\) terms are the identical witnesses in (2).
+Their total at any fixed \(U\), after summing the actual
+normalized \(h/g\) rows, is bounded by
+\[
+  \Big(\sum_{u\in A_B(U)}2^{\omega(u)}\Big)^2
+       \le U^{2\sigma}\exp(O(L^{a_\sigma})).
+\]
+This is the elementary weighted Rankin estimate from the
+same Euler product. The original \(h=0\) diagonal is bounded
+by this quantity at height \(H\) as well. Since \(2\sigma<\lambda\),
+their normalized integral and supremum are both covered by
+the claimed loss. This completes (4).
+
+In particular \(\exp(O(L^\nu))=\exp(o(L/\log L))\). A **relative**
+contraction \(M_\perp\le \exp(-cL/\log L)M\), or the analogous
+\(D_\perp\le \exp(-cL/\log L)D\), for fixed \(c>0\) at the same
+frozen cutoff and a fixed \(\lambda<3/4\), would suffice:
+absorb the relative term in (4) and then pass to the requested
+dyadic stock. A contraction proved only for \(H\ge V^\kappa\)
+would require paying the smaller heights separately; the
+bound \(E_B(H)\le H^3\) suffices for fixed
+\(\kappa< (3/4-\lambda)/(3-\lambda)\).
+Neither relative contraction is proved here. The
+[Harper–Matthiesen–Shparlinski estimate](https://arxiv.org/abs/2612.05935)
+saves on the scale \(L/\log L\) relative to the cube of the
+smooth count, **not** relative to the actual \(M,D\) or to the
+energy at a genuine extremal height.
