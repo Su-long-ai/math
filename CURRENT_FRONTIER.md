@@ -30,6 +30,8 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
+[Coherent secondary native marks and bare determinant recovery](notes/polylog-friable-energy-secondary-marks.md): true paired background witnesses can carry genuinely new coprime native marks. The same bare determinant pair pays both label menus and a finer real time CRT. Independently a nonzero divisor inverse removes the physical-time enumeration from all bare-address histograms, paying small true menus across all times. General dispersed support remains open.
+
 [Unnormalized true addresses of original comparisons](notes/polylog-friable-energy-unnormalized-addresses.md): two actual integer products recover the marked comparison and background time up to divisors, giving raw square mass without a time-row multiplier. True rich-row thinning, centered large sieve and a separate fixed-time bare determinant ledger pay compressed positive sectors. A forced compression or unrestricted upper remains missing.
 
 [Cross-fiber determinant energy and outer prime banks](notes/polylog-friable-energy-outer-determinants.md): simultaneous gcd pruning gives a better actual determinant point bound in one orientation, and literal product recovery disperses distinct true times. Independent-bank and same-prime nonresonant energies now control genuine address concentration; a general unnormalized double-time upper is still open.
