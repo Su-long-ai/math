@@ -487,3 +487,97 @@ so the squared first-pair gain cannot be attached to the
 original strict same-difference energy. More extreme rows
 and the earlier/sparser top-bank stages are not paid here.
 
+## 7. Direct two-leg payment with a small actual divisor menu
+
+This is a strict-word estimate, even on arbitrarily thick rows
+in its stated sector. It does not replace the true physical
+gap by a multiplier's new gap as in §6.
+
+Let \(h=u-u'\) be the literal **unshortened** long-palette
+second-pair difference, also the difference of the two
+actual full old roots \(x=ab,x'=ab'\).
+For a true gcd \(s\) of \(u,u'\), let \(r_s(H,h)\) count this
+unshortened pair with that gcd. It is zero unless \(s\mid h\);
+after division it counts a primitive pair of difference
+\(h/s\) at the true height \(H/s\) in
+\({\cal V}\setminus\operatorname{supp}(s)\). In particular the
+\(H/(as)\) scale of a *different* shortened pair is not used here.
+
+Take a true gcd dyad \(S\le s<2S\), starting with
+\(S\ge\exp(L^{.55})\). On any chosen sector of genuine \(h\)'s
+suppose the number \(D_S(h)\) of eligible true \(s\) divisors
+in the dyad is \(\le S^{\delta+o(1)}\), uniformly.
+Charge this actual divisor count **before** squaring the
+unshortened pair sum. Since each \(s\) is old and hence a
+unit at every original missing \(q\), \(w(sh_0)=w(h_0)\)
+exactly. The positive Mellin bound is
+\[
+ \int\sum_{h\ne0} w(h)
+       \left(\sum_{s\ {\rm eligible}}r_s(H,h)\right)^2
+             H^{-\lambda}\frac{dH}{H}
+ \le S^{\delta+o(1)}{\cal E}^+\sum_{s\sim S}s^{-\lambda}.
+ \tag{6}
+\]
+Indeed apply Cauchy on the real divisors of each \(h\), then
+use the derived true \(h/s,H/s\) coordinates separately for
+each \(s\). Positively enlarge the depleted palette to the
+same frozen \({\cal B}\); the upper endpoint is \(X/s\).
+No second missing-modulus menu is introduced.
+The actual other pair, summed over the complete \({\cal U}\)-part
+if necessary, is at most \(r_B(h;H)\):
+each actual first pair has a unique such part.
+Cauchy against the very same marked positive norm
+\({\cal E}^+\) therefore bounds the outgoing sector by
+\({\cal E}^+(S^{\delta+o(1)}\sum_{s\sim S}s^{-\lambda})^{1/2}\).
+Unlike a first-pair bound, this takes no maximum row multiplicity.
+
+Here are two sufficient actual divisor-menu restrictions at
+\(\lambda=.748\).
+
+* If \(\log R_{\cal V}(h)\le L^{.6211}\), use
+  \(\delta=.11450\). Squarefreeness of the actual \(s\) gives
+  \[
+       D_S(h)\le (2S)^\delta\prod_{p\mid R_{\cal V}(h)}(1+p^{-\delta}).
+  \]
+  Split the primes at \(Y=L^{.6211}\).
+  The small-prime sum is \(O(Y^{1-\delta}/\log L)\);
+  there are at most \(Y/\log Y\) larger prime divisors,
+  each contributing at most \(Y^{-\delta}\).
+  Thus the Euler logarithm has exponent
+  \(.6211(1-.11450)=.54998405<.55\), uniformly.
+* A separate rough-divisor sector allows
+  \(\log R_{\cal V}(h)\le L^{.69}\) with
+  \(\log\prod_{p\mid s,\ p<L^{1.30}}p\le L^{.53}\).
+  First choose the **actual** low part of \(s\); even all
+  integers of its permitted size cost \(\exp(L^{.53})\).
+  Then apply the divisor Rankin bound to its high part with
+  \(\delta=.108\) and cutoff \(p\ge L^{1.30}\).
+  The high-prime Euler logarithm is
+  \(O(L^{.69-1.30\cdot.108}/\log L)=O(L^{.5496}/\log L)\).
+  The stated condition on the low part is required; it is not
+  a condition on all \(s\) in the receiving palette.
+
+For both restrictions Rankin on the actual \(s\)-menu at
+\(\sigma=.63345\) gives
+\[
+ \sum_{s\sim S}s^{-\lambda}
+    \ll S^{-(\lambda-\sigma)}\exp(O(L^{.549825})),
+ \qquad 1.5(1-\sigma)=.549825 .
+\]
+In the first case the net dyad exponent
+\(\lambda-\sigma-\delta=.00005\) is strictly positive;
+in the second it is \(.00655\).
+The true Euler and low-part costs are \(o(\log S)\), even
+at the lowest allowed \(S\). Taking the square root and
+summing the \(O(L)\) actual dyads thus gives
+\({\cal E}^+\exp(-cL^{.55})\) for some fixed \(c>0\).
+This beats the \(\exp(O(L^{.515}\log L))\)
+short-part/source costs in the same macro-heavy copy ledger.
+No unqualified \(H^{o(1)}\) is used at this scale.
+
+These restrictions do not pay small-\(s\) extreme rows, nor
+extreme rows with a larger genuinely eligible divisor menu.
+They preserve the exact original \(h\), so they constitute
+a separate two-leg subregion beyond the prime-multiplier
+first-moment bound.
+
