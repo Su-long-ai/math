@@ -209,3 +209,107 @@ for(const ps of [[5],[11],[5,7],[5,11]]){
 assert.ok(properModes&&oddShifts&&ratioChecks);
 console.log({diffModes,properModes,oddShifts,evenIdentities,ratioChecks});
 
+
+const sum=a=>a.reduce((x,y)=>x+y,0);
+let localPairs=0,projectionReads=0,matchingMasks=0,gramChecks=0,conditionalModes=0;
+for(const p of [5,7,11]){
+  const us=seq(p).filter(a=>a!==0);
+  for(const kind of [1,2,3]){
+    const left=new Map(),right=new Map(),F=kind&1?us:[1],G=kind&2?us:[1];
+    for(const a of us)for(const b of F)for(const c of G){
+      const h=[mod(a*b*c,p),a].join();
+      const k=[mod(a*b,p),mod(a*c,p)].join();
+      left.set(h,(left.get(h)||0)+1);right.set(k,(right.get(k)||0)+1);
+    }
+    assert.equal(left.size,(p-1)**2);assert.equal(right.size,(p-1)**2);
+    assert.equal(new Set(left.values()).size,1);assert.equal(new Set(right.values()).size,1);
+    localPairs++;
+  }
+}
+for(const ps of [[5],[5,7],[5,11]]){
+  const m=prod(ps),P=prod(ps.map(p=>p-1)),us=seq(m).filter(a=>gcd(a,m)===1);
+  const {chars,char,neg,diff}=setup(ps);
+  const ds=seq(m+1).filter(d=>d>0&&m%d===0);
+  for(const w of [1,3])for(const {roots} of boxes.values()){
+    assert.ok(gcd(w,m)===1);
+    const K=new Map(us.map(a=>[a,sumC(roots.map(n=>e(a*n/m+n/w)))]));
+    const ft=k=>sc(1/P,sumC(us.map(a=>mul(K.get(a),bar(char(k,a))))));
+    const coeff=new Map(chars.map(k=>[k.join(),ft(k)]));
+    const prim=chars.filter(k=>k.every(h=>h!==0));
+    const Kp=new Map(us.map(a=>[a,sumC(prim.map(k=>mul(coeff.get(k.join()),char(k,a))))]));
+    for(const a of us){
+      let xi=[0,0];
+      for(const h of ds){
+        const c=m/h, usH=us.filter(b=>mod(b-1,c)===0);
+        const mo=ps.filter(p=>h%p===0).length%2===0?1:-1;
+        const left=sc(1/usH.length,sumC(usH.map(b=>K.get(mod(a*b,m)))));
+        const invH=c===1?0:seq(c).find(j=>mod(j*h,c)===1);
+        const right=sc(mo/usH.length,sumC(roots.map(n=>e(a*invH*n/c+n/w))));
+        closeC(left,right,1e-8);projectionReads++;
+        xi=add(xi,sc(mo,left));
+      }
+      closeC(xi,Kp.get(a),1e-8);
+    }
+    const mixed=(Kcur,modul,d)=>{
+      const c=modul/d,u=seq(modul).filter(a=>gcd(a,modul)===1);
+      const outer=new Map;
+      for(const a of u){
+        const key=mod(a,c),hist=outer.get(key)||[];
+        hist.push(abs2(Kcur.get(a)));outer.set(key,hist);
+      }
+      return sum([...outer.values()].map(v=>(sum(v)/v.length)**2))/outer.size;
+    };
+    const weights=new Map(),sumChars=(a,b)=>a.map((v,i)=>mod(v+b[i],ps[i]-1));
+    for(const la of prim)for(const mu of prim){
+      const chi=sumChars(la,mu);if(chi.some(j=>j===0))continue;
+      const id=chi.join(), row=weights.get(id)||[];
+      row.push({la,mu,f:mul(coeff.get(la.join()),bar(coeff.get(neg(mu).join())))});
+      weights.set(id,row);
+    }
+    let union=[0,0],byMasks=[0,0];
+    for(const row of weights.values())for(const i of row)for(const j of row){
+      if(ps.some((p,k)=>i.la[k]===j.la[k]||i.la[k]===j.mu[k]))
+        union=add(union,mul(i.f,bar(j.f)));
+    }
+    for(const pattern of valid([[]],0,ps.map(()=>4)).slice(1)){
+      const d=prod(ps.filter((p,i)=>pattern[i]!==0));
+      let term=[0,0];
+      for(const row of weights.values())for(const i of row)for(const j of row){
+        if(pattern.some((v,k)=>(v&1)&&i.la[k]!==j.la[k]||
+                               (v&2)&&i.la[k]!==j.mu[k]))continue;
+        term=add(term,mul(i.f,bar(j.f)));
+      }
+      const s=pattern.filter(v=>v!==0).length+pattern.filter(v=>v===3).length+1;
+      byMasks=add(byMasks,sc(s%2===0?1:-1,term));
+      assert.ok(Math.sqrt(abs2(term))<=mixed(Kp,m,d)+1e-7);matchingMasks++;
+    }
+    closeC(union,byMasks,1e-7);
+    for(const d of ds){
+      const c=m/d, divs=ds.filter(e0=>c%e0===0);
+      const mixedUpper=(sum(divs.map(e0=>1/e0)))**3*
+        sum(divs.map(e0=>{
+          const r=m/e0, ur=seq(r).filter(a=>gcd(a,r)===1);
+          const ephi=us.filter(b=>mod(b-1,r)===0).length;
+          const Kr=new Map(ur.map(a=>[a,sumC(roots.map(n=>e(a*n/r+n/w)))]));
+          return e0**3/ephi**4*mixed(Kr,r,d);
+        }));
+      assert.ok(mixed(Kp,m,d)<=mixedUpper+1e-7);
+      let literal=0;
+      for(const x of roots)for(const y of roots)for(const z of roots)for(const w0 of roots)
+        if(mod(x+y-z-w0,m)===0&&mod(x-z,d)===0)literal++;
+      const phiD=seq(d).filter(a=>gcd(a,d)===1).length,phiC=P/phiD;
+      assert.ok(mixed(K,m,d)<=(c/phiC)*(d/phiD)**2*literal+1e-7);gramChecks++;
+    }
+    for(const k of chars){
+      const mask=k.map(j=>j!==0),r=prod(ps.filter((p,i)=>mask[i]));
+      const d=m/r,Pr=prod(ps.filter((p,i)=>mask[i]).map(p=>p-1)),Pd=P/Pr;
+      const V=sumC(roots.flatMap(x=>roots.map(z=>sc(ram(d,x-z)/Pd,
+                      mul(e((x-z)/w),char(k,x-z,mask))))));
+      const empirical=sc(1/P,sumC(us.map(a=>sc(abs2(K.get(a)),bar(char(k,a))))));
+      close(abs2(empirical),r/Pr**2*abs2(V),1e-7);conditionalModes++;
+    }
+  }
+}
+assert.ok(projectionReads>0&&matchingMasks>0&&gramChecks>0);
+console.log({localPairs,projectionReads,matchingMasks,gramChecks,conditionalModes});
+

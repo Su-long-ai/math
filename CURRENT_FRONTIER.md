@@ -30,6 +30,8 @@ about pairs of primes over the full minor arcs. It still requires a
 new arithmetic estimate about smooth numbers; our cubic moment is
 not an input that already implies it.
 
+[Delete local input degeneracies and local comparison masks](notes/polylog-friable-energy-local-input-masks.md): the true rough local input projection can be applied before the signed fourth expansion. A two-multiplier Gram bound then pays same-order or swapped matches at any rough prime, without losing the relative logarithmic saving in the small CRT core. The completely locally nondegenerate primitive-even signed correlation, with the original actual factor weights, remains open.
+
 [Literal direction countermodel with genuine native labels](notes/polylog-friable-energy-direction-countermodel.md): a dyadic integer stock with the global AP cap, uniformly thin nonzero rows and the actual unit gate nevertheless saturates the whole primitive dilation-direction budget for almost all low-gcd true smooth labels. Random translation and actual pair-map injection verify the full weighted obstruction. The endpoint stock contains no smooth roots, so this does not pay a smooth sector or disprove S01.
 
 [All proper output conductors are relatively small at the rough centers](notes/polylog-friable-energy-proper-output-deletion.md): separate the true zero and exact equality terms from literal nonzero aliases before taking a divisor bound. The whole proper-conductor aggregate, and separately the signed odd Jacobi shifts, are relatively \(o(E)\) on the retained rational boxes. A true product-ratio kernel pays short lists of full primitive even outputs; their unrestricted family, equivalent to the centered difference variance, remains open.
