@@ -150,3 +150,106 @@ small determinant between the two directions. The use
 of the actual unrestricted other-shore energy is why
 the conclusion is relative. No narrow menu for the
 general high-energy words has been deduced.
+
+## 3. A first-book predictor that can depend on the actual gap
+
+There is a different positive receiver which allows dependence
+on the *first* exposed genuine book \((x,z)\), hence on its
+actual \(h=x-z\). Prescribe a menu \(\mathcal J(h,x)\) of
+at most \(M\) actual smooth \(a'\asymp B\)'s for each first
+book, independently of the hidden second book
+\((x',z')=(a'u',a'u'-h)\). Suppose any fixed true
+\((h,a')\) appears in at most \(K_0\) such first menus.
+The resulting count has the bound
+\[
+ H^{2/3+o(1)}M+
+ H^{1/3+o(1)}\sqrt{M K_0}
+            \left({\cal K}H^\beta B^{(1/3-\beta)/2}\right)^{1/2}.
+                                                               \tag{4}
+\]
+In particular there is no projected diagonal in the second
+term. This form uses the genuine double-sided stock, not
+a count of second marks detached from the actual \(h\).
+
+Indeed let \(n(h,a')\) count actual first books that list
+\(a'\), and let \(U(h,a')\) count true second books with
+that same \(h\) and genuine \(a'\), allowing all real
+\(y\)-smooth cofactors \(u'\le H/a'\) and requiring
+\(a'u'-h\) to be an actual smooth root at height \(H\).
+Then \(\sum n\le M N_H^2,\ \sum n^2\le K_0 M N_H^2\).
+Use \(U\le1+\sqrt{U(U-1)}\) before Cauchy. The first
+term is exactly the cost of at most one second book per
+address counted in the first menus. To bound the factorial
+term, enlarge positively to all physical \(h\)'s and
+transpose two *distinct* second books at fixed \(a',h\).
+Their actual cofactor difference \(t\ne0\) and physical
+difference \(a't\) give
+\[
+ \sum_{h,a'}U(h,a')(U(h,a')-1)
+ \ \le\ \sum_{a'\asymp B}\sum_{t\ne0}
+                    r_{H/a'}(t)\,r_H(a't).
+\]
+With the full original smooth stocks this is an equality.
+The actual diagonal \(t=0\) would have forced the two
+second books to be identical, so it is already removed.
+Cauchy, the frozen true \(H/a'\) envelope and divisor
+recovery from the real nonzero \(a't\) bound this sum by
+\[
+ H^{o(1)}
+ \left(\sum_{a'\asymp B}E(H/a')\,E(H)\right)^{1/2}
+ \ll H^{o(1)}{\cal K}H^\beta B^{(1/3-\beta)/2}.
+\]
+This establishes (4) without summing an arbitrary second
+label on a zero difference.
+
+As a concrete continuous predictor, let the allowed \(a'\)
+be in a preassigned width-\(L\) interval centered at
+\(f_h(x)\). If the set of \(x\) mapping into any such
+interval is itself contained in an interval of width
+\(O(HL/B)\), then the genuine smooth short-interval cap
+gives \(M\ll H^{o(1)}(1+L)^{1/3}\) and
+\(K_0\ll H^{o(1)}(1+HL/B)^{1/3}\): at a fixed \(h\),
+\(x\) forces \(z=x-h\). For example an inverse Lipschitz
+bound at scale \(H/B\) suffices; monotonicity alone does
+not imply this preimage length.
+
+There is also a wholly arithmetic predictor with the
+same degrees. Choose a genuine prefix \(b(z)\asymp B\)
+of each already exposed smooth \(z=x-h\), and center
+the allowed \(a'\) near \(b(z)\). For fixed \((h,a')\)
+first choose actual \(b(z)\) in a width-\(O(L)\) real
+smooth interval, then its genuine cofactor up to
+\(H/B\); each such \(z\) fixes \(x\). This likewise yields
+\[
+     M\ll H^{o(1)}(1+L)^{1/3},\qquad
+     K_0\ll H^{o(1)}(1+L)^{1/3}(H/B)^{1/3}.
+\]
+The mark is taken from the first book, not from
+the unknown second one; no continuity of the prime
+prefix rule is required.
+
+At \(B=H^{.90},L=H^{.19}\) and limiting \(\beta=3/4\),
+the exponents in (4) at \({\cal K}=1\) are \(.73\)
+and \(.694583\ldots\), with fixed relative margins
+also at \(\beta=.7498\). At that latter \(\beta\) this
+scale \(B\) permits any fixed width exponent strictly
+below \(.2494=3\beta-2\) by (4).
+At \(B=H^{.75},L=H^{.22}\) the arithmetic predictor
+also pays, with exponents \(.74\) and
+\(.745208\ldots\) at limiting \(\beta=3/4\).
+
+For a finite arithmetic example in the true dyad
+\([4096,8192]\), \(y=47\), take
+\((x,x',z,z')=(4370,4096,7203,6929)\).
+The across-shore prime supports are disjoint, \(h=-2833\),
+\(k=274\), and the fourth-power common content is 1.
+The first book's \(z=3\cdot7^4\) has prescribed
+increasing-prime prefix \(b(z)=1029\) at scale
+\(8192^{.75}\), and the true \(x'=2^{12}\) has
+\(a'=1024\). A length-six lower window from \(b(z)\)
+includes it, while the physical difference of those
+two roots is 3107. This illustrates prediction of
+a genuine mark, not prediction of a short physical
+root displacement. The sample and the budget in (4)
+do not force most original words to match any such
+predictor.
