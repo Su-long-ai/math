@@ -4,7 +4,7 @@
 positive stock, not an improved absolute power bound. S01 remains
 open.** At a fixed normalized near-target height, one ordinary
 difference axis can be bounded above by the cube-root energy scale
-(and even a nonquantified smaller factor). The remaining intermediate
+(and a quantified stretched-exponential smaller factor in §5). The remaining intermediate
 rows are not paid by this argument.
 
 ## 1. The unweighted receiver
@@ -184,3 +184,137 @@ moment \(N^2\). Thus it suffices to estimate a genuine
 intermediate layer up to the cube-root scale, with a
 nonquantified smaller factor as in (3). This does not
 control that layer or supply a fixed power saving there.
+
+## 5. Quantitative asymmetric truncation
+
+The fixed-rank argument above can be made quantitative using a
+different, elementary box bound. Fix \(0<a<1/8\), \(\gamma>0\),
+write \(L=\log H\) and \(Z=L^a\), and keep exactly the same frozen
+smoothness range and actual stock. Constants and the lower bound on \(H\)
+may depend on \(a,\gamma,C,c_0\). For every genuine smooth subset
+\(B\subset[1,H]\) with \(M=|B|\ge H^\gamma\), uniformly for large \(H\),
+\[
+                          E(B)\le M^3e^{-Z}.                  \tag{5}
+\]
+Here \(E(B)\) includes its usual diagonals. The statement is a
+stretched-exponential relative saving, not a fixed power of \(H\).
+
+**Uniform line cap.** For any arithmetic progression of \(J_*\)
+consecutive indices and nonzero integer step, its positive smooth
+values number at most
+\[
+              J_*^{3/4}\exp\!\big(O(L^{3/8})\big).            \tag{6}
+\]
+If there is a smooth value, the gcd of offset and step is smooth;
+divide it out. Every remaining value is a unit modulo the reduced
+step. Pay the divided values below \(J_*\) by Rankin, and for every
+other actual value take a smooth divisor in \([J_*,yJ_*]\) by
+multiplying its prime factors up to the first crossing. It is a unit
+modulo the step and gives at most one index. Thus Rankin at \(3/4\)
+bounds both menus: \(\log\prod_{p\le y}(1-p^{-3/4})^{-1}
+\ll y^{1/4}\ll L^{3/8}\), and \(y^{3/4}\) also fits the exponential
+factor. This is uniform in the actual offset and step, including
+negative offsets or steps, and counts only the positive values.
+
+**Proof of (5).** If \(E(B)\ge M^3/K\), \(K=e^Z\),
+[Reiher--Schoen, Theorem 1.2](https://link.springer.com/article/10.1007/s00493-024-00092-5)
+with its parameter \(1/4\) gives \(B'\subset B\),
+\(M'=|B'|\gg K^{-1/2}M\), and \(|B'-B'|\le K_0M'\) with
+\(K_0\ll K^4\). Use the torsion-free
+[Sanders, Theorem 11.3](https://msp.org/apde/2012/5-3/apde-v5-n3-p05-p.pdf)
+on \(B',-B'\). It gives a proper symmetric integer progression
+\(P\subset 2B'-2B'\) of rank \(d=O(\log^4(2K_0))\) and size
+\[
+              J=|P|\ge M'\exp\!\big(-O(\log^4(2K_0)
+                                          \log(2\log(2K_0)))\big).
+\]
+In particular \(d\ll L^{4a}\) and \(\log J\ge\gamma L/2\);
+\(J>1\) and \(d\ge1\). Plünnecke--Ruzsa gives
+\(|B'+P|\le|3B'-2B'|\le K_0^5 M'\). A maximal disjoint family
+of translates \(b+P\), \(b\in B'\), has at most \(K_0^5 M'/J\)
+members and gives a cover of \(B'\) by that many translates of
+\(P-P\). In the proper index box for \(P\), each side difference
+is covered by two translated intervals of the original side
+length. Hence \(P-P\) is covered by at most \(2^d\) translates
+of the original proper box (it need not itself be proper).
+
+Slice each such box along its longest side, of length
+\(J_*\ge J^{1/d}\). There are \(J/J_*\) genuine arithmetic
+progressions, and the active step is nonzero by properness.
+By (6), the cover forces
+\[
+     M' \ll M' K_0^5 2^d \exp\!\big(O(L^{3/8})\big)J^{-1/(4d)}.
+\]
+The saving in the logarithm is \(\gg_\gamma L^{1-4a}\), whereas
+the costs are \(O(L^a+L^{4a}+L^{3/8})\). Since \(a<1/8\), this
+is impossible for large \(H\). No growing-rank assertion from the
+[proper-box recursion](polylog-friable-energy-proper-box-short-flag-recursion.md)
+is needed.
+
+**Same-row and two-axis consequences.** If \(r(h)\ge H^\gamma\)
+and \(B_h\) is any actual menu of nonzero second gaps, then
+\[
+ \sum_{k\in B_h} r_{P_h}(k)
+     \le \sqrt{|B_h|E(P_h)}
+     \le r(h)^2e^{-Z/4}\qquad
+                  (|B_h|\le r(h)e^{Z/2}).                  \tag{7}
+\]
+The choice may depend on the true row; Cauchy is within that row.
+For the plain strict count, those words with both axes macroscopic
+and
+\[
+             \min(r(h),r(k))\max(r(h),r(k))^2
+                                \ge 2Qe^{-Z/2}              \tag{8}
+\]
+have mass \(O(Qe^{-Z/4})\). In the orientation \(r(h)\le r(k)\),
+the allowed \(k\)'s are an actual menu of size at most
+\(r(h)e^{Z/2}\) by \(\sum_{k:r(k)\ge2}r(k)^2\le2Q\).
+Sum (7) over actual \(h\), and use the literal axis symmetry for
+the other orientation. Thus no dyadic count is required. This
+also quantifies the symmetric threshold by
+\((2Qe^{-Z/2})^{1/3}\) when it is macroscopic. On a first-cutoff
+stock of §4, non-macroscopic axes with \(r<H^\gamma\) cost
+\(O(N^2H^\gamma)=o(Q)\) with a fixed power margin when
+\(\gamma<\beta-2/3\). The truncation is still relative to the
+actual \(Q\). For example, near \(\beta=.75\), the dyad exponents
+\((.22,.245)\) give \(.22+2(.245)=.71\) and are not paid.
+
+**Colored range.** More generally let \(0\le w\le1\) on genuine
+smooth roots, with total weight \(m=\sum_x w(x)\ge H^\gamma\).
+Apply (5), with \(\gamma/2\), to the level sets
+\(B_t=\{w\ge t\}\) of size at least \(H^{\gamma/2}\). For smaller
+levels use \(\|\widehat{1_{B_t}}\|_4\le H^{3\gamma/8}\).
+Minkowski for the layer integral, followed by
+\(\int_0^1 |B_t|^{3/4}\,dt\le m^{3/4}\), gives
+\(E(w)\ll m^3e^{-Z}\). Here weighted energy is the fourth Fourier
+norm to the fourth power, or equivalently the squared
+autocorrelation norm.
+
+Keep \(F,G,W,R_h,S_k\) and let \(Q_c=Q_{f,g}>0\) as in §3.
+For \(R_h\ge WH^\gamma\), use the actual row weight
+\(w_h(x)=f(x)g(x-h)/W\) of mass \(R_h/W\). Given \(h\), the
+nonzero \(k\)'s with \(S_k\ge2W\) and
+\(R_h S_k^2\ge2WQ_c e^{-Z/2}\) number at most
+\((R_h/W)e^{Z/2}\). This is because the strict contribution at
+each \(k\) is at least \(S_k^2/2\). Equation (7) for the normalized
+weights and \(\sum_{h:R_h\ge2W}R_h^2\le2Q_c\) now give a total
+\(O(Q_c e^{-Z/4})\) in this orientation.
+
+In the reverse orientation use the two genuine weights
+\(u_k(x)=f(x)f(x-k)/F^2\) and \(v_k(x)=g(x)g(x-k)/G^2\).
+Their mass product is \((S_k/W)^2\), and the cell is
+\(W^2 r_{u_k,v_k}(h)\). Its correlation norm obeys
+\(\|r_{u_k,v_k}\|_2\le(E(u_k)E(v_k))^{1/4}\) by Fourier
+Cauchy. If \(S_k\ge WH^\gamma\), at least one of the two
+normalized masses is \(\ge H^\gamma\); use (5) with weights
+on that one and the trivial cubic energy on the other.
+Thus a menu of at most \((S_k/W)e^{Z/4}\) true \(h\)'s
+costs \(O(S_k^2 e^{-Z/8})\) at \(k\). In particular the
+conditions \(R_h\ge2W\) and
+\(S_kR_h^2\ge2WQ_c e^{-Z/4}\) give total
+\(O(Q_c e^{-Z/8})\) in this reverse orientation. When *both*
+normalized masses are macroscopic, the menu can instead have
+\((S_k/W)e^{Z/2}\) entries with cost \(O(S_k^2e^{-Z/4})\).
+The colored axes were not exchanged. In all cases only actual
+strict differences enter the menu; no progress at a fixed power
+below \(3/4\) follows for the remaining stock.
