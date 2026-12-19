@@ -132,3 +132,84 @@ In particular the complementary phase in the example does not
 pay the words with \(p\nmid c-d\), except for independently specified
 additional low-degree graphs satisfying (1). No assertion is made
 about an angular mask or about completion of the full fourth moment.
+
+## 3. Physical sums and independent menus for the actual first witnesses
+
+2026-12-19 UTC. **Stronger than a graph on residues.** Use the same
+finite height integral and same clock normalization. One may give
+each actual first witness \((a,b)\) its own list of allowed residues
+for \(c\), with no bound on the union of these lists across witnesses
+or across physical sums. The proof also removes the three-projection
+requirement when such a graph is used.
+
+At one actual \(H,p,\mathcal B\), let \(s\) here be a **literal integer
+sum**, and put
+\[
+ \begin{split}
+ U_p(s)&=\#\{(a,b):\,pa+b=s,\ a\in A_{\mathcal B}(H/p),\ b\in A\},\\
+ R_p(s,r)&=\#\{(c,d)\in A^2:\,c+d=s,\ c\equiv r\bmod p\}.
+ \end{split}
+\]
+For each actual \((a,b)\), give its admitted \(r\)'s weights \(w_{a,b,r}\)
+of modulus at most one and total absolute weight at most \(D\).
+The menu and weights can use \(H,p,\mathcal B,a,b\) and the true right
+row \(R_p(s,\cdot)\); they do not depend separately on which right
+witness within a cell is counted. Indicator weights select a positive
+subregion. Define \(V_p(s,r)=\sum_{pa+b=s}w_{a,b,r}\), with the same
+actual first witnesses. The selected coefficient sum is exactly
+\(\sum_{s,r}V_p(s,r)R_p(s,r)\). Allowing an additional right-instance
+filter preserves the positive majorant by absolute weights, not
+necessarily this signed equality.
+
+At each \(s\), \(|V_p(s,r)|\le U_p(s)\) and
+\(\sum_r|V_p(s,r)|\le D U_p(s)\). Hence the left squared sum is at most
+\(D\sum_s U_p(s)^2 = D\int_{\mathbb T}|K_pF|^2\,d\theta\).
+On the right, an ordered collision has \(c+d=c'+d'\) and
+\(c\equiv c'\bmod p\). The literal \(k=c-c'=d'-d\) therefore gives the
+exact identity
+\[
+ \sum_{s,r}R_p(s,r)^2=\sum_{k:\,p\mid k}r_A(k)^2,
+ \qquad r_A(k)=\#\{(u,v)\in A^2:u-v=k\}.
+\]
+This is **not** the squared-multiplicity sum for \(p\)-stretched
+marked differences at height \(H/P\); this right leg is the true old
+stock at \(H\). The zero difference is \(N(H)^2\), not \(N(H)\).
+Every nonzero literal \(k\) recovers the receiving prime divisor-many.
+Thus the right side summed over the actual missing menu and integrated
+is at most
+\[
+ D_{\rm lit} M_{\mathcal B}
+     +m\int_1^V N(H)^2\,d\mu(H).
+\]
+Cauchy in \((H,s,r)\), then over the same actual \(p\)'s, gives (1)
+with \(D_0\) replaced by \(\sqrt D\). The \(N^2\) addend is covered by
+the same \(D_*\); the genuine short norm in the left bound supplies
+the only \(P^{-\lambda/4}\) after the square root. More generally one
+may replace the pointwise menu condition by an independently proved
+true collision bound
+\[
+  \int_1^V\sum_{s,r}|V_p(s,r)|^2\,d\mu(H)
+     \ll D\,p^{-\lambda/2}X_{\mathcal B}
+\]
+at each actual \(p,\mathcal B\). No unweighted average menu size is
+being substituted for this collision norm.
+
+A uniform \(D\ll P^\rho\) now costs \(o(L)\) across the clock whenever
+\(\rho<\lambda/2-1/3\): the top exponent is
+\(5/4-3\lambda/8+3\rho/4\). At \(\lambda=.748\) this permits any
+fixed \(\rho<.040666\ldots\). In particular the original graph only
+needs its \(b\)-sum fibres bounded by \(D\), regardless of the other
+two degrees. A full stripe \(c\equiv r_0\bmod p\) has one \(c\)-choice
+for every \(b\)-residue; it is allowed even though the other graph
+degrees can be large. More importantly the \(D\) most productive
+classes can be chosen separately at **each actual** \(s\) by sorting
+\(R_p(s,r)\) with a deterministic tie-break. The union of these lists
+at the same \(s\bmod p\) can be the entire residue field.
+
+This removes mass concentrated on true short lists, not merely on few
+edges in a fixed graph. The residual is still a substantive issue:
+a low value of \(\sum_r R_p(s,r)^2\) relative to the square of the row
+mass can be due to the mass spreading over many residues. In that
+case \(\sum_r R_p(s,r)\), the coefficient paired with \(U_p(s)\), has
+not been reduced. In particular paying the top \(D\) classes does
+not by itself bound the remaining physical singleton count or prove S01.
