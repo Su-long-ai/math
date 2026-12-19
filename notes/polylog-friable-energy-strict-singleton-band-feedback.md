@@ -525,3 +525,78 @@ by a fixed logarithmic power in the late top band. The finite
 cutoff changes these scale weights; (9) makes no assertion that
 it places the actual thick receiver below the cutoff \(W\).
 This payment does not complete S01.
+
+## 6. Finite donor support and hereditary true-height thickness
+
+Two further positive pieces of the large-product remainder can be
+discarded. Neither controls its central donor support.
+
+**Finite upper tail.** At any finite ceiling \(U\), including
+\(V/P\), fix a genuine primitive strict word \(w_0\) of largest
+entry \(M_0\). Scaling by an old \(g\) gives finite Mellin weight
+\[
+ \frac{M_0^{-\lambda}}{\lambda}\,
+   g^{-\lambda}\big(1-(gM_0/U)^\lambda\big)_+ .
+\]
+For squarefree stocks \(g\) avoids the union of the four primitive
+prime supports. The missing count \(d(h)\) and any fixed
+\(q\mid h\) with \(q\) coprime to the old palette do not change.
+The base Euler weight \(g^{-\lambda}\) is a product law with
+prime inclusion at most \(p^{-\lambda}\); the finite taper is
+coordinatewise decreasing. Harris's inequality gives, conditional
+on this word whenever its total weight is nonzero,
+\[
+ {\bf P}(k(g)\ge K\mid w_0)
+ \le \exp((e^\vartheta-1)\mu-\vartheta K),\qquad
+ \mu=\sum_{p\in{\cal I}}p^{-\lambda}\ll m_0P^{-\lambda},
+ \quad\vartheta>0.                                             \tag{12}
+\]
+Thus \(K=C(m_0P^{-\lambda}+A\log L)\) makes the omitted shortened
+integral at most \(m L^{-A}{\cal Q}_{\cal B}\), using \(d(h)\le m\).
+This estimate is conditional on the same actual palette and
+also holds with its fixed-\(q\) strict norm. In (4) the total
+power of \(m\) is then one, so \({\bf E}m=(1-t)N_P\) pays
+the hazard. No independence of primitive roots and missing
+labels is asserted.
+
+**All divisors and all containing subheights.** In the good
+palettes of §4, use (8) on high \(d\) with its constant \(c_1\).
+Write \(Q_q(s)\) for the strict count on \(q\mid h\) and
+\(R_q(s)=(1+Q_q(s)/N(s)^2)\exp(c_1L^{.4}\log L/3)\);
+take \(q=1\) for the original clock.
+At height \(U\), count a high-\(d\) word if it is thin at
+some real subheight \(s\le U\) containing its four roots,
+that is, \(r_s(h)\le R_q(s)\).
+Partition subheights by the two dyads of \(N(s),1+Q_q(s)\).
+There are \(O((1+L)^2)\) bins, each with an attained maximal
+actual stock at \(s_*\le U\).
+For fixed \(h\) the admitted rows within a bin are nested,
+each of size \(O(R_q(s_*))\) by the dyads. Their union of
+strict words therefore costs \(O(R_q(s_*)r_{s_*}(h))\);
+the largest stock's row need not itself be thin.
+Restrict (8) positively to \(q\mid h\), multiply by the
+literal \(d(h)\ll L/\log P\), and sum the bins. The weighted
+cost is at most
+\[
+             e^{-c_2L^{.4}\log L}\big(Q_q(U)+N(U)^2\big).        \tag{13}
+\]
+
+In the shortened receiver at \(Z=H/P\), suppose any actual
+\(b\mid g(w)\) has such an ever-thin divided word. For each
+fixed \(b\), divide all four roots, preserving strictness,
+the missing count, and \(q\mid h/b\) when present. Apply (13)
+in the actual stock at \(Z/b\), then the finite Mellin change
+with weight \(b^{-\lambda}\) and ceiling \(V/(Pb)\).
+The old Euler menu has log \(O(L^{.378}/\log L)\) at
+\(\lambda=.748\), absorbed in (13); \(N^2\) remains the old
+additive term. Consequently each surviving word is thick
+for **every** true common divisor and every real subheight
+containing the divided word, including its exact largest root.
+No interpolation at a fictitious stock or independently
+divided shores is used.
+
+In the top band with typical dense donors, (12)–(13) and
+§5 leave a central donor count \(k\ll tL^{.378}/\log L\),
+a missing count \(d\gg t^{-1}L^{.622}(\log L)^{3-\eta}\),
+and the hereditary condition. This is not a new power
+beyond \(.622\) or a bound on the remaining correlation.
