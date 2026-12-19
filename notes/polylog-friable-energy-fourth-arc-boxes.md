@@ -176,3 +176,89 @@ is still needed on the surviving frequencies.
 checks reduced witnesses, including \(q=1\) and overlapping arcs,
 the grid/continuous multiplier distinction, and the full
 prime-grid integer-energy identity.
+
+## 5. A conditional box for the actual light-difference rows
+
+Now \(F\) is the unweighted sum of one frozen smooth stock
+\(A\subset[1,H]\) at a calibrated height, with actual strict count
+\(Q=E(A)-2|A|^2+|A|=H^{\beta+o(1)}\), \(2/3<\beta<3/4\).
+Fix \(a>0\) and use only the true nonzero light rows
+\(D_a=\{h:H^a\le r(h)<2H^a\}\), where \(r(h)=\#(A\cap(A+h))\).
+Put \(P_h=A\cap(A+h)\) and
+\[
+ Y(\theta)=\sum_{h\in D_a}|\widehat{1_{P_h}}(\theta)|^2,\qquad
+ C(k)=\widehat{Y}(k)=\sum_{h\in D_a}r_{P_h}(k).
+\]
+Both the spectrum \(Y\) and its coefficients \(C\) are nonnegative;
+the latter still count actual four roots. The strict row squares give
+\[
+        C(0)=\int Y\ll QH^{-a},\qquad
+        \sum_k C(k)=Y(0)\ll Q.
+\]
+For \(b>0\) the real mass with \(h\in D_a\), \(k\ne0\),
+\(r(k)\ge H^b\) is at most
+\[
+ H^{-b}\left(\int |F|^2Y-|A|\,C(0)\right).
+\]
+The subtraction is only the literal \(k=0\) term, on the **full**
+circle. As a check on the relevant scales, on a true amplitude dyad
+\(|F|\asymp H^\sigma\) the positive integral divided by \(H^b\)
+is at most \(QH^{\min(2\sigma-a,\,\beta-2\sigma)-b+o(1)}\), by the
+\(L^1,L^\infty\) bounds for \(Y\) and the actual fourth moment
+of \(F\). Thus the problematic range, if \(a+2b\le\beta\), is
+\((a+b)/2\le\sigma\le(\beta-b)/2\), with maximum loss
+\((\beta-a-2b)/2\).
+
+For \(0<u<1,\ \tau>0\), use the box in the notation of (1)
+with \(T=H,\ Q_{\rm box}=H^\tau,\ B_{\rm box}=H^{1-u}\).
+For every measurable mask \(\Omega\subset\{|F|\le H^\sigma\}\),
+the actual conditional-box contribution satisfies
+\[
+ H^{-b}\int_{\Omega\cap\mathfrak M(H^\tau,H^{1-u})}|F|^2Y
+ \ll Q\left(H^{2\sigma-b+\tau-u-a}
+                   +H^{2\sigma-b-u+o(1)}\right).              \tag{5}
+\]
+Indeed, use the periodic nonnegative triangular majorant from
+§1, this time summing over **all** numerators modulo \(q\), with
+physical width \(H^{-u}/q\). It covers the same box, including
+\(q=1\); repeated or overlapping arcs only enlarge the sum.
+For each fixed \(q\), summing its numerators gives the exact
+Fourier coefficient
+\[
+       H^{-u}\mathbf 1_{q\mid k}\,
+                        \widehat\phi(kH^{-u}/q).
+\]
+Thus \(k=0\) costs \(O(H^{\tau-u})\) and for each actual
+\(0<|k|\le H\) the whole sum is \(O(H^{-u}\tau(|k|))\),
+where \(\tau(|k|)\) here denotes the integer divisor count.
+These bounds would also hold for the absolute coefficients
+of a signed test; the use here is the positive \(Y\).
+Use the **whole** positive box majorant on \(Y\) first, then
+the bound \(H^{2\sigma}\) on the actual masked intersection.
+No angle mask is commuted with the sum over numerators.
+
+For \(a=.22,\ b=.245\), near \(\beta=.75\), the medium band
+ends at \(\sigma\le .2525\). Take \(u=.5,\ \tau=.445\).
+The exponents relative to \(Q\) in (5) are at most
+\(-.015\) (real zero coefficient of \(Y\)) and \(-.24+o(1)\)
+(nonzero coefficients). In symmetric boxes \(u=1-\tau\)
+the same band is paid for every fixed \(\tau<.48\).
+This conditional bound also reaches beyond the earlier
+\(B_{\rm box}=H^{.5},\,Q_{\rm box}\ll H^{.25}\)
+[elongated fourth-moment box](polylog-friable-energy-elongated-rational-boxes.md):
+a reduced center of denominator \(\asymp H^{.445}\)
+is separated from all those smaller-denominator centers by
+at least \(1/(q_0 q)\), more than their radii \(H^{-.5}/q\).
+This is a distinction of geometric boxes, not a claim that
+a chosen center attains the medium amplitude.
+
+The first exponent in the sample yields, for example, a fixed
+\(.01\) saving after absorption for large \(H\). This is relative
+to \(Q\) in the displayed conditional pairing, not an exponent
+for the entire fourth moment. The result only pays the indicated
+masked angular contribution.
+It does not replace the full-circle strict subtraction by a
+signed masked subtraction. At the old critical scales
+\(\tau\simeq u\simeq7/12\), the zero coefficient in (5)
+still has the central \(.02\) deficit when \(\sigma=.2425\).
+The medium amplitudes are not known to lie in the paid boxes.
