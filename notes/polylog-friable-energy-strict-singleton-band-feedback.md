@@ -389,3 +389,139 @@ menu counted and the first-pair estimate normalized by the same
 current \(N^2\). Neither comparison gives the thick strict
 second moment needed to conclude S01.
 
+## 5. A same-clock payment from the true whole-word donor support
+
+There is a separate paid part of the **strict second moment**,
+including arbitrarily thick individual rows. It is measured by a
+joint product on the actual four-root words, not by a first-pair
+estimate. It does not control the remaining large-product words.
+
+Fix the actual old palette \({\cal B}\) at one time. The donor
+interval is \(I=[P/2,P)\), disjoint from the actual missing
+receiving band \(J'\subset[P,2P]\). Put
+\[
+ {\cal I}=I\cap{\cal B},\quad m_0=|{\cal I}|,\qquad
+ k(g)=\#\{p\in{\cal I}:p\mid g\}.
+\]
+Let \({\cal W}(Z)\) consist of the actual ordered distinct
+witness pairs to the same nonzero \(h\) in the old stock at height
+\(Z\), so the number on that row is \(r_Z(h)(r_Z(h)-1)\).
+For \(w\in{\cal W}(Z)\) write \(h(w)\) for its true difference,
+\(g(w)\) for the gcd of all four roots, and \(d(h)=d_{J'}(h)\).
+Thus on every nonzero row \(e_Z(h)^2\le r_Z(h)(r_Z(h)-1)
+\le 2e_Z(h)^2\). We may partition this genuine strict word count
+without assigning a word-level decomposition to \(e_Z(h)^2\).
+
+For fixed \(W>0\) let
+\[
+ B_{\le W}(Z)=
+ \sum_{\substack{w\in{\cal W}(Z)\\
+           d(h(w))(k(g(w))+1)\le W}} d(h(w)).
+\]
+For the squarefree old stock set
+\(m_*=(m_0-4L/\log(P/2))_+\), for \(P>2\).
+For the full old stock one may instead take \(m_*=m_0\).
+At every actual \(1\le H\le V\) one has
+\[
+          m_* B_{\le W}(H/P)\le W Q(A_{\cal B}(H)).            \tag{9}
+\]
+Indeed multiply all four roots by any actual donor \(p\in{\cal I}\)
+with \(p\le P\). In the squarefree case require it to be absent
+from **all four** source roots, not just from their common gcd.
+There are at least \(m_*\) such choices by the bound on prime
+divisors of the four sizes. The image is in the same actual old
+stock at height \(H\); its difference is \(h'=ph\ne0\), and the two
+ordered witnesses are still distinct. Its gcd is \(g'=pg\).
+The missing weight satisfies \(d(h')=d(h)\). Any inverse donor is
+a literal prime divisor of \(g'\) in \({\cal I}\) and determines the
+ordered source word. Thus there are at most \(k(g')\) inverses.
+If any inverse is admitted, \(k(g')\le k(g)+1\) implies
+\(d(h')k(g')\le W\); this pays all the incoming weights at once.
+No extra divisor sum or allocation into dyads is needed.
+The same proof restricts both sides to \(q\mid h\) for any fixed
+\(q\) coprime to the old palette, since \(q\mid ph\) if and only
+if \(q\mid h\). Only the \(q=1\) version is needed in the clock
+estimate below.
+
+For comparison, replacing the joint cutoff by a weight gives
+\[
+ m_*\sum_{w\in{\cal W}(H/P)}
+       \frac{d(h(w))}{k(g(w))+1}
+ \le \sum_{w'\in{\cal W}(H)}d(h(w')).                         \tag{10}
+\]
+Each inverse of an output with \(k(g')>0\) contributes at most
+\(d(h')/k(g')\). In (9) the combined cutoff can be sharper than
+bounding \(d\) by its maximum before the donor argument.
+These comparisons use the unweighted potential:
+the normalizing energy below has no factorial gcd weight. Compare the different [factorial
+potential](polylog-friable-energy-dormant-gcd-donor.md) and the
+[two-donor own-mark sectors](polylog-friable-energy-gcd-mixed-receiver.md#4-prime-local-own-mark-sectors-of-the-two-donor-comparison).
+
+To apply (9) in (2)–(4), majorize the troublesome
+\(d(h)e_{A_0}(h)^2\) by its ordered strict word count and split
+the latter at the joint threshold \(W\). This does not reintroduce
+the thin rows of §4, by the factor-two comparison above. The part
+of the normalized distinct-label term attributable to (9) is
+at most a constant times
+\[
+           m^{3/4}(W/m_*)^{1/4}                              \tag{11}
+\]
+when \(m_*>0\). For this step integrate
+\(B_{\le W}(H/P)\) in the **original** \(H\) variable and bound it
+by \(W{\cal Q}_{\cal B}/m_*\); then use the \(1/4\) term in (2)
+with the \(m^3\) coefficient from (3), and divide by the same
+\(X_{\cal B}\). Do not take another factor \(P^{-\lambda/4}\).
+The other pieces of (4), including both diagonals, are unchanged.
+The fourth root of a sum can be bounded by the sum of fourth
+roots, so the complementary strict words remain a separate
+upper-bound requirement.
+
+For example set \(\lambda=.748\), use \(P>L^{1.30}\), and
+assume that the allowed initial donor menu in \([P/2,P)\)
+has \(\gg P/\log P\) primes, as it does for the full allowed
+cutoff when the receiving band is nonempty. The receiving menu
+only needs the upper bound \(N_P\ll P/\log P\). At the actual
+Bernoulli opening time \(t\ge L^{-.11}\), the event
+\[
+           m_0<c_0tP/\log P
+\]
+with a sufficiently small fixed threshold \(c_0\) has probability
+\(\le \exp(-c tP/\log P)\). On its complement \(m_*\gg tP/\log P\)
+also in the squarefree case, since \(tP\gg L\). The rare event
+is paid by (7): the actual donor and missing receiving counts
+are independent at fixed \(t\) by disjointness of the two menus,
+and \({\bf E}m^{3/4}\le ((1-t)N_P)^{3/4}\).
+The early interval \(t<L^{-.11}\) uses (7) directly, as in
+§4, and costs \(O(L^{.9845})\) per band. The lower bands
+\(P\le L^{1.30}\) already pay by §3.
+
+On good palettes, normalize before the random expectation as
+in §3. With the hazard \(dt/(1-t)\), (11) costs at most
+\[
+   C W^{1/4}(P/\log P)^{1/2}
+       \int_0^1 t^{-1/4}(1-t)^{-1/4}\,dt.
+\]
+The integrable endpoint weights come from the actual donor and
+missing receiving menus. Geometric summation over the high
+bands and \(P\ll L^{3/2}\) shows that the choice
+\(W=L(\log L)^{2-\eta}\), for fixed \(\eta>0\), contributes only
+\(O(L(\log L)^{-\eta/4})=o(L)\). In particular the joint
+power sectors \(d(h)\ll L^a,\ k(g)+1\ll L^\omega,\ a+\omega\le1\)
+are paid by this argument. Taking \(d(h)\ll L/\log L\) yields
+the special case \(k(g)+1\ll (\log L)^{3-\eta}\).
+The donor palette density is an explicit hypothesis, not a
+claim about an arbitrary sparse predetermined palette.
+
+What is left here is the positive strict receiver on thick
+rows with \(d(h)(k(g)+1)>W\), after the already paid reductions.
+A donor multiplying all roots preserves the primitive
+four-root word. In the unbounded-height Mellin norm, conditional
+on a given primitive word, its available common scales have old
+Euler weights \(g^{-\lambda}\) (with primes already present in
+that word disallowed in the squarefree case). Thus a full
+old donor bank can itself give a common-scale support of mean
+order \(m_0P^{-\lambda}\) on the allowed primes, not bounded
+by a fixed logarithmic power in the late top band. The finite
+cutoff changes these scale weights; (9) makes no assertion that
+it places the actual thick receiver below the cutoff \(W\).
+This payment does not complete S01.
