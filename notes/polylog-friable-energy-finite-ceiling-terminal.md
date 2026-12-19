@@ -185,3 +185,62 @@ for the smooth stock). Thus the identity is not
 a cost-free relocation of the original low time
 mass into a high time strip. The full near-budget
 receiver remains open.
+
+## 3. A common log-budget partition without a window menu
+
+For any fixed \(q\) let \(B_j\) be the actual root
+stock in the unit log-budget interval
+\(e^j\le w(n)<e^{j+1}\), omitting zero weights.
+Set \(b_j^4=e^j E_q(B_j)\). Positivity of the
+original finite norm on its disjoint all-in-band
+words gives \(\sum_j b_j^4\le\mathcal E_q\).
+If the smallest band index of a word is \(j\) and
+its four offsets are \(d_i\ge0\) with some \(d_i=0\),
+the original weight is \(<e^{j+1}\). The same
+mixed marked Hölder as above bounds that band's
+mass by
+\[
+               e\, e^{-\sum_i d_i/4}\prod_i b_{j+d_i}.
+\]
+Sum first over the actual min band \(j\) by
+Hölder and then over the nonnegative offsets.
+Consequently words with actual four-root spread
+\[
+                   \max_i\log w(n_i)-\min_i\log w(n_i)>D
+\]
+have mass \(O(e^{-D/4})\mathcal E^+\) in the full
+marked norm. Indeed one offset then exceeds \(D-1\);
+the other three geometric sums are bounded.
+There is no new \(q\) sum inside a square.
+
+Let any positive marked subfamily have finite
+integrated mass at least \(\epsilon\mathcal E^+\).
+Its membership may depend on the actual height.
+Take \(D\ge4\log(10C/\epsilon)+O(1)\), with \(C\)
+the tail constant. A common random shift of log
+budget bands of width \(W\ge10(D+1)\) places all
+four roots of every spread-\(\le D\) word in one
+band with probability at least \(1-D/W\).
+Averaging through the original nonnegative
+height measure and \(q\)-sum shows that one common
+shift retains at least four fifths of the
+subfamily, without a window-menu factor.
+
+This clusters the four budgets, not four roots
+in an independently prescribed short physical
+window. For the two actual crossed profiles,
+putting two representations' first roots in
+one such physical window restricts the same
+original difference \(h\) in both profiles,
+not two independent differences. For
+example, requiring \(u,z\in I\) and \(u+h,z+h\in J\)
+in the original word with \(q\mid h\), for genuinely
+disjoint position stocks, gives a true cross-inventory
+count. Its strict part is
+\(\sum_{k\ne0,c}r_{I,c}(k)r_{J,c}(k)\) by transposition
+to \(k=u-z\) with the same actual first residue \(c\), where
+\(r_{I,c}(k)=\#\{(u,v)\in I^2:u-v=k,\ u\equiv c\bmod q\}\).
+The zero \(k\) can be treated separately.
+No smallness of this actual correlation or of
+the general within-band energy follows from
+the common partition.
