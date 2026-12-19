@@ -1,6 +1,6 @@
 # High powers in the actual nonzero difference
 
-19 December 2026 UTC. **Two positive subregion bounds, not an
+19 December 2026 UTC. **Positive subregion bounds, not an
 estimate for the unrestricted S01 energy.** The first counts
 actual high-power divisors of the common physical difference;
 it does not require a large gcd of either root pair. The second
@@ -206,3 +206,106 @@ declared to satisfy the good-bank hypothesis. High counts
 of distinct missing primes need not be repeated, and the
 repeat sector can still have rows thicker than this
 cutoff. Neither remaining part is controlled here.
+
+## 3. Power-full blocks on different physical axes
+
+Use the same frozen height range and put \(h=x-x'=z-z'\),
+\(k=x-z\) and \(S=x+z'=x'+z\). Both gaps are nonzero in the
+strict cross-coprime receiver. All positive counts below
+retain the original integer equality; the fourth root is
+forced, and ignoring its smoothness only enlarges the count.
+
+Write \(m_D(c)=\#\{n\in A(H):n\equiv c\pmod D\}\). For
+\(H^\kappa\le D\le H^{1-\kappa}\) with fixed \(\kappa>0\),
+the [unit residue moments](polylog-friable-energy-cubic-residue-fibres.md#1-fixed-higher-moments-of-real-residue-occupancy)
+extend to all residues for \(j=2,3\):
+\[
+ \sum_{c\bmod D}m_D(c)^j
+ \ll H^{j/3+o(1)}D^{-(j-1)(1+\rho)/3}.                         \tag{8}
+\]
+Here \(\rho>0\) is fixed, uniform after choosing \(\kappa\).
+For the true layer \(g=\gcd(c,D)\), divide the roots by \(g\)
+and the modulus by \(g\). If \(g\le H^{\kappa/4}\), both
+\(H/g\) and \(D/g\) retain fixed margins for the unit version,
+which gives (8) for this layer times
+\(g^{[-1+(j-1)\rho]/3}\le1\). If \(g>H^{\kappa/4}\),
+use at most \(H^{o(1)}(H/g)^{1/3}\) roots and the genuine
+progression capacity \(H^{o(1)}(1+H/D)^{1/3}\) per class.
+The resulting factor \(g^{-1/3}\) pays
+\(D^{-(j-1)\rho/3}\) on shrinking \(\rho<\kappa/8\).
+An empty layer contributes zero, and there are \(H^{o(1)}\)
+divisor layers.
+
+**Two axes.** Fix actual \(D_h\mid |h|\) and \(D_k\mid |k|\),
+each in the margins for (8). For the same true \(x\), the pair
+of choices \(x',z\) is bounded by
+\(m_{D_h}(x)m_{D_k}(x)\); then \(z'=x'+z-x\).
+Cauchy over the actual \(x\) and
+\(\sum_{x\in A(H)}m_D(x)^2=\sum_c m_D(c)^3\) give
+\[
+ \#W(D_h,D_k)\ll H^{1+o(1)}(D_hD_k)^{-(1+\rho)/3}.
+                                                                    \tag{9}
+\]
+No coprimality between the two moduli is needed. Pay both
+literal dyadic menus by (1). For two choices of smooth
+fourth-full blocks \(D_i=H^{\nu_i+o(1)}\), the count is at
+most \(H^{1-(1/4+\rho/3)(\nu_h+\nu_k)+o(1)}\). In particular,
+\(\nu_h+\nu_k\ge 3/(3+4\rho)+\varepsilon\) with fixed
+\(\varepsilon>0\) pays a strict power below \(3/4\).
+Individual axes can both have exponent near \(1/2\).
+The generic AP capacities only reach \(3/4\) at their
+sum \(1\) after paying those same menus.
+
+At \(H=320000,\ y=193\), the ordered true roots
+\((305133,304109,306383,305359)\) are pairwise coprime
+and squarefree. They give \(h=1024,\ k=-1250\) and
+the two fourth-full divisors \(512,625\), whose product
+equals \(H\). Their odd common square-difference divisor
+from the [distributed square-content note](polylog-friable-energy-distributed-square-content.md)
+is \(1\). This finite example only shows both blocks can
+occur at once.
+
+**Three axes.** Use the [exact three-address lift](polylog-friable-energy-distributed-square-content.md#1-the-exact-three-address-lift)
+with one extra actual modulus \(D_S\mid S\). With \(h\)
+as the first axis, set
+\[
+ M_1=\operatorname{lcm}(D_h,\gcd(D_k,D_S)),\qquad
+ M_2=\operatorname{lcm}(D_k,D_S).
+\]
+The cross-coprime condition forces
+\(\gcd(D_h,D_k,D_S)\le2\): all four roots agree at that
+common modulus, the root there is a unit, and twice the
+root is zero there. The two conditions on the first pair
+are \(x'\equiv x\bmod D_h\) and
+\(x'\equiv -x\bmod\gcd(D_k,D_S)\).
+At each prime power of \(M_1\) take the sign at the larger
+exponent (any tie with a positive shared exponent is modulo
+\(2\) and the signs coincide). This gives one fixed unit
+multiplier \(u\bmod M_1\) for every actual first pair, not a
+menu of residue permutations. By (8) with \(j=2\),
+\(\sum_c m_{M_1}(c)m_{M_1}(uc)\le\sum_c m_{M_1}(c)^2\).
+With the first two roots fixed, the third is in at most
+one actual CRT class modulo \(M_2\), with the fourth forced.
+Thus the fixed-menu bound is
+\[
+ H^{2/3+o(1)}M_1^{-(1+\rho)/3}(1+H/M_2)^{1/3},               \tag{10}
+\]
+provided \(M_1\) has the fixed margins of (8). The \(h,k\)
+axes are interchangeable in this count. If \(S\) is first,
+the pair is \(x,z'\), with the minus sign on \(D_S\) and
+plus on \(\gcd(D_h,D_k)\); for fixed \(x,z'\) the third
+root \(x'\) is in the true classes \(x\bmod D_h\) and
+\(z'\bmod D_k\). The same bound holds for those two periods.
+
+For instance take all three moduli smooth fourth-full
+with \(\nu_h+\nu_k+\nu_S=1\) and \(\nu_i\) each near
+\(1/3\). Then \(M_1M_2=D_hD_kD_S/\gcd(D_h,D_k,D_S)\)
+and both periods have fixed margins. The literal menus
+cost \(H^{1/12+o(1)}\). The generic AP bound alone is
+critical at \(3/4\); (10) lowers it by the positive
+exponent \((\rho/3)\log_H M_1\), up to \(o(1)\).
+This also pays a fixed neighbourhood on the lighter
+side of total exponent \(1\) when the first period
+stays bounded below by a fixed power. These estimates do
+not show that either multi-axis condition covers a
+forced portion of the original energy.
