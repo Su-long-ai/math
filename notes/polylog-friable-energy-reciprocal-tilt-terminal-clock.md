@@ -1,0 +1,138 @@
+# The terminal singleton clock and light old gap support
+
+**Two payments inside the positive singleton-band clock; not
+a bound for its central thick remainder or for S01.**
+Use the actual squarefree Bernoulli palette \(B=B(t)\) and
+frozen ceiling \(V\), \(L=\log V\), \(y\ll L^{3/2}\) of the
+[strict singleton-band feedback](polylog-friable-energy-strict-singleton-band-feedback.md).
+All comparisons below use its own finite potential
+\(X_B={\cal Q}_B+D_*\), without replacing \(X_B\) by a mean.
+Let \(J\subseteq[P,2P]\) be the fixed eligible receiving
+band, \(N_P=|J|\), \(J'=J\setminus B\), \(m=|J'|\).
+
+## 1. First moment of the actual missing labels in the tilted law
+
+For a genuine ordered strict word \(w\) surviving in the
+old stock, let \(h(w)\ne0\) be the actual difference of its
+two distinct witnesses. Give the word its true height weight
+\[
+ a(w)=\int_1^{V/P}{\bf1}_{\max(w)\le z}\,z^{-\lambda}\frac{dz}{z}.
+\]
+Define its potential *free* band primes before the random
+reveal by
+\[
+ F(w)=\{p\in J:\ p\mid h(w),\ p\nmid \textstyle\prod_{i=1}^4 w_i\},
+ \qquad S(w)=|F(w)|\ll L/\log P .
+\]
+If \(w\) survives, the actual missing count \(d(h)\) is
+exactly the number of absent flags in \(F(w)\); primes in
+the roots are present and contribute no labels.
+
+Fix the true support of \(w\) present and tilt the restricted
+Bernoulli law by \(1/X_B\). The [finite log-jump cap](polylog-friable-energy-annealed-initial-clock.md#3-a-condition-on-a-surviving-high-missing-word)
+and monotonicity give \(1\le X_{B+p}/X_{B-p}\le
+\exp(Cp^{-\lambda/4})\). Indeed the true height change
+and joint \(L^4\) triangle inequality give a factor at
+most \(1+p^{-\lambda/4}\) for the full norm. The increase
+of the strictly nontrivial count is bounded by that of the
+full count, and its full diagonal integral is already
+absorbed by the same \(D_*\). Thus, conditional on all
+other flags in the tilted law,
+\[
+ 1-t\ \le\ {\mathbb P}_w(p\notin B\mid\text{other flags})
+       \ \le (1-t)\exp(Cp^{-\lambda/4})\qquad(p\in F(w)).
+\]
+The bounds also hold after averaging flags. In particular,
+after summing with the actual \(a(w){\bf1}_{w\ {\rm survives}}/X_B\)
+weights, the normalized strict sum with \(d(h)\) is between
+\(1-t\) and \((1-t)(1+O(P^{-\lambda/4}))\) times the same
+normalized sum with \(S(w)\). This is a two-sided expectation
+comparison under the same palette law, not an independent
+root or gap model.
+
+The distinct-mark term of the original feedback uses
+\(e(h)^2=(r(h)-1)_+^2\). Use only its positive wordwise
+majorant \(r(h)(r(h)-1)\); the true zero difference is not
+introduced. Write \({\cal T}\) for this original \(e^2\)
+term including its height weight. Since the unmarked strict
+mass up to \(V/P\) is at most \({\cal Q}_B\), the comparison
+gives
+\[
+                    {\mathbb E}({\cal T}/X_B)
+                    \ll (1-t)L/\log P.                     \tag{1}
+\]
+
+## 2. Retain a real old-light condition on the same word
+
+Let
+\(\ell_{B,J}(h)=\sum_{p\in B\cap J,\ p\mid h}\log p\).
+For any deterministic cutoff \(U=U(t)\ge0\) on this true
+old log radical, restrict \({\cal T}\) to
+\(\ell_{B,J}(h)\le U\). The bound is
+\[
+ {\mathbb E}({\cal T}_{\ell_{B,J}\le U}/X_B)
+ \ll (1-t)\min\!\left\{L/\log P,\
+                      \frac{U/\log P+1}{t}\right\}.           \tag{2}
+\]
+To see this, for each real word designate one actual
+\(p\in F(w)\) as missing in the sum defining \(d(h)\).
+This costs at most \(C(1-t)\) under the same tilt.
+Conditional on that flag being absent, each other free
+flag has conditional present probability at least \(ct\)
+by the same jump bound, uniformly after any exposure.
+Their count stochastically dominates a
+\(\operatorname{Bin}(S(w)-1,ct)\) variable. On the retained
+event at most \(U/\log P\) free primes are present;
+old primes incident to the word only increase \(\ell_{B,J}\).
+If \(S(w)\gg(U/\log P+1)/t\), the event costs
+\(\exp(-c'tS(w))\). Sum the real \(S(w)\) choices of
+\(p\) once. In the small-\(S(w)\) branch use the defining
+threshold; in the other branch use
+\(S(w)e^{-c'tS(w)}\ll1/t\).
+This proves (2) with the same unmarked norm at the exact
+height. The old-light bound requires neither typical
+behavior of a gap drawn independently of the word nor any
+assumption on \(r(h)\).
+
+## 3. Exact hazard substitution
+
+After division by the actual \(X_B\), the only term at issue
+in [the band inequality (4)](polylog-friable-energy-strict-singleton-band-feedback.md#2-the-strictly-nontrivial-missing-prime-ledger)
+is at most
+\(P^{-\lambda/4}m^{3/4}({\cal T}/X_B)^{1/4}\).
+Apply Hölder in the actual palette expectation, with
+\({\mathbb E}m=(1-t)N_P\). Together with (1), the resulting
+\((1-t)\) cancels the precise original hazard \(dt/(1-t)\).
+For the interval \(1-L^{-b}\le t<1\) the normalized
+distinct-label contribution, summed over the high dyadic
+bands, is therefore
+\[
+       \ll L^{(11-3\lambda)/8-b}/\log L.                    \tag{3}
+\]
+Here \(N_P\ll P/\log P\), \(P\ll L^{3/2}\), and the
+dyadic powers of \(P^{(3-\lambda)/4}\) sum geometrically.
+Lower bands and the explicit diagonal/equal-label pieces
+keep their previous bounds. At \(\lambda=.748\),
+\(b=.0945\) already pays \(O(L/\log L)=o(L)\).
+Using only the usual \(m^{3/4}\) endpoint factor would
+instead pay a window as short as \(b\ge .126\).
+
+Separately (2) gives the old-light contribution over any
+time interval \(I\subseteq(0,1)\) at most
+\[
+ C P^{-\lambda/4}N_P^{3/4}
+    \int_I\left[\min\!\left\{L/\log P,\
+                (U(t)/\log P+1)/t\right\}\right]^{1/4}dt .
+\]
+For the fixed choice \(U=L^\gamma\), \(0<\gamma\le1\),
+the \(t^{-1/4}\) bound is integrable over the entire clock.
+The summed high-band cost is
+\(O(L^{(9-3\lambda)/8+\gamma/4}/\log L)\). Thus at
+\(\lambda=.748\), \(\gamma=.622=(3\lambda-1)/2\)
+pays the whole clock on this real old-light subsector,
+including rows of arbitrary multiplicity. A larger old
+log radical is neither ruled out nor bounded by this
+argument in the central clock interval. Also,
+\(\exp(L^{.622})\) is a stretched-log scale: neither
+bound forces the near-\(H\) joint gap radical used in the
+[separate positive exterior estimate](polylog-friable-energy-fresh-gap-radical-union.md).
