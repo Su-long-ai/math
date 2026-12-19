@@ -153,3 +153,92 @@ forces free old count at least \(L^{.622+3b-\epsilon+o(1)}\).
 At \(b=.067\) these exponents are approximately \(.890\) and
 \(.823\), respectively. This keeps the same real gap and
 roots, but does not bound their surviving thick strict moment.
+
+## 4. Two actual edge payments in the shortened strict receiver
+
+This section concerns the squarefree old stock in (4) of the
+[strict band feedback](polylog-friable-energy-strict-singleton-band-feedback.md),
+not the original singleton source word. At the actual short
+height \(Z=H/P\), majorize \(e(h)^2\) by the ordered strict
+count \(r(h)(r(h)-1)\). For a word \(x-x'=z-z'=h\ne0\) in this
+count let \(S=x+z'=x'+z\) be its true crossed sum. We can pay
+either of the following parts of that shortened receiver
+up to the real time \(t_0=L^{-.067}\):
+\[
+       |h|\ge Z-Z^{.919}, \qquad S\ge 2Z-Z^{.926}.              \tag{5}
+\]
+Neither condition is required of the surviving words.
+
+At \(t_0\) use the squarefree specialization of (2) with
+\(s=2(.067)/3+o(1)\). For the first condition in (5) the two
+larger endpoints are in \([Z-W,Z]\), \(W=Z^{.919}\), and the
+two smaller endpoints are \(\le W\); for the second all four
+are in \([Z-W,Z]\), \(W=Z^{.926}\).
+In a fixed label tuple with \(D_i\le W\) in high slots, a top
+cofactor lies in a real divided window of length \(W/D_i\).
+A low slot can use its actual root dyad of upper height
+\(U_i\le O(W)\), with \(D_i\le U_i\).
+A smooth window with at least one index and length \(J\)
+contains at most \(V^{o(1)}(1+J)^{1/3}\) actual roots:
+a root above \(J\) has an actual divisor in \([J,yJ]\)
+which marks \(O(1)\) integers in the window; smaller roots
+are covered by Rankin. For any three slots the fourth root
+is determined. Take the geometric mean of the four possible
+three-slot counts, and include the true root weights \(n_i^{-s}\).
+This charges \(D_i^{-1/4}\) in each slot. The low dyad costs
+\(U_i^{1/4-s}\), and so can be summed at \(W\).
+The resulting physical exponents are
+\[
+    .919(1-2s)-2s=.747569333\ldots+o(1),\qquad
+    .926-4s=.747333333\ldots+o(1),
+\]
+both below \(\lambda=.748\). The small-label Euler cost is
+sublinear in \(L\), using \(1/4\) for the slot divisor exponent.
+
+If a high \(D_i>W\), every selected prime in the squarefree
+expansion occurs in at least two labels, hence
+\(\prod_i D_i\ge(\max_iD_i)^2>W^2\). Use
+\(W^{-2\delta}\prod_i D_i^\delta\) with \(\delta=.055\) and
+the true-height Hölder argument of §1, retaining the shorter
+low heights in the first case. The Euler log now has exponent
+at most
+\[
+   .067+\tfrac32(1-\beta/2+2\delta)\le .9895 .
+\]
+With \(c=\beta/4-s\), the physical exponents are
+\(2c(1+.919)-2\delta(.919)\) and \(\beta-4s-2\delta(.926)\);
+using \(\beta\le1\), both are below \(.721\) in the limit.
+Finite initial small heights cause no loss in the uniform
+\(V^{o(1)}\) estimate. Thus both positive strict edge counts
+have annealed finite norm \(\exp(o(L))\) at \(t_0\).
+
+For all earlier \(t\), use monotonicity of the unweighted
+positive edge count in the actual old stock, not the
+valuation expansion at smaller \(t\). Multiplying by the
+literal bound \(d_{J'}(h)\ll L\) shows that the annealed
+edge part \({\cal T}_{\rm edge}\) of the true shortened
+missing-prime integral is \(\exp(o(L))\), uniformly in
+the actual receiving band. This applies after the strict
+word enlargement above, even though the actual missing
+set itself changes with time.
+
+Choose a deterministic \(R=\exp(o(L))\) dominating
+\(D_*\) and the last uniform annealed bound by arbitrarily
+large fixed powers of \(L\). Before the original \(X_{\cal B}\)
+first reaches \(R\), its entire positive log growth is
+\(\le\log R+O(1)\), by its bounded single-prime jump.
+After that stopping cut, keep the **original** \(X_{\cal B}\)
+in the band formula. Jensen gives
+\[
+ {\bf E}\left[
+    {\bf1}_{X_{\cal B}\ge R}m^{3/4}
+      ({\cal T}_{\rm edge}/X_{\cal B})^{1/4}\right]
+ \le N_P^{3/4}({\bf E}{\cal T}_{\rm edge}/R)^{1/4}.
+\]
+The polynomial band factors and the hazard up to \(t_0=o(1)\)
+are absorbed. This pays the indicated part of the actual
+short receiver, not a supposition that its difference or sum
+equals an original source address. The earlier
+[source height-product trim](polylog-friable-energy-singleton-height-product.md)
+does not make such an identification. The complementary
+interior strict moment and the balanced main gap remain open.
