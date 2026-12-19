@@ -145,3 +145,75 @@ after such a partition incurs the menu of shells unless there
 is independent information on the true cross-shell counts at
 the same \(S\). The proof controls the already close-middle
 subfamily, not the long-middle, long-edge complement.
+
+## 4. Wider windows on a genuinely thick crossing axis
+
+At one frozen height \(H\), let \(N=|A|\), \(E=E(A)\),
+\(r(k)=\#\{x:x,x-k\in A\}\), and \(Q=E-2N^2+N\), as in the
+[cubic-threshold truncation](polylog-friable-energy-cubic-threshold-truncation.md).
+Assume the **actual** total has \(E=H^{\beta+o(1)}\)
+with fixed \(2/3<\beta<3/4\), for example at the actual first
+cutoff crossing of that note. There is no assumption of matching
+extremality at shorter heights. Fix
+\[
+               1/6<b<\beta/3,\qquad
+               0<\eta<(\beta-3b)/4,\qquad
+               3b\le\lambda\le3b+\eta .
+\]
+Keep only the genuine ordered words
+\((x,x-k,x-h,x-h-k)\in A^4\) with \(h,k\ne0\) and
+\(r(k)\ge H^b\). For each actual first witness \((k,x)\),
+specify a menu of at most \(H^\mu\) real intervals of length
+\(O(H^\lambda)\) for the root \(x-h\), with \(\mu\ge0\) fixed.
+The list can depend on \((k,x)\) and the fixed stock, not on
+the prospective value of \(h\) or of either remaining root.
+There is \(c_*>0\), uniform on the whole indicated \(\lambda\)
+range, such that the count in these menus is
+\[
+ \ll Q H^{\,\mu+\lambda/3-b-c_*+o(1)}
+                 + H^{(3\beta+\lambda+\eta)/4+o(1)}.          \tag{5}
+\]
+All fixed margins, the frozen smoothness constant, and the
+constant in the window width may enter the implicit constants.
+In particular \(Q=H^{\beta+o(1)}\), and (5) saves a fixed
+power relative to \(Q\) if
+\(\mu+(\lambda-3b)/3<c_*\). Choosing the whole range before
+\(c_*\) lets one then take a fixed positive \(\lambda-3b\)
+and a nonempty fixed menu budget.
+
+For the low branch put \(A_0=A\cap[1,H^{\lambda+\eta}]\).
+Without using any windows, positivity and Fourier Hölder bound
+the original words with \(x-h\in A_0\) by
+\(E^{3/4}E(A_0)^{1/4}\). The elementary frozen bound
+\(E(A_0)\le |A_0|^3\ll H^{\lambda+\eta+o(1)}\) gives the
+second term of (5); \(\lambda+\eta<\beta\).
+
+For the high branch intersect each interval with true height
+dyads \([V,2V]\), \(H^{\lambda+\eta}/2\le V\le H\).
+In the [single-address estimate, Theorem 2](polylog-friable-energy-mixed-cell-ap.md#2-a-single-prescribed-address-beyond-the-square-root-barrier)
+use modulus \(1\) and resolution \(R\asymp V/H^\lambda\).
+The exponent \(\log_V R\) stays in a fixed compact subinterval
+of \((0,1/2)\): the lower margin comes from \(\eta\), and the
+upper from \(3b>1/2\). The original \(y\) remains frozen at
+all these \(V\). Thus every prescribed window has at most
+\(H^{\lambda/3-c_*+o(1)}\) actual high roots, including the
+harmless dyadic sum. The fourth root is then forced.
+There are \(\sum_{r(k)\ge H^b}r(k)\le 2QH^{-b}\) first
+witnesses, by their strict row squares. This yields the first
+term of (5) without separately paying for a list of \(k\)'s.
+Extra positive word restrictions only reduce either bound.
+
+For instance, with \(b=.245\) and \(\beta\) sufficiently close
+to \(.75\), one can take \(\mu=0\) and
+\(\lambda=.735+\delta\) for some fixed \(\delta>0\).
+The conditions \(|h|\le H^\lambda\) and
+\(|h\mp k|\le H^\lambda\) specify windows about \(x\) and
+\(x\mp k\), respectively. After sorting the actual four roots,
+the positive middle gap is \(\big||h|-|k|\big|\), so it
+qualifies by one of the latter two windows. This is wider
+than the range in §2 on the stated thickness-conditioned
+stock, while §2 does not require thickness on either axis.
+It does not follow from the thickness cut that a general
+remaining word has any of these short physical gaps or
+belongs to a particular menu. The unrestricted middle band
+and S01 remain open.
