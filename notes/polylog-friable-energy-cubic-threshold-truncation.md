@@ -188,7 +188,7 @@ control that layer or supply a fixed power saving there.
 ## 5. Quantitative asymmetric truncation
 
 The fixed-rank argument above can be made quantitative using a
-different, elementary box bound. Fix \(0<a<1/8\), \(\gamma>0\),
+different, elementary box bound. Fix \(0<a<1/5\), \(\gamma>0\),
 write \(L=\log H\) and \(Z=L^a\), and keep exactly the same frozen
 smoothness range and actual stock. Constants and the lower bound on \(H\)
 may depend on \(a,\gamma,C,c_0\). For every genuine smooth subset
@@ -203,16 +203,16 @@ stretched-exponential relative saving, not a fixed power of \(H\).
 consecutive indices and nonzero integer step, its positive smooth
 values number at most
 \[
-              J_*^{3/4}\exp\!\big(O(L^{3/8})\big).            \tag{6}
+              J_*^{9/10}\exp\!\big(O(L^{3/20})\big).            \tag{6}
 \]
 If there is a smooth value, the gcd of offset and step is smooth;
 divide it out. Every remaining value is a unit modulo the reduced
 step. Pay the divided values below \(J_*\) by Rankin, and for every
 other actual value take a smooth divisor in \([J_*,yJ_*]\) by
 multiplying its prime factors up to the first crossing. It is a unit
-modulo the step and gives at most one index. Thus Rankin at \(3/4\)
-bounds both menus: \(\log\prod_{p\le y}(1-p^{-3/4})^{-1}
-\ll y^{1/4}\ll L^{3/8}\), and \(y^{3/4}\) also fits the exponential
+modulo the step and gives at most one index. Thus Rankin at \(9/10\)
+bounds both menus: \(\log\prod_{p\le y}(1-p^{-9/10})^{-1}
+\ll y^{1/10}\ll L^{3/20}\), and \(y^{9/10}\) also fits the exponential
 factor. This is uniform in the actual offset and step, including
 negative offsets or steps, and counts only the positive values.
 
@@ -229,25 +229,23 @@ on \(B',-B'\). It gives a proper symmetric integer progression
                                           \log(2\log(2K_0)))\big).
 \]
 In particular \(d\ll L^{4a}\) and \(\log J\ge\gamma L/2\);
-\(J>1\) and \(d\ge1\). Plünnecke--Ruzsa gives
-\(|B'+P|\le|3B'-2B'|\le K_0^5 M'\). A maximal disjoint family
-of translates \(b+P\), \(b\in B'\), has at most \(K_0^5 M'/J\)
-members and gives a cover of \(B'\) by that many translates of
-\(P-P\). In the proper index box for \(P\), each side difference
-is covered by two translated intervals of the original side
-length. Hence \(P-P\) is covered by at most \(2^d\) translates
-of the original proper box (it need not itself be proper).
-
-Slice each such box along its longest side, of length
-\(J_*\ge J^{1/d}\). There are \(J/J_*\) genuine arithmetic
-progressions, and the active step is nonzero by properness.
-By (6), the cover forces
+\(J>1\) and \(d\ge1\). Fix all but its longest index coordinate.
+This gives an actual nonzero-step arithmetic progression \(I\subset P\)
+of length \(J_*\ge J^{1/d}\). Plünnecke--Ruzsa gives
+\(|B'+I|\le|B'+P|\le|3B'-2B'|\le K_0^5M'\).
+A maximal disjoint family of translates \(b+I\), \(b\in B'\),
+has at most \(K_0^5M'/J_*\) members. Maximality covers \(B'\)
+by the corresponding translates of \(I-I\), which is one true
+arithmetic progression of length \(2J_*-1\). Applying Ruzsa
+covering to the single axis rather than to the whole progression
+avoids both a factor \(2^d\) and any assumption that a doubled
+higher-rank box stays proper. By (6),
 \[
-     M' \ll M' K_0^5 2^d \exp\!\big(O(L^{3/8})\big)J^{-1/(4d)}.
+        M' \ll M' K_0^5\exp\!\big(O(L^{3/20})\big)J_*^{-1/10}.
 \]
 The saving in the logarithm is \(\gg_\gamma L^{1-4a}\), whereas
-the costs are \(O(L^a+L^{4a}+L^{3/8})\). Since \(a<1/8\), this
-is impossible for large \(H\). No growing-rank assertion from the
+the costs are \(O(L^a+L^{3/20})\). Since \(a<1/5\), this is
+impossible for large \(H\). No growing-rank assertion from the
 [proper-box recursion](polylog-friable-energy-proper-box-short-flag-recursion.md)
 is needed.
 
