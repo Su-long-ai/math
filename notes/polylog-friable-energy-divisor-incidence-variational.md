@@ -196,3 +196,122 @@ no lower bound for the probabilities in (1), nor for the
 outer exact-gcd-bin incidence measure. The outstanding issue
 remains an actual weighted upper bound on the strict receiver
 or useful control of these measured divisor incidences.
+
+
+## 4. Relative root smoothing preserves both measured budgets
+
+A polylogarithmic Mellin cutoff is possible for this entire
+comparison, not just for a fixed-height polynomial on short
+boundary windows. Freeze \(B,y\le C(\log T)^{3/2}\), an ambient
+height \(V_0=4T\), and the parameters \(\lambda,\delta\) from
+above. Choose the finite endpoint \(W\in[2T,3T]\) below. The
+original frozen palette and all divisor gates stay fixed as \(W\)
+moves. Set \(L=\log V_0\), \(\epsilon=L^{-b}\) with fixed \(b>1\).
+For actual roots use nonnegative weights
+\[
+ w_\epsilon(n/H)=\Pr(n\le H e^X),\qquad 0\le X\le\epsilon.
+\]
+Use independent copies of this scalar weight when multiplying
+the four root coefficients, not an independence assumption
+on the physical roots. Superscript \(\epsilon\) denotes the
+resulting weighted row quantities. The positive weighted row
+profiles are bracketed by their original versions at \(H\)
+and at \(e^\epsilon H\). The same brackets hold for any fixed
+true word gate, and for the occupied-bin gate
+\[
+ R_{H,g}(h)>0\quad\Longrightarrow\quad
+ R^\epsilon_{H,g}(h)>0\quad\Longrightarrow\quad
+ R_{e^\epsilon H,g}(h)>0.
+\]
+In particular this gate is tested on the actual weighted
+inventory, not on an approximation by signed coefficients.
+
+Let \(A_{\rm out}(W)\), \(A_{\rm pr}(W)\) be the numerators of
+the two measured budgets, after the common normalizations
+are pulled out:
+\[
+ G_{\rm out}(W)=A_{\rm out}(W)/\sqrt{M^\circ(W)},\qquad
+ G_{\rm pr}(\delta;W)=A_{\rm pr}(W)/\sqrt{M_{\rm pr}(W)}.
+\]
+For example \(A_{\rm pr}\) is the sum of
+\(2^{\omega(s)}s^{\delta-\lambda/2}\sqrt{M_{{\rm pr},s}(W)}\),
+where \(M_{{\rm pr},s}\) retains the literal \(s\mid h\).
+Use the common finite divisor universe through \(V_0\), with
+unused terms zero. For either raw or primitive mass, and for
+each of the constituent numerator integrals, a true change
+of height gives the bracket
+\[
+                 Y(W)\le Y^\epsilon(W)
+                        \le e^{\lambda\epsilon}Y(e^\epsilon W).
+\]
+Taking square roots and summing preserves the upper bracket
+with factor \(e^{\lambda\epsilon/2}\) on each numerator.
+No many-label union bound or individual ratio lower bound is
+needed.
+
+For each of these four positive aggregate functions \(Z\),
+the log variation between \(2T\) and \(4T\) is \(O(L)\):
+the upper bounds are polynomial and a nonempty palette
+already supplies a genuine primitive pair \((p,1)\) for
+the lower bounds. An empty palette is trivial for these
+nonzero differences. The same argument may include any
+fixed finite collection of additional true gates with a
+polynomial lower bound at \(2T\), for example a strict
+integer word gate with at least one word at height \(T\).
+If a gate is zero or arbitrarily tiny at the bottom, use an
+additive floor instead of claiming a relative bound for it.
+
+Average the **sum** of the log increments
+\(\log Z(e^{t+\epsilon})-\log Z(e^t)\) on
+\([\log(2T),\log(3T)]\). For one monotone \(Z\), its integral
+is at most \(\epsilon(\log Z(4T)-\log Z(2T))\).
+There is consequently a single \(W=e^t\) at which all four
+brackets have relative error \(O(\epsilon L)\). Both measured
+\(G\)'s then change by relative \(O(\epsilon L)\); this does
+not bound them by a smaller scale. The comparison itself
+also works with the positive smoothed rows: division by
+a true \(g\) changes \(w_\epsilon(gn/H)\) to
+\(w_\epsilon(n/(H/g))\) exactly, and below height \(1\) the
+smoothed stock has no nonzero differences (\(e^\epsilon<2\)).
+The paired/zero-frequency diagonals still have their own
+positive bounds. This selection of \(W\) is not a pointwise
+claim for an arbitrary fixed height. It is enough for
+a finite norm used to upper bound a genuine count at \(T\),
+since it includes \([T,2T]\).
+
+For an explicit Mellin cutoff, take
+\(X=\sum_{j\ge1}X_j\) with independent uniforms on
+\([0,c\epsilon/j^2]\), where the same fixed \(c>0\) makes the
+sum at most \(\epsilon\). For \(s=\sigma+it\) with fixed
+\(\sigma>1/3\), the true Laplace transform obeys
+\[
+ |\mathbb E e^{sX}|\ll_\sigma
+                   \exp(-c_1\sqrt{\epsilon|t|}).
+\]
+Indeed a factor with interval length \(w\) is at most
+\(e^{\sigma w}\), and is at most \(e^{\sigma w}/2\) if
+\(|t|w\ge4\); there are \(\gg\sqrt{\epsilon|t|}\) such
+factors for large \(\epsilon|t|\).
+Mellin inversion for \(w_\epsilon\) has multiplier
+\(\mathbb E e^{sX}/s\). Truncating at
+\(|t|\le C_1\epsilon^{-1}L^2\), with sufficiently large
+fixed \(C_1\), costs any specified inverse power of \(V_0\)
+in the actual coefficient \(\ell^1\) norm, uniformly for
+\(H\le3T\). Here the sum of the absolute \(n^{-s}\)
+over the true smooth alphabet is
+\(\prod_{p\in B}(1-p^{-\sigma})^{-1}=\exp(o(L))\).
+The squarefree alphabet has the same upper majorant.
+
+Telescoping the four root coefficients now bounds the
+absolute integrated errors on the same exact positive gates,
+with an arbitrary inverse power after enlarging \(C_1\);
+keep the occupied-bin gate from the positive reference
+itself. For the measured numerators, sum
+\(|\sqrt{x}-\sqrt{y}|\le\sqrt{|x-y|}\) over the common finite
+divisor universe. The weights are polynomially bounded, so
+the aggregate error is still power-small. If needed take
+absolute squares of the truncated row values for the
+nonnegative quantities under square roots. This gives a
+polylogarithmic-time representation of the measured
+comparison with relative error \(O(\epsilon L)\), not a
+bound on the remaining true complex-weighted smooth moment.
