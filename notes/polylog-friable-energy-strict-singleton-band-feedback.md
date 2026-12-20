@@ -741,6 +741,32 @@ The two old pairs \((1541,533)=(23\cdot67,13\cdot41)\) and
 shortened stocks admit them, and \(j=144\) is squarefull
 and contains neither label. This only shows non-emptiness.
 
+**A joint menu for the once-occurring factor.**
+More generally, take a true representation \(|j|=b u^3w^2\);
+one can use the actual once-occurring prime part for \(b\).
+It suffices that one of \(T=bu,bw\) is \(y\)-smooth and at most
+\(H^{.23}\), or is an arbitrary integer at most \(H^{.07}\).
+For \(T=bu\), choose the actual product \(T\) once, and enumerate
+\(u\mid T\) to recover the scalar \(\ell=T u^2\), with \(a=2\).
+For \(T=bw\), recover \(\ell=T w\) in the same way, with \(a=3\).
+The other factor is an unrestricted positive integer power
+base and may contain rough primes. The distinct menu in (11)
+is at most \(H^\epsilon\zeta_y(\sigma)H^{.23\sigma}\) or
+\(H^{.07+\epsilon}\), respectively. Thus the two absolute
+height exponents (before the arbitrarily small divisor loss)
+are \(2\sigma+.23\sigma=.74482\) and \(2\sigma+.07=.738\),
+both below the same \(\lambda=.748\). The proof uses the
+same \(H/p,H/q\), finite \(X_B(V)\) and regularizer as above.
+
+For a finite example outside the \(b\le H^{.01}\) cutoff,
+keep \(V=10^8,\ y=79,\ p=5,\ q=7\) as above. Take
+\((162073,65627)=(41\cdot59\cdot67,29\cdot31\cdot73)\) and
+\((84323,15433)=(37\cdot43\cdot53,11\cdot23\cdot61)\).
+At \(H=810365\) the two old-stock differences are \(7j\)
+and \(5j\) with \(j=13778=2\cdot83^2\); \(T=2\) and the
+power base \(83>y\). This does not give an asymptotic
+coverage statement.
+
 The exponent tests in [the power-full gaps note](polylog-friable-energy-power-full-gaps.md)
 use a maximum row cap or a first-moment progression estimate.
 In (11) the two-edge count reduces the actual scalar menu
