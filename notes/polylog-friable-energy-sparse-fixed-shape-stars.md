@@ -2531,3 +2531,72 @@ their budgets, not by assuming a real stock attains the
 sample simultaneously. The new result pays one actual
 side or its mirror. It does not bound the whole \(W_{\rm deep}\)
 or prove S01.
+
+
+### A middle ratio on all nine actual same-side pairs
+
+Use the same \(u=v=.22\), same \(Q\) gate and same \(D\).
+The other ratio extreme also has a direct payment.
+For a nonzero actual side difference with
+\(m_D(\Delta)\ge H^{.0889}r(\Delta)\), the ordinary count
+\(P(\Delta)\) of §6 is at most
+\(r(\Delta)(r(\Delta)-1)\): the two fixed same-\(h\)
+books give two different genuine \(\Delta\)-books from
+their lower and upper roots, and these recover the side
+pair and its actual \(h\). Complete the other two books
+at this same \(h\) at cost \(O(H^{.44})\).
+Since \(\sum_\Delta m_D(\Delta)^2\le |D|^3\), such
+side cycles contribute at most
+\[
+ H^{.44-.1778}|D|^3
+       \ll Q^3 H^{.44-1.4978}
+       \le QH^{.4398}
+\]
+on the actual gate. This comparison uses the true
+\(P(\Delta)\), not a count of labels guessed to be books.
+
+Each of the seven-book witnesses of §17 has all twelve
+original edges: each of its four right books belongs
+to one of the two designated qualifying right pairs
+and is a common neighbor of the same true left triple.
+Consequently **any** two books on one side and any two
+on the other make an original subcycle, even for an
+undesignated right pair. If any of the three left or
+six right position-pairs fails the open window
+\[
+      H^{.0765}<
+      \frac{m_D(\Delta)}{r(\Delta)}
+      <H^{.0889},
+\]
+take a subcycle containing that very pair. The two
+endpoints on the opposite side can be selected by a
+fixed slot rule. Given this actual four-cycle and its
+\(h\), the other three books have \(O(H^{.66})\)
+choices in the same real row, with bounded slot
+multiplicity. The two proved side bounds, and their
+mirrors, therefore remove these witnesses at cost
+\[
+  O\!\left(QH^{1.10}\bigl[H^{-.0002}
+                         +(Z(H)/Q)^{1/3}\bigr]\right).
+\]
+Here the nine pairs are position-pairs; their nonzero
+distances need not be nine different numbers.
+
+Write \(W_{\rm mid}\) for the resulting part of the real
+\(W_{\rm deep}\), with all nine ratios in that window.
+The right-pair count \(g\) used to define its original
+groups is still the actual count of §17, before this
+additional cut. The twelve-th-root edge comparison
+becomes
+\[
+ Y\ll QH^{-1/60000}
+       +Q(Z(H)/Q)^{1/36}
+       +Q\left(\frac{W_{\rm mid}}{QH^{1.10}}\right)^{1/12}.
+\]
+In particular the new bad exponent is \(1/36\), not the
+old \(1/16\); it is paid by the same finite-height Hölder
+argument against the original \(Z\) and \(X_B\).
+The subcycle argument requires actual complete books in
+one true row throughout. It does not assert good old
+corner tests for the undesignated pairs or estimate
+\(W_{\rm mid}\).
