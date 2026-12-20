@@ -3041,3 +3041,88 @@ bounded normalized cycle count. The original \(Q_B\),
 \(X_B\), gate orientation and other uses of \(Z\) are unchanged. It neither pays the remaining
 \(W_{\rm mid}\) nor closes the sample \(.22/.22\) layer
 or S01.
+
+
+### A true translated substock for two representatives of one cell
+
+For a nonzero physical translation \(\Delta\) put
+\[
+       P_\Delta=A_B(H)\cap(A_B(H)-\Delta),\qquad
+       N_\Delta=|P_\Delta|=r_A(\Delta).
+\]
+On the same good palette as the fixed-shape estimate above,
+uniformly in \(\Delta\),
+\[
+                   E(P_\Delta)\ll H^\varepsilon N_\Delta^{8/3}.
+                                                               \tag{36}
+\]
+This estimate does not itself require a \(Q_B\) gate or a
+hypothesis about the size of \(\Delta\).
+
+For actual difference \(j\) in \(P_\Delta\), choose four
+ordered starts from \(P_\Delta\cap(P_\Delta-j)\), excluding
+coincidence and differences \(\pm\Delta\) among them.
+Each earlier start forbids at most three integers. Thus
+if the row has at least a fixed number of starts, this
+selects a fixed fraction of its fourth power. Once the
+four starts \(a_i\) are fixed in the true substock, the
+eight moving forms \(a_i+j,a_i+j+\Delta\) are distinct
+and belong to the **same** original palette. Section 20
+bounds their possible \(j\)'s by \(H^\varepsilon\).
+The small rows cost \(O(\sum_j r_{P_\Delta}(j))=O(N_\Delta^2)\).
+Consequently \(\sum_j r_{P_\Delta}(j)^4\ll H^\varepsilon
+N_\Delta^4+N_\Delta^2\); this includes the genuine zero
+difference. Interpolate the first and fourth moments:
+\[
+ \sum_j r_{P_\Delta}(j)^2
+ \le \left(\sum_j r_{P_\Delta}(j)\right)^{2/3}
+      \left(\sum_j r_{P_\Delta}(j)^4\right)^{1/3}.
+\]
+This proves (36), absorbing the fixed exponent slack.
+
+Now use the original positive \((.22,.22)\) layer in the
+sample clock, on the same true gate \(Q=Q_B(H)\le H^{.7488}\).
+Let \(Y\) be its original cross-coprime count and \(M\) the
+count of genuine pairs of different representatives of the
+same physical \((h,k)\), ordered by their starting root.
+They have positive translation \(\Delta\). One can discard
+cross-representative coincidences: with the first word fixed,
+a coincidence determines \(\Delta\) from two of its four
+offsets, so the discarded count is \(O(Y)\). The lower
+representative lies in \(P_\Delta\) as a complete four-root
+word, and is an injection into its ordinary energy for each
+fixed \(\Delta\) (the upper representative is its actual
+translate). Dropping the strict orientation there is just
+a positive overcount, not a transposition of either axis.
+
+Write \(M_{\rm lo}\) for the genuine pairs with
+\(r_A(\Delta)\le H^{.1965}\). Every contributing \(\Delta\)
+has at least four distinct starts in \(P_\Delta\); hence
+\(\sum_\Delta N_\Delta^2\ll Q\) over these terms without
+adding a singleton or zero-difference term. By (36),
+\[
+                  M_{\rm lo}\ll QH^{(2/3)(.1965)+\varepsilon}
+                               =QH^{.131+\varepsilon}.
+\]
+The original real cell menu has size \(O(Q^2H^{-.88})\).
+Cauchy on its actual representatives, with the \(O(Y)\)
+repetitions above, therefore gives, for a sufficiently small
+fixed \(c>0\),
+\[
+   Y\ll QH^{-c}
+        +Q\left(\frac{M_{>}}{QH^{.1312}}\right)^{1/2},
+\]
+where \(M_{>}\) is the remaining genuine collision count with
+\(r_A(\Delta)>H^{.1965}\). Here
+\(.1312=.88-.7488\) comes from the very same actual \(Q\)
+gate, not an assumption on a shifted energy. Height
+Hölder uses \(Q\,d\nu/X_B\) as before; bad palettes are
+charged only against the original bounded \(Y/X_B\) integral.
+
+The old \(E(P_\Delta)\le N_\Delta^3\) payment using the
+same \(Q\) only reaches a cutoff below \(.1312\).
+This improves the **low-translation-multiplicity part of
+the two-representative statistic**, not the whole central
+source. It does not force the collisions into this part
+or estimate \(M_{>}\). In particular the sample clock S01
+proof is not obtained.
