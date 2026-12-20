@@ -251,3 +251,93 @@ ratio of the two readings: (3) recovers their common factor
 without requiring their cofactor ratio to have small height.
 No argument forces a general strictly coprime word, or a
 positive fraction of the unresolved mass, to have large \(M\).
+
+## Add the two actual same-shore gcds to the same progression
+
+This enlarges the paid **absolute** subregion, not the unrestricted
+S01 bound. Keep the true positive addresses \(h,k\), the *same*
+middle anchors \(b=x+h,\ c=x+k\), and \(d=S-x=x+h+k\) as above.
+Write
+\[
+ A=(x,c),\qquad B=(b,d),\qquad M_*=MAB,\qquad M=T D_2 R G .
+\]
+The fixed palette, input height and original orientation are
+unchanged. Both extra labels are recovered from the already fixed
+anchors: \(A\mid c,\ B\mid b\). Since \(A\mid k,\ B\mid k\)
+and the original two shores are coprime, \((A,B)=1\) and
+\(AB\mid k\). No prime of \(T,D_2,R\) divides a root.
+The primes of \(G\) are units on \(k\), so \((AB,M)=1\).
+The full additional residue conditions are
+\[
+ x\equiv0\pmod A,\qquad x\equiv S\pmod B .
+\]
+Thus each old class modulo \(M\) lifts to one class modulo
+\(M_*\). The actual \(A,B\) menu costs only \(\tau(b)\tau(c)\),
+and each of the old menus uses the same two anchors. This is one
+CRT count, not a product of upper bounds for two sets of words.
+
+In the original window \(0<k\le W\), \(x\) still belongs to
+\([c-W,c)\), and choosing it forces \(d=S-x\). The previously
+established nonunit AP normalization applies to the *whole* modulus:
+if a class is \(r\) modulo \(M_*\), put \(q=(r,M_*)\), divide an
+actual smooth root by \(q\), and divide both length and modulus by
+\(q\). The progression scale remains \(W/M_*\). Consequently
+\[
+ \#\{0<k\le W,\ M_*\ge Z\}
+       \ll H^{2\alpha+o(1)}(1+W/Z)^\alpha .                    \tag{4}
+\]
+The uniform quotient-stock hypotheses for \(\alpha\) are those in
+(1). In particular the full frozen bank gives a fixed-power
+payment for \(W=H,\ Z\ge H^{3/4+\eta}\), \(\eta>0\) fixed. On
+a qualifying actual sparse bank with \(\alpha=.288666\ldots\),
+the boundary for exponent \(.748\) is
+\(\log_H Z>3-.748/\alpha=.40877598\ldots\), with fixed slack.
+A finite full-bank illustration at \(H=2^{20},y=61\) is
+\((x,b,c,d)=(675697,760461,749791,834555)\): all four roots are
+squarefree, the cross-shore gcd is one, \(h=84764,\ k=74094\),
+\(M=385,\ (A,B)=(53,3)\), and \(M_*=61215\).
+The individual exponents of \(M\) and \(AB\) are about
+\(.4294,.3656\), whereas their joint exponent is \(.7951\).
+This illustrates the two conditions separately falling below their
+respective large-content scales; it does not show asymptotic coverage
+or independence from every other local bound.
+
+**Literal squarefree weight on a prescribed true height.** This is
+a separate absolute estimate, not thinning the bank in (4) a second
+time. Put \(L=\log V,\ t=L^{-b_0},\ s=2b_0/3\), and
+\(\alpha=1/3-s\), with \(b_0\) in a fixed compact neighborhood
+of \(.067\). On the full allowed squarefree stock let
+\(f(n)=t^{\omega(n)}\), zero off that stock. For each original strict
+word, the four supports of \(b,c,x/A,d/B\) are disjoint by
+squarefreeness, the exact gcds and the original cross-shore gate.
+Its literal union weight is therefore exactly
+\(f(b)f(c)f(x/A)f(d/B)\).
+The first two sums cost \(H^{2\alpha+o(1)}\) by weighted Rankin
+at the same frozen \(y\). Also, \(f(n)\le n^{-s+o(1)}\) because
+every prime of \(n\) is at most \(y\). On an actual dyad with
+\(A=H^{g_1+o(1)},B=H^{g_2+o(1)},M=H^{m+o(1)},W=H^w\),
+and all four roots at least \(H^{1-\varepsilon}\), the macro
+suffix weights and the **unweighted** full-stock AP cap after CRT
+give the exponent
+\[
+ 2\alpha-s\big[(1-\varepsilon-g_1)_+
+                 +(1-\varepsilon-g_2)_+\big]
+          +\tfrac13(w-m-g_1-g_2)_+ .                          \tag{5}
+\]
+Here \(u_+=\max(u,0)\); retain it when the progression has width
+less than one. The admissible positive mask may restrict the anchors
+or words further. At \(b_0=.067,\ w=1,\ g_1+g_2=.10,\ m=.14\),
+the exponent is \(.7458+2s\varepsilon\), below \(.748\) already
+at \(\varepsilon=.01\), with slack for the \(o(1)\). In this
+absolute budget neither content term alone gives that payment.
+For an arithmetic illustration, \(H=2^{20},y=61\) also allows
+\((569687,798551,747881,976745)\), squarefree and strictly
+cross-coprime. It has \(M=15,\ AB=17\) and all four roots
+above \(H^{.95}\). This is just a finite instance of the combined
+predicate, not an asymptotic weighted lower bound.
+
+This proof does not infer a large \(M_*\) in the main receiver.
+In particular it does not improve the fixed-power boundary merely
+by appending \(AB\) on the [relative clock
+receiver](polylog-friable-energy-strict-singleton-band-feedback.md#12-a-filtered-cross-coprime-receiver-on-the-same-middle-clock)
+after that receiver has already trimmed \(AB\) to \(H^{o(1)}\).
