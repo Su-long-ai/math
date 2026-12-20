@@ -4718,3 +4718,167 @@ original strict word survives with probability
 This pays the specified whole conditional dyad. It does
 not force the \(Q_B\) gate, cover the general clock or
 all multiplicity bands, nor prove S01.
+
+
+### Any two actual cell axes: a whole-shore return with exemptions
+
+Keep the original positive cross-coprime words, finite
+height \(V^{a_0}\le H\le V\), frozen squarefree stock,
+and \(X_B\) at \(\lambda=.748\). Keep the original macro
+and pair-gcd cuts \(u=.999,\ \zeta=.00003\). The argument
+below is uniform at each actual \(t=L^{-b}\),
+\(0\le b\le1/8\). Put
+\[
+ s_b=2b/3,\qquad \alpha_b=1/3-s_b,\qquad
+ A_b=s_b(2u-13\zeta).
+\]
+Partition actual \(Q_B(H)\) and actual ordinary axis
+multiplicities into exponent bins of sufficiently small
+fixed width. In a bin write \(H^e\) for the \(Q_B\) upper
+endpoint, and \(u_1\le u_2\le u_3\) for the lower exponents
+of the three axes \(h,k,S=2x+h+k\), in the corresponding
+order. All conditions below are used with a fixed positive
+margin absorbing the bin widths. The relative payment is
+\[
+                    e<2u_3+u_2+A_b .
+\]
+The two fixed cell axes are the axes at \(u_2,u_3\);
+the returned book is at **the fixed axis at \(u_2\)**.
+The unused axis at \(u_1\) is not a return menu. The
+selected axis exponents are bounded away from zero, as
+they are in the nonthin bins below.
+
+**Original roles and true book projections.**
+For a fixed cell keep the actual source parameter \(x\).
+For cells \((h,k),(h,S),(k,S)\), its four physical
+coordinates move with signs respectively
+\[
+       (+,+,+,+),\quad (+,+,-,-),\quad (+,-,+,-)
+\]
+when \(x\) increases. Write \(\Delta>0\) for the increase
+between two different representatives. Physical
+coincidences cost \(O(Y)\): in a fixed cell each
+coordinate is affine in \(x\) with slope \(1\) or \(-1\),
+so a coincidence with a given representative allows
+only finitely many other starts.
+
+Group the four positions into their two true books of
+the selected fixed label \(j\). For \(h\) these pairs
+are the two genuine \(h\)-books; for \(k\) they are the
+two transverse books; for \(S\) they are
+\((x,x+h+k)\), \((x+h,x+k)\). These are only choices of
+encoding: the original strict cross-coprime gate is not
+changed. If \(j\) is a fixed difference, in each group
+its endpoints move in parallel, by \(+\Delta\) or
+\(-\Delta\) as just specified. The two aligned
+across-time books have difference \(\Delta\); the two
+crossed across-time books have the same positive sum.
+If \(j=S\), the two endpoints move in opposite
+directions. A book \((u',v')\) becomes
+\((u'+\Delta,v'-\Delta)\) with suitable original roles.
+The aligned projection again gives two \(\Delta\)-books;
+the crossed projection gives two books of common
+difference \(|v'-u'-\Delta|\). The latter is nonzero
+because all eight actual roots are distinct. Each
+projected pair recovers the complete shore with constant
+multiplicity (record the physical roles). A whole shore
+determines the actual \(j,\Delta\) and orientations; one
+book of the opposite shore at the actual fixed \(j\)
+then determines its other time book by the displayed
+movement. This recovers the original two words.
+
+**Fair coloring with actual exemptions.**
+For each word exempt precisely the primes occurring in
+at least two of its four original roots. The total log
+mass of its exemptions is at most \(6\zeta\log H\).
+Require one common fair coloring of the frozen primes
+to color the two selected book groups oppositely on
+all nonexempt primes. The word survives with probability
+at least \(V^{-o(1)}\); its exemptions are computed from
+its true roots, not from the palette after erasure.
+Any cross-color overlap between two surviving words
+lies in their combined exemptions, of log mass at most
+\(12\zeta\log H\).
+
+In each shore \(C\), let \(a_C,m_C\) be the sums of logs
+to base \(H\) of the two respective gcd marks in its
+aligned and crossed projections. Return a whole shore
+as the seed. Choose its stronger projection for the
+marked menu in the preceding proof. In the other
+shore \(C'\), return one actual initial book of label
+\(j\). Its ordinary row upper bound persists under
+the exact support-erasure comparison. The other book
+has true fresh log mass at least
+\(2u-13\zeta-a_{C'}-m_{C'}\) in units of \(\log H\):
+its own book gcd costs at most \(\zeta\), the
+cross-color overlap at most \(12\zeta\), and the
+four remaining across-time gcds give the indicated
+two sums. Nothing has to be restored in addition to
+the complete seed and the actual returned book.
+
+For the same finite normalized seed tail, now use
+\(\sigma_b=\alpha_b+.001\), so the Euler log error is
+\(O(L^{.9985})\) uniformly. True division is by a
+divisor of the actual sum or actual nonzero difference,
+according to the projection; weighted Cauchy precedes the
+divisor menu as in the preceding proof. Thus the chosen
+seed costs \(-(\lambda-\sigma_b)\max(a_C,m_C)/2\) in
+the normalized height-dyad exponent, not pointwise.
+With finite gcd bins choose the better shore. Averaging
+the two bounds gives the absolute normalized collision
+exponent at most
+\[
+ u_2-A_b+
+    \left(\frac{s_b}{2}-\frac{\lambda-\sigma_b}{8}\right)
+          \sum_C(a_C+m_C)
+\]
+up to the fixed bin errors and \(o(1)\).
+The parenthesis is negative on the entire stated
+\(b\)-range. One may use \(s_b-o(1)\) for the literal
+fresh flag price; this does not affect a strict margin.
+The cost occurs once after returning the seed and
+opposite book; it is not an independent sampling of
+the two colors or an additional seed erasure.
+
+The cell menu is \(O(Q_B^2H^{-2(u_2+u_3)})\) on the
+actual gate. For a sum axis the strict sum identity
+above controls thick rows just as the difference
+identity does; its diagonal adds no thick label menu.
+Use true cell Cauchy on the colored source, then the
+original normalized height and palette estimates, and
+only then recover the uncolored source. The required
+collision exponent is \(2(u_2+u_3)-e\), proving the
+asserted condition.
+
+**Combining the true low-axis first moment.**
+With \(N=|A_B(H)|\le H^{n+o(1)}\), the first moment
+on any actual returned or unused axis pays
+\(u_1<e-2n\), since its thin contribution is
+\(O(N^2H^{u_1+\text{bin width}})\) on an actual
+\(Q_B\) bin with lower endpoint close to \(H^e\).
+This applies also to sums. Thus an entire \(Q_B,N\)
+bin is paid if \(e>3n-A_b/2\) with fixed margin:
+otherwise the first moment or the two-axis condition
+applies to each multiplicity bin individually.
+For unconditional use of the stock upper bound,
+\(n\) can be taken arbitrarily close to \(\alpha_b\).
+Weighted Rankin gives the expected stock bound with
+any fixed small slack; Markov at physical dyad endpoints
+gives the simultaneous upper event. Its exception
+is charged only in the original source integral.
+
+The trivial bins \(e<\lambda\) already pay absolutely.
+The whole-bin threshold \(3\alpha_b-A_b/2\) is near
+the original annealed \(1-8b/3\) boundary; it does
+not remove a new complete interval of high \(Q_B\).
+The joint condition does give new conditional coverage.
+For example at \(b=.0669,\ e=.8187\), one needs
+\(2u_3+u_2>.729606594\ldots\); the exponents
+\((.2416,.242,.24405)\) give \(.73010\), whereas the
+thin-axis threshold \(.241233333\ldots\) does not apply.
+This distinguishes the numerical conditions, not
+existence or forced coverage of that box. In particular
+three exponents near \(.2415\) there are not paid by
+either test. Having a uniform clock range for these tests is not a
+payment of the whole clock. The remaining high-\(Q_B\)
+bins and S01 remain open.
