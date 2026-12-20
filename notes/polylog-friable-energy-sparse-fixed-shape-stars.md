@@ -3515,3 +3515,163 @@ to \(.2144\) by changing the returned address, not by
 retuning its local witness parameters. The middle
 \(H^{.2144}<r_A(\Delta)<H^{.226}\), high \(Q_B\) and the
 general S01 proof remain open.
+
+
+### Complementary color moduli for the returned point
+
+There is a further extension to \(N_\Delta\le H^{.216}\)
+in the same original source comparison. It uses a colored
+subgraph before cell Cauchy, not an upper bound for the
+uncolored two-representative count.
+
+Color the frozen primes fairly once, independently of the
+actual palette \(B\). Use the **same** coloring \(\chi\) for
+both representatives and all leaves. In the source retain
+a word only when its lower \(h\)-shore \(x,x+k\) is red and
+its upper \(h\)-shore \(x+h,x+h+k\) is blue. Call this count
+\(Y_\chi\). By the original \(C_\perp\), the color requirements
+on each true word do not conflict, and its color probability
+is \(2^{-|\operatorname{supp}(\text{word})|}=H^{-o(1)}\)
+uniformly. Thus \({\bf E}_\chi Y_\chi\ge H^{-o(1)}Y\).
+Use cell Cauchy on this same \(Y_\chi\) at fixed coloring.
+In its clone count a true \(P_\Delta\) point, comprising
+its two actual roots, has the same color in both copies.
+Keep the original macro-root trim \(u=.99999\), the same
+gate \(Q_B(H)\le H^{.7488}\) and the same sample clock.
+Numerical coincidences still cost \(O(Y_\chi)\).
+
+**A two-root count with complementary moduli.**
+Fix the coloring, the physical \(\Delta\), and coprime
+squarefree moduli \(D_R,D_B\) supported respectively in
+the return and hidden colors. Suppose a returned point
+\(z,z+\Delta\) of height at least \(H^u\) is prescribed
+one class modulo \(D_R D_B\) in which each prime of \(D_R\)
+divides a specified one of the two returned roots. There
+is no need to put the hidden primes in the returned palette.
+Set \(d_R=\log D_R/\log H\), \(d_B=\log D_B/\log H\),
+\(s=.0446\), \(c_2=1/3-2su\) and \(\alpha_2=1/3-2s\).
+On a good event the number of possible returned points
+in the original palette is
+\[
+        \ll H^{[c_2-d_B/3-\alpha_2d_R]_++\varepsilon}.
+\]
+Here and below a zero exponent means \(H^\varepsilon\),
+not zero points. To see this, in the fixed-order moment
+allow the return-colored primes of \(\Delta D_R\) for free
+and take the actual lcm of the current gcds with that
+bank and the previous returned roots. With log exponent
+\(G\ge d_R\), it is coprime to \(D_B\) by the fixed
+coloring. The physical progression thus has index length
+\(O(1+H^{1-d_B-G})\), and the real fresh support has log
+mass at least \((2u-2G)_+\log H\). The fresh parts of the
+two roots outside that bank do not share a prime. The
+full frozen AP bound, including a nonunit residue, gives
+exponent \((1-d_B-G)_+/3-s(2u-2G)_+\). On the unsaturated
+branch its relaxed linear bound is decreasing in \(G\);
+on the saturated branch the exponent is at most zero.
+This proves the claimed upper cap by the usual divisor
+menu and Markov argument. The sizes of the histories,
+moduli and all address menus below are polynomial in \(H\)
+at the fixed order, so choose a fixed larger moment for
+the desired error. The good event is uniform in height
+and addresses for **each** fixed coloring, with
+\(\exp(-\Omega_{a_0}(L))\) failure uniformly in the coloring.
+No simultaneous good event over all colorings is needed.
+This upper-count event is inherited by smaller palettes.
+
+**True per-leaf moduli and the choice of return side.**
+At fixed \(\Delta\) group the colored clone pairs by their
+true lower anchor \((x,x+h)\) in \(P_\Delta\). There are
+at most \(N_\Delta^2\) anchors. In states above
+\(N_\Delta^2H^{.13119}\), take \(n=16384\) ordered
+distinct leaves. The ordinary large-degree lower bound
+and Hölder with the true \(N_\Delta^2\) weights apply as
+above. No good cross-layer gcd or greedy overlap restriction
+on the leaves is needed here. A leaf consists of the two
+points \(x+k_i,x+h+k_i\) in the same \(P_\Delta\). Return
+both anchor points, and return the same color side on all
+leaves; the other side is hidden. For each color point
+of each leaf let \(a\) be its internal gcd log exponent
+and \(o\) its log support intersection with the earlier
+roots of that color, including the anchor. Write \(b=a+o\).
+The lcm of these two overlap divisors has log exponent
+\(d\ge b/2\). This is the actual modulus of that color
+used in the preceding cap. The internal gcd divides
+\(\Delta\); the other divisors are supported by the already
+decoded preceding roots. Thus these two actual moduli
+and the incidences assigning their primes to the two roots
+come from subpower menus. No current hidden root has to
+be known in advance. The hidden incidences prescribe a
+class for the returned start by the known signed \(h\)
+shift, while the return incidences prescribe the other
+class. The two classes combine by the true complementary
+color CRT. After choosing the returned point, the whole
+leaf is decoded with the same \(h,\Delta,k_i\) and source
+direction.
+
+Outside the returned support, the hidden color union gains
+at least \((2u-b_B)_+\log H\) at this leaf. There is no
+overlap with returned roots of the other color. Take
+\(\rho=.216\) for the true \(N_\Delta\le H^\rho\) upper
+gate. Returning one color gives per-leaf score at most
+\[
+   e_R=\min\{\rho,[c_2-d_B/3-\alpha_2 d_R]_+\}
+                      -s(2u-b_B)_+ .
+\]
+The other score exchanges the two actual colors. If
+either AP cap has exponent zero, their average is at
+most \(\rho/2\). Otherwise \(b_R,b_B<6c_2<2u\).
+With \(w=(b_R+b_B)/2\), \(d_i\ge b_i/2\) and convexity
+of the positive part give the common average upper bound
+\[
+    \rho-2su+sw-
+       [\,\rho-c_2+(1/6+\alpha_2/2)w\,]_+ .
+\]
+Its maximum is at \(w_0=(c_2-\rho)/(1/6+\alpha_2/2)\).
+For each actual star use the orientation with the smaller
+sum of scores over all leaves, not a different orientation
+at each leaf. This accounts together for the overlap loss
+and the saving available in the actual label menu.
+
+**Original-weight comparison.** Band the genuine log
+exponents above by logarithms of dyadic sizes. At fixed
+\(n\) the band menu is subpower and changes the score by
+\(o(1)\). Given the previously decoded leaves and their
+subpower divisor metadata, the next returned point in
+the compared palette has both the two-form AP cap and the
+actual \(N_\Delta\) cap. Apply the §19 comparison returning
+the one union of true returned supports. Its fresh factor
+\(t^{|S\setminus W|}\) pays the hidden credit used in the
+scores; it does not multiply independent color events.
+Every compared palette is a subset of the full source
+palette, so the \(N_\Delta\) and \(Q_B\) upper gates and
+the two-form AP event persist. The same monotone \(1/X_B\)
+is used throughout. Two actual returned anchor points
+certify \(N_\Delta\ge2\), giving the one outer menu
+\(O(Q_B)\) of true \(\Delta\)'s. At each such \(\Delta\)
+choose the anchor points in at most \(N_\Delta^2\) ways,
+and count the leaves sequentially by the score bounds.
+Thus only one \(Q_B/X_B\) remains in the upper
+expectation. The resulting exponent after the \(n\)-th
+root is
+\[
+        \rho-2su+s w_0+2\rho/n
+         =.13117309080791\ldots<.13119<.1312 .
+\]
+All error exponents can be chosen smaller than this
+strict margin: the orders are fixed, the divisor and band
+costs are subpower, and the AP cap can use an arbitrarily
+small fixed \(\varepsilon\).
+
+The low degree states have the same safe exponent
+\(.13119\) in the original \(Q_B\,d\nu/X_B\) comparison.
+After cell Cauchy, average \(Y_\chi\) over the independent
+coloring and then use the \(H^{-o(1)}\) color lower bound on
+the original source. Previously paid positive branches
+may still use their uncolored upper bounds. Only the
+original normalized source is charged for the rare
+palette events. This pays the low end through
+\(H^{.216}\) in the source comparison, not the pointwise
+uncolored \(M\). The middle
+\(H^{.216}<r_A(\Delta)<H^{.226}\), general high \(Q_B\)
+and S01 remain open.
