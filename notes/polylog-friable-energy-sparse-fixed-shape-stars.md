@@ -1,0 +1,237 @@
+# Sequential low-overlap counting in the actual sparse clock
+
+20 December 2026 UTC. **An absolute six-root estimate, uniform
+fixed-shape counts, and a conditional payment in actual two-axis
+layers.** The layers and their near-critical envelope are not forced.
+S01 remains open.
+
+Keep the finite frozen cutoff \(y\le C(\log V)^{3/2}\), \(L=\log V\),
+the actual Bernoulli palette \(B=B(t)\), and
+\(b=-\log t/\log L\in[.0669,.0671]\). Write
+\(\alpha=(1-2b)/3\). The source stock is squarefree. All macro
+statements below are for real \(V^{a_0}\le H\le V\), with fixed
+\(a_0>0\), and use the same
+\[
+ X_B=D_*+\int_1^V Q_B(H)\,d\nu(H),\qquad
+ d\nu(H)=H^{-\lambda}\,dH/H
+\]
+of the [strict clock](polylog-friable-energy-strict-singleton-band-feedback.md),
+where \(\lambda\) is near \(.748\). The diagonal floor is unchanged.
+
+## 1. The full six-root annealed bound
+
+Let \(T_3(f)=\sum_h r_{f,f}(h)^3\), with \(r_{f,g}(h)=
+\sum_x f(x)g(x+h)\). For real nonnegative functions,
+\[
+ \sum_h r_{f,g}(h)^3
+   =\sum_{k,\ell}
+      \Big(\sum_x f(x)f(x+k)f(x+\ell)\Big)
+      \Big(\sum_y g(y)g(y+k)g(y+\ell)\Big)
+   \le \sqrt{T_3(f)T_3(g)} .
+\]
+Here \(h=y-x\) is physical. Applying Hölder on that same \(h\)
+for three pairs bounds the mixed six-slot count by
+\(\prod_{i=1}^{6}T_3(f_i)^{1/6}\). No sign decomposition or
+new equality is required.
+
+The deterministic full friable stock satisfies
+\(T_3(A^{\rm full}(U))\le V^{o(1)}U^{\beta_3}\) uniformly
+for \(U\le V\), with \(\beta_3=4/3\), or with a sufficiently
+small fixed saving in that exponent. Use the one-root bound
+times the [fixed-power fourth moment](polylog-friable-energy-bourgain-fixed-power.md);
+zero \(h\) is included. As in the original annealed argument,
+polynomially short heights use the frozen theorem, and the
+remaining smaller heights use a crude power and the ambient
+\(V^{o(1)}\) loss.
+
+Apply the [positive valuation expansion](polylog-friable-energy-annealed-initial-clock.md#1-positive-expansion-of-shared-and-repeated-valuations)
+to all six slots, with \(s=-\log t/\log(C'L^{3/2})\) for a
+fixed \(C'\ge\max(C,1)\). The local weight before this expansion
+is literally \(t^{\mathbf 1_{\sum_i v_i>0}}\), where \(v_i\)
+are the six valuations at a prime. The displayed expansion in
+that note holds with six slots, including repeated powers.
+For fixed actual divisibility labels \(D_i\), the mixed
+six-slot bound uses the six true cutoffs \(H_i/D_i\) in root
+dyads \(H_i\), at cost
+\[
+       V^{o(1)}\prod_{i=1}^6 H_i^{\beta_3/6-s}D_i^{-\beta_3/6}.
+\]
+This follows by integer dilation in each one-slot norm. The
+literal common difference is retained in the mixed count.
+Since \(\beta_3/6-s>0\), one can sum the dyads with subpower
+loss. The enlarged local menu after that step is
+\[
+     1+t\sum_{j\ge2}\binom{j+5}{5}p^{-j(\beta_3/6-s)}.
+\]
+Its total log cost is \(O(L^{3/2-\beta_3/2+b+o(1)})=o(L)\).
+In particular the Bernoulli flags were averaged once, not
+independently for the six roots. We obtain
+\[
+       {\bf E}_t T_3(A_B(H))\le V^{o(1)}H^{\beta_3-4b+o(1)} .
+\]
+At \(b=.067\) the exponent is at most \(1.065333\ldots+o(1)\).
+This improves the unrestricted row-cap-times-energy estimate
+of about \(1.105\). It does not improve the \(.22\)-row slice
+bound \(H^{.22}E_B(H)\) when that bound is smaller, and does
+not reach the \(.968\) benchmark there.
+
+## 2. Uniform fixed-shape counts by sequential low overlap
+
+On the actual Rankin event of
+[the sparse-clock gap estimate](polylog-friable-energy-smooth-gap-pairs.md#a-quadratic-subregion-in-the-actual-sparse-clock),
+a true progression of \(J\) indices, including a nonunit
+class, contains at most \(H^{o(1)}J^\alpha\) old roots at
+macro \(H\). Indeed its harmless common gcd can be divided
+out, and a true unit divisor prefix of size \(J\) fixes at
+most one index, up to endpoints. This event is simultaneous
+over progressions; no independence from a later progression
+is required.
+
+Consider a fixed integer shape with \(r\) slots
+\(n_i=\epsilon_i x+c_i\), \(\epsilon_i=\pm1\), \(c_i=O(H)\).
+All slots are actual positive squarefree roots through \(H\),
+and require \(\gcd(n_i,n_j)\le H^\zeta\) for every pair.
+For \(r=2,\zeta=0\) this means a primitive book. Fix a number
+\(m\) of starts to be selected sequentially. At a new step
+let \(P\) be the product of earlier roots, and put
+\(d_i=\gcd(n_i,P)\), \(M=\operatorname{lcm}_i d_i\).
+The real choices with \(M\ge H^\gamma\) cost at most
+\(H^{\alpha(1-\gamma)+o(1)}\): there are divisor-many tuples
+from the polynomial-height \(P\), and each consistent tuple
+imposes **one** class for \(x\bmod M\). Use the actual AP cap
+on one of its physical roots, or at most one point if \(M>H\).
+This does not treat the congruences as independent.
+
+Let \(f(n)=t^{\omega(n)}\) on the full allowed squarefree
+stock. For a sequence with all \(M<H^\gamma\), between-word
+repeat primes are charged once per new word in \(M\).
+Within-word excess occurrences are bounded by the prime
+counts of its \(\binom r2\) true pair gcds. More explicitly,
+a prime appearing in \(j\) slots of a new word contributes
+\(j-1\) within-word excess, and at most one more if it has
+already appeared in an earlier word. For \(\tau=.005\),
+primes \(\le L^{1-\tau}\) cost \(\exp(o(L))\) for fixed
+\(m,r\). All other repeats are bounded by the logarithms
+of \(M\) and those gcds, divided by \((1-\tau)\log L\).
+Consequently the literal joint membership probability of
+a deterministic sequence is at most its product of \(f\)
+weights times
+\[
+             H^{m b(\gamma+\binom r2\zeta)/(1-\tau)+o(1)} .
+\]
+
+For \(r=2,4,6\) the uniform \(f\)-weight of a fixed shape
+is at most \(H^{\theta_r+o(1)}\) with
+\(\theta_r=(1-2rb)/3>0\): group by the smallest genuine root
+in a physical dyad \(U\), count its possibilities by
+\(U^{1/3}V^{o(1)}\), and use all \(r\) weights at that lower
+height. For \(r=8\), require every root at least \(H^{.998}\)
+when proving the estimate on the upper height dyad. This
+gives \(\theta_8=1/3-(16b/3)\cdot.998\), now allowed to be
+negative. Without the lower height condition that negative
+exponent would not be justified.
+
+If the actual cell has at least \(H^\rho\) starts on the
+good AP event and \(\rho>\alpha(1-\gamma)\), the low-overlap
+selection has at least \((H^\rho/2)^m\) branches, for large
+\(H\). Evaluate the expectation of the deterministic allowed
+tuples **without conditioning on the good palette**; it is
+at most \(H^{m(\theta_r+b(\gamma+\binom r2\zeta)/(1-\tau))+o(1)}\).
+For the choices below both comparisons are strict on the
+entire time interval:
+\[
+\begin{array}{c|c|c|c|c}
+r &\zeta&\gamma&\rho&\text{uniform rounded cap}\\ \hline
+2&0&.1245&.253& H^{.2532}\\
+4&.00003&.3755&.1805&H^{.1807}\\
+6&.00003&.625&.1085&H^{.109}\\
+8&.00003&.873&.037&H^{.0375}
+\end{array}
+\]
+Take \(m\) fixed sufficiently large before taking \(V\) large.
+Markov then pays the polynomial number of literal shape
+addresses on each dyad. With the good AP event, all counts
+hold outside probability \(\exp(-\Omega_{a_0}(L))\) for each
+actual \(t\), simultaneously at all macro heights. Rounding
+up the height preserves genuine roots and the gcd cutoff;
+in the last line the actual lower bound \(n_i\ge H^{.999}\)
+implies \(n_i\ge (H')^{.998}\) on the upper dyad \(H'\le2H\).
+The rare event is paid by probability only for original
+normalized positive subcounts bounded by one.
+
+The two-slot line gives a uniform \(H^{.254}\) row cap for
+real nonzero gaps and positive sums in the squarefree sparse
+stock, not just primitive rows. Divide the actual common gcd.
+If it exceeds \(H^{1/4}\), the shorter one-root cardinal bound
+suffices. Otherwise the primitive scale is still macro
+(use the same good event from \(V^{a_0/2}\)), and summing the
+divisor menu for the true gap or sum absorbs the exponent slack.
+
+## 3. Conditional real-star payments
+
+Use the actual full-stock difference multiplicities and the
+ordinary strict \(Q=Q_B(H)\). Keep a positive subgraph of
+genuine primitive-book pairs with the **same** real nonzero
+\(h\), retaining the specified genuine signed transverse
+gap \(k\); for instance impose the original \(C_\perp\)
+gate. Suppose the source dyads have \(r(h)\asymp H^u\)
+and \(r(k)\asymp H^v\). By the true strict rows there are
+\(O(QH^{-2u})\) first gaps and \(O(QH^{-2v})\) transverse
+gaps. The graph has at most \(O(QH^{-u})\) anchor vertices.
+
+Let \(Z(H)\) be the **unfiltered** strict same-\(h\)
+four-word count having a pair gcd exceeding \(H^{.00003}\).
+On macro heights its integral divided by \(X_B\) is
+\(\exp(-\Omega_{a_0}(L))\). Indeed a designated common
+divisor \(d\ge V^{.00003 a_0}\) in a pair of slots costs
+\(d^{-\lambda/2}\) by mixed fourth-norm Hölder at the two
+actual heights \(H/d\); the ordinary full energy norm is
+\(O(X_B)\). Sum the genuine smooth \(d\) menu by Rankin at
+one fixed \(1/3<\sigma<\lambda/2\). The physical height
+changes keep their original finite upper endpoint. The original source edges in this tail may be discarded. For the
+eight-root application also discard source words with a
+slot below \(H^{.999}\), paid separately by the true
+one-slot \(H/V^{.001a_0}\) comparison. Only after these cuts
+define the graph degrees.
+
+For \(j=2,3\), count ordered \(j\)-tuples of distinct
+neighbors of a real anchor book. If \(Y\) is the number of
+directed source edges, this count is
+\(\gg Y^j/(QH^{-u})^{j-1}\) unless \(Y=O(QH^{-u})\):
+use the vertices of at least half the average degree and
+then Hölder. A good star is determined by \(h\), the \(j\)
+true offsets of its leaves, and one cell start. The six-
+and eight-slot caps \(c_6=.109,c_8=.0375\) therefore give
+\[
+      W_{\rm good}\ll Q^{j+1}H^{c_{2j+2}-2u-2jv}.
+\]
+A bad common divisor lies across two distinct books:
+each vertex book is primitive. Those two books are an
+actual strict same-\(h\) word in \(Z(H)\). They may be
+**two leaves**, which need not themselves satisfy the
+source cross-coprime or \(k\)-dyad gate. The other \(j-1\)
+books have \(O(H^{(j-1)u})\) choices, giving
+\(W_{\rm bad}\ll H^{(j-1)u}Z(H)\).
+
+Only where the **same actual** \(Q\le H^e\) holds, these
+bounds yield
+\[
+ Y\ll QH^{-u}
+      +QH^{[je-(j+1)u-2jv+c_{2j+2}]/j}
+      +(Q^{j-1}Z(H))^{1/j}.
+\]
+In the last term Hölder in the original height measure and
+division by the original \(X_B\) retain the exponential tail.
+For \(e=.7488,\ u=.22\), the six-root stars pay \(v\ge.238\)
+(the exponent at \(.238\) is \(-.0027\)); the eight-root
+stars pay \(v\ge.235\) (at \(.235\), below \(-.002\)).
+There is fixed slack for nearby dyads. The four-slot cap
+alone gives \(Q^2H^{.1807-2u-2v}\), which pays the specified
+\((.22,.245)\) layer on this same actual envelope.
+
+Ordinary ambient difference multiplicities only bound the
+numbers of actual axes. No cross-coprime axis was swapped
+and no source clique was assumed between leaves. These are
+parallel-book stars, not an eight-root affine cube. In
+particular the proof does not force \(Q\le H^{.7488}\), nor
+does it pay the remaining \((.22,.22)\) region.
