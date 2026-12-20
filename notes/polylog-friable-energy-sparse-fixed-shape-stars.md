@@ -3675,3 +3675,130 @@ palette events. This pays the low end through
 uncolored \(M\). The middle
 \(H^{.216}<r_A(\Delta)<H^{.226}\), general high \(Q_B\)
 and S01 remain open.
+
+
+### A high-end bridge using the true translation witness row
+
+On the same actual gate and sample clock, the high payment
+extends to \(r_A(\Delta)\ge H^{.22465}\). It suffices to treat
+\(H^{.22465}\le N_\Delta<H^{.226}\). Use the original
+macro-root, within-word gcd and axis witness trims of the
+direct star above. For each actual positive \(\Delta\), call
+its **ordinary** witness row bad if at least half of its true
+books have minimum root below \(H^{.96}\) or internal gcd
+above \(H^{.034}\). This divides the collision statistic
+without changing the physical word, \(\Delta\), or palette.
+
+**Pay the bad witness rows in the original finite norm.**
+For the true \(P_\Delta\), use three starts in a genuine
+difference row, excluding equal starts and differences
+\(\pm\Delta\) between them. For a large row a fixed fraction
+of ordered triples remains, and the moving other endpoints
+give six distinct forms. Small rows and the zero difference
+are charged by the trivial \(N_\Delta^2,N_\Delta^3\) terms.
+The six-form cap of §20 therefore gives a cubic row moment
+\(\ll H^{c_6+\varepsilon}N_\Delta^3\), where
+\(c_6=1/3-6(.0446)=.065733333\ldots\).
+Interpolate with the first row moment to get
+\[
+         E(P_\Delta)\ll H^{c_6/2+\varepsilon}N_\Delta^{5/2}.
+\]
+The original clone pair injects into this actual energy,
+as in (36). Since \(N_\Delta\le H^{.226}\), the factor
+over \(N_\Delta^2\) is \(H^{.1458666667+\varepsilon}\).
+
+Write \(S_\Delta,G_\Delta\) for the counts of the two
+types of exceptional true books (small minimum root and
+large internal gcd). On bad rows
+\(N_\Delta^2\ll S_\Delta^2+G_\Delta^2\).
+For small roots, the smaller endpoint of an actual
+positive-\(\Delta\) book is its lower endpoint. Mixed
+Parseval and Cauchy give
+\(\sum_\Delta S_\Delta^2\le (E_B(H^{.96})E_B(H))^{1/2}\).
+On a physical dyad \(R\le H<2R\), use
+\(H^{.96}\le H/R^{.04}\), real height substitution and
+Cauchy in the finite height measure, with the same
+\(1/X_B\) in both norms. The bound of §3 for the full
+energy norm then gives
+\[
+        \int_{[R,2R)\cap[1,V]}
+             \sum_\Delta S_\Delta^2\,d\nu(H)/X_B
+                    \ll R^{-.02\lambda}=R^{-.01496}.
+\]
+
+For a large actual gcd \(d\mid\Delta\), divide **both**
+squarefree roots by \(d\). Their cofactors are in
+\(C=B\setminus\operatorname{supp}d\), at real height \(H/d\).
+Cauchy over the actual divisor list costs \(H^{o(1)}\)
+in the square sum. Thus the bound uses
+\({\bf1}_{\operatorname{supp}d\subseteq B} E_C(H/d)\),
+summed over actual squarefree smooth \(d>R^{.034}\).
+Condition on \(C\). Present flags of \(d\) cost exactly
+\(t^{\omega(d)}\); for every intermediate palette filling
+an arbitrary subset of those primes, \(E_C\) is no larger
+than its energy and \(1/X_{C\cup\operatorname{supp}d}\)
+is no larger than its inverse denominator. Hence the
+expected normalized term is at most
+\(t^{\omega(d)}{\bf E}_t[E_B(H/d)/X_B]\). This is one
+erasure of the actual divisor support; no clock or
+denominator is changed. Substitution in the finite
+height integral gives \(d^{-\lambda}\), with empty
+nonzero rows when \(H/d<1\). Weighted Rankin at
+\(\sigma=.29\) gives a tail
+\(R^{-.034(\lambda-\sigma)+o(1)}=R^{-.015572+o(1)}\):
+indeed the log Euler product at \(\sigma\) is
+\(O(t y^{1-\sigma})=O(L^{.9981})\) at the worst clock
+endpoint. This bounds the expected normalized large-gcd
+square sum on the same dyad.
+
+Thus on the good shape event the bad-row collision
+contribution has expected finite norm on \([R,2R)\)
+at most \(R^{.130906667+\varepsilon}\). This is an
+integral bound, not a pointwise \(Q_B\)-relative estimate.
+It suffices in the original cell Cauchy comparison with
+\(Q_B\le H^{.7488}\) and \(\int Q_B\,d\nu/X_B\le1\).
+
+**Use the surviving true witnesses in the direct star.**
+On the other rows at least \(\tfrac12H^{.22465}\)
+actual \(\Delta\)-books already have minimum root
+\(H^{.96}\) or larger and internal gcd at most \(H^{.034}\).
+Their own log union is at least \(1.886\log H\);
+the uniform §19 overlap test at \(.087\log H\) has
+exponent \(.2240979333\ldots\). The actual intersection
+pigeonhole therefore retains \(H^{.22462}\) witnesses
+per such leaf label. The original \(h,k\) row tests and
+their \(.085\) returns are unchanged.
+
+Use the direct same-cell star with 256 ordered leaves,
+requiring the actual higher representative at each leaf
+to use such a good \(\Delta\). Above the genuine collision
+degree state \(M_{\rm good}\ge Q_B H^{.1310}\), the same
+four-root greedy overlap test still permits all choices,
+and the source moment lower is
+\(\gg M_{\rm good}^{256}/Q_B^{255}\).
+There is only one returned union of the original axis
+witness intersections and the surviving translation
+witness intersections. The bad-row saving is **not**
+used in that comparison. With
+\(A_4=4(.99999)-6(10^{-7})\), the analog of the direct-star
+moment exponent after the \(256\)-th root is
+\[
+ \frac{1/3+257(.7488)-4(.21997)-512(.22462)
+        -.0446(257A_4-256(.085))
+        +(.0671/.995)(2(.085)+256(.087))}{256}
+           =.13095781259878\ldots<.1310 .
+\]
+In particular the reconstruction uses the same two original
+axes, one true translation per leaf and the first physical
+root, with the same \(Q_B/X_B\) factor. The low degree
+states and good-star term give the safe exponent \(.1310\).
+Cauchy against the original cell menu uses the strict
+margin below \(.1312\) in both branches. Summing the
+macro dyads is harmless. As before, rare palette events
+are charged only to the original \(Y/X_B\).
+
+This moves the high end to \(.22465\) by using the
+normalized short-scale tails to supply better **actual**
+witnesses in its complement. It does not pay
+\(H^{.216}<r_A(\Delta)<H^{.22465}\), general high \(Q_B\),
+or the S01 main claim.
