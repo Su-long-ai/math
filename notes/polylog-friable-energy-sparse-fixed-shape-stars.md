@@ -235,3 +235,99 @@ and no source clique was assumed between leaves. These are
 parallel-book stars, not an eight-root affine cube. In
 particular the proof does not force \(Q\le H^{.7488}\), nor
 does it pay the remaining \((.22,.22)\) region.
+
+## 4. Removing high physical-corner mass in the \((.22,.22)\) band
+
+Keep the hypotheses of §3. Here restrict to \(k>0\), so an
+edge from the book with start \(x\) to the book with start
+\(z=x+k\) retains its original cross-coprime orientation.
+One can take \(h>0\) throughout. The \(Q=Q_B(H)\) used below
+is the **full ordinary** strict count of the same stock at
+the same height, not a count after imposing the graph gate or
+removing short roots. In particular
+\[
+   E(A_B(H))=Q+2|A_B(H)|^2-|A_B(H)|.
+\]
+On the actual \(Q\le H^e\) layer with \(e=.7488\), this
+implies \(E(A_B(H))\ll H^e\), since the frozen cardinal
+bound gives \(|A_B(H)|^2\le H^{2/3+o(1)}\) uniformly at
+the macro heights.
+
+Let \(U\) be any set of physical lower-left corners
+of size at most \(H^s\). Work on the good palette of §2
+and retain edges with \(x\in U\), after the original
+short-root and gcd cuts of §3. Write \(R_h=H^u,R_k=H^v\)
+for the two dyad scales. For a genuine transverse gap \(k\)
+let \(b_U(k)=\#\{x\in U:x,x+k\in A_B(H)\}\).
+The original edges with \(b_U(k)<H^{v-\epsilon}\)
+cost \(O(QH^{-\epsilon})\): each physical book
+\((x,x+k)\) has at most \(O(R_k)\) completions by the
+actual book \((x+h,x+h+k)\), and the genuine \(k\)-menu
+has \(O(Q/R_k^2)\) labels. Only an upper count by real
+\(k\)-books is used; the graph's two axes and its coprimality
+gate have not been interchanged.
+
+Let \(D'\) be the remaining \(k\)-menu and define
+\(D'_x=D'\cap(A_B(H)-x)\) for \(x\in U\cap A_B(H)\).
+There is coefficientwise domination
+\(\sum_x 1_{D'_x}\ge H^{v-\epsilon}1_{D'}\).
+The additive energy of a nonnegative function is the
+positive equal-sum quartic and the fourth power of its
+Fourier \(L^4\) norm. Since \(x+D'_x\subset A_B(H)\),
+translation and Minkowski give
+\[
+    E_{\rm add}(D')\le E(A_B(H))\,|U|^4 H^{-4v+4\epsilon}.
+\]
+
+For these remaining edges, let \(Y\) be their number.
+For each real \(h\), count labeled bipartite four-cycles,
+at first including repetitions. Two Cauchy inequalities
+give at least the fourth power of the edge count divided
+by the square of each side's vertex count. Each side has
+\(O(R_h)\) actual books, and there are \(O(Q/R_h^2)\)
+actual \(h\)'s. Thus across \(h\) the lower bound is
+\(\gg Y^4R_h^2/Q^3\). Repetitions within a side cost
+\(O(R_hY)\) by the degree bound, using the very same
+filtered edges. So either \(Y\ll QH^{-u/3}\), or the lower
+bound still holds, up to a constant, for cycles with
+distinct books on each side. Across the two sides all
+starts of such a cycle are distinct because all four
+edges have \(k>0\).
+
+For four such physical starts \(x_1,x_2,z_1,z_2\) the
+literal labels \(k_{ij}=z_j-x_i\) satisfy
+\(k_{11}+k_{22}=k_{12}+k_{21}\). The labels, \(h\), and
+\(x_1\) recover the cycle. On the low pair-gcd part, the
+eight slots therefore cost at most
+\(O(QH^{.0375-2u}E_{\rm add}(D'))\) by §2. Otherwise
+a large gcd occurs across two distinct genuine books
+(each individual book is primitive). Even if the books
+are not adjacent, they define a word in the unfiltered
+strict \(Z(H)\) of §3. The other two books cost
+\(O(R_h^2)\). Shared physical endpoints in different
+books are allowed in this bad case and are charged to
+the same \(Z(H)\), not to the eight-slot cap.
+
+Consequently the total retained mass with corner in \(U\)
+is at most a constant times
+\[
+ Q\left(H^{-\epsilon}+H^{-u/3}
+       +H^{(e+.0375)/4+s-u-v+\epsilon}\right)
+      +(Q^3 Z(H))^{1/4}.
+\]
+In particular, in the actual \(u=v=.22,\ e=.7488\) layer,
+let \(w(x)\) be the number of original gated words at the
+physical lower-left corner \(x\), before the short-root
+and gcd cuts, and take \(U=\{x:w(x)\ge H^{.5056}\}\).
+Since \(\sum_x w(x)\le Q\), this gives \(s=.2432\) without
+any presupposed concentration or menu. With
+\(\epsilon=.0001\), the thick-menu energy exponent is
+\(.8420\), compared with the needed \(.8425\), and its
+contribution is \(O(QH^{-.000125})\). The thin-menu cost
+is \(O(QH^{-.0001})\). The short-root cost from the original
+graph, the common-gcd tail by Hölder, and the rare palette
+exception are all paid as in §3 in the original
+\(d\nu/X_B\) normalization, on the very same near-critical
+layer. This excludes high physical-corner mass there;
+it neither forces the near-critical envelope nor bounds
+the remaining mass at dispersed corners.
