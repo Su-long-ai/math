@@ -2906,3 +2906,44 @@ claim of asymptotic nonempty mass in this dyad. The
 actual \(Q_B\) gate is not forced. In particular this
 does not cover the usual \(b\simeq .067\) central dyad,
 the large-\(Q_B\) part, or S01.
+
+
+### At the sample clock: the two \(.2222\) dyads
+
+On \(b\in[.0669,.0671]\), the same proof pays the whole
+actual \((.2222,.2222)\) two-axis dyad, on the same
+\(Q_B(H)\le H^{.7488}\) gate, without imposing a sum-axis
+threshold. Keep the same root and gcd cuts and the
+original \(X_B\). Use 48 actual books (47 ordered leaves),
+\(\gamma=.079\), a real witness trim at \(H^{.2221}\),
+and retained row thresholds \(H^{.2220}\). The worst
+overlap exponent at \(b=.0669\) is \(.221413938\), so
+the same deterministic-support test applies with 96
+generating roots and the required fixed moment order.
+
+The exact comparison again restores the one union
+\(W\) for 48 genuine labels. The target union log mass
+is at least \((1.998(48)-4560\zeta)\log H\); the
+restored union mass is at most \(48\gamma\log H\).
+The relative moment exponent after removing the one
+true \(Q_B/X_B\) factor and the anchor scale is at most
+\[
+ \tfrac13+47(.7488)-48(.4440)
+ -\tfrac{2(.0669)}3(1.998(48)-4560\zeta)
+ +\tfrac{.0669(48)\gamma}{.995}-46(.2222)
+   =-.0225241886\ldots .
+\]
+It improves as \(b\) increases. The 47th root gives
+the relative good-edge saving \(.000479238\ldots\);
+the thin-row loss is \(H^{-.0001}\), and the bad
+term retains the original \(Z\) with root \(1/47\).
+The same finite height and actual time comparison
+therefore gives a \(V^{-c}\) bound on this dyad.
+
+At these same exponents the older whole five-neighbor
+comparison of §16 gives \(.74986\), above the actual
+relative reference \(.7488\). The three-axis clause of
+§12 instead needs all three exponents at least \(.2225\).
+This pays a different whole two-axis slice, not the
+\((.22,.22)\) dyad at the sample clock, and does not
+remove the upper \(Q_B\) gate.
