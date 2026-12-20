@@ -888,3 +888,114 @@ cutoffs of §7 applied to that reading. Both quotients are squarefree and contai
 neither label. These are non-emptiness checks, not a measure
 estimate for the general macro-scale squarefree remainder.
 Neither (12) nor (13) forces it into the paid sectors.
+
+## 9. A Mellin-mean window for the original distinct-mark receiver
+
+**An outside-window payment, not a bound for the mass inside the
+window.** Here the center belongs to the genuine two-scale
+receiver, not to the original singleton word. Use the same
+frozen \(V,y\) and actual old palette \(B\). For a receiving
+band \(J\subset[P,2P]\) write \(J'=J\setminus B\), \(m=|J'|\),
+and keep the literal integral
+\[
+ Z_B(\lambda)=\int_1^V
+    \sum_{\substack{p,q\in J'\\p\ne q}}
+    \sum_{j\ne0} r_{B,H/p}(qj)r_{B,H/q}(pj)\,
+                                     H^{-\lambda}\frac{dH}{H}.
+\]
+In the positive Cauchy bound preceding (3), this actual receiver
+can be kept without enlarging both inventories to \(A_0\).
+The distinct-mark term is then
+\(O(m^{1/2}(Z_B/X_B)^{1/4})\) after normalization; the
+zero difference, equal-mark and explicit additive diagonals
+are bounded as before. The time hazard is still \(dt/(1-t)\).
+
+Fix a compact interval \(\Lambda\subset(2/3,3/4)\) of positive
+length. Use a common \(D_*\) sufficiently large for the diagonal
+bound throughout \(\Lambda\), chosen using its lower endpoint.
+By \(2xy\le x^2+y^2\), swapping \(p,q\) on one square, and
+counting literal \(q\mid h\ne0\), we have uniformly
+\[
+            Z_B/X_B\ll P^{-\lambda}m\,L/\log P.                 \tag{14}
+\]
+Indeed the squared term for fixed \(p\) is at most
+\(O(L/\log P)E(A_B(H/p))\) before height integration. The
+substitution \(H=pU\) costs exactly \(p^{-\lambda}\) and
+extends only to \(V/p\); the full energy integral at height
+\(V\) is \(O(X_B)\). This argument uses actual \(H/p,H/q\).
+
+For \(Z_B>0\) normalize its integrand to a probability measure
+\(\nu_{B,\lambda}\) and let \(\mu_{B,\lambda}\) be its mean of
+\(\log H\). The subscript \(B\) here keeps the same band
+implicit. The elementary identities
+\[
+ (\log Z_B)'=-\mu_{B,\lambda},\qquad
+ (\log Z_B)''=\operatorname{Var}_{\nu_{B,\lambda}}(\log H),
+ \qquad\int_\Lambda\operatorname{Var}_{\nu_{B,\lambda}}(\log H)
+                  \,d\lambda\le L
+\]
+follow by differentiation and \(0\le\log H\le L=\log V\).
+A zero receiver has no contribution. The identities hold
+also for any nonnegative submask selected independently of
+\(\lambda\), even if it reads the actual \(B,H,p,q,j\) or
+their real witnesses. In particular they apply to a
+preassigned partition into at most a power of \(\log L\)
+such masks, with the center taken in each of the actual masked
+receivers. They do not apply to masks defined using the
+eventual choice of \(\lambda\).
+
+Use time dyads \(I=[t_0,2t_0]\subset(0,1/2]\), with
+\(t_0=L^{-b}\ge L^{-C_0}\) up to a fixed factor, and
+\(P=L^c\). For each band, time dyad and eligible mask,
+average the variance over the genuine palette law and
+normalized time in \(I\); the integral in \(\lambda\) is still
+at most \(L\). Fix \(\eta>0\). Markov and the union bound
+give an exceptional measure \(O(L^{-\eta}(\log L)^{O(1)})\)
+for the assertion that each such average is at most
+\(L^{1+\eta}\). On the sequence \(\log V_n=n^A\) with
+\(A\eta>1\), Borel--Cantelli gives **one fixed** \(\lambda\)
+for all sufficiently large \(n\), for almost every
+\(\lambda\in\Lambda\). This uses a fixed choice of masks
+for the sequence before the exceptional sets are removed.
+It is not a pointwise assertion at a prescribed \(\lambda\).
+
+Discard the part \(Z_B^{\rm out}\) with
+\(|\log H-\mu_{B,\lambda}|>L^a\) (the corresponding center
+within each eligible mask if partitioned). Chebyshev, (14),
+and time Hölder on \(I\) bound its normalized contribution by
+\[
+ L^{\,\{c(3-\lambda)+2+\eta-2a\}/4-b+o(1)}.
+\]
+Indeed the discarded fraction has mean at most
+\(L^{1+\eta-2a}\); in a partition the sum of these fractions
+costs only a power of \(\log L\). The hazard is bounded on
+\(I\), whose length is \(L^{-b}\). Thus the outside is paid
+with a fixed margin whenever
+\[
+             a>\tfrac12\{c(3-\lambda)-2\}-2b+\eta/2.             \tag{15}
+\]
+For example near \(\lambda=.748\) with \(c=1.5\) and
+\(b=.067\), the right side is \(.555+\eta/2\) at the nominal
+parameters, so \(a=.56\) works on a narrow neighborhood
+with sufficiently small fixed \(\eta\). Taking a small
+uniform margin pays the sum over the appropriate dyads.
+
+One can also discard an actual scaled endpoint less than
+\(H e^{-u}\), taking \(u\) a sufficiently large constant
+times \(\log L\). For each fixed \(p,q\), positive enlargement
+to the full four-slot count, followed by Mellin and circle
+Hölder at the actual shortened heights, bounds this part by
+\(O((pq)^{-\lambda/2}e^{-\lambda u/4}X_B)\). Summation over
+the genuine prime menu costs only powers of \(L\). Thus the
+retained true endpoints can jointly lie within \(O(\log L)\)
+of \(H\) in scaled logarithmic height; their old unscaled
+log-product lies within \(4L^a+O(\log L)\) of
+\(4\mu_{B,\lambda}-4\log P\). This does not impose a fixed
+absolute height window or a prime-support constraint.
+
+Neither the center window nor its support composition is
+bounded by this argument. The subsequence is dense on the
+relative logarithmic scale and could interpolate a *final
+monotone* frozen-cutoff bound, if the remaining estimate were
+proved; it does not by itself interpolate these adaptive
+local drift bounds.
