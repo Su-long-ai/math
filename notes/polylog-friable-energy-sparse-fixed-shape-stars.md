@@ -1511,3 +1511,151 @@ exponent \(.75780714\ldots\), still above \(.748\).
 The layer with all three multiplicities only about
 \(H^{.22}\), as well as heights above the actual
 \(Q_B\) gate, is not paid by this refinement.
+
+
+## 13. A central-layer payment for a small actual book-sum menu
+
+**This pays an explicit central subregion under the actual
+\(Q_B(H)\) gate; it does not pay its high-menu complement.**
+Keep the true Bernoulli clock and the macro range and
+normalization of §12. Let \(Q_B(H)\le H^{.7488}\) at the
+actual height in question. Count original squarefree
+strict cross-coprime words \((x,x+h,x+k,x+h+k)\) with
+\(h,k>0\), all roots at least \(H^{.999}\), and actual
+ordinary multiplicities on \(h,k,S=2x+h+k\) each at
+least \(H^{.22}\). No upper multiplicity dyad or extra
+six-pair gcd cutoff is required in this section.
+
+Let \(T=2x+h\) be the actual sum of the first gap book.
+In the same actual \(B,H\) define
+\[
+ R_B^+(T)=\#\{k>0:\ r_B^-(k)\ge H^{.21999},\
+                              r_B^+(T+k)\ge H^{.21999}\}.
+\]
+Here \(r_B^-\) is the ordinary positive-gap count and
+\(r_B^+\) counts distinct unordered sum books. Retain
+\(R_B^+(T)\le H^{.2715}\). If \(Y_B(H)\) is this count,
+zero off the actual \(Q_B\) gate, the good-palette
+expectation satisfies \({\bf E}_t[{\bf1}_{\rm good}Y_B(H)]
+\ll H^{.74785}\). Good refers to the original AP event
+of §2, not to a condition imposed on a new clock.
+
+**Two real moments.** For fixed \((T,k)\), each actual
+edge is identified by \(h\). The menu of \((T,k)\) has
+size \(O(H^{.6176})\), since \((T,k)\mapsto(S,k)\) is
+injective and both labels lie in the original thick
+menus. If \(Y_B(H)\ge H^{.74785}\), Cauchy followed by
+subtracting the identical-edge term \(Y_B(H)\) gives
+at least \(H^{.8781-o(1)}\) ordered wedges with distinct
+\(h_1,h_2\), the same \(T,k\), and both original gates.
+Regroup by \((T,h_1,h_2)\). This menu has size at most
+\(\sum_T r_B^+(T)^2\ll Q_B(H)+|A_B(H)|^2\ll H^{.7488}\).
+Groups of common-offset degree below \(H^{.1292}\)
+may be removed, since they contribute only \(O(H^{.8780})\).
+
+The four anchors \(c=(x_1,x_1+h_1,x_2,x_2+h_2)\), with
+\(x_i=(T-h_i)/2\), are distinct: they are the two distinct
+ordered-below/above books of the same sum \(T\). In each
+retained group choose 64 different common actual \(k\)'s.
+A new offset causing a physical equality with an anchor
+or a preceding shift has a bounded set of actual values
+(for this fixed number of choices). Thus the number of
+such ordered shift lists is at least a constant times
+the 64th power of the group degree. The lower exponent
+from the second moment argument is
+\(64(.8781)-63(.7488)=9.024\).
+
+**Actual repeats and two kinds of addresses.** In each
+group the four roots \(c_i+k\) form two primitive books
+with their respective true gaps \(h_1,h_2\), by the two
+original strict gates. Hence a prime occurs at most
+twice among the four current roots. At each step form
+the integer \(P\) equal to the product of all anchors
+and previous shifted roots times
+\(\prod_{i<j}|c_i-c_j|\). This is nonzero and known from
+the decoded earlier roots. Put
+\(\gamma=\log_H\operatorname{lcm}_i\gcd(c_i+k,P)\).
+Every prime previously used or repeated in these four
+roots belongs to this lcm if it divides a current root.
+Consequently the increase of the true support log mass
+is at least \(\max(0,3.996-2\gamma)\log H\), including
+primes already in the anchors. The initial four anchors
+have log-support mass at least \(1.998\log H\), from one
+actual primitive book. The four anchors need not be
+pairwise coprime, nor need the two shifted books be
+coprime to one another.
+
+Persist the actual labels \(h_1,h_2\) in the auxiliary
+palette \(B_0\), and persist **both** \(k,S=T+k\) only
+for steps with \(\gamma<.12\). The list is fixed for each
+true configuration before thinning. The §12 witness
+proof applies to these ordinary gap and sum rows:
+requiring each witness to intersect the full candidate
+support in log mass below \(.24\log H\) loses at most
+\(H^{\alpha_{\max}(1-.24)+o(1)}\), with exponent
+\(.219437334\ldots<.22\). For the sum row its variable
+has the two affine forms \(u,S-u\); specifying the true
+overlap gcds again gives just one compatible progression.
+Use the same literal product of actual witness counts,
+not independent lists. Take the fixed retention
+probability \(v\le .001/[8(64+1)]\).
+With probability \(H^{-o(1)}\) every persisted label
+has actual \(B_0\) multiplicity at least \(H^{.21999}\),
+and the old part of the full support has log mass at
+most \([.24(2+2\#\{\text{low steps}\})+.001]\log H\).
+
+Condition on \(B_0\) as before, retaining its necessary
+\(Q_{B_0}(H)\le H^{.7488}\) gate. The two \(h\) menus
+each cost \(H^{.30882+o(1)}\). The first \(x_1\) costs
+\(H^{1/3+o(1)}\) and recovers \(T\) and all anchors.
+On the original low-menu event \(R_{B_0}^+(T)\le
+R_B^+(T)\le H^{.2715}\), by inclusion and the **same**
+relaxed thresholds in both palettes. Thus a low step
+has a true \(B_0\) menu of size at most \(H^{.2715}\).
+For a high step specify the actual divisor tuple of
+the already decoded \(P\), giving a single progression
+for \(k\) modulo their lcm. The count uses one actual
+full-frozen-stock shifted root in that progression
+and costs \(H^{(1-\gamma)_+/3+o(1)}\), after the
+usual nonunit gcd reduction if necessary. There is
+no new address menu for \(k\) in this branch.
+
+The complementary Bernoulli probability is charged
+once to the **global** fresh support in the conditional
+law. With \(s=.0446\), the initial exponent is
+\(2(.30882)+1/3-s(1.998-.481)=.883315134\ldots\).
+A low step costs at most
+\(.2715-s(3.996-2(.12)-2(.24))=.1253904\).
+A high step costs at most the maximum of
+\((1-\gamma)_+/3-s\max(0,3.996-2\gamma)\) for
+\(.12\le\gamma\le4\), namely \(.125815734\ldots\).
+One can use a fixed bin width \(10^{-5}\),
+taking the lower endpoint for the AP and the upper
+one for the lost fresh mass. Including the bin
+errors gives an upper exponent less than \(8.9356\),
+strictly below \(9.024\).
+
+The fixed-height tail comparison and the original
+finite \(d\nu(H)=H^{-.748}dH/H\) integration are
+then as in §12. The simultaneous AP-bad contribution
+is charged by probability using the pathwise bound
+by the original \(X_B\); the rare high-count event
+on the good palette is a fixed-height estimate.
+For comparison, on the original \(.22\) gap dyad
+the direct first-book menu \(Q_BH^{-.22}\) pays only
+a completion cap below \(H^{.2192}\) at this budget.
+The present bound applies to the true mixed menu up
+to \(H^{.2715}\), not to a reselected interval.
+
+The second gap book has its actual sum \(T'=T+2k\).
+The same proof from that anchor uses \(c_i-k\) and
+the menu \(R_B^-(T')\) with sum label \(T'-k\).
+This only exchanges the two books, not the gap axes
+or their strict cross-shore orientation. Consequently
+both true anchor sums in the remaining central source
+have their respective mixed menus above \(H^{.2715}\).
+Each such center set has size \(O(H^{.34614})\), by
+summing the relaxed ordinary \(S,k\) menu products.
+Neither the simultaneous high-menu sector nor the
+actual heights above the \(Q_B\) gate are estimated
+here. S01 remains open.
