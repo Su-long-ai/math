@@ -600,3 +600,125 @@ In the top band with typical dense donors, (12)–(13) and
 a missing count \(d\gg t^{-1}L^{.622}(\log L)^{3-\eta}\),
 and the hereditary condition. This is not a new power
 beyond \(.622\) or a bound on the remaining correlation.
+
+## 7. A cubic quotient payment at the two exact old heights
+
+This pays a shaped part of the distinct-label receiver, not its
+general thick rows. Use the same \(V,L,y,\lambda\)
+and \(X_B(V)=\mathcal Q_B(V)+D_*\) as above. Let \(E_B(U)\) be
+the full additive energy and put
+\[
+ \mathcal M_B(W)=\int_1^W E_B(U)\,U^{-\lambda}\frac{dU}{U}
+ \ll X_B(V)\qquad(W\le V),
+\]
+since the two additive diagonals are paid by the same \(D_*\).
+The interval is empty for \(W<1\). At clock state \(B\), take
+\(J'\subset[P,2P)\) to be the actual missing menu, of size \(m\),
+and \(N_P\) the size of the full fixed band. In the initial
+Cauchy step of (3) one can keep the original disjoint union
+\(\bigcup_{p\in J'} pA_B(H/p)\). The nonzero, distinct-label
+mixed term is then exactly
+\[
+ Z_{B,P}=\int_1^V \sum_{\substack{p,q\in J'\\p\ne q}}
+                 \ \sum_{j\in\mathbb Z\setminus\{0\}}
+       r_{B,H/p}(qj)\,r_{B,H/q}(pj)\,H^{-\lambda}\frac{dH}{H}.
+ \tag{9}
+\]
+Here \(r_{B,U}\) is the ordered difference count of the actual
+stock at height \(U\). The two marked pairs have the same
+physical difference \(pqj\), which carries at least two marks.
+The literal \(j=0\) and \(p=q\) terms remain separate and are
+bounded by the existing diagonal estimates. As in (2) and (4),
+the contribution of a nonnegative part \(Z\) of (9) after
+normalizing the singleton drift is
+\(m^{1/2}(Z/X_B)^{1/4}\), up to an absolute constant. Thus a
+sufficient bound for that part is
+\[
+ \sum_P N_P^{1/2}
+      \left(\int_0^1\mathbf E_t[Z/X_B]\,dt\right)^{1/4}=o(L).
+ \tag{10}
+\]
+In fact the \(B\)-Hölder step uses
+\((\mathbf E_t m^{2/3})^{3/4}\le((1-t)N_P)^{1/2}\).
+The hazard leaves \((1-t)^{-1/2}\), and Hölder in \(t\)
+uses \(\int_0^1(1-t)^{-2/3}\,dt<\infty\).
+The common denominator stays inside the expectation.
+
+The older [weighted Johnson ledger, §1](polylog-friable-energy-weighted-johnson-singleton-receiver.md#1-replace-the-literal-worst-multiplicity-by-a-true-quotient-norm)
+pays its repeated-quotient square in the larger same-\(H/P\)
+receiver and reduces to its singleton sector. Here the new
+payment also applies when \(p,q\nmid j\).
+
+**A cubic quotient test without a maximum difference row.**
+Take \(\lambda=.748\) and choose the allowed regularizer
+exponent \(\kappa_d=.9995\) in \(D_*=\exp(L^{\kappa_d})\).
+The whole portion of (9) admitting \(|j|=v n^3\), where
+\(v,n\) are positive \(y\)-smooth integers and \(v\le H^{.01}\),
+is paid. This is an actual cube times a small factor, not just
+a 3-full part of an arbitrary difference.
+
+For a finite stock \(A\subset[1,H]\) and a set \(S\) of true
+positive gaps of the form \(qv n^3\) with \(q,v\) fixed,
+put \(P_k=A\cap(A+k)\). Transpose the two actual witnesses
+of each \(h\) using their physical transverse difference \(k\):
+\[
+ \sum_{h\in S}r_A(h)^2
+ =\sum_k\sum_{h\in S} r_{P_k}(h)
+ =\sum_k\int_{\mathbb T}|F_{P_k}(\xi)|^2\overline{F_S(\xi)}\,d\xi.
+\]
+The \(k=0\) term is included; there is no \(h=0\) in \(S\).
+A fixed nonzero difference of cubes has divisor-many ordered
+positive representations: the nonzero divisor \(n-n'\) fixes
+the difference of the two arguments, and the resulting equation
+is strictly monotone on their positive range. Thus
+\(\|F_S\|_4\ll_\epsilon H^\epsilon |S|^{1/2}\), also accounting
+for the literal zero difference of \(S\). Interpolating
+\(F_{P_k}\) between \(L^2\) and \(L^\infty\) gives
+\(\|F_{P_k}\|_{8/3}^2\le |P_k|^{5/4}\).
+Use \(\sum_k r_A(k)^{5/4}\le |A|^{3/2}E(A)^{1/4}\)
+by Hölder. Consequently
+\[
+ \sum_{h\in S}r_A(h)^2
+ \ll_\epsilon H^\epsilon |S|^{1/2}|A|^{3/2}E(A)^{1/4}.
+ \tag{11}
+\]
+Negative \(j\) is identical by symmetry. Work at the
+actual height \(H/p\) on the first side of (9), and \(H/q\)
+on the second; use \(2ab\le a^2+b^2\) and swap the sides.
+Overcounting multiple \(v\) representations is positive.
+On the first side, \(n\le (H/(pqv))^{1/3}\). With
+\(\sigma=.334\) and \(\zeta_y(\sigma)=\prod_{\ell\le y,\ \ell\
+ {\rm prime}}(1-\ell^{-\sigma})^{-1}\), Rankin gives
+\[
+ \sum_{v\le H^{.01},\ v\ {\rm smooth}} |S_{q,v}|^{1/2}
+ \le \zeta_y(\sigma)^{3/2}
+             H^{\sigma/6+.01(\sigma-\sigma/6)} .
+\]
+Together with the Rankin count of \(A_B(H/p)\), (11)
+bounds this pair of labels by
+\(C_\epsilon\zeta_y(\sigma)^3 H^{a+\epsilon}E_B(H/p)^{1/4}\),
+where \(a=3\sigma/2+\sigma/6+.01(\sigma-\sigma/6)=.55945\).
+Hölder in the original \(H\) measure gives
+\((p^{-\lambda}\mathcal M_B(V/p))^{1/4}\) times an absolute
+constant, since \(4(a+\epsilon)/3<\lambda\) for small fixed
+\(\epsilon>0\). The absolute integral starts at \(1\);
+it is bounded, not itself small. In the remaining ratio
+the factor \(X_B^{-3/4}\) beats \(\zeta_y(\sigma)^3\), since
+\(1.5(1-\sigma)=.999<\kappa_d\).
+The entire literal \(m^2\) label menu is also absorbed by
+this margin, so (10) holds for this part.
+
+For a finite nonrepeat example, take \(V=10^8,\ y=79\) and
+omit \(p=5,\ q=7\) from the old squarefree palette. The old
+pairs \((2201,689)=(31\cdot71,13\cdot53)\) and
+\((2117,1037)=(29\cdot73,17\cdot61)\) have differences
+\(7\cdot216\) and \(5\cdot216\), respectively. At \(H=14819\)
+both true shortened heights admit them, and \(j=216=6^3\)
+contains neither label. The example shows non-emptiness only.
+
+The exponent tests in [the power-full gaps note](polylog-friable-energy-power-full-gaps.md)
+use a maximum row cap or a first-moment progression estimate.
+Here the true \(k\)-transpose and Hölder control the weighted
+second moment on the same cubic shape. There is no claim that
+a general thick quotient has this shape, and the remaining
+distinct-label mixed estimate is still open.
