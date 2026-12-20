@@ -2370,3 +2370,128 @@ aliases with a larger residual \(j_0\) are not paid. This
 condition also does not require a high perfect power in
 \(j\), and is different from §7's two tagged genuine old
 legs with a common quotient. S01 remains unproved.
+
+## 17. An asymmetric occupancy payment retaining the actual cofactor
+
+**An unconditional sector at the original height, not a cover of all
+three thick residue classes.** Keep the macro height, clock range,
+squarefree source, and pair-gcd cutoff \(H^\zeta\), \(\zeta=.00003\),
+of §16. Here the positive equal-sum equality is kept as an integer
+equality: write
+\[
+ n_1+n_2=n_3+n_4,\qquad n_4=qj,\qquad
+ H^{.54}\le q\le y H^{.54}.
+\]
+The selected \(q\) is a genuine private divisor of the completed
+root. For this section \(j\) is the **actual smooth cofactor**,
+not the possibly rough alias quotient of §16. In particular
+\(H^{.999}/q\le j\le H/q\), and \(f(n_4)=f(q)f(j)\) in the
+squarefree product upper with \(f(n)=t^{\omega(n)}\).
+As before the literal union weight costs at most
+\(H^{.00002+o(1)}\) relative to this product on the source.
+
+For the three other slots first dyadize their actual positive
+\(f\)-weights, before considering any \(q\)-residue. For each
+modulus and slot their actual residue classes are then separated
+by the dyadic bins of their cardinality (equivalently of mass
+within the fixed root-weight dyad). Write \(H^{\rho_i+o(1)}\)
+and \(H^{w_i+o(1)}\) for the cardinality and total \(f\)-mass
+of a class in the chosen bins. Put \(\rho_{\max}=\max_i\rho_i\)
+and \(w_{\min}=\min_i w_i\). The first moment of each
+actual root-weight substock is at most \(H^{\alpha+o(1)}\),
+where \(\alpha=(1-2b)/3\). At most \(H^{2\alpha-w_{(3)}-w_{(2)}+o(1)}\)
+class triples in the three bins satisfy \(c_1+c_2=c_3\bmod q\):
+choose the two labels with the largest mass exponents and determine
+the third. This uses no joint uniformity or independence.
+All the dyad choices together cost \(H^{o(1)}\).
+
+For each such residue triple, write \(n_i=c_i+q u_i\) with
+the true representative \(0\le c_i<q\). The equation is
+\(j=u_1+u_2-u_3+(c_1+c_2-c_3)/q\), including the actual
+integer carry. Group two of the \(u\)-legs into a signed
+convolution \(G\), including a class of exponent \(\rho_{\max}\).
+Group the remaining leg \(k\) and the true \(j\)-sequence into
+the other signed convolution \(B\). Signs reflect a sequence,
+and the carry is a translation; no cross-coprime shore is exchanged.
+Apply Cauchy on the *same* integer sum.
+If \(i,\ell\) are the legs of \(G\), Young gives
+\[
+ \|G\|_2^2\ll H^{2w_i+2w_\ell-\rho_{\max}+o(1)}
+\]
+by using the largest class in \(\ell^2\). Write
+\(s_0=.999(2b/3)\) and \(s_q=.54(2b/3)\).
+Since \(j\) has the above real lower bound, each of its weights
+is at most \(H^{-s_0+s_q+o(1)}\).
+For the square of \(B\), the actual index difference \(d\) on the
+remaining leg pairs with the **same** difference up to sign on
+the true smooth \(j\)-stock. Use the [uniform smooth nonzero
+difference bound](polylog-friable-energy-smooth-gap-pairs.md#4-uniform-nonzero-difference-and-positive-sum-counts)
+with a fixed exponent \(0<\epsilon_2<1/3\), valid at
+\(H/q=H^{.46+o(1)}\) with the frozen cutoff (change its fixed
+cutoff constant if necessary). This gives
+\[
+ \|B\|_2^2\ll
+ H^{2w_k-2(s_0-s_q)+\tau_k+o(1)},\qquad
+ \tau_k=\max\{.46(1/3-\epsilon_2),\ .46/3-\rho_k\}.
+\]
+The first exponent inside the maximum bounds the nonzero-difference
+mass by the true shorter pair cap times the square of the remaining
+class mass. The second is the actual zero difference, which uses
+the squared \(\ell^2\) mass of that class and the shorter cardinality.
+No smallness of the zero difference is presumed.
+
+The external \(f(q)\le H^{-s_q+o(1)}\) cancels \(s_q\) once.
+After the genuine \(H^{.18+o(1)}\) modulus menu, the resulting
+source exponent, with the terms above, is at most
+\[
+ .18+2\alpha-s_0+w_{\min}
+       -\tfrac12(\rho_{\max}-\tau_k)+.00002+o(1).             \tag{27}
+\]
+In particular define
+\[
+ w_*(b)=.748-.18-2\alpha+s_0-.00002 .
+\]
+Without the last saving in (27), the thin-class calculation only
+pays \(w_{\min}<w_*(b)\) with fixed slack (the smallest \(w_*\)
+in this time band is \( .035068733\ldots\)). If
+\(\rho_{\max}\ge .46/3-.23\epsilon_2\) and
+\(\rho_k\ge .46\epsilon_2\), (27) also pays
+\(w_{\min}\le w_*(b)+.10\epsilon_2\). This gain uses the full
+short smooth cofactor in the integer norm; the earlier
+[fixed occupancy moments and cubic-residue menus](polylog-friable-energy-cubic-residue-fibres.md)
+do not use that cofactor in this norm.
+
+### A larger allowance from a genuine descending private prefix
+
+In the low-score support of §16 one may choose \(q\) by taking
+the eligible actual private primes of \(n_4\) in **decreasing**
+order and stopping when their product first reaches \(H^{.54}\).
+The menu and all scales above still apply. Suppose this **actual**
+prefix satisfies \(P^-(q)\le L^c\), for fixed \(1<c<3/2\).
+Every private factor above \(L^c\) of the completed root was
+then used by \(q\). Consequently the actual part \(g\) of \(j\)
+above \(L^c\) divides \(\prod_{i=1}^3\gcd(n_4,n_i)\) and is
+at most \(H^{3\zeta}\). There are at most \(H^{\zeta+o(1)}\)
+actual smooth choices for \(g\). For each fixed \(g\), keep
+\(j=gu\) with \(u\) completely \(L^c\)-smooth through \(H/(qg)\).
+The shorter true cardinality is at most
+\(H^{.46(1-1/c)+o(1)}\) by Rankin. Apply Young to \(B\) with
+this true fixed-\(g\) \(j\)-stock in \(\ell^2\), and sum the
+separate estimates over the genuine \(g\) menu. This bounds both
+zero and nonzero differences; the weight and the physical
+lower endpoint are those of \(j=gu\), not of \(u\).
+It gives (27) with \(\tau_k\) replaced by \(.46(1-1/c)\) and
+an additive \(\zeta\) in the exponent.
+
+For example \(c=1.45\) gives the shorter exponent
+\(.1427586206\ldots\). With \(\rho_{\max}\ge .151\), the
+net gain is at least \(.0040906896\ldots\) after the \(g\) menu.
+Thus this actual asymmetric sector pays
+\(w_{\min}\le w_*(b)+.0040\) with fixed positive slack.
+The bounds integrate against the original finite
+\(H^{-\lambda}dH/H\) for \(\lambda=.748\) on macro heights,
+and use the same \(X_B\ge D_*\) for the positive normalized
+numerator. No clock, stock, or denominator is changed.
+Neither the asymmetric occupancy profile nor the shorter cutoff
+for the actual cofactor is forced in general. In particular the
+balanced high-occupancy, top-cofactor sector and S01 remain open.
