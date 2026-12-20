@@ -1204,3 +1204,95 @@ The complementary collective-load segment is not paid here.
 In particular no assertion is made that the balanced three-axis
 remainder is forced into (6) or that its long donors must pass
 this bank test.
+
+### Internal followers also spend the cap when exterior load is low
+
+Keep the actual clock and the two alternative neighbourhood
+relations of this section. In each actual root, sort its own
+eligible high primes. An **internal follower** is a prime close to
+its immediate predecessor in that sorted support. For a chosen
+anchor/target direction, tag a target prime if either it is an
+internal follower or it has an exterior neighbour in the two
+actual anchor roots. Count the union of the two tags, not their
+sum. The \(W=.45\) cap in (5) holds with this enlarged tag.
+
+Here the banking rule for exterior tags is still fixed by the
+actual earlier anchors. The new internal tags depend on the actual
+target root, so they are **not** treated as an adaptive bank or
+charged by a free target-dependent menu. In the deterministic
+label count they are charged by consecutive-prime chains. Upon
+removing the true pair gcd only from the private label supports,
+a removed eligible prime can lose its own tag and at most one
+genuine old successor's internal tag, whose log size is
+\((1+o(1))\) times that of its predecessor. The two labels
+therefore retain total tag log mass at least
+\((W-4\zeta-o(1))\log H\). Select such true tags until the target
+log load, and include the actual predecessor of each selected
+internal follower. The labelled product so far has log size
+at most \(2W\log H+o(\log H)\), since the predecessor is smaller
+than its follower. This is below \(H\) in size for \(W=.45\);
+fill from the real remaining private factors until reaching
+\(H\). A retained genuine consecutive pair stays consecutive
+among the selected eligible primes, even after the fill.
+The true integer relation and the private labels give the
+same unit CRT reconstruction as before.
+
+For the Rankin menu, decompose each labelled high support into
+maximal chains of consecutive close primes. Charge the usual
+\(p^{-a}\), \(a=1/3+\epsilon\), at every prime; add \(p^\mu\),
+\(\mu=.1-\epsilon\), at a chain start only if it is in the
+prescribed exterior bank, and at every later member of that
+chain. This majorizes the selected tag weight, once per prime
+even for a prime with both tags. It also majorizes any extra
+adjacency in the larger labelled family. For either neighbour
+rule the total weighted continuation from a prime \(r\) is
+uniformly \(o(1)\): for the first it is
+\(O(L^{.35-\frac32(a-\mu)})\), and for the second it is
+\(O(r^{.23-a+\mu})\). Thus the sum over all possible increasing
+chain continuations is bounded by the corresponding geometric
+series. A product over all possible starts positively overcounts
+the actual disjoint chains, and its Euler log is \(o(L)\) by the
+same exterior-bank start estimates and the ordinary untagged
+Euler log. Untagged primes outside the eligible range use
+ordinary factors. This proves the same deterministic labelled
+menu exponent \(1/3-.1W+O(\epsilon)+o(1)\), now with the actual
+\(4\zeta\) debit specified above. The sequential selection proof
+of (5) is unchanged apart from that debit: even including
+the within-book occurrence term, the worst exponent before
+the fixed \(\epsilon\) margin is at most \(.21633651\).
+All relevant sets are again fixed integer shape families
+before the Bernoulli averaging. The construction with retained
+predecessors uses \(2W<1\); it does not by itself extend the
+\(.66\) donor condition to this new tag.
+
+Let \(I\log H\) be the sum of internal follower log masses in
+the four true roots, and \(O\log H\) the corresponding sum for
+primes that have an exterior neighbour but are **not**
+internal followers. Among the six actual oriented tests,
+each internal follower contributes to the three directions
+having its root on target, and each exterior-only prime
+contributes in at least two, as in (6). Consequently the same
+original relative \(QH^{-.0034}\) payment (and absolute
+\(.7454\) under the same actual upper envelope) holds on
+\[
+                             I/2+O/3\ \ge\ .45 .             \tag{7}
+\]
+In particular this applies to some words with small exterior
+load, including the criterion \(I\ge.9\) by itself.
+The true three axis multiplicities and the original \(X_B\)
+are unchanged.
+
+For a finite arithmetic check with the first relation, take
+\(L=76,\ y=662,\ H=155906129\). Real ordered roots are
+\(154841233,155159569,155587793,155906129\), with respective
+prime triples \((433,541,661),(431,599,601),(521,523,571),
+(419,607,613)\). The actual \(h,k,S\) are
+\(318336,746560,310747362\), and the roots are all squarefree,
+pairwise coprime and macro. Internal followers \(601,523\)
+give \(I=.67099\ldots\); the exterior load is
+\(.64336\ldots\), entirely exterior-only. The left side of
+(7) is \(.54995\ldots\) and all six purely exterior target
+loads are \(<.322\), so the arithmetic test is genuinely
+different. This check does not demonstrate asymptotic row
+multiplicities, force internal followers in the low-exterior
+remainder, or pay its low combined-load complement.
