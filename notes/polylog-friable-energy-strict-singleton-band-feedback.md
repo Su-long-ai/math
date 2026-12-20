@@ -1016,3 +1016,167 @@ subsequence is sufficiently dense on the relative logarithmic
 scale to interpolate a final monotone frozen-cutoff estimate
 if the remaining bound were proved; adaptive local drift
 bounds are not interpolated by that step.
+
+## 10. Keep the exact marked fourth moment and open its real labels
+
+**All words with at most three distinct marks are paid in the
+whole clock. The new sufficient remainder has four distinct,
+slot-private marks; no bound for that remainder is claimed.**
+In (2) keep the true set
+\[
+   U_B(H)=\bigsqcup_{p\in J\setminus B}pA_B(H/p)
+\]
+instead of applying the \(m^2\) Cauchy step in (3).
+Here \(J\) can be any fixed eligible prime menu, including all
+allowed primes at once. The union is disjoint: an old cofactor
+is divisible by no prime in \(J\setminus B\). The same-sum proof
+of (2) works with this \(U_B(H)\). Use \(|U_B(H)|\le mN_B(H)\)
+only in its explicit size terms. In \(E(U_B(H))\) remove the
+two literal additive diagonals using (1). Their contribution
+is bounded by \(2|U_B(H)|^2\); after height Hölder, these and
+the explicit size terms are absorbed by \(D_*\) exactly as
+in §3 (a positive power of \(m\) remains for hazard
+integrability at \(t=1\)). On the strictly nontrivial part
+height Hölder, followed by \({\cal Q}_B\le X_B\), leaves
+the fourth root of its integral divided by the actual \(X_B\),
+without any outside power of \(m\).
+
+Let \(\mathcal U_r(B)\) denote the integral of the strict
+ordered words in \(U_B(H)\) whose four positions
+carry exactly \(r\) different prime marks, \(1\le r\le4\).
+An individual value has exactly one missing prime, so a word
+determines its actual set \(S\subset J\setminus B\) of \(r\)
+marks. Pass to \(B^+=B\cup S\), without changing the word or
+the actual height \(H\). The inverse uses precisely an
+ordered strict word \(w=(n_i)_{i=1}^4\) in \(A_{B^+}(H)\)
+and a set \(S\subseteq B^+\cap J\) such that each slot
+contains exactly one prime of \(S\), and each prime of \(S\)
+occurs. With \(p_i\) the actual prime in slot \(i\),
+\(n_i/p_i\in A_{B^+\setminus S}(H/p_i)\) is equivalent
+to the original condition. This uses squarefreeness, and
+applies without imposing that all the physical roots differ.
+The strict word condition, including the nonzero difference,
+is unchanged. In particular no \(H/\min J\) upper stock
+is substituted in this bijection.
+
+Let \(G_r(w)\) be the number of these inverse choices for a
+word already in the present stock. All selected primes already
+divide the word. Uniformly, \(G_r(w)\ll D^r\), where
+\(D=C L/\log L\) bounds the number of distinct prime divisors
+of the actual four-root product \(\le V^4\).
+For \(r=4\) there is an exact formula
+\[
+       G_4(w)=\prod_{i=1}^4 s_i(w;J),\qquad
+       s_i(w;J)=\#\{p\in J:p\mid n_i,\
+                                    p\nmid\prod_{j\ne i}n_j\}.
+                                                               \tag{16}
+\]
+In fact precisely one distinct private prime is selected
+from each physical slot; the set \(S\) recovers these slots
+without another permutation factor.
+
+In the real Bernoulli law at \(0<t<1\), passing from \(B\)
+to \(B^+\) multiplies the probability of the state by
+\((t/(1-t))^r\). The [true finite log-jump estimate](polylog-friable-energy-reciprocal-tilt-terminal-clock.md#4-backward-charging-pays-the-actual-late-clock)
+gives \(1\le X_{B^+}/X_B\le C\) for at most four insertions,
+uniformly with the same \(D_*,V,y\); if \(J\subseteq[P,y]\),
+the upper is \(1+O(P^{-\lambda/4})\). Indeed the true
+single-prime height change and joint Mellin Minkowski
+bound the increment of full energy by \(O(p^{-\lambda/4}X_B)\);
+the strict increment is at most the full increment. Thus
+\[
+ {\bf E}_t\frac{\mathcal U_r(B)}{X_B}
+ \asymp
+ \left(\frac{1-t}{t}\right)^r
+ {\bf E}_t\frac{1}{X_B}\int_1^V
+          \sum_{w\ \mathrm{strict\ in}\ A_B(H)}G_r(w)
+                          H^{-\lambda}\frac{dH}{H}.           \tag{17}
+\]
+Here the right-hand expectation is of the *normalized
+integral* in the actual present palette, not a quotient
+of two expectations. More precisely the exact reverse
+formula on the right uses \(X_{B\setminus S}^{-1}\) for
+each inverse \(S\); comparing it to \(X_B^{-1}\) gives
+(17). The same upper works with positive selections of
+words, keeping their actual inverse labels.
+
+For \(r<4\), Jensen applied **after** normalization,
+(17), and the true hazard yield the entire cost
+\[
+       \ll D^{r/4}\int_0^1
+              t^{-r/4}(1-t)^{r/4-1}\,dt=o(L).               \tag{18}
+\]
+The \(r=2\) class includes all the true distinct two-label
+parallel words of (9), but here they are counted as part
+of the exact fourth moment **without** the extra \(m^2\)
+of that previous upper. This does not improve (9) with
+its old normalization. Besides the earlier paid end
+intervals of the *original* singleton drift, the new
+sufficient target is now the integral of the fourth
+root of the normalized right-hand word moment (16)
+against \(dt/t\), with \(r=4\). Its cutoff and all four
+preimages are the original physical ones.
+
+**This four-label moment retains the common height
+window.** Use the same compact \(\lambda\)-sweep and
+\(D_*\) for all points of the slightly larger interval
+as in §9. The positive unnormalized \(\mathcal U_4\)
+has a polynomial bound relative to \(X_B\) throughout
+this interval: true joint Minkowski gives
+\(\int E(U_B(H))\,d\nu\ll m^4 P^{-\lambda}X_B\)
+with \(P=\min J\) if \(J\ne\varnothing\).
+This rough upper is used only for the good-palette tail.
+The Taylor test of §9 localizes the positive source
+\(\mathcal U_4/X_B\) to \(|\log H-\mu_B|\le W=L^a\)
+there, with an arbitrarily small inverse-log error.
+
+On the Taylor-bad event \(A_t\), instead use (17)
+before taking a root:
+\[
+ {\bf E}_t[{\bf1}_{A_t}(\mathcal U_4/X_B)^{1/4}]
+ \le {\bf P}_t(A_t)^{3/4}
+        ({\bf E}_t[\mathcal U_4/X_B])^{1/4}
+ \ll {\bf P}_t(A_t)^{3/4}D\,\frac{1-t}{t}.
+\]
+On each real middle time dyad \(dt/t\) is comparable
+to its normalized \(dt\) measure. Jensen and the
+\(L^{1+\eta-2a+o(1)}\) bad-average bound of §9 therefore
+pay all such dyads with any fixed \(a>1/2\) and strict
+\(0<\eta<2a-1\), on the same type of dense log sequence
+and for a fixed almost-everywhere \(\lambda\). The
+polynomial slack absorbs the polylogarithmic number
+of dyads. No independence of the bad event and the
+normalized mass was used.
+
+For good \(B\), opening \(S\) in the same word does
+not move \(H\). Put \(F_B(s)=\log X_B(s)\).
+At the three arguments \(s=\lambda,\lambda\pm\delta\),
+\(0\le F_{B^+}(s)-F_B(s)\ll1\), uniformly, by the same
+finite jump estimate; \(\delta W\) is a large multiple
+of \(\log L\). The two \(B\)-chords in §9 lie within
+\(W/2\) of \(F'_B(\lambda)\). By convexity the two
+\(B^+\)-chords bracket \(F'_{B^+}(\lambda)\), so
+\[
+             |\mu_{B^+}-\mu_B|\le W/2+O(1/\delta)<W .
+\]
+Consequently every retained source word in the original
+\(W\)-window goes to the **same actual height** in the
+\(2W\)-window of the reverse denominator. No condition
+on whether \(B^+\) itself is Taylor-good is required.
+We may now drop the source-good mask in a positive
+upper and restrict the moment (16) in (17) to this
+actual enlarged window, still using the full \(X_B\)
+on its right-hand side.
+
+For example, on the residual middle interval, whose
+logarithmic length is \(O(\log L)\), the words with
+some \(s_i\le L^{1-\epsilon}/\log L\) in (16) pay
+\(O(L^{1-\epsilon/4})\) for any fixed \(\epsilon>0\):
+their product is at most \(D^3 L^{1-\epsilon}/\log L\)
+and the remaining strict normalized word mass is at
+most one. The all-four-high private-label moment in
+the common window has not been bounded. In particular
+the true end-interval estimates concern the original
+increments, not the new fourth-moment receiver on
+those endpoints. This is a different sufficient
+reduction of S01, not a proof of it.
