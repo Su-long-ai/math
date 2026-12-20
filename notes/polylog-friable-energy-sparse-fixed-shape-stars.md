@@ -1659,3 +1659,152 @@ summing the relaxed ordinary \(S,k\) menu products.
 Neither the simultaneous high-menu sector nor the
 actual heights above the \(Q_B\) gate are estimated
 here. S01 remains open.
+
+
+### Three native books and an active-center core
+
+There is a separate payment which does **not** require low
+\(R_B^\pm\). Keep the original central source conditions
+and same actual \(Q_B(H)\le H^{.7488}\) above. In any
+chosen positive subfamily, let \(a(T)\) count the
+distinct original \(h\)'s of edges incident to the
+first native center \(T\) in that subfamily. Then the part
+with \(a(T)\le H^{.20}\) satisfies the same good-palette
+expected bound \(O(H^{.74785})\). Here \(a(T)\) can be
+smaller than the actual ordinary \(r_B^+(T)\). The same
+statement holds for the second native center \(T'\).
+
+Use the literal \((T,k)\) menu of size \(O(H^{.6176})\)
+as above. If \(Y\ge H^{.74785}\), Hölder on the degrees
+in this menu gives at least \(H^{1.00835-o(1)}\)
+ordered triples of distinct original \(h\)'s, because
+\(3(.74785)-2(.6176)=1.00835\). This uses distinct books:
+bounded-degree fibers cost only \(O(H^{.6176})\) in the
+original first moment and the third falling factorial
+is comparable to the cube on the remaining fibers.
+Regroup by the true \((T,h_1,h_2,h_3)\). The group
+menu satisfies
+\[
+ \sum_T a(T)^3\le H^{.20}\sum_T r_B^+(T)^2
+          \ll H^{.9488}.
+\]
+This is the ordinary sum energy of the original actual
+stock, not that of a palette chosen later. The small
+common-offset groups of degree below \(H^{.0595}\)
+cost only \(O(H^{1.0083})\). In the others choose
+\(m=256\) ordered common \(k\)'s, excluding the
+bounded set of actual root coincidences at each step.
+The resulting lower exponent is
+\(256(1.00835)-255(.9488)=16.1936\).
+
+There are six distinct initial anchors \(c_i\) from
+three actual books of sum \(T\). Their prime-union
+log mass is at least \(1.998\log H\) from one
+primitive book. The six new roots at each step are
+\(c_i+k\) and form **three** primitive books, by the
+original gates, so a prime occurs on at most three
+of those roots. With \(P\) the product of all prior
+decoded roots including the anchors times the product
+of the nonzero anchor differences, the actual overlap
+parameter
+\(\gamma=\log_H\operatorname{lcm}_i\gcd(c_i+k,P)\)
+therefore gives new support log mass at least
+\(\max(0,5.994-3\gamma)\log H\): repetitions either
+come from \(P\)'s prior roots or divide a fixed anchor
+difference. This does not require pairwise coprimality
+between the three books.
+
+Use the same thinning proof, persisting the three
+\(h\)'s and only the **\(k\) labels** of steps with
+\(\gamma<.042\). The original \(S\) menu was used in
+the lower moment, not as an address here. The old
+support cap is \([.24(3+\#\{\text{low steps}\})+.001]\log H\);
+take fixed \(0<v\le .001/[12(m+1)]\).
+All lists still have fixed size, so the literal union
+retention probabilities and all fixed-size divisor
+menus have only subpower losses. Condition on \(B_0\)
+using the same actual inherited \(Q_{B_0}\) gate and
+the retained multiplicity threshold \(H^{.21999}\).
+The three \(h\)'s cost \(H^{3(.30882)+o(1)}\);
+one true smooth first root recovers \(T\) and all six
+anchors. Low steps cost one menu of exponent \(.30882\).
+For high steps the genuine divisor tuple of the
+already decoded \(P\) recovers one nonunit-allowed
+full smooth progression, exactly as above.
+
+The single conditional cost of the global fresh
+union gives initial exponent
+\(3(.30882)+1/3-.0446(1.998-.721)=1.202839134\ldots\).
+A low step adds at most
+\(.30882-.0446(5.994-3(.042)-.24)=.0578112\);
+the high branch gives at most \(.057620534\ldots\)
+before the same tiny bin errors (the maximum is at
+\(.042\), and at \(\gamma\ge1\) the exponent is
+nonpositive). Thus the upper exponent is less than
+\(16.0026\), against \(16.1936\). The fixed-height
+tail and the original \(X_B\) integration are as in
+§13. All constants here, including \(m\), are fixed
+before \(V\) tends to infinity. The mirror anchors the
+second book with shifts \(-k\) and does not swap the
+gap axes. For comparison, the direct \(.1817\) cap
+for small native sum rows from the \(H^{.34614}\)
+high-\(R\) center menu would also need an actual
+\(.22\) upper \(h\) dyad. This triple count needs
+neither that upper dyad nor a high-\(R\) hypothesis.
+
+**Stable removal on both ends.** View the original
+words as a bipartite multigraph on the two native
+center copies, with their actual \(h\) on each edge.
+For a given pair of centers, \(k\) is determined,
+and an original edge is determined by that pair and
+\(h\). Repeatedly remove a center copy having fewer
+than \(H^{.20}\) different \(h\)'s on its *current*
+incident edges. Charge each edge to its first
+deletion, grouped by the side of its removed center.
+At a center copy all charged edges occur at its
+one deletion, so the union of removals on each side
+satisfies the active-\(h\) cap just proved. Thus this
+costs two applications, not a charge per iteration.
+In the surviving core every center copy on each
+side has at least \(H^{.20}\) current active \(h\)'s.
+On one side each \((T,h)\) is an actual original
+gap book, so
+\[
+ \sum_T a(T)\le
+ \sum_{\{h:\,r_B^-(h)\ge H^{.22}\}}r_B^-(h)
+ \ll Q_B(H)H^{-.22}.
+\]
+Consequently each center menu in this actual core
+has size \(O(H^{.3288})\).
+
+Use this **first** core to extend the low-\(R\)
+payment to \(R_B^\pm(T)\le H^{.282}\): on one chosen
+side the actual \((T,k)\) menu in that positive
+subfamily has size \(O(H^{.6108})\), so the
+two-book wedge lower exponent is \(.8849\).
+The original \((T,h_1,h_2)\) menu still costs
+\(H^{.7488+o(1)}\), giving lower exponent \(13.8144\)
+for 96 common offsets. In the §13 upper argument
+use the same relaxed threshold for the \(B_0\)
+menu bound \(R_{B_0}^\pm(T)\le H^{.282}\) and split
+at \(\gamma=.0898\). The initial exponent remains
+\(.883315134\ldots\), and the low and high costs are
+at most \(.13319656\) and \(.13318856\) respectively
+before bin errors, giving an upper exponent less
+than \(13.6703\). The improved center count was used
+only in the original lower bound; the auxiliary
+palette is **not** assumed to inherit an active core.
+
+Remove both paid moderate-\(R\) sides as subfamilies
+of the first core. Then run the full iterative active
+removal again, charged in the same two side families,
+since deleting the moderate-\(R\) edges can lower
+active counts on either side. The final retained
+source has both original ordinary relaxed menus
+\(R_B^\pm>H^{.282}\) and at least \(H^{.20}\)
+currently active distinct \(h\)'s at both its
+center copies. The latter is not a lower bound on
+the number of \(h\)'s common to a fixed pair of
+centers. This remaining simultaneous sector, the
+heights above the actual \(Q_B\) gate, and S01
+are still open.
