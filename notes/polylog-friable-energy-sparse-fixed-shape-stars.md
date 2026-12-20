@@ -1296,3 +1296,140 @@ loads are \(<.322\), so the arithmetic test is genuinely
 different. This check does not demonstrate asymptotic row
 multiplicities, force internal followers in the low-exterior
 remainder, or pay its low combined-load complement.
+
+## 12. Persistence of the actual three-axis menus under auxiliary thinning
+
+**A near-critical sector, not a bound on the all-light remainder.**
+Keep the actual clock \(t=L^{-b}\), \(b\in[.0669,.0671]\),
+frozen \(y\ll L^{3/2}\), \(V^a\le H\le V\) for fixed \(a>0\),
+and the squarefree stock of the same \(B\). Count the original
+positive strict cross-coprime words \((x,x+h,x+k,x+h+k)\)
+with all roots at least \(H^{.999}\) and all six actual
+pair gcds at most \(H^{.00003}\). Require each of the three
+real ordinary multiplicities on \(h,k,S=2x+h+k\) to be at
+least \(H^{.226}\), with distinct unordered books for the
+sum multiplicity. No upper dyad on any of these three
+multiplicities is needed. Let \(Y_B(H)\) be this positive
+count on the **actual** layer \(Q_B(H)\le H^{.7488}\), and
+zero otherwise. No argument here obtains that \(Q_B(H)\)
+gate. Any further restriction, including the six light
+half-book tests, is allowed.
+
+On the good original palette event of §2 the bound is
+\[
+ {\bf E}_t[{\bf1}_{\rm good}Y_B(H)]\ll H^{.74785}.
+                                                               \tag{8}
+\]
+This is an expectation at each fixed real \(H\), not a
+claim that a single typical \(B\) satisfies (8) pointwise
+for all \(H\). The original \(B\) supplies the uniform AP
+bound \(J^\alpha H^{o(1)}\), \(\alpha=(1-2b)/3\). No such
+event for a second inventory is assumed.
+
+**Ten original words in a real \((h,S)\)-cell.**
+The actual \(h\)- and \(S\)-menus have size
+\(O(H^{.7488-2(.226)})=O(H^{.2968})\), by the ordinary
+second moments of the same stock; the sum moment is the
+full \(E(A_B(H))=Q_B(H)+2|A_B(H)|^2-|A_B(H)|\).
+If \(Y_B(H)\ge H^{.74785}\), the cells of size at least
+\(H^{.1542}\) retain at least half the mass, since
+\(.5936+.1542=.7478<.74785\).
+
+In a cell the four real roots have the forms
+\(x,x+h,S-h-x,S-x\). Select ten ordered distinct words
+sequentially, requiring no shared physical roots and
+requiring the lcm of the new roots' gcds with the product
+of previous roots to be less than \(H^{.467}\).
+Fixing those genuine gcds costs divisor-many choices and
+one compatible progression for \(x\), with that lcm as
+modulus; use the actual AP cap, including a nonunit class.
+The exclusion costs at most
+\(H^{\alpha(1-.467)+o(1)}\), whose largest exponent is
+\(.153894867\ldots<.1542\), plus \(O(1)\) choices for
+actual repeated roots. Hence at least a constant times the
+tenth power of the cell size survives. Hölder over cells
+gives at least \(H^{2.1361-o(1)}\) such tuples, since
+\(10(.74785)-9(.5936)=2.1361\).
+
+For one true tuple let \(U\) be the union of all its
+actual prime supports, with log mass \(\log\prod_{p\in U}p\).
+It is at least
+\[
+ [10(3.996-6(.00003))-9(.467)]\log H=35.7552\log H .
+\]
+Here a repeated prime inside a word is paid by its actual
+pair gcds and between words by the new word's actual lcm.
+
+**Retain the menus, not the original words, in a smaller palette.**
+In this fixed \(B\) and actual tuple, use the eleven labels
+\(h,k_1,\ldots,k_{10}\). For each label take the ordinary
+witness books in the same actual \(B,H\), retaining only
+those whose prime-union intersection with \(U\) has log
+mass below \(.219\log H\). As above, specify genuine gcds
+and use one true AP in the book variable to bound the
+rejected count by \(H^{\alpha(1-.219)+o(1)}\), whose largest
+exponent is \(.225500734\ldots<.226\). Thus at least
+half of each actual ordinary multiplicity \(r_i\) remains.
+The witness books are not required to carry the original
+strict mask, and need not have independent supports.
+
+Retain each flag of \(B\) in \(B_0\) with independent
+fixed probability \(v\le .001/80\), \(v>0\). Let \(M_i\)
+count retained filtered books. Expanding \(\prod_i M_i\)
+selects one literal witness list. Its success probability
+is \(v^{\omega(\text{union of the list})}\ge H^{-o(1)}\)
+uniformly for these fixed-size lists, not the product of
+individual success probabilities. Conditional on all its
+flags being retained, at most \(11(.219)\log H\) of
+\(U\)'s mass is forced old. The rest has conditional mean
+at most \(40v\log H\); by Markov, the old mass is at most
+\(2.410\log H\) with conditional probability at least half.
+Therefore the expected witness product on this cap is
+at least \(H^{-o(1)}\prod_i r_i\). Always \(M_i\le r_i\);
+if any \(M_i<H^{.22599}\), the product loses a factor
+\(H^{-.00001}\). It follows that with probability at least
+\(H^{-o(1)}\), the cap holds and every label persists in an
+actual \(B_0\)-row of size at least \(H^{.22599}\).
+
+**Condition on the actual retained palette.**
+In the joint Bernoulli law, given \(B_0\), every
+complementary prime independently belongs to \(B\) with
+probability \((1-v)t/(1-vt)\le t\). The original gate
+implies \(Q_{B_0}(H)\le H^{.7488}\) by monotonicity.
+Use this weaker, \(B_0\)-measurable gate for the upper count.
+Each of the eleven label menus in \(B_0\) has size
+\(O(H^{.29682})\). Given these labels and the first true
+\(x\), all other roots are determined: the first word
+recovers \(S\), and the other starts are
+\((S-h-k_i)/2\). The first \(x\) has at most
+\(H^{1/3+o(1)}\) choices in the full frozen smooth stock.
+The genuine fresh part of \(U\) has log mass at least
+\(33.3452\log H\). With \(y\ll L^{3/2}\) its entry costs
+at most \(H^{-(2(.0669)/3)33.3452+o(1)}\), charging each
+fresh prime only once. Thus the expected count of
+persistent tuples is at most
+\[
+ H^{11(.29682)+1/3-(2(.0669)/3)33.3452+o(1)}
+       = H^{2.111157414\ldots+o(1)}.
+\]
+The uniform \(H^{-o(1)}\) persistence probability bounds
+the original good-palette expected tuple count by this
+same exponent with subpower loss. Comparison with the
+true tuple lower bound gives a high-\(Y\) probability of
+at most \(H^{-.02494258+o(1)}\) on the actual gate.
+Since \(Y_B(H)\ll H^{.7488}\) on the gate, this proves (8).
+
+Integrate (8) by positivity in the original finite
+\(d\nu(H)=H^{-.748}dH/H\), with \(X_B\ge1\) for the
+good-palette expectation. The simultaneous AP-bad event
+is charged only by its probability, since the original
+integrated strict source divided by its own \(X_B\) is
+bounded. No union bound over all physical heights is
+used for the high-\(Y\) event. These estimates pay a
+fixed power in the stated macro window and time band.
+At \(e=.7488\) and all three axis exponents \(.226\),
+the good term of (4) is \(H^{.75205714\ldots}\) and
+does not pay the \(.748\) budget; the present result
+gives a new range using the actual joint three-axis mass.
+Neither thinner central axes nor heights violating the
+actual \(Q_B\) cap are paid by this result. S01 remains open.
