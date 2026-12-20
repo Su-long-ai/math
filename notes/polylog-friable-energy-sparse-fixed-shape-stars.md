@@ -4197,3 +4197,124 @@ satisfy \(\min(a,b)>.2112\) and
 \(.4288<a+b<.4639\), alongside the previous signed
 joint menus and the two actual middle bands. This
 does not pay the interior or prove S01.
+
+
+### One actual seed and the exact visible CRT modulus
+
+There is a direct improvement of the small-center payment
+which does not use a large star. Keep the same frozen time,
+actual \(Q_B(H)\) gate and original \(X_B\). For the
+noncoincident two-representative source, with word centers
+\(T,T'\), retain the complete four-root seed
+\[
+        x,\ T-x,\ x+\Delta,\ T-x+\Delta .
+\]
+It recovers \(T,T'\) and the true \(\Delta>0\), and is one
+ordered strict \(\Delta\)-book pair. Thus the seed costs
+one actual \(O(Q_B)\) menu, also after the return below.
+The only other position to reconstruct is \(z=x+k\);
+its four roots are \(z,z+\Delta,T-z,T-z+\Delta\).
+Together these recover the original \(h=T-x-z\), \(k=z-x\)
+and both original oriented words.
+
+In this other position, split the roots into the two
+actual time sum-books, at \(T\) and \(T'\). Their within-book
+gcds are at most \(H^\zeta\) by the original source trim;
+all roots are at least \(H^u\), where
+\(u=.99999,\ \zeta=10^{-7}\).
+Return the whole book at the smaller ordinary center
+when its sum multiplicity is at most \(H^{.216}\).
+There is also a reflected version: split into
+\((z,T-z+\Delta)\) and \((z+\Delta,T-z)\), both of sum
+\(S=T+\Delta\), and return one when \(r_+(S)\le H^{.216}\).
+Use this version only on the same fairly colored source
+as above. Each reflected book is then red-blue and has
+internal gcd one. No coloring is needed for the time
+version. In either case write \(H^a\) for the upper
+returned-book menu, with \(a\le .216\).
+
+**Actual modulus, not an extra residue-density factor.**
+Let \(D\) be the squarefree product of the primes in the
+four other roots which either occur in the seed or occur
+in both of the two books of that split. Its true divisor
+menu is subpower: the latter primes divide
+\(S\Delta\) in the time split and \(\Delta TT'\) in the
+reflected split, and the seed is already known.
+The true assignments to the four affine slots are also
+subpower and prescribe one class for \(z\bmod D\).
+Let \(D_v,D_h\) be the actual supports of \(D\) in the
+visible returned and hidden books, respectively. Write
+\(d,g_v,g_h\) for their log exponents to base \(H\), with
+\(d\) belonging to \(D\). In particular \(g_v,g_h\le d\).
+
+Set \(s=.0446,\ A=s(2u-\zeta)\) and \(B_2=1/3-A\).
+For the fixed true residue address, the returned book has
+an actual two-slot AP bound
+\[
+             \ll H^{[B_2-d/3+s g_v]_++\varepsilon}.
+\]
+To prove it, force \(D_v\) in the auxiliary moment
+overcover. In that moment use the actual lcm of the
+current returned overlaps with \(D_v\) and the previous
+returned roots, with log exponent \(G\ge g_v\).
+The fixed residue of the visible book makes its
+intersection with \(D\) **exactly** \(D_v\): primes in
+\(D\setminus D_v\) do not divide either visible root
+anywhere in this class. The gcd of the overlap lcm
+with \(D\) is thus exactly \(D_v\), and the true
+combined modulus has exponent \(d+G-g_v\).
+Use the full smooth AP bound, including nonunit
+classes. The visible union outside the actual bank has
+log mass at least \((2u-\zeta-G)_+\log H\).
+The unsaturated exponent
+\((1-d-G+g_v)/3-s(2u-\zeta-G)\) decreases in
+\(G\); the saturated part costs at most exponent zero.
+The fixed-order moment beats the polynomial universe
+of real addresses as above. The upper event is
+downward monotone and still holds in the comparison
+palette. Here a zero exponent means \(H^\varepsilon\)
+candidates, not an empty set.
+
+**Compare this very menu with its hidden cost.**
+Return the whole seed and the visible book by the
+exact §19 comparison, retaining the original \(1/X_B\).
+The returned sum-row upper cap \(H^a\) persists in
+smaller palettes. The hidden union outside the actual
+return has log mass at least \((2u-\zeta-g_h)_+\log H\):
+all its primes in the seed or visible book were
+already included in \(D_h\). This is the actual fresh
+set for the comparison, so it is paid once.
+
+The paired exponent per strict seed, up to arbitrarily
+small fixed errors, is bounded by
+\[
+   \min\{a,[B_2-d/3+s g_v]_+\}-s(2u-\zeta-g_h)_+ .
+\]
+If the AP exponent clips to zero this costs at most
+zero. Otherwise \(d<B_2/(1/3-s)<2u-\zeta\);
+using \(g_v,g_h\le d\) the score is at most
+\[
+      \min\{\,a-A+sd,\ B_2-A-(1/3-2s)d\,\}.
+\]
+The two lines cross at \(d=(B_2-a)/(1/3-s)\).
+At \(a=.216\) the maximum is
+\(.131146728769\ldots\), strictly below the safe
+\(.13118\) and then \(.1312\). The tiny fixed precision
+and moment losses can be chosen inside that margin.
+The residue menu, the visible AP saving and the hidden
+fresh cost refer to the same actual four roots.
+
+This gives an uncolored payment for
+\(\min(r_+(T),r_+(T'))\le H^{.216}\), throughout the
+two middle windows. In the reflected version it gives
+a payment for \(r_+(S)\le H^{.216}\) in the **colored**
+collision receiver. For that version use cell Cauchy
+and then the existing fair-color averaging on the
+original \(Y\); there is no corresponding uncolored
+pointwise claim. Thus the prior lower native-center
+and reflection thresholds can be replaced there by
+\(.216\), without any large-degree star hypothesis.
+The actual signed joint menus, the center-sum upper
+restriction, and the other middle gates are unchanged.
+The remaining intersection, high \(Q_B\) and S01
+are not proved.
