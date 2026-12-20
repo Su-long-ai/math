@@ -2259,3 +2259,114 @@ is the one in the initial-clock note; the new input is
 the collective logarithmic reward compatible with its
 weighted Young norms. We do not bound the low-score
 near-top-bank remainder or prove S01 here.
+
+## 16. A genuinely long alias with a low-prime quotient
+
+**A positive term of the average-modulus upper bound, not a
+bound for general long aliases or the original source.**
+Keep the clock band, true height \(V^{a_0}\le H\le V\), and
+fixed bank of §15. In the squarefree, small-pair-gcd source
+complement, use only words with all actual roots at least
+\(H^{.999}\). If they fail the score threshold of §15, the
+sum of their endpoint log parts below \(L^{1.15}\) is
+\(<.452\log H\): on these primes the score per unit of
+logarithmic mass is \(.816(1/1.15-2/3)\). Consequently the
+actual completed root has a prime divisor product of size
+at least \(H^{.547}\) from the bank above \(L^{1.15}\).
+The genuine pair-gcd cut \(H^{.00003}\) allows removal of
+all three other root supports without losing the ability to
+select a true, private divisor \(q\in[H^{.54},yH^{.54}]\).
+Selection is made from the actual completed root, not from
+an independent stock. For a positive upper bound permit the
+whole preassigned smooth menu \(\mathcal Q\) in this range,
+of size \(H^{.18+o(1)}\), only after that selection is valid.
+
+Here is the norm ledger for this application. Put
+\(f(n)=t^{\omega(n)}\) on the actual full-bank squarefree
+macro roots through \(H\) and zero elsewhere, and let \(F\)
+be its true additive Fourier polynomial. Write
+\(\alpha=(1-2b)/3\), \(s_0=.999(2b/3)\).
+The source's literal union weight is bounded by the product
+weight times \(H^{.00002+o(1)}\) on its stated true gcd cut
+(\(6b\cdot.00003<.00002\)). In the selected completion, the
+fourth root's own \(f\)-weight is at most \(H^{-s_0+o(1)}\).
+After these two bounds, drop the fourth-root selection and
+the other source gates only as a **positive** enlargement
+to three completely smooth roots satisfying the actual
+congruence modulo their true \(q\). The original equality,
+including its same-gap condition, justified that inclusion;
+this step is not an equality of signed sums with the
+selection still inside. Discrete orthogonality gives the
+ternary sum with \(F(a/q)^2\overline{F(a/q)}\).
+Cauchy bounds its absolute value by \(B_2^{1/2}B_4^{1/2}\),
+where
+\[
+             B_\ell=\sum_{q\in\mathcal Q}\frac1q
+                            \sum_{a\bmod q}|F(a/q)|^\ell .
+\]
+The genuine nonzero pair differences in \(B_2\) recover
+\(q\) only on their \(H^{o(1)}\) divisor lists; the zero
+difference contributes \(|\mathcal Q|\sum_n f(n)^2\).
+Thus \(B_2\ll H^{2\alpha+o(1)}\), since the zero term is
+at most \(H^{.18+(1-4b)/3+o(1)}\). In \(B_4\) the alias is
+the *physical*, signed defect of the four auxiliary roots,
+\[
+                 \Delta=n_1+n_2-n_3-n_4=qj .
+\]
+It is not a replacement for the original same gap. These
+four auxiliary factors have the product weight from the
+displayed Fourier norm; the stronger literal union
+weight may bound them positively.
+
+### Use the actual low-prime part of the quotient
+
+In the indicated part of \(B_4\), require \(\Delta\ne0\) and
+require the \(L^{1.005}\)-smooth part of the real \(|j|\) to
+be at least \(H^{.458}\). From that part choose an actual
+divisor \(d\) in \([H^{.458},L^{1.005}H^{.458}]\), and put
+\(j_0=j/d\) with its real sign. The bounds \(|\Delta|\le2H\)
+and \(q\ge H^{.54}\) give \(0<|j_0|\le2H^{.002}\), and
+\(|\Delta|\ge H^{.998}\). These are **long** physical aliases,
+not aliases in a shrinking interval about zero. The true
+\(q,d,j_0\) menus have total exponent at most
+\[
+                .18+.006\cdot .458+.002=.184748.
+\]
+For \(d\) use Rankin at \(.006\), whose log Euler product
+is \(O(L^{1.005(1-.006)})=o(L)\). A greedy prefix is just
+a choice of one positive divisor of the genuine \(j\);
+enumerating all such triples is a positive overcount.
+After the choice of these labels the signed integer
+\(\Delta=q d j_0\ne0\) is determined.
+
+For a fixed signed \(\Delta\), the same true valuation
+expansion as §15 with \(\psi=1\) bounds the literal union
+weight of the shifted four-root count by \(H^{3\sigma+o(1)}\).
+Indeed after fixing the genuine divisibility labels, take
+the \(\ell^2\) pairing of the two \(\ell^{4/3}*\ell^{4/3}\)
+convolutions with **one actual integer translation by
+\(\Delta\)**. Translation preserves that norm. The Rankin
+and repeat Euler powers are at most \(.99985\) and \(.816875\)
+as in the uncharged prime range of §15. This auxiliary
+bound needs no pair-gcd trim, squarefreeness, or individual
+long-root cutoff. It is not a progression estimate.
+
+The indicated part of \(B_4\) is therefore at most
+\(H^{1.006648+o(1)}\) uniformly in the time dyad. Taking
+its positive Cauchy contribution with \(B_2\), then applying
+the actual completion weight and the **source** gcd debit
+above, gives exponent at most
+\[
+         \alpha+\tfrac12(1.006648)-s_0+.00002
+                          \le .747522\ldots < .748 .
+\]
+This pays this term of the sufficient macro receiver under
+the original finite measure and the unchanged \(X_B\),
+using its lower bound \(D_*\ge1\) for the absolute annealed
+upper. It is not a decomposition assigning a positive
+portion of the original source to particular aliases.
+The quotient condition is not forced, and general long
+aliases with a larger residual \(j_0\) are not paid. This
+condition also does not require a high perfect power in
+\(j\), and is different from §7's two tagged genuine old
+legs with a common quotient. S01 remains unproved.
