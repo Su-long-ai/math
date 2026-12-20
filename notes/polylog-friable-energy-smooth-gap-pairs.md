@@ -547,3 +547,100 @@ This is a growing-rank **absolute first-moment** estimate.
 It does not pay the smaller \(e^{L^{.89}}\)-type divisor
 scale or give a relative estimate for the same-gap square
 in the strict cross-coprime receiver of S01.
+
+
+### A quadratic subregion in the actual sparse clock
+
+**A restricted second-moment payment, not a bound for general
+thick rows.** Now freeze \(V\), \(L=\log V\),
+\(y\asymp L^{3/2}\) and a macro lower scale \(V^{c_0}\)
+for a fixed \(c_0>0\). Let \(B=B(t)\) be the actual
+Bernoulli old palette, \(t=L^{-b}\), \(0\le b\le .10\);
+use its squarefree stock. Use the true \(Q_B(H)\) of
+strict nonzero-gap words, \(N_H=|A_B(H)|\), and the
+same finite \(X_B=D_*+\int_1^V Q_B(H)\,d\nu(H)\)
+as in the [strict clock](polylog-friable-energy-strict-singleton-band-feedback.md).
+Let \(r_H(h)\) be the actual directed difference count.
+
+Take \(m\) as in (4). On an actual \((B,H)\) with
+\(V^{c_0}\le H\le V\), require both
+\[
+ \begin{gathered}
+   h\ne0\ \text{has an actual divisor }q\ge H^{1/m}
+      \text{ whose primes belong to } B,\\
+   r_H(h)\le
+       \big(1+Q_B(H)/N_H^2\big)\exp(c_1 L/m^2),
+ \end{gathered}                                               \tag{5}
+\]
+with a sufficiently small fixed \(c_1>0\).
+Then the actual Mellin integral of
+\(\sum_{h\ {\rm satisfying}\ (5)}r_H(h)(r_H(h)-1)\),
+divided by its own \(X_B\) and averaged in the true palette
+law, is \(O(\exp(-c_2 L/m^2))\) for some \(c_2>0\).
+Any positive restriction of these words, such as the
+filtered cross-coprime subfamily in the actual own-center
+window, satisfies the same payment.
+
+**The same actual sparse inventory supplies the input.**
+Put \(\alpha_b=(1-2b)/3\) and \(R=O(L/\log L)\).
+With probability \(1-\exp(-\Omega(L))\), the top bank of
+\(B\) contains \(\gg t y/\log y\) primes and
+\(\log\zeta_B(\alpha_b)=O(R)\).
+The former follows from the actual binomial count. For
+the latter the mean Euler log is \(O(t y^{1-\alpha_b}/\log y)
+=O(L/\log L)\). Primes \(\le L^{1/5}\) contribute
+\(o(R)\) deterministically. On the remaining primes each
+local log term is \(o(1/\log L)\), so the independent
+exponential moment at parameter \(\log L\) has log
+\(O(L)\). A sufficiently large fixed cutoff \(C R\)
+gives the claimed tail. This also bounds the full-power
+Euler product, so one may use Rankin and the true
+divisor-prefix progression estimate for this very palette.
+For all macro \(H\), products of
+\(\lfloor\log H/\log y\rfloor\) distinct actual top primes
+of \(B\) give \(N_H\ge H^{\alpha_b}e^{-O(R)}\).
+Indeed the logarithm of the top stock divided by the number
+selected is \((1/2-b)\log L+O(1)\) on these heights.
+
+The [true annealed initial-clock bound (3)](polylog-friable-energy-annealed-initial-clock.md)
+with \(\beta=1-\eta\) gives
+\({\bf E}_t E(A_B(H))\le V^{o(1)}H^{\beta-8b/3+o(1)}\).
+Here \(\beta-8b/3=3\alpha_b-\eta-2b/3\).
+Markov on the actual macro height dyads, and monotonicity
+between them with slack, therefore allow
+\(E(A_B(H))\le H^{3\alpha_b-\eta/4}\) simultaneously,
+with another \(\exp(-\Omega(L))\) probability loss.
+The constants are uniform on the stated \(b\)-interval.
+
+Now run (4)'s argument inside this actual \(B\), with
+\(B_1=Q^{\alpha_b}\), \(M=(H/Q)^{\alpha_b}\), and a
+fixed \(0<\theta\le\min_{b\in[0,.10]}\alpha_b\) in the
+LCM product moment. The label-prefix truncation also
+uses only primes of \(B\). The same explicit \(R\)
+pays Rankin, AP and literal-divisor errors, and the
+contradiction is now to \(H^{3\alpha_b-\eta/4}\).
+As \(\log H\asymp L\), this proves first-pair mass at most
+\(H^{2\alpha_b}e^{-c_3 L/m^2}
+ \le N_H^2e^{-c_4 L/m^2}\) on the first condition in (5).
+It is not yet a quadratic estimate.
+
+Multiplying this count by the second, actual row cap
+in (5), with \(c_1<c_4/3\), is the step that pays the
+quadratic term:
+\[
+ \sum_{h\ {\rm satisfying}\ (5)}r_H(h)(r_H(h)-1)
+        \ll (Q_B(H)+N_H^2)e^{-c_5 L/m^2}.
+\]
+In the finite integral, \(Q_B\) is in the actual \(X_B\)
+and \(N_H^2\) is paid by its same diagonal floor.
+On bad palettes the unexpanded strict subcount divided
+by \(X_B\) is at most one, so their probability suffices.
+There is no quotient of expectations.
+
+This uses a large **old-supported** divisor, not the
+missing-prime factorial measure of the earlier thin-row
+payment. The permitted row excess \(\exp(c_1L/m^2)\)
+is larger, but the divisor condition is substantial:
+a divisor only of size \(\exp(L^{.89})\), or large mainly
+through missing primes, does not meet it. There is no
+claim that the remaining thick energy is forced into (5).
