@@ -601,7 +601,7 @@ a missing count \(d\gg t^{-1}L^{.622}(\log L)^{3-\eta}\),
 and the hereditary condition. This is not a new power
 beyond \(.622\) or a bound on the remaining correlation.
 
-## 7. A cubic quotient payment at the two exact old heights
+## 7. A grouped power-shape payment at the two exact old heights
 
 This pays a shaped part of the distinct-label receiver, not its
 general thick rows. Use the same \(V,L,y,\lambda\)
@@ -646,79 +646,103 @@ The common denominator stays inside the expectation.
 
 The older [weighted Johnson ledger, §1](polylog-friable-energy-weighted-johnson-singleton-receiver.md#1-replace-the-literal-worst-multiplicity-by-a-true-quotient-norm)
 pays its repeated-quotient square in the larger same-\(H/P\)
-receiver and reduces to its singleton sector. Here the new
-payment also applies when \(p,q\nmid j\).
+receiver and reduces to its singleton sector. The payment below also applies when \(p,q\nmid j\).
 
-**A cubic quotient test without a maximum difference row.**
-Take \(\lambda=.748\) and choose the allowed regularizer
-exponent \(\kappa_d=.9995\) in \(D_*=\exp(L^{\kappa_d})\).
-The whole portion of (9) admitting \(|j|=v n^3\), where
-\(v,n\) are positive \(y\)-smooth integers and \(v\le H^{.01}\),
-is paid. This is an actual cube times a small factor, not just
-a 3-full part of an arbitrary difference.
-
-For a finite stock \(A\subset[1,H]\) and a set \(S\) of true
-positive gaps of the form \(qv n^3\) with \(q,v\) fixed,
-put \(P_k=A\cap(A+k)\). Transpose the two actual witnesses
-of each \(h\) using their physical transverse difference \(k\):
+**Recover the scalar label from a two-edge count.**
+Fix an actual stock \(A\subset[1,H]\), a positive integer \(q\),
+and a single integer \(a\ge2\). A fixed menu of \(K\) distinct
+positive integer labels \(\ell\) gives positive gap sets
+\(S_\ell=\{q\ell n^a\le H:n\in\mathbb N,\ n\ge1\}\). Then
 \[
- \sum_{h\in S}r_A(h)^2
- =\sum_k\sum_{h\in S} r_{P_k}(h)
- =\sum_k\int_{\mathbb T}|F_{P_k}(\xi)|^2\overline{F_S(\xi)}\,d\xi.
-\]
-The \(k=0\) term is included; there is no \(h=0\) in \(S\).
-A fixed nonzero difference of cubes has divisor-many ordered
-positive representations: the nonzero divisor \(n-n'\) fixes
-the difference of the two arguments, and the resulting equation
-is strictly monotone on their positive range. Thus
-\(\|F_S\|_4\ll_\epsilon H^\epsilon |S|^{1/2}\), also accounting
-for the literal zero difference of \(S\). Interpolating
-\(F_{P_k}\) between \(L^2\) and \(L^\infty\) gives
-\(\|F_{P_k}\|_{8/3}^2\le |P_k|^{5/4}\).
-Use \(\sum_k r_A(k)^{5/4}\le |A|^{3/2}E(A)^{1/4}\)
-by Hölder. Consequently
-\[
- \sum_{h\in S}r_A(h)^2
- \ll_\epsilon H^\epsilon |S|^{1/2}|A|^{3/2}E(A)^{1/4}.
+ \sum_\ell\sum_{h\in S_\ell}r_A(h)^2
+ \ll_\epsilon K|A|^2+H^\epsilon\sqrt K\,|A|E(A)^{1/2}.
  \tag{11}
 \]
-Negative \(j\) is identical by symmetry. Work at the
-actual height \(H/p\) on the first side of (9), and \(H/q\)
-on the second; use \(2ab\le a^2+b^2\) and swap the sides.
-Overcounting multiple \(v\) representations is positive.
-On the first side, \(n\le (H/(pqv))^{1/3}\). With
-\(\sigma=.334\) and \(\zeta_y(\sigma)=\prod_{\ell\le y,\ \ell\
- {\rm prime}}(1-\ell^{-\sigma})^{-1}\), Rankin gives
-\[
- \sum_{v\le H^{.01},\ v\ {\rm smooth}} |S_{q,v}|^{1/2}
- \le \zeta_y(\sigma)^{3/2}
-             H^{\sigma/6+.01(\sigma-\sigma/6)} .
-\]
-Together with the Rankin count of \(A_B(H/p)\), (11)
-bounds this pair of labels by
-\(C_\epsilon\zeta_y(\sigma)^3 H^{a+\epsilon}E_B(H/p)^{1/4}\),
-where \(a=3\sigma/2+\sigma/6+.01(\sigma-\sigma/6)=.55945\).
-Hölder in the original \(H\) measure gives
-\((p^{-\lambda}\mathcal M_B(V/p))^{1/4}\) times an absolute
-constant, since \(4(a+\epsilon)/3<\lambda\) for small fixed
-\(\epsilon>0\). The absolute integral starts at \(1\);
-it is bounded, not itself small. In the remaining ratio
-the factor \(X_B^{-3/4}\) beats \(\zeta_y(\sigma)^3\), since
-\(1.5(1-\sigma)=.999<\kappa_d\).
-The entire literal \(m^2\) label menu is also absorbed by
-this margin, so (10) holds for this part.
+The sum over labels is a positive upper bound for any union;
+there is no need for unique representations of a covered gap.
 
-For a finite nonrepeat example, take \(V=10^8,\ y=79\) and
-omit \(p=5,\ q=7\) from the old squarefree palette. The old
-pairs \((2201,689)=(31\cdot71,13\cdot53)\) and
-\((2117,1037)=(29\cdot73,17\cdot61)\) have differences
-\(7\cdot216\) and \(5\cdot216\), respectively. At \(H=14819\)
-both true shortened heights admit them, and \(j=216=6^3\)
-contains neither label. The example shows non-emptiness only.
+To prove (11), transpose the two actual witnesses of \(h\) by
+their true transverse difference \(k\). For \(P_k=A\cap(A+k)\)
+the left side is \(\sum_k B_k\), where \(B_k\) counts
+\((x,z,\ell)\) with \(x,z\in P_k\) and \(x-z\in S_\ell\).
+Here \(k=0\) is legitimate, and \(h=0\) is absent.
+Write \(M=|P_k|\), and for fixed \((z,\ell)\) let \(b_{z,\ell}\)
+be the number of its possible \(x\). If \(x\ne x'\) share this
+same \((z,\ell)\), then \(q\ell\mid x-x'\). The nonzero true
+difference recovers \(\ell\) at divisor cost. Once \(\ell\)
+is fixed, \(n-n'\) divides \((x-x')/(q\ell)\) and is nonzero;
+with this signed difference prescribed, the difference of
+the two positive \(a\)-th powers is strictly monotone in the
+smaller argument. Thus \(n,n'\), and then \(z\), are recovered
+with \(H^\epsilon\) choices per distinct ordered pair
+(after reducing \(\epsilon\) in the divisor bounds). This
+charges \(\sum_{z,\ell}b_{z,\ell}(b_{z,\ell}-1)\ll_\epsilon
+H^\epsilon M^2\) on the **whole** menu, not once per label.
+Cauchy over at most \(MK\) boxes gives
+\(B_k\ll KM+H^\epsilon\sqrt K\,M^{3/2}\).
+Finally \(\sum_k M=|A|^2\) and
+\(\sum_k M^{3/2}\le |A|E(A)^{1/2}\).
+
+**Application to the actual common quotient.**
+Every positive \(y\)-smooth squarefull integer has the
+form \(u^3w^2\), with \(u\) squarefree, \(u,w\) both
+\(y\)-smooth and not required to be coprime. We pay the
+portion of (9) where \(|j|=b u^3w^2\) with these conditions
+and any integer \(1\le b\le H^{.01}\). In particular this
+pays every actual \(y\)-smooth squarefull common quotient
+(take \(b=1\)). It does not assert that either physical gap
+\(qj,pj\), or the marked physical difference \(pqj\),
+is squarefull.
+
+Since \(b u^3 w^2\le H\), one has
+\(\min(u,w)\le H^{1/5}\). Split into two positive upper
+bounds, with scalar \(\ell=b u^3\) and exponent \(a=2\),
+or \(\ell=b w^2\) and exponent \(a=3\). Each menu of
+distinct actual scalar values has size at most
+\[
+ K(H)\le H^{.01}\zeta_y(\sigma)H^{\sigma/5},\qquad
+ \zeta_y(\sigma)=\prod_{\substack{r\le y\\r\text{ prime}}}
+                            (1-r^{-\sigma})^{-1}.
+\]
+The initial factor is omitted when \(b=1\). The power variable
+in each receiver may be enlarged to all positive integers;
+each original quotient is still covered at its literal value.
+
+Apply \(2ab\le a^2+b^2\) to each actual product in (9).
+The two sides give the same upper estimate after swapping
+the ordered labels; negative \(j\) is counted by symmetry.
+On the first side keep exactly \(A=A_B(H/p)\) and the gaps
+\(qj\); on the second keep \(A=A_B(H/q)\) and \(pj\).
+With \(\sigma=.334,\ \lambda=.748\) and
+\(\kappa_d=.9995\), the Rankin bound on \(N_B(H/p)\) yields
+an absolute \(K(H)N_B(H/p)^2\) integral of size
+\(\exp(O(L^{.999}))\). Its height exponent before subtracting
+\(\lambda\) is \(2\sigma+\sigma/5=.7348\) for \(b=1\),
+and \(.7448\) with the full \(b\)-menu. For the second
+term of (11), Cauchy in the same \(H\) measure uses this
+same absolute integral (with \(H^{2\epsilon}\), still
+subcritical) and the actual energy integral
+\(p^{-\lambda}\mathcal M_B(V/p)\). The absolute integrals
+begin at 1 and are bounded after extracting the frozen
+Euler factors, not small in themselves. After division
+by \(X_B(V)\), the first term uses \(X_B^{-1}\) and the
+second \(X_B^{-1/2}\); the same \(D_*\) absorbs these Euler
+factors and the whole \(m^2\) label menu. Thus (10) holds
+for this sector. This also includes the former cubic
+predicate \(|j|=v n^3\) with \(v,n\) both \(y\)-smooth
+and \(v\le H^{.01}\), by taking \(b=v\) and splitting \(n\)
+into its squarefree and square parts.
+
+For a finite nonrepeat, noncube example take \(V=10^8,\ y=79\)
+and omit \(p=5,\ q=7\) from the old squarefree palette.
+The two old pairs \((1541,533)=(23\cdot67,13\cdot41)\) and
+\((1349,629)=(19\cdot71,17\cdot37)\) have differences
+\(7\cdot144\) and \(5\cdot144\). At \(H=9443\) both true
+shortened stocks admit them, and \(j=144\) is squarefull
+and contains neither label. This only shows non-emptiness.
 
 The exponent tests in [the power-full gaps note](polylog-friable-energy-power-full-gaps.md)
 use a maximum row cap or a first-moment progression estimate.
-Here the true \(k\)-transpose and Hölder control the weighted
-second moment on the same cubic shape. There is no claim that
-a general thick quotient has this shape, and the remaining
-distinct-label mixed estimate is still open.
+In (11) the two-edge count reduces the actual scalar menu
+in a second-moment bound. No argument here forces the remaining
+thick quotients into this representation.
