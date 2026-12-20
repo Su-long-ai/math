@@ -3802,3 +3802,125 @@ normalized short-scale tails to supply better **actual**
 witnesses in its complement. It does not pay
 \(H^{.216}<r_A(\Delta)<H^{.22465}\), general high \(Q_B\),
 or the S01 main claim.
+
+
+### A second necessary band at the true reflection center
+
+Keep the same sample clock, true \(Q_B\) gate, original
+root trims and original finite \(X_B\). For a two-representative
+configuration with lower start \(x\) and upper start
+\(x+\Delta\), define the physical cross-center sum
+\[
+                   S=2x+h+k+\Delta .
+\]
+The map \(z\mapsto S-z\) sends the lower four roots to
+the four upper roots in reverse order. This is a counting
+identity only: the original two oriented \(C_\perp\) tests
+are unchanged. Given \(S,x,h,k\), the original positive
+\(\Delta\) is uniquely recovered. The lower word belongs
+to the true reflected stock
+\[
+ P_S^+=\{z\in A_B(H):S-z\in A_B(H)\},\qquad
+ N_S=r_+(S)=|P_S^+|.
+\]
+For fixed \(S\), the collision therefore injects into the
+ordinary energy of this stock. Discard the original
+\(O(Y)\) numerical coincidences as before.
+
+Use the **strict** sum menu. With \(N=|A_B(H)|\), Parseval
+and the actual diagonal give
+\[
+ \sum_S\bigl(r_+(S)^2-2r_+(S)
+                   +{\bf1}_{S=2a,\ a\in A_B(H)}\bigr)
+      = E(A_B(H))-2N^2+N=Q_B(H).
+\]
+All summands are nonnegative, and at \(r_+(S)\ge4\)
+each is at least a fixed multiple of \(r_+(S)^2\).
+The noncoincident source has \(N_S\ge8\).
+Thus both the quadratic weight at the source and the
+number of qualifying labels in the compared palette
+can be charged to the same strict \(Q_B\).
+
+**Low reflection rows.** For a fixed \(S,h\), the auxiliary
+book at \(z\) has roots \(z,z+h,S-z,S-z-h\). Each of
+the direct and reflected layers inherits the actual
+within-word gcd and macro-root cuts. Their cross-layer
+common content has primes in
+\(\operatorname{rad}|S(S-h)(S+h)|\), with \(S>h\).
+The four roots have slopes \(\pm1\); the true residue
+classes and high-content bound of the preceding auxiliary
+book argument apply with those signs. A bad auxiliary
+book costs its actual opposite book in \(P_S^+\), just
+as before. Summing the bad-side cap uses
+\(\sum_v r_{P_S^+}(v)\le N_S^2\) and then the strict sum
+quadratic weight. Thus the cross-content trim at \(H^{.100}\)
+and the subsequent \(.101\) greedy-overlap test carry over.
+
+Return both true anchor points \(x,x+h\) in \(P_S^+\)
+and one literal \(P_S^+\) point per leaf. A prime
+occupying both points of a leaf divides one of
+\(h,S-h,S+h\), so the same prime-by-prime averaging
+has the same single \(3\log H/2+O(1)\) extra debit.
+The anchor points do not form the same unordered sum
+pair, since \(S-2x-h=k+\Delta>0\); neither is a
+midpoint because numerical cross-copy coincidences were
+discarded. All four anchor roots therefore persist
+distinct in the compared palette. The upper gate on
+\(N_S\) is inherited under shrinking and the two returned
+anchor points certify \(N_S\ge4\) there. At fixed \(S\),
+the two anchor points recover \(x,h\), and a returned leaf
+point and its bit recover \(k_i\); then the actual
+\(\Delta_i=S-2x-h-k_i\) is determined. In particular it
+is not assumed constant across the leaves of this star.
+The same \(N_S^{n+2}2^n\) menu, \(n=2048\), gives the
+exponent \(.13105138748\ldots\) at \(N_S\le H^{.2144}\),
+with one \(Q_B/X_B\). The source comparison is unchanged.
+
+**High reflection rows.** For fixed original \(x,h,k\),
+a true high leaf label can instead be its \(S\):
+it determines \(\Delta\), hence its actual higher word.
+All the direct same-cell star counts retain their original
+orientation. For \(N_S\ge H^{.226}\), the two-form
+small-root and large-gcd witness estimates use the actual
+sum row, with signed forms \(z,S-z\) and actual \(d\mid S\).
+The strict sum formula above bounds the retained high label
+menu. This gives the same direct high-witness bound.
+
+For \(H^{.22465}\le N_S<H^{.226}\), use the preceding
+bridge on the **sum** witness row. Three distinct starts
+in a genuine row of \(P_S^+\) give the six moving
+forms \(a_i+j,S-a_i-j\). Same-slope forms are distinct,
+and opposite forms with identical zero could not both
+be positive; numerical coincidences in a nonempty shape
+are allowed by the §20 cap. The same first/third
+interpolation gives the bad-row energy factor
+\(H^{.1458666667+\varepsilon}N_S^2\). The mixed small-root
+Parseval bound applies to actual sums as well (an
+absolute factor covers either endpoint). If the actual
+gcd is large, divide both roots by the genuine \(d\mid S\)
+and erase its squarefree support once. The shortened
+sum energy is bounded by the same full \(E_C(H/d)\), so
+the finite-height substitution, weighted Rankin and
+the original \(1/X_B\) give the same bad-row integral
+exponent \(.130906667+\varepsilon\). The good sum rows
+have the real \(H^{.96}\), \(H^{.034}\) witness cuts,
+and the direct \(256\)-leaf recovery uses only their own
+returned union. Its exponent remains \(.1309578126\ldots\).
+Neither branch spends the saving of the other.
+
+Consequently the source comparison can discard both
+\(r_+(S)\le H^{.2144}\) and \(r_+(S)\ge H^{.22465}\)
+in addition to the paid ends on the original true
+\(\Delta\). These uncolored reflection upper counts can
+also overcount the corresponding pieces of the colored
+clone receiver. The remaining witness in that receiver
+must satisfy **both**
+\[
+        H^{.216}<r_A(\Delta)<H^{.22465},\qquad
+        H^{.2144}<r_+(2x+h+k+\Delta)<H^{.22465}.
+\]
+The first lower deletion still uses the fair-color
+average of the original source, not an uncolored low
+collision upper bound at \(.216\). This second real
+band restricts what remains; it does not pay the
+intersection, general high \(Q_B\), or S01.
