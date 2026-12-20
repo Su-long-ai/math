@@ -1328,3 +1328,165 @@ mass must leave the central regime. The remaining angle integral
 is still signed; it cannot be put through the positive
 backward word charging of (17) as if it were a positive set of
 integer words.
+
+
+## 12. A filtered cross-coprime receiver on the same middle clock
+
+**A narrower sufficient receiver, not an estimate for that receiver
+or a proof of S01.** The finite cross-coprime comparison can be used
+*after* the positive four-mark reversal in §10, but not by carrying
+a particular original four-word or its exact labels through Cauchy.
+The physical height changes in the comparison are retained.
+
+Use the same frozen \(V,y\), \(\lambda\), \(D_*\), true clock, and
+\(X_B,\mu_B\) as in §10. Put
+\[
+ \kappa=(5-3\lambda)/4,\qquad Z=L^\kappa/\log L.
+\]
+Fix \(\kappa<a<1\), \(0<\epsilon<1-\kappa\), and
+\(K=\lfloor L^{1-\epsilon}/\log L\rfloor\). Let \(J\) be an
+eligible menu contained in \([L^{a_0},y]\) for some fixed \(a_0>0\).
+For example one can take all primes above \(L^{a_0}\) for fixed
+\(0<a_0<3/(3-\lambda)\), paying lower original singleton bands
+by §3. This uses a restriction of the original prime menu before
+forming §10's \(U_B(H)\), not a change of inventory or law.
+
+For \(1\le U\le V\) use the genuine ordered books
+\((x,z),(x',z')\in A_B(U)^2\) with
+\(x-z=x'-z'>0\) and \((x,z)\ne(x',z')\). Add the two restrictions
+\[
+             \gcd(xx',zz')=1,\qquad
+             s_i(w;J)\ge K/2\quad(1\le i\le4),
+\]
+where \(s_i\) is the four-slot private count in (16), now for
+the **output** word \(w\). Write \(\mathcal C_B\) for the
+integral of this filtered cross-coprime count with the same
+finite Mellin weight and
+\(\lvert\log U-\mu_B\rvert\le3L^a\).
+The coprime orientation is the one in
+\(\texttt{crossCoprimeGapEnergy}\) in
+[the finite Lean comparison](../GoldbachResearch/SmoothEnergy/CrossCoprime.lean).
+This section does not change that formal theorem or its
+unproved pointwise hypothesis.
+
+Let \(\mathcal R_B\) be the positive **reverse** moment in (16),
+restricted to \(s_i(w;J)\ge K\) for all four slots and to
+\(\lvert\log H-\mu_B\rvert\le2L^a\), with the actual
+\(\prod_i s_i(w;J)\) weight. For fixed \(C,\lambda,a,a_0,\epsilon\)
+there are fixed \(C_1,c_1>0\) such that
+\[
+       \mathcal R_B
+       \ll D^4\big(e^{C_1 Z}\mathcal C_B+e^{-c_1 Z}X_B\big),
+       \qquad D\ll L/\log L .                                \tag{20}
+\]
+The constants and estimate are uniform in the real palette.
+Here the regularizer in §10 has exponent strictly above
+\(\tfrac32(1-\lambda/2)\), and serves for the color diagonals
+as well.
+
+**A filter which survives the first Cauchy.** At fixed actual
+\(H,h>0\) call a book eligible if *each* endpoint has at least
+\(K\) primes of \(J\) absent from its own mate.
+Both books of any word counted in \(\mathcal R_B\) are eligible.
+Drop the original matching of their private labels and bound its
+weight by \(D^4\). Up to the two orientations of \(h\), the
+remaining positive count is bounded by the square of the number of
+eligible books; the added identical books are dealt with below.
+
+Use the deterministic prime weights \(w\), the divisor maximum
+\(\mathcal A_\delta\), and the Euler budget \(\mathcal B_\delta\)
+of the [prime-balanced comparison](polylog-friable-energy-prime-balanced-coprime-envelope.md#1-the-literal-divisor-and-true-height-budgets).
+In particular \(\mathcal A_\delta,\mathcal B_\delta\le e^{O(Z)}\)
+for \(\delta=0,1/\log L\). If \(n_g\) is the true eligible
+book count with actual internal gcd \(g\mid h\), weighted Cauchy
+bounds its square over all gcds by
+\(\mathcal A_0\sum_{g\mid h}w(g)^{-1}n_g^2\).
+It is this **positive right-hand side**, not a proposed
+wordwise injection preserving a mixed-gcd pair, that is used.
+
+Every book after division by \(g\) is primitive. The two
+within-book private sets are unchanged, because a prime dividing
+only one endpoint cannot divide \(g\). For each fixed \(g\)
+the gap is \(h/g>0\) and the height is \(H/g\); the quotient book
+belongs to the old stock at that true height. We can positively
+allow the entire same palette \(B\) at the shortened height.
+The upper height endpoint is \(V/g\le V\), and the
+substitution costs \(g^{-\lambda}\). There is no term of
+height below one. Put \(G=\exp(C_2 L^\kappa)\), with a large
+fixed \(C_2\). For \(g>G\) simply enlarge to the entire
+shortened energy, so the tail is at most
+\[
+       \mathcal A_0\mathcal B_{1/\log L}
+                 G^{-1/\log L}\,O(X_B).
+\]
+For \(g\le G\), the true shortened height stays in the output
+window because \(2L^a+\log G\le3L^a\) for large \(L\).
+The center is still \(\mu_B\) of the same palette and original
+finite denominator.
+
+**Retain private counts after coloring, not before transposition.**
+In the fixed primitive eligible book row, apply the fair prime
+coloring with compensation \(2^{\omega(x)+\omega(z)}\)
+to the books whose first endpoint is red and second endpoint
+blue. Each eligible book has mean compensated weight \(1\);
+Jensen bounds the square of their total count by the colored
+second moment. Expanding gives precisely the compatible
+cross-coprime pairs and weights \(2^{\omega(r)+\omega(s)}\),
+where \(r=\gcd(x,x')\), \(s=\gcd(z,z')\) in the actual shortened
+row. Neither the eligibility filter nor Jensen requires retaining
+the original four-slot labels. For identical books the color
+weight is \(2^{\omega(x)+\omega(z)}\); the integrated diagonal
+is bounded using \((\sum_{n\in A_B(U)}2^{\omega(n)})^2\).
+Weighted Rankin at a fixed \(1/3<\sigma<\lambda/2\) with
+\(\tfrac32(1-\sigma)\) strictly below the floor exponent,
+even after the outer \(e^{O(Z)}\) loss, pays this diagonal
+relative to the same \(X_B\).
+
+For distinct compatible books \(r,s\) are coprime and the
+true transverse difference is a nonzero multiple \(rsj\).
+Pay \(rs>G\) by the positive tail (3) of the prime-balanced
+comparison, enlarging out of the eligibility and window masks
+only there. It costs at most
+\(G^{-1/\log L}e^{O(Z)}X_B\) **including** the outer comparison
+loss. Choose the common fixed \(C_2\) large enough to pay both
+tails. For \(rs\le G\), the weight \(2^{\omega(rs)}\) is
+\(e^{O(Z)}\). A within-book private prime can lose four-slot
+privacy only in the same-shore mate of the other book:
+cross-shore sharing is now excluded. Thus at most
+\(\log G/(a_0\log L)=O(L^\kappa/\log L)=o(K)\) such primes can
+be lost per endpoint. Each remaining output slot has at least
+\(K/2\) true private \(J\)-primes. Its actual shortened positive
+count is bounded by \(\mathcal C_B\) with its finite upper limit,
+and summing the \(g^{-\lambda}/w(g)\) weights costs
+\(\mathcal B_0\), not a new gcd menu. This proves (20).
+
+**What is still required.** Use the good-palette/source-window
+argument of §10 for the true positive fourth-moment source,
+including its separate bad-palette payment, then reverse to the
+same \(2L^a\) window defining \(\mathcal R_B\). With this choice
+of \(K\), the weak-slot part of (16) already costs
+\(O(L^{1-\epsilon/4})\) by §10. A sufficient new estimate on each
+actual remaining middle time dyad \(I\), with the common
+\(\lambda\) and sequence of §10, is for some fixed \(\nu>\kappa\)
+\[
+    \frac1{|I|}\int_I {\bf E}_t\!
+         \left[\frac{\mathcal C_B}{X_B}\right]dt
+             \ll \exp(-L^\nu).                               \tag{21}
+\]
+For example a sufficiently large constant in \(\exp(-C_3 Z)\)
+would also suffice. After (20), Jensen on the already normalized
+expectation and then on each real time dyad pays the fourth root.
+On these dyads \(dt/t\) is comparable to the normalized time
+measure; the \(O(\log L)\) total logarithmic length, \(D\), and
+the loss in (20) are all absorbed. The end intervals remain
+paid by the *original* drift estimates, not by extending (21)
+to them. No ratio of expectations is used.
+
+Thus this clock route needs the joint bound only on actual random
+middle-clock palettes, in a window centered by their own finite
+norm, and on cross-coprime words rich in genuine four-slot
+private primes. Neither the original nonzero gap nor its exact
+explicit labels are asserted to survive the two comparisons.
+In particular (21) is a proposed normalized contraction of
+this narrower receiver, **not** a proved bound or a claimed
+consequence of the existing formal pointwise implication.
