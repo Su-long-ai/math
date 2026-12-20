@@ -2588,3 +2588,108 @@ from an entropy of the independent one-root stock, a single
 favorable \(q\), or separately reselected sources for each \(q\).
 The needed small projection entropy is not forced by the
 preceding results; this does not prove S01.
+
+## 19. A top-prime dictionary determined by earlier actual roots
+
+**An absolute payment for a prime-support condition, not for the
+general high-projection sector.** Retain the frozen \(L=\log V\),
+\(y\ll L^{3/2}\), \(V^{a_0}\le H\le V\), \(t=L^{-b}\),
+\(b\in[.0669,.0671]\), and the macro, squarefree, small-pair-gcd
+source of §16. In particular every true root is in
+\([H^{.999},H]\) and every pair gcd is at most \(H^{.00003}\).
+The word still has its original integer equation and its original
+literal \(t^{|\cup_i\operatorname{supp}(n_i)|}\) weight.
+
+Expose three specified slots in any fixed order. At step \(i\) let
+\(\mathcal B_i\) be a set of primes in
+\([cL^{3/2},CL^{3/2}]\cap[2,y]\), where \(0<c<C\) are fixed.
+The bank can depend on all the earlier **actual** exposed roots and
+on the fixed clock and height, but not on the current or any later
+root. Uniformly over histories assume
+\(|\mathcal B_i|\ll L^{3/2-\sigma_i}\), with fixed
+\(0\le\sigma_i<3/2\); an uncharged slot has \(\sigma_i=w_i=0\).
+Require for each charged slot
+\[
+ \log\!\prod_{\substack{p\mid n_i\\p\in\mathcal B_i}}p
+          \ \ge w_i\log H,\qquad 0\le w_i\le1 .
+\]
+Indices here refer to the exposure order, not the signs in the
+original equation. The absolute annealed source mass on this
+sector is at most
+\[
+ H^{\,3\alpha-s_0+.00002-\frac23\sum_{i=1}^3\sigma_iw_i
+                  +\epsilon'+o(1)},\qquad
+ \alpha=(1-2b)/3,\quad s_0=.999(2b/3),                         \tag{29}
+\]
+for any fixed \(\epsilon'>0\). As throughout this positive
+source bound, the parameter \(o(1)\) is uniform over macro heights
+and the given time band.
+
+To see the bound, use the §16 literal-weight debit first.
+At a fixed preceding history apply squarefree Rankin to the
+current old root with the extra factor
+\(\prod_{p\mid n_i,\,p\in\mathcal B_i}p^{\mu_i}\).
+For charged slots take \(a=\alpha+\epsilon\) and
+\(\mu_i=2\sigma_i/3-\epsilon\ge0\), with \(\epsilon>0\) sufficiently
+small; for uncharged slots set \(\mu_i=0\).
+The current-slot \(f=t^\omega\) mass is bounded by
+\[
+ H^{a-\mu_i w_i}
+ \prod_{p\le y}\bigl(1+t p^{-a+\mu_i1_{p\in\mathcal B_i}}\bigr).
+\]
+The unmodified portion of the Euler log is
+\(O(L^{1-3\epsilon/2})\), using
+\(a=(1-2b)/3+\epsilon\); the bank portion is
+\(O(L^{3/2-\sigma_i-b-\frac32(a-\mu_i)})
+=O(L^{1-3\epsilon})\) in a charged slot, by the actual cardinality
+and the comparability of its primes to \(L^{3/2}\).
+This is a uniform \(H^{o(1)}\) bound on each Euler factor product.
+
+Only then sum from the last exposed slot back to the first,
+using each uniform conditional upper bound on its own history.
+The unexposed fourth root is recovered uniquely, if it exists,
+using its coefficient \(+1\) or \(-1\) in the true original
+equation. Its own \(f\)-weight is at most \(H^{-s_0+o(1)}\).
+This retains the same physical equal sum for all source words
+and only enlarges positively when dropping the other selection
+gates. It requires neither independent roots nor an enumeration
+of the set of possible banks. A bank selected after seeing the
+current root would not justify this summation. The three
+Rankin margins contribute at most \(6\epsilon\), which can be
+taken below \(\epsilon'\). This proves (29).
+
+For one application, from an earlier genuine root \(z\) form the
+bank of top primes within real distance \(L^{.35}\) of any
+actual top prime factor of \(z\). There are \(O(L/\log L)\)
+such factors of \(z\) and \(O(L^{.35})\) candidate integers
+per neighbourhood, so the bank has size
+\(O(L^{1.35}/\log L)\). No common prime divisor of the two
+roots is needed. A later exposed root having at least
+\(.8\log H\) of its logarithmic height in this bank gives
+\(\sigma_i=.15,\ w_i=.8\) in (29), hence exponent at most
+\(.7416646+\epsilon'+o(1)\), uniformly at the worst \(b=.0669\).
+This is paid under the same finite \(H^{-.748}dH/H\)
+with the original \(X_B\ge D_*\), not a comparison to a new
+normalizing expectation. The at most 24 slot orders cost only an absolute
+factor; more than one dependence on earlier roots is also
+allowed by the same conditional summation.
+
+For a finite example take \(L=60,\ y=464,\ H=59835467\) and
+the true strict word
+\[
+ 59299813+59835467=59536201+59599079.
+\]
+The four prime triples, in this displayed order, are
+\((307,419,461),(311,421,457),(359,383,433),(349,389,439)\).
+They are pairwise disjoint, all four roots lie in
+\([H^{.999},H]\), and \(H\ge V^{.29}\).
+After exposing \(59835467\), the entire top support of
+\(59299813\) lies in its \(60^{.35}\) neighbour bank,
+with logarithmic fraction \(>.9994\); the §15 score is
+\(<.0635\log H\). This just checks that close supports of
+distinct primes are compatible with the actual gates even
+on the low-score side. It is not an asymptotic coverage
+claim. Unlike the preset bank tail, the dictionary here is
+indexed by earlier true roots, and unlike the §15 reward
+it need not privilege smaller primes. No prime-neighbour concentration is known to be forced
+on the general survivor, and S01 remains open.
