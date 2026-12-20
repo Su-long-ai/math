@@ -1433,3 +1433,81 @@ does not pay the \(.748\) budget; the present result
 gives a new range using the actual joint three-axis mass.
 Neither thinner central axes nor heights violating the
 actual \(Q_B\) cap are paid by this result. S01 remains open.
+
+
+### A mixed real-address count for three multiplicities at least \(H^{.2225}\)
+
+The lower thresholds in (8) can be replaced simultaneously
+by \(H^{.2225}\) on the same actual \(Q_B(H)\le H^{.7488}\)
+layer and with the same other source conditions.
+Use 32 ordered words in each true \((h,S)\)-cell. The
+cell menu now has size \(O(H^{.6076})\); discard cells of
+size below \(H^{.1402}\) as before. Exclude only literal
+shared roots (a bounded set of starts at each step).
+The same tuple lower bound has exponent
+\(32(.74785)-31(.6076)=5.0956\).
+
+Let \(\gamma_j\) be the log-base-\(H\) of the actual lcm
+of the \(j\)th word's gcds with the product of all earlier
+roots. Each word contributes at least \(A=3.99582\)
+units of prime-union log mass before those between-word
+overlaps; the \(j\)th overlap subtracts exactly
+\(\gamma_j\) from its own contribution. Set
+\(s=2(.0669)/3=.0446\). Persist the actual \(h,k_1\)
+and only those later \(k_j\) for which
+\(\gamma_j<.0578\). This set is fixed from the original
+tuple before auxiliary thinning. For these labels use
+the preceding witness argument with overlap threshold
+\(.2305\); the rejected exponent is at most
+\(\alpha_{\max}(1-.2305)=.2221803\ldots<.2225\).
+Use the retained multiplicity threshold \(H^{.22249}\).
+The old log cap is \(.2305\) for each persisted label
+plus \(.001\) in total, taking \(v\le .001/(8\cdot32)\).
+As before this has \(H^{-o(1)}\) joint probability
+with all retained labels, even for overlapping witness
+lists. Set \(D=.7488-2(.22249)=.30382\).
+
+Condition on \(B_0\) as before. Decode the first word
+from its \(h,k_1,x\), recovering the real \(S\). For a
+low-overlap extension \(k_j\), charge the persistent
+menu \(H^D\) and then use the exact \(x_j=(S-h-k_j)/2\).
+For a high-overlap extension, the previous full roots
+are already fixed in that branch of the count.
+The four genuine gcds with their product cost only a
+divisor menu, and impose one class on \(x_j\) modulo
+their lcm. The full frozen smooth AP bound gives
+\(H^{(1-\gamma_j)_+/3+o(1)}\), including nonunit classes
+by dividing the gcd of the residue and the step. This
+step does not charge a \(B_0\) address for \(k_j\) or
+assume a sparse-palette AP cap for these unknown roots.
+
+Assign the Bernoulli cost once to the **global fresh
+prime union**. After subtracting from it the stated old
+log cap, the exponent for the first-word address and
+its allocated mass is at most
+\(2D+1/3-s(A-2(.2305)-.001)=.7833649614\ldots\).
+Each low-overlap extension adds at most
+\(D-s(A-.0578-.2305)=.138464608\).
+For high overlap, bin the actual exponent in a fixed
+mesh of width \(10^{-5}\) (finitely many possibilities).
+Use the lower endpoint for the AP and the upper
+endpoint for the lost fresh mass. Its resulting
+increment is at most the maximum of
+\((1-\gamma)_+/3-s(A-\gamma)\) on \([.0578,4]\),
+plus \(s\,10^{-5}\). The maximum is
+\(.138430975\ldots\), by checking the two endpoints
+and the change of slope at \(1\); hence the low cost
+still dominates. The upper exponent is at most
+\(5.07576781+o(1)\), below \(5.0956\).
+No intermediate probability factors are claimed to be
+independent; the split only organizes the menu count
+and the one conditional probability of the fresh union.
+
+The same fixed-height Markov comparison, followed by
+integration with the original \(X_B\), proves (8) on
+this enlarged sector. For illustration, at the common
+axis value \(.2225\), the old good term in (4) has
+exponent \(.75780714\ldots\), still above \(.748\).
+The layer with all three multiplicities only about
+\(H^{.22}\), as well as heights above the actual
+\(Q_B\) gate, is not paid by this refinement.
