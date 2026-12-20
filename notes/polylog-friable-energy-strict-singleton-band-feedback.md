@@ -2134,3 +2134,128 @@ small against a genuine order-\(L\) source lower bound.
 This is **not** an estimate of short-height reverse \(G_4\).
 No bound on the surviving macro strict mass, or proof of S01,
 is supplied by these comparisons.
+
+## 15. A collective weighted prime profile in the four actual slots
+
+**An absolute payment for a collective profile, not a bound
+for the low-score, near-top-bank remainder.** This concerns
+the literal annealed integer numerator of §13. It needs no
+near-critical energy hypothesis, no pair-gcd trim, and no
+squarefree restriction. Keep the fixed \(V,\ L=\log V,\ y\ll
+L^{3/2}\), time \(t=L^{-b}\), \(b\in[.0669,.0671]\), and
+the same actual height and original \(X_B\). Put
+\[
+ r=\tfrac43,\qquad \sigma=1-\tfrac23(1+rb)+.0001,
+ \qquad c_0=1.15,\qquad \rho=.816.
+\]
+On the allowed actual primes put
+\[
+ g(p)=\rho\Big(\min\{\log p/c_0,\log L\}
+                         -\tfrac23\log p\Big)_+,\qquad
+ \psi(n)=\exp\!\Big(\sum_p v_p(n)g(p)\Big).
+\]
+For every literal four-root word define its collective score
+\(U=\sum_{i=1}^4\log\psi(n_i)\). The sum of its genuine weights
+\(t^{|\bigcup_i\operatorname{supp}(n_i)|}\) over the source
+words at height \(H\) with \(U\ge .0748\log H\) is at most
+\[
+                      e^{o(L)}H^{.7471}.                   \tag{26}
+\]
+In particular this holds for the actual strict common-gap
+words and for any further positive restrictions. The exponent
+is uniform over the displayed time range.
+
+### The arithmetic weight and its positive upper bound
+
+Use the completely multiplicative *auxiliary* function
+\(f(n)=t^{\Omega(n)}\psi(n)\). Its Rankin sum satisfies
+\[
+ \sum_{n\le U_0,\ n\ {\rm allowed}} f(n)^r
+                    \le e^{o(L)}U_0^\sigma\quad(1\le U_0\le V).
+\]
+To check the Euler product, let
+\(\mu_0=\rho(1/c_0-2/3)\), so that the three prime ranges
+have \(\psi(p)=p^{\mu_0}\), \(L^\rho p^{-2\rho/3}\),
+and \(1\), respectively, with endpoints \(L^{c_0},L^{3/2}\).
+The sums of the local ratios \(t^r\psi(p)^rp^{-\sigma}\)
+on these ranges have logarithmic powers bounded by
+\[
+ c_0(1-\sigma+r\mu_0)-rb,\quad
+ r(\rho-b)+\tfrac32(1-\sigma-2r\rho/3),\quad
+ \tfrac32(1-\sigma)-rb .
+\]
+The second sum uses \(\sigma+2r\rho/3<1\).
+The maxima are at most \(.999605,.99985,.99985\);
+a fixed multiple in the upper cutoff changes only constants.
+The local ratios are uniformly bounded away from one.
+Thus the log Euler product is \(o(L)\).
+
+The **original** prime factor of the literal word weight is
+\(t^{\mathbf1_{v>0}}\), where \(v=\sum_i v_p(n_i)\), not
+\(t^v\). Use the positive valuation expansion of the
+[initial-clock bound](polylog-friable-energy-annealed-initial-clock.md#1-positive-expansion-of-shared-and-repeated-valuations):
+\[
+ t^{\mathbf1_{v>0}}\le
+ t^v\left(1+\sum_{\substack{0\le j_i\le v_p(n_i)\\
+                            J=\sum_i j_i\ge2}}t^{1-J}\right).
+\]
+For \(v\ge2\) the term with the full actual vector proves
+the inequality. Multiply by the score factors and expand.
+For fixed labels \(D_i=\prod_p p^{j_i}\mid n_i\), complete
+multiplicativity gives the true \(\ell^r\) norm bound
+\(e^{o(L)}f(D_i)(H/D_i)^{\sigma/r}\) in slot \(i\), with
+cofactor at actual height \(H/D_i\). For these very same
+four slots use discrete Young
+\(\ell^{4/3}*\ell^{4/3}\to\ell^2\) and Cauchy on the
+true common sum (or on the true signed difference).
+This is a bound on the original integer equality, not on
+two independent leg events. Dropping a strictness or other
+source gate for this positive upper is harmless.
+
+The four height factors give \(H^{3\sigma}\).
+For every selected prime the \(t^{1-J}\) label coefficient
+cancels the \(t^J\) in the four \(f(D_i)\), leaving \(t\).
+The remaining Euler factor is at most
+\[
+ 1+t\sum_{J\ge2}\binom{J+3}{3}
+                       \big(\psi(p)p^{-\sigma/r}\big)^J .
+\]
+In all ranges \(\psi(p)p^{-\sigma/r}\le p^{-.0397}\),
+so the sum over \(J\) is bounded by a uniform constant
+times its quadratic term. In the middle range
+\(2(\sigma/r+2\rho/3)>1\), so the prime sum is dominated
+by its lower endpoint. The low and middle correction
+exponents coincide at \(c_0\); across the time band they
+are at most \(.991415\). The upper range exponent is at
+most \(.816875\). Hence this second log Euler product is
+also \(o(L)\). Requiring \(U\ge .0748\log H\) removes the
+factor \(H^{.0748}\) from the positive weighted bound.
+The maximum \(3\sigma-.0748\) is \(.7471\), proving (26).
+
+### The original finite weight and the boundary
+
+On any actual macro range \(V^{a_0}\le H\le V\), with
+fixed \(a_0>0\) and \(\lambda>.7471\), (32) gives an
+exponentially small original finite Mellin numerator:
+integrate it against \(H^{-\lambda}dH/H\). Equivalently
+one may first retain any predetermined height window of
+§13. In the random old palette the expectation of the
+unweighted count of a fixed word is its literal union
+weight above. For a normalized positive sector the same
+original \(X_B\ge D_*\ge1\) can be used before expectation;
+no random normalizer is replaced by its mean. Additional
+deterministic polylogarithmic mark factors do not change
+this macro payment.
+
+This condition is not a one-slot cutoff as in §14. For
+example, a *scalar profile* in which each near-full-height
+slot has about nine tenths of its logarithmic height from
+primes around \(L^{1.44}\) and the rest near the top can
+already exceed the collective cutoff, even with many
+private top marks in every slot. This is an illustration
+of the profile inequality, not a construction of such
+equal-sum words. The positive valuation expansion itself
+is the one in the initial-clock note; the new input is
+the collective logarithmic reward compatible with its
+weighted Young norms. We do not bound the low-score
+near-top-bank remainder or prove S01 here.
