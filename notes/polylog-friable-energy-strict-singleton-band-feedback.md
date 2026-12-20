@@ -2493,8 +2493,110 @@ old rotated scores divided by \(\log H\) are below \(.075\)
 (the maximum is \(.074477\) to six decimal places), but the
 first-type score of the first book is \(.059275\). This only
 distinguishes the predicates; it proves no asymptotic coverage.
-The sector in which both books are light for both tests and
-the main S01 estimate remain open.
+The main S01 estimate remains open.
+
+### The four other physical half-books
+
+The two tests in (26b) now refer to the two actual endpoints
+of the specified half-book. The same relative bound pays
+incidence to a heavy **sum book**: for a word
+\((x,x+h,z,z+h)\) use \((x,z+h),(z,x+h)\) of actual sum
+\(S=x+z+h\). Fairly color the original shores as above.
+In the colored \(S\)-row, two different same-type heavy
+sum books have red entries \(u<v\) and blue entries
+\(S-u,S-v\). Put \(d=S-u-v\). If \(d>0\), they form
+the actual strict word \((u,S-v,v,S-u)\); if \(d<0\),
+they form \((S-v,u,S-u,v)\). Its positive gap is \(|d|\)
+and its transverse gap is \(v-u>0\). In the second case
+red and blue swap physical shores. The case \(d=0\)
+would give both colors to each of \(u,v\), impossible
+for distinct positive roots (only \(1\) has empty support).
+Favor the original red shore for the first score type and
+the original blue shore for the second; averaging the two
+rotations on that shore gives the sum of the two book
+scores, so these words are in \(Z_B\). The new word recovers
+its real \(S\) and the two original books up to a choice
+of shore. The original incidence count after coloring is
+bounded by \(\sum_S r_{A+A}(S)m_S\) per type; equal books
+cost only \(N^2\). Its first squared norm is bounded by
+the same full \(E(A)=Q_B+2N^2-N\). Recovery of the original
+incidence from its fair-color expectation, height Cauchy
+and then palette Jensen give exactly the relative bound
+in (26b).
+
+For the two genuine **transverse books** \((x,z),(x+h,z+h)\),
+there is no claim that swapping \(h\) and \(k=z-x\) preserves
+the original coprimality. Instead the original incidence
+is at most \(\sum_{k>0}r(k)m_k\) per type, with \(m_k\)
+counting all heavy books of true gap \(k\) in the same stock.
+Split \(m_k\) by the actual internal gcd \(g\mid k\); divisor
+Cauchy costs \(V^{o(1)}\). Now fix \(g\) and divide the two
+endpoints of each book by \(g\). The quotient books are
+primitive in the same frozen palette at the true height
+\(H/g\) and gap \(k/g\). This positive norm comparison is
+not an injection sending a particular original strict
+word to an auxiliary word.
+
+Write \(\delta_\lambda=\lambda-.7469>0\),
+\(\varepsilon=\delta_\lambda/10\), and \(G=V^{a\varepsilon}\).
+For \(g\le G\), squarefree division subtracts \(D(g)\)
+from each endpoint score. Uniformly,
+\(D(g)\le(\log g)/.99+o(L)\): the primes up to \(L^{.99}\)
+together give \(O(L^{.99}\log L)=o(L)\), and each remaining
+prime costs at most \(\log p/.99\). The total loss on two
+same-type books is \(2(1.4325)D(g)<(\delta_\lambda/2)\log H\)
+for large \(V\). Each primitive book survives a single fair
+coloring of the quotient row with probability \(V^{-o(1)}\)
+or larger. Jensen on the squared number of surviving books
+bounds the uncolored square after a \(V^{o(1)}\) loss; it does
+not require every pair of quotient books to be jointly
+colorable. Distinct surviving books are genuine strict words
+with some rotation of score at least
+\((.075-\delta_\lambda/2)\log(H/g)\); identical books cost
+only \(N(H/g)^2\). Re-running the score removal in (26a)
+at this lowered threshold gives exponent
+\(.7469+\delta_\lambda/2\), with the same Euler ledger.
+
+First take the original height Cauchy with the same \(X_B\).
+In its second squared norm change \(H\) to \(U=H/g\) on
+the actual finite window, at cost \(g^{-\lambda}\).
+For small \(g\), \(U\ge V^{a(1-\varepsilon)}\). The
+positive enlargement to all frozen smooth \(g\) has
+\(\sum_g g^{-\lambda}=V^{o(1)}\); the inclusion \(g\in B\)
+need not be conditioned on in the score expectation.
+For \(g>G\), drop the heavy test and bound the shortened
+square of book counts by the ordinary \(Q_B(U)+N(U)^2\)
+up to constants. After the true change of variable extend
+only positively to \([1,V]\), using the diagonal floor from
+§3 so its normalized integral is \(O(1)\) pathwise.
+For any fixed \(1/3<\sigma<\lambda\), the smooth tail is
+\(\sum_{g>G}g^{-\lambda}\le G^{-(\lambda-\sigma)}V^{o(1)}\).
+Both Euler estimates follow by Rankin at the indicated
+fixed exponent above \(1/3\). Finally palette Jensen yields
+the relative bound \(V^{-c+o(1)}\) for transverse-book
+incidence with
+\[
+ c=\tfrac12\min\{a(1-\varepsilon)\delta_\lambda/2,\,
+                       a\varepsilon(\lambda-\sigma)\}>0.     \tag{26c}
+\]
+Thus on the stated clock band all six actual half-books
+may be required to be light. No pointwise \(Q_B\) gate or
+asymptotic claim about the frequency of these filters is used.
+
+For two finite distinctions use \(L=22,\ y=293,\ H=2^{21}\).
+The squarefree roots \(2075687,2075789,2091641,2091743\)
+have \(h=102,\ k=15954\), are pairwise coprime, and have
+maximal old word, original gap-book and sum-book scores
+\(.0678621,.0337972,.0565964\), normalized by \(\log H\).
+For the transverse distinction the roots
+\(2077717,2080909,2090359,2093551\) have \(h=3192,\ k=12642\)
+and true transverse gcds \(43,1\); their four prime supports
+are \((43,211,229),(89,103,227),(43,173,281),(97,113,191)\).
+They satisfy the original strict gate. The respective maximal
+old word, original gap-book, sum-book and transverse-book
+scores are \(.0702413,.0363950,.0363950,.0574311\).
+These examples only distinguish the actual predicates.
+The all-light contribution remains open.
 
 ## 16. A genuinely long alias with a low-prime quotient
 
