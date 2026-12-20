@@ -799,3 +799,69 @@ the original gates retained before enlargement; they
 use the original height measure and \(X_B\) as before.
 No short pair or short quotient is asserted for the
 remaining configurations.
+
+### A step supplied by a different actual gap
+
+The local cap also allows a true step \(q\) not dividing
+\(h\). For the fixed actual class \(x\equiv r\pmod q\),
+put \(g_0=(r,q)\), \(g_1=(r+h,q)\), and assume
+\(g_i\le H^\zeta\), \(\zeta=.00003\). For a book with
+start \(x=r+qi\), the two true cofactors are
+\[
+   \frac{r}{g_0}+\frac{q}{g_0}i,\qquad
+   \frac{r+h}{g_1}+\frac{q}{g_1}i .
+\]
+Each is a unit modulo its **own** step, and both use the
+same actual index \(i\). They remain squarefree and mutually
+coprime. Since the original roots are at least \(H^{.999}\),
+both cofactors are at least \((H')^{.998}\) on the same
+upper height dyad for large \(H\). Ignoring whether the
+fixed factors \(g_i\) are present is a positive enlargement;
+all probability calculations below concern the cofactor
+supports in the original palette \(B\).
+
+Apply the deterministic prefix count of §9 to the first
+cofactor in its actual unit progression. In sequential
+selection use the product of earlier cofactor roots.
+The two true overlap divisors are individually coprime to
+the respective cofactor steps, so each fixes one index
+congruence. The common index therefore lies in one class
+modulo their least common multiple \(M\), whenever the
+tuple is compatible. This leaves \(O(1+J/M)\) actual
+indices, regardless of whether an overlap divisor is
+coprime to the *other* step. The same nonunit AP cap, now
+on the resulting cofactor progression, gives the high
+overlap bound, with the actual index length unchanged.
+Literal Bernoulli weights, fixed selection length and
+the polynomial union of genuine progressions are as in
+§9. Both numerical local caps are unchanged.
+
+In a nine-book donor, choose two **distinct unordered**
+pairs of starts with signed nonzero differences \(d_1,d_2\).
+One endpoint of the target pair \(d_2\) lies outside the
+supplier pair \(d_1\), even if the pairs share a start.
+Leave that endpoint free and fix all others, so \(d_1\)
+and the target anchor are known. Enumerate only true
+\(q\mid |d_1|\), and use \(q=\gcd(|d_1|,|d_2|)\) on each
+eligible term. The two target starts are in the same
+\(q\)-progression. Their index distance is \(|d_2|/q\).
+Each \(g_i\) divides the actual gcd of the corresponding
+two roots of the target books in its own half. If this
+gcd is large the genuine pair enters the unfiltered
+same-\(h\) tail \(Z(H)\), as before. Otherwise the local
+cap just proved applies. There is only the subpower
+divisor menu of the fixed real \(d_1\), not a new
+progression menu depending freely on the moving endpoint.
+
+It follows that donors with
+\(\lvert d_2\rvert/\gcd(\lvert d_1\rvert,\lvert d_2\rvert)
+\le H^{.838}\) have the same good moment exponent
+\(2.2690+o(1)\) as in §9. The corresponding true
+four-cycle branch with threshold \(H^{.888}\) has
+exponent \(1.1853+o(1)\). Both use the same physical
+\(h\), original roots and norm; the genuine oversized-gcd
+terms are paid by the original \(Z(H)\) comparisons.
+In particular this can apply when the quotients relative
+to \(h\) in §9 are all long, because the supplied step
+here need not divide \(h\). Neither a short intergap
+quotient nor coverage of all long donors is asserted.
