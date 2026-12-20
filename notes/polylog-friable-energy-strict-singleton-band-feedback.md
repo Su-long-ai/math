@@ -1490,3 +1490,133 @@ explicit labels are asserted to survive the two comparisons.
 In particular (21) is a proposed normalized contraction of
 this narrower receiver, **not** a proved bound or a claimed
 consequence of the existing formal pointwise implication.
+
+
+**A smaller loss in actual squarefree clock expectation.** A
+different version of (20) uses real gcd deletion, and is not
+a pointwise comparison of palettes. Take a small compact
+\(\lambda\)-interval near \(.748\), \(t\le1/2\), and
+\(\rho=t/(1-t)\) with \(b=-\log\rho/\log L\in[0,.11]\).
+Write
+\[
+ Z_t=\sqrt{\rho}\,L^\kappa/\log L,\qquad
+ G_t=\exp(C_4\sqrt{\rho}\,L^\kappa)
+\]
+for a sufficiently large fixed \(C_4\). The same comparison in
+expectation costs \(e^{O(Z_t)}\), not \(e^{O(Z)}\).
+First, without height-window masks, define the two integrals
+\(\mathcal R_B^{\rm all},\mathcal C_B^{\rm all}\) just as before
+but on every real height through \(V\). Then
+\[
+ {\bf E}_t\frac{\mathcal R_B^{\rm all}}{X_B}
+ \ll D^4\left(e^{O(Z_t)}{\bf E}_t
+                   \frac{\mathcal C_B^{\rm all}}{X_B}
+                     +e^{-c_2 Z_t}\right).                    \tag{22}
+\]
+Here and in the windowed variant below, \(K\) and \(J\) are
+as above. The comparison is specific to actual squarefree stocks.
+
+Use the completely multiplicative weight with prime values
+\[
+ w_t(p)=\max\{\sqrt\rho\,L^{-1/2}p^{(1-\lambda)/2},
+                         p^{-3\lambda/4}\}.
+\]
+In the divisor budget \(\mathcal A_\delta\) use \(w_t\), and
+in the squarefree Euler budget \(\mathcal B_\delta\) use \(w_t\)
+and insert \(\rho^{\omega(g)}\) in each term indexed by \(g\).
+Both log budgets are \(O(Z_t)\), for \(\delta=0,1/\log L\).
+Indeed the crossover is \(p_0=(L/\rho)^{1/(1+\lambda/2)}\).
+Below it the two log sums have upper \(L\)-exponents
+\[
+ (1+b)(1-3\lambda/4)/(1+\lambda/2),\qquad
+ -b+(1+b)(1-\lambda/4)/(1+\lambda/2),
+\]
+strictly below \(\kappa-b/2\), uniformly on the stated ranges
+(they are at most \(.356,.593\), respectively, in a sufficiently
+small interval). Above it the literal divisor has
+\(O(L/\log L)\) prime factors, and the maximum factor
+is \(O(\sqrt\rho\,L^{(1-3\lambda)/4})\).
+In the Euler log, the upper sum is
+\(\sqrt\rho\,L^{1/2}\sum_{p\le y}p^{-(1+\lambda)/2+\delta}
+\ll Z_t\). Factors \(p^\delta\) are bounded uniformly.
+
+For the outer \(g\)-book term **do not** re-enlarge the
+shortened stock back to \(B\). It is genuinely in
+\(B_0=B\setminus\operatorname{supp}(g)\) by squarefreeness.
+Under the actual expectation, a fixed squarefree \(g\) present
+in \(B\) can be reversed into \(B_0\) with its correct absent
+flags and factor \(\rho^{\omega(g)}\), using
+\(1/X_B\le1/X_{B_0}\). Drop the absent-flag conditions only
+in this positive reverse upper; the remaining expected
+receiver uses the same Bernoulli-\(t\) law. Thus \(g>G_t\)
+costs \(G_t^{-1/\log L}e^{O(Z_t)}\). In the compatible high
+\(rs\)-tail the real \(r\)-arm, *after dividing*, is likewise
+in \(B_0\setminus\operatorname{supp}(r)\) at \(U/r\).
+Apply the same weighted squaring of the two arms as in (3)
+of the prime-balanced comparison, keep that shortened
+\(r\)-arm, and recover \(s\) by the divisor sum on its literal
+nonzero \(sj\). There is no second odds factor for \(s\) in
+that divisor maximum. For the resulting \(r\)-Euler sum the
+actual \(r\)-deletion gives \(\rho^{\omega(r)}\) by the same
+reverse law; the outer \(g\) absence restriction can already
+be dropped positively. The two high tails, including both
+outer and inner budgets, are therefore \(e^{-c_2Z_t}\) for
+large \(C_4\). Low \(rs\) costs \(2^{\omega(rs)}=e^{O(Z_t)}\)
+and loses at most \(O(Z_t)=o(K)\) genuine private marks
+per slot. The low-\(g\) compatible receiver in the transformed
+expectation uses its own actual \(X_{B_0}\). The weighted
+diagonals are paid as in (20). This proves (22).
+
+One can also use this version on a **wider own-center window**.
+For definiteness choose \(W=L^{.81}\) and chord step
+\(d=L^{.81-1-.04}\) in the true source Taylor test of §10.
+The averaged Taylor exceptional probability is
+\(O(L^{-.04+\eta'})\) on the usual common dense sequence,
+for a fixed \(0<\eta'<.04\) and the corresponding common
+almost-everywhere choice of \(\lambda\). This follows by
+the same \(\lambda\) sweep with averaged remainder \(Ld^2\)
+and test level \(dW/2\). The good-palette tail has
+\(dW=L^{.58}\); this tail and the exceptional probability
+are paid in the **source** normalization by §10, not
+multiplied by the later comparison cost.
+
+After the four labels open, at the actual palette \(C=B^+\)
+retain the palette-level condition that some four deletions
+from \(C\) have a Taylor-good predecessor. This is a Boolean,
+not a sum over another menu. Such a predecessor witnesses
+that the two chords at \(C\) bracket its own center within
+an interval of width \(W+o(W)\): opening four labels changes
+the three log-norm values by \(O(1)=o(dW)\). The original
+good-predecessor words have \(|\log H-\mu_C|\le2W\), using
+that predecessor of each word. For any \(g\le G_t\), the
+true finite log-jump bound applied successively at those
+same three parameters bounds the log change on deleting
+\(\operatorname{supp}(g)\) by
+\[
+ \ll \sum_{p\mid g}p^{-\lambda_{\min}/4}
+ \ll \bigl(1+\log G_t\bigr)^{1-\lambda_{\min}/4}
+       =o(dW).
+\]
+The middle inequality follows by the bound
+\(\omega(g)\le \log G_t/\log2\) and summing over the smallest
+possible distinct positive integers. Convexity then bounds
+the change of the center by \(W+o(W)\); the deleted palette
+need not itself be Taylor-good. As \(\log g=o(W)\), the
+real height \(H/g\) lies within \(4W\) of \(\mu_{C-g}\).
+Keep the Boolean condition until this height change and
+then drop it positively when reversing the \(g\) flags.
+The comparison leading to (22) now has the good source
+window on the left and the actual own-center
+\(4W\) window of the filtered receiver on the right.
+The proof does not move a window through arbitrary
+palette changes.
+
+For \(t\asymp L^{-b}\) the sufficient stretched comparison
+scale is consequently \(L^{\kappa-b/2}/\log L\);
+for \(\lambda=.748,\ b=.067\) its numerator exponent is
+\(.6555\) rather than \(.689\). A dyadic-time mean contraction
+of the filtered receiver exceeding this comparison loss
+(for example an exponent \(\nu>\kappa-b/2\) on that clock
+scale) pays the corresponding fourth root after the same
+normalization. No such contraction is proved by the
+deletion or by this window transfer.
