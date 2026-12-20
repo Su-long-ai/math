@@ -2432,3 +2432,102 @@ witnesses by itself. This is a reduction to a smaller
 real count \(W_{\rm deep}\), **not an estimate for that
 count**, the balanced central layer, general high \(Q\),
 or S01.
+
+
+## 18. A true side-ratio payment from the two right pairs
+
+Keep the original balanced \(h/k\) graph and the same
+actual \(Q=Q_B(H)\le H^{.7488}\), with \(u=v=.22\) and
+the sample clock, heights and shape event of §17.
+Here \(r\) is the ordinary actual difference multiplicity
+at this very stock and height. Consider the actual side
+menu \(T_0\) of nonzero differences satisfying
+\[
+       m_D(\Delta)\le H^{.0765}r(\Delta).
+\]
+We only need differences realized by two distinct same-\(h\)
+books. Such a \(\Delta\) has \(r(\Delta)\ge2\): the two
+lower endpoints and the two upper endpoints give different
+true \(\Delta\)-books, even if the pairs share an endpoint.
+Thus \(\sum_{\Delta\in T_0}r(\Delta)^2\ll Q\), with no
+diagonal term needed.
+
+Let \(C_0\) count all distinct-book cycles in the original
+graph for which the two right books have their actual
+difference in \(T_0\). No passage through the former
+side or corner tests is required. At each true qualifying
+right pair all \(\binom M2\) pairs of common left books
+count in \(C_0\), for \(M\) the number of real common
+lefts. Pairs with \(M<3\) cost \(O(Q)\) cycles. Otherwise
+Hölder gives a true three-left, two-right incidence count
+\(W_{3,2}\gg C_0^{3/2}/\sqrt Q\). Group it by the same
+actual \(h\) and left triple and denote by \(g_0\) its count
+of qualifying right pairs. There are \(O(QH^u)\) groups.
+The sum \(\sum g_0^2\) counts two designated right pairs,
+**each** with its true difference in \(T_0\). Pairs of right
+pairs sharing a book cost \(O(H^u W_{3,2})\). If this is
+comparable to the lower bound from Cauchy, then
+\(W_{3,2}\ll QH^{2u}\) and \(C_0\ll QH^{4u/3}\).
+Otherwise the resulting seven-book count \(W\) has
+\(W\gg C_0^3/(Q^2H^u)\).
+
+For a set \(E\) let
+\[
+ t_E(d,e')=|E\cap(E+d)\cap(E+e')|.
+\]
+Fix the actual left offsets \(0,d,e'\). A true right pair
+with positive gap \(\Delta\) and lower offset \(q\) has the
+six original \(k\)-labels \(q,q-d,q-e'\) and those same
+three labels plus \(\Delta\). Thus it is addressed by
+\(q,q-d,q-e'\in E_\Delta=D\cap(D-\Delta)\). The two
+designated right pairs are addressed by the square of
+\(\sum_{\Delta\in T_0}t_{E_\Delta}(d,e')\) (allowing
+extra choices only for this upper count). This uses the
+**same** \(E_\Delta\) in all three memberships. Expanding
+the square for one set \(E\) gives the exact identity
+\[
+      \sum_{d,e'}t_E(d,e')^2=\sum_s m_E(s)^3\le |E|^4.
+\]
+Indeed each two base labels at signed difference \(s\)
+have \(m_E(s)\) choices for each of the two translations.
+The triangle inequality in \(\ell^2(d,e')\) gives the
+label-menu bound
+\[
+    \sum_{d,e'}\left(\sum_{\Delta\in T_0}t_{E_\Delta}(d,e')\right)^2
+       \le \left(\sum_{\Delta\in T_0}m_D(\Delta)^2\right)^2
+       \ll Q^2 H^{.306}.
+\]
+For every genuine disjoint address, the seven distinct
+offsets are placed at \(x,x+h\), recovering the same
+actual \(h\). Section 15 supplies \(H^{.044}\) for the
+two good placements, in the same palette. Any true bad
+pair among the fourteen slots goes to the original
+unfiltered \(Z(H)\) and costs five further actual books,
+as in §17. Hence
+\[
+ W\ll Q^2 H^{.350}+Z(H)H^{1.10},
+ \qquad
+ C_0\ll QH^{.4396}+QH^{.44}(Z(H)/Q)^{1/3}.
+\]
+The zero \(Q\) case is vacuous. For cycles on the other
+side use the signed-offset mirror, not an exchange of
+the original \(C_\perp\) gate. The old four-cycle comparison
+divides the bad term by \(QH^{.44}\) before its fourth
+root, and height Hölder still uses the original finite
+\(X_B\).
+
+For comparison, the budget point \(r(\Delta)\) at exponent
+\(.2255\) and \(m_D(\Delta)\) at exponent \(.3020\) meets
+the new ratio. In this dyad even including the cardinality
+bound \(O(QH^{-2(.2255)})\) in the old five-neighbor menu
+gives cycle exponent \(1.1900\), above the same relative
+reference \(1.1888=.7488+.44\); the old high-side star
+gives \(1.1898\). At \(Q\le H^{.7488}\) that cardinality
+bound has exponent \(.2978\); it does not ensure that a
+local intersection using this smaller opposite-side menu
+is below \(.2967\). The bound is not the actual intersection
+size. This separates sufficient criteria at the level of
+their budgets, not by assuming a real stock attains the
+sample simultaneously. The new result pays one actual
+side or its mirror. It does not bound the whole \(W_{\rm deep}\)
+or prove S01.
