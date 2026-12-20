@@ -4046,3 +4046,154 @@ sum at a fixed **word** center. The two signs and the
 ordinary center cuts restrict the remaining
 intersection, not the whole midrange, general high
 \(Q_B\), or S01.
+
+
+### Returning a true time-book at two fixed word centers
+
+There is a further conditional payment across the two
+middle windows. Use the same original source, actual
+\(Q_B(H)\) gate, macro range, and normalized clock. Write
+\(T,T'\) for the two **word** centers, \(T<T'\); fix these
+two centers in the receiver. They determine the true
+\(\Delta=(T'-T)/2>0\) and \(S=(T+T')/2\).
+If the parities are inconsistent the receiver is empty.
+
+A position \(z\) used by an original collision has the
+two actual time-books
+\[
+       (z,T-z),\qquad (z+\Delta,T-z+\Delta).
+\]
+Use the positions \(x,x+k\) of that collision. They determine
+the original \(k=z-x\) and \(h=T-x-z\), with the original
+positive directions and \(C_\perp\) tests unchanged.
+Let \(N_{T,T'}\) count the needed positions, only with
+four distinct roots. Each ordered position witness is
+itself a genuine strict pair of \(\Delta\)-books:
+\((z,z+\Delta),(T-z,T-z+\Delta)\).
+It recovers \(z,T,T'\) and hence
+\(\sum_{T,T'}N_{T,T'}\ll Q_B\), without additive-energy
+diagonals. The original collision count at the pair of
+centers is bounded by \(N_{T,T'}^2\).
+
+**Trim and select actual positions.** Both within-time
+gcds are small by the original source cuts. Let \(C\)
+be the gcd of the lcms of the two time-books at a
+position. Its primes belong to the fixed bank
+\(\operatorname{rad}(\Delta S)\): the aligned comparisons
+give difference \(\Delta\), and the crossed comparisons
+give sum \(S=T+\Delta\). Both are nonzero. For fixed
+\(T,T'\), the four-form CRT moment argument above applies
+to \(z,T-z,z+\Delta,T-z+\Delta\). For \(C\ge H^{.100}\)
+its exponent is \(.13052181076\ldots\). Multiplying by
+the number of true opposite positions at the same pair
+and summing using \(\sum N_{T,T'}\ll Q_B\) pays this
+part of the original collision count. Now keep the
+good positions, with \(C\le H^{.100}\). Their log
+union lower bound is
+\((4u-2\zeta-.100)\log H\), with \(u=.99999,\zeta=10^{-7}\).
+The same uniform high-overlap test at \(.101\log H\)
+is bounded with exponent at most \(.130233078\).
+
+Rows with at most \(H^{.1311}\) good positions cost
+\(O(Q_BH^{.1311})\). In each larger row take a genuine
+four-root seed, and then \(n=2048\) ordered different
+positions by greedy selection, forbidding at each new
+leaf log overlap greater than \(.101\log H\) with the
+seed and all previous leaves. If \(W_n\) counts these
+stars, it is at least a constant times the sum of the
+\(n\)-th powers of the large row sizes. Interpolation
+against the strict first moment gives the collision
+upper \(O(Q_B^{(n-2)/(n-1)}W_n^{1/(n-1)})\) in this
+branch. This deletes repeated positions by their actual
+full root supports; it does not impose a new relation
+on two different original words.
+
+**One returned time-book per leaf.** Return the complete
+seed. At each leaf return either of its two literal
+time-books. The returned root in its known role, together
+with its time bit, recovers the position \(z\) and the
+other three roots. The complete seed recovers
+\(T,T',\Delta\); in the compared palette it still belongs
+to the one strict \(Q_B\) menu. If the true ordinary
+center rows are bounded by \(H^a,H^b\), both upper
+bounds persist after erasure. Thus one leaf pays
+\(H^a\) or \(H^b\), according to its actual return bit.
+Use tiny fixed bands for the two ordinary log exponents,
+taking the upper endpoints for these menu bounds.
+
+The support score is paid for the **same** bits.
+For a prime appearing in \(m\) leaf roots across \(d\)
+different leaves, let \(a_0\) be its seed indicator.
+Under fair bits its mean hidden occurrence count is
+\(m/2\). If it lies in at most one time-book per leaf,
+the probability that it is genuinely fresh after return
+is \((1-a_0)2^{-d}\). The expected loss is at most
+\(\tfrac12(m-d)+\tfrac34(d-1+a_0)\), as in the
+one-point return calculation. If it occurs in both
+times in any leaf, add at most \(1/2\) once for that
+prime; all such primes divide the fixed \(\Delta S\),
+so the total extra debit is only \(\log H+O(1)\).
+The two repeat sums are bounded respectively by
+\(n(.100+2\zeta)\log H\) (the actual per-leaf gcds)
+and \(n(.101)\log H\) (the actual greedy overlaps).
+The expected fresh log mass is therefore at least
+\((n(1.8742299)-1)\log H-O(1)\).
+The expected log menu cost is \(n(a+b)\log H/2\).
+Choose one bit pattern with no larger **combined**
+menu-minus-fresh score than its mean. This averaging
+chooses a return pattern, not a new palette law.
+
+For a second option return the smaller ordinary center
+side throughout. Deterministically the hidden-root
+occurrence loss at a prime is at most
+\((m-d)+(d-1+a_0)\): if any root was returned or the
+seed has that prime, no fresh incidence can be counted
+again. This bound also charges a later return of a
+prime from an earlier hidden root. Hence the actual
+fresh log mass is at least
+\(n(2u-.100-2\zeta-.101)\log H=n(1.7989798)\log H\).
+
+In either option apply the exact §19 comparison with
+the one real union of returned supports. The menu and
+fresh probability are charged for the same bit pattern
+and the same original \(1/X_B\); the original \(Q_B\)
+gate is retained. The finitely many bits and the fixed
+band precision incur only the stated subpower or
+arbitrarily small fixed exponent errors. Keeping the
+seed menu as \(Q_B/X_B\), the interpolation of the
+star moment gives the following relative exponents:
+\[
+\begin{array}{c|c}
+ (a+b)/2\le .2144&
+ \bigl[n(.2144-.0446(1.8742299))+.0446\bigr]/(n-1)
+             =.130895037396\ldots\\
+ \min(a,b)\le .2112&
+ n(.2112-.0446(1.7989798))/(n-1)
+             =.131029480158\ldots .
+\end{array}
+\]
+These bounds can be rounded to \(.1311<.1312\) on the
+same original finite normalized measure. Exceptional
+palettes are still charged only on the original
+\(Y/X_B\). No coloring is needed for this upper
+receiver, which can therefore also dominate the
+corresponding colored collision counts. The two
+conditions are on the *ordinary* multiplicities of
+the true two word centers, not on the degrees of the
+source's book-center graph.
+
+For a complementary upper band, bin the ordinary
+center exponents and suppose their sum is at least
+\(.4639\). The strict sum menu gives
+\(O(Q_B^2H^{-2(a+b)+o(1)})\) center pairs at lower
+dyad exponents \(a,b\). At each actual pair the
+four-form cap is \(H^{.154933333+\varepsilon}\) for
+\(N_{T,T'}\), hence the collision exponent relative
+to \(Q_B\) is at most \(.130866667\ldots\), with strict
+slack for the bin errors. Together the new payments
+once again restrict, rather than estimate, the
+remaining joint receiver: its center exponents must
+satisfy \(\min(a,b)>.2112\) and
+\(.4288<a+b<.4639\), alongside the previous signed
+joint menus and the two actual middle bands. This
+does not pay the interior or prove S01.
