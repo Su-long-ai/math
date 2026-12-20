@@ -634,3 +634,136 @@ arithmetic nonemptiness assertion, nor a reason such a
 partition must exist for a general true collision. The
 uncontrolled regime still includes graph patterns without
 these small block addresses; there is no S01 closure.
+
+## A one-sided decoder sending only enough true factors for uniqueness
+
+Keep the same actual polarized row, occurrence matching, physical \(h\),
+and macro height. Here one need not recover any whole block product.
+Fix an ordered source side in the true row and record the actual
+bipartite adjacency graph. A prime incidence in a source book specifies
+its prime, its source index and its original shore. Even if that prime
+has other occurrences at other source books, this incidence is distinct.
+To send an incidence, record its target only among the actual neighbors
+of its source. A mask records which incidences are sent.
+
+At each target, select only enough of the arriving true incidences so
+that their product is at least \(H\). The two original prime shores
+impose \(0\) and \(-h\), respectively, on the actual lower endpoint.
+The prime factors at this target are distinct, and their two products
+are coprime. The resulting CRT residue class has at most one start
+\(x\) in \(1\le x\le H\). Check both \(x\) and \(x+h\) in the same
+stock, their original shores, and the exact original two raw products.
+Spurious duplicate or inconsistent assignments can be discarded. This
+does not assume the decoder knows the unsent matching.
+
+Write \(w_j\ge1.998\) for the total available log mass at a target.
+Order its incoming incidences by
+\(\log\max(1,d_s)/\log p\), where \(s\) is their true source. A
+fractional prefix of total mass \(\log H\) costs at most \(1/w_j\)
+times the cost of all incoming incidences, by comparison of their
+weighted average prices. Including the last prime costs at most
+\(\log k=o(\log H)\) more. Choose the source direction with total
+\(\sum_{s}\Omega_s\log\max(1,d_s)\le kD\log H\); one of the two
+directions always has this property. Consequently the sector
+admitting a matching of degree cost \(D\le D_0\) has at most
+\[
+ R_h^k\,H^{(D_0/1.998+o(1))k}
+\]
+collisions. For \(D_0=.315\) this is at most \(H^{-.004k}\) of the
+actual full moment throughout the stated row range, with **no**
+dispersion condition on \(S\). The graph and the one direction cost
+\(H^{o(k)}\). For each choice of source books there are only
+\(O(k\log H/\log L)\) true indexed prime incidences, so the entire
+send mask also costs \(H^{o(k)}\). Once the mask and graph are fixed,
+the product of the destination menu sizes is determined; keep the
+masks satisfying the proved total budget before enumeration. No peak
+over independently chosen target words is used.
+
+There is a different use of the same decoder when the total degree is
+high. Mark a true perfect matching in the recorded graph (not a new
+prime-occurrence matching). Suppose each marked edge carries true
+combined mass at least \(.395\), the number of other neighbors at each
+vertex is at most \(L^{.37}\), and all primes are at least \(L^{1.49}\).
+Send every incidence on the marked edge to its unique marked target;
+the relevant extra bit per source incidence is subpower as before.
+Send enough other actual incidences to reach modulus \(H\) if it has not
+already been reached. The extra log mass sent on other edges is at most
+\((.605+o(1))\log H\) per target, since one prime overshoots by only
+\(O(\log L)\). Their total address cost gives the bound
+\[
+ R_h^k\,H^{(.605\cdot .37/1.49+o(1))k}
+    =R_h^k\,H^{(.150235+o(1))k}.
+\]
+This is at most \(H^{-.011k}\) of the actual full moment. The marked
+neighbor is given by the graph and consumes no owner address for the
+factors routed there. Unmarked transmissions do not repeat those
+factors.
+
+### Comparison with the preceding budgets
+
+The marked-edge criterion need not have small \(D\), large \(S\),
+repeated owners, or a cheap block address in the preceding
+one-product-per-block formula. The following comparison is only
+of numerical criteria on an abstract weighted singleton graph,
+not an arithmetic construction of smooth books.
+
+For each of the two shores use \(d=\lfloor .4L^{.37}\rfloor\)
+independent uniform permutations from source indices to target indices.
+Give each of their indexed edges mass \(.7995/d\) in its own shore,
+and add an identity matching of mass \(.20\) in each shore. For the
+cost comparison, a bundle of log mass \(w\log H\) represents at least
+\(w\log H/((1.5+o(1))\log L)\) incidences at the favorable top-prime
+price. No actual integer realization is used. The maximum total
+permutation multiplicity at any pair of vertices is bounded with
+probability tending to one: for a fixed pair, a binomial union bound
+for at least \(m\) hits is at most \({2d\choose m}k^{-m}\), and a
+fixed \(m>20\) suffices after the \(k^2\) pairs. Thus the marked mass
+is \(.4+o(1)\), the residual \(\ell^2\) mass is \(o(1)\) at every
+vertex, the overall \(S=.4+o(1)\), and the minimum degree is
+\(L^{.37-o(1)}\). Each original shore has log mass \(.9995\)
+at each vertex. Then \(D\ge1.999\cdot .37/1.5-o(1)\), so the
+continuous degree/dispersion bound does not pay. The heavy-tail
+selection above receives only \(.4+o(1)\) log mass per target and
+also falls short of the real moment budget.
+Even giving the marked factors for free, the unrestricted singleton
+owner menu pays at least \((.28-o(1))z\) to transmit light mass \(z\)
+to a target. With marked mass \(.4+o(1)\), its best partial-prefix
+budget is at least
+\(\min_{z\ge0}\big(.28z+\phi(.4+z)\big)-o(1)=.168-o(1)\),
+above \(\rho-.0196\) for \(\rho\in[.1817,.184]\).
+
+For the prior actual block-address formula, put \(\eta=.345\), and
+write \(m_B\) for a target block size and \(r\) for the actual
+destination-block menu at one source and shore. A routed incidence
+has low price if \(m_Br<L^\eta\); an internal incidence has low
+price if \(m_B<L^\eta\). For any fixed proposed partition and
+menus, the low-price destinations at a source and shore lie in
+at most \(2L^\eta\) target indices: the eligible routed blocks
+have size at most \(L^\eta/r\), and one internal block is allowed.
+Menus with \(r>L^\eta\) provide no low-price routed destinations.
+There are \(\exp(O(kL^\eta\log k))\) descriptions of all relevant
+small menus and of the paired partitions. For a specified set of
+\(j\) positions in a uniform permutation the chance of hitting the
+respective low-price sets is at most
+\((2L^\eta)^j/(k)_j\le(2e L^\eta/k)^j\).
+Independence across the permutations and a union over choices of
+positions show that with probability tending to one all these
+addresses have \(o(kd)\) low-price light incidence positions. The same
+holds simultaneously in the reverse direction, using inverse permutations.
+For example use the threshold \(kdL^{-.005}\); the logarithmic
+upper-tail exponent dominates the menu because
+\(.37-.005>\eta\), and the loss for choosing the positions is smaller
+than the exponent from \(k/L^\eta\).
+
+In every requested-shore assignment exactly \(kd\) light positions
+on the target side are selected. Their total log mass is \(.7995k\),
+and all but \(o(k)\) of that mass therefore cost at least
+\(\eta\log L\) per incidence in the old combined routing and ordered
+factorization budget. In units of \(k\log H\) that budget is at least
+\(.7995\eta/1.5-o(1)=.183885-o(1)>.1644\).
+This applies to arbitrary block sizes and local menu sizes in that
+formula, not just the displayed uniform examples. It does not
+rule out a different decoder for actual smooth collisions. In
+particular the marked condition has not been forced, and high
+degree with too little cheaply routable mass, hence the general
+growing moment and S01, remain open.
