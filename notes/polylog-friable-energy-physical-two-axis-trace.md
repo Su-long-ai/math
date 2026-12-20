@@ -291,3 +291,126 @@ absolute \(H^{.748}\) target via (1) would instead require
 trace exponent below \(1.506666\ldots\). We neither force any
 of the simultaneous patterns nor bound the entire residual
 thick trace by the relative threshold.
+
+## 6. Intrinsic cyclotomic content in actual trace cells
+
+This is a different sufficient payment from a thin edge. For a true
+cell use the integer word
+\[
+ (x,a,b,v)=(x,x+k,x+h,x+h+k),\quad S=x+v=a+b,
+ \qquad \gcd(xa,bv)=1 .
+\]
+In particular both opposite pairs are coprime and \(h\ne k\).
+Fix an integer order cutoff \(U\ll(\log\log H)^d\), \(0<d<1/2\).
+Let \(G_-\) be the product of actual primes \(p\mid xv\) such that
+\(a,b\) are units and \(a/b\bmod p\) has order \(1\le j\le U\),
+\(j\ne2\). Define \(G_+\) on the actual primes \(p\mid ab\) with
+the unit ratio \(x/v\) in the same order set, and \(G=G_-G_+\).
+The two parts are disjoint. Exactly one root of the divisible
+diagonal contains the prime, so \(p\nmid S\); the other diagonal
+has two units, so this excludes \(p=2\) as well. A ratio of
+order \(2\) would instead give \(p\mid S\), and is empty here
+(ratio \(-1\) would not recover a residue for \(x\)).
+Order \(1\) alone is the radical of the
+[opposite-diagonal content](polylog-friable-energy-opposite-diagonal-content.md);
+the higher orders can be added to the same modulus, not to an
+independent-menu factor.
+
+Write \(P_U(X,Y)=\prod_{1\le j\le U,\ j\ne2}\Phi_j(X,Y)\)
+with homogeneous cyclotomic polynomials. With actual \(a,b\)
+fixed, \(G_-\mid P_U(a,b)\) and \(G_+\mid ab\), giving
+\(H^{o(1)}\) possible modulus pairs. In fact the first
+nonzero integer has log size \(O(U^2\log H)\), for which the
+divisor bound is \(H^{o(1)}\). For \(p\mid G_-\),
+\(x\equiv0\) or \(S\bmod p\). For \(p\mid G_+\), if
+\(\zeta=x/v\bmod p\) is the true root of unity, then
+\[
+                 x\equiv S\zeta/(1+\zeta)\pmod p .
+\]
+There are at most \(O(U^2)\) possible \(\zeta\) per prime.
+CRT gives \(H^{o(1)}\) classes of modulus \(G\):
+each actual \(G\le H^4\) has \(\omega(G)\ll\log H/\log\log H\).
+
+There is also recovery at the **same fixed physical axes** \(h,k\),
+without fixing either midroot. On a prime of \(G_-\) the ratio
+\(a/b\) is \(k/h\) or its inverse by setting \(x\) or \(v\)
+to zero; on a prime of \(G_+\), \(x/v\) is \(-k/h\) or
+its inverse. Eligible primes are units on \(hk\).
+Thus \(G_-\mid P_U(h,k)\), \(G_+\mid P_U(h,-k)\);
+both values are nonzero by \(h,k>0,\ h\ne k\).
+For fixed actual axes each prime again gives at most two
+starting residues (the root slot it divides). All estimates
+use the same bank: in any nonunit progression \(x\equiv c\bmod G\)
+divide by \(\gcd(c,G)\), which divides the actual friable root,
+so interval length and modulus scale together. The elementary
+unit-progression greedy-divisor cap from the opposite-diagonal
+note then counts \(H^{o(1)}(1+H/G)^{1/3}\) possible starts.
+
+Let \(B_\gamma\) be the positive submatrix of \(M\) counting
+only words with \(G\ge H^\gamma\). Put \(e=\min(\gamma,1)\).
+Under the sample assumptions of §4, fixing the two actual
+midroots first or fixing the two axes first gives, respectively,
+\[
+ C_\gamma=\sum_{h,k}(B_\gamma)_{hk}\ll H^{.821333\ldots-e/3+o(1)},
+ \qquad
+ F_\gamma=\sup_{h,k}(B_\gamma)_{hk}\ll H^{.154666\ldots-e/3+o(1)} .
+\]
+Here the unweighted midroot menu is \(H^{2/3+o(1)}\),
+and all four weights are bounded by \(m^4\) in each
+true summand. A single word can therefore meet the absolute
+\(.748\) budget when \(e>.22\), including the literal union
+version only under the within-shore correction of §4.
+There is also a relative **word** estimate on these same dyads:
+\[
+ \frac{C_\gamma}{E}\ll
+ \frac{\|B_\gamma\|_{\mathrm{HS}}}{R_hR_k}
+ \le \frac{\sqrt{F_\gamma C_\gamma}}{R_hR_k}
+ \ll H^{.038-e/3+o(1)} .
+\]
+This uses the actual axis cardinalities bounded by \(E/R_h^2\)
+and \(E/R_k^2\). Thus \(e>.114\) pays this gated word mass
+relatively; it does not imply that a trace with only one
+restricted cell meets the trace threshold.
+
+For the trace, the unrestricted cell bound is instead
+\(F\ll m^2\min(R_h,R_k)\), and Schur gives
+\(\|M\|_{\rm op}\ll R_hR_k\). The general Schur--Frobenius
+bound is \(\mathcal T\ll F C R_h^2R_k^2
+\le H^{1.852+o(1)}\).
+A specified insertion of \(B_\gamma\) in one of the four cells
+is bounded by
+\[
+ \big\langle B_\gamma, MM^{\mathsf T}M\big\rangle
+       \ll C_\gamma F R_h^2R_k^2
+       \ll H^{1.852-e/3+o(1)} ,
+\]
+because the middle cell costs \(F\) and the remaining row and
+column totals cost \(R_h^2\) and \(R_k^2\) at the actual labels.
+Two specified insertions, adjacent or opposite, cost at most
+\[
+ (F_{\gamma_1} C_{\gamma_1}F_{\gamma_2} C_{\gamma_2})^{1/2}
+       R_h^2R_k^2
+       \ll H^{1.876-(e_1+e_2)/3+o(1)}
+\]
+by cyclic Schatten Hölder with exponents \(2,2,\infty,\infty\);
+the Hilbert--Schmidt square of each restricted matrix is
+at most its cell cap times its mass. Thus a single
+\(e>.156\), or two with \(e_1+e_2>.228\), pays the relative
+\(1.80\) target with a fixed positive margin. The original
+\(C_\perp\) gate is only restricted, and all-16-distinct
+terms are included by positivity. These are not whole-trace
+bounds: no insertion is forced. The absolute trace target
+at the real energy envelope is still \(1.506666\ldots\).
+
+For a finite check, take the same complete squarefree stock as
+in §4's example and the fixed test menu \(U=5\).
+With axes \((h,h',k,k')=(162,222,10,264)\) four actual
+cells in cyclic order are
+\[
+ (517,527,679,689),\ (553,817,715,979),\
+ (671,935,893,1157),\ (1111,1121,1333,1343)
+\]
+in \((x,a,b,v)\) order. The sixteen values are distinct.
+The order-\(1\) products are all \(1\), and \(G\) is
+\(77,65,5,11\), respectively. This only shows the new
+intrinsic condition is different and arithmetically nonempty.
