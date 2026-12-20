@@ -356,3 +356,108 @@ not its order of magnitude. At \(c=3/2\), (6) still needs
 \(\tau>1.0945-b\) at \(\lambda=.748\); the top bank in
 the unsolved middle clock is not paid by this argument.
 No bound for the original Cauchy majorant \(Z\) follows.
+
+## 6. A forced logarithmic product window in the original reverse drift
+
+Use the same \(B,t,V,y,X_B\) as in §4. Given the actual
+\(B\), draw a word \(W\) with probability \(a(w)/X_B\) for
+each surviving strict word; add a dummy word of probability
+\(D_*/X_B\) and empty support. Draw \(W'\) independently
+conditionally on this **same** \(B\). Thus the marginal
+law of \(B\) is exactly the original Bernoulli law, not a
+size-biased library. For the dummy set all logarithms below
+to zero. Write
+\[
+ v(w)=\log\operatorname{rad}\Big(\prod_i w_i\Big),\qquad
+ Z(w)=\log\Big(\prod_i w_i\Big),\qquad M(B)=\sum_{p\in B}\log p .
+\]
+For \(\lambda=.748,\ y\ll L^{3/2}\), uniformly for \(0<t\le1/2\),
+\[
+            {\bf E}_t\operatorname{Var}(Z(W)\mid B)
+                  \ll L^{1.878}.                            \tag{8}
+\]
+This is a mean of conditional variances, not a pointwise
+variance bound or a statement that different libraries have
+the same center.
+
+To prove (8), fix the literal \(W=w\). All flags in its
+support are present; conditional on all the other flags, a
+free flag \(p\) has present probability
+\[
+ \pi=\frac{t}{t+(1-t)R},\qquad
+ R=X_{C+p}/X_C
+\]
+with \(C\) the palette of the fixed flags omitting \(p\).
+The identity \(t-\pi=(1-t)\pi(R-1)\) has an exact word
+interpretation: in a palette containing \(p\), the conditional
+probability that \(p\) divides a root of \(W'\) is
+\(1-X_{B-p}/X_B=1-1/R_p(B-p)\). Consequently
+\[
+ {\bf E}_t[M(B)\mid W]
+   =t\sum_{p\ {\rm allowed}}\log p+(1-t)(v(W)-d(W)),\qquad
+ d(W)={\bf E}_t\!\left[
+       \sum_{p\in\operatorname{supp}W'\setminus\operatorname{supp}W}
+        \log p\,R_p(B-p)\,\biggm|\,W\right].                 \tag{9}
+\]
+The conditional iid words in (9) need not have the same gap.
+By (4), adding the omitted common primes and dropping \(R_p\)
+costs \(O(L^{1-\lambda/4})\), uniformly conditionally on \(W\).
+For the common primes use their conditional presence probability
+in \(W'\) at fixed \(B\); for the distortion use (4) inside
+the sum on the support of \(W'\). Both costs use the literal
+bound \(\sum_{p\in\operatorname{supp}w}(\log p)p^{-\lambda/4}
+\ll L^{1-\lambda/4}\), by splitting at \(L\): Chebyshev's prime
+bound handles the smaller part, and the full log support is
+at most \(4L\). Hence
+\(d(W)={\bf E}_t[v(W')\mid W]+O(L^{1-\lambda/4})\).
+Taking covariance in (9), and using the conditional iid pair,
+now gives
+\[
+ {\bf E}_t\operatorname{Var}(v(W)\mid B)
+ \le \frac{|\operatorname{Cov}_t(M,v(W))|}{1-t}
+         +O(L^{2-\lambda/4})
+ \ll L\sqrt{\frac{t y\log y}{1-t}}+L^{2-\lambda/4}.
+\]
+Here \(\operatorname{Var}(M)=t(1-t)\sum_{p\ {\rm allowed}}
+(\log p)^2\ll t(1-t)y\log y\) in the **original** marginal law.
+
+For the correction \(z=Z-v\), square the bound
+\(z\le 3\sum_{p\text{ in at least two slots}}\log p\).
+For one or two distinct selected primes condition on all
+other flags, pay their actual probabilities \(t\) or \(t^2\),
+divide each selected prime out of all its occupied slots,
+and apply mixed Hölder at the true shorter heights, as in §5.
+Each selected prime contributes \(O(p^{-\lambda/2})\) in the
+same normalized word measure. Thus
+\[
+ {\bf E}_t z^2\ll
+ t\sum_{p\le y}(\log p)^2p^{-\lambda/2}
+       +\left(t\sum_{p\le y}\log p\,p^{-\lambda/2}\right)^2 .
+\]
+Combining the two estimates proves (8); the largest allowed
+power is \(3(1-\lambda/2)=1.878\). For \(t\le 2L^{-.067}\)
+the stronger power \(1.813=2-\lambda/4\) suffices.
+
+**Use in the original drift.** In each actual palette take
+the deterministic center \(\bar Z(B)={\bf E}[Z(W)\mid B]\),
+including the dummy of value zero. By (8), the true
+normalized word mass outside
+\[
+                  |Z(w)-\bar Z(B)|\le L^{.96}
+\]
+has expectation \(O(L^{-.042})\). Each strict word has
+\(s_1(w)\ll L/\log L\); the exact reverse ratio in §4 is
+bounded. Thus the contribution of all such outside words
+to the **actual** singleton drift on any deterministic
+subset of the remaining middle time range of logarithmic
+length \(O(\log L)\) is \(O(L^{.958})=o(L)\). On the
+subrange \(t\le 2L^{-.067}\) and the same logarithmic-length
+restriction, width \(L^{.94}\) instead gives \(O(L^{.933})\).
+
+No location of \(\bar Z(B)\) is established. These are
+windows for a logarithm (multiplicative width
+\(\exp(O(L^{.96}))\)), not short intervals of physical
+root values or an adjustable ceiling. In particular this
+does not bound the in-window top-band singleton mean or
+the mixed Cauchy majorant \(Z_{{\cal B},P}\), and does not
+complete S01.
