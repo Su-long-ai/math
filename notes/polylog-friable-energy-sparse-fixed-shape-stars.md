@@ -635,3 +635,69 @@ are unchanged. This now pays the selected cycles with
 \(m_D(d)\le H^{.276}\) on **either** real side; the
 cycles above this threshold on both sides, within the
 remaining conditions of §6, are not estimated here.
+
+## 8. A genuine local intersection inside the double-high remainder
+
+Keep the sample parameters and graph of §7. Let \(T\) be
+the signed, nonzero residual side-difference set:
+\(m_D(d)>H^{.276}\), \(P(d)>H^{.1276}m_D(d)\), and
+\(r(d)<H^{.236}\). Thus the cycles under consideration
+have both side differences in \(T\). For a fixed actual
+ordered left pair \(x,x+d\) and a true common right center
+\(z=x+k\), put
+\[
+ E_d=\{q\in D:q-d\in D\},\qquad
+ \ell_d(k)=|E_d\cap(k+T)| .
+\]
+These are literal label sets, with \(k\in E_d\) and
+\(|E_d|=m_D(d)\). The new condition is
+\(\ell_d(k)\le H^\kappa\), \(\kappa=.2745\), for a
+chosen corner. It measures the second actual side
+condition inside this particular translated intersection;
+neither \(m_D(d)\) nor the autocorrelation of the other
+side is assumed small.
+
+Fix \(h\), the two real left books and the right center.
+Let \(F\) count the other true common right neighbors
+\(x+q\) with \(q-k\in T\), retaining the original edges
+and masks. Summing \(F\) over the thin centers counts
+the cycles in this orientation. There are \(O(QH^u)\)
+physical centers: at most \(Q\) ordered distinct side pairs
+at the original height and at most \(O(H^u)\) actual
+center books per pair. Use \(F\ll 1+((F)_6)^{1/6}\).
+The six selected neighbors are distinct from the center
+since \(0\notin T\), and their real edges have positive
+transverse differences to both left books. Thus the
+shape \(0,d,k,q_1,\ldots,q_6\) has nine distinct offsets.
+Its two actual placements \(x,x+h\) are counted by
+\(H^{.002}\) as in §7 and recover the same \(h\).
+The good part of \(\sum(F)_6\) is therefore at most
+\[
+ H^{.002}\sum_{d\in T,\ k\in E_d:\,\ell_d(k)\le H^\kappa}
+                    \ell_d(k)^6
+       \ \le\ H^{.002+6\kappa}|D|^2 ,
+\]
+since \(\sum_d |E_d|=|D|^2\) over all signed \(d\).
+The bad same-half gcd part is \(O(H^{7u}Z(H))\):
+its pair is two distinct actual books at that \(h\),
+with seven further books to choose.
+
+Hölder now bounds the desired four-cycles by
+\[
+ O(QH^u)
+ +O\left((QH^u)^{5/6}(H^{.002+6\kappa}|D|^2)^{1/6}\right)
+ +O\left(QH^{2u}(Z(H)/Q)^{1/6}\right).
+\]
+At \(e=.7488,\ u=v=.22,\ \kappa=.2745\), the good
+exponent is \(1.1851<1.1856\), which corresponds to
+an edge exponent of \(.747875\) in the original four-cycle
+comparison. The bad term gives \((Z/Q)^{1/24}\) in the
+edge comparison, with height Hölder against the original
+\(X_B\). Either endpoint on the opposite side can be
+chosen as center; reversing the roles of the two
+bipartite copies uses signed offsets for the very
+same edges, not an exchange of the \(h,k\) axes or of
+the \(C_\perp\) gate. Thus a thin intersection at any
+corner is paid by a finite union. The cycles with
+thick intersections at every corner of the actual
+double-high remainder are still unestimated.
