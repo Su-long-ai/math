@@ -1913,3 +1913,121 @@ the original \(B\), and all true words retain their
 own shared \(h\) and strict orientation. The
 remaining stable core and the heights above the
 actual \(Q_B\) gate are not paid here.
+
+
+## 14. Relative transport through larger actual \(Q_B\)-bins
+
+**A structural reduction above the old pointwise gate,
+not a payment of the high-\(Q_B\) core.** Keep the same
+\(B(t)\), \(b\in[.0669,.0671]\), frozen \(y\ll L^{3/2}\),
+macro window \(V^a\le H\le V\), and actual finite
+\(X_B\) with \(\lambda=.748\). Use the same squarefree
+macro roots and original strict words. For a fixed grid
+of width \(10^{-5}\), consider the actual pointwise bin
+\[
+ H^{e-10^{-5}}<Q_B(H)\le H^e,\qquad .7488<e\le .823.
+\]
+Put \(\Delta=e-.7488\), \(u=.22+.3\Delta\).
+First restrict the three true ordinary multiplicities
+on \(h,k,S\) to be at least \(H^u\).
+
+The three-book argument of §13 applies in this bin
+with threshold \(Y\ge H^\theta\), \(\theta=e-.0002\).
+The original \((T,k)\) menu is bounded by the two
+actual \(S,k\) menus, each of exponent
+\(e-2u=.3088+.4\Delta\). In the smaller palette \(B_0\)
+retain the selected labels at threshold \(H^{u-.00001}\);
+its necessary upper gate is \(Q_{B_0}(H)\le H^e\).
+The new label menu has exponent \(.30882+.4\Delta\).
+The actual overlap witness filter \(.24\) still has
+rejected exponent at most \(.219437334\ldots<u\).
+Nothing about the lower \(Q_B\) gate or the active
+center sets is passed to \(B_0\).
+
+Take \(m=640\) once throughout all \(e\)-bins. In the
+same three-primitive-book decode, the first-word cost
+increases by \(1.2\Delta\) (three \(h\) addresses),
+each low-overlap step increases by \(.4\Delta\), and
+the high-overlap AP cost is unchanged. The conditional
+upper exponent, before the tiny overlap bin errors,
+is \(38.20200714+257.2\Delta\).
+For the low-active cap \(a(T)<H^{.20}\) the actual
+three-wedge lower exponent is
+\[
+ (e+.20)+m(3\theta-4(e-2u)-(e+.20))
+       =40.5008+257\Delta .
+\]
+For high actual pair codegree use the cutoff
+\(d(T,T')\ge H^{\eta_e}\sqrt{a(T)}\),
+\(\eta_e=.0299+.2\Delta\). In a current \(a\)-bin of
+width \(.0001\) with lower exponent \(\sigma\), the
+corresponding lower exponent is
+\[
+ (e+\sigma+.0001)
+   +m\{\theta+2\eta_e+\sigma-(e+\sigma+.0001)\}
+       =38.8289+\sigma+257\Delta .
+\]
+Both margins exceed \(.61\) uniformly, including
+the bounded-bin losses in §13. The same genuine
+witness expansion and fresh-support cost therefore
+give fixed-height probability \(O(H^{-.6})\) for
+either exceptional high count, on the original good
+palette and stated \(Q_B\)-bin.
+
+Below that exception, the bound is **relative**:
+\(Y\le H^{e-.0002}\le Q_B(H)H^{-.00019}\).
+Use the original \(d\nu(H)/X_B\) and its pathwise
+integral of \(Q_B\) to pay this branch. On the rare
+branch use \(Y\ll H^e\) and \(X_B\ge1\) to bound
+the expectation absolutely, then integrate at fixed
+heights by Fubini; \(e-.6<.748\). Use neither a
+ratio of expectations nor a first-crossing argument.
+
+The low anchored-book degree \(H^{u-.001}\) is paid
+by the actual original book menu \(O(Q_BH^{-u})\).
+The previous deterministic first-deletion charges
+by side and by the current \(a\)-bin therefore give
+a stable remaining family with actual \(a(T)\ge
+H^{.20}\) and a union of at least
+\[
+                       H^{.1891+.1\Delta}\sqrt{a(T)}
+\]
+actual different \(k\) neighbors per center. This is
+derived by summing the current same-gap edges over
+the literal anchored books and using the pair
+codegree upper bound, not by claiming one common
+\(h\) on all those neighbors. Each retained edge
+has its original complete books and its own \(h\).
+
+For upper-bin endpoints \(e\ge.8187\), an original
+word with **any** of the three real axis
+multiplicities below \(H^u\) is paid directly.
+The corresponding ordinary positive first moment
+cost is \(O(|A_B(H)|^2H^u)\), also for true sums
+using the opposite books. Divide by the actual
+lower bin bound for \(Q_B\), using the good-stock
+\(\alpha\le .288733334\). The relative exponent
+is at most \(.572836668-.7e+o(1)\), strictly below
+\(-.00025+o(1)\) on this range. Thus even without
+imposing the three thick-axis thresholds at those
+upper-bin endpoints, the remaining contribution
+comes from the stable family just specified.
+
+Finally the annealed bound
+[(3) for the actual \(B\)](polylog-friable-energy-annealed-initial-clock.md#1-positive-expansion-of-shared-and-repeated-valuations)
+with its unweighted exponent weakened to \(1\)
+gives \({\bf E}_t E(A_B(H))\le H^{.8216+o(1)}\)
+at macro heights. Markov on upper endpoints of
+ordinary height dyads up to \(V\), with threshold
+\(H^{.8225}\) at those endpoints, then monotonicity
+give the simultaneous \(.823\) cap except with
+exponentially small probability in \(L\). Intersect
+with the original simultaneous AP good event.
+The bad-palettes contribution is paid only by
+probability using the original pathwise strict
+normalized integral bound. The grid and the
+\(a\)-bin list are fixed finite sets, and the
+estimates are uniform in the same clock band.
+The stable families, including those with large
+actual \(Q_B\), still need a general upper bound.
+S01 remains open.
