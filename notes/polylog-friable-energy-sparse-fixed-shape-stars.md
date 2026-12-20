@@ -430,6 +430,48 @@ exception are unchanged. This leaves the actual
 simultaneously high-autocorrelation cycles unestimated;
 there is no claim that the remaining graph avoids them.
 
+
+### A whole dyad at a later fixed clock range
+
+The five-book bound can also pay a full dyad without an
+autocorrelation restriction. As a separate time range take
+\(b=-\log t/\log L\in[.0588,.060]\), with the same frozen
+stock and macro conditions. Rerun **only** the ten-slot
+selection with \(\gamma=.9955\), \(\xi=.0015\) and the same
+\(\zeta=.00003\), \(\tau=.005\). The progression exponent
+\(\alpha(1-\gamma)\) is at most \(.0013236\); the literal
+tuple exponent
+\[
+ \tfrac13-(20b/3)\cdot .998+b(\gamma+45\zeta)/(1-\tau)
+\]
+is at most \(.00102666\). Both maxima occur at \(b=.0588\);
+both are strictly below \(\xi\). Thus the actual Markov
+argument gives the new uniform ten-slot cap on this interval,
+with the same exponential exceptional probability and
+the same finite \(X_B\). A smaller \(b\) here means a later
+actual clock time \(t=L^{-b}\) than the sample \(b=.067\).
+
+Indeed \(m_D(d)\le |D|\ll QH^{-2v}\) always, so one may
+insert \(\sigma=e-2v\) in the bound above up to constants
+and cover **all** genuine distinct-book cycles. After the
+same lower four-cycle comparison the good edge exponent is
+\[
+              \frac53e-\frac56u-\frac43v+\frac{\xi}{6}.
+\]
+It is \(.74758333\ldots\) at \((e,u,v)=(.7488,.22,.238)\),
+and is at most \(.74785834\) when \(e\le.7489\) and each of
+\(u,v\) varies within \(.00005\) of its stated value. The
+original short-root cost, repeated-book case, and same-height
+gcd tail are paid as above. For comparison, reoptimizing
+the fixed-shape parameters in the four-, six-, and eight-slot
+star formulas does not pay the displayed sample at this time:
+even at \(b=.060\), their respective good-edge exponents
+are approximately \(.77540,.75533,.74882\) at the sample
+\(e,u,v\). This comparison is with those specific star
+receivers. The full-dyad payment still assumes the actual
+near-critical envelope in the same stock; it neither forces
+that envelope nor pays the original \((.22,.22)\) layer.
+
 ## 6. Two further payments for actual side differences
 
 Keep the same macro, squarefree, and good-event conditions
