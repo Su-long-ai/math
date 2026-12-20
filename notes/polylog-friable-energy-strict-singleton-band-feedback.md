@@ -3086,3 +3086,145 @@ the crude unrestricted grid norm. Neither estimate is an exact
 angular decomposition of physical \(C_\perp\) words. No
 concentration of the general high-amplitude receiver in these
 progressions, or main S01 bound, is proved.
+
+### The forced near-saturation sector on the same prime grid
+
+Keep the full deterministic macro squarefree stock of (34), with
+\(y\asymp L^{3/2}\) and the genuinely available top prime band.
+There is a fixed sufficiently small \(\eta>0\), independent of \(H\)
+and \(b\) in the stated range, for which the **whole** sector
+\[
+                    |F(a/p)|\ge (1-\eta^2)N                       \tag{37}
+\]
+on the full prime band \(D=H^{.41}\) has positive fourth mass
+at most \(E/4+H^{.744934+o(1)}\) in that grid's normalization.
+The \(E/4\) is absorbed in (34), **before** the literal union
+weight debit. There is also a fixed-power version:
+\[
+ |F(a/p)|\ge(1-H^{-.04})N
+ \quad\Longrightarrow\quad
+ T_2\text{ restricted to this sector}
+       \ll H^{-.005}E+H^{.744934+o(1)}.                            \tag{38}
+\]
+Unlike a preassigned numerator progression, these sectors are
+specified solely by the actual Fourier magnitude. Neither is
+the ordinary high-amplitude layer above \(H^{.2517}\).
+For comparison the unrestricted amplitude estimate \(T_2\le N^2T_1\)
+has main exponent \(3\alpha-s_0\), up to \(.821645\); it does not
+pay this amplitude sector. No small geometric volume for (37)
+is assumed.
+
+Let \(\rho(h)=r_f(h)/N^2\) be the probability of the actual
+difference of two roots independently drawn with scalar weight \(f/N\).
+This is an exact normalization of the two-root Fourier coefficient:
+\[
+  \sum_h \rho(h)\{1-\cos(2\pi a h/p)\}
+                    =1-|F(a/p)|^2/N^2 .
+\]
+If \(|F|\ge(1-w^2)N\), a fixed fraction of the actual \(\rho\)-mass
+has \(\|a h/p\|\le2w\), by \(1-\cos(2\pi x)\ge8\|x\|^2\).
+Suppose the actual long differences \(|h|\ge J_0\) have \(\rho\)-mass
+at least \(3/4\). Intersect the two conditions and multiply the
+resulting pointwise positive domination by \(|F|^4\). Average in
+the **same** \(\rho\), independent of the choice of \(p,a\);
+there is no sum over a menu of slopes.
+
+For fixed genuine \(h\), the mask is an inverse-step numerator
+progression \(|b|\le 2p w\) with \(a=b/h\bmod p\), when \(p\nmid h\).
+Use the positive smooth majorant of (35) at scale \(M\asymp Dw\).
+For a true fourth defect \(k\) the exceptional equality in the
+integer divisor argument is \(hj=k\) with \(j\) the actual signed
+residue. Off this equality the same proof bounds the averaged
+coefficient by \(O(\log D/D)\). On it there are only
+\(O(1+H/|h|)\) **physical** \(k\), each with coefficient mass
+at most \(O(M/D)R(k)\), \(R(k)\le E\).
+The \(O(1)\) primes \(p\mid h\) for this fixed nonzero \(h\)
+cost \(O(N^4/|{\cal P}|)\) directly and are not assigned an inverse.
+Thus the forced sector costs
+\[
+           O\big(w(1+H/J_0)E+N^4\log D/D\big).                  \tag{39}
+\]
+The genuine zero frequency is included, not artificially canceled.
+For (38), take \(J_0=H^{.985}\), \(w=H^{-.02}\). The actual top
+prime products give \(N\ge H^{\alpha-o(1)}\), uniformly on the
+macro range: choose \(\lfloor\log H/\log y\rfloor\) different
+primes in a constant top dyad. All products lie in the macro stock.
+An interval of length \(O(J_0)\) contains weight at most
+\(J_0^\alpha H^{o(1)}\), by choosing a true smooth prefix
+between \(J_0\) and \(yJ_0\) and using only \(O(1)\) multiples of
+each prefix; the weight of the root is at most the unrestricted
+weight \(t^{\omega(d)}\) of the prefix \(d\), not its macro truncation.
+Roots below \(J_0\), if needed, are covered by the full Rankin
+bound at \(J_0\). Thus the actual short-difference probability
+is \(o(1)\), and (39) proves (38).
+
+For (37) one needs a true **relative** interval estimate at
+fixed proportional lengths, not a Rankin \(H^{o(1)}\) loss.
+Here is the one-root scalar argument for the full bank.
+Put \(\ell=\log H\), and choose \(\sigma\in[.2,.4]\) by
+\(\sum_{p\le y}\vartheta_p\log p=\ell\) with
+\(\vartheta_p=t p^{-\sigma}/(1+t p^{-\sigma})\).
+The prime number theorem and monotonicity bracket the target,
+uniformly for the stated \(b,H\), and give
+\(t y^{1-\sigma}\asymp L\).
+With \(S=\sum_{p\le y}X_p\log p\) for independent scalar flags of
+probabilities \(\vartheta_p\), put
+\(W=\operatorname{Var}(S)\asymp L\log L\).
+The weight identity at a squarefree integer is exactly
+\(t^{\omega(n)}=\prod_{p\le y}(1+t p^{-\sigma})\,n^\sigma
+\Pr(S=\log n)\). This describes one scalar stock, not a law
+asserting independence conditional on an additive equality.
+
+For \(\chi(\tau)={\bf E}e^{i\tau(S-\ell)}\), Taylor at
+\(|\tau|\le\log L/\sqrt W\) gives
+\(e^{-W\tau^2/2}(1+o(1))\) uniformly; the third logarithmic
+cumulant bound is \(O(W\log L)\). Up to \(.1/\log y\) the
+modulus is at most \(e^{-cW\tau^2}\). From there to any fixed
+\(T\), choose two narrow fixed subbands of the top prime interval
+with their log positions separated by a fixed \(d\ll 1/T\).
+Their cross-phase distances modulo \(2\pi\) are
+\(\asymp_T|\tau|\) and at most \(1/2\). Either all phases in
+the first subband are separated from \(2\pi\mathbb Z\) by
+\(c_T|\tau|\), or all phases in the second are. Each subband
+has total flag mass \(\gg_T L/\log L\); hence
+\(|\chi|\le \exp(-c_T L/\log^3 L)\) there.
+
+Fourier inversion for a translated squared-sinc majorant
+now gives a probability upper \(O(u/\sqrt W)\) for every
+fixed log-window length \(u>0\), uniformly in its position
+(the large-\(H\) threshold can depend on \(u\)).
+For a lower bound near \(\ell\), with
+\(\operatorname{sinc}(x)=\sin x/x\), the integrable band-limited
+function \((1-4x^2)\operatorname{sinc}^4(Cx)\) lies below
+\(\mathbf1_{[-1/2,1/2]}\) pointwise and has positive integral for
+large fixed \(C\). Its integral is a positive constant times
+\(C^{-1}\) minus a constant times \(C^{-3}\). The band limit follows
+by differentiating the compactly supported Fourier transform
+of the fourth sinc power twice. Inverting for this test centered
+at \(\ell-1/2\) gives a positive multiple of \(W^{-1/2}\):
+the Gaussian interval contributes its positive integral divided
+by \(\sqrt{2\pi W}\), and the other frequencies are \(o(W^{-1/2})\).
+In particular \(N\gg Z_\sigma H^\sigma/\sqrt W\), with
+\(Z_\sigma=\prod_{p\le y}(1+t p^{-\sigma})\); the lower window
+is in the original macro stock.
+
+For fixed small \(c>0\), the total weight below \(\sqrt c H\)
+is \(O(c^{\sigma/2}N)\), by the uniform unit log-window bound
+and geometric summation of \(n^\sigma\). Above that cutoff an
+additive window of length \(cH\) has log length \(O(\sqrt c)\),
+so its weight is \(O(\sqrt c N)\). These bounds give
+\(\sup_{|I|\le cH}\sum_{n\in I}f(n)\ll c^{.1}N\), for sufficiently
+large \(V\) depending on the fixed \(c\), uniformly throughout
+the macro range and time band. Take a fixed small \(c_0>0\)
+so that \(J_0=c_0H\) leaves at least \(3/4\) of the true \(\rho\)
+mass in long differences, then take \(w=\eta\) fixed and small
+enough for the coefficient of \(E\) in (39) to be at most \(1/4\).
+
+Consequently (37) may be deleted by absorption from (34) on
+the same prime grid. The underlying upper is the complete
+deterministic \(E\) before the §13 literal-union debit, so the
+denominator remains \({\bf E}_tX_{\cal B}\) in that comparison.
+There is no assertion of an angular decomposition of the
+physical cross-coprime words. The intermediate amplitudes
+between the low cutoff and this near-saturation band remain
+uncontrolled; S01 is not proved.
