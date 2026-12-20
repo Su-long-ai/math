@@ -644,3 +644,105 @@ is larger, but the divisor condition is substantial:
 a divisor only of size \(\exp(L^{.89})\), or large mainly
 through missing primes, does not meet it. There is no
 claim that the remaining thick energy is forced into (5).
+
+## 7. An explicit uniform row cap in the actual sparse clock
+
+Use the same frozen \(V,y\), macro range \(V^a\le H\le V\) for
+fixed \(a>0\), and real Bernoulli palette \(B=B(t)\) as above.
+Write \(t=L^{-b}\), \(L=\log V\), and
+\(\alpha=(1-2b)/3\). Uniformly for \(b\) in a sufficiently small
+fixed interval about \(.067\), outside a set of palettes of
+probability \(\exp(-\Omega_a(L))\), the counts at **each** actual
+nonzero difference and positive sum satisfy
+\[
+ r^-_{B,H}(h)\le H^{\alpha-.0048}\quad (h\ne0),\qquad
+ r^+_{B,H}(S)\le H^{\alpha-.0048}\quad (S>0)
+\]
+for all sufficiently large \(V\), simultaneously on the macro
+height range. This includes the original squarefree stock by
+positivity. It is a fixed-power improvement on the sparse
+one-root cardinal bound, not the needed central row estimate.
+
+**The same palette at all cofactor heights.** Use the actual
+Rankin event in Section 6, which bounds the full-power
+\(B\)-friable stock through \(U\le V\) by
+\(U^\alpha\exp(O(L/\log L))\). The initial-clock annealed energy
+estimate, also for the full-power stock, is
+\[
+ {\bf E}_t E(A^{\rm full}_B(U))
+    \le V^{o(1)}U^{1-8b/3+o(1)},\qquad 1-8b/3=3\alpha-2b/3.
+\]
+Here one may weaken its unweighted initial exponent to \(1\).
+Take \(\delta=.0435<2b/3\) with uniform slack on the indicated
+interval. Markov on physical height dyads down to \(V^{a/4}\)
+and monotonicity with slack give
+\(E(A^{\rm full}_B(U))\le U^{3\alpha-\delta}\) throughout that
+range, on the same good event up to another
+\(\exp(-\Omega_a(L))\) probability. In what follows no further
+conditioning or change of palette is made.
+
+**The primitive row.** Divide the true gcd of the two endpoints,
+which is a divisor of the actual nonzero difference or positive
+sum. If that gcd exceeds \(H^{1/4}\), the shorter one-root count
+already gives \(H^{3\alpha/4+o(1)}\); divisor-many choices are
+absorbed in the ambient subpower. Otherwise the true divided
+height \(T\) lies in \([H^{3/4},H]\). Take \(Q=T^\nu\) with
+\(0<\nu<1/2\). If the larger primitive root is below \(Q\),
+one root determines the other and the Rankin count is cheap.
+Otherwise it has an actual \(B\)-supported prefix
+\(Q\le q\le yQ\). The opposite root has the corresponding
+literal unit residue modulo \(q\): the signed divided gap, or
+the divided sum. Primitivity makes this residue a unit.
+
+Split that opposite root into two real \(B\)-friable factors
+at height \(U=y\sqrt T\), using the first crossing of \(\sqrt T\)
+or the unit factor if no crossing is needed. Both factors are
+units modulo \(q\); dropping the product-height condition is
+only a positive upper bound. With \(B_r\) the actual short-stock
+unit multiplicity in class \(r\bmod q\), the product count at
+the specified residue \(s\) is bounded by
+\(\sum_{r} B_r B_{s/r}\le\sum_r B_r^2\). Each opposite root
+recovers its original mate from the fixed integer row. Thus
+we may sum the shorter-stock second moments over the actual
+\(B\)-supported \(q\)-menu.
+
+Its physical diagonal costs \(T^{\alpha(\nu+1/2)+o(1)}\).
+For the nonzero part let
+\(d_Q(j)=\#\{q\in[Q,yQ]: q\mid j,\ q\text{ is }B\text{-supported}\}\)
+for the real differences \(0<|j|\le U\). Discard the unit gate
+only **after** the preceding Cauchy. The genuine divisor bound
+gives \(d_Q(j)\le T^{o(1)}\), and counting actual nonzero
+multiples gives
+\[
+ \sum_{0<|j|\le U}d_Q(j)^2
+       \le T^{o(1)} U\,Q^{\alpha-1}.
+\]
+This does not use a divisor bound at \(j=0\). A second
+Cauchy on the actual short-stock differences, with its true
+energy at \(U\), now gives exponent
+\[
+                  (3\alpha-\delta+1)/4+(\alpha-1)\nu/2.
+\]
+The cofactor height \(U\) lies in \([V^{a/4},V]\) for large \(V\).
+Balance the two exponents by
+\(\nu=1/2-\delta/(2(1+\alpha))\). The gain is
+\(\alpha\delta/(2(1+\alpha))=.004872\ldots\) at the sample, so
+\(.0048\) absorbs the uniform subpower errors. Restoring the
+gcd sum and both ordinary orderings proves the two stated caps.
+No CRT inverse or small-doubling conclusion is needed for
+this uniform row estimate.
+
+**Scope in the original norm.** For the strict four-word mass,
+the bad-palette contribution is bounded by its actual
+probability after division by the same \(X_B\). On good palettes
+rows of either physical difference axis of size at most
+\(H^{\lambda-2\alpha-\epsilon}\), for fixed \(\epsilon>0\),
+cost at most \(N_H^2H^{\lambda-2\alpha-\epsilon}\) by the true
+pair first moment. This is negligible in the original macro
+height integral. Use ordinary axis symmetry only in the
+uncolored positive upper, not as a symmetry of a restricted
+cross-coprime family. The resulting sample interval of ordinary
+row exponents is about \([.170666-\epsilon,.283866]\);
+the cubic-threshold truncation is still conditional on actual
+\(Q_B(H)\). In particular a true \(.22\)-thick row is not paid
+by this improvement.
