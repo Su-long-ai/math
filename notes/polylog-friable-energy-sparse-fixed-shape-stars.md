@@ -3924,3 +3924,125 @@ average of the original source, not an uncolored low
 collision upper bound at \(.216\). This second real
 band restricts what remains; it does not pay the
 intersection, general high \(Q_B\), or S01.
+
+
+### One joint label at the actual word center
+
+Continue with the two middle bands just obtained, on the same
+sample clock, heights, original \((.22,.22)\) source and actual
+\(Q_B(H)\le H^{.7488}\) gate. For the fixed ordinary palette at
+height \(H\), put
+\[
+ \mathcal D=\{d>0:r_A(d)\ge H^{.21597}\},\qquad
+ \mathcal U=\{s>0:r_+(s)\ge H^{.21437}\},\qquad
+ L_T^\pm=\#\{d\in\mathcal D:T\pm d\in\mathcal U\}.
+\]
+Use these precise, retained thresholds even when evaluating
+the **original** \(L_T^\pm\). These are ambient counts, not
+degrees in a chosen subgraph. For the two actual words put
+\(T=2x+h+k\), \(T'=2(x+\Delta)+h+k\). Their common
+reflection center is \(S=T+\Delta=T'-\Delta\).
+Thus for a fixed real anchor on either end, the true
+\(\Delta>0\) is a single joint address for the other
+representative and the reflection label. The signs
+distinguish the two ends, not a change of \(h,k\) or of
+\(C_\perp\).
+
+**Pay a small joint menu at its own anchor.**
+First discard a collision if either its actual difference
+row or its actual reflection sum row has at least half
+bad witnesses, with the \(.96\) minimum-root and \(.034\)
+internal-gcd cuts of the high-end bridge. Both multiplicities
+are now at most \(H^{.22465}\), so the short-root Parseval
+and actual-divisor finite tails used there give the same
+strict payment (the collision factor over the quadratic
+row weight is even smaller). Only original-normalization
+integral bounds are used for those bad rows. In the
+complement the two labels have true good witness pools,
+of sizes at least \(\tfrac12 H^{.216}\) and
+\(\tfrac12 H^{.2144}\), respectively.
+
+Consider the remaining collisions with \(L_T^+\le
+H^{.289}\) at their lower anchor, or with \(L_{T'}^-\le
+H^{.289}\) at their upper anchor. Count each sign
+separately. The direct same-cell star at this actual
+anchor uses 256 ordered leaves when the collision count
+is above \(Q_B H^{.1310}\). The upper-anchor version
+simply subtracts the positive \(\Delta_i\) from that
+anchor's start. The original order of the four roots
+in each source word and the strict orientation are
+unchanged. The original four-root greedy overlap cap
+\(.085\) and the lower star moment are those of the
+direct star above.
+
+Restore the original \(h,k\) labels as before. For each
+leaf use the good difference-witness pool at overlap
+cutoff \(.118\) and the good sum-witness pool at cutoff
+\(.123\). Their actual two-root support has log exponent
+at least \(2(.96)-.034=1.886\). The high-overlap cap
+exponents are at most \(.2151472\) and
+\(.2137035334\), respectively, by §19 (the sum has
+slopes \(+1,-1\)). Exact intersection pigeonholing
+gives witnesses at the retained floors \(.21597\)
+and \(.21437\). Take the **one union** \(W\) of both
+witness intersections per leaf and the two original
+axis intersections. The conditional comparison is in
+the same palette and with the same \(1/X_B\).
+
+After this return, the joint menu bound persists by
+monotonicity at the **same** floors. The first root and
+the two original axes recover the actual anchor \(T\)
+or \(T'\). Each leaf now has at most \(H^{.289}\)
+actual joint choices; there is no product of difference
+and sum label counts per leaf. The two global axis
+menus cost \(O(Q_B^2H^{-4(.21997)})\), and the actual
+gate absorbs one \(Q_B\), leaving \(Q_B/X_B\).
+For \(A_4=4(.99999)-6(10^{-7})\), the direct-star
+moment exponent after the \(256\)-th root is
+\[
+ \frac{1/3+.7488-4(.21997)+256(.289)
+      -.0446(257A_4-256(.085))
+      +(.0671/.995)(2(.085)+256(.118+.123))}{256}
+          =.13078313923194\ldots<.1310 .
+\]
+Together with the low degree state this pays either
+small signed menu in the original collision comparison.
+
+**Delete low ordinary center rows in the original source.**
+For each sign, \(\sum_{T\in\mathbb Z}L_T^\pm
+=|\mathcal D|\,|\mathcal U|\), so the number of centers
+with either signed menu above \(H^{.289}\) is
+\(O(Q_B^2H^{-2(.21597+.21437)-.289})\). This uses the
+strict difference and sum menus, not additive-energy
+diagonals. At a fixed actual word center \(T\), the two
+ordinary ordered sum books \((x,x+h+k)\) and
+\((x+h,x+k)\) determine \(x,h,k\); hence there are at
+most \(r_+(T)^2\) original words there. Delete from the
+original source the words whose actual center has some
+large signed menu and \(r_+(T)\le H^{.20}\). The cost
+in the **source** itself is
+\[
+ Q_B^2 H^{.4-2(.21597+.21437)-.289}
+       \ll Q_B H^{-.00088}
+\]
+on the original actual gate. This deletion is before
+the colored cell Cauchy comparison. It need not be
+iterated: each word is charged at its own center, while
+the menus and witness counts were defined using the
+ambient \(A_B(H)\) and do not change upon deleting words.
+
+Thus any remaining collision in the two middle bands
+can be restricted to
+\[
+ L_T^+>H^{.289},\qquad L_{T'}^->H^{.289},\qquad
+ r_+(T)>H^{.20},\qquad r_+(T')>H^{.20}.
+\]
+The new uncolored upper counts may overcount the
+corresponding colored subcounts; the existing fair
+color recovery of the original source is unchanged.
+Unlike the source-book center menus of §13, these menus
+pair a true clone's translation with its reflection
+sum at a fixed **word** center. The two signs and the
+ordinary center cuts restrict the remaining
+intersection, not the whole midrange, general high
+\(Q_B\), or S01.
