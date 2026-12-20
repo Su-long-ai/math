@@ -525,3 +525,112 @@ less expensive residual profiles back into the preceding
 \(D/S\) bound, but it cannot erase any of the forced
 single-occurrence edges above. The general intermediate
 matching regime remains open.
+
+## Joint recovery from one true product per block
+
+Stay on the same actual polarized row and keep all its physical
+endpoint requirements. This decoder can be used when every prime
+occurs only once per side; it uses no repeated-prime leverage.
+It also works with indexed prime occurrences if some repeat.
+
+Fix the entire ordered left side, at cost \(R_h^k\), and consider
+an actual prime-occurrence matching of a collision. Partition its
+indexed left and right books into paired blocks, with right block
+sizes \(m_B\le L^\beta\), \(0<\beta<.42\). For each nonempty
+right block request **one** product shore, lower or upper. This
+is a choice of reconstruction coordinate for the same \(h\),
+not an exchange of the two physical difference axes. A crossing
+is routed if its destination block requests its prime color.
+Write \(N_\times\) for the actual number of routed occurrences.
+
+There is a compact address for the requested raw product of
+each block. The whole left side is known, including every
+indexed occurrence and its color. Record two boolean flags for
+each left occurrence: whether it exits a source block
+requesting its color, and whether it crosses into a destination
+block requesting its color. Only occurrences of the second kind
+receive a destination **block** address, not a destination book
+address. Subtract the flagged outbound chosen-color factors
+from the source product of the block, and multiply by its routed
+incoming factors. This is the actual requested target product.
+In particular an incoming factor from a source block requesting
+the other color is still routed; an outgoing factor to an
+unrequesting block only needs the subtraction flag. An empty
+left block has source product \(1\); an empty right block needs
+no product.
+
+All partitions, shore choices and boolean flags cost \(H^{o(k)}\):
+partitions of \(2k\) indexed books cost
+\(\exp(O(k\log k))\), and there are
+\(O(k\log H/\log L)\) actual prime occurrences on the left.
+One may merge whole paired blocks within each requested color
+until each nonlast right size is between \(L^\beta\) and
+\(2L^\beta\). Absorb zero-right blocks. This keeps old internal
+occurrences inside, leaves the target shore choices unchanged,
+and cannot increase \(N_\times\). There are now
+\(O(k/L^\beta+1)\) blocks; encode the merged partition directly,
+not a merge history. The destination charge is thus at most
+\[
+ N_\times \log\bigl(O(k/L^\beta+1)\bigr)
+\]
+in natural logs.
+
+For the reconstructed requested product \(M_B\), choose its
+ordered factorization into \(m_B\) actual endpoints. The menu
+is at most \(m_B^{\Omega(M_B)}\) by distinguishing prime
+occurrences, where \(\Omega\) counts with multiplicity.
+Translate each chosen endpoint by the true \(+h\) or \(-h\)
+as appropriate, and check the actual stock, the polarization
+and the two global raw product equalities. There is no
+factorization charge on the other shore. This step recovers
+multiple complete books at once from a single raw product
+per block. There are exactly \(k\) requested endpoints.
+If their primes are all at least \(L^{1.49}\), their total
+prime occurrence count is at most
+\(k\log H/(1.49\log L)\).
+
+For \(\beta=.20\) and actual
+\(N_\times\le .100\,k\log H/\log L\), the count of collisions
+admitting this address is therefore at most
+\[
+ R_h^k\,H^{(.20/1.49+.22\cdot .100+o(1))k}
+   = R_h^k\,H^{(.1562282+o(1))k}.
+\]
+Against the actual full-moment lower bound
+\(R_h^{2k}H^{-(.0196+o(1))k}\) from above, this is a relative
+saving of at least \(H^{-.005k}\) for \(\rho\ge.1817\).
+The bound uses the selected-color inbound cut only; a cut
+in the unrequested shore need not be small.
+
+There is also a different sufficient condition when the cut
+itself is not small. For each known left vertex and each
+color, record the set of requesting destination blocks
+reached by its routed factors. This costs \(2^{O(k^2)}=H^{o(k)}\).
+Each routed occurrence then pays only for its own destination
+menu. The routing cost is the sum, over routed occurrences,
+of the logs of these menu sizes; the factorization cost is
+\(\sum_B\Omega(M_B)\log m_B\). One can restrict to addresses
+with a bound on that combined cost: after masks and menus
+the route budget is known, and after routing the actual
+factorization budget can be checked. In particular with
+\(m_B\le L^{.20}\) and every local destination menu at most
+\(L^{.03}\), the total charge is at most
+\((.20+.03)/1.49=.1543625\) per \(k\log H\), for the same
+requested-end top-prime condition. The relative saving is
+then at least \(H^{-.007k}\), without a total cut assumption.
+
+These criteria are different from low degree or fragmented
+matching. For example consider the conditional parameter range
+where all primes are singletons, the forced full graph has
+minimum degree \(L^{.18-o(1)}\), \(.032\le S\le .445\) and
+\(.1817\le\rho\le .184\). It has no small components,
+\(D\ge.23976-o(1)\), and neither preceding continuous
+\(D/S\) bound pays at these constraints. There is no repeated
+prime menu advantage, but one of the block criteria still
+pays if its actual requested-shore hypotheses hold. Even
+one full connected component can have a small cut in the
+shore requested by each block. This comparison is not an
+arithmetic nonemptiness assertion, nor a reason such a
+partition must exist for a general true collision. The
+uncontrolled regime still includes graph patterns without
+these small block addresses; there is no S01 closure.
