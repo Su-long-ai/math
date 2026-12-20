@@ -980,3 +980,134 @@ of sufficient criteria only and does not realize this
 graph with actual smooth books. No such forest has been
 forced in the general high-address remainder, and the
 original S01 bound remains open.
+
+### Two leaves sharing one true divisor template
+
+A different sector can have **no** edge at the preceding \(.38\)
+threshold. Keep the same frozen palette and the upper end of the
+source thickness range, \(.2199\le\rho\le .2200\). A fork is a
+center and two distinct leaves, three distinct physical books at
+the same actual \(h\), with one shared divisor \(A\) of all three
+lower roots and one shared divisor \(B\) of all three upper roots,
+and \(AB\ge H^{.379}\). Across shores the roots are coprime.
+Thus \((A,B)=1\), and one may trim the actual two gcds to
+\(H^{.379}\le AB\le yH^{.379}\), by stopping a true prefix of
+their product. A fork in two indexed tuples joins a center on one
+side to two leaves on the other. Disjoint forks here means
+disjoint **indices**. The shared divisor template is not an
+occurrence matching and need not assign a prime to a unique leaf.
+
+**Cross-height three-book budget, with no top-prime condition.**
+Let \(U_h\) count ordered actual forks at that \(h\), allowing
+the whole uncolored stock in the upper count but keeping the
+cross-shore coprimality. The
+[ordinary sparse six-root bound](polylog-friable-energy-sparse-fixed-shape-stars.md#1-the-full-six-root-annealed-bound)
+and Markov on macro height dyads give, on the same palette
+outside probability \(\exp(-\Omega(L))\), a simultaneous
+\(T_3(Z)=\sum_t r_{B,Z}(t)^3\le Z^{1.066}\) on the required
+shortened macro range. Indeed \(4/3-4\cdot .0669<1.066\),
+with fixed slack, and the clipped marks give \(H/A,H/B\ge
+H^{.621-o(1)}\). Use one common good event for these heights
+and the earlier ones, before selecting rows or colors.
+
+The two true transverse differences from the center are
+\(AB\ell_1,AB\ell_2\), both nonzero. The upper and lower triples
+divided by their own labels have offsets
+\((A\ell_1,A\ell_2)\) and \((B\ell_1,B\ell_2)\), respectively.
+Their two centers recover the original \(h\) in the count
+summed over \(h\). For a fixed dyad in \(A,B\), apply Cauchy
+over the literal \((A,B,\ell_1,\ell_2)\). In the lower square,
+fix \(A\) and the two true nonzero offsets \(d_i=B\ell_i\);
+then only divisor-many \(B\) are possible and each fixes
+\(\ell_1,\ell_2\). The upper square works in reverse.
+For the lower square the remaining offset sum is at most
+\[
+ \sum_{d_1,d_2}\left(\sum_x f(x)f(x+d_1)f(x+d_2)\right)^2
+    =\sum_t r_{f,f}(t)^3,\qquad f=1_{A_{B_{\rm old}}(H/A)}.
+\]
+The unrestricted sum includes its **actual** \(t=0\) term,
+already in \(T_3(H/A)\). This is not an application of a
+divisor bound at zero: recovery of the opposite mark used
+the two original nonzero \(d_i\) before the enlargement.
+The equality follows by comparing the three starts in one
+copy with the three starts in the other at their common gap
+\(t\). Charging only the actual \(A\)-menu in the first
+square and only the \(B\)-menu in the second gives
+\[
+          \sum_{h>0}U_h
+      \ll H^{1.066-(1.066-\alpha)\cdot .379/2+o(1)}
+      \le H^{.918708093+o(1)} .
+\]
+
+On the actual colored thickness dyad having the earlier
+positive row-square mass, remove \(h\) with
+\(U_h>H^{-.0484}R_h^3\). The removed row-square mass is at most
+\(H^{.918708093+.0484-.2199+o(1)}<H^{.747209}\)
+for sufficiently large \(H\), so the \(.7475\) source exponent
+is retained. The same argument uses the actual surviving
+\(R'_h\) in place of \(R_h\) if the previous degree trimming
+was made. Do not infer retention of any extra witness mask.
+If a collision on a remaining row admits at least \(.4175k\)
+disjoint indexed forks, encode the indices and their roles
+at \(H^{o(k)}\) cost. Each fork gives at most
+\(R_h^3 H^{-.0484}\) choices, and the unused positions are
+unrestricted true books. Against the actual full product
+moment this gives the exponent
+\(-.4175\cdot .0484+.0196=-.000607\), safely paying
+\(H^{-.0005k}\).
+
+**Direct reuse of a known template, with top primes.**
+There is a different payment for fewer forks which does
+not need the across-row \(T_3\) truncation. If there are
+\(fk\) disjoint indexed forks, fix the entire ordered side
+for which at least \(1.5fk\) fork vertices are targets on
+the other side. For each fork a true book is now known,
+either the center or one of the leaves. Record the actual
+\(A,B\) as divisors of its two known endpoints at
+\(H^{o(1)}\) cost per fork. This one template supplies both
+congruences at each involved target, including **both**
+leaves when the center is known. These are inferred target
+divisibilities, not a routing of one prime occurrence to
+two destinations.
+
+For each such target, send further actual matched
+occurrences not in its known divisors, stopping at modulus
+\(H\). Their combined extra log mass is at most
+\((.621+o(1))\log H\) per target. This routing still uses a
+genuine one-to-one occurrence matching, with a send mask
+and at most \(k\) destinations per sent occurrence; only
+the inferred divisibilities are free of per-prime routing.
+If the sent primes are all at least \(L^{1.49}\), the extra
+address cost per marked target is at most
+\((.621\cdot .42/1.49+o(1))\log H\).
+The CRT recovers its same-\(h\) book uniquely. Enumerate
+unmarked targets from the actual row and verify both
+original product equalities. With \(f=.30\) and
+\(\rho\ge.2199\), the relative saving in the exponent is
+\[
+ .45\big(.2199-.621\cdot .42/1.49\big)-.0196
+     =.000583859\ldots ,
+\]
+again giving \(H^{-.0005k}\). The whole source side and the
+remaining target menus here are counted explicitly.
+
+For comparison with the previous **occurrence-routing**
+budgets only, an abstract degree-two repeated-prime pattern
+can place equal numbers of fork centers on each side and
+give both leaves the same mass-\(.379\) shared template.
+Each template prime has its second occurrence on the center
+side spread among other vertices. In any occurrence
+matching, the center can send its occurrence of that prime
+to only one leaf. The extra shared mass with these other
+source vertices can be diffuse; the remaining singleton
+mass can be modeled by a dense matrix with the residual
+row and column sums. The earlier free-heavy-occurrence
+budget then saves at most
+\(.4175(.22-.28\cdot .621)=.0192551\)
+in this model, short of \(.0196\), and there is no edge at
+the \(.38\) cutoff. Reusing an inferred book template as
+above is not subject to that old restriction. This only
+compares the stated numerical methods, not all possible
+decoders or the existence of actual smooth realizations.
+Neither fork density nor the upper thickness dyad has
+been forced for the remaining arithmetic collisions.
