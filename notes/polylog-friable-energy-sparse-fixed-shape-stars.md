@@ -3397,3 +3397,121 @@ Together with the preceding high bound, the open interval
 in this two-representative comparison is
 \(H^{.2118}<r_A(\Delta)<H^{.226}\). The rest of the
 original problem and S01 remain unproved.
+
+
+### Return one actual translated-stock point per leaf
+
+Use the previous local-star receiver, but take
+\(N_\Delta\le H^{.2144}\), and put \(n=2048\).
+The macro-root, original within-word gcd and numerical
+coincidence trims are unchanged. Discard the bad auxiliary
+cross-layer content \(C>H^{.100}\) by the same opposite-side
+count; this costs \(O(Q_BH^{.130522+\varepsilon})\) in the
+original collision statistic. No lower local label witness
+threshold is needed here.
+
+At fixed true \(\Delta,h\), the real anchor consists of
+the two points \(x,x+h\) in \(P_\Delta\), and a real
+leaf consists of \(z_i,z_i+h\) in \(P_\Delta\), where
+\(z_i=x+k_i\). Here a point in \(P_\Delta\) means **both**
+actual roots, at that point and at its translate by
+\(\Delta\). Each leaf keeps the two original words and
+their original \(C_\perp\) mask. For fixed \(\Delta\)
+there are at most \(N_\Delta^2\) anchors. In states with
+collision count at least \(N_\Delta^2 H^{.1311}\), the
+\(.101\)-overlap cap above allows greedy selection of
+\(n\) ordered leaves at the large-degree anchors.
+In particular the full support of each chosen leaf
+intersects that of the anchor and earlier leaves in log
+mass at most \(.101\log H\). The remaining states cost
+\(O(Q_BH^{.1311})\), and Hölder over the actual \(\Delta\)
+with weights \(N_\Delta^2\) gives the same normalized
+star lower bound, with powers \(n,n-1\).
+
+**An exact prime-support estimate for partial return.**
+Return both anchor points and just one genuine
+\(P_\Delta\) point per leaf. To select these returns,
+choose the two possibilities for each leaf independently
+and uniformly for this averaging argument only.
+Let \(S\) be the full star support and \(W\) the support
+of all returned points. For a prime occurring in the
+leaves, let \(m\) be the number of root occurrences,
+\(d\ge1\) the number of leaf blocks containing it, and
+\(a=1\) if the anchor contains it (\(a=0\) otherwise).
+Its expected hidden-root occurrence count is \(m/2\).
+If it occurs at at most one of the two points within
+each leaf, its probability of belonging to \(S\setminus W\)
+is exactly \((1-a)2^{-d}\). The difference is at most
+\[
+       \tfrac12(m-d)+\tfrac34(d-1+a).
+\]
+Indeed for \(a=1\) use \(d/2\le3d/4\); for \(a=0\)
+use \(3/4-d/4\le2^{-d}\). If it occurs in both points
+of any one leaf, add at most \(1/2\) to that bound,
+once for the prime. All such primes divide the fixed
+nonzero \(h(h-\Delta)(h+\Delta)\), by comparing an
+actual root at each point. The \(h=\Delta\) case has
+a cross-copy numerical coincidence and was already
+excluded. The total additional debit is consequently
+at most \(\tfrac32\log H+O(1)\) for the whole star.
+
+The sum of \((m-d)\log p\) is the exact total within-leaf
+repeat log mass. It is at most \(n(.100+2\zeta)\log H\)
+by the two actual layer gcds and the cross-layer content
+bound. The sum of \((d-1+a)\log p\) is precisely the
+cumulative old-support overlap of the chosen leaves,
+at most \(n(.101)\log H\). The expected log of the
+product of hidden roots, counted with multiplicity, is
+at least \(2nu\log H\). Therefore some choice of returns
+has
+\[
+       \sum_{p\in S\setminus W}\log p
+             \ \ge\ (n f-\tfrac32)\log H-O(1),
+       \qquad
+       f=2u-\tfrac12(.100+2\zeta)-\tfrac34(.101)
+        =1.8742299 .
+\]
+Choose such a bit pattern for the star. This averaging
+does not sample or decouple the actual palette.
+
+**A returned point supplies one whole address.**
+Apply the exact comparison of §19, conditioning on
+\(B\setminus S\): returning this one union \(W\) gives
+the factor \(t^{|S\setminus W|}\), at most
+\(H^{-.0446(nf-3/2)+o(1)}\). This uses the log mass of the
+actual fresh primes directly, not a separate upper cost
+for returning all root incidences. In every compared
+palette the same cap \(N_\Delta\le H^{.2144}\) is inherited
+from the full palette, along with the upper \(Q_B\) gate.
+The returned anchor points are distinct and present in
+the actual \(P_\Delta\) of the compared palette. This
+alone gives \(N_\Delta\ge2\) and permits the outer actual
+\(\Delta\) menu \(O(Q_B)\).
+
+At each such \(\Delta\) choose the two returned anchor
+points, which recover \(x,h\), and one returned point and
+one bit per leaf. These recover \(z_i\) (the returned
+point or that point minus \(h\)), hence the actual \(k_i\)
+and all roots. Thus the menu is bounded by
+\(2^nN_\Delta^{n+2}\), with **one**, not two, local point
+choices per leaf. The star has only one \(Q_B/X_B\)
+factor in the upper expectation. The exponent after
+the \(n\)-th root is
+\[
+       .2144+\frac{2(.2144)+\tfrac32(.0446)}{2048}
+                    -.0446(1.8742299)
+         =.131051387475625<.1311 .
+\]
+All orders are fixed, so the shape, divisor and bit
+losses are uniform subpower losses. The high and low
+degree states therefore give the safe collision exponent
+\(.1311\) in the same \(Q_B\,d\nu/X_B\) comparison.
+The original cell Cauchy uses the margin below \(.1312\);
+rare palettes are charged to the original source
+\(Y/X_B\), not to the star or collision statistic.
+
+This extends the preceding low payment from \(.2118\)
+to \(.2144\) by changing the returned address, not by
+retuning its local witness parameters. The middle
+\(H^{.2144}<r_A(\Delta)<H^{.226}\), high \(Q_B\) and the
+general S01 proof remain open.
