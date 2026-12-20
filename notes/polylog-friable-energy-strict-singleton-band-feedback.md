@@ -2328,6 +2328,95 @@ the collective logarithmic reward compatible with its
 weighted Young norms. We do not bound the low-score
 near-top-bank remainder or prove S01 here.
 
+
+### An asymmetric log-degree profile for the squarefree strict receiver
+
+This is a second absolute subregion, not a sign comparison of two
+degree distributions and not a bound for the low-score remainder.
+Now assume squarefree roots and the original strict cross-shore
+gate. Keep the actual order \((x,x+h,z,z+h)\), \(h>0\), and the
+same \(H,y,t,X_B\). In particular every repeated prime occurs
+in exactly one of the two pairs \((1,3),(2,4)\). No upper bound
+on the two actual same-shore gcds is required.
+
+For one choice of physical slot and its same-shore mate use
+\[
+ w=(1,2/3,2/3,2/3),\qquad
+ \rho=(1.066,.633,.533,.633),\qquad
+ d_i(n)=\sum_{p\mid n}\big(\log L-\tfrac23\log p\big)_+ .
+\]
+The two vectors can be rotated together to another prescribed slot
+while keeping the smaller coefficient on its same-shore mate.
+If the actual score \(\sum_i\rho_i d_i(n_i)\ge .075\log H\)
+on the macro source, its literal union-weighted count is
+\[
+                     \ll H^{.7469+o(1)}
+                   \quad (b\in[.0669,.0671]).                \tag{26a}
+\]
+The new \(d_i\) uses all actual primes, not a low-prime band.
+At the frozen cutoff it equals
+\(\omega(n)\log L-\tfrac23\log n+O(\omega(n))\) on squarefree
+\(n\): only primes between \(L^{3/2}\) and its fixed constant
+multiple contribute to the error.
+
+Put \(r_i=1/w_i,\ \eta=.0001\) and
+\(a_i=1-\tfrac23(1+r_i b)+\eta\).
+In slot \(i\) take the positive squarefree function
+\(f_i(n)=t^{\omega(n)}e^{\rho_i d_i(n)}\). Rankin gives
+\(\|f_i{\bf1}_{n\le U}\|_{r_i}\le U^{w_i a_i}e^{o(L)}\)
+uniformly for the frozen stock. Indeed on primes at most
+\(L^{3/2}\) the exponent of \(p\) in the base Euler
+prime sum is \(a_i+2r_i\rho_i/3<1\)
+(the maximum is \(.9995\)). The upper endpoint therefore
+gives the log-power \(1-1.5\eta\); primes above it to the fixed
+cutoff multiple have the same bound with the reward set to zero.
+
+Before enlarging any strict gate, the weight \(t^{|\cup S_i|}\)
+is \(t^{\sum_i\omega(n_i)}\) times \(t^{-1}\) for each repeat.
+Overcover by the positive product of
+\(1+t^{-1}\sum_{(i,j)\in\{(1,3),(2,4)\}}
+{\bf1}_{p\mid n_i,n_j}\) over the primes. Each nonempty
+selection assigns that prime to one actual same-shore pair.
+For each resulting divisor vector, divide each marked slot by
+its own true divisor \(D_i\), at height \(H/D_i\).
+On actual squarefree roots the slot weight splits exactly;
+only then enlarge the quotient stocks. Young on the two true
+sum convolutions \((1,4)\) and \((2,3)\) gives exponents \(3/2\)
+and \(3\), which are dual. The product of the four slot norms
+costs \(H^{1-8b/3+3\eta}e^{o(L)}\) before the marked factors.
+
+The two slot weights at each marked prime cancel one factor of
+\(t\) against \(t^{-1}\), leaving \(t\) in its genuine pair
+correction. At \(c=\log p/\log L\le1.5\) the corresponding
+prime-sum exponent for \((i,j)\) is
+\[
+ E_{ij}(c)=c(1-w_i a_i-w_j a_j)-b+
+                           (\rho_i+\rho_j)(1-2c/3).
+\]
+On \([1-.0001,1.5]\) the maxima are at most \(.999698\) and
+\(.999809\), respectively; above \(1.5\) the fixed multiplicative
+margin in \(y\) changes only constants. For \(p<L^{1-.0001}\)
+bound the log of each local factor by \(O(\log L)\), rather than
+summing the possibly large local factors. There are at most
+\(L^{1-.0001}\) such primes, so the total log correction is still
+\(o(L)\). Removing the real score subtracts \(.075\) from the
+absolute exponent, proving (26a). Any further positive input
+mask remains admissible. Integration uses the original
+\(H^{-\lambda}dH/H\), and the same \(X_B\ge1\), so this pays a
+fixed-power macro sector for fixed \(\lambda>.7469\).
+
+For an exact finite distinction, take \(L=22,\ y=151\) (an
+allowed fixed cutoff multiple), \(H=1133927\), and the roots
+\((588997,902983,819941,1133927)\). They are squarefree and
+pairwise coprime, with \(h=313986,\ k=230944\), and no prime
+below \(L^{1.30}\). Their new normalized score is \(.075514\);
+the preceding uniform score is \(.072924\), insufficient even
+at \(b=.0671\) with its base exponent \(1-8b/3\), and a
+single-slot reward of at most \(1.067d_i\) gives only \(.050560\).
+This is an actual arithmetic instance of the difference
+between the score tests, not an asymptotic density assertion.
+The proof does not force a general word into this subregion.
+
 ## 16. A genuinely long alias with a low-prime quotient
 
 **A positive term of the average-modulus upper bound, not a
