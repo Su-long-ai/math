@@ -1808,3 +1808,108 @@ the number of \(h\)'s common to a fixed pair of
 centers. This remaining simultaneous sector, the
 heights above the actual \(Q_B\) gate, and S01
 are still open.
+
+
+### A core with many actual common-gap completions at each center
+
+Still on the same actual \(Q_B(H)\le H^{.7488}\) layer,
+start with the preceding retained source, and count only
+its original strict words. An edge between the two center
+copies \((T,T')\) fixes \(k=(T'-T)/2>0\); its parallel
+edges are exactly its different physical \(h\)'s. In a
+current positive edge family write \(a(T)\) for the number
+of different \(h\)'s at a center copy and \(d(T,T')\)
+for the number of its edges at one fixed opposite center.
+These are current counts, not ordinary multiplicities
+in the full stock or independent candidate menus.
+
+**Pay relatively large actual codegrees.** Fix one
+orientation and a bin \(\sigma\) of width \(.0001\),
+with \(0\le\sigma\le1\). Suppose a chosen positive
+family has at most \(H^{\sigma+.0001}\) actual
+anchored \(h\)'s at each native center on this side,
+and at least \(H^{.0299+\sigma/2}\) actual edges
+at each of its occupied pairs. If its size is
+\(Y\ge H^{.74785}\), the ordered triples of distinct
+\(h\)'s at a fixed true pair, counted across all such
+pairs, contribute at least
+\(Y H^{.0598+\sigma-o(1)}\): use the third falling
+factorial of each actual pair multiplicity.
+Group by the true \((T,h_1,h_2,h_3)\). As above,
+the number of groups is at most
+\[
+ H^{\sigma+.0001}\sum_T r_B^+(T)^2
+        \ll H^{.7489+\sigma}.
+\]
+Hence 640 different true common \(k\)'s per group,
+after removing bounded-degree groups and actual shared
+root choices, give a lower exponent
+\[
+ 640(.80765+\sigma)-639(.7489+\sigma)
+                    =38.3489+\sigma .
+\]
+The same three-book decoding and global fresh-support
+ledger of the preceding result gives upper exponent
+\(1.202839134+640(.0578112)+o(1)<38.2021\), with
+the fixed small bin errors included. Its initial
+true anchors, repeat multiplicity at most three, and
+retained labels are unchanged. In particular it does
+not require an upper \(a(T)\) estimate in \(B_0\).
+Thus this sign-and-bin family has the same good-palette
+expected \(O(H^{.74785})\) payment. The mirrored
+orientation again uses signed shifts of the actual
+books, not an exchange of the difference axes.
+
+**Iterate, charging each original edge only once.**
+Use a fixed deletion order on the finite current
+graph. Delete a center copy with \(a(T)<H^{.20}\),
+or the edges of a single active anchored book
+\((T,h)\) if it has fewer than \(H^{.219}\) current
+complete neighbors. Also delete *all* current edges
+at a fixed pair if
+\(d(T,T')\ge H^{.0299}\sqrt{a(T)}\) on either side.
+In the last case choose a violating side and record
+the current bin
+\(\sigma\le\log_H a(T)<\sigma+.0001\) there.
+
+Charge an edge to the first deletion removing it.
+The low-center deletions are grouped by side as
+in the previous active-core proof. Each low-book
+label can be deleted once per side, and the total
+number of actual labels is \(O(H^{.5288})\);
+at \(H^{.219}\) edges per label this costs
+\(O(H^{.7478})\) per side. Group full-pair deletions
+by the chosen side and \(\sigma\). A fixed pair is
+removed completely once; its assigned edges still
+carry their actual multiplicity at that deletion.
+For any one center in a sign-and-bin family,
+all charged \(h\)'s lie in its active set at the
+first charged deletion in that bin, since the
+current sets only decrease. Thus its union of
+charged labels is bounded by \(H^{\sigma+.0001}\),
+and the just-proved result applies to the whole
+sign-and-bin family. There are a fixed finite number
+of bins and signs, not a loss per deletion. All
+families inherit the same original gates and use
+the same finite normalization.
+
+At termination each retained actual \(T\) has
+\(a(T)\ge H^{.20}\), and every one of its \(a(T)\)
+active books has at least \(H^{.219}\) distinct
+fully completed physical \(k\)'s in the remaining
+family. Hence the incident edge count there is at
+least \(a(T)H^{.219}\). Divide by the upper
+\(H^{.0299}\sqrt{a(T)}\) for each fixed opposite
+center to obtain at least
+\[
+                        H^{.1891}\sqrt{a(T)}
+                 \ \ge\ H^{.2891}
+\]
+distinct **actual** \(k\) neighbors on either side.
+This is a union across the true books; it does not
+give a common \(h\) for all those neighbors. The
+old relaxed \(R_B^\pm\) menus are still taken in
+the original \(B\), and all true words retain their
+own shared \(h\) and strict orientation. The
+remaining stable core and the heights above the
+actual \(Q_B\) gate are not paid here.
