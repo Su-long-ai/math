@@ -772,3 +772,119 @@ use a maximum row cap or a first-moment progression estimate.
 In (11) the two-edge count reduces the actual scalar menu
 in a second-moment bound. No argument here forces the remaining
 thick quotients into this representation.
+
+## 8. Transverse and square-class payments without a shape on the quotient
+
+Keep (9) and the same finite clock and menu budgets of §7.
+Fix the actual distinct missing labels \(p,q\) and define the
+two scaled sets
+\[
+ U=pA_B(H/p),\qquad W=qA_B(H/q).
+\]
+It suffices to count \(j>0\); reversing both directed pairs
+takes \(j<0\) to \(j>0\) and preserves the transverse difference
+and common sum below. For the literal \(h=pqj>0\), write the
+two pairs as \((x,x-h)\in U^2\) and \((z+h,z)\in W^2\).
+Thus \(z\) is the actual lower endpoint in the second book,
+and the two additional readings are
+\[
+ k=x-(z+h)=(x-h)-z,\qquad S=x+z=(x-h)+(z+h).
+\]
+In particular \(S>0\); also \(k\ne0\), since the two scaled
+sets are disjoint for distinct old-missing \(p,q\).
+
+**A power shape on either alternate reading.** Restrict
+\(|k|\) or \(S\) to a menu \(\ell n^a\), for one fixed integer
+\(a\ge2\), with \(K(H)\) actual positive scalar labels.
+For \(|k|\) treat the two signs separately.
+At each fixed real \(h\) use
+\(X_h=\{x\in U:x-h\in U\}\) and
+\(Y_h=\{z\in W:z+h\in W\}\).
+Group usable edges by \((z,\ell)\). Two distinct first
+endpoints with the same group give a literal nonzero
+difference \(x-x'=\pm\ell(n^a-n'^a)\). As in (11), this
+recovers the scalar and the power pair at divisor cost,
+and then recovers \(z\) from the fixed reading. Thus the
+factorial moment over all the groups is at most
+\(H^\epsilon |X_h|^2\), and Cauchy bounds their edge count by
+\[
+ K(H)|Y_h|+O_\epsilon(H^\epsilon\sqrt{K(H)}\,|X_h|\sqrt{|Y_h|}).
+\]
+Now sum over the original \(h=pqj>0\).
+The first marginal is bounded by \(N_B(H/q)^2\); for the
+second use Cauchy and
+\(\sum_h |X_h|^2\le E(U)=E_B(H/p)\).
+The resulting two terms are bounded by
+\[
+ K(H)N_B(H/q)^2+
+ O_\epsilon\!\left(H^\epsilon\sqrt{K(H)}\,
+                     N_B(H/q)E_B(H/p)^{1/2}\right).
+ \tag{12}
+\]
+In the finite \(H\) integral, Cauchy in the second term
+uses the literal energy shift \(p^{-\lambda}\mathcal M_B(V/p)\).
+Thus the same scalar menu conditions of §7 pay these actual
+words. For example, either \(|k|\) or \(S\) may be
+\(y\)-smooth and squarefull, with no such hypothesis on \(j\).
+The small joint product menus of §7 apply to either reading
+as well; the bound \(S\le 2H\) changes only a constant in
+the menu estimate. This is a mixed second-moment estimate at one
+alternate axis, not a requirement for simultaneous large
+blocks on different axes.
+
+**A small square class of the quadratic radius.** Let
+\(S^2+k^2=\ell n^2\) for an eligible positive integer
+\(\ell\) in a menu of size at most \(K(H)\), without restricting
+\(n\) or prescribing the numerical value of the radius.
+For each actual \(h,z\), fix these scalar choices independently
+of the still unknown \(x\). Put \(C=2x-h>0\) and \(D=2z+h>0\).
+Then
+\[
+ (S+k)^2+(S-k)^2=2(S^2+k^2),\qquad
+ C^2-2\ell n^2=-D^2.
+\]
+After fixing the actual second book and \(\ell\), there are
+only \(H^{o(1)}\) possible \(C\), uniformly in the eligible
+label. If \(2\ell\) is a square, factor the nonzero right
+side as a difference of squares. Otherwise write
+\(2\ell=b^2 d\) with \(d>1\) squarefree. The integer
+\(\alpha=C+bn\sqrt d\) in the quadratic ring of integers
+has norm \(-D^2\), so \((\alpha)\mid(D^2)\).
+The ideal divisor count is \(H^{o(1)}\) uniformly: if
+\(r^e\parallel D\) for a rational prime \(r\), the split
+case gives at most \((2e+1)^2\) local choices, the ramified
+case \(4e+1\), and the inert case at most \(2e+1\).
+Both embeddings of \(\alpha\) have absolute size \(O(H)\)
+because \(bn\sqrt d=\sqrt{C^2+D^2}\), and each is bounded
+below by \(\gg H^{-1}\) by the nonzero norm. Real units are
+uniformly separated in log absolute value, by the integral
+trace and norm (the smallest possible nontrivial absolute
+value above one is at least the golden ratio).
+There are only \(O(\log(2H))\) eligible associates per ideal.
+Finally \(x=(C+h)/2\); the actual height, integrality and
+old-stock tests can only decrease the count.
+
+The result after summing real \(h,z\) is
+\[
+       O_\epsilon\!\left(H^\epsilon K(H)N_B(H/q)^2\right).
+ \tag{13}
+\]
+Hence the same absolute auxiliary budget pays the square-class
+menus in §7, e.g. smooth \(\ell\le H^{.23}\) or arbitrary
+\(\ell\le H^{.07}\). This differs from a
+[menu of exact radius values](polylog-friable-energy-radius-fourth-content.md#1-real-gap-and-radius-jointly-address-the-words):
+one literal label here permits variable \(n\), and the norm
+comes from fixing the true second book.
+
+For two finite checks, omit \(5,7\) from the actual old palette.
+At \(V=10^8,y=79,H=43005\), the pairs
+\((8601,3127),(5183,1273)\) give \(j=782,\ h=27370,\ k=82^2\).
+At \(V=10^9,y=94,H=13735\), the pairs
+\((2747,1333),(1081,71)\) give \(j=202,\ h=7070,\ k=6168,\
+S=14232\), with \(S^2+k^2=2\cdot10968^2\).
+The once-occurring factors of \(k,S\) in the latter example
+are \(771,1779\), respectively; neither meets the small-factor
+cutoffs of §7 applied to that reading. Both quotients are squarefree and contain
+neither label. These are non-emptiness checks, not a measure
+estimate for the general macro-scale squarefree remainder.
+Neither (12) nor (13) forces it into the paid sectors.
