@@ -245,3 +245,114 @@ remaining interval can nevertheless have logarithmic length
 comparable to \(\log L\); (5) does not pay its actual drift.
 This neither bounds the mixed thick \(Z\) receiver on the
 remaining times nor proves S01.
+
+## 5. An actual medium-prime discard on the early logarithmic layers
+
+Fix \(b>0\), \(0<c\le 3/2\), \(0<\tau<1\), and a band
+\(J\subset[P,2P]\) with \(P=L^c\). Take \(0<t\le 2L^{-b}\),
+\(j=\lfloor L^\tau/\log P\rfloor\), and \(U=P^j\).
+In the original reverse word measure of §4, let \(Y_B\) be
+the mass of strict words having at least \(j\) primes of \(J\)
+in a specified physical root. If
+\[
+ \tau>\frac{1+c(3-\lambda)}4-b,
+ \qquad
+ \max\{\tau,\tfrac32(1-\lambda/2)\}<\kappa_d<1,                \tag{6}
+\]
+then \({\bf E}_t[Y_B/X_B]\ll \exp(-c_1L^\tau)\) for a fixed
+\(c_1>0\), with the same frozen ceiling, cutoff and regularizer.
+This also holds for the union over the four slots.
+
+**The actual row norm.** For one palette \(B\) let
+\(K_B=\binom{|B\cap J|}{j}\) count its actual squarefree labels
+\(D\), each a product of \(j\) primes from \(B\cap J\); each
+\(D\ge U\). Let \(W_B\) count the original strict nonzero-gap
+words, with the same height weight, multiplying each by the
+number of these labels dividing its true gap \(h\). The
+positive two-Cauchy argument of the
+[stretched prime-bank tail](polylog-friable-energy-stretched-prime-bank-tails.md#2-real-labels-true-short-heights-and-the-zero-term)
+gives, with \(M_N=\int_1^V |A_B(H)|^2H^{-\lambda}dH/H\),
+\[
+ \frac{Y_B}{X_B}\ll
+ U^{-\lambda/4}K_B^{3/4}(W_B/X_B)^{1/4}
+ +K_B\big((M_N/X_B)^{1/2}+(M_N/X_B)^{1/4}\big).               \tag{7}
+\]
+In detail the first Cauchy is on the actual crossed sum
+using the restricted slot \(A_D=\{n\in A_B(H):D\mid n\}\).
+Transpose its mixed norm to
+\(\sum_h r_{A_D-A_D}(h)r_{A_B-A_B}(h)\).
+For \(h\ne0\) write \(h=Dv\) and bound the first factor by
+the actual stock at \(H/U\), after dividing the true endpoints.
+Cauchy over \((D,v)\) charges \(K_BE_B(H/U)\) on this side
+and \(W_B(H)+K_B|A_B(H)|^2\) on the other, using
+\(r^2=r(r-1)+r\). The literal \(h=0\) costs \(K_B|A_B(H)|^2\)
+separately. The rescaled height integral has endpoint \(V/U\)
+and costs \(U^{-\lambda}\) before the fourth root. For the
+diagonals choose \(1/3<\sigma<\lambda/2\) so that
+\(\tfrac32(1-\sigma)<\kappa_d\); Rankin bounds \(M_N\) by
+\(\exp(O(L^{\frac32(1-\sigma)}))\) while
+\(K_B\le\exp(O(L^\tau))\). The diagonal terms in (7) are
+therefore negligible in the same \(X_B\).
+
+**The normalized random row count.** A fixed actual word has
+at most \(D_{\rm lit}=\lfloor L/\log P\rfloor\) possible
+prime tags from \(J\) dividing its nonzero gap. For a
+selection of \(j\) of its old tags, split the tags into free
+primes, absent from the word's prime support, and occupied
+primes. Conditional on the literal support being present under
+the reciprocal tilt \(1/X_B\), every stipulated free flag
+has conditional present probability at most \(t\), by
+monotonicity, also after any other flags are frozen. Thus
+\(f\) free tags cost at most \(t^f D_{\rm lit}^f/f!\), for
+each true word before summing the occupied tags.
+
+An occupied tag \(p\mid h\) divides both roots of at least
+one actual same-gap witness. For any specified set of \(s\)
+occupied tags, condition on the other flags, pay \(t^s\)
+for their presence, and prescribe their actual occupied
+slots in at most \(11^s\) ways. Divide each such prime
+from all its occupied slots. All four cofactors are in the
+same old palette with **only these selected primes removed**.
+Finite height and circle Hölder at the real divided heights
+charges \(\prod_p p^{-\lambda/2}\) times that deleted
+palette's full norm, which is \(O(X_B)\) by its diagonals
+and monotonicity. Summing over the \(s\)-sets and convolving
+the two tag types gives
+\[
+ {\bf E}_t (W_B/X_B)
+ \ll \frac{[Ct(D_{\rm lit}+\sum_{p\in J}p^{-\lambda/2})]^j}{j!}.
+\]
+This is a bound in the actual tilted strict-word measure,
+not independent thinning of the endpoints or the gaps.
+
+Now \({\bf E}_t K_B=t^j\binom{|J|}{j}\), and
+\(\sum_{p\in J}p^{-\lambda/2}=o(L/\log L)\).
+Use expectation Hölder in (7); the log of its first term
+is at most
+\[
+ \left(\frac{1+c(3-\lambda)}4-b-\tau+o(1)\right)j\log L .
+\]
+This proves the stated discard. Over any original time
+interval \([L^{-b'},2L^{-b}]\) with fixed \(b'\ge b\) it
+pays these words' entire actual singleton drift in §4:
+each carries \(O(L/\log L)\) possible singleton marks
+and the \(dt/t\) interval has length \(O(\log L)\).
+The exact reverse ratio is uniformly bounded by (4).
+
+For instance \(b=.067,\ c=1.44,\ \tau=.997,\ \lambda=.748\)
+meets (6) with threshold \(.99372\) and allows
+\(\kappa_d=.9995\). Without the clock gain the threshold
+would be \(1.06072\). Summing the same estimate over
+\(O(\log L)\) preselected dyadic banks up to \(L^c\) is
+legitimate with uniform slack in (6); below \(L^{c_0}\)
+for any fixed \(0<c_0<\min(c,\tau)\) use the literal
+\(O(L^{c_0})\) prime count. Thus apart from the paid mass,
+the low and medium primes occupy only \(O(L^\tau)\)
+support places in a word, and its remaining primes
+number at most \(4L/(c\log L)\). In this time window the
+actual expected \(s_1\)-weighted ratio is therefore at
+most \((4/c+o(1))L/\log L\). This improves its coefficient,
+not its order of magnitude. At \(c=3/2\), (6) still needs
+\(\tau>1.0945-b\) at \(\lambda=.748\); the top bank in
+the unsolved middle clock is not paid by this argument.
+No bound for the original Cauchy majorant \(Z\) follows.
