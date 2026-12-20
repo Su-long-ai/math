@@ -204,3 +204,90 @@ required strict coprimality. In this same finite stock the
 smallest of the \(4\cdot4\cdot4\) adjacent-corner profile
 counts is \(52\). This only checks that the residual
 configuration is not excluded by a literal identity.
+
+## 5. Several physical thin edges, retaining actual far cells
+
+Now in addition use genuine two-sided dyads
+\(r(h)\asymp R_h,\ r(k)\asymp R_k\) on the two masks.
+This strengthens (3); it never substitutes an unproved
+smaller envelope for \(E\).
+
+For a specified thin edge on the \(h\) axis, call its adjacent
+cells **near**, and the two on \(h'\) **far**. Fix the physical
+corner roles of the near cells. Drop only their two opposite
+weights, at cost \(m^2\). Their common \(h\)-kernel is at most
+\(T\) on the selected real thin test, so sum out \(h\).
+The far cells do not use \(h\); each keeps all four actual
+roots and its own original gate. Summing each near anchor
+together with its incident \(k\) or \(k'\) factor now gives
+exactly \(r(k)\) or \(r(k')\), irrespective of the signs.
+The far cells therefore return the original entries of \(M\),
+at the same height and axes. With only a fixed finite role
+factor the resulting bound is
+\[
+ \mathcal T_{\mathrm{thin},h}
+ \ll m^2 T \sum_{h'\in D_h}
+             \left(\sum_{k\in D_k} r(k)M_{h',k}\right)^2
+ \ll m^2 T R_h^2R_k^2 C .                                    \tag{6}
+\]
+Here the true near \(h\)-fibre satisfies
+\(\sum_k M_{h,k}\le r(h)^2\); the far row in (6) uses the
+same bound at \(h'\). Interchanging which two cells are near
+proves the same estimate for a thin \(k\)-edge, with no axis
+symmetry assumption on the individual coprimality gate.
+One can take \(T=mN\) without a thin restriction, since
+\(r,s\le mN\), giving the unconditional trace upper
+\[
+                   \mathcal T\ll m^3 N R_h^2 R_k^2 C .        \tag{7}
+\]
+One can also pay equal axis entries separately. With
+\(F\asymp m^2\min(R_h,R_k)\) as a uniform cell upper bound,
+the exact \(h=h'\) term is
+\(\sum_h(\sum_k M_{h,k}^2)^2\ll F^2 R_h^2 C\); for \(k=k'\)
+the right-hand side instead uses \(R_k^2\). These bounds keep
+actual cell weights even when all sixteen roots are distinct.
+
+There is a further gain when several edge tests use a
+**consistent choice of one physical corner per cell**. In
+particular two tests sharing a cell may not use different
+corners of that cell. For adjacent thin \(h,k\) edges, drop
+the three opposite weights at their three incident cells.
+The fourth cell stays exact. The two thin tests sum out \(h,k\).
+The shared near anchor now sums to \(N\), and the other two
+near anchors give \(r(h'),r(k')\) by their surviving
+neighbors. Keeping the exact far cell gives
+\[
+ \mathcal T_{\mathrm{adjacent\ thin}}
+          \ll m^3 N\,T_1T_2 R_hR_k C .                        \tag{8}
+\]
+Two opposite thin edges instead give
+\(m^4 T_1T_2 E^2\) by the two disjoint remaining kernel totals.
+For three or four thin edges the respective bounds are
+\[
+  m^4 E N^2\prod_{i=1}^{3} T_i,\qquad
+  m^4 N^4\prod_{i=1}^{4} T_i .                               \tag{9}
+\]
+For the first of (9), the one surviving kernel has weighted
+total at most \(E\) and the other two anchors are free.
+All these operations sum only actual labels and drop weights
+positively. A zero address is not treated as thin unless its
+actual profile passes the stated threshold.
+
+At the sample of §4, (7) gives exponent \(1.876\), still
+above \(1.80\). Formula (6) pays either single edge at
+\(T\le H^{.168-\epsilon}\); the equal-axis terms give exponents
+\(1.522666\ldots,1.542666\ldots\). Writing
+\(T_i=H^{\tau_i}\), the strictly payable sums in (8)–(9)
+are respectively \(.374\) for adjacent edges, \(.336\) for
+opposite edges, \(.580\) for three edges, and \(.824\) for
+four. For instance two adjacent tests at \(.18,.18\), sharing
+a consistent role, contribute strictly below \(H^{1.80}\)
+even though neither passes the single-edge threshold. Three
+at \(.19\) or four at \(.205\) are further sufficient
+patterns. Each numerical threshold uses the original
+\(E\le H^{.821333\ldots+o(1)}\) and \(C\le E\).
+These are relative trace payments: under that envelope the
+absolute \(H^{.748}\) target via (1) would instead require
+trace exponent below \(1.506666\ldots\). We neither force any
+of the simultaneous patterns nor bound the entire residual
+thick trace by the relative threshold.
