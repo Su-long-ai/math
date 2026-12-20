@@ -4582,3 +4582,139 @@ size \(H^{.04}\) need not make a same-position cross-time
 content exceed \(H^{.1}\), nor does it imply a majority-bad
 ordinary witness row. The payment gives no estimate for the
 unmarked central population or for S01 as a whole.
+
+
+### The full sample \((.22,.22)\) dyad by returning a whole shore
+
+On the sample clock \(b\in[.0669,.0671]\) the whole
+original positive \((.22,.22)\) dyad is paid in the
+original finite normalization, on the pointwise gate
+\(Q_B(H)\le H^{.7488}\). There is no translation,
+reflection, center-row or mark gate in this estimate.
+For specificity the calculation allows \(r(h),r(k)\ge
+H^{.21999}\) and \(r(k)\le H^{.22001}\), all in the
+original ambient stock. Keep the original macro and
+pair-gcd cuts \(u=.999,\ \zeta=.00003\) of §3, whose
+complements are already charged in the source measure.
+Use \(\lambda=.748\) and the same \(X_B\).
+
+**A marked seed bound in the finite norm.**
+For a real positive difference or sum label \(j\), let
+\(R^\pm_{\gamma,B,H}(j)\) count actual ordered books
+with internal gcd at least \(H^\gamma\), \(\gamma\ge0\).
+For either sign and each macro height dyad \(R\le H<2R\),
+\[
+ {\bf E}_t\int_{[R,2R)\cap[V^{a_0},V]}
+    \sum_j |R^\pm_{\gamma,B,H}(j)|^2\,{d\nu(H)\over X_B}
+ \ll R^{-(\lambda-.29)\gamma+o(1)} .
+\]
+For the difference this is the actual divisor tail in the
+high-translation bridge; for the sum the same proof uses
+\(d\mid j\) for the true common divisor of the two positive
+summands. In both cases the divisor Cauchy cost is subpower
+since \(0<j\le2H\). Squarefree division of both roots by
+their true \(d\) gives the actual old stock outside
+\(\operatorname{supp}d\), at height \(H/d\). Conditioning
+outside \(d\) costs \(t^{\omega(d)}\) once. Monotonicity
+of the numerator and inverse denominator gives the usual
+comparison to the full palette under the original law.
+The real height change contributes \(d^{-\lambda}\);
+nonempty genuine rows require \(H/d\ge1\), and the
+finite height interval only enlarges to the original
+one. Weighted Rankin at \(.29\) then gives the displayed
+tail. Its Euler log error is \(O(L^{.9981})=o(L)\) at
+the worst clock endpoint. At \(\gamma=0\) one may simply
+use the full energy and the diagonal floor. Cauchy in
+the same measure \(d{\bf P}_t\,d\nu(H)/X_B\), with the
+same \(j\), bounds the mixed two-mark seed menu by
+\(R^{-.229(\gamma_1+\gamma_2)+o(1)}\).
+This is an integrated estimate, not a pointwise seed cap.
+
+**Use both possible whole-shore seeds.**
+Use one fixed fair coloring of the frozen primes and
+retain the original words whose two lower \(h\)-endpoints
+are red and two upper \(h\)-endpoints are blue. In the
+true same-cell comparison, two representatives at starts
+\(x,x+\Delta\), \(\Delta>0\), have two actual shores of
+four roots each. On either shore, with start \(x_C\),
+these are
+\[
+       x_C,\quad x_C+k,\quad x_C+\Delta,\quad x_C+k+\Delta .
+\]
+As before discard coincident roots between the two
+representatives at cost \(O(Y)\); now all eight are
+distinct. In shore \(C\), write \(a_C\) for the sum of
+the two \(\log_H\)-gcds of its aligned \(\Delta\)-books.
+Write \(m_C\) for the sum of the two \(\log_H\)-gcds
+of the crossed books
+\((x_C,x_C+k+\Delta)\) and
+\((x_C+k,x_C+\Delta)\). These are two different genuine
+books of the same positive ordinary sum \(2x_C+k+\Delta\).
+Their fixed roles (or a constant ordering menu) recover
+the original \(k,\Delta,x_C\). Likewise the two ordered
+aligned books, at the same positive \(\Delta\), recover
+the same whole shore. Neither construction swaps the
+original coprimality direction.
+
+Return the whole shore \(C\). It has an actual marked
+seed menu in the preceding finite norm: choose the
+aligned or crossed pair, whichever has greater total
+mark. Its normalized cost is at most
+\(R^{-.229\max(a_C,m_C)+o(1)}\), with arbitrarily small
+fixed bin errors. In the other shore \(C'\), return
+only the lower-time \(k\)-book. The genuine ordinary
+\(r_A(k)\) upper menu persists in every smaller palette,
+and returning this book recovers the other time's book
+by the known \(\Delta\). The hidden two roots are
+squarefree, macro, and have within-time gcd at most
+\(H^\zeta\). They share no primes with the other-colored
+seed; their intersection with their own visible book
+costs at most \((a_{C'}+m_{C'})\log H\), since these are
+exactly the four actual cross-time pairs in that shore.
+Consequently the hidden fresh log mass is at least
+\((2u-\zeta-a_{C'}-m_{C'})\log H\).
+
+Use the exact support-erasure comparison once, returning
+only the four seed roots and the other shore's \(k\)-book.
+No row lower bound needs to survive. The arithmetic
+seed marks are retained with the actual seed, and the
+paired count in that smaller palette uses its inherited
+\(k\)-row upper bound. The subsequent marked seed
+estimate is in the original palette law with the same
+functional \(X_B\); it charges returned seed marks, not
+a second activation of the hidden leaf flags.
+
+Split the eight gcd strengths into fixed bins of width
+\(10^{-6}\). On each bin either color choice bounds the
+same source, and the better exponent is no larger than
+their average. At \(s=.0446\), that average is at most
+\[
+ .22001-s(2u-\zeta)+10^{-5}
+    +\left({s\over2}-{.229\over4}\right)
+          \sum_C(a_C+m_C)
+ < .13096 ,
+\]
+with arbitrary small subpower errors. The coefficient
+is \(-.03495\). This argument uses no exceptional shape
+event. It bounds the normalized collision integral by
+\(O(R^{.13096})\) on each macro dyad, uniformly in the
+fixed coloring. It is not a pointwise bound on \(M/Q_B\).
+
+Finally, before averaging the coloring, apply the real
+same-cell Cauchy inequality to the colored source. With
+the actual \(Q_B\) gate its cell menu is
+\(O(Q_B^2H^{-4(.21999)})\), so the required collision
+exponent is \(4(.21999)-.7488=.13116\).
+The diagonal and repeated-root contributions are
+\(O(Y)\) and can be moved to the separate small-menu
+term. Cauchy in the original normalized height measure
+and then in palette expectation uses the pathwise
+\(\int Q_B\,d\nu/X_B\le1\) and the absolute normalized
+collision estimate above. The fixed margin gives a
+power saving in the macro norm. Only now recover the
+original uncolored \(Y\) by fair color averaging: each
+original strict word survives with probability
+\(2^{-\omega(\text{its root product})}\ge V^{-o(1)}\).
+This pays the specified whole conditional dyad. It does
+not force the \(Q_B\) gate, cover the general clock or
+all multiplicity bands, nor prove S01.
