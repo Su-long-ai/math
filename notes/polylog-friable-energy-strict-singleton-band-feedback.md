@@ -889,6 +889,74 @@ neither label. These are non-emptiness checks, not a measure
 estimate for the general macro-scale squarefree remainder.
 Neither (12) nor (13) forces it into the paid sectors.
 
+### The square class of a cubic jump, not of the quadratic radius
+
+In the same distinct-label receiver (9), take the positive real gap
+\(h=pqj\) and write the two scaled books in lower-first order
+\((x,x+h)\in U^2\), \((z,z+h)\in W^2\); \(U=pA_B(H/p)\) and
+\(W=qA_B(H/q)\) are unchanged. Define the genuine positive
+cubic jump
+\[
+ K=(x+h)^3-x^3+(z+h)^3-z^3 .
+\]
+Let an eligible menu for the square class \(K=\ell n^2\),
+\(\ell,n\ge 1\), have at most \(M(H)\le H^{.07}\) scalar
+labels after the second actual book \((z,z+h)\) and the true
+\(p,q\) are fixed, independently of the unknown first book.
+No test in this condition substitutes a residue for a root.
+
+Set \(C=2x+h\), \(D=2z+h\). Direct expansion gives
+\[
+ 4K/h=3(C^2+D^2)+2h^2,\qquad
+ (3hC)^2-12h\ell n^2=-h^2(9D^2+6h^2).                     \tag{*}
+\]
+The right side is nonzero and of size \(O(H^4)\). For fixed
+\(h,z,\ell\), equation (*) has \(H^{o(1)}\) admissible
+\(C\), uniformly, since \(\ell\le K\le 2H^3\) when it occurs.
+If \(12h\ell\) is a square, take ordinary divisors of the
+nonzero right side. Otherwise write \(12h\ell=b^2d\), \(d>1\)
+squarefree, and use the algebraic integer \(3hC+bn\sqrt d\)
+in the real quadratic field. Its ideal divides the ideal of
+its nonzero norm. The number of eligible ideal divisors is
+\(H^{o(1)}\) uniformly by factoring that rational norm. The
+positive real embedding is \(O(H^2)\) and at least \(1\);
+for a fixed ideal, distinct eligible generators have positive
+unit quotients of norm \(1\). The integral trace of a unit
+\(u>1\) of this sign and norm is at least \(3\), so there are
+only \(O(\log(2H))\) associates in the required range. The
+physical first root is \(x=(C-h)/2\); parity, old-stock tests
+and the strict gates can only remove candidates.
+
+Choose \(q\) from its actual menu and the true second book in
+\(qA_B(H/q)\), recovering \(h>0\). Then \(p\ne q\) is a prime
+divisor of \(h\) because the first book is in \(pA_B(H/p)\).
+There are divisor-many such choices, not an independent
+second menu. The choice of \(q\) costs at most \(y=H^{o(1)}\)
+on every fixed macro range \(V^a\le H\le V\).
+Thus the literal restricted integrand of (9) is \(\ll
+H^{2/3+.07+o(1)}\); the negative orientation costs at most a
+factor two. At \(\lambda=.748\) there is a fixed gap
+\( .748-2/3-.07=.011333\ldots\).
+Integrating on that **actual macro range** and dividing by
+the **same** \(X_B\ge D_*\ge1\) pays this part, with the
+polylogarithmic hazard budget (10). No new short-height
+bound is asserted.
+
+For a finite example take \(L=46\), \(V=e^L\), \(y=311\),
+the full eligible old palette with \(p=5,q=7\) removed, and
+\[
+ (x,z,h,H)=(13515,11046,26915,40430),\qquad j=769 .
+\]
+The four old quotients, in the displayed books, are
+\(3\cdot17\cdot53,\ 2\cdot13\cdot311,\ 2\cdot3\cdot263,\ 
+11\cdot17\cdot29\), all squarefree and using neither mark.
+Here \(K=70\cdot1292689^2\), whereas the old radius
+\(S^2+k^2=769\cdot3453673\) has two distinct prime factors
+and its squarefree part is the full radius. This checks that
+the cubic predicate is genuinely different, even when the
+true \(j\) is a rough prime. It does not force the genuine
+main remainder into these menus.
+
 ## 9. A common Mellin height window from the actual denominator
 
 **An outside-window payment, not a bound for the aligned main
