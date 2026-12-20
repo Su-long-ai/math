@@ -2947,3 +2947,97 @@ relative reference \(.7488\). The three-axis clause of
 This pays a different whole two-axis slice, not the
 \((.22,.22)\) dyad at the sample clock, and does not
 remove the upper \(Q_B\) gate.
+
+
+## 20. A fixed-shape cap without pair-gcd or lower-root cuts
+
+Keep the actual squarefree clock \(B(t)\), \(t=L^{-b}\),
+the same frozen \(y\ll L^{3/2}\), and macro upper heights
+\(V^{a_0}\le H\le V\). For a fixed number \(r\) of distinct
+physical affine forms \(n_i=\epsilon_i x+c_i\), \(\epsilon_i=\pm1\),
+with polynomial-height integer offsets, and an interval
+of \(J\) physical indices, with a fixed polynomial height exponent, the count of starts for which
+all \(n_i\) belong to the actual \(A_B(H)\) satisfies
+\[
+    \#\mathrm{starts}\ \ll H^\varepsilon
+          (1+J)^{\max(0,\;1/3-2br/3)} .
+\]
+This holds simultaneously for these shapes, windows and
+heights outside probability \(\exp(-\Omega_{a_0}(L))\)
+at each fixed time in the sample band. There is no \(Q_B\)
+gate and no lower bound on the minimum root other than
+positivity. Identical forms must first be merged, counting
+only distinct forms in the exponent; opposite forms with
+the same zero cannot both be positive.
+
+Let \(P_0\) be the radical of the product of the nonzero
+integer cross coefficients \(\epsilon_jc_i-\epsilon_ic_j\).
+If a prime divides two roots of one actual start, it
+divides the corresponding cross coefficient. In an
+ordinary fixed large moment, upper bound by allowing
+all primes of this fixed \(P_0\) at no cost. This is
+only a positive overcover for this one deterministic
+shape, not a change of the original palette for any
+application. Let \(P\) be the product of the previous
+actual roots. Fix \(D_i=\gcd(n_i,P_0P)\) and
+\(D=\operatorname{lcm}_i D_i\); the tuple of genuine
+divisors costs \(H^{o(1)}\) at fixed moment order.
+The congruences give one compatible class of physical
+starts modulo \(D\).
+
+Split by the slot attaining the smallest actual root
+and its dyad \([U,2U)\). Intersect that slot's interval
+of physical starts with the original window; the
+result has \(O(1+\min(J,U))\) possible indices before
+the congruence. The full frozen smooth AP cap, dividing
+the actual residue-step gcd in the nonunit case, is
+\(H^{o(1)}(1+\min(J,U)/D)^{1/3}\); this division does not
+lengthen the physical index interval. Since the roots
+are squarefree, the fresh part of slot \(i\) is
+\(n_i/D_i\ge\max(1,U/D)\). The parts outside \(P_0P\)
+are pairwise disjoint **in this one start**. Thus
+their one literal Bernoulli weight is at most
+\(\min(1,(D/U)^{2br/3+o(1)})\). For \(D\) above the
+index length the count is bounded; below it the
+product is at most the claimed power of \(1+J\)
+up to \(H^{o(1)}\). Iterate this actual fresh-support
+bound, including repeated starts in the moment.
+A sufficiently large fixed order beats the polynomial
+menu of integer offsets, interval endpoints and heights.
+In particular, at the sample clock the cap for eight
+distinct forms is \(H^\varepsilon\) even for a word with
+large shared factors or a small root. This was not
+covered by the pointwise hypotheses of §15.
+
+### A real seven-offset recapture in §18
+
+Use exactly the original balanced graph of §18 with
+\(Q_B(H)\le H^{.7488}\). Widen the true right-pair test,
+or its signed mirror, to \(m_D(\Delta)\le H^{.0768}r(\Delta)\).
+The old overlap and repeated-book alternatives are
+unchanged. For the disjoint two-pair group \(W\), each
+genuine seven-offset address has seven distinct forms in
+**each** placement. The two placements are in the same
+actual stock and together recover the original \(h\).
+They need not avoid common numerical roots across the
+placements, or large gcds within either placement.
+Use \(.0212>1/3-14(.0669)/3\) for each half.
+
+The label menu of §18 is now \(O(Q^2H^{4(.0768)})\).
+Consequently \(W\ll Q^2H^{.3496}\) with **no**
+\(Z(H)H^{1.10}\) term in this upper count. The same
+lower comparison \(W\gg C_0^3/(Q^2H^{.22})\), or the
+old cheap overlapping-pair alternative, gives
+\[
+       C_0\ll QH^{(.7488+.22+.3496)/3}
+                =QH^{.43946666\ldots}.
+\]
+The old two-placement cap \(.022\) per half gives
+\(.44\) at this same true side-ratio threshold. This
+only improves the true low-ratio branch. A failed shape
+palette is charged to the original source \(Y/X_B\le1\)
+after the finite height integration, not to an asserted
+bounded normalized cycle count. The original \(Q_B\),
+\(X_B\), gate orientation and other uses of \(Z\) are unchanged. It neither pays the remaining
+\(W_{\rm mid}\) nor closes the sample \(.22/.22\) layer
+or S01.
