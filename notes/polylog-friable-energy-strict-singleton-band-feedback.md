@@ -2980,3 +2980,94 @@ strict source, not a pointwise localization of the cross-coprime
 gate. It does not force the remaining high numerators into any
 such progression, allow arbitrary \(p\)-dependent slopes, or bound
 the general high-amplitude grid receiver. S01 remains open.
+
+### Arbitrary slope at each prime: two physical defects
+
+For this extension let \(Z(\theta)=\sum_k R(k)e(k\theta)\) be
+nonnegative on the circle, with finitely supported nonnegative
+coefficients of polynomial physical height in \(H\). Put
+\(I=\int Z=R(0)\) and \(S=Z(0)=\sum_kR(k)\); then \(R(k)\le I\).
+The example \(Z=|F|^4\) has \(I=E\), \(S=N^4\).
+Keep the prime grid weight of (34). At each prime one may now choose
+a completely arbitrary unit \(d_p\bmod p\) as well as a translation
+\(a_p\). Retain \(a_p+d_p b\bmod p\), \(1\le b\le M\).
+With \(J=D/M\ge1\), the positive retained mass is at most
+\[
+   O\!\left({M\over D}I+{S\over\sqrt{|{\cal P}|}}\right)
+                +H^{o(1)}(SI/J)^{1/2}.                          \tag{36}
+\]
+Neither the slopes nor their ratios have a common menu here.
+
+For the same positive smooth majorant as above let \(j_p(k)\)
+be the least absolute representative of \(d_pk\bmod p\).
+For \(U\ge1\) put
+\[
+        W_p(U)=\sum_{k\ne0}R(k)\mathbf1_{|j_p(k)|\le U}.
+\]
+In the square on the same prime sample, a pair of genuine nonzero
+defects \(k,l\) with representatives \(j,j'\) satisfies
+\(p\mid k j'-l j\). If this determinant is nonzero, the
+\(O(U^2)\) signed pairs of representatives give at most \(O(U^2)\)
+possible primes: each determinant is a nonzero integer of
+polynomial height. Here one may cap \(U\) at \(D\).
+For \(j=j'=0\), there are \(O(1)\) primes dividing the actual \(k\);
+one zero and one nonzero representative cannot give determinant zero.
+In the remaining determinant-zero case write \(k=g u,l=g v\)
+with \(g>0\), \((|u|,|v|)=1\). Then \((j,j')=m(u,v)\) with a nonzero
+integer \(m\), and \(\max(|u|,|v|)\le U\). For fixed \(k\), the
+actual divisor \(|u|\mid |k|\) and the signed \(v\) give at most
+\(2U\tau(|k|)\) possible \(l\), not a new slope menu. Thus
+\[
+   |{\cal P}|^{-1}\sum_p W_p(U)^2
+       \ll {U^2\over|{\cal P}|} S^2+H^{o(1)}U I S.
+\]
+Apply Cauchy on this prime sample and use the Poisson decay at
+\(U=J,2J,4J,\ldots\), stopping when the representative range
+saturates. The nonzero coefficients are multiplied by \(M/D\)
+and a summable geometric decay, and the actual zero coefficient
+costs \(O((M/D)I)\). This proves (36). A union of progressions can
+be upper bounded by adding (36) with its actual multiplicity
+cost; no growing menu is free.
+
+For the deterministic \(F\) take the full band at
+\(D=H^{.82}\), \(M=\lfloor H^{.41}\rfloor\). The second term is
+\(H^{.744934+o(1)}\). Young's inequality changes the last term to
+\(O(H^{-.001}E+H^{.745934+o(1)})\).
+After the original \(H^{.00002}\) debit both absolute exponents
+are below \(.748\), and the relative term can be absorbed in (34)
+on this **same** \(.82\) grid. This does not give unrestricted
+slopes at the earlier \(.41\) denominator exponent: the general
+\(S/\sqrt{|{\cal P}|}\) term there is too large.
+
+For a separate application to the actual old stock \(A_{\cal B}\),
+work on the good macro event of the
+[fixed-shape estimate](polylog-friable-energy-sparse-fixed-shape-stars.md#2-uniform-fixed-shape-counts-by-sequential-low-overlap),
+so \(N_{\cal B}\le H^{\alpha+o(1)}\) and the true nonzero row cap is
+\(r(k)\le H^{.254+o(1)}\). Take the true nonzero \(.22\) dyad of
+\(h\), with \(P_h=A_{\cal B}\cap(A_{\cal B}+h)\);
+put \(Y=\sum_h|\widehat{1_{P_h}}|^2\) and \(Z=|F_{\cal B}|^2Y\).
+Writing \(C_R(k)=\sum_h r_{P_h}(k)\), the true strict \(Q=Q_{\cal B}(H)\)
+gives \(\sum_k C_R(k)\ll Q\), \(C_R(0)\ll QH^{-.22}\).
+Thus \(S\ll N_{\cal B}^2 Q\), and
+\[
+    I=\sum_k r(k)C_R(k)\ll H^{.254+o(1)}Q.
+\]
+The genuine \(k=0\) term in this last estimate is
+\(N_{\cal B}C_R(0)\), not an application of the nonzero row cap.
+No term is subtracted from the positive \(Z\) in (36).
+
+With \(D=H^{.75}, M=\lfloor H^{.34}\rfloor\), the retained
+progression mass divided by \(H^{.22}Q\) is bounded by the sum
+of \(H^{-.376+o(1)}\), \(H^{-.017533+o(1)}\), and
+\(H^{-.009266+o(1)}\) (exponents rounded). The \(.22\) divisor
+comes from the genuine second-axis dyad in the
+[positive test](polylog-friable-energy-fourth-arc-boxes.md#5-a-conditional-box-for-the-actual-light-difference-rows).
+The all-numerator prime-grid transfer for \(Z\) is (34) with
+error \(O(S/|{\cal P}|)\) by the same exact coefficient proof,
+smaller here. This comparison uses the same actual \(Q\) and
+finite \(X_{\cal B}\) on the good palette. An exceptional
+palette is not paid using the crude unrestricted grid norm.
+This is a sector of the positive analytic upper, not an exact
+angular decomposition of physical \(C_\perp\) words. No
+concentration of the general high-amplitude receiver in these
+progressions, or main S01 bound, is proved.
