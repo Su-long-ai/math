@@ -1180,3 +1180,151 @@ the true end-interval estimates concern the original
 increments, not the new fourth-moment receiver on
 those endpoints. This is a different sufficient
 reduction of S01, not a proof of it.
+
+## 11. Four CRT rotations pay the relative low and extreme angle ranges
+
+This is a bound for pieces of the **actual signed angle integral**
+in §10, not a partition of its positive integer words. In
+particular it does not pay the middle relative amplitudes.
+
+Keep the same finite \(V,y,\lambda,D_*,X_B\) and height weight.
+Fix an ordered tuple of four distinct primes \(p_i\in J\setminus B\),
+write \(P=\min J\), \(m=|J\setminus B|\), and put
+\[
+ F_i(\theta)=\sum_{a\in A_B(H/p_i)}e(p_i a\theta),\qquad
+ D_i=\prod_{j\ne i}p_j,\qquad X_i=P_{D_i}|F_i|^2,
+\]
+where \(P_d f(\theta)=d^{-1}\sum_{v\bmod d}f(\theta+v/d)\).
+All of these functions refer to the same \(B,H\). One may
+restrict \(H\) to any prescribed measurable set depending on
+\(B\), in particular the source height window of §10, without
+changing \(X_B\). At \(X_i=0\) the function \(F_i\) vanishes
+on that finite orbit.
+
+At each slot take one of three angle pieces: a lower piece
+supported on \(|F_i|\le\Lambda_i\sqrt{X_i}\), an upper piece
+supported on \(|F_i|>\Lambda_i\sqrt{X_i}\), or no further
+restriction. Here the thresholds \(\Lambda_i\ge1\) are fixed,
+and any additional angle mask can be dropped from the
+nonnegative absolute majorant before the rotation argument.
+Write \(u\) for the number of lower slots and \(v\) for the
+number of upper slots; the sets of slots are disjoint.
+Let \(D=C L/\log L\) be the true nonzero-gap divisor cap as in
+§10, and set \(\sigma=1+u/2-v/4\). The sum over these actual
+tuples of the absolute integrated pieces, divided by \(X_B\),
+is at most a constant times
+\[
+ P^{-\lambda}m^{4-\sigma}D^\sigma
+   \prod_{\rm lower}\Lambda_i^{1/3}
+   \prod_{\rm upper}\Lambda_i^{-1/6}                       \tag{19}
+\]
+plus an \(\exp(-cL^{\kappa_d})\)-small diagonal bound times
+\(P^{-\lambda}m^4\prod_{\rm lower}\Lambda_i^{1/3}\).
+The sum is zero if \(m<4\).
+
+To prove (19), introduce independent uniform shifts
+\(u_j/p_j\) in the **common original angle**. The \(i\)-th
+factor and its own relative-amplitude mask ignore the \(i\)-th
+shift: \(F_i\) is \(1/p_i\)-periodic, and \(X_i\) is invariant
+under both \(1/p_i\) and the \(D_i\)-orbit. Repeated Hölder
+with exponent three, once in each independent coordinate,
+bounds the conditional integral of the four nonnegative
+factors by the product of their \(L^3\) norms on their own
+foreign-label orbits. The CRT identifies each such average
+with \(P_{D_i}\), with no residue multiplicity. Taking the
+absolute value of the original integral is legitimate; no
+Fourier positivity of an angle mask is asserted.
+
+On its orbit an ordinary factor has \(L^3\) norm at most
+\(X_i^{1/6}(P_{D_i}|F_i|^4)^{1/6}\). A lower factor has norm
+at most \(\Lambda_i^{1/3}X_i^{1/2}\), since its third moment
+is at most \(\Lambda_i X_i^{3/2}\). An upper factor has norm
+at most \(\Lambda_i^{-1/6}(P_{D_i}|F_i|^4)^{1/4}\):
+its orbit occupancy is at most \(\Lambda_i^{-2}\) by the
+actual second moment, and Hölder uses that occupancy together
+with the fourth moment. Thus joint Hölder in angle and the
+original height measure gives the numerical weights
+\[
+  \begin{array}{c|c|c}
+      & \text{full energy }{\cal E}_i
+      & \text{orbit energy }{\cal Z}_i\\ \hline
+    \text{ordinary}&1/6&1/12\\
+    \text{lower}&0&1/4\\
+    \text{upper}&1/4&0 .
+  \end{array}
+\]
+Here \({\cal E}_i=\int E(A_B(H/p_i))\,d\nu(H)\), and the exact
+Parseval identity is
+\[
+ {\cal Z}_i=\int\!\sum_{D_i\mid h}
+            r_{A_B(H/p_i)}(h)^2\,d\nu(H),\qquad
+ d\nu(H)=H^{-\lambda}dH/H.
+\]
+Indeed \(p_i\) is invertible modulo \(D_i\); the coefficient
+\(h\) is the actual difference of the unscaled cofactors.
+The weight of each slot sums to \(1/4\).
+
+After the true substitution \(H/p_i\), positivity bounds
+\({\cal E}_i\) by \(O(P^{-\lambda}X_B)\). The same substitution
+applies to \({\cal Z}_i\) without changing the congruence on
+\(h\); a cutoff can now be dropped from this positive bound.
+For a fixed actual nonzero \(h\), each of the three other
+distinct labels in \(D_i\) is an actual prime divisor of
+\(h\). There are at most \(D^3\) ordered choices. Consequently
+\[
+ \sum_{\boldsymbol p}{\cal E}_i\ll m^4 P^{-\lambda}X_B,\qquad
+ \sum_{\boldsymbol p}{\cal Z}_i^{\ne0}
+     \ll mD^3P^{-\lambda}X_B.
+\]
+Hölder on the tuple sum with the same numerical weights now
+gives (19), since the total orbit weight is \(\sigma/3\).
+This counts the divisor saving only once per incidence with
+its indicated Hölder weight. It does not factor any expectation
+in the random palette. For \({\cal Z}_i^{h=0}\) the real
+coefficient is \(N_B(H/p_i)^2\). Expanding the finitely many
+zero alternatives by subadditivity of fractional powers gives
+the asserted negligible diagonal term: the integral of
+\(N_B(H)^2\) is at most \(\log V\cdot\zeta_y(\lambda/2)^2\),
+where \(\log\zeta_y(\lambda/2)=O_\lambda(L^{(3/2)(1-\lambda/2)})\).
+This is exponentially smaller than the fixed \(D_*\).
+The literal angle norm diagonal is not deleted from a signed
+expression.
+
+For example take \(P\asymp L^{3/2}\) and use \(m\le M=|J|
+\ll L^{3/2}\). At \(\lambda=.748\), the ordinary exponent
+in (19) is \(4.378\). One lower slot with \(\Lambda=L^{.3}\)
+gives \(4.228\), hence a cost \(O(L^{.990+o(1)})\) on a true
+\(t\asymp L^{-.067}\) dyad after the fourth root and the original
+\(dt/(1-t)\) hazard. Four upper slots with \(\Lambda=L\)
+likewise give \(4.211333\ldots\) before the root, and pay dyads
+with \(b>.052833\ldots\) when \(t\asymp L^{-b}\) with a fixed
+strict margin. Two lower slots with \(\Lambda=L^{.1}\) give
+\(3.944666\ldots\) and are paid on the **whole clock**: after
+taking the root in (19), Jensen bounds the actual remaining
+\(m^{1/2}\) by \((M(1-t))^{1/2}\), which is integrable against
+the original hazard. The diagonal error keeps a factor \(m\)
+after the root and is integrable too. All margins persist on
+a sufficiently small fixed interval around the indicated
+\(\lambda\). A min-prime cutoff \(P\ge L^{1.5-\epsilon}\)
+adds at most \(\lambda\epsilon\) before the fourth root, and
+requires the corresponding strict margin.
+
+For a description of what these bounds leave, split the
+relative amplitudes into dyads \( |F_i|/\sqrt{X_i}\asymp
+L^{\rho_i}\) (combine all ratios at most one). The range above
+one has only \(O(\log L)\) ordinary dyads, since the ratio is
+at most \(\sqrt {D_i}\). Relative to \(4.378\), the best
+slotwise improvements from (19) are
+\[
+    \sum_i \max\{0,\ (3/4-\rho_i)/3,\ (\rho_i-3/4)/6\}.
+\]
+Thus on the displayed \(b=.067\) dyad a strict margin above
+\(.110\) is paid, with the dyad menu absorbed. There is no such
+margin at the central scale \(\rho_i=3/4\) in all four slots.
+This is an intrinsic angle partition of the same four-label
+receiver: no rational arc, common center, or single-prime
+cancellation is needed. No assertion is made that the original
+mass must leave the central regime. The remaining angle integral
+is still signed; it cannot be put through the positive
+backward word charging of (17) as if it were a positive set of
+integer words.
