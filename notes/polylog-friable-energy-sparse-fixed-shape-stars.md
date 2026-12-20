@@ -2031,3 +2031,157 @@ estimates are uniform in the same clock band.
 The stable families, including those with large
 actual \(Q_B\), still need a general upper bound.
 S01 remains open.
+
+
+## 15. Fixed-shape moments charging only fresh support
+
+**Uniform shape caps without a \(Q_B\) gate.** Use the same
+frozen \(y\), actual squarefree palette \(B(t)\), and
+macro heights and clock band. For a fixed number \(r\ge2\)
+of actual integer forms \(n_i=\epsilon_i x+c_i\),
+\(\epsilon_i=\pm1\) and \(|c_i|=O(H)\), require all roots
+in \([H^{.999},H]\) and true pair gcds at most
+\(H^\zeta\), \(\zeta=.00003\). For any fixed \(\epsilon>0\),
+outside a palette exception of probability
+\(\exp(-\Omega_a(L))\), simultaneously in these true
+shapes and heights the number of starts is at most
+\(H^{\theta_r+\epsilon}\), where
+\[
+ A_r=.998r-\binom r2\zeta,\qquad
+             \theta_r=\max\{0,\,1/3-.0446 A_r\}.
+\]
+Only fixed values of \(r\) are used below. In particular
+one may take \(c_4=.1554,\ c_6=.0664,\ c_7=.022\);
+for \(8\le r\le10\) one has \(\theta_r=0\). Here \(.998\) permits the true upper
+height dyad while leaving the original \(.999\) cut.
+
+For the proof expand a fixed large ordinary moment
+of the number of starts. Allow repeated starts.
+Enumerate tuples in the full frozen stock, charging
+each prime's Bernoulli probability only upon its first
+actual occurrence. In one step let \(P\) be the product
+of all earlier true roots. The genuine divisors
+\(d_i=\gcd(n_i,P)\) have only divisor-many choices
+because \(r\) and the moment are fixed. Put
+\(D=\operatorname{lcm}_i d_i\), \(\Gamma=\log_H D\).
+The affine equations give one compatible class for
+the start modulo \(D\). Count one actual root in the
+full frozen smooth progression at ratio \(O(H/D)\);
+for a nonunit class divide its actual residue/step
+gcd, preserving this ratio and the original cutoff.
+The resulting exponent is \((1-\Gamma)_+/3\).
+
+The union within the new word has log mass at least
+\(A_r\log H\): one excess occurrence of a prime costs
+at most its contributions to the actual pair gcds.
+Because the roots are squarefree the overlap with
+prior support is **exactly** the radical \(D\).
+The fresh contribution to the exponent is therefore
+at most \(-.0446(A_r-\Gamma)_+\), up to a uniform
+subpower factor from the allowed prime bound.
+Partition \(\Gamma\) into fixed small bins, paying
+the lower endpoint for progression length and upper
+endpoint for overlap. For \(0\le\Gamma\le1\) the
+combined exponent is nonincreasing; for
+\(\Gamma\ge1\) it is at most zero. It is not counted
+as a negative term on this latter range. This gives
+\(\theta_r\) with an arbitrarily small fixed bin
+loss, uniformly at each actual history. Iteration
+bounds the chosen moment, without independence of
+roots or windows. Pick its order sufficiently large
+and fixed before \(V\), so Markov beats the
+polynomial menu of true integer shapes and upper
+height dyads. This proof does not need the
+good-\(B\) AP assumption of §2.
+
+There is also an ordinary nonzero-gap and positive
+sum row cap \(H^{.2444}\), without requiring macro
+individual roots. For a primitive book split by
+the actual smaller-root dyad \(U\) and count that
+root in one interval of length \(O(U)\), with the
+other root determined by the real ordinary row.
+The corresponding step has
+\[
+ (1+U/D)^{1/3}\min\{1,U^{-2(.0446)}D^{.0446}\}
+                         \ll (1+U)^{1/3-2(.0446)} .
+\]
+This uses the same full frozen progression bound and
+exact fresh support, including when \(U\) is short.
+Sum the dyads for the primitive cap. For an
+ordinary book split by its exact internal gcd
+\(g\mid h\) or \(g\mid S\), passing to its actual
+primitive quotient book in the same stock (which
+may then be enlarged to height \(H\)). The true
+divisor menu is subpower and the bound is uniform
+in quotient row labels. The possible identical
+midpoint in a sum row adds at most one. This
+improves the row cap of §2, not the total energy.
+
+### Three consequences with the original \(Q_B\) gate
+
+The following are uses of these unconditional
+shape caps on the same good palette; the source
+hypotheses of §§3, 6 and 8, including their true
+\(Q\le H^e\) gate, macro/gcd cuts and unfiltered
+same-\(h\) bad count \(Z\), are unchanged.
+
+* **Two-axis stars.** In §3 take the two genuine
+  distinct neighbors and \(c_6=.0664\). At
+  \(e=.7488,u=.22,v=.2265\) the good edge exponent
+  is \(2e-3u/2-2v+c_6/2=.7478\), without a third
+  axis condition. The old two-axis ninth-slot
+  payment used \(v\) at least about \(.2325\).
+  The two-neighbor \(Z\) error is still
+  \((QZ)^{1/2}\); height Cauchy uses the same finite
+  \(X_B\).
+* **Large actual side multiplicity in a central cycle.**
+  At \(e=.7488,u=v=.22\), use a chosen real nonzero
+  side difference with \(r(d)\ge H^{.2278}\),
+  instead of the old \(.236\) threshold in §6.
+  The true signed \(d\)-menu has size
+  \(O(QH^{-2(.2278)})\).
+  Apply the six-root two-neighbor bound to the
+  auxiliary side pair at the same \(h\), and
+  complete the other two actual books at cost
+  \(O(H^{2u})\). The good cycle exponent is
+  \(.7452+.44=1.1852\), below \(1.1856\).
+  The auxiliary pairs need not satisfy a
+  transported cross-shore gate. The bad term
+  \(H^{2u}(QZ)^{1/2}\) loses \(H^{2u}\) before
+  the cycle fourth root, giving
+  \(Q(Z/Q)^{1/8}\) in the edge comparison.
+* **Small intersection at one actual corner.**
+  In §8 use the very same \(d,k,E_d,T,\ell_d(k)\)
+  (one may restrict \(T\) further by the preceding
+  high-\(r(d)\) payment). For a chosen true corner,
+  require \(\ell_d(k)\le H^{.2933}\).
+  Choose four new actual common neighbors distinct
+  from the center. This gives seven different
+  offsets in each half of the physical words:
+  \(0,d,k,q_1,\ldots,q_4\).
+  The two actual placements \(x,x+h\) give the
+  bound \(H^{.044}\) with \(c_7=.022\) and recover
+  the same original \(h\); no cross-half
+  independence or distinctness is required.
+  The good fourth factorial moment is at most
+  \(H^{.044+4(.2933)}|D|^2\).
+  Apply Hölder over the \(O(QH^u)\) actual
+  centers. The good cycle exponent is
+  \(1.1853<1.1856\), in place of the old
+  \(.2745\) corner test. A bad same-half pair is
+  an original same-\(h\) word in \(Z\), leaving
+  five true other books. Its resulting cycle
+  error is \(QH^{2u}(Z/Q)^{1/4}\); after the
+  original cycle comparison and fourth root,
+  height Hölder pays \(Q(Z/Q)^{1/16}\) in the
+  same \(X_B\). The actual side orientation and
+  all directed source gates are as in §8.
+
+The good-palette failure for the shape caps is
+paid only by its probability against the
+original bounded normalized source. The refined
+central region with both side multiplicities
+below \(H^{.2278}\) and all four actual
+intersections above \(H^{.2933}\) is not covered
+by these comparisons. Neither general high \(Q_B\)
+nor S01 is proved.
