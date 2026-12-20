@@ -115,3 +115,139 @@ The two components have individual exponents about \(.7480,.5879\)
 relative to \(H\), below the sample's single-modulus local threshold
 \(.7784\); their true combined modulus passes it. This is a finite
 check of the joint predicate, not evidence of asymptotic coverage.
+
+## A new, disjoint modulus from two products of pair sums
+
+**This section pays large joint content, not the unrestricted S01
+receiver. It does not use a near-critical hypothesis on the actual
+energy.** Keep the roots and orientation of (1), and write
+\[
+ b=u=x+h,\quad c=y_1=x+k,\quad d=b-c=h-k,\quad S=b+c=x+v .
+\]
+Thus \(d\ne0\), \(|d|<S\), and we use the same two actual middle
+roots \(b,c\) throughout. Define
+\[
+ T=\big(\gcd(S^2-h^2,S^2-k^2)\big)_{(6)},\qquad
+ D_2=\operatorname{oddpart}\big(\gcd(h,k)\gcd(h,S)\gcd(k,S)\big),
+ \quad R=\operatorname{oddpart}\gcd(S^2+h^2+k^2,hkS).
+\]
+Here the subscript \((6)\) removes all powers of 2 and 3. \(D_2\)
+and \(R\) are the old [square content](polylog-friable-energy-distributed-square-content.md)
+and [quadratic radius content](polylog-friable-energy-radius-fourth-content.md),
+respectively. Retain the \(G=D_-D_+\) of (1). Put
+\[
+                       M=T D_2 R G .
+\]
+For an original window \(0<k\le W\le H\) and every real \(Z\ge1\),
+the genuine words with \(M\ge Z\) satisfy
+\[
+  \#\{0<k\le W,\ M\ge Z\}
+           \ll H^{2\alpha+o(1)}(1+W/Z)^\alpha.              \tag{2}
+\]
+The hypotheses on the frozen bank and quotient stock are those of
+(1). The new modulus \(T\) may be entirely rough. No modulus menu
+is presumed preselected.
+
+### Recovery of the new factor
+
+At any \(p^e\mid T\) with \(p>3\), if \(p\mid S\) then \(p\mid
+h,k\) and \(2x=S-h-k\) gives \(p\) in all four roots, which is
+forbidden. Hence \(S,h,k\) are units and \(h,k\) are each either
+\(+S\) or \(-S\) modulo the full \(p^e\), by factoring the
+difference of two squares. In particular every root is a unit
+at \(p\): twice each root is one of \(\pm S,\pm3S\) modulo \(p\).
+This also shows that \(T\) is precisely the part of
+\(\gcd(h(S^2-k^2), k(S^2-h^2))\) having no prime factor in
+\(6hk\). These are two genuine cubic readings of the same word.
+
+The difference of the two signs gives
+\[
+                    T\mid |d(d-2S)(d+2S)| .               \tag{3}
+\]
+All three factors are nonzero. The full prime power lies in
+exactly one factor of (3), because \(S\) is a unit at \(p>3\).
+After fixing \(b,c\), enumerate \(T\) only as an actual divisor
+of (3), an \(H^{o(1)}\) menu. At each prime power
+\(h=b-x=\pm S\) allows at most two residues for \(x\);
+the constraint on \(k\) can only remove choices. CRT therefore
+gives at most \(2^{\omega(T)}=H^{o(1)}\) classes modulo the
+whole \(T\), regardless of how it splits across the three lanes.
+
+### Use all four contents with the same two anchors
+
+At each odd prime of \(D_2\) exactly two of \(h,k,S\) vanish
+modulo that prime. At each odd prime of \(R\) exactly one
+vanishes, and the remaining two are units with ratio squaring
+to \(-1\). The latter assertion follows from the displayed
+definition of \(R\): two zero coordinates force all three zero
+and contradict cross-coprimality. At a full prime power of
+either content the same lanes apply. All roots are units for
+\(D_2\), since their squares agree and they cannot all vanish.
+They are units for \(R\) as well, since a sum or difference of the
+remaining two units cannot vanish when their ratio squares to
+\(-1\) at an odd prime. Thus \(D_2,R\) are coprime to \(G\)
+(which divides the root product) and to each other. The new
+factor \(T\) is coprime to \(D_2,R\) by its unit addresses
+\(h,k,S\), and to \(G\) by its unit roots. In particular the
+product in \(M\) does not charge the same prime twice.
+
+With \(b,c\) still fixed, \(D_2\) lies on the divisor list of
+\(dS\): the \((h,k)\) lane divides \(d\), and the other two
+lanes divide \(S\). For each full prime power, assign its one
+lane and solve for \(x\) by \(h=b-x=0\) or \(k=c-x=0\)
+modulo that power. For \(R\), a prime power in either the
+\(h=0\) or the \(k=0\) lane divides \(S^2+d^2\), while the
+\(S=0\) lane divides \(S\). Hence enumerate \(R\) from the
+nonzero \(S(S^2+d^2)\). The first two lanes again specify a
+linear residue for \(x\). In the \(S=0\) lane use
+\(h^2+(h-d)^2=0\) modulo the prime power. Its roots are simple
+modulo the odd prime: \(h,k=h-d\) are units and \(h+k\ne0\)
+there. This leaves at most two residues on that lane. The
+recovery and residue class for \(G\) are exactly those before
+(1) and use the same middle roots. Each number being factored
+has polynomial height, and all lane and residue menus therefore
+cost \(H^{o(1)}\) in total.
+
+These residue conditions give \(H^{o(1)}\) classes modulo
+\(M\) with \(b,c\) fixed. Choose the true \(x\) in
+\([c-W,c)\), then force \(v=S-x\). The class may be nonunit
+because of \(G\); if it contains an actual smooth root, divide
+by the gcd of its residue and \(M\), which is a true divisor
+of that root. The interval length and its modulus divide by
+the same factor, preserving \(W/M\). Apply the same uniform
+progression bound as in (1), including \(O(1)\) when \(M>W\).
+There are \(H^{2\alpha+o(1)}\) genuine anchor pairs. This
+proves (2); no original coprimality orientation was exchanged.
+
+### Fixed-power ranges and checks
+
+For the full bank, \(\alpha=1/3\) and \(W=H\); a fixed slack
+\(Z=H^{3/4+\epsilon}\) gives exponent
+\(3/4-\min(\epsilon/3,1/12)+o(1)\). This requires large
+**joint** content, not any one of the four parts by itself.
+For an actual sparse bank satisfying the same quotient-stock
+hypothesis with \(\alpha=(1-2b_{\rm time})/3\), at clock exponent \(b_{\rm time}=.067\) and \(W=H\)
+the exponent at \(Z=H^{.42}\) is \(.74476+o(1)\), below
+\(.748\) without presuming an energy envelope. The exact
+strict boundary at this \(\alpha\) and target is
+\( \log_H Z > 3-.748/\alpha=.40877598\ldots\), with fixed slack
+to absorb the subpower factors. This is a pointwise stock
+bound, not a claim about which bank or word occurs in the
+original random-clock receiver.
+
+Two finite checks use \(H=16384,\ y=75\) (a fixed cutoff
+multiple), with all four roots squarefree and pairwise
+coprime. In the order \((x,b,c,v)\):
+- \((4757,8323,8385,11951)\) has \(T=31\cdot109\).
+  The two factors lie in different lanes of (3);
+  \(D_2=R=1,\ G=3\).
+- \((4453,7337,11005,13889)\) has \(T=131\),
+  \(D_2=63,\ R=G=1\). Neither \(T\) nor the old joint
+  content reaches \(H^{3/4}\), whereas \(M=8253\) does.
+
+The checks show actual nonemptiness, not asymptotic prevalence.
+The subregion is different from a small prescribed reduced
+ratio of the two readings: (3) recovers their common factor
+without requiring their cofactor ratio to have small height.
+No argument forces a general strictly coprime word, or a
+positive fraction of the unresolved mass, to have large \(M\).
