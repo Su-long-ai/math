@@ -3,7 +3,8 @@
 18 December 2026 UTC. **This does not prove S01.** The first part retains
 the actual additive equality. The second studies independent draws
 from the actual squarefree stock; it must not be substituted for the
-law conditional on an equal gap or equal sum.
+law conditional on an equal gap or equal sum. Section 3 gives an
+actual primitive-row upper tail for the number of conflicting primes.
 
 ## 1. Exact same-gap receiver
 
@@ -229,3 +230,139 @@ cannot generate the needed scale, even after true height conditioning:
 the leading loss between \(G_0\) and \(G_1\) is exactly restored by
 the Jensen repeat weight. A real same-gap or same-sum estimate must
 use additional arithmetic; (4) gives no such estimate.
+
+
+## 3. All-order upper tails for literal cross-shore conflicts
+
+**A deterministic domination on the true primitive rows.**
+In this section the palette is any frozen prime palette \(B\) up to
+\(y\le C(\log V)^{3/2}\); the low-prime restriction of §1 is not
+needed. We may use the full stock or its squarefree part. Write
+\(L=\log V\), \(2/3<\lambda<3/4\),
+\(\kappa=(5-3\lambda)/4\), \(Z=L^\kappa/\log L\), and
+\(d\nu(H)=H^{-\lambda}dH/H\) on the actual interval \(1\le H\le V\).
+
+Fix a real height \(H\) and a nonzero integer difference \(h\). A
+witness \(w=(u,v)\) in this row has \(u-v=h\), both endpoints in
+the true stock, and \((u,v)=1\). For an ordered pair \(w,w'\)
+let \(d_c\) be the number of distinct primes occurring on opposite
+shores in the two witnesses and \(d_s\) the number occurring on the
+same shore. These are the scores in §1. They are counts of primes,
+not prime powers. For every integer \(j\ge0\),
+\[
+ \sum_{w,w'} {d_c\choose j}\ \le\
+ \sum_{w,w'} {d_s\choose j}.                                      \tag{5}
+\]
+Indeed, fix a \(j\)-set \(S\) of actual primes. Partition the
+witnesses that use every prime in \(S\) by their sign record
+\(\sigma:S\to\{+,-\}\), and let \(A_\sigma\) denote the packet size.
+A prime belongs to at most one endpoint of a primitive witness, so
+the record is unique. The ordered oppositely aligned pairs number
+\(\sum_\sigma A_\sigma A_{-\sigma}\le\sum_\sigma A_\sigma^2\);
+the latter counts the same-aligned pairs. Sum over \(S\).
+There is no independence in (5).
+
+For \(j=0\) both sides count all pairs. On the paired diagonal
+\(w=w'\), \(d_c=0\) and \(d_s=\omega(uv)\). Thus summing (5) against
+\(t^j\), \(t\ge0\), gives on the **strict** row
+\[
+ \sum_{w\ne w'}(1+t)^{d_c}
+ \ \le\ \sum_{w\ne w'}(1+t)^{d_s}
+          +\sum_w\big[(1+t)^{\omega(uv)}-1\big].                  \tag{6}
+\]
+The displayed diagonal correction cannot be deleted or replaced by
+an unweighted diagonal.
+
+### A uniform stretched-exponential upper tail at macroscopic mass
+
+Write \(P^\circ=\int\sum_{h\ne0}U_H(h)(U_H(h)-1)\,d\nu(H)\)
+and \(P^+=\int\sum_{h\ne0}U_H(h)^2\,d\nu(H)\), where \(U_H(h)\)
+counts the true primitive witnesses. For **every** strict pair,
+including those not cross-coprime, \(r=(u,u')\) and \(s=(v,v')\)
+are coprime since \((u,v)=1\). The actual second gap
+\(k=u-u'=v-v'\ne0\) has \(rs\mid k\), and \(d_s=\omega(rs)\).
+If \(k=rsj\), division produces genuinely primitive pairs at
+heights \(H/r,H/s\) and nonzero gaps \(sj,rj\). Forgetting
+the remaining constraints gives the positive upper
+\(U_{H/r}(sj)U_{H/s}(rj)\). It does not insert a new word into
+the left-hand count.
+
+Set \(\delta=1/\log L\). The weighted high-\(rs\) proof in the
+[prime-balanced comparison](polylog-friable-energy-prime-balanced-coprime-envelope.md#2-reweight-the-actual-common-gcd-bins-and-the-genuine-tail)
+therefore applies to these pairs, with \(P^+\) as the shorter
+primitive square norm. Explicitly, for \(rs>J\) insert
+\(J^{-\delta}(rs)^\delta\). In the weighted Cauchy step, the
+squared \(U_{H/r}(sj)\) term uses \(w(s)/w(r)\), with \(w\) as
+in that comparison. Changing \(H\) to \(H/r\) costs exactly
+\(r^{-\lambda}\); only actual \(s\mid sj\ne0\) enter the first
+factor. The other squared term follows by swapping \(r,s\).
+The literal divisor and height Euler factors satisfy
+\(\mathcal A_\delta\mathcal B_\delta\le\exp(O(Z))\), so
+\[
+ \int\sum_{h\ne0}
+        \sum_{\substack{w\ne w'\\rs>J}}2^{d_s}\,d\nu(H)
+       \ \le\ J^{-\delta}\exp(O(Z))P^+ .
+\]
+For \(J=\exp(C_1L^\kappa)\) with large fixed \(C_1\) this is at
+most \(\exp(-cZ)P^+\). In the rest,
+\(\omega(rs)=O(\log J/\log\log J)=O(Z)\).
+The additive term in (6) at \(t=1\) is at most
+\(D_*=\exp(O(L^{\kappa_d}))\) for any fixed
+\(\tfrac32(1-\lambda/2)<\kappa_d<1\), by the weighted Rankin
+bound of §1; the unweighted paired diagonal is also at most \(D_*\).
+Consequently
+\[
+ \int\sum_{h\ne0}\sum_{w\ne w'}2^{d_c}\,d\nu(H)
+ \ \le\ \exp(O(Z)) P^+ + D_* .                                  \tag{7}
+\]
+At macroscopic strict mass, for example \(P^\circ\ge e^{c_0 L}\)
+with fixed \(c_0>0\), normalize by \(P^\circ\) on the actual
+strict primitive words. Then
+\[
+ \mathbb E_{\rm str}2^{d_c}\le\exp(O(Z)),\qquad
+ \Pr_{\rm str}(d_c\ge u)\le\exp(O(Z)-u\log 2).                   \tag{8}
+\]
+In particular, when \(\kappa<\mu<1\) is fixed, the mass with
+\(L^\mu\) or more distinct conflicts is \(\exp(-\Omega(L^\mu))\).
+This also applies to the number of conflicts in any chosen
+subbank, since it is bounded by \(d_c\). This rules out a
+coverage argument that needs most true words to have that many
+different conflicting primes. For fixed \(\eta>0\), Jensen and
+(8) also give \(\mathbb E_{\rm str} e^{-\eta d_c}\ge
+\exp(-O(\eta Z))\); using this positive upper cover for the
+zero-conflict event cannot give the stronger target by itself.
+Neither estimate bounds the zero-conflict probability, so
+neither gives a contraction of the strict cross-coprime receiver.
+
+### A finite true-stock replay
+
+Take \(y=\lfloor(\log H)^{3/2}\rfloor\) and the full actual
+\(y\)-smooth stock in the **inclusive** interval
+\([\lceil H/2\rceil,H]\). For each \(h>0\), list the genuine
+primitive witnesses and count **unordered distinct** pairs,
+each conflict prime counted once. The top bank consists of
+allowed primes in \([y/2,y]\). Two absolute tallies are:
+
+| \(H\) | \(y\) | row gate | pairs | no top-bank conflict | no full-palette conflict |
+|---:|---:|---:|---:|---:|---:|
+| 50,000 | 35 | all | 534,565 | 365,504 | 33,082 |
+| 50,000 | 35 | \(U_H(h)\ge16\) | 355,601 | 245,616 | 22,160 |
+| 1,000,000 | 51 | \(U_H(h)\ge64\) | 15,350,848 | 10,276,553 | 855,665 |
+
+A replay can enumerate the stock by prime powers, attach each
+integer's distinct-prime mask, and insert each positive \(u-v\)
+with disjoint endpoint masks into its actual row. For a pair
+\((u,v),(u',v')\), the conflict mask is
+\((\operatorname{supp}(u)\cap\operatorname{supp}(v'))\cup
+(\operatorname{supp}(v)\cap\operatorname{supp}(u'))\).
+For the first row of the table the full count at
+\(d_c=0,1,\ldots,6\) is
+\((33082,122579,176407,131905,55706,14273,613)\).
+Checking (5) at all 12 orders \(0\le j\le11\) on each of the
+11,933 rows with at least two witnesses gives 143,196 inequalities.
+Here the strict **unordered** sums of \(2^{d_c}\) and \(2^{d_s}\)
+are 3,426,372 and 3,022,500, respectively. This also confirms why
+the paired-diagonal correction cannot be dropped when passing to
+the strict count.
+This is a finite arithmetic check, not evidence of a
+macroscopic asymptotic or an independence assertion.
