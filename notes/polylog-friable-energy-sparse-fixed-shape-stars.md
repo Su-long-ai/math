@@ -4882,3 +4882,77 @@ three exponents near \(.2415\) there are not paid by
 either test. Having a uniform clock range for these tests is not a
 payment of the whole clock. The remaining high-\(Q_B\)
 bins and S01 remain open.
+
+
+### Absolute bounds on an actual high-\(Q_B\) bin, up to the ceiling
+
+An unconditional pointwise expected upper can be used
+on a true high-\(Q_B\) bin even when its exponent is
+above \(\lambda\). Keep the original finite \(X_B\)
+and \(d\nu(H)=H^{-\lambda}dH/H\). Suppose
+\(Z_B(H)\ge0\) and, uniformly for
+\(V^{a_0}\le H\le V\) at the time in use,
+\[
+             {\bf E}_t Z_B(H)\ll H^{e-\delta+o(1)} .
+\]
+In the source retain the **actual** lower gate
+\(Q_B(H)\ge H^{e-\eta}\), with \(0\le\eta<\delta\)
+and fixed slack. Write \(G_H\) for this event. Neither
+this statement nor its proof substitutes an expected
+energy for the true lower gate. A simultaneous upper
+gate of an existing \(Q_B\) bin, or an additional
+source mask, may remain in \(G_H\).
+
+The strict ordinary \(Q_B\) is nondecreasing in the
+real height in the very same frozen stock. On \(G_H\)
+the original denominator therefore satisfies both
+\[
+ X_B\ge1,\qquad
+ X_B\ge Q_B(H)\int_H^V u^{-\lambda}\frac{du}{u}
+     =\frac{Q_B(H)H^{-\lambda}}{\lambda}
+                          \big(1-(H/V)^\lambda\big).
+\]
+It follows by separate deterministic upper bounds on
+the same integrand that
+\[
+ H^{-\lambda}{\bf E}_t\frac{{\bf1}_{G_H}Z_B(H)}{X_B}
+ \ll H^{o(1)}
+       \min\!\left(H^{e-\lambda-\delta},
+          \frac{H^{-\delta+\eta}}{1-(H/V)^\lambda}\right).
+\]
+For \(H\le V/2\) integration costs
+\(O((1+\log V)V^{-a_0(\delta-\eta)+o(1)})\).
+For \(V/2<H<V\) set \(\ell=\log(V/H)\). The
+denominator factor is comparable to \(\ell\), and
+the two terms are bounded by constants times
+\(V^{e-\lambda-\delta}\) and
+\(V^{-\delta+\eta}/\ell\), up to the subpower
+error. The integral of their minimum on
+\(0<\ell<\log 2\) is
+\(O((1+\log V)V^{-\delta+\eta+o(1)})\): split at
+their crossing if it lies in the interval. This uses
+the \(X_B\ge1\) bound arbitrarily close to the real
+ceiling and never a positive interval above \(V\).
+The single height \(H=V\) has zero height measure.
+Thus the actual high-gate normalized contribution has
+a fixed-power saving with no separate terminal cut.
+
+For an application on the sample clock use the
+[asymmetric score bound (26a)](polylog-friable-energy-strict-singleton-band-feedback.md#an-asymmetric-log-degree-profile-for-the-squarefree-strict-receiver).
+Its positive Euler/Young calculation before subtracting
+the score gives exponent at most \(.8219\), uniformly
+for \(b\in[.0669,.0671]\). None of the local Euler
+estimates depends on the chosen lower threshold for
+the actual score. On the genuine \(e=.8187\) bin take
+score at least \(.0034\log H\) in one of the four
+original rotations. Its unconditional expected count
+is \(O(H^{.8185+o(1)})\). The lower gate
+\(Q_B(H)\ge H^{.8187-\eta}\), with \(\eta<.0002\),
+therefore pays this source on the original normalized
+bin. One can use any analogous strict margin between
+the absolute score exponent and the actual lower
+energy exponent. This is a smaller score gate on this
+high-\(Q_B\) portion than the earlier heavy-book cuts;
+it does not assume any switch of \(h,k\), or a smaller
+expected \(Q_B\). It supplies no upper for the
+near-zero-score balanced remainder and does not prove S01.
