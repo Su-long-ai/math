@@ -1,0 +1,206 @@
+# Repeated physical roots and thin physical edges in a true two-axis trace
+
+20 December 2026 UTC. **Positive payments in a four-word trace, not
+a bound on the remaining trace or a proof of S01.** Both axis
+multiplicity masks stay in the argument. The thin test may use any
+actual physical corner of either adjacent word.
+
+## 1. The actual matrix
+
+Fix a real height \(H\), a finite actual root inventory in \([1,H]\),
+and nonnegative weights \(f\) supported on that inventory. Write
+\[
+ m=\max f,\qquad N=\sum_x f(x),\qquad
+ r(d)=\sum_x f(x)f(x+d),\quad
+ s(v)=\sum_x f(x)f(v-x),\quad
+ E=\sum_d r(d)^2=\sum_v s(v)^2 .
+\]
+Take actual positive-axis menus \(D_h,D_k\) with
+\(r(h)\ge R_h>0\) and \(r(k)\ge R_k>0\), respectively. The two
+menus are not interchanged. At the entry \((h,k)\) retain actual
+words
+\[
+ (x,x+h,x+k,x+h+k),\qquad
+ \gcd\bigl(x(x+k),(x+h)(x+h+k)\bigr)=1 ,
+\]
+with all four roots in the inventory. Any additional positive
+word restriction is allowed. Write \(M_{h,k}\) for their total
+weight, weighting each word by the product of its four \(f\)'s.
+The coprime condition, with \(h,k>0\), rules out the middle
+repetition \(h=k\). No assumption of symmetry or positive
+semidefiniteness is made on \(M\).
+
+If \(C=\sum_{h,k}M_{h,k}\), then
+\[
+ C\le \sqrt{|D_h||D_k|}\,\|M\|_{\rm op}
+       \le \frac{E}{R_hR_k}\,\|M\|_{\rm op},\qquad
+ \|M\|_{\rm op}^{4}\le \mathcal T:=\operatorname{tr}((MM^{\mathsf T})^2).
+ \tag{1}
+\]
+The positive expansion of \(\mathcal T\) is over actual words in
+the four successive cells
+\((h,k),(h,k'),(h',k'),(h',k)\). It uses the two true values on
+each axis, with equality of the two values permitted.
+
+## 2. Physical corners and the thin-edge bound
+
+For each cell select a physical corner, with its two bits fixed
+for that cell. If its value is \(u\), its two incident corners are
+\(u+\sigma h_i\) and \(u+\tau k_i\), with
+\(\sigma,\tau\in\{-1,1\}\) given by the selected role. The original
+base \(x\) is determined when the role, \(u,h_i,k_i\) are given.
+In an upper bound drop just the opposite corner weight at cost
+\(m\) for each cell. Then drop its opposite-corner restriction
+and any other remaining word restrictions positively. For that
+fixed four-role choice this allows the four axis variables to
+be summed independently into the alternating kernels
+\[
+ K_D^{\epsilon,\epsilon'}(u,v)
+   =\sum_{d\in D} f(u+\epsilon d)f(v+\epsilon'd).
+ \tag{2}
+\]
+The anchor measure is still \(f(u)\) for each occurrence. The
+four omitted weights cost \(m^4\), and the kernels retain the
+full **original** masked axis \(D\), not a new unmasked menu.
+
+For either sign pair, with \(r(d)\ge R_D\) on \(D\), the weighted
+row and column sums of (2) are at most
+\(m\sum_{d\in D}r(d)\le mE/R_D\). Its weighted total is
+\(\sum_{d\in D}r(d)^2\le E\). Also its pointwise bound is the
+actual two-root count \(r(u-v)\) for matching signs and
+\(s(u+v)\) for opposite signs: extend the shared shift in (2)
+to all integer values. This uses true **integer** differences
+or sums, with no modular alias. When appropriate the nonzero
+difference condition can be imposed; the unconditional caps
+include the zero difference.
+
+Call an edge thin with threshold \(T_h\) (respectively \(T_k\))
+if this *actual* difference or sum count for the selected
+physical corners is at most \(T_h\) (respectively \(T_k\)).
+For a specified thin \(h\)-edge, bound its kernel by \(T_h\).
+The remaining path has a central \(h'\)-axis kernel between two
+\(k\)-axis kernels. First sum its two outer endpoints and then
+its actual middle edge. The symmetric argument applies for a
+thin \(k\)-edge. Consequently the totals of rectangles having
+such an edge, allowing **any** physical corner choice on its
+two cells, are
+\[
+ \mathcal T_{\mathrm{thin},h}\ll m^6 T_h E^3/R_k^2,
+ \qquad
+ \mathcal T_{\mathrm{thin},k}\ll m^6 T_k E^3/R_h^2 .
+ \tag{3}
+\]
+One takes the finite union over the edges and fixed physical
+roles. In particular, the bound uses \(E/R_k\) on the two
+outer \(k\)-kernels, not an unrestricted row cap in two
+independent stocks.
+
+## 3. Repeated physical roots
+
+A repetition between any two cells is a repeated anchor after
+a suitable fixed role selection. In the positive relaxation
+above every kernel is at most \(mN\), and has weighted total
+at most \(E\). For the full real bounds \(G(u,v)=r(u-v)\)
+or \(s(u+v)\) one has
+\(\sum_{u,v}f(u)f(v)G(u,v)=E\). For any combination of the
+two kinds,
+\[
+ \sum_w f(w) G_1(u,w) G_2(v,w)\le m E
+ \tag{4}
+\]
+by Cauchy and the two full energy identities.
+
+If exactly three anchors are distinct and the repeated pair
+is adjacent, the equal-anchor edge costs \(mN\), the doubled
+anchor costs an extra \(m\), the two-edge inner sum costs
+\(mE\) by (4), and the remaining distinct edge has total at
+most \(E\). If the repeated pair is opposite, the two
+inner sums cost \((mE)^2\), the doubled anchor costs \(m\),
+and its remaining measure sums to \(N\). Including the initial
+\(m^4\) costs \(m^7NE^2\) in both cases.
+
+If exactly two anchors are distinct, there is at least one
+edge between them. Keep its total \(E\), bound the other three
+kernels by \(mN\), and charge \(m^2\) for the duplicate anchor
+factors. This costs \(m^9N^3E\). If all four anchors agree, the
+four kernel bounds, the duplicate factors, and the single
+remaining anchor sum give \(m^{11}N^5\). Thus the entire
+repetition part satisfies
+\[
+ \mathcal T_{\mathrm{rep}}\ll m^7NE^2+m^9N^3E+m^{11}N^5 .
+ \tag{5}
+\]
+There are only a bounded number of choices of the repeated
+cells and physical roles. The relaxation bounds actual terms;
+it does not identify its arbitrary kernel points with words.
+
+## 4. At the frozen squarefree weight
+
+Here is one strict exponent check. Freeze \(L=\log V\),
+\(y\ll L^{3/2}\), and \(V^{c_0}\le H\le V\) for fixed \(c_0>0\).
+Take \(t=L^{-.067}\) and
+\(f(n)=t^{\omega(n)}\) on an actual subset of the **fixed
+allowed** squarefree stock in \([cH,H]\) for fixed \(c>0\).
+This is not an extra weight on a stock already sampled at
+time \(t\). Squarefreeness gives \(m\le H^{-.044666\ldots+o(1)}\)
+since \(n\le y^{\omega(n)}\) on these actual macro roots.
+For \(j=1,2\), weighted Rankin with
+\(\alpha_j=(1-2j(.067))/3\) gives
+\(\sum f^j\le H^{\alpha_j+o(1)}\): the frozen Euler log at that
+exponent is \(O(L/\log L)\).
+Hence \(N\le H^{.288666\ldots+o(1)}\), and the positive
+convolution bound \(E\le(\sum f)^2\sum f^2\) gives
+\(E\le H^{.821333\ldots+o(1)}\).
+
+For example take genuine weighted dyads near
+\(R_h=H^{.22}\), \(R_k=H^{.23}\). To get a fixed-power
+improvement on \(C/E\) by (1) requires the **full** trace
+to be strictly below \(H^{1.80}\) in exponent. Formula (5)
+gives exponents at most \(1.618666\ldots,1.285333\ldots,.952\)
+for its terms. Formula (3) pays
+\[
+                 T_h\le H^{.064-\epsilon},\qquad
+                 T_k\le H^{.044-\epsilon}
+\]
+for any fixed \(\epsilon>0\). The dyad assumptions here are
+on the actual \(r\) formed with \(f\), not on the unweighted
+row counts. This numerical check does not assert that the
+dyads are large or that an original word has a short gap.
+
+For an actual cross-coprime squarefree word let \(g_+,g_-\)
+be the within-shore gcds. Its actual annealed union weight
+is the four-slot product weight times
+\(t^{-\omega(g_+g_-)}\). Thus the same powered estimates
+apply termwise to the literal union trace on any retained
+gate with \(\omega(g_+g_-)\log L=o(\log H)\) uniformly
+(for example with \(\log(g_+g_-)\le L^\nu\), fixed \(\nu<1\)).
+There are just four word factors in each trace term. This
+comparison is an upper and is not a claim about unconditional
+large-gcd words or independent endpoint survival.
+
+After subtracting these positive pieces, all sixteen actual
+roots of the remaining trace rectangles are distinct, and
+every adjacent physical corner choice gives a thick true
+sum or difference on the indicated axis. Nothing here forces
+the trace, or the original numerator, into the paid pieces.
+This is a different four-word trace on genuine difference
+axes from the [normalized marked walk](polylog-friable-energy-native-quotient-spectral-cycles.md):
+there are no fixed missing labels, degree normalization,
+or inferred cycles in (1)–(5). It also differs from the
+[one-word cubic truncation](polylog-friable-energy-cubic-threshold-truncation.md).
+The remaining thick trace and S01 are open.
+
+For a finite check of the complementary geometry, take the
+complete squarefree stock in \([512,2048]\) with prime cutoff
+\(101\) and \(f=1\). The four cells with
+\((h,h',k,k')=(2,61,88,24)\) can use the roots
+\[
+ (1157,1159,1245,1247),\ (1309,1311,1333,1335),\
+ (1302,1363,1326,1387),\ (1185,1246,1273,1334)
+\]
+in base, \(h\)-neighbor, \(k\)-neighbor, opposite order.
+Their sixteen values are distinct and each cell has the
+required strict coprimality. In this same finite stock the
+smallest of the \(4\cdot4\cdot4\) adjacent-corner profile
+counts is \(52\). This only checks that the residual
+configuration is not excluded by a literal identity.
