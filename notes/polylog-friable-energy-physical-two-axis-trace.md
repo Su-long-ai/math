@@ -516,3 +516,116 @@ the product of the two actual word weights. Applying §4's
 correction separately to each word does not justify a
 single literal eight-root union weight when primes are
 shared **between** the two copies.
+
+## 8. Forced rank at long private prefixes
+
+This section is a reduction of the remaining §7 collisions, not
+an upper bound for either of the two resulting ranks. Remove the
+parts with some oriented \(\Gamma\ge H^{.157}\); §7 pays these
+with fixed slack in the sample. For each root in the complement,
+every prime that it shares with any other root belongs to
+\(\Gamma\) in an orientation leaving its book unanchored.
+Thus each true squarefree macro root has private radical at
+least \(H^{.843-o(1)}\).
+
+Write the original labelled cube as \(X=(x,h,k,d)\), with
+vertex forms \(L_\epsilon(X)=x+\epsilon_1 h+\epsilon_2 k+
+\epsilon_3 d\) for \(\epsilon\in\{0,1\}^3\).
+In a fixed prime order take the genuine private prefix
+\(q_\epsilon\) at the first crossing of \(H^{.84}\).
+The eight labels are pairwise coprime. Their product
+\(D\ge H^{6.72}\); the overshoot is at most the frozen \(y\)
+at each vertex. For this exact label tuple let \(P\) be the
+linear span of the \(O(H)\)-short integer vectors satisfying
+\(q_\epsilon\mid L_\epsilon\) for every \(\epsilon\), taking
+the short box large enough to contain the actual cube.
+The span is homogeneous, not a translated slice. The actual
+cube retains the same \(h,k\), both original gates and its
+original weight. Only one positive cube is needed below;
+other short vectors used to witness rank need not be positive
+or friable.
+
+The full congruence lattice has index \(D\) by integer CRT
+(the start coefficient is \(1\) in every form), so four
+independent short vectors are impossible. In any positive rank
+\(j\), write \(B_j\) for the sup norm of the primitive Plücker
+vector of \(P\). For \(p\mid q_\epsilon\), call \(p\)
+automatic if \(L_\epsilon\) vanishes on the saturated lattice
+\(P\cap\mathbb Z^4\) modulo \(p\). Let \(A\) be the product of
+automatic primes and \(F=D/A\). Each other prime is an index
+\(p\) restriction on that lattice, and CRT there gives exact
+index \(F\). The \(j\) true short independent vectors give
+\(B_j F\ll H^j\).
+
+If \(j=3\), take the primitive normal
+\(\nu=(\nu_0,\nu_1,\nu_2,\nu_3)\) of height \(B_3\).
+At an automatic prime \(\nu\bmod p\) is proportional to
+\((1,\epsilon_1,\epsilon_2,\epsilon_3)\), so
+\(A\mid\nu_i(\nu_i-\nu_0)\) for \(i=1,2,3\).
+At least one of these three integers is nonzero: otherwise
+the primitive normal is, up to sign, a vertex form and
+vanishes on a genuine positive root of our cube.
+Hence \(A\ll B_3^2\), while \(B_3\ll H^3\) and
+\(A\gg D B_3/H^3\). This would give \(D\ll H^6\),
+a contradiction. Thus **the remaining short span has rank at
+most two**, with no prescribed normal-height window.
+
+In rank two change to the centered coordinates
+\((S,h,k,d)=(2x+h+k+d,h,k,d)\). Use \(B_2\) for the
+height of the primitive saturated wedge in these coordinates.
+Discard the prime \(2\) from the label product for the
+centered calculation only, a factor at most two. Its odd
+part has the same congruences in centered coordinates.
+The eight forms there are \(S+s\cdot(h,k,d)\), \(s_i=\pm1\),
+twice the physical endpoints. Relative to a primitive
+centered wedge \(w\), write
+\[
+       a=(w_{01},w_{02},w_{03}),\qquad
+       b=(w_{23},w_{31},w_{12}),\qquad a\cdot b=0.
+\]
+For an automatic odd prime the relevant sign form annihilates
+the plane, and contraction with \(w\) gives \(a=s\times b\)
+modulo that prime. In particular it divides the integer
+\[
+       K=a_1a_2a_3+a_1b_2b_3+a_2b_3b_1+a_3b_1b_2 .
+\]
+Indeed put \(c_i=s_i b_i\) and \(\sigma=\prod s_i\), so
+\(a_i=\sigma s_i(c_k-c_j)\) cyclically; expansion cancels
+the resulting cubic. Now \(B_2\ll H^2\), and the product of
+odd automatic primes is \(\gg D B_2/H^2\) by the two actual
+short independent vectors. This exceeds \(O(B_2^3)\); thus
+**\(K=0\) is an exact integer relation**, stronger than
+the Plücker equation alone.
+
+For distinct cyclic \(i,j,k\), the same automatic odd
+product divides
+\[
+       Q_i=(a_i^2-(b_j+b_k)^2)(a_i^2-(b_j-b_k)^2).
+\]
+Not all \(Q_i\) vanish. If \(b=0\), a nonzero \(a_i\)
+gives \(Q_i=a_i^4\). Otherwise \(a\cdot b=0\) gives a real
+affine line of solutions \(s\) of \(a=s\times b\).
+If \(Q_i=0\) and \((b_j,b_k)\ne(0,0)\), the projection
+of this line meets a sign corner in coordinates \(j,k\).
+On the common line parameter this means the two closed
+interval conditions \(|s_j|,|s_k|\le1\) intersect.
+With at least two live coordinates of \(b\), all three
+pairs intersect and the intervals have a common point.
+With just one live coordinate the other two constant
+coordinates are forced to signs, with the live coordinate
+free. Thus three zero \(Q_i\)'s would give \(s\in[-1,1]^3\)
+annihilating the plane. Its form is a convex combination
+of the eight centered vertex forms, all strictly positive
+on the one actual cube, impossible. Consequently
+\(A\ll B_2^4\) in centered coordinates (after the factor
+at \(2\)), and
+\[
+                     B_2^3\gg D/H^2,\qquad
+                     B_2\gg H^{1.573333\ldots}.
+\]
+This forces a cubic and a genuine height restriction in
+rank two. A rank-one span contains at most one actual cube
+with these labels: its cube vector is primitive by one
+primitive \(h\)-book, and positivity fixes the ray's sign.
+This is not a count of the admissible rays or planes, and
+does not yet give a bound for the remaining collision mass.
