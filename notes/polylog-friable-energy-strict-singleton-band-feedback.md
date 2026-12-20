@@ -1941,3 +1941,128 @@ A sufficiently small ratio there, for example
 \(\overline Y_t/\overline X_t\ll \exp(-C Z_t)\) with a
 sufficiently large fixed \(C\) on the good dyads, would close
 this middle-clock route. That ratio remains unproved.
+
+## 14. One actual slot with few primes beyond the old band boundary
+
+This is a payment for a positive subregion of the middle-clock word
+receiver. It is not a bound for the all-high remainder. Write
+\(L=\log V\), \(b=-\log t/\log L\), and
+\[
+ c_{\rm band}(b,\lambda)=\frac{3+4b}{3-\lambda}.
+\]
+In the sample regime \(b=.067,\lambda=.748\), this boundary is
+\(1.4511545\ldots\). One can choose a fixed \(c>c_{\rm band}\)
+with a strict, not explicitly numerical margin, on sufficiently
+small fixed neighborhoods of both sample parameters. Put \(z=L^c\).
+For example fix any \(\xi<1\), and set \(M=\lfloor
+L^\xi/\log L\rfloor\). The words with at most \(M\) distinct primes
+above \(z\) in **any one actual slot** contribute
+\[
+ \mathbf E_t\big[Y_{\cal B}/X_{\cal B}\big]
+       \ll \exp(-c_1 L^{\kappa_d})
+\]
+for some fixed \(c_1>0\). Here \(Y_{\cal B}\) is their positive
+count in the same finite height integral. Any additional original
+positive gates or height masks are allowed. Choose the admissible
+floor \(D_*=\exp(L^{\kappa_d})\), with \(\kappa_d<1\) sufficiently
+close to one, **at the outset**, fixed across the original
+parameter sweep. This is not a floor replacement in an existing
+normalized random variable.
+
+**Low-bank energy with a fixed gap.** For \(K\) in a small fixed
+compact neighborhood of \(1.4511545\ldots\), the proof of
+[the general-cutoff bound](polylog-friable-energy-general-cutoff.md#5-sharp-native-height-margin-with-the-same-weighted-transfer)
+gives one common \(\eta>0\) in the exponent
+\(3(1-1/K)-\eta\). Indeed choose one Bourgain input parameter
+strictly below half the minimum \(1-1/K\), then use its same
+\(k,\tau\) and one strict admissible marking scale. The progression,
+product-cover and Euler estimates there have uniform subpower
+errors on this compact interval; in the product-count lower bound
+the number of available primes divided by the number selected
+grows by a uniform positive power of the logarithm. Thus the
+common gap can be chosen before \(c\) or the height separator.
+
+Choose \(u<1\) close to one and \(c>c_{\rm band}\) close to
+the sample boundary so that \(c\) and \(c/u\) lie in this
+neighborhood. Set \(\beta=3(1-u/c)-\eta\), weakening \(\eta\)
+if necessary. One can arrange simultaneously, with fixed margins
+on the indicated time and parameter neighborhoods,
+\[
+ \beta-4b/c<\lambda,\qquad
+ 0<\beta/4-b/c<1/2,\qquad
+ c(1-\beta/2)+b<1.
+\]
+At \(u=1,c=c_{\rm band}\) the first left side is
+\(\lambda-\eta\), and the last exponent is less than \(.90\)
+for a sufficiently weakened \(\eta\). This shows the parameter
+choices in order and does not require continuity of any
+unspecified Bourgain constant. For \(\log U\ge L^u\), the actual
+\(z\) has effective logarithmic exponent in \([c,c/u]\).
+For smaller \(U\) bound the energy by \(U^3\). Uniformly at all
+actual cofactor heights \(1\le U\le V\) this gives the unweighted
+energy bound \(\exp(O(L^u))U^\beta\) for the full stock up to \(z\).
+
+Let \(I_{{\cal B},z}\) be the full fourth moment of the actual
+stock with the flags of \({\cal B}\) at primes \(\le z\), integrated
+against the same \(d\nu(H)=H^{-\lambda}dH/H\) on \([1,V]\).
+Use the positive valuation expansion of the
+[initial-clock estimate](polylog-friable-energy-annealed-initial-clock.md#1-positive-expansion-of-shared-and-repeated-valuations)
+on this smaller bank, with \(s=-\log t/\log z=b/c\).
+For squarefree slots, if \(S\) is the set of actual slots using
+a prime \(p\), the exact local \(t^{\mathbf1_{|S|>0}}\) is at most
+\[
+ p^{-s|S|}\Big(1+t\sum_{J\subseteq S,\ |J|\ge2}p^{s|J|}\Big).
+\]
+This accounts for repeated flags without replacing the joint
+annealed weight by independent root weights. Upon expansion, each
+slot has a genuine divisor \(D_i\); the \(n_i^{-s}\) weighted
+dilated stock at height \(H/D_i\) has fourth-norm at most
+\(\exp(O(L^u))H^{\beta/4-s}D_i^{-\beta/4}\).
+This follows by partial summation of the unweighted fourth-norm
+bound, using \(\beta/4-s>0\), and by the integer dilation
+isometry. A single circle Hölder preserves the actual equality.
+The enlarged label product has local factor at most
+\(1+t\sum_{j=2}^4\binom4j p^{-j(\beta/4-s)}\). Its logarithm
+summed over \(p\le z\) is \(O(L^{c(1-\beta/2)+b})\).
+Since \(\beta-4s<\lambda\), the original height integral gives
+\[
+  \mathbf E_t I_{{\cal B},z}
+     \le \exp\!\big(O(L^u+L^{c(1-\beta/2)+b})\big).
+\]
+This is a norm of the genuinely smaller random stock, not a
+replacement of the four-word source by a smaller palette.
+
+**Transfer on the actual denominator.** At fixed \({\cal B}\)
+the restricted slot is a disjoint union by its exact high-prime
+product \(d\), with at most \(M\) prime factors. The product menu,
+including \(d=1\), has at most \(\exp(O(L^\xi))\) elements.
+Each true arm is a dilation of the low stock at \(H/d\).
+The joint angle–height fourth norm of this arm is at most
+\(d^{-\lambda/4}I_{{\cal B},z}^{1/4}\) by the actual height change
+with endpoint \(V/d\) (zero when \(d>V\)). Minkowski therefore
+bounds the fourth moment \(I_{{\cal B},{\rm exc}}\) of the
+restricted slot by \(\exp(O(L^\xi))I_{{\cal B},z}\) pointwise.
+No independence of high and low flags is used for this step.
+
+The positive word expansion and mixed Hölder in angle and
+height bound the specified-slot count by
+\(I_{\cal B}^{3/4}I_{{\cal B},{\rm exc}}^{1/4}\), where the
+full unweighted \(I_{\cal B}\ll X_{\cal B}\) includes the old
+separately bounded diagonals. Drop extra gates only as a positive
+upper bound. Divide by the **same** \(X_{\cal B}\) before averaging,
+use \(X_{\cal B}\ge D_*\), and apply Jensen. The cost is at most
+\(O((\mathbf E_t I_{{\cal B},{\rm exc}}/D_*)^{1/4})\).
+Choose \(\kappa_d\) strictly above \(u,\xi,c(1-\beta/2)+b\)
+and the uniform diagonal exponent; the claimed decay follows.
+The union over four positions and the bounded-power mark weight
+in (16) preserve it.
+
+In contrast, the trivial divisor cap in (4) on a true prime band
+of exponent \(c\) gives integrated power
+\(c(3-\lambda)/4+1/4-b\), which ceases to pay by a fixed exponent
+at \(c_{\rm band}\). This proof goes beyond that boundary for the
+**actual endpoint condition**, not for an arbitrary receiving mark
+and not by changing the time law. No hypothesis here forces an
+original word to have such a slot. In particular the remaining
+central words may have more than \(M\) primes above this improved
+cutoff in every position.
