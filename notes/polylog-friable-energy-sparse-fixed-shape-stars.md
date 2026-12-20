@@ -701,3 +701,101 @@ the \(C_\perp\) gate. Thus a thin intersection at any
 corner is paid by a finite union. The cycles with
 thick intersections at every corner of the actual
 double-high remainder are still unestimated.
+
+## 9. Short true index distances between long primitive books
+
+Keep the sample squarefree clock range and macro conditions
+of §§2–8. In this section all counted books are genuine
+primitive \(h\)-books, with both roots at least \(H^{.999}\).
+The estimates bound only specified short-index parts.
+
+First restrict the start to a true progression of step
+\(q\) on \(O(H^\eta)\) consecutive indices, and require both
+root classes to be units modulo \(q\). We use only steps
+\(q\mid h\) below, for which these units follow from
+primitivity. The case \(q=1\) is an arbitrary translated
+physical interval. Put \(J=(H')^\eta\) on the upper height
+dyad. Before the random flags, every allowed \(x\) has a
+true smooth prefix in \([J,yJ]\), since all retained roots
+are at least \((H')^{.998}>J\) for the \(\eta\)'s below.
+Each prefix is coprime to \(q\), so it restricts the
+progression indices to one residue and has \(O(1)\)
+hits on the \(O(J)\) indices. The full unfactored
+start menu therefore costs \(H^{\eta/3+o(1)}\), uniformly
+in the actual translation and step.
+
+Rerun the two-slot selection of §2 in those same indices.
+With old product \(P\), the actual overlap is
+\(M=\operatorname{lcm}(\gcd(x,P),\gcd(x+h,P))\).
+It is coprime to \(q\) since both current roots are units.
+The two actual divisibility conditions give one class
+modulo \(M\); intersecting with the original progression
+leaves \(O(1+J/M)\) indices. The physical residue modulo
+\(qM\) can be nonunit. Divide its true gcd with \(qM\)
+when the class has actual roots, keeping the index length
+and the same palette in the reduced progression. By the
+same Rankin AP event as in §2, overlap \(M\ge H^\gamma\)
+therefore costs \(H^{\alpha(\eta-\gamma)+o(1)}\). The menu
+of overlaps of the fixed prior product costs only
+\(H^{o(1)}\), as in §2.
+
+For the literal tuple expectation, the two **long**
+roots contribute an exponent at most
+\(\eta/3-4b\cdot .998/3\), using the unsubsampled
+progression menu above and the true squarefree weights.
+Primitivity precludes within-book repetitions. The
+repeat cost at a low-overlap step adds at most
+\(b\gamma/(1-.005)+o(1)\). Uniformly over the stated
+time range the two selection comparisons are strict for
+\[
+\begin{array}{c|c|c}
+ \eta & \gamma &\hbox{uniform local book cap}\\ \hline
+ .838&.145&H^{.2002}\\
+ .888&.139&H^{.2165}.
+\end{array}
+\]
+For example the worst progression and tuple exponents
+in the first line are \(.2000922\) and at most \(.2000610\);
+in the second line they are \(.2162613\) and at most
+\(.2163243\). Use sufficiently many fixed selection steps
+and union over the polynomially many literal \(h,q\),
+residues and integer index-window starts, and the original
+height dyads. The cap holds on the same actual palette
+up to an additional exponentially small exceptional
+probability. A window may then be centered at an actual
+previously chosen book.
+
+For two real starts with nonzero difference \(d\), the
+condition \(|d|/\gcd(h,d)\le H^\eta\) can be counted in this
+way. At the same true \(h\), enumerate \(q\mid h\) at
+divisor-many cost and take \(q=\gcd(h,d)\) on each
+eligible term. After the first actual book is fixed,
+the other start lies in its genuine \(q\)-progression
+on a window of \(O(H^\eta)\) indices. No distribution
+among these lanes is invoked and \(q\) need not be
+smooth.
+
+For the nine-book sixth factorial moment of §8, the
+terms with any two starts satisfying that condition at
+\(\eta=.838\) cost at most \(QH^{6u+.2002+o(1)}\):
+use the \(O(QH^{-2u})\) true \(h\)-menu, eight free
+actual books and one book in the local interval cap.
+With \(e=.7488,\ u=.22\) this has exponent \(2.2690\),
+below \(2.2696\), the good moment needed for a four-cycle
+exponent of \(1.1856\). The saving over the unfiltered
+nine-book budget is \(.0198\), compared with the
+needed \(.0192\). This pays this **part of the moment**;
+the existence of one short extension does not in
+itself pay the original ring.
+
+At \(\eta=.888\) the same argument applies directly to
+an original short transverse quotient, \(|k|/\gcd(h,k)\),
+or to either actual side quotient of a four-cycle. One
+local book and, respectively, one or three free books
+give \(QH^{-u+.2165+o(1)}\) and \(QH^{u+.2165+o(1)}\).
+At the sample parameters their exponents are \(.7453\)
+and \(1.1853\). These are positive upper counts with
+the original gates retained before enlargement; they
+use the original height measure and \(X_B\) as before.
+No short pair or short quotient is asserted for the
+remaining configurations.
