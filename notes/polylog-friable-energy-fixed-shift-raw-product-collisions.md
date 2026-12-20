@@ -274,3 +274,125 @@ or heights. Any dismissal of exceptional palettes in the
 original clock must be on the original bounded positive
 normalized source; it is not a bound for extracted moment
 ratios on bad palettes.
+
+## Two paid matching sectors inside the growing moment
+
+Keep a real polarized row from the preceding section, with
+\(R_h\asymp H^\rho\), \(\rho\in[.1817,.2201]\), all endpoints
+in \([H^{.999},H]\), and \(k=\lfloor L^{.42}\rfloor\) ratios on each
+side. Also keep the simultaneous sparse progression count at
+\(\alpha=(1-2b)/3\) from
+[the fixed-shape estimate](polylog-friable-energy-sparse-fixed-shape-stars.md):
+an actual progression of \(J\) indices contains at most
+\(H^{o(1)}J^\alpha\) roots of this same old stock, including a
+nonunit progression. Do not replace the stock, \(h\), or either
+complete endpoint in using this cap.
+
+For one actual prime-occurrence matching of a collision, use the
+simple bipartite adjacency graph of the **indexed** books. Aggregate
+all primes matched between the same two vertices (from either
+shore) into one edge mass \(w_e=\log(\prod_{p\text{ on }e}p)/\log H\).
+At a vertex \(v\), write \(d_v\) for its degree,
+\(w_v=\sum_{e\ni v}w_e=\log(x_v(x_v+h))/\log H\), and
+\(\Omega_v=\omega(x_v)+\omega(x_v+h)\). Thus
+\(1.998\le w_v\le2\); a given prime occurs at most once at a vertex
+by squarefreeness and the two colors, even if different indexed
+vertices are the same book. Define
+\[
+ D=\frac{\sum_v\Omega_v\log\max(1,d_v)}{2k\log H},
+ \qquad S=\frac{1}{2k}\sum_v\left(\sum_{e\ni v}w_e^2\right)^{1/2}.
+\]
+The subset admitting a matching with \(D\le .200,\ S\le .030\)
+has at most \(H^{-.008k}\) of the actual full ratio moment.
+For example this covers maximum degree at most \(L^{.10}\)
+and maximum aggregate edge mass at most \(.0004\), whether or
+not the components themselves are large. It does not assert that
+such a matching exists for a general large component.
+
+### A single ordering for recovery and factor assignment
+
+Process vertices in some order. Incoming lower and upper prime
+products from already processed vertices impose one genuine CRT
+class for \(x_v\): the residues are \(0\) and \(-h\) on the two
+coprime products. Both products are squarefree and disjoint and
+the modulus is their product. Any incoming duplicate prime at
+one vertex is invalid. If their combined log mass is \(g_v\),
+the number of books at this step is at most
+\(H^{\phi(g_v)+o(1)}\), where
+\(\phi(g)=\min(\rho,\alpha(1-g)_+)\); for a modulus larger than
+\(H\) there is at most one start. After choosing the actual book,
+its remaining primes are known. Each is assigned to a genuine
+future neighbor at cost at most \(d_v\). There is no further
+selection of an outgoing prime subset, since the incoming labels
+have already been specified.
+
+For the particular true matching give vertices independent
+uniform ranks in \([0,1]\). Conditional on rank \(u\) at \(v\),
+incoming log mass has mean \(u w_v\) and variance
+\(u(1-u)\sum_{e\ni v}w_e^2\), using whole edges, not independent
+primes within one edge. Since \(\phi\) is \(\alpha\)-Lipschitz and
+\(\int_0^1\phi(2u)\,du=\rho/2-\rho^2/(4\alpha)\), the sum of the
+expected book-choice exponents is at most
+\((\rho-\rho^2/(2\alpha)+\alpha S+.004\alpha)k\).
+Each actual prime incidence is outgoing at its endpoint with
+probability \(1/2\), so the expected outgoing log cost, divided
+by \(\log H\), is exactly \(kD\). Choose one order for the
+**combined** cost, not separate minimizing orders.
+
+For an upper count record the adjacency graph, this order,
+the incoming mass bins of width \(.001\) and the outgoing
+prime counts at each vertex. The graph menu \(2^{k^2}\),
+the order menu \((2k)!\), and the bin and count menus
+\(\exp(O(k\log L))\) are all \(H^{o(k)}\).
+The bins are rounded down and add at most \(.002\alpha k\).
+At each address use the resulting bounds on every legal
+decoding path and discard invalid assignments. This does not
+pay for unspecified edge weights, or count a prime twice:
+its address is charged at the earlier vertex and its actual
+factor is used at the receiving vertex. It follows that the
+sector with caps \(D_0,S_0\) has exponent at most
+\[
+ \bigl(\rho-\rho^2/(2\alpha)+D_0+\alpha(S_0+.006)+o(1)\bigr)k .
+\]
+Compare with the full true moment lower exponent
+\((2\rho-.0196-o(1))k\) already proved above. At the worst
+\(\rho=.1817,\alpha\le .288734\) and the displayed caps the
+relative exponent is below \(-.00887k+o(k)\).
+
+### The opposite, concentrated-edge sector
+
+The subset admitting a matching with \(S\ge .600\) also has
+at most \(H^{-.005k}\) of the full ratio moment, **without** a
+degree hypothesis. Choose a target side with average
+\(s_v=(\sum_{e\ni v} w_e^2)^{1/2}\) at least \(S\), and fix
+the entire opposite ordered side. For each target retain its
+\(r=\lfloor\sqrt{\log L}\rfloor\) heaviest actual edges or all
+of them if fewer. If their total weight is \(T_v\), each
+remaining edge has weight at most \(T_v/r\) when the
+complement is nonempty. Hence \(s_v^2\le T_v^2+2T_v/r\) and
+\(T_v\ge s_v-1/r\).
+
+The source indices and actual two-shore divisors needed per
+target have at most
+\(\exp(O(r\log k+r\log H/\log L))=H^{o(1)}\) choices.
+Their products give one true CRT class and cost
+\(H^{\phi(T_v)+o(1)}\) book choices. The recorded products
+fix \(T_v\) at each address; keep only addresses with
+the claimed sum bound. With \(\theta=1-\rho/\alpha\),
+\[
+ \rho-\phi(s)\ \ge\ \frac{\rho}{2-\theta}(s-\theta)_+
+ \qquad(0\le s\le2).
+\]
+By Jensen and the \(1/r\) error, the gain over \(R_h^{2k}\)
+is at least \((\rho/(2-\theta))(S-\theta)_+\,k-o(k)\) in
+the exponent. At \(S=.600\) this is more than \(.02556k\)
+uniformly on the stated row range, compared with the real
+product-menu cost \(.0196k\).
+
+Both bounds apply to the subset that **admits any** matching
+in the specified sector. In particular the remaining majority
+after these and the fragmented-matching bound must avoid all
+three sectors for every matching. The intermediate dispersion
+and expensive owner addresses are not controlled by this
+argument, and no original strict count is bounded by this
+sector decomposition alone.
