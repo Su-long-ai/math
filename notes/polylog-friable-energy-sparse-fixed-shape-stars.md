@@ -2301,3 +2301,134 @@ enter these subregions. The cycles above the new
 side-menu cutoff on both sides can still remain; the
 balanced central layer, general high \(Q_B\), and S01
 are not proved here.
+
+
+## 17. Exact-\(Q\) payments and genuinely common seven-book witnesses
+
+Keep the fixed sample clock, actual macro height, positive
+source cuts and shape event of §§15–16. The gate remains
+the **same actual** \(Q=Q_B(H)\le H^{.7488}\), and the
+normalization remains the original \(X_B\).
+
+### Relative bounds on that actual layer
+
+In the unrestricted five-neighbor comparison of §16, retain
+the exact \(Q\) in both the menu size and the four-cycle
+comparison. The good edge term is
+\[
+      Q^{3/2}H^{-a/2-6m/5+.0044}.
+\]
+For actual distinct-axis dyads \(a=.22,\ m=.2241\), this is
+at most \(QH^{-.00012}\), without a third-axis condition.
+The original graph maps, repeated-book term and normalized
+\(Z\) term of §16 are unchanged.
+
+In the original balanced \(h/k\) graph put \(u=v=.22\).
+The actual side-menu cut \(m_D(d)\le H^{.2967}\) in §16
+costs a good cycle term at most
+\(Q^{7/5}H^{.0176+(8/5)(.2967)-(8/5)v}
+ \le QH^{2u-.00016}\).
+After the already-paid \(P(d)\) and high-\(r(d)\) cuts of
+§§6 and 15, let \(T\) consist of the nonzero residual side
+differences: \(m_D(d)>H^{.2967}\),
+\(P(d)>H^{.1276}m_D(d)\), \(r(d)<H^{.2278}\).
+For \(\ell_d(k)=|(D\cap(D+d))\cap(k+T)|\) use the actual
+corner comparison of §15 with \(\ell_d(k)\le H^{.2967}\).
+Its good cycle term is
+\[
+ Q^{5/4}H^{3u/4-v+.011+.2967}\le QH^{2u-.0001}.
+\]
+The mirror on either side uses the original \(h/k\)
+orientation. These bounds are relative to the actual
+\(QH^{2u}\), not absolute \(H^{1.1856}\) comparisons.
+
+### Seven actual books at one and the same \(h\)
+
+Let \(C\) be the number of distinct-book four-cycles in
+the original positive graph with edge count \(Y\). Call
+a cycle bad if it fails a side or corner test just used,
+or has a true large pair gcd among its roots. The old
+\(P,r\) and same-height \(Z\) estimates, with the exact
+\(Q\) in the menus, and the two relative cuts give
+\[
+ C_{\rm bad}\ll QH^{2u}
+      \bigl[H^{-.0001}+(Z(H)/Q)^{1/4}\bigr].
+\]
+The zero \(Q\) case is vacuous. If a fixed positive fraction
+of \(C\) is already bad, apply the original four-cycle
+comparison to this bound. Otherwise group the cycles by
+their **true right book pair at its actual \(h\)**. If the
+pair has \(M\) common left books and more than one percent
+of its \(\binom M2\) pairs of left books form bad cycles,
+discard it; this loses at most \(100 C_{\rm bad}\) cycles.
+With constants chosen in the preceding alternative this
+does not exhaust the good mass. Pairs with \(M<3\) cost
+\(O(Q)\) cycles, already harmless in the original cycle
+comparison. In every remaining right pair, all three
+pairs in a triple of left books are good for at least a
+fixed fraction of its \(\binom M3\) triples: a bad left pair
+spoils at most \(M-2\) triples. Hölder over \(O(Q)\) actual
+right pairs therefore gives a genuine incidence count
+\(W_{3,2}\gg C^{3/2}/Q^{1/2}\).
+
+Group these incidences by the **same \(h\) and same true left
+triple**. Let \(g\) count its qualifying right pairs in
+\(W_{3,2}\). There are at most \(O(QH^u)\) such groups,
+from the true book multiplicities. Then
+\[
+ \sum g^2\gg W_{3,2}^2/(QH^u)
+          \gg Y^{12}H^{5u}/Q^{11}
+\]
+unless the old original-cycle repetition term already pays.
+Two chosen right pairs sharing a book cost
+\(O(H^u W_{3,2})\); if this is comparable to the lower
+comparison it implies \(Y\ll QH^{-u/6}\). Thus one may
+require four distinct right books. The two designated
+right pairs each give three good four-cycles with the
+chosen left triple; no condition on the other right
+pairs is asserted.
+
+Groups with \(g\le H^{.4398}\) cost \(O(QH^{5u-.0004})\).
+Every group left has at least \(H^{.2199}\) actual common
+right neighbors at that **same** \(h\). Write the three
+left starts as \(x,x+d,x+e'\) and let
+\[
+ t(d,e')=|D\cap(D+d)\cap(D+e')|.
+\]
+These three actual left side differences are in \(T\), and
+the four true right offsets \(q_i\) all enter this literal
+triple menu. At fixed \((d,e',q_1,\dots,q_4)\) the two
+placements \(x,x+h\) of the seven distinct offsets recover
+the actual \(h\) and all the books. If \(t(d,e')\le H^{.2927}\),
+the good two-half count and \(\sum_{d,e'}t(d,e')=|D|^3\)
+give \(H^{.044+3(.2927)}|D|^3\ll QH^{5u-.0003}\).
+If any pair of the fourteen roots has gcd above the cut,
+including across halves, its roots lie in two distinct
+books: each individual \(h\)-book is primitive by the
+original source gate. That real pair belongs to the same
+**unfiltered** \(Z(H)\) at \(h\); choosing the other five
+books costs \(O(H^{5u})\). This also covers any shared root
+between distinct books.
+
+Let \(W_{\rm deep}\) be the remaining actual count with
+\(g>H^{.4398}\), \(t(d,e')>H^{.2927}\), the two qualifying
+disjoint right pairs and all fourteen roots distinct with
+small pair gcds. The comparisons yield
+\[
+ Y\ll QH^{-.000025}
+       +Q(Z(H)/Q)^{1/16}
+       +Q\left(\frac{W_{\rm deep}}{QH^{1.10}}\right)^{1/12}.
+\]
+The worse \(Z\) exponent comes from the initial bad-cycle
+alternative; seven-book bad terms alone would give \(1/12\).
+The positive terms in \(Q\) are integrated only against
+the original finite \(d\nu/X_B\). In particular height Hölder
+uses \((\int Q\,d\nu/X_B)^{1-\theta}
+(\int Z\,d\nu/X_B)^\theta\) for the corresponding bad
+error. There is no pointwise small-\(Z\) assumption.
+The shape exception is paid as in §15.
+A thick *label* triple does not imply any of these full
+witnesses by itself. This is a reduction to a smaller
+real count \(W_{\rm deep}\), **not an estimate for that
+count**, the balanced central layer, general high \(Q\),
+or S01.
