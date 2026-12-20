@@ -2066,3 +2066,71 @@ and not by changing the time law. No hypothesis here forces an
 original word to have such a slot. In particular the remaining
 central words may have more than \(M\) primes above this improved
 cutoff in every position.
+
+### Fixed-proportion private marks at actual macro heights
+
+There is a stronger statement on the **real** height range
+\(V^a\le H\le V\), for any fixed \(0<a<1\). Keep the same \(c\),
+time neighborhood, \(\lambda\) range, and original \(X_{\cal B}\).
+For a fixed \(\epsilon=\epsilon(a)>0\), sufficiently small, the
+sector with at most \(\epsilon L/\log L\) primes \(>z=L^c\) in
+any one slot now has exponentially small normalized mean in \(L\).
+
+Indeed the pointwise estimate before integration above is
+\(\mathbf E_t E_{{\cal B},z}(H)\le\exp(o(L))H^{\lambda-\delta}\)
+for one fixed \(\delta>0\), where \(E_{{\cal B},z}(H)\) is the
+unintegrated fourth moment. On this macro range the exact high-part
+menu with at most \(\epsilon L/\log L\) primes has size
+\(\exp(O(\epsilon L))\). At each actual \({\cal B},H\), use the
+same integer dilations at heights \(H/d\) and positive
+fourth-moment monotonicity \(E_{{\cal B},z}(H/d)\le
+E_{{\cal B},z}(H)\). This bounds the restricted fourth moment by
+\(\exp(C\epsilon L)E_{{\cal B},z}(H)\) for a fixed \(C\).
+Integrating on the genuine range \(H\ge V^a\) pays the menu if
+\(C\epsilon<a\delta/2\). Mixed Hölder on that range, the original
+\(X_{\cal B}\), and Jensen give the claimed mean bound. The
+argument does not treat a shorter genuine \(H\) as macro.
+
+Use the [six-pair trim, sparse-clock version](polylog-friable-energy-marked-six-pair-gcds.md#4-a-smaller-gcd-trim-in-the-actual-sparse-clock)
+with \(q=1\) on the same original finite norm. Except for a
+stretched-small normalized mean, each of the six true pair gcds
+is at most \(\exp(L^\nu)\) for a fixed \(\nu<1\) above the
+trim threshold. In any one slot the number of its nonprivate
+primes \(>z\) is then at most \(3L^\nu/(c\log L)\). Thus in
+the surviving macro words **each slot** has at least
+\(\epsilon L/(2\log L)\) genuinely private primes \(>z\).
+This is a consequence of the two payments, not a hypothesis on
+the signs or on the independence of the four supports.
+
+For (16) this comparison requires that its eligible menu \(J\)
+contain **all allowed primes above \(z\)**, not merely one
+prescribed dyadic band. For any common positive word selection
+on the macro heights let \(Q_{\cal B}^{\rm macro}\) be its
+ordinary strict integral, and \(G_{\cal B}^{\rm macro}\) the
+same integral with weight \(\prod_i s_i(w;J)\). For a fixed
+uniform \(D\asymp L/\log L\) bounding the actual \(s_i\), we get
+\[
+ C_a^{-1}{\bf E}_t(Q_{\cal B}^{\rm macro}/X_{\cal B})
+               - O(e^{-L^{\nu_1}})
+ \ \le\ {\bf E}_t(G_{\cal B}^{\rm macro}/(D^4 X_{\cal B}))
+ \ \le\ {\bf E}_t(Q_{\cal B}^{\rm macro}/X_{\cal B})
+\]
+with fixed \(C_a\) and some \(\nu_1>0\). The lower bound is in
+the same actual averaged norm; it does not establish any positive
+value of that norm. It shows why diluting private labels alone
+cannot remove macro mass on this choice of \(J\).
+
+**The original short-height source is separate.** The singleton
+drift from \(1\le H<V^a\) can be bounded by using the true
+truncated potential \(D_*+\int_{H<V^a}Q(A_{\cal B}(H))\,d\nu(H)\)
+in its denominator, which is no larger than the original
+\(X_{\cal B}\). Each positive singleton increase is part of that
+potential's true increase. The uniform finite log-jump comparison
+with the same floor bounds its hazard sum by a constant times
+the telescope of its actual log-jumps. The crude upper
+\(Q(A_{\cal B}(H))\le H^3\) gives total \(O(aL)+o(L)\),
+without any change of cutoff or clock. One can choose \(a\)
+small against a genuine order-\(L\) source lower bound.
+This is **not** an estimate of short-height reverse \(G_4\).
+No bound on the surviving macro strict mass, or proof of S01,
+is supplied by these comparisons.
