@@ -189,3 +189,133 @@ height change works at a modulus involving \(d\).
 No upper bound on the remaining marked four-root
 mass, with or without a common old residue, follows
 from the six-pair trim alone.
+
+## 4. A smaller gcd trim in the actual sparse clock
+
+Fix a **predetermined** \(q\) and condition its allowed prime
+divisors to be absent. On the other flags the actual clock is
+Bernoulli-\(\vartheta\). The master \(V,y,\lambda,D_*\) is
+fixed, with the same diagonal regularizer as in the
+[strict band feedback](polylog-friable-energy-strict-singleton-band-feedback.md#3-what-would-close-the-cutoff-recurrence).
+At any deterministic cutoff \(U\le V\) put
+\(X_{B,q}=D_*+\mathcal Q_{B,q}(U)\), where the integral
+counts only the genuine strict words at \(q\mid h\).
+For the full marked norm up to \(U\) the two literal
+trivial families cost at most \(2\int N_B(H)^2\,d\nu(H)\),
+where \(d\nu(H)=H^{-\lambda}dH/H\). In particular the
+full norm is \(O(X_{B,q})\), uniformly under actual
+deletions, without changing \(D_*\).
+
+Let \(J\subset[P,2P]\) be a predetermined dyadic bank and
+\(D_{\rm lit}=\log(2V)/\log P\). Remove any primes of \(q\)
+from \(J\). For a specified one of the six physical pairs
+of a strict marked word, let \(m_J(w)\) count its old bank
+prime gcd divisors. Then
+\[
+ {\bf E}\,\frac{\sum_w a(w)\binom{m_J(w)}j}{X_{B,q}}
+ \ll\frac{\big[C\vartheta
+                \sqrt{D_{\rm lit}\sum_{p\in J}p^{-\lambda}}\big]^j}{j!}.
+                                                               \tag{3}
+\]
+Here the expectation retains the conditioning on \(q\),
+\(a(w)\) is the original finite weight up to \(U\), and
+the sum uses only the actual strict marked words.
+
+**The fixed-address quadratic comparison.** Use \(z=h\) if
+the designated pair is an original difference pair, or
+the real crossed \(z=(t,c)\) of §1, with \(t=k\) or \(t=S\).
+In each profile let \(r\) be its true pair count and \(e\)
+its legal ordered two-witness count. For a selected set
+\(I\subset B\cap J\) let \(D=\prod_{p\in I}p\), let \(r_I\)
+count pairs with both endpoints divisible by \(D\), and
+let \(m_I\) count legal words with that designated pair.
+Put \(Q_z=\int e\,d\nu\) and \(A_{z,I}=\int m_I\,d\nu\).
+Omit zero \(Q_z\). If the profile removes only the
+identical witness, \(m_I^2/e\le r_I^2\).
+For the positive sum profile remove the additional swapped
+mate giving \(k=0\): for \(r\ge3\),
+\(e\ge r(r-2)\) and \(m_I\le r_I(r-1)\), so
+\(m_I^2/e\le(4/3)r_I^2\); for \(r\le2\) check the
+zero or two legal ordered choices directly.
+This keeps the first factor below on the actual strict
+words. The difference profiles exclude zero physical
+address. Height Cauchy now yields
+\[
+                         A_{z,I}^2/Q_z\ll\int r_I^2\,d\nu .
+\]
+For fixed \(I\) division of both endpoints in each counted
+pair is exact in the squarefree stock \(B\setminus I\).
+The address becomes \(t/D\) and, in a crossed profile,
+\(D^{-1}c\bmod q\), injectively for fixed \(D\). The quotient
+is a \(q\)-unit change since \(q\) is absent from the old
+palette. In the original profile \(q\mid h\) is likewise
+equivalent to \(q\mid h/D\). Change the real height by
+\(H/D\); its endpoint is \(U/D\), and nothing lies below
+height 1. The enlarged shortened full marked norm is
+\(O(X_{B-I,q})\le O(X_{B,q})\), with the same frozen
+cutoff. Forcing the selected flags costs \(\vartheta^{|I|}\).
+Thus the expected sum of the quadratic comparison over
+\(z,I\), divided by the actual \(X_{B,q}\), is at most
+\[
+             C\frac{(\vartheta\sum_{p\in J}p^{-\lambda})^j}{j!}.
+\]
+
+**The first factor uses the same true address and law.**
+Cauchy over \((B,z,I)\) also counts
+\(Q_z\binom{d_{B,J}(t)}j/X_{B,q}\), with
+\(d_{B,J}(t)=\#\{p\in B\cap J:p\mid t\}\).
+For a fixed literal word with its support present, the
+free flags of its address have conditional inclusion
+probability at most \(\vartheta\) in the reciprocal
+\(1/X_{B,q}\) tilt. There are at most \(D_{\rm lit}\)
+such possible primes. An occupied prime dividing the
+address divides both actual endpoints in at least one
+of its witness pairs. For a fixed selection of \(s\)
+occupied labels, condition on the remaining flags and
+pay \(\vartheta^s\); prescribe their actual occupied
+slots and divide from **all** those slots, deleting
+only the selected primes. The cost is at most
+\(C\,11^s\prod p^{-\lambda/2}\) times the same marked
+deleted norm. Indeed in the original \(q\)-gap
+orientation take the inner product of the two pair
+products after projection \(P_q\), the average over
+the true \(q\) circle shifts. Orbit Cauchy gives
+\(|P_q(F_i\overline F_j)|^2\le P_q|F_i|^2P_q|F_j|^2\);
+Hölder over circle and finite height uses the four
+full marked norms at the true divided heights.
+Every \(q\)-unit scalar dilation commutes with \(P_q\)
+after permuting its shifts and preserves the circle
+norm. This retains the same \(q\) even from crossed
+addresses. Convolving free and occupied labels, the
+first factor before the outer square root is
+\[
+ \ll \frac{
+   [C\vartheta(D_{\rm lit}+\sum_{p\in J}p^{-\lambda/2})]^j}{j!}.
+\]
+For \(P\le y\) the additional sum is \(O(D_{\rm lit})\).
+This proves (3).
+
+On \(\vartheta\le2L^{-b}\), the mean parameter in (3),
+multiplied by \(\log P\), is \(O(L^{(5-3\lambda)/4-b})\).
+For fixed \(\nu>(5-3\lambda)/4-b\), a total
+\(\log\gcd\ge L^\nu\) forces a bank with at least
+\(c_0L^\nu/(\log L\,\log P)\) actual gcd primes.
+Taking half that many tags in (3) pays the whole tail
+by \(O(\exp(-cL^\nu/\log L))\) in the actual normalized
+expectation. Sum the \(O(\log L)\) banks and the six
+pairs. For \(\lambda=.748,\ b=.067\), one can take
+\(\nu=.632\), since the threshold is \(.622\);
+the fixed-palette trim above used \(.69\).
+
+For the original shortened strict missing-prime
+receiver use \(U=V/P_0\), and apply this result to each
+actual receiving prime \(q\in[P_0,2P_0]\) separately
+conditioned absent. Its expectation contributes the
+literal factor \(1-\vartheta\); the \(q\) menu here
+is only polylogarithmic. The original unmarked
+\(X_B(V)\) dominates \(X_{B,q}(U)\), so the same
+stretched payment covers this true large-gcd sector
+in the clock with its original denominator. This
+does not pay the small-gcd mixed receiver or
+assume that a general strict word enters any
+particular short-height or short-gap sector.
