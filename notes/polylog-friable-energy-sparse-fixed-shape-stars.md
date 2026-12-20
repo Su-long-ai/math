@@ -3258,3 +3258,142 @@ of the real two-representative statistic, but does not force
 the statistic into it. The middle \(H^{.1965}<r_A(\Delta)
 <H^{.226}\), the rest of the original layer and S01 remain
 unproved.
+
+
+### Extending the low end by a local star in the same translated stock
+
+Keep the same sample clock, actual \(Q_B(H)\) gate and original
+\((.22,.22)\) source, including the macro-root and within-word
+gcd trims just above. In the noncoincident part of the original
+two-representative count, restrict to
+\(N_\Delta=r_A(\Delta)\le H^{.2118}\).
+For \(v=h\) or \(k\), a pair of opposite sides of such a cube
+gives two actual \(v\)-books in \(P_\Delta\). An auxiliary book
+with start \(z\) is
+\[
+       z,\ z+v,\ z+\Delta,\ z+v+\Delta .
+\]
+The two layers (before and after translation by \(\Delta\))
+inherit the original small gcd *within* each layer. No
+small-gcd condition across the layers is automatic.
+Write \(C\) for the gcd of the lcms of the two layers.
+
+**Charge the large cross-layer content within the original
+collision count.** Put \(u=.99999\), \(\zeta=10^{-7}\).
+At fixed \(\Delta,v\) with \(v\ne\Delta\), the primes of
+\(C\) belong to the deterministic bank
+\(\operatorname{rad}|\Delta(\Delta-v)(\Delta+v)|\).
+In the fixed-order moment insert this bank for the upper
+count, and take the lcm \(D=H^\Gamma\) of the four actual
+gcds with that bank and the previous roots. The true
+divisor menu is subpower and fixes a physical residue class
+modulo \(D\). The union of the four roots has log mass at
+least \(4u-2\zeta-\log C/\log H\) in units of \(\log H\);
+hence after subtracting the actual overlap, the fresh log
+mass is at least \((4u-6\zeta-2\Gamma)_+\).
+For \(C\ge H^{.100}\) we have \(\Gamma\ge .100\).
+The AP and fresh exponents
+\[
+        (1-\Gamma)_+/3-.0446(4u-6\zeta-2\Gamma)_+
+\]
+have maximum \(.13052181076\ldots\) on this range (the
+saturated part is at most zero). Thus on the simultaneous
+good-palette event the bad-book count is at most
+\(H^{.130521811+\varepsilon}\) at each actual \((\Delta,v)\).
+
+If an auxiliary side of a collision is bad, its opposite
+side is an actual book at *the same* \((\Delta,v)\), with
+at most \(r_{P_\Delta}(v)\) choices. Sum using
+\(\sum_v r_{P_\Delta}(v)\le N_\Delta^2\) for positive \(v\)
+and then \(\sum_\Delta N_\Delta^2\ll Q_B\) on the
+contributing shifts, which have \(N_\Delta\ge4\).
+This charges all four possible bad sides without exchanging
+the original axes or stipulating a new gcd property of the
+original source. Call the remaining auxiliary books good:
+their roots are macro, the two layer gcds are small, and
+\(C\le H^{.100}\).
+Now remove a collision if either local \(h\)- or \(k\)-label
+has fewer than \(H^{.1310}\) good books in this same
+\(P_\Delta\). Each of the two required books on that axis
+is good, so its row contributes at most
+\(H^{.1310}r_{P_\Delta}(v)\) on this branch. This again
+costs \(O(Q_BH^{.1310})\) for the collision count, not
+for its squared or unnormalized receiver.
+
+**Restore local witnesses, not independent menus.** Fix the
+actual \(\Delta\). The surviving collisions \(M_\Delta'\)
+are grouped by the actual auxiliary \(h\)-book at \(x\),
+at most \(N_\Delta^2\) anchors. A leaf adds the book at
+\(x+k_i\), addressed by one \(k_i\). Each chosen leaf is
+a genuine two-representative configuration with its own
+original \((h,k_i)\) and original cross-coprime direction.
+A good auxiliary book has log union at least
+\(A\log H\), \(A=4u-6\zeta-.100\).
+By the §19 overlap test with deterministic old support,
+the number with old intersection at least \(.101\log H\)
+at fixed \(h,\Delta\) is bounded with exponent
+\[
+       (1-.101)/3-.0446(A-.101)=.13023307742\ldots .
+\]
+The same test holds for any true local label \(v\) in place
+of \(h\). When \(M_\Delta'\ge N_\Delta^2 H^{.1310}\), the
+large-degree anchors therefore allow 256 ordered distinct
+leaves, successively avoiding such overlap. This yields
+\(\gg (M_\Delta')^{256}/(N_\Delta^2)^{255}\) stars.
+The lower degree states contribute \(O(Q_BH^{.1310})\)
+after summing. For the high states sum the star lower
+bounds by Hölder with the actual weights \(N_\Delta^2\);
+the resulting denominator is \(O(Q_B^{255})\).
+The star union \(S\) has log mass at least
+\((257A-256(.101))\log H\).
+
+For each of \(h,k_1,\ldots,k_{256}\) use its true good
+auxiliary witness pool in \(P_\Delta\). Exact intersection
+pigeonholing at cutoff \(.101\log H\) gives at least
+\(H^{.13097}\) such witnesses for each retained label after
+restoring the *one union* \(W\) of the intersections.
+Thus the log prime-product mass of \(W\) is at most
+\(257(.101)\log H\). Apply the conditional comparison
+of §19 to \(B\setminus S\). For every compared palette
+between \((B\setminus S)\cup W\) and the full source
+palette, the **local** witness lower thresholds persist,
+and the original pointwise upper conditions on \(Q_B(H)\)
+and \(N_\Delta\) persist under shrinking. The same
+\(1/X_B\) is used, in its monotone direction.
+
+In that compared palette, the restored \(h\)-row alone
+certifies \(N_\Delta\ge H^{.13097}\). Thus the outer menu
+of real \(\Delta\)'s costs \(O(Q_BH^{-2(.13097)})\);
+there is no separate global \(\Delta\)-witness condition.
+At each such \(\Delta\), the local first moment bounds
+each of the 257 actual labels by
+\(N_\Delta^2 H^{-.13097}\le H^{2(.2118)-.13097}\).
+The first root costs \(H^{1/3+o(1)}\) and recovers the
+whole star with these labels. The normalized moment
+exponent divided by 256 is
+\[
+ \frac{1/3-2(.13097)+257(2(.2118)-.13097)
+    -.0446(257A-256(.101))+(.0671/.995)257(.101)}{256}
+     =.13077669271\ldots .
+\]
+Only one \(Q_B/X_B\) remains in this upper bound.
+Consequently the good-palette contribution of the whole
+low branch satisfies, for each frozen height and time,
+\[
+ {\bf E}_t[{\bf1}_{\mathcal G}M_{N_\Delta\le H^{.2118}}/X_B]
+       \ll H^{.1310+o(1)}{\bf E}_t[Q_B/X_B],
+\]
+where the original \(O(Y)\) numerical coincidences are
+handled separately. This follows from the star moment and
+the already paid low states and side trims, all on the
+original \(Q_B\,d\nu/X_B\). The original cell Cauchy step
+then spends the strict margin \(.1310<.1312\); exceptional
+palettes are charged only to the original \(Y/X_B\).
+
+Thus this original-normalization argument extends the low
+part beyond the pointwise \(.1965\) consequence of (36),
+without transferring its shape cap to another stock.
+Together with the preceding high bound, the open interval
+in this two-representative comparison is
+\(H^{.2118}<r_A(\Delta)<H^{.226}\). The rest of the
+original problem and S01 remain unproved.
