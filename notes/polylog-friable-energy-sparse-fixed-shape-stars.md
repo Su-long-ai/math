@@ -1035,3 +1035,172 @@ partner cap (for \(S\) this is the sum-book count).
 Neither this thin bound nor (4) covers the central
 balanced three-axis band. The actual envelope on \(Q\)
 and the other clock times are not obtained here.
+
+## 11. A collective prime-neighbour payment across the three real axes
+
+**A fixed-power payment for an explicit part of the actual middle
+layer, not a bound for the remainder.** Keep the real clock, frozen
+cutoff, macro squarefree roots, and original \(X_B\) above. This
+links the adaptive-bank construction of
+[§§19–20](polylog-friable-energy-strict-singleton-band-feedback.md)
+to the actual old-stock dyads, not to the annealed product-weight
+numerator in place of the old stock.
+
+For an actual anchor root, two choices of prime neighbourhood may
+be used, each with fixed parameters throughout a count:
+
+* For primes of top size (between fixed positive multiples of
+  \(L^{1.5}\)), use distance at most \(L^{.35}\).
+* For \(p,r\ge L^{1.15}\), use
+  \(\lvert p-r\rvert\le\min(p,r)^{.23}\).
+
+The second range of primes is broader, but its radius is slightly
+smaller at the top. These are alternative tests. The union of the
+neighbourhoods of any fixed bounded number of actually specified
+anchor roots is a legitimate bank. An anchor can be taken from the
+previously fixed roots of a true word or donor. The rule is fixed on
+the polynomial-size universe of actual anchor integers *before*
+averaging the palette. It is not a bank selected by an arbitrary
+lookup in the realized \(B\), or from the unseen target book.
+
+### A joint two-root cap in the actual old palette
+
+Fix a physical signed difference or positive sum, and two such
+banks for its target book. Require both actual roots to be at least
+\(H^{.999}\), their true gcd at most \(H^\zeta\), \(\zeta=.00003\),
+and the sum of their two genuine bank log loads at least
+\(W\log H\). All parameters below concern **unweighted counts in
+the same old random \(B\)**. At sufficiently large \(V\), outside
+probability \(\exp(-\Omega_{a_0}(L))\) for each real \(t\), all such
+counts, at all macro heights and addresses, satisfy
+\[
+  W=.45:\quad \ll H^{.2166},\qquad
+  W=.66:\quad \ll H^{.1996}.                                  \tag{5}
+\]
+
+First bound the deterministic full-stock menu for the target book.
+Delete its true gcd only from the candidate divisor labels, not
+from either physical root. The disjoint private supports retain
+bank load at least \((W-2\zeta)\log H\). Across the two designated
+banks use real prime factors to reach this total load, with at most
+one-prime overshoot. Then fill from the remaining private factors
+of the two real roots until \(D_1D_2\ge H\); this is possible as their
+combined private height is at least \(H^{1.998-2\zeta}\). The
+resulting product is at most \(y^2H\). The original equation and
+these genuine coprime labels fix one class modulo \(D_1D_2\) for
+the first physical root, with at most two hits; the other root
+is forced. No original difference or sum is rescaled.
+
+Rankin on the split-label menu, using \(a=1/3+\epsilon\) and
+reward \(\mu=.1-\epsilon\) on each slot's designated bank, gives
+the deterministic count
+\(H^{1/3-.1(W-2\zeta)+O(\epsilon)+o(1)}\).
+The local factor is
+\(1+p^{-a+\mu 1_{\mathcal B_1}}+p^{-a+\mu 1_{\mathcal B_2}}\).
+In the first type of bank there are
+\(O(L^{1.35}/\log L)\) possible primes. In the second type, one
+actual anchor prime \(r\) contributes at most
+\(O(r^{.23-a+\mu})=O(r^{-1/300-2\epsilon})\) to the Euler log.
+These estimates and the \(O(L/\log L)\) actual anchor prime
+budget make the extra Euler logs \(o(L)\) in both cases.
+The menu charges the two banks in **one** product for the original
+pair equation, not by multiplying independent row probabilities.
+
+Now run the actual low-overlap selection of §2 with \(r=2\).
+An overlap modulus \(M\ge H^\gamma\) fixes one physical class
+on its previously exposed actual divisors, hence has at most
+\(H^{\alpha(1-\gamma)+o(1)}\) continuations on the same good
+old-stock AP event. For a fixed number \(m\) of genuinely distinct
+target books chosen with smaller overlaps, use their literal
+\(t^{|\mathrm{union}|}\) expectation before conditioning on the AP
+event. Each selection has exponent at most
+\[
+ \frac13-.1(W-2\zeta)-\frac{4b\cdot .998}{3}
+           +\frac{b(\gamma+\zeta)}{.995}
+           +O(\epsilon)+o(1).
+\]
+Here \(.998\) allows upper-height dyads. The term \(b\zeta/.995\)
+pays the genuine within-book excess in the original roots;
+primes below \(L^{.995}\) cost \(H^{o(1)}\) for fixed \(m\).
+The additive correction to the private-book exponent is at most
+\(.000008024\) from the two bank debits and the within-book excess.
+For \(W=.45,\gamma=.253\), the worst overlap exponent is
+\(.2156838\) and the worst book exponent, before that correction,
+is \(.216322487\ldots\). For \(W=.66,\gamma=.31\) these are
+\(.199226\) and \(.199154949\ldots\). Fix \(\epsilon\) small
+and choose \(m\) large enough for the strict margins in (5) to
+pay the entire polynomial address family by Markov. If a cap
+fails on the good AP event, at least half the books remain at
+each low-overlap selection, just as in §2. Fixed anchor addresses
+are allowed whether or not their integers are present in \(B\),
+so taking that union never conditions the tuple expectation on
+the anchor's Bernoulli flags.
+
+### Spend the cap on the same original word
+
+Write the four true roots as in §10. Count, for each root \(i\),
+the log mass \(U_i\log H\) of its primes having a neighbour in
+any of the other **three actual roots**, counting each such prime
+only once in \(U_i\). Suppose
+\[
+                        \sum_i U_i\ \ge 1.35.                 \tag{6}
+\]
+Consider exactly the three genuine perfect matchings by the
+\(h\)-books, \(k\)-books, and \(S\)-books of this same word, and
+both directions in each (which book is the anchor). For each
+prime counted by \(U_i\), choose one true witnessing other root.
+It is opposite \(i\) in two of the three matchings, and in each
+there is one direction with \(i\) on target and its witness on
+anchor. Use the union of both real anchor roots' neighbourhoods
+on the target. Therefore the sum of the six actual target loads
+is at least \(2\sum_i U_i\), and (6) forces at least one of
+those real target loads to be at least \(.45\).
+
+If all three real axis multiplicities are at least \(H^{.22}\)
+(up to fixed dyad factors), the available anchor books on each
+chosen axis total \(O(QH^{-.22})\), using its true strict
+second moment. For \(S\), use distinct unordered sum-books
+as in §10: two such books yield an ordinary strict nonzero
+difference word and charge the same ungated \(Q\). The midpoint,
+if present in the ambient count, costs only a singleton per
+row. The native \(C_\perp\) gate stays on the original source
+word throughout; changing the axis used to count anchors does
+not exchange it. The cap (5), in the forced direction of the
+same edge, now gives \(O(QH^{-.0034})\) on (6), modulo the
+exceptional palette event. This is relative to the original
+\(X_B\) on macro heights, where that event is paid only on
+the original positive normalized subcount. If also the same
+actual \(Q\le H^{.7488}\), it is the absolute exponent
+\(.7454\). The relative statement does not require that
+near-critical upper envelope.
+
+The \(.66\) cap in (5) gives a related donor payment. In the
+nine-book good moment of §§8–9, suppose one target book has
+load at least \(.66\) from a bank determined by fixed actual
+other books of that donor. Hold eight books fixed, including
+all anchors, and leave only the target free. The whole
+specified part of that moment is
+\(O(QH^{6u+.1996+o(1)})\), since the true \(h\)-menu is
+\(O(QH^{-2u})\). In the sample \(u=.22,e=.7488\) its exponent
+\(2.2684\) is below \(2.2696\). No short physical quotient
+from §9 is required, no new bank-address menu is inserted,
+and this assertion only pays the specified donor part.
+Exceptional palettes are not estimated by normalizing a raw
+donor moment as though it were at most one.
+
+For a finite check with the first neighbourhood, at \(L=60\),
+\(y=464\) and \(H=57330193\), the ordered actual roots are
+\(56648381,56739433,57239141,57330193\), with respective prime
+triples \((353,383,419),(307,421,439),(349,401,409),(331,379,457)\).
+They are squarefree, pairwise coprime and within the macro
+window, with \(h=91052,\ k=590760,\ S=113978574\).
+The collective load is \(1.9977\ldots\), while every single
+directed root-to-root load is \(<.339\); the §15 score is
+\(.06897\ldots\log H\). This only checks the arithmetic
+condition on a true word, not the asymptotic multiplicities
+or a nine-book configuration.
+
+The complementary collective-load segment is not paid here.
+In particular no assertion is made that the balanced three-axis
+remainder is forced into (6) or that its long donors must pass
+this bank test.
