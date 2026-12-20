@@ -2495,3 +2495,96 @@ numerator. No clock, stock, or denominator is changed.
 Neither the asymmetric occupancy profile nor the shorter cutoff
 for the actual cofactor is forced in general. In particular the
 balanced high-occupancy, top-cofactor sector and S01 remain open.
+
+## 18. A circular prime cover of one actual completion
+
+**A genuine small-projection sector, not a bound for the remaining
+weighted fourth moment.** Use the macro squarefree source and the
+clock and gcd parameters of §16. Keep the integer equation
+\[
+ n_1+n_2=n_3+n_4 .
+\]
+Fix the **actual** completed root \(n_4\), and fix the divisor \(g_0\)
+which is the product of its primes shared with at least one of the
+three other roots. This gives divisor-many groups per \(n_4\).
+Inside a group take \(M\) to be the product of the private primes of
+\(n_4\) in a specified eligible prime bank, and put
+\(\gamma=\log_H M\). These choices, including the prime order below,
+are common to the whole group, not changed with the projected word.
+Allow a bank consisting of all primes: in that case
+\(M=n_4/g_0\ge H^{.99891}\) on the macro source, since
+\(g_0\mid\prod_{i=1}^3\gcd(n_i,n_4)\).
+For a restricted high bank a lower bound on \(\gamma\) is an
+additional hypothesis on the actual completion.
+
+Put the intervals of lengths \(\log p\) for \(p\mid M\), in a fixed
+order, on a circle of circumference \(\log M\). If \(\gamma>.54\),
+choose an arc of length \(.54\log H\) with uniformly distributed
+start, and let \(q\) be the product of primes whose intervals it
+meets in positive length. Apart from zero-measure endpoints,
+\[
+ H^{.54}\le q\le y^2 H^{.54},\qquad q\mid M.
+\]
+There are at most \(2\omega(M)\) states for the endpoints moving
+past interval boundaries; use their **actual arc probabilities**.
+Every prime is included with probability at least \(.54/\gamma\),
+as is seen by asking whether any fixed interior point of its
+interval belongs to the arc. The selected \(q\) is a true private
+divisor and \(n_4/q\) remains its true smooth cofactor.
+
+Let \(P\) be the probability law of words in the above fixed group
+proportional to their literal weights \(t^{|\cup_i\operatorname{supp}(n_i)|}\).
+For each \(p\mid M\) let \(X_p\) be the three actual residues of
+\(n_1,n_2,n_3\bmod p\). Denote by \(X_q\) their projection in
+modulus \(q\); this is equivalent by CRT to the coordinates
+\(X_p\) with \(p\mid q\). In particular its residue triples satisfy
+the true \(c_1+c_2=c_3\bmod q\). Define the dimensionless mean
+\[
+ \sigma=\mathbb E_{\rm arc}\big[\operatorname{Ent}_{P}(X_q)\big]/\log H .
+\]
+One can upper bound it by
+\(\mathbb E_{\rm arc}\log_H|\operatorname{supp}_P X_q|\).
+In a fixed order of the prime indices, use the entropy chain rule
+inside each \(q\). A conditional entropy given the preceding
+indices inside \(q\) is at least the entropy given **all** preceding
+indices. Averaging and using the inclusion probabilities yields
+\(\operatorname{Ent}_{P}(X_M)\le(\gamma/.54)\sigma\log H\).
+This is a fractional cover of the same actual projection vector;
+no prime digits are assumed independent.
+
+Given all residues modulo \(M\), the actual \(n_4\) is still fixed.
+Only \(n_1,n_2\) need to be lifted, in their genuine unit progressions
+modulo \(M\), with at most \(1+H/M\) indices apiece.
+The [arbitrary progression shortage bound](polylog-friable-energy-primitive-envelope.md#1-two-basic-controls-proved)
+gives at most \(H^{2(1-\gamma)/3+o(1)}\) choices of their
+actual smooth lifts. The third root is determined by the original
+integer equation. This bounds the entropy within each full
+projection fibre, including the real carry.
+
+For a fixed \(n_4,g_0\) group divide its word weights by \(f(n_4)\);
+this changes no probabilities. With \(Z\) the resulting mass,
+the entropy identity \(\log Z=\operatorname{Ent}_P(\mathrm{word})
++\mathbb E_P\log(\mathrm{weight}/f(n_4))\) applies.
+The last term is at most \((-3s_0+.00002+o(1))\log H\):
+all three old roots are macro and the actual gcd cut gives the
+literal union debit of §16. Summing the true \(n_4\)-weights
+and their divisor-many \(g_0\)'s therefore bounds the indicated
+source sectors with exponent at most
+\[
+ \alpha-3s_0+.00002+
+       \sup_{\rm groups}
+       \left\{\frac23(1-\gamma)+\frac{\gamma}{.54}\sigma\right\}
+       +o(1).                                                \tag{28}
+\]
+For example the two assumptions \(\gamma\ge.995\) and
+\(\sigma\le.318\) give \(.74436492\ldots\) as an upper
+exponent before \(o(1)\), uniformly on the actual time band.
+Even \(\gamma\ge.95\) gives \(.74786492\ldots\) under the same
+entropy bound. Both pay under the original finite
+\(H^{-.748}dH/H\) with the unchanged \(X_B\ge D_*\).
+All conditionally weighted word laws used here were formed
+before averaging over the old palette. This is not an inference
+from an entropy of the independent one-root stock, a single
+favorable \(q\), or separately reselected sources for each \(q\).
+The needed small projection entropy is not forced by the
+preceding results; this does not prove S01.
