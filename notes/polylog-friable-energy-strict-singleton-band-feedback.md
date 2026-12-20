@@ -1822,3 +1822,60 @@ this comparison to the same unconditional \({\bf E}_tX\).
 This yields (24) with the actual \(Y_{\cal B}\), even if its
 window depends on the palette. It does not identify different normalizers, or bound the resulting
 positive integer annealed numerator.
+
+### A prescribed height window at the sample middle dyad
+
+The output center in the version of (22) with \(4W\), \(W=L^{.81}\),
+can also be replaced in a positive **upper** by a deterministic center
+at each actual \(t\), on the same dense log sequence and for almost
+every fixed \(\lambda\) in a sufficiently small interval around the
+sample value. This is a statement about the true \(H\) of each word,
+not a replacement of \(H\) by a central height.
+
+Keep the single \(D_*\) of §9 through the parameter sweep. Let
+\[
+ A_t(\lambda)=\log {\bf E}_tX_{\cal B}(\lambda),\qquad
+ \overline\mu_t=-A_t'(\lambda),\qquad d=L^{-.1903}.
+\]
+The mean before the logarithm is a finite Laplace integral of positive
+mass on \([0,L]\), including the atom at zero. Thus \(A_t\) is convex
+with slopes in \([-L,0]\), and the integral in \(\lambda\) of its
+two-sided chord defect
+\(A_t(\lambda+d)+A_t(\lambda-d)-2A_t(\lambda)\) is \(O(Ld^2)\)
+on a compact interior interval, by the same convexity calculation as
+in §9. Average over the actual normalized \(dt/t\) measure of the
+sample dyad. Markov in the \(\lambda\)-sweep and Borel--Cantelli on
+\(\log V_n=n^A\) give, for almost every fixed \(\lambda\), a mean defect
+\(O(L^{1+\eta}d^2)\) for a fixed \(0<\eta<.0003\) and sufficiently
+large fixed \(A\). Choose this same sequence large enough for the
+earlier sweeps. Times with defect greater than \(dW\) thus have
+relative measure \(O(L^{-.0003+\eta})\) in the dyad. These times are
+paid **before** (22), using (17) and the raw fourth root with its
+original hazard, bounded in expectation by \(O(D)\,dt/t\).
+They are not multiplied by the stretched comparison cost.
+
+At each remaining \(t\), apply the two-sided concentration proved
+above at the three deterministic parameter points
+\(\lambda,\lambda-d,\lambda+d\). Outside a probability
+\(\exp[-\omega(Z_t)]\) (the sample tail exponent in §13 is \(.62247\)), the three actual log normalizers are
+within \(O(U)\) of \(A_t\) at their respective parameters. Both
+\(-\mu_{\cal B}\) and \(-\overline\mu_t\) lie between their own
+secant slopes. The annealed secant spread is at most \(W\); the
+actual secants differ from the annealed ones by at most \(O(U/d)\),
+which is \(o(W)\). Hence the original \(4W\)-window is contained in
+\[
+                  |\log H-\overline\mu_t|\le 6W
+\]
+at the *same* true height. The bad-palette normalized cost is bounded
+using \(\mathcal C_{\cal B}\le X_{\cal B}\); its stretch exponent
+remains larger than the \(Z_t\) loss in (22). Let \(Y_{\cal B}\)
+be the original filtered positive count with the deterministic
+window in place of the original one, leaving every other word
+condition in force. By (24) it suffices to use the ratio of its
+actual means. In this output receiver the cross-coprime and private
+tests depend only on the word and the fixed prime menu. Its
+deterministic-window annealed numerator therefore weights each
+eligible full-palette squarefree word by exactly
+\(t^{|\operatorname{supp}(w)|}\) in the original finite height
+measure. This is not a product of four independent endpoint
+weights. No small bound for that weighted numerator is obtained.
