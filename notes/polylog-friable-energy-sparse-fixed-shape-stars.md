@@ -903,3 +903,135 @@ In particular this can apply when the quotients relative
 to \(h\) in §9 are all long, because the supplied step
 here need not divide \(h\). Neither a short intergap
 quotient nor coverage of all long donors is asserted.
+
+## 10. All three actual axes in the nine-slot comparison
+
+**This pays whole dyads on the indicated actual near-critical
+layer, not the unrestricted S01 count.** Keep the clock
+\(b_{\rm time}\in[.0669,.0671]\), the macro squarefree stock,
+the same \(Q\le H^e\) and the original short-root and gcd
+cuts. Write the positive source word as
+\[
+ (x,x+h,x+k,x+h+k),\qquad h,k>0,\qquad
+ \gcd((x+h)(x+h+k),x(x+k))=1 .
+\]
+Set \(S=2x+h+k\), the true equal sum of the two opposite
+books. Let the genuine multiplicity dyads on \(h,k,S\)
+have exponents \(u,v,w\), respectively. For \(S\), count
+ordinary unordered sum-books with distinct roots, using their
+lower start below \(S/2\). No coprimality is imposed on the
+surrounding multiplicity menus. If \(a,m\) are the second
+largest and largest of \(u,v,w\), the positive source count
+on the cleaned dyad satisfies
+\[
+ Y\ll QH^{-a/3}
+       +Q^{13/14}Z(H)^{1/14}
+       +H^{\,3e/2-a/2-8m/7+.001/7}.                       \tag{4}
+\]
+Constants allow the usual multiplicative dyad widths.
+The rare-palette exception and source cuts keep the original
+\(d\nu/X_B\) treatment.
+
+### Use the sum menu on an original difference graph
+
+Keep \(h\) as the book gap. With distinct actual left starts
+\(x,x+d\) and actual distinct common rights \(z_i\),
+\(1\le i\le7\), the two edges at right \(i\) give
+\[
+                  S_i=x+z_i+h,\qquad S_i+d
+\]
+in the *same* specified true sum menu. For fixed \(d,S_i\)
+use the following two placements of one fixed signed shape:
+\[
+           (t,t+d,(S_i-t)_{i=1}^7),
+                        \qquad t=x,\ x+h .
+\]
+They give the genuine two left roots and seven right roots
+in each placement, and the pair of placement parameters
+recovers the original \(x,h\). The first placement cannot
+have a left/right equality because both original transverse
+gaps are positive. An equality in the second would mean
+\(h=z_i-x\) or \(h=z_i-(x+d)\), forbidden by the original
+strict coprimality gate on that edge. Thus the nine roots
+within each placement are distinct. There is no claim of
+eighteen distinct roots across the two placements.
+
+Use the signed nine-slot cap of §7 on both placements, in
+the same stock at the same height. A valid seven-label
+list and its first shifted label recover \(d\); the entire
+menu costs at most \(|D_S|^8\). The good seventh moment
+is therefore \(\ll H^{.002}|D_S|^8\). With \(k\) as the
+book gap, use the identical construction with the original
+gate transported as a mask, not with a new coprimality
+orientation. The same equality exclusions apply, and each
+half uses one root per real book. Neither here nor in the
+ordinary transverse-gap version does the counting require
+the new book to be primitive, since the internal bad pairs
+are between distinct books. Using the other difference
+as menu instead of \(S\) is the ordinary construction
+of §7 with these same qualifications.
+
+### The sum graph can also be used as the anchor
+
+At fixed real \(S\), an edge joins the outer sum-book
+\((x,S-x)\) to the middle one with lower start
+\(z=\min(x+h,x+k)<S/2\). Thus \(x<z\). Split \(h<k\) and
+\(k<h\) to keep true near and far difference labels in
+their respective original menus; no gate is exchanged.
+For two outer lower starts \(x,x+d\), their distinct
+common middle starts \(z_i\) supply the near labels
+\(\ell_i=z_i-x,\ \ell_i-d\). The genuine placements are
+\[
+         x+\{0,d,\ell_i\},\qquad S-x-\{0,d,\ell_i\}.
+\]
+With the far labels \(\ell_i=S-z_i-x,\ \ell_i-d\), the
+first shape uses the two lower outer roots and seven
+upper middle roots, and the second is their reflection.
+Both arrangements give nine distinct roots within each
+shape and recover \(S\) from the two placements. This
+counts the good seventh moment by
+\(H^{.002}|D_{\rm near}|^8\) or \(H^{.002}|D_{\rm far}|^8\).
+The reflected shape is allowed by §2.
+
+On any anchor axis of exponent \(a\) there are
+\(O(QH^{-2a})\) genuine rows, \(O(H^a)\) book vertices
+per side and \(O(Q)\) ordered distinct side pairs.
+This is also true on the sum axis: two distinct unordered,
+non-midpoint sum-books yield a nontrivial equal-sum word
+and can be counted by \(Q\). A bad within-half gcd on
+that graph is between two distinct actual sum-books
+\((A,S-A),(B,S-B)\) with lower starts \(A\ne B\).
+Their four roots form the two distinct difference books
+\((A,B)\), \((S-B,S-A)\) at the same nonzero \(A-B\).
+Thus they charge the same **unfiltered** \(Z(H)\) of §3,
+and recover the true \(S\). On a difference graph the
+bad pair already consists of two distinct difference
+books at its real anchor. In each case the remaining
+seven books at that anchor have \(O(H^{7a})\) choices.
+
+The four-cycle lower bound and repetition removal in §4
+use only these real row and degree capacities. Apply
+\((F)_2\ll1+((F)_7)^{2/7}\) as in §7. For a menu
+axis of exponent \(m\), its size is \(O(QH^{-2m})\).
+The factor \(H^{2a}\) in the bad cycle upper bound
+cancels with the one in the lower bound, giving
+\(Q^{13/14}Z(H)^{1/14}\) before height integration.
+This is paid by Hölder against the original \(X_B\),
+not discarded as a signed error. The six distinct
+anchor/menu choices have all been made on the *same*
+original edge conditions. Take the largest multiplicity
+axis as menu and the second largest as anchor to get (4).
+
+For \(e=.7488,\ u=v=.22\), the strict high-\(S\) boundary
+in the good term is \(w>.232175\). For example \(w\ge.2325\)
+gives at most exponent \(.74762858\), and the repeated
+cycle term also pays. This removes a full actual sum
+dyad even though neither original difference is in the
+transverse-rich range of §7. In the same sample clock,
+a genuinely thin axis of exponent below
+\(.748-2\alpha=.1706666\ldots\), with fixed slack, is
+already paid by the true first-pair count and the
+partner cap (for \(S\) this is the sum-book count).
+Neither this thin bound nor (4) covers the central
+balanced three-axis band. The actual envelope on \(Q\)
+and the other clock times are not obtained here.
