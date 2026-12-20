@@ -429,3 +429,83 @@ the prior short-root cost and the rare good-event
 exception are unchanged. This leaves the actual
 simultaneously high-autocorrelation cycles unestimated;
 there is no claim that the remaining graph avoids them.
+
+## 6. Two further payments for actual side differences
+
+Keep the same macro, squarefree, and good-event conditions
+as in §5, the same retained graph, and the very same
+ordinary \(Q\le H^{.7488}\) with \(u=v=.22\).
+For a real nonzero side difference \(d\), set
+\[
+ P(d)=\sum_{h\in D_h} r_{A_B(H)\cap(A_B(H)-h)}(d),
+\]
+where \(D_h\) is the actual longitudinal menu. This is the
+ordinary number of ordered, distinct, same-\(h\) side pairs,
+before the graph gate. A term consists of both true
+\(d\)-books with starts \(x,x+h\) at the original height.
+The starts are distinct and recover the term, so
+\(P(d)\le r(d)(r(d)-1)\). This is just an upper count
+by ordinary books; no cross-coprime orientation is
+transposed.
+
+For either chosen side of a four-cycle, fix the two
+books on that side and complete the other side in at
+most \(O(H^{.44})\) ways. The contribution of differences
+satisfying the actual ratio condition
+\(P(d)\le H^{.1276}m_D(d)\) is therefore at most
+\[
+  O(H^{.44+.1276})\sum_{d\ne0}m_D(d)
+     \ \ll\ H^{.44+.1276+2(.7488-.44)}
+     \ =\ H^{1.1852}.
+\]
+Here \(\sum_d m_D(d)=|D|^2\) before dropping \(d=0\), and
+the menu is the same transverse \(D\) as in §5.
+In particular when \(m_D(d)>H^{.238}\), the actual
+condition \(r(d)^2\le H^{.1276}m_D(d)\) suffices, including
+\(r(d)\le H^{.1828}\). This ratio is a filter, not a
+uniform comparison of the two multiplicities.
+
+Also pay cycles for which either actual side difference
+has \(r(d)\ge H^{.236}\). Count the two books on that
+side as an auxiliary edge of §3, keeping \(h\) fixed and
+using the real difference \(d\) of their starts. Each
+constituent book is primitive and macro by the retained
+source conditions. The side pair itself need not be
+cross-coprime: §3 only requires an actual subgraph of
+pairs of primitive books. The signed transverse menu
+in this auxiliary count has \(O(QH^{-2(.236)})\) elements;
+the upper count in §3 uses only this menu size, not an
+upper bound on these \(r(d)\). The three-neighbor bound
+of §3, followed by the two actual completion books,
+gives a good contribution at most a constant times
+\[
+ QH^{.44}\bigl(H^{-.22}+H^{-.0040333\ldots}\bigr),
+ \qquad
+ -.0040333\ldots=\frac{3(.7488)-4(.22)-6(.236)+.0375}{3}.
+\]
+Its bad term is \(O(H^{.44}(Q^2Z(H))^{1/3})\). The same
+argument applies to either side of the four-cycle
+without any swap of the original \(h,k\) axes.
+
+Combining these with §5, let \(C_{\rm mid}\) count the
+good nondegenerate cycles for which **both** actual
+side differences obey
+\[
+  m_D(d)>H^{.238},\qquad
+  P(d)>H^{.1276}m_D(d),\qquad r(d)<H^{.236}.
+\]
+In particular they both have \(r(d)>H^{.1828}\).
+The retained edges satisfy
+\[
+ Y\ll H^{.7479}
+      +Q(Z(H)/Q)^{1/12}
+      +Q\left(C_{\rm mid}/(QH^{.44})\right)^{1/4}.
+\]
+The first exponent is \((1.1852-.44+3(.7488))/4\);
+it also dominates the other paid exponents. The \(H^{.44}\)
+on the bad contribution cancels before the fourth root,
+so its normalized term is paid on the original
+\(d\nu/X_B\) by height Hölder, as in §5. This only
+reduces the actual remainder to \(C_{\rm mid}\); it
+does not give a bound on that remainder or establish
+the near-critical hypothesis.
