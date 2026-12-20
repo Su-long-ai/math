@@ -331,3 +331,101 @@ exception are all paid as in §3 in the original
 layer. This excludes high physical-corner mass there;
 it neither forces the near-critical envelope nor bounds
 the remaining mass at dispersed corners.
+
+## 5. Paying four-cycles with low real transverse autocorrelation
+
+Use the same actual squarefree stock, macro heights, and
+\(b\)-interval as in §§2–4. This section does not impose the
+high-corner condition from §4. It pays a subregion of the
+four-cycle count, not all four-cycles or all central edges.
+
+For the shapes below, one more true book gives a ten-slot
+cap \(H^\xi\) with \(\xi=.0001\). Indeed use §2 with all
+actual roots at least \(H^{.999}\) and all 45 pair gcds
+at most \(H^\zeta\), \(\zeta=.00003\). On the upper height
+dyad every root is at least \((H')^{.998}\), so the
+deterministic weight exponent is at most
+\[
+ \theta_{10}=\tfrac13-(20b/3)\cdot .998<-.1117.
+\]
+Choose \(\gamma=.99985\) in the sequential selection.
+Then \(\alpha(1-\gamma)<\xi/2\), and the repeat coefficient
+\(b(\gamma+45\zeta)/(1-.005)\) is less than \(.068\).
+The old progression cap and literal Bernoulli membership
+calculation therefore give both strict comparisons in §2.
+Take the tuple length fixed and sufficiently large before
+taking \(V\) large. There are \(O((H')^5)\) literal address
+tuples below (the common gap, one side difference and
+three offsets), including either choice of side, so the
+same Markov argument gives the cap on the same good event
+for this application, with an additional
+\(\exp(-\Omega_{a_0}(L))\) exception per actual \(t\).
+No second independent copy of the palette is used.
+
+Let \(D\) be the actual positive \(k\)-menu of the graph
+of §4, and \(m_D(d)=|D\cap(D+d)|\).
+Fix a real \(h\) and two distinct actual left books with
+starts \(x,x+d\). Let \(M\) be their number of common
+right neighbors in the original graph. An ordered choice
+of two such neighbors gives \((M)_2\) four-cycles for
+this ordered pair. Each neighbor \(z_i\) supplies the
+one real label \(k_i=z_i-x\) with \(k_i,k_i-d\in D\);
+both original edges retain their masks and \(C_\perp\).
+Use only pairs with \(m_D(d)\le H^\sigma\).
+There are \(O(Q)\) real ordered left pairs because they
+are distinct and use the same \(h\). Since
+\((M)_2\ll 1+(M)_3^{2/3}\), their total is bounded by
+\[
+    O(Q)+O\left(Q^{1/3}
+          \left(\sum (M)_3\right)^{2/3}\right).
+\]
+The three distinct neighbors in \((M)_3\) give five
+distinct actual books, all at the same \(h\): positivity
+of \(k\) keeps the two sides' starts disjoint. For fixed
+\(h,d,k_1,k_2,k_3\), the ten physical roots are determined
+by the single start \(x\). The menu after summing \(d\) is
+\(\sum_{m_D(d)\le H^\sigma}m_D(d)^3\le |D|^2 H^{2\sigma}\).
+Thus the good part of \(\sum(M)_3\) is at most
+\[
+    O(QH^{-2u})\, |D|^2 H^{2\sigma+\xi}.
+\]
+A bad pair gcd is between two distinct books (each book
+is primitive), including the case of a shared physical
+root. Use the actual unfiltered \(Z(H)\) of §3 for these
+two books. The other **three** books cost \(O(H^{3u})\)
+choices at that same \(h\), even if the bad books were
+not adjacent. The bad triple sum is \(O(H^{3u}Z(H))\).
+The same reasoning with signed offsets applies to two
+fixed right books. It does not switch the source axes.
+
+Consequently the number of distinct-book four-cycles
+with **either** side satisfying \(m_D(d)\le H^\sigma\)
+is at most a constant times
+\[
+ Q+QH^{(2/3)(2e-2u-4v+2\sigma+\xi)}
+       +QH^{2u}(Z(H)/Q)^{2/3}
+\]
+on the same actual \(Q\le H^e\) layer (the zero-count
+case is vacuous). For \(e=.7488,\ u=v=.22,\ \sigma=.238\)
+the good exponent is \(1.1846\). The four-cycle
+lower bound for an edge mass of \(H^{.748}\) would
+have exponent at least \(4(.748)+2(.22)-3(.7488)
+=1.1856\). More explicitly, let \(C_{\rm high}\)
+denote the good nondegenerate cycles with **both**
+side differences above the \(m_D\) threshold. Applying
+the lower bound of §4 to the original retained edge mass
+gives
+\[
+ Y\ll QH^{-u/3}+QH^{-.00105}
+       +Q(Z(H)/Q)^{1/6}
+       +Q\left(C_{\rm high}/(QH^{2u})\right)^{1/4}
+\]
+at these parameters. The bad eight-slot cycles in the
+high branch are charged as in §4. The common \(H^{2u}\)
+cancels *before* taking the fourth root of the bad
+ten-slot contribution. Height Hölder then pays its
+\((Z(H)/Q)^{1/6}\) against the original \(X_B\);
+the prior short-root cost and the rare good-event
+exception are unchanged. This leaves the actual
+simultaneously high-autocorrelation cycles unestimated;
+there is no claim that the remaining graph avoids them.
