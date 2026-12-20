@@ -4439,3 +4439,146 @@ The lower gates, the two physical middle bands and
 the signed joint menus are unchanged. The remaining
 intersection, general high \(Q_B\), and S01 are not
 proved.
+
+
+### Pay an actually marked aligned book in the central translation band
+
+Keep the same frozen sample clock, macro heights, actual
+\(Q_B(H)\le H^{.7488}\) gate and original \(X_B\). Use the common
+fair coloring of the two original representatives: the two
+\(h\)-lower roots in each are red and the two \(h\)-upper roots
+are blue. All eight roots are distinct, all are at least
+\(H^u\), \(u=.99999\), and the six within-word gcds in each
+time layer are at most \(H^\zeta\), \(\zeta=10^{-7}\).
+In this source we pay the branch
+\[
+ r_A(\Delta)\le H^{.2211},\qquad
+ \gcd(z,z+\Delta)\ge H^{.04}
+ \quad\text{for at least one actual aligned endpoint }z.
+\]
+This is a mark on the source itself, not on an unrelated
+witness or a majority of a row.
+
+**The paired count for a fixed true seed.**
+Choose the position containing the marked book as the leaf.
+The other position is a full four-root seed, of the form
+\(x,T-x,x+\Delta,T-x+\Delta\), with a constant choice of
+position and ordering. It supplies a genuine nondegenerate
+ordered \(\Delta\)-pair, so all seeds cost \(O(Q_B)\).
+It fixes \(T,\Delta\); the leaf consists of the two aligned
+books \((z,z+\Delta)\), \((T-z,T-z+\Delta)\).
+Recovering one determines both original words with their
+original \(h,k\) orientation. The two leaf books have
+disjoint prime supports: one is red and the other blue.
+
+Write \(g_i\) for the actual internal gcd of leaf book \(i\)
+and \(D_i\) for its prime overlap with the seed (as a
+squarefree product). Put \(m_i=\log_Hg_i\), \(d_i=\log_HD_i\)
+and let \(m,d\) be the respective sums. The \(g_i\) divide
+\(\Delta\); the \(D_i\) divide the seed product. Their exact
+divisor lists and slot masks have subpower cost. A prime in
+\(D_i\cap g_i\) is in both time layers of the leaf, so its
+occurrence in the seed meets an actual same-time pair gcd.
+There are eight such original seed-to-leaf pairs across
+the two times. Consequently the modulus
+\(\operatorname{lcm}(D_1,D_2,g_1,g_2)\) has log exponent
+\(d+m+O(\zeta)\).
+
+Return one complete leaf book \(v\), hiding the other \(j\).
+Write \(s=.0446\), \(A=2su\), \(B_2=1/3-A\),
+\(\beta=1/3-s\). In the real residue class the two-slot
+AP cap for the returned book has exponent
+\[
+ [\,B_2-(d+m)/3+s(d_v+2m_v)+O(\zeta)\,]_+.
+\]
+Indeed force only the visible part \(D_v\cup\operatorname{supp}g_v\)
+in the moment overcover. The actual overlap lcm with this
+bank and with previously read visible books meets the
+fixed modulus in exactly that visible part, by the true
+residue masks. If its log exponent is \(G\), the combined
+modulus is obtained by adjoining the fixed residue modulus
+and deleting only this intersection. Use the nonunit AP
+bound and the fresh log mass \((2u-m_v-G)_+\).
+The unsaturated exponent decreases in \(G\), whose
+minimum is \(d_v+m_v+O(\zeta)\); saturation gives the zero
+exponent, not an empty class. This is the same fixed-order
+uniform shape argument as above. The hidden book has
+new log mass at least \((2u-m_j-d_j)_+\) after returning
+the seed and book \(v\).
+
+With \(l=d+m\), if the returned book has a real menu
+\(H^\eta\), the two unsaturated lines for its paired cost
+are therefore, up to the small fixed errors,
+\[
+ \eta-A+s(l-m_v-d_v),\qquad
+ B_2-A-\beta l+s m_v .
+\]
+A clipped AP term costs at most zero after subtraction;
+if both AP terms are positive then \(l<2u\), so the
+hidden bound is not clipped. For the ordinary menu
+\(\eta=\rho=.2211\), choose the better of the two returns.
+Averaging the displayed lines bounds the score by the
+minimum of \(\rho-A+sl/2\) and
+\(B_2-A-(1/3-3s/2)l\). If one orientation clips, choosing it
+is already cheaper. Thus the uniform raw bound is
+\[
+ F(\rho)=\rho-A+\frac{s(B_2-\rho)}{2\beta}
+                  =.1336799149448\ldots .
+\]
+
+**Low and high actual marked rows.**
+Let \(R_\gamma(\Delta)\) count ordinary \(\Delta\)-books
+with internal gcd at least \(H^\gamma\), \(\gamma=.04\).
+When \(R_\gamma(\Delta)\le H^\tau\), \(\tau=.2181\),
+return the marked book itself, whose original upper
+menu persists in the comparison palette. Since \(m_v\ge\gamma\),
+set \(w=l-m_v\) and bound the paired cost by the minimum
+of \(\tau-A+sw\) and
+\(B_2-A-\beta w-(1/3-2s)\gamma\).
+The two lines meet at the score \(.1310776697496\ldots\).
+The seed still costs \(O(Q_B)\), with \(Q_B/X_B\) in the
+original comparison.
+
+When the actual \(R_\gamma(\Delta)>H^\tau\), do not move
+this lower gate to a smaller palette for free. Remove
+from the marked witness row roots below \(H^{.892}\) or
+internal gcd above \(H^{.108}\). The physical short shape
+cap, and for the second cut division by the true divisor
+of \(\Delta\), bound both removed menus by
+\(H^{.217766934+o(1)}\). The survivors have true support
+log mass at least \(1.676\log H\). Witnesses intersecting
+the source support above \(.141\log H\) have uniform
+cap \(H^{.217872334+o(1)}\). An exact intersection class
+then supplies at least \(H^{.21807}\) marked witnesses.
+Return its one intersection \(W\) in addition to the
+seed and the chosen aligned book. The extra log cost
+is at most \((.0671/.995)(.141)\), and only primes not
+already returned need be added. The comparison now
+preserves the actual marked lower gate, the ordinary
+upper menu, and the same \(1/X_B\) normalization.
+
+In that comparison the seed menu is bounded by
+\(H^{2(.2211-.21807)}\sum_\Delta R_\gamma(\Delta)^2\).
+On each real height dyad \([R,2R)\), the same normalized
+marked-gcd tail as in the high-translation bridge gives
+an expected square-sum cost \(R^{-.04(.748-.29)+o(1)}\).
+This uses the actual divisor \(d\mid\Delta\), division of
+both roots, one presence cost \(t^{\omega(d)}\), and the
+real finite-height substitution before weighted Rankin.
+The additional tail is charged only after the true lower
+menu has been restored, not assumed in the thinner
+palette. The net exponent is
+\[
+ F(.2211)+(.0671/.995)(.141)
+            +2(.2211-.21807)-.04(.748-.29)
+                 =.1309285581609\ldots .
+\]
+These strict margins suffice in the original two-representative
+comparison at exponent \(.1312\); palette exceptions are
+charged only in the original \(Y/X_B\) integral. Fair color
+averaging is on the original source, not an assertion about
+the uncolored collision count. A single aligned gcd of
+size \(H^{.04}\) need not make a same-position cross-time
+content exceed \(H^{.1}\), nor does it imply a majority-bad
+ordinary witness row. The payment gives no estimate for the
+unmarked central population or for S01 as a whole.
