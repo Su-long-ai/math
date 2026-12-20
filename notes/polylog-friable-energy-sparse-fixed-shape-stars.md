@@ -2185,3 +2185,119 @@ below \(H^{.2278}\) and all four actual
 intersections above \(H^{.2933}\) is not covered
 by these comparisons. Neither general high \(Q_B\)
 nor S01 is proved.
+
+
+## 16. Five true common neighbors and seven-slot half shapes
+
+**A whole two-axis band, and a separate central-side cutoff.**
+Keep the sample actual clock, frozen palette, physical
+height and source cuts of §§7, 10 and 15, with the same
+ordinary strict count \(Q=Q_B(H)\) and the actual gate
+\(Q\le H^e\). Let \(a\) be the exponent of the real anchor
+multiplicity dyad and \(m\) that of a different real menu
+dyad. The third axis need not be restricted.
+
+On the chosen anchor graph let \(M\) be the number of
+genuine common neighbors of a fixed ordered pair of
+distinct books on one side. Count \((M)_5\): the pair and
+the five ordered distinct neighbors give seven books.
+For the original \(h\)-anchor and \(k\)-menu, write the two
+starts \(x,x+d\), with \(d\ne0\). Each neighbor has start
+\(x+k_i\) for \(k_i,k_i-d\) in the actual positive menu
+\(D\). Thus at fixed \(d,k_1,\ldots,k_5\) the two shapes
+have offsets \(0,d,k_1,\ldots,k_5\) and placements \(x,x+h\).
+Their positions recover the original physical \(h\). Each
+half has seven distinct roots; no inter-half distinctness
+or independent palette is required. With
+\(m_D(d)=|D\cap(D+d)|\), the good moment is bounded by
+\[
+ W_5^{\rm good}\ll H^{.044}\sum_{d\ne0}m_D(d)^5
+             \le H^{.044}|D|^6.
+\]
+Both half counts use \(c_7=.022\) of §15 in the same
+actual \(B,H\). A bad pair lies within one half and comes
+from distinct actual books at that anchor. Those two
+books are a true contribution to the **unfiltered**
+\(Z(H)\) of §3; the other five books cost \(O(H^{5a})\).
+Hence \(W_5^{\rm bad}\ll H^{5a}Z(H)\).
+
+The other choices of axes use the actual graph maps of
+§10, with five neighbors in place of seven. For a difference
+anchor and sum menu, the two half-shapes are
+\((t,t+d,(S_i-t)_{i=1}^5)\) at \(t=x,x+h\) for the
+\(h\)-anchor (and with the actual book gap \(k\) for the
+\(k\)-anchor). The second half has no cross-copy equality:
+such an equality would give \(h=k\) on an original strict
+edge. For a sum anchor first split the original orders
+\(h<k\) and \(k<h\), and use the lower-start outer and
+middle books. With lower outer start \(x\) and middle start
+\(z_i\), use either the true near label \(z_i-x\) or true
+far label \(S-z_i-x\), together with its translate by
+\(-d\). The two half-shapes are the indicated placements
+and reflections of §10 (the far case pairs lower outer
+roots with upper middle roots, and conversely). The first
+menu label and its translate recover \(d\), so the total
+label menu is at most \(|D|^6\) in every case. A bad pair
+of distinct true sum-books \((A,S-A),(B,S-B)\), with
+\(A\ne B\) the lower starts, gives the real distinct same-gap
+books \((A,B),(S-B,S-A)\) up to ordering. Their four roots
+recover \(S\) and retain the large pair gcd in \(Z(H)\);
+the other five books use this same actual \(S\).
+All these are upper counts with the original source
+orientation as a mask, not a transport of \(C_\perp\)
+to a different axis.
+
+There are \(O(Q)\) real ordered side pairs; apply
+\((M)_2\ll 1+((M)_5)^{2/5}\) and Hölder. The contribution
+of distinct-book four-cycles in the unrestricted menu is
+bounded by a constant times
+\[
+ Q+Q^{3/5}\bigl(H^{.044}|D|^6\bigr)^{2/5}
+       +QH^{2a}(Z(H)/Q)^{2/5}.
+\]
+A zero \(Q\) case is vacuous. As in §4, the lower
+four-cycle comparison (subtracting repeats at cost
+\(O(H^aY)\)) gives for the actual source edge count
+\[
+ Y\ll QH^{-a/3}+Q^{9/10}Z(H)^{1/10}
+      +H^{\,3e/2-a/2-6m/5+.0044}.
+\]
+Here \(|D|\ll QH^{-2m}\) is the actual menu size.
+The factor \(H^{2a}\) cancels before taking the fourth
+root of the bad term. Height Hölder, against the original
+finite \(d\nu/X_B\), pays the remaining
+\(Q^{9/10}Z(H)^{1/10}\); the shape exception and short-root
+cut use their earlier normalized payments.
+
+For example \(e=.7488,\ a=.22,\ m=.2248\) gives the
+strict edge exponent \(.74784\), compared with \(.7512\)
+in the six-slot star of §15 or \(.75642857\ldots\) in
+the old seven-neighbor comparison of §7 in the same
+difference orientations. This is an actual entire two-axis
+dyad on the stated \(Q\) layer; the three-axis argument
+of §12 does not apply without its third multiplicity
+condition. One may choose any two of the actual axes
+using the graph maps above.
+
+**A central cutoff on either true side.** In the
+original \(h/k\) graph at \(e=.7488,\ a=m=.22\), keep only
+the side pairs with \(m_D(d)\le H^{.2945}\) in the same
+factorial moment. Its good menu is bounded by
+\(H^{4(.2945)}|D|^2\), so the good cycle exponent on
+that side is
+\[
+ (3/5)(.7488)+(2/5)\bigl(.044+4(.2945)+2(.3088)\bigr)
+     =1.18512<1.1856.
+\]
+The opposite side uses the signed-offset mirror without
+switching the original \(h,k\). The resulting good term
+in the original edge comparison has exponent \(.74788\);
+the bad term has the identical \(X_B,Z\) treatment.
+This is a cutoff on the **actual side-menu size**, not
+the local corner intersection of §15. It can be applied
+without \(\ell_d(k)\le H^{.2933}\) or the high-\(r(d)\)
+test, and does not assert that any particular cycle must
+enter these subregions. The cycles above the new
+side-menu cutoff on both sides can still remain; the
+balanced central layer, general high \(Q_B\), and S01
+are not proved here.
