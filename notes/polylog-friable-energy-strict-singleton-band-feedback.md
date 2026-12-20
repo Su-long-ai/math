@@ -2998,6 +2998,17 @@ With \(J=D/M\ge1\), the positive retained mass is at most
 \]
 Neither the slopes nor their ratios have a common menu here.
 
+**Baseline limitation.** Since \(0\le Z(\theta)\le S\), the direct
+bound for any \(M\) numerators per prime is already \(O((M/D)S)\).
+The complete prime grid also bounds a positive subset by
+\(I+O(S/|{\cal P}|)\) by the integer-coefficient argument of (34).
+The mixed term in (36), even before its subpower factor, is
+\(\sqrt{((M/D)S)I}\), at least \(\min((M/D)S,I)\).
+Thus (36) as stated does not improve the better of these direct
+scales. The two-defect expansion is a tool for a further, genuinely
+weighted estimate of its determinant-zero part, not a new payment
+by itself.
+
 For the same positive smooth majorant as above let \(j_p(k)\)
 be the least absolute representative of \(d_pk\bmod p\).
 For \(U\ge1\) put
@@ -3033,11 +3044,13 @@ For the deterministic \(F\) take the full band at
 \(D=H^{.82}\), \(M=\lfloor H^{.41}\rfloor\). The second term is
 \(H^{.744934+o(1)}\). Young's inequality changes the last term to
 \(O(H^{-.001}E+H^{.745934+o(1)})\).
-After the original \(H^{.00002}\) debit both absolute exponents
-are below \(.748\), and the relative term can be absorbed in (34)
-on this **same** \(.82\) grid. This does not give unrestricted
+However, direct volume already gives \(H^{.744934+o(1)}\)
+for the whole portion, better than that Young bound. This example
+shows no improvement from (36). It also does not give unrestricted
 slopes at the earlier \(.41\) denominator exponent: the general
-\(S/\sqrt{|{\cal P}|}\) term there is too large.
+\(S/\sqrt{|{\cal P}|}\) term there is too large. The fixed-slope
+estimate (35) is unaffected: in its \(.41/.395\) sample the direct
+volume exponent is \(1.139934\), not \(.744934\).
 
 For a separate application to the actual old stock \(A_{\cal B}\),
 work on the good macro event of the
@@ -3062,12 +3075,14 @@ of \(H^{-.376+o(1)}\), \(H^{-.017533+o(1)}\), and
 \(H^{-.009266+o(1)}\) (exponents rounded). The \(.22\) divisor
 comes from the genuine second-axis dyad in the
 [positive test](polylog-friable-energy-fourth-arc-boxes.md#5-a-conditional-box-for-the-actual-light-difference-rows).
+The direct bound \((M/D)S\) divided by \(H^{.22}Q\) in this
+example already has exponent \(2\alpha-.41-.22\le-.052533\),
+stronger than (36); this is not an additional paid sector.
 The all-numerator prime-grid transfer for \(Z\) is (34) with
-error \(O(S/|{\cal P}|)\) by the same exact coefficient proof,
-smaller here. This comparison uses the same actual \(Q\) and
-finite \(X_{\cal B}\) on the good palette. An exceptional
-palette is not paid using the crude unrestricted grid norm.
-This is a sector of the positive analytic upper, not an exact
+error \(O(S/|{\cal P}|)\) by the same exact coefficient proof.
+The comparison uses the same actual \(Q\) and finite \(X_{\cal B}\)
+on the good palette. An exceptional palette is not paid using
+the crude unrestricted grid norm. Neither estimate is an exact
 angular decomposition of physical \(C_\perp\) words. No
 concentration of the general high-amplitude receiver in these
 progressions, or main S01 bound, is proved.
