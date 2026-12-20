@@ -851,3 +851,132 @@ variable block sizes and local fanout, but does not claim
 that integer smooth books realize the abstract graph. Neither
 diffuseness nor the \(.249\) degree threshold has been forced
 for the general arithmetic remainder.
+
+## Average across physical gaps and remove a large high-gcd forest
+
+The starting transpose is the one in the
+[balanced coprime tail](polylog-friable-energy-prime-balanced-coprime-envelope.md)
+and the [double-cofactor budget](polylog-friable-energy-double-cofactor.md).
+The new use is an absolute sum on the sparse old stock, followed by
+two real row trimmings and a bound for the growing ratio moment.
+There is no unconditional high-energy source assumption.
+
+At the same good actual palette and height as above, use
+\(\alpha\le .288734\) and \(\beta=.823\), with the ordinary
+energy bound \(E_B(Z)\le Z^\beta\) at the true polynomially
+shortened heights. The macro-height good event can be taken
+on a fixed lower macro range that includes all the heights
+below; it is chosen before any row or coloring. Let \(T_h\)
+count actual ordered distinct books at physical \(h>0\),
+with the original cross-shore coprimality, for which
+\[
+  \gcd(x,z)\gcd(x+h,z+h)\ge H^{.38}.
+\]
+The two gcds here are on the two original shores, each of constant color,
+not the gcd of all four roots or the gcd within a single book.
+For the absolute upper count one can use the actual uncolored
+stock; every later colored row is a subset.
+
+Choose true divisors \(A\mid\gcd(x,z)\) and
+\(B\mid\gcd(x+h,z+h)\) with \(AB\in[H^{.38},yH^{.38}]\)
+by stopping a prime-factor prefix of the combined product.
+Coprimality across shores makes \((A,B)=1\). Each shortened
+height \(H/A,H/B\) is at least \(H^{.62-o(1)}\).
+The true transverse difference \(k_0=z-x\ne0\) equals
+\(AB\ell\) for an integer \(\ell\ne0\). The pairs after division
+by \(A\) and \(B\) have literal differences \(B\ell\) and
+\(A\ell\), respectively. Given both divided pairs and their
+marks, the four original roots, including the original \(h\),
+are recovered; not requiring that this recovered \(h\) be
+positive only enlarges the upper count.
+
+Dyadize the two real marks separately. For \(A\asymp H^a\),
+\(B\asymp H^b\) with \(a+b=.38+o(1)\), bound the count by
+\[
+ \sum_{A,B,\ell\ne0}
+       r_{B_{\rm old},H/A}(B\ell)\,r_{B_{\rm old},H/B}(A\ell).
+\]
+Here \(r_{B_{\rm old},Z}\) is the directed difference count on
+the same frozen palette at height \(Z\); the subscript
+distinguishes the palette from the integer mark \(B\).
+Cauchy on these joint addresses gives two squared sums.
+For the first, fix \(A\) and the actual nonzero difference
+\(d=B\ell\). The other mark is among the divisors of \(|d|\)
+and determines \(\ell\), so the squared sum is at most
+\(H^{o(1)}\sum_{A\asymp H^a}E_B(H/A)\).
+The second is symmetric. Counting actual smooth marks in just
+one length dyad for each squared sum gives
+\[
+ \sum_{h>0}T_h
+ \ \ll\ H^{\,\beta-(\beta-\alpha)\cdot .38/2+o(1)}
+ \ \le H^{.72148946+o(1)}.
+\]
+The product balance \(a+b=.38+o(1)\) is used before summing the
+dyads. There is no independent second mark menu, and the case
+\(d=0\) was excluded by the real distinctness of the witnesses.
+
+Use the single actual coloring and source dyad chosen above.
+Discarding rows with \(T_h>H^{-.024}R_h^2\) loses at most
+\(H^{.74548946+o(1)}\) of row-square mass, which is smaller
+than the assumed source exponent \(.7475\). On each remaining
+row make the graph on **physical books** in which distinct books
+are adjacent when their displayed gcd product is at least
+\(H^{.38}\). The sum of its degrees is at most \(T_h\).
+Delete books of degree \(>H^{-.023}R_h\). This removes at most
+\(H^{-.001}R_h\) books per row. Write \(R'_h\) for the surviving
+row size and allow each surviving book itself as one neighbor;
+all neighbor counts are then at most \(H^{-.023+o(1)}R'_h\).
+
+These replacements retain the needed aggregate positive
+row-square lower mass in the same \(h\) dyad. Each pair of
+distinct books in the same colored subrow is a genuine strict
+cross-coprime word (order the two starts for \(k_0>0\)).
+This does not assert retention of an additional \(k_0\)-mask
+or witness shape. Recompute the genuine full ratio-moment
+lower bound on the surviving rows with \(R'_h\), using the
+same product-label menu \(H^{(.0196+o(1))k}\); the old full
+moment was not estimated on the deleted books.
+
+For any two indexed \(k\)-tuples on a surviving row, form
+the bipartite graph joining equal books or actual high-gcd
+pairs just defined. If it contains a forest of at least
+\(.95k\) edges, its contribution to the actual full ratio
+moment is at most \(H^{-.002k}\) of that moment. To prove
+this, retain exactly \(\lceil .95k\rceil\) forest edges and
+record the indexed forest at \(\exp(O(k\log k))=H^{o(k)}\)
+cost. Choose one true book per component, including
+isolated vertices, and extend along each tree. Each edge
+costs at most \(H^{-.023+o(1)}R'_h\) choices for its child.
+Even if a book occurs at many different indices, equality
+adds only one physical choice at a child. Dropping both
+raw-product conditions only enlarges this address count:
+\[
+  (R'_h)^{2k}H^{-(.95\cdot .023-o(1))k}.
+\]
+The relative exponent against the true lower bound is
+\(-.95\cdot .023+.0196=-.00225\). This tests a forest of
+arbitrary degrees, not necessarily a matching or a forest
+chosen from one prescribed prime-occurrence matching.
+
+The two-shore Cauchy estimate itself is not new. The row
+trimming and growing-moment use also cover graphs not paid
+by the previous numerical criteria. For instance in the
+abstract singleton permutation model above, take one
+marked heavy edge of mass \(.385\) at every vertex,
+equally split between shores, and remaining diffuse degree
+\(L^{.42-o(1)}\) at both ends. This gives a forest of \(k\)
+high-overlap edges, but \(S=.385+o(1)\) and large \(D\).
+Even giving the heavy incidences free, the one-sided
+partial route price is at least \(.615\cdot .28-o(1)>.1644\),
+and the diffuse two-wave criterion does not apply. One may
+use a fixed positive fraction of \(k\) permutations per
+shore of diffuse mass \(.807\); the older block-price proof
+with \(\eta=.345\) gives cost at least
+\(.807\cdot .345/1.5-o(1)>.1644\). Here the maximum parallel
+edge multiplicity is \(O(\log L)\) with probability tending
+to one, by the same binomial union bound, sufficient for
+diffuseness and the stated degree. This is a comparison
+of sufficient criteria only and does not realize this
+graph with actual smooth books. No such forest has been
+forced in the general high-address remainder, and the
+original S01 bound remains open.
