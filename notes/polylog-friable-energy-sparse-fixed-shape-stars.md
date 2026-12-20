@@ -551,3 +551,87 @@ so its normalized term is paid on the original
 reduces the actual remainder to \(C_{\rm mid}\); it
 does not give a bound on that remainder or establish
 the near-critical hypothesis.
+
+## 7. Two translations of one actual nine-slot shape
+
+Return to the sample clock range \(b\in[.0669,.0671]\)
+of §§2–6, with the same actual macro squarefree stock,
+height cuts and original graph. The retained short-root
+and coprimality conditions are not moved between axes.
+We improve the side-autocorrelation cutoff in §5, now by
+counting both genuine placements of one common shape
+instead of paying a separate \(h\)-menu.
+
+For a fixed affine nine-slot shape, require that every
+root is at least \(H^{.999}\) and each of its 36 internal
+pair gcds is at most \(H^\zeta\), \(\zeta=.00003\). The
+selection in §2 gives a cap \(H^\xi\) with \(\xi=.001\):
+take \(\gamma=.997\), so the progression exponent is
+at most \(.0008662\), and the probability exponent for
+one chosen start is at most
+\[
+   \tfrac13-6b\cdot .998+
+         b(\gamma+36\zeta)/(1-.005)
+   \ \le\ -.0001567 .
+\]
+As before the .998 lower-root exponent allows the upper
+height dyad. All inequalities are uniform on this
+clock interval. A sufficiently large fixed selection
+length absorbs the \(O((H')^8)\) actual shape addresses
+and gives the same type of simultaneous good event as
+in §2. Its exponential exceptional probability is paid
+against the same original normalized positive subcount.
+
+Fix \(h\) and two ordered left books with starts \(x,x+d\),
+with \(d\ne0\). Keep the real \(M\) common neighbors
+of §5, and now choose seven distinct neighbors with
+starts \(x+k_i\). Positivity of the source \(k\)'s gives
+\(k_i>0\) and \(k_i-d>0\), so the nine physical offsets
+\(0,d,k_1,\ldots,k_7\) are distinct. At fixed offsets,
+the lower and upper half of the nine books lie in
+\[
+          x+\{0,d,k_i\}_{i=1}^7,\qquad
+        (x+h)+\{0,d,k_i\}_{i=1}^7 .
+\]
+Their two starting positions recover the original
+\(h\) uniquely and recover all nine books. Thus when
+both halves have small internal gcds there are at most
+\(H^{2\xi}\) ordered starting pairs in the **same**
+deterministic palette and height. This positive
+overcount neither assumes independent halves nor
+introduces a new graph with interchanged gates. If the
+fixed pair is on the right, use the corresponding
+signed offsets for both halves, with the identical argument.
+
+Restrict the chosen side to \(m_D(d)\le H^\sigma\).
+The good part of \(\sum (M)_7\) is at most
+\[
+        H^{2\xi}\sum_{m_D(d)\le H^\sigma}m_D(d)^7
+            \ \le\ H^{2\xi+6\sigma}|D|^2 .
+\]
+No additional \(h\)-menu is present. A bad half has
+a large gcd between two distinct same-\(h\) books, so
+charge the unfiltered \(Z(H)\) and choose the other
+seven books at that very \(h\), at cost \(O(H^{7u})\).
+No cross-half gcd condition is needed for this split.
+
+Since \((M)_2\ll 1+((M)_7)^{2/7}\) and there are \(O(Q)\)
+physical side pairs, Hölder bounds the contribution to
+the four-cycle count on either such side by
+\[
+ O(Q)+O\left(Q^{5/7}
+       (H^{2\xi+6\sigma}|D|^2)^{2/7}\right)
+       +O\left(QH^{2u}(Z(H)/Q)^{2/7}\right).
+\]
+At the same \(Q\le H^{.7488}\) and \(u=v=.22\), take
+\(\sigma=.276\). The good exponent is \(1.18502857\ldots\),
+strictly below the four-cycle budget \(1.1856\) of §5
+(equivalently an edge exponent of \(.74785714\ldots\)).
+Divide the bad term by the original comparison scale
+\(QH^{2u}\) before the fourth root: its relative
+\((Z(H)/Q)^{1/14}\) is paid against the same \(X_B\) by
+height Hölder. The short-root and repeated-book payments
+are unchanged. This now pays the selected cycles with
+\(m_D(d)\le H^{.276}\) on **either** real side; the
+cycles above this threshold on both sides, within the
+remaining conditions of §6, are not estimated here.
