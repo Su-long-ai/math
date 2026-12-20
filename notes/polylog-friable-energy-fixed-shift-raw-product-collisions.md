@@ -396,3 +396,132 @@ three sectors for every matching. The intermediate dispersion
 and expensive owner addresses are not controlled by this
 argument, and no original strict count is bounded by this
 sector decomposition alone.
+
+## Repeated prime owners: a matching-free menu and a hybrid recovery
+
+Keep the actual polarized row and \(k=\lfloor L^{.42}\rfloor\)
+from the preceding section. At prime \(p\) write \(d_p\) for its
+actual exponent in the common raw \(PQ\). Squarefreeness and
+polarization mean there are exactly \(d_p\) distinct owners of
+\(p\), all on its specified prime shore, on each ordered side.
+An owner **set** is the address; recording an occurrence pairing
+as well would count information not needed for this step.
+
+For a selected prime set \(T\) put
+\[
+ C_T=\frac{1}{k\log H}\sum_{p\in T}\log {k\choose d_p}.
+\]
+Fix one entire ordered side, so that its actual \(P,Q,d_p\) are
+known. A mask selecting \(T\) costs \(H^{o(k)}\) since the true
+union has \(O(k\log H/\log L)\) distinct primes. Record the
+owner subset on the other side only. If the selected factors
+give target vertex \(j\) log modulus \(g_j\), the upper count is
+\[
+ R_h^k\, H^{\, k C_T+\sum_j\phi(g_j)+o(k)} .
+\]
+Indeed the assigned lower and upper factors specify one true
+CRT class for the start, and the other endpoint must still be
+complete and present at shift \(h\). One can also record only
+\(\ell_p\le d_p\) actual target occurrences of \(p\), paying
+\(\binom{k}{\ell_p}\). The counts \(\ell_p\) themselves cost
+\(H^{o(k)}\), using \(\prod_p(1+d_p)\le 2^{\sum_p d_p}\) and
+the bound on distinct prime incidences of the actual roots.
+For variable addresses only retain those satisfying the stated
+combined cost.
+
+For instance \(T\) consisting of primes \(p\ge L^{1.49}\) and
+\(d_p\ge L^{.31}\), with \(g_j\ge1\) at every target, costs at
+most \((2\cdot .11/1.49+o(1))k\) beyond \(R_h^k\), since
+\(\log\binom{k}{d_p}\le d_p(\log(k/d_p)+1)\) and the total log
+mass of the selected factors is at most \(2k\log H\).
+The relative exponent against the true full moment is below
+\(-.014k\). This condition involves no choice of prime matching.
+
+### Use known repeated factors before the residual ordering
+
+If all \(p\in T\) have \(d_p\ge L^s\) for some fixed \(s>0\),
+their list and exact multiplicities can instead be recorded
+**without first recording either raw product**. Indeed
+\(\lvert T\rvert \ll k\log H/L^s\), and both the eligible
+prime range and \(k\) are polynomial in \(L\); the list menu
+therefore costs \(H^{o(k)}\). Now record actual owner subsets
+on **both** ordered sides, at cost \(H^{2k C_T}\). Remove
+all occurrences of these primes from the true matching.
+Their log masses \(g_v\) are known at the vertices. For the
+remaining graph let \(D_0,S_0\) be as in the preceding section,
+using only residual incidences, degrees, and edge weights.
+
+The same single-order argument gives the upper exponent
+\[
+ 2 C_T+\mathcal A_T+D_0+\alpha(S_0+.002),
+ \qquad
+ \mathcal A_T=\frac1k\sum_v\int_0^1
+      \phi\bigl(g_v+u(w_v-g_v)\bigr)\,du.
+\]
+All these costs are in units of \(k\log H\).
+At each vertex the known factors and the residual arriving factors
+give one genuine CRT class. The conditional rank mean is now
+\(g_v+u(w_v-g_v)\), and only the residual masses enter the
+variance and the outgoing cost. The \(.002\alpha\) is the same
+incoming-mass bin cost. Enumerate the residual adjacency,
+one combined-cost order, bins and residual outgoing counts
+as before. The preassigned occurrences are never assigned
+again. No \(.0196\) raw-product menu is charged in this upper
+decoder; it stays in the full-moment lower bound.
+
+Here is a conditional parameter range that separates this decoder
+from the single-step numerical criteria. Require \(T\) primes
+\(p\ge L^{1.49},\ d_p\ge L^{.33}\) and \(g_v\in[.40,.41]\)
+at every vertex. Require every residual prime to occur only
+once per side and to be at least \(L^{1.49}\). Its forced
+residual graph should have minimum degree at least \(L^{.19-o(1)}\),
+maximum degree at most \(L^{.19}\), and \(S_0\in[.032,.035]\).
+Use \(\rho\in[.1817,.184]\). Then
+\[
+ C_T\le .41\cdot .09/1.49+o(1),\qquad
+ D_0\le1.60\cdot .19/1.49,\qquad
+ \mathcal A_T\le .225\alpha+.004\alpha .
+\]
+For the last bound compare \(w_v\) to \(2\) by Lipschitz and
+integrate starting at \(g_v=.40\), beyond the flat part of
+\(\phi\). The absolute upper exponent is at most
+\(.330361+o(1)\), versus the full-moment lower exponent at least
+\(.3438-o(1)\), so the relative contribution is at most
+\(H^{-.013k}\).
+
+The residual edges here are mandatory in **every** full matching;
+they imply large components and \(D\ge .25308-o(1)\).
+Nonnegative domination and the triangle inequality give
+\(.032\le S\le .035+.41\). Neither of the preceding matching
+bounds pays at these numerical constraints, even with their
+continuous exponent formulas. Nor does the standalone owner
+menu certify this range: even if all \(T\) addresses were free,
+every recorded residual owner costs \(\log k\ge(.28-o(1))\log p\).
+For each target the best such numerical cost is at least
+\(\min_{z\ge0}(.28z+\phi(.41+z))-o(1)=.1652-o(1)\),
+above \(\rho-.0196\le .1644\). This is a conditional separation
+of the sufficient criteria, not a claim that an actual smooth
+stock realizes the entire parameter range.
+
+For comparison, high multiplicity can sometimes be used by
+**rematching** instead. On the actual known owner sets, use one
+random bipartite scaffold of edge probability \(L^{\epsilon-s}\),
+with \(0<\epsilon<s\). Its maximum degree is
+\(L^{.42-s+\epsilon+o(1)}\). For every selected prime, the
+induced \(d_p\)-by-\(d_p\) graph simultaneously contains
+\(\gg d_p L^{\epsilon-s}\) edge-disjoint perfect matchings:
+the bipartite factor cut condition follows by Chernoff, since
+\(|U||W|\ge d_p(|U|+|W|-d_p)\); for small
+\(j=\min(|U|,|W|)\) with \(|U|+|W|>d_p\), the other side
+has size at least \(d_p/2\) and there are \(d_p^{O(j)}\)
+possible cuts, beaten by \(d_pL^{\epsilon-s}\gg\log L\).
+For larger cuts the tail beats the full subset menu.
+Choose one of the disjoint matchings independently for each
+prime. At a vertex the cross terms in the sum of squared
+edge masses have collision probability \(O(L^{-\epsilon})\);
+individual prime masses are \(O(\log L/\log H)\). Thus the
+selected part can be routed with \(S_T=o(1)\). This can bring
+less expensive residual profiles back into the preceding
+\(D/S\) bound, but it cannot erase any of the forced
+single-occurrence edges above. The general intermediate
+matching regime remains open.
