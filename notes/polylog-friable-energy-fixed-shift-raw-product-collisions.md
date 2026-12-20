@@ -116,3 +116,161 @@ products and a nonpermutation polynomial to account for the gap
 when summing over all actual gaps. Neither result forces an original
 four-root collision into this receiver, and the current divisor and
 exponent-assignment costs are not uniform at growing order.
+
+## Allowing genuinely different raw products
+
+For fixed \(m\) there is also a bound for equal **reduced** product
+ratios. Keep the same true roots and common \(h\), and write the
+two raw pairs as
+\[
+ (P,Q)=g(A,B_0),\quad (P',Q')=g'(A,B_0),\qquad (A,B_0)=1 .
+\]
+The name \(B_0\) here is an integer, not the random palette \(B\).
+Anchor the first tuple and set \(d=g'/\gcd(g,g')\). Assume
+\(\operatorname{rad}(g)\le H^\gamma\). Among the primes of \(d\),
+let the product of those in exactly one of \(P,Q\) be at most \(H^u\),
+and the product of those in neither be at most \(H^v\). Primes of \(d\)
+already in both are unrestricted. Exclude permutations as before.
+Either ordering of the anchor may be used at a factor of at most two.
+
+The expectation of this count is at most
+\[
+ H^{\,m(1-4b)/3+(2b/3)\gamma+u/6+(1-2b)v/3+o(1)} .
+\]
+In fact, on one joint dyadic box, fix \(P\) and recover \(g\mid P\)
+and \(\gcd(g,g')\mid g\) with divisor-many choices. The part of \(d\)
+supported on \(P\) has at most \(H^{o(1)}\) choices, because all
+exponents are at most \(m\). Its remaining radical is counted by
+Rankin; let \(u_Q\) denote the log-height of the part of
+\(\operatorname{rad}(d)\) supported only on \(Q\), in units of
+\(\log H\). Thus the menu costs \(H^{(r_P+u_Q+v)/3+o(1)}\),
+using actual dyadic values in the exponent. Now \(g'\) and
+\(P'=g'P/g\) are fixed. Factor the two actual lower products and use
+\[
+ P'\prod_i(T+x_i)-P\prod_i(T+z_i).
+\]
+It vanishes at \(T=0\) and at the true \(T=h\). It is nonzero:
+if \(P\ne P'\) its leading coefficient is nonzero; otherwise
+identical polynomials would imply a permutation. There are at most
+\(m-1\) possible positive shifts. For the upper-product menu, fix
+\(Q\), recover \(Q'\), factor the two actual upper products, and use
+the cross-multiplied polynomial at the true reverse shift \(T=-h\).
+This menu costs \(H^{(r_Q+u_P+v)/3+o(1)}\), where \(u_P+u_Q=u\)
+on the box. The smaller exponent is at most the average.
+
+The radical of the full union is exactly the anchor union plus the
+primes of \(d\) absent from both anchor products. Its log-height is
+\(r_P+r_Q-\log(\operatorname{rad} g)/\log H+v\), with the actual
+value of \(v\) in its dyadic box. Pay its Bernoulli weight once and
+use \(r_P+r_Q\le2m\) and \(1/6-2b/3>0\). This gives the stated
+bound. In particular \(g'\mid g\) has \(u=v=0\) even if the raw
+products actually differ. At \(m=3\), the caps
+\((\gamma,u,v)=(.12,.025,.018)\) give an exponent below \(.7472\);
+the former \(.74578\) bound also holds for \(g'\mid g\) and
+\(\gamma=.30\). Both use the same finite macro integral and
+the same \(X_B\), and do not say arbitrary cancellations are small.
+
+For a finite example with different raw products, take \(h=5\) and
+lower triples \((46,273,402)\), \((69,134,182)\). The two raw
+pairs are \((5048316,5770446)\) and \((1682772,1923482)\);
+the cancellations are \(6\) and \(2\). The twelve roots are distinct
+and squarefree, each lower/upper book is primitive, and every
+prime factor is at most \(139\). This fits \(L=27,\ H=407\)
+and the first triple is an anchor with \(\gamma=.30,\ u=v=0\).
+It shows nonemptiness, not typicality.
+
+## What bounded matching components can and cannot supply
+
+The following is a **conditional exclusion in the growing moment**,
+not its general upper bound. It uses the raw coprime assertion
+proved above, not the claim that small cancellation holds generally.
+
+At the same fixed middle-clock time, take a good actual palette on
+which the ordinary strict energy is at most \(H^{.823}\), and on which
+\[
+ \sum_h C_s(h)\le H^{s(1-4b)/3+.002},\qquad 3\le s\le6 .
+\]
+Here \(C_s(h)\) is the full nonpermutation raw-product count at
+physical \(h\) with coprime raw products, before choosing any
+coloring. The ordinary cap follows from the frozen
+[initial-clock annealed bound](polylog-friable-energy-annealed-initial-clock.md)
+with exponent \(1-8b/3\le.8216\), as used in
+[the actual sparse row estimate](polylog-friable-energy-smooth-gap-pairs.md).
+The fixed-order caps follow from the first assertion of this note.
+Markov, macro upper height dyads and slack give these simultaneous
+caps outside probability \(\exp(-\Omega_{a_0}(L))\). Also require
+\(\log\zeta_B(.0098)\le L^{1.419}\), where \(\zeta_B\) is the
+Euler product on the same actual palette. Its mean Euler log is
+\(O(L^{1.4184})\); exponential Markov with bounded individual prime
+weights gives a still smaller exceptional probability.
+
+Assume, separately, a **true lower bound** \(H^{.7478}\) for
+original positively counted macro strict cross-coprime words
+in a source dyad \(r_B(h)\asymp H^{.22}\), with all roots at least
+\(H^{.999}\). The books are in the literal direction of \(h\):
+\((x,x+h),(x+k_0,x+h+k_0)\), with \(k_0>0\) and
+\[
+ \gcd\bigl(x(x+k_0),(x+h)(x+h+k_0)\bigr)=1.
+\]
+Thus one can color the *lower roots of both books* red and
+the *upper roots of both books* blue. The axis is not transposed.
+The number of source gap addresses is at most \(H^{.383+o(1)}\)
+by the ordinary cap. A fair global coloring of the actual palette
+admits each such word with probability \(H^{-o(1)}\), since it
+prescribes only \(O(L/\log L)\) prime colors and does not prescribe
+conflicting colors. Hence some single actual coloring retains
+\(H^{.7478-o(1)}\) of the source.
+
+Let \(R_h\) be the size of the full macro red-lower/blue-upper
+row in this coloring. Rows with \(R_h<H^{.1818}\) carry at
+most \(H^{.7466+o(1)}\) of the retained source. The others have
+\(R_h\ll H^{.22}\); a real dyadic thickness
+\(R_h\asymp H^\rho\), \(\rho\in[.1817,.2201]\), thus retains
+at least \(H^{.7475}\) for large \(H\). Throw out its addresses
+with \(C_s(h)>H^{s\rho-.005}\) for any \(3\le s\le6\).
+The thrown out source is at most
+\[
+ H^{\,\max_{3\le s\le6}[s(1-4b)/3-(s-2)\rho]+.007+o(1)}
+ \le H^{.7450+o(1)} .
+\]
+This bound uses the real row partners as a positive upper bound
+on the discarded words. The fixed-order envelopes were chosen
+before the actual color and apply to it automatically.
+
+On any remaining row, let \(j=\lfloor L^{.42}\rfloor\). Count
+ordered \(j\)-ratio lists on either side of a product collision,
+allowing repeats. In the fixed color, reduced ratio equality
+gives both raw product equalities. Match the occurrences of each
+prime on its own product shore between the two lists, and form the
+bipartite graph on books for any such matching. Every connected
+component preserves both raw products. A component with at most
+six books on each side is balanced: equality of lower products
+and the \(H^{.999}\) to \(H\) root range exclude unequal such sizes.
+The two large-component pools therefore have the same aggregate
+size \(\ell\), even if their individual components are unbalanced.
+
+For a fixed grouping, a balanced small component of size \(s\)
+per side is either a permutation, with at most \(s!R_h^s\)
+choices, or one of the \(C_s(h)\) nonpermutations. The latter
+is impossible for \(s=1,2\) and bounded by \(H^{s\rho-.005}\)
+otherwise. Put no restrictions on the large pools beyond their
+actual row membership. Thus the subset that **admits any matching**
+with \(\ell\le .88j\) has count at most
+\(R_h^{1.88j}H^{o(j)}\): the grouping menu
+\(\exp(O(j\log j))\) counts groupings, not individual prime
+matchings. The full moment is at least
+\(R_h^{2j}H^{-(.0196+o(1))j}\), by Cauchy and the actual
+ratio-label menu \(\Psi_B(H^j)^2\le H^{(.0196+o(1))j}\).
+The subset's fraction is therefore at most \(H^{-.002j}\)
+for large \(H\), since \(.12\cdot.1817-.0196=.002204\).
+
+Equivalently, outside this controlled fraction, **every** matching
+has more than \(.88j\) books per side in aggregate outside the
+small components. This is not a bound for those large components.
+The hypothesis \(H^{.7478}\) was a lower bound on actual source
+mass, not a near-critical upper bound or a claimed forced regime.
+There is no assumption that the coloring is common across times
+or heights. Any dismissal of exceptional palettes in the
+original clock must be on the original bounded positive
+normalized source; it is not a bound for extracted moment
+ratios on bad palettes.
