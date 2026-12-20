@@ -973,6 +973,77 @@ older overlap split. The extension is conditional on the
 true short quotient; it does not force such a quotient
 in the remaining long configurations.
 
+### A true joint modulus from the first book and its quadratic norm
+
+Keep the original positive word \((x,x+h,z,z+h)\), \(z=x+k\),
+in its original cross-coprime orientation. Define
+\[
+ P(v)=v(v+h),\qquad N_x=P(x)+h^2,\qquad
+ M_h=(h,kS),\quad M_N=(N_x,kS),\quad M=M_hM_N .
+\]
+Here \(S=x+z+h\), so \(P(z)-P(x)=kS\). Primitivity gives
+\((h,N_x)=1\), and \(M=(hN_x,kS)\) is an actual divisor of
+the known first-book integer \(hN_x\). It may be rough.
+For the actual thick \(h\)-rows \(r(h)\ge H^{.22}\) the
+branch \(M\ge H^{.074}\) also costs \(O(QH^{-.0003+o(1)})\)
+in the same \(X_B\), with no upper gate on \(Q\) and no
+shortness requirement on \(k/(h,k)\).
+
+Fix the true \(h\) and first book. There are \(H^{o(1)}\)
+divisor choices for \(M\). Modulo \(M_h\) one has
+\(z^2\equiv x^2\), with unit roots and at most two classes
+per odd prime power and four per power of \(2\).
+Modulo \(M_N\) one has \(P(z)\equiv-h^2\); both \(z,z+h\)
+are units at each of these primes. The discriminant of
+\(P(z)\equiv P(x)\) satisfies
+\((2x+h)^2\equiv-3h^2\pmod{M_N}\).
+There are at most two simple roots at each prime power
+away from \(2,3\): \(N_x\) is odd, and if \(3\mid N_x\)
+then \(x\equiv h\not\equiv0\pmod3\) and \(v_3(N_x)=1\),
+as follows by substituting \(x=h+3j\).
+Thus there are \(H^{o(1)}\) actual unit lanes modulo \(M\).
+
+Each lane has \(O(1+H/M)\) consecutive indices. The fresh
+support proof above applies verbatim to a step not dividing
+\(h\) when **both** root classes are units: each overlap
+divisor is coprime to the step, and the exact overlap
+congruences use the same index for both roots. The polynomial
+menu of progressions includes \(M=O(H^3)\).
+Since \(M\ge H^{.074}\) gives the \(.926\) index scale,
+the \(.2197\) cap and the same thick-row first moment
+give the claimed payment. This uses one modulus for the
+actual two roots, not a product of independently estimated
+classes or a transferred orientation.
+
+For a finite arithmetic separation put \(F_1=2^{52}\),
+\(F_2=5^{22}\), \(S=F_1F_2+2\), and take
+\[
+ x=1+1153945922893107 F_1,\qquad
+ u=1+2242792615503034 F_2,\qquad
+ z=S-u,\qquad H=S-x .
+\]
+The four distinct primes \((x,H,u,z)\) have Pocklington
+bases \((5,3,2,2)\), respectively, with known prime-power
+parts \(F_1,F_1,F_2,F_2\) of their predecessors.
+Take \(h=u-x,\ k=z-x\). The smallest root exceeds \(H^{.999}\).
+The actual gcds \((h,k),(h,S),(k,S)\) are \(2,2,6\), and
+the four corresponding reduced \(h\) and \(k\) quotients
+exceed \(H^{.926}\). In the
+[older joined square/diagonal modulus](polylog-friable-energy-opposite-diagonal-content.md)
+the value of \(M_*\) is \(15\) (prime-to-\(6\) \(T=5\),
+odd \(R=1\), \(D_2=3\), and all root gcd factors are \(1\)).
+Here \(M_h=2,\ M_N=183\), and
+\(183^{500}<H^{37}<366^{500}\): neither new factor alone
+reaches the threshold. This is genuine finite arithmetic
+in the full squarefree palette through \(y=H\), for instance
+with \(L=H^{2/3}\) and finite macro parameter
+\(a=\log H/(2L)\). Even the actual row obeys \(r(h)>H^{.22}\):
+excluding the multiples of prime squares on either
+translated leg gives \(r(h)\ge 3(H-h)/98-2\sqrt H\).
+The example does not assert a typical random palette,
+asymptotic mass, or that the long-quotient remainder must
+have large \(M\).
+
 ## 10. All three actual axes in the nine-slot comparison
 
 **This pays whole dyads on the indicated actual near-critical
