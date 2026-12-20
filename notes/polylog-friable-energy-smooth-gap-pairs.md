@@ -401,3 +401,149 @@ replayed 30 combined progression product/Cauchy banks and 4,876
 literal unit positions. The abstract translated-stock inverse and
 its normalization were checked separately; the finite ledger does
 not prove the asymptotic bound.
+
+
+## 6. A growing-rank inverse bound by simultaneous axis covers
+
+20 December 2026 UTC. **A genuinely growing modulus rank for the
+nonzero-gap first moment.** This uses the same fixed-power energy
+input as above, not a new fourth-moment bound.
+
+For fixed \(C>0\) and \(0<a<1/2\), put \(L=\log T\) and take
+any integer \(2\le m\le(\log L)^a\). There is a fixed \(c>0\)
+such that for all sufficiently large \(T\), uniformly in
+\(y\le C(\log T)^{3/2}\) and \(A\subseteq\mathcal S(T;y)\),
+\[
+  \sum_{\substack{q\ge T^{1/m}\\ q\ \mathrm{smooth}}}
+     \#\{(x,x')\in A^2:x\ne x',\ q\mid x-x'\}
+        \ll T^{2/3}\exp(-cL/m^2).                              \tag{4}
+\]
+Only \(q\le T\) can occur. The bound is for actual divisor
+multiplicity; it also bounds the same pair union with the
+label forgotten.
+
+Write \(Q=T^{1/m}\), \(B_1=Q^{1/3}\), \(M=(T/Q)^{1/3}\),
+and \(R=C_0L/\log L\), with \(C_0\) large enough for the
+fixed-cutoff Rankin, AP and divisor estimates used above.
+In particular the latter divisor estimate is uniform up to
+\(T^{O(1)}\). It suffices first to treat the true bank
+\(Q\le q\le yQ\). Supposing its first moment is at least
+\(T^{2/3}e^{-F}\), take \(F=c_0L/m^2\) with a sufficiently
+small fixed \(c_0>0\).
+
+Call a residue heavy at its actual \(q\) if it contains at
+least \(M\exp(-C_1(F+R))\) elements of \(A\), and let \(S_q\)
+be the actual roots in these residues. The bank has at most
+\(B_1e^{O(R)}\) labels, each residue has at most \(Me^{O(R)}\)
+roots, and \(|A|\le T^{1/3}e^{O(R)}\). Consequently the
+light residue contribution is at most half the assumed
+first moment for large fixed \(C_1\). The heavy incidences
+then satisfy
+\[
+  \sum_q|S_q|\ge T^{1/3}B_1e^{-O(F+R)},\qquad
+  |S_q\bmod q|\le B_1e^{O(F+R)} .
+\]
+
+**Control the total LCM loss.** For \(s=m+1\), convexity
+on the actual root degrees gives
+\[
+ \sum_{q_1,\ldots,q_s}\left|\bigcap_i S_{q_i}\right|
+     \ge T^{1/3}B_1^s e^{-O(s(F+R))}.
+\]
+Let \(g_i=\gcd(q_i,\operatorname{lcm}_{j<i}q_j)\), with
+the empty LCM taken to be \(1\). For each fixed prefix,
+its LCM is of size \(T^{O(1)}\). For a fixed
+\(0<\theta\le1/3\), the true smooth quotient count gives
+\[
+ \sum_{Q\le q_i\le yQ,\ q_i\ {\rm smooth}}g_i^\theta
+ \le B_1e^{O(R)}
+      \sum_{d\mid\operatorname{lcm}_{j<i}q_j}d^{\theta-1/3}
+ \le B_1e^{O(R)}.
+\]
+Only actual \(d\le yQ\) can contribute before enlargement.
+Iterating bounds the tuple product moment. Markov, now
+also bounding each tuple's true root multiplicity by
+\(|A|\), pays the tuples with
+\(\log\prod_i g_i>C_2s(F+R)\). Choose \(C_2\) large
+enough, then choose a remaining tuple whose intersection
+still has at least \(T^{1/3}e^{-O(m(F+R))}\) actual roots.
+
+Prime by prime, \(\prod_i g_i=\prod_i q_i/\operatorname{lcm}_i q_i\).
+Keep each full maximal prime power in one lane that has
+it. This gives coprime \(q_i'\mid q_i\) with that exact
+total loss and no further pairwise pruning. With the
+choice of \(F\), all \(q_i'>1\), because
+\(m(F+R)\ll L/m\) with arbitrarily small fixed constant
+when \(c_0\) is sufficiently small.
+
+**Use the largest surviving modulus as the last projection.**
+Reorder the retained tuple so \(q_s'\) is largest, and set
+\(D=\prod_{i\le m}q_i'\). Then
+\(D\ge T\exp(-O(m(F+R)))\). An actual root has the exact CRT
+address \(x=\sum_{i\le m}(D/q_i')u_i-kD\) with
+\(0\le u_i<q_i'\). Fixing the one actual integer \(k\)
+costs at most \(O(m+T/D+1)\) choices.
+No quotient intervals in the individual axes are needed:
+\(u_i<q_i'\le q_s'\), and \(D/q_i'\) is a unit modulo
+\(q_s'\). The last projection therefore has at most
+\(B_1e^{U}\) restricted sums, where \(U=O(F+R)\), with
+each axis injective in that last modulus. Each original
+axis menu also has size at most \(B_1e^U\).
+The retained actual address graph \(\Gamma\) has at least
+\(B_1^m e^{-J}\) edges for \(J=O(m(F+R)+\log m)\).
+Distinct retained addresses reconstruct distinct actual
+roots.
+
+**Choose all low-doubling blocks from covers of the original graph.**
+For axis \(i\) of menu size \(M_i\), call its vertices active
+if their degree in this original \(\Gamma\) is at least
+\(|\Gamma|/(2mM_i)\). Inactive vertices cost at most
+\(|\Gamma|/(2m)\) edges on that axis. Until the uncovered
+active menu on an axis has size at most
+\(B_1e^{-J-(m-1)U}/(4m)\), the original edges hitting it
+number at least \(B_1^m e^{-O(J+mU+\log m)}\).
+Freeze all but this axis and any one other axis in a
+true fiber with at least \(B_1^2e^{-O(J+mU+\log m)}\)
+edges, by averaging over the actual other coordinates.
+Its restricted sums lie in at most \(B_1 e^U\) residues
+of \(q_s'\). Cauchy on sums, then Cauchy between the two
+ordinary additive energies, gives near-cubic energy on
+the active axis subset in this fiber. The other axis
+costs at most \(B_1^3e^{3U}\). The same fixed polynomial
+two-set BSG estimate as above gives a block of that
+uncovered axis of size at least
+\(B_1e^{-O(J+mU+\log m)}\) with sumset at most
+\(B_1e^{O(J+mU+\log m)}\). The sumset is in true integer
+coordinates at a factor at most \(2\) from the modular
+bound, since the axis lies in \([0,q_s')\); unit
+multiplication does not change the modular size.
+
+Continue on the uncovered part of this axis, always reading
+degrees and fibers in the **same original graph**, without
+restricting later axes to previously chosen blocks. This
+uses at most \(e^{O(J+mU+\log m)}\) blocks per axis.
+Its final uncovered active vertices cost at most
+\(|\Gamma|/(4m)\) edges by the maximum degree bound
+\((B_1e^U)^{m-1}\). A union bound over axes leaves at least
+\(|\Gamma|/4\) actual edges simultaneously covered. Now
+pigeonhole one combination of actual blocks. Their
+integer linear reconstruction has sumset at most the
+product of the block sumset sizes, and yields a genuine
+subset of \(A\) with both log-size and log-sumset deficits
+bounded by \(O(mJ+m^2U+m\log m)\). This simultaneous
+choice avoids the exponential loss from successively
+running BSG on smaller and smaller graphs.
+
+The resulting true additive energy is at least
+\(T\exp(-O(m^2(F+R)))\). As \(m^2 R=o(L)\), this contradicts
+the fixed-power upper \(O(T^{1-\eta_0})\) for sufficiently
+small fixed \(c_0\). This proves the bank estimate. For an
+arbitrary larger actual smooth \(q\mid(x-x')\), choose a
+genuine smooth prefix divisor in \([Q,yQ]\); each fixed
+nonzero gap has at most \(e^{O(R)}\) original divisor
+labels. Since \(R=o(L/m^2)\), the transfer proves (4).
+
+This is a growing-rank **absolute first-moment** estimate.
+It does not pay the smaller \(e^{L^{.89}}\)-type divisor
+scale or give a relative estimate for the same-gap square
+in the strict cross-coprime receiver of S01.
