@@ -904,6 +904,75 @@ to \(h\) in §9 are all long, because the supplied step
 here need not divide \(h\). Neither a short intergap
 quotient nor coverage of all long donors is asserted.
 
+### Longer true quotient windows by charging only fresh support
+
+Keep the sample clock band and both true roots of a primitive
+\(h\)-book at least \(H^{.999}\). Fix an actual step \(q\mid h\),
+a start class modulo \(q\), and a window of \(O(H^\eta)\)
+consecutive indices in that class, \(0<\eta\le1\). Primitivity
+makes both root classes units modulo \(q\) (including \(q=1\)).
+For fixed \(\eta,\epsilon>0\) the number of books in each such
+window is at most
+\[
+ H^{c_{\rm loc}(\eta)+\epsilon},\qquad
+ c_{\rm loc}(\eta)=
+  \max\{0,\eta/3-.0446(1.996-\zeta)\}.
+\]
+This holds simultaneously on the same actual palette outside
+an exception of probability \(\exp(-\Omega_a(L))\).
+
+Use the moment and exact fresh-support accounting of §15,
+but with the *index length* of §9. At each step, for the
+actual previous product \(P\) fix the two divisors
+\(\gcd(x,P),\gcd(x+h,P)\) at subpower cost. Their lcm \(D\)
+is the exact overlap of the new squarefree support and is
+coprime to \(q\). Consequently it gives a single compatible
+class of indices modulo \(D\), or no indices. Put
+\(\Gamma=\log_H D\). The full frozen progression count is
+\(H^{(\eta-\Gamma)_+/3+o(1)}\): divide the actual nonunit
+gcd of the resulting physical residue and step, keeping
+\(O(1+H^\eta/D)\) indices. Independently of whether the same
+prime appeared in several earlier books, its flag is paid
+only on first appearance. The successive fresh flags thus
+contribute at most
+\(H^{-.0446(1.996-\zeta-\Gamma)_++o(1)}\), using the
+macro cutoff on the upper height dyad. The sum of the two
+exponents is nonincreasing up to \(\Gamma=\eta\) and is at
+most zero thereafter. Fixed bins and a sufficiently large fixed
+moment, as in §15, absorb the polynomial menu of true \(h,q\),
+classes, window starts and upper height dyads. This is not
+an independence estimate between the two roots of a book.
+
+At \(\eta=.926\) the local exponent before the fixed error
+is \(.219646404\ldots\), so use \(H^{.2197}\).
+In the *original* strict cross-coprime direction, take
+\(h,k>0\) and restrict to the actual gate
+\[
+ r(h)\ge H^{.22},\qquad 0<k/\gcd(h,k)\le H^{.926}.
+\]
+Fix the true \(h\) and the first primitive \(h\)-book.
+The real \(q=\gcd(h,k)\) is a divisor of \(h\), and the
+other start is in precisely this index window in the
+first start's class modulo \(q\). Keep the original
+orientation, not the \(h,k\) transpose. The number of
+choices for the second true book is at most
+\(H^{.2197+o(1)}\), including the divisor menu. Since
+\(\sum_{h:\,r(h)\ge H^{.22}}r(h)\ll QH^{-.22}\) in the
+same stock, this subcount is \(O(QH^{-.0003+o(1)})\)
+without an upper gate on \(Q\). In the §18 seven-book
+count the same quotient restriction on a specified
+true cross edge similarly gives \(O(QH^{1.0997+o(1)})\)
+under that count's original hypotheses: fix the other
+six books and use the \(O(QH^{-.44})\) true \(h\)-menu.
+The exceptional palettes are paid after normalization
+of the original word subcount by the same \(X_B\).
+
+This extends the direct \(.888\) index window above, for
+which the same budget at \(.926\) does not work with the
+older overlap split. The extension is conditional on the
+true short quotient; it does not force such a quotient
+in the remaining long configurations.
+
 ## 10. All three actual axes in the nine-slot comparison
 
 **This pays whole dyads on the indicated actual near-critical
