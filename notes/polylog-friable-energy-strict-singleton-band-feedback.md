@@ -1643,3 +1643,182 @@ exceeding this comparison loss (for example exponent
 \(\nu>\kappa-b\) on that clock scale) pays the corresponding
 fourth root. Neither the free deletions nor the window
 transfer proves such a contraction.
+
+## 13. An annealed comparison for the same arbitrary positive receiver
+
+**A denominator comparison, not the missing count.** At the sample
+\(\lambda=.748\), \(t\asymp L^{-.067}\) of §12 put
+\(U=L^{.6194}/\log L\). In the same squarefree stock, for every actual
+nonnegative receiver \(Y_{\cal B}\le X_{\cal B}\) (including the
+height-windowed one of (22)), 
+\[
+ \begin{split}
+ {\bf E}_t\frac{Y_{\cal B}}{X_{\cal B}}
+ &\le e^{O(U)}\frac{{\bf E}_tY_{\cal B}}{{\bf E}_tX_{\cal B}}
+          +e^{-cL^{.62247}/\log L},\\
+ {\bf E}_t\frac{Y_{\cal B}}{X_{\cal B}}
+ &\ge e^{-O(U)}\frac{{\bf E}_tY_{\cal B}}{{\bf E}_tX_{\cal B}}
+          -e^{-cL^{.62247}/\log L}.
+ \end{split}                                                   \tag{24}
+\]
+Here \(c>0\) is fixed and the estimates are uniform on the indicated
+time dyad. A fixed polynomial-in-\(L\) bound instead of \(Y_{\cal
+B}\le X_{\cal B}\) only changes \(c\) in the additive errors. Thus
+the normalization cost in (24) is \(e^{o(Z_t)}\) and the errors
+are \(e^{-\omega(Z_t)}\) at this sample. No small annealed ratio
+on the right of (24) is proved. All strict margins persist for a
+sufficiently small fixed interval around the sample exponents.
+
+### Present jumps, projected energies, and three free flags
+
+Let \(J\) consist of allowed primes at least \(P\), and initially
+freeze the flags outside \(J\). Write \(X=X_{\cal B}\),
+\(f=\log X\), \(\rho=t/(1-t)\), and \(D=C L/\log L\).
+For a present \(p\in J\) put
+\[
+ d_p=f({\cal B})-f({\cal B}\setminus\{p\}),\qquad
+ a_p=1-e^{-d_p}.
+\]
+Use zero for absent \(p\). The probability \(a_p\) counts literal
+strict words whose support contains \(p\), with the original
+\(X_{\cal B}\) in the denominator; \(D_*\) makes no contribution.
+Consequently \(\sum a_p\le D\). The true finite jump bound of §10
+gives \(0\le d_p\le K\ll P^{-\lambda/4}\).
+Use the probability tilt \(d{\bf P}_s=X^s d{\bf P}_t/{\bf E}_tX^s\).
+
+Fix any actual selection \(S=S({\cal B})\subseteq{\cal B}\cap J\)
+of size at most \(M\), and put \(G_S=\sum_{p\in S}P_pF_{\cal B}\)
+at the actual height \(H\), with \(P_p\) the additive projection
+of §11. Its literal coefficient is the number of marks in \(S\)
+on that root. Each arm \(P_pF_{\cal B}\) is the true dilation of
+the squarefree stock in \({\cal B}\setminus\{p\}\) at \(H/p\).
+Positivity of the single-slot count and joint Hölder give
+\[
+ \left(\sum_{p\in S}a_p\right)^4\ll
+        X^{-1}\int|G_S|^4\,d\theta\,H^{-\lambda}dH/H.
+\]
+This holds with the strict numerator, since its support incidence
+is bounded by the sum of the four slot incidences and the full
+energy differs from the strict one only by the separately paid
+diagonals.
+
+Apply the unrestricted four-shift argument of §11 to the distinct
+ordered marks in \(G_S\). Present marks still give own-slot
+periodicity; no condition of absence is needed for this step.
+The ordinary energy sums are \(O(P^{-\lambda}M^4X)\). After actual
+height change \(H/p_i\), each projected energy counts a squared
+row at a literal cofactor difference \(h\) divisible by the other
+three distinct marks. The true \(h=0\) term is handled by the
+\(N^2\) bound and \(D_*\), not by the divisor cap. Orders with a
+repeated mark cost \(O(P^{-\lambda}M^3X)\) by joint Hölder.
+
+In a literal nonzero squared row, distinguish these two cases.
+
+* **All three external flags are free.** If none of the four
+  cofactor roots uses any of these marks, remove their three
+  distinct flags \(R\) jointly. The original pair of cofactor
+  books with its true \(h\) is still present. With
+  \({\cal B}'={\cal B}\setminus R\), the Bernoulli ratio is
+  \(\rho^3\). In the tilted normalized integral the weight is
+  \(X_{\cal B}^{s-1}\). This is bounded by \(X_{{\cal B}'}^{s-1}\)
+  for \(s\le1\); for \(s>1\) it costs only \(e^{3(s-1)K}\).
+  Enlarge positively, after the actual substitution \(H/p_i\),
+  to the full \({\cal B}'\)-stock with upper cutoff \(V\).
+  The recovered \(h\ne0\) gives at most \(D^3\) choices of ordered
+  \(R\). For each such choice the own mark \(p_i\) has at most
+  \(M\) choices in the **original** \(S({\cal B}'\cup R)\);
+  the enlarged integral is already independent of \(p_i\).
+  Thus there is no menu over the possible adaptive sets \(S\).
+  The cost in expected projected energy divided by \(X\) is
+  \(O(P^{-\lambda}M D^3\rho^3)\) under \({\bf P}_s\) for
+  \(|s|K\le c_1\).
+
+* **Some external flag is occupied.** Specify one such position.
+  Its prime \(p\mid h\) divides both ends of one of the two actual
+  cofactor pairs. With \(r_p(h)\) denoting that subcount, use
+  \(2r_p(h)r(h)\) and count the other two external labels by
+  \(D^2\). Cauchy over \(p,h,H/p_i\) uses
+  \(\sum_p\int\sum_h r_p(h)^2\ll |J|P^{-\lambda}X\),
+  by genuine further division of the occupied pair, and
+  \(\sum_p\int\sum_{h\ne0:p\mid h}r(h)^2\ll DX\).
+  Its relative cost against \(P^{-\lambda}M D^3X\) is therefore
+  \(O(P^{-\lambda/2}\sqrt{|J|/D})\), pointwise in the actual
+  palette. This is \(O(\rho^3)\) in the range used here.
+
+Applying the weights \(1/6,1/12\) of the ordinary row in §11,
+now also in the same tilted expectation, gives
+\[
+ {\bf E}_s\left(\sum_{p\in S}a_p\right)^4
+       \ll P^{-\lambda}M^3 D\rho.
+\]
+The repeated-mark terms fit since \(D\rho\gg1\); the true
+projected zero terms are exponentially smaller by the displayed
+regularizer budget in §11. Take \(S\) to be the largest \(j\)
+actual incidences. The \(j\)-th ordered incidence satisfies
+\[
+ {\bf E}_s a_{(j)}^2 \ll
+ \min\{D^2/j^2,\ P^{-\lambda/2}D^{1/2}\rho^{1/2}j^{-1/2}\}.
+\]
+Sum at the crossover \(j=D P^{\lambda/3}\rho^{-1/3}\) and use
+\(d_p\le(1+O(K))a_p\). The result is
+\[
+ {\bf E}_s\sum_{p\in J}d_p^2
+       \ll D P^{-\lambda/3}\rho^{1/3}.                         \tag{25}
+\]
+This is a tilted *present* jump bound obtained from the whole
+fourth moment before sorting, rather than from the first moment
+of the incidences.
+
+### Whole-palette comparison
+
+For (24), first freeze only the primes up to \(L^{1/2}\), and use
+\(P=L^{1.455}\) in (25). Its top contribution is
+\(O(L^{.6148867}/\log L)\). The occupied alternative above is
+indeed smaller than \(\rho^3\), since
+\(-1.455\lambda/2+1/4<-.201\). Bound the complement between
+\(L^{1/2}\) and \(P\) by the *absent* squared-jump ledger (2) of
+[the marked clock](polylog-friable-energy-squared-marked-clock.md),
+at \(q=1\), summing its genuine dyads below \(P\). The sum with
+the entropy factor \(t\) is
+\[
+ O\left(t\,L^{1/2}P^{(1-\lambda)/2}/\log L\right)
+       =O(L^{.61633}/\log L).
+\]
+Here the squared-valuation sum and polynomial errors in that
+ledger are smaller. No absent ledger is used to replace a
+present one in (25).
+
+For clarity, two-point entropy gives the conditional bound by
+\(\operatorname{Cov}(e^{sf},sf)\). With the present derivative
+this costs
+\(O((1-t)s^2)\,{\bf E}[e^{sf}d_p^2]\); with the absent
+derivative it costs \(O(t s^2)\) times its corresponding
+expectation. These forms use
+\(|1-e^{-s d_p}|\le |s|d_p e^{|s|K_0}\), where all nonfrozen
+primes have \(K_0\ll L^{-\lambda/8}\). Tensorize and use (25),
+first conditioning on the flags off \(J\) and then taking their
+true \(X^s\)-tilted average. Herbst integration yields, with
+\(m={\bf E}f\) in the law conditional on the frozen micro-flags,
+\[
+ \log{\bf E}e^{s(f-m)}\ll s^2 v,\qquad
+ v=L^{.61633}/\log L,\qquad |s|\le c_2 L^{\lambda/8}.
+\]
+In particular \(\log{\bf E}X-m=O(v)\). The tails at \(U\) have
+exponent \(U^2/v=L^{.62247}/\log L\); the optimizing tilt is
+within the stated range. For the upper ratio comparison use
+\(f\ge m-U\) and bound \(Y/X\) by \(1\) on the bad set. For the
+lower comparison use \(f\le m+U\); the omitted \({\bf E}Y\)
+is at most \({\bf E}[X{\bf1}_{f>m+U}]\), with the same
+exponential bound relative to \({\bf E}X\) by the tilt at
+\(s=1+O(U/v)\). This proves both inequalities conditionally.
+
+Finally the true log-jump bound gives maximum log change
+\(O(\sum_{p\le L^{1/2}}p^{-\lambda/4})
+=O(L^{.4065}/\log L)\) when the frozen micro-flags are
+changed. Couple the other flags unchanged; the conditional
+means of \(X\) are thus equivalent within the exponential of
+this range. Average the two conditional inequalities using
+this comparison to the same unconditional \({\bf E}_tX\).
+This yields (24) with the actual \(Y_{\cal B}\), even if its
+window depends on the palette. It does not identify different normalizers, or bound the resulting
+positive integer annealed numerator.
