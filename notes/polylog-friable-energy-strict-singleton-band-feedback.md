@@ -3411,3 +3411,88 @@ interval starts are chosen from the actual Fourier magnitudes;
 they do not force a cover of the remaining high sites by such
 progressions or decompose physical cross-coprime words by angle.
 The unmarked general high-amplitude receiver and S01 remain open.
+
+## 23. Two paid multiplicative modes of the literal square sieve
+
+**Signed components only.** Work at a prescribed \(V^\eta\le H\le V\)
+with fixed \(\eta>0\), the same frozen \(y\), \(L=\log V\),
+\(t=L^{-b}\), and \(\alpha=(1-2b)/3\). Here \(b\) is in the
+usual middle dyad near \(.067\). No actual energy hypothesis or
+replacement of \(X_B\) is used. Let \(f(n)=t^{\omega(n)}\)
+on the allowed squarefree stock, zero otherwise.
+
+In an original strict word with true \(0<h\le H\), each book
+\((x,x+h)\) is primitive. Keep the first complete book and put
+\(P=z(z+h)\) on the second. The latter is a squarefree smooth
+integer, \(P\le H^2\), and \(h^2+4P=(2z+h)^2\).
+For a given \(h,P\), a positive completion \(z\) is unique.
+If the two actual same-shore gcds have product \(H^{o(1)}\)
+uniformly, the literal union weight is at most \(H^{o(1)}\)
+times the four-fold product of \(f\) (the correction is exactly
+\(t^{-\omega(AB)}\), with \(A,B\) the same-shore gcds).
+Use nonnegative weight \(w(h,P)\), bounded above by
+\(f(P)\sum_x f(x)f(x+h)\), preserving any original gate on genuine
+squares by a prime-selector-independent positive extension.
+In particular \(\sum_{h,P}w(h,P)\ll H^{4\alpha+o(1)}\).
+Neither the zero \(h\) nor a substitute modular difference is used.
+
+Take the same bank of primes \(\mathcal P\subset[H^\nu,2H^\nu]\),
+\(\nu=.41\), with \(|\mathcal P|=H^{\nu+o(1)}\).
+For \(p\in\mathcal P\) let \(\eta_p\) be its quadratic character and
+\(K_p(h,P)=\eta_p(h^2+4P)\). A true square misses only \(O(1)\)
+of the prime tests, since \(0<h^2+4P\le5H^2\).
+The usual positive upper is therefore \(1+O(|\mathcal P|^{-1})\)
+times the weighted square of the prime average of \(K_p\).
+**The old \(p=q\) diagonal** is at most
+\(\sum w/|\mathcal P|\ll H^{4\alpha-\nu+o(1)}\), already paid.
+Without further estimates the distinct-prime term has only the
+trivial absolute upper \(H^{4\alpha+o(1)}\).
+
+There are two exceptional multiplicative modes, not just a scalar
+mean. For \(P\bmod p\) a unit (always true for \(p>y\)), write
+\[
+ K_p=L_p+U_p,\qquad
+ L_p(h,P)=\frac{-{\bf1}_{p\nmid h}+c_p(h)\eta_p(P)}{p-1},
+ \qquad c_p(h)=
+   \begin{cases}p-1,&p\mid h,\\ -1,&p\nmid h.\end{cases}
+\]
+These are the exact projections of \(K_p(h,\cdot)\) on \(1,\eta_p\).
+For \(p\nmid h\), the two complete sums over \(P\ne0\bmod p\)
+are both \(-1\): the first is a translated character sum with
+one missing point, the second the quadratic-character sum of
+\(P(h^2+4P)\) with two distinct roots and square leading coefficient.
+For \(p\mid h\), \(K_p=\eta_p(P)\) and \(U_p\equiv0\).
+In particular, even when \(p\nmid h\) the nonconstant term
+\(-\eta_p(P)/(p-1)\) is removed, not merely the scalar bias.
+
+Each actual nonzero \(h\) has \(O(1)\) prime divisors in this bank.
+Consequently the distinct-pair averages of \(|L_pU_q|\) and
+\(|U_pL_q|\) are \(H^{-\nu+o(1)}\) pointwise, and of
+\(|L_p L_q|\) are \(H^{-2\nu+o(1)}\); use \(|U_p|\le O(1)\).
+The multiplier \(w\) does not depend on the sampled pair.
+At \(b=.067\) this pays these actual off-diagonal terms with
+exponents \(.744666\ldots\) and \(.334666\ldots\), respectively,
+strictly below \(.748\). The \(p=q\) diagonal of a version expanded
+with \(U\) is also \(O(\sum w/|\mathcal P|)\), not an additional
+payment. As a separate truncation, the product of two
+subpower-sized menus of nonexceptional multiplicative characters
+has the same upper \(H^{4\alpha-\nu+o(1)}\): for \(p\nmid h\)
+the normalized coefficient at \(\chi\ne1,\eta_p\) is
+\(\overline\chi(-h^2/4)J(\overline\chi,\eta_p)/(p-1)\), of
+magnitude \(\sqrt p/(p-1)\), with \(J(A,B)=\sum_u A(u)B(1-u)\).
+This last bound does not pay a
+single small menu against an unrestricted other side.
+
+For the original sharp-height positive count the signed term still
+required is
+\[
+ \frac1{|\mathcal P|(|\mathcal P|-1)}
+  \sum_{p\ne q}\ \sum_{0<h\le H,\ P\le H^2}
+         w(h,P)U_p(h,P)U_q(h,P).
+\]
+A fixed-power upper below \(H^{.748}\) for this **whole**
+remaining term would suffice in this small-gcd absolute route.
+It is not obtained by the preceding projections. In particular
+the exact identity from averaging over \(p\ne q\) still leaves
+the full weighted prime-sign variance after the explicit
+diagonal; splitting off these modes does not give a bound on it.
