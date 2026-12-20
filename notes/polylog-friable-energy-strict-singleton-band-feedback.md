@@ -2871,3 +2871,112 @@ source is known to be forced into these near-bank conditions.
 The far-support conclusion (30) is stretched relative to the
 actual shortened stock, and does not fill the fixed-power
 deficit in the main receiver. S01 remains open.
+
+## 21. A pure-prime receiver and a paid long numerator progression
+
+Keep the predetermined macro height of §13, \(V^{a_0}\le H\le V\).
+Let \(f(n)=t^{\omega(n)}\) on the actual allowed squarefree
+\(y\)-friable roots in \([H^{.999},H]\), and zero otherwise.
+Here this is the **deterministic** product-weight upper, not a new
+independent draw for either book. Write \(F(\theta)=\sum_n f(n)e(n\theta)\),
+\(N=\sum f\), \(E=\int|F|^4\), and \(I_2=\sum f^2\).
+Uniformly for \(b=-\log t/\log L\in[.0669,.0671]\), set
+\(\alpha=(1-2b)/3\), \(s_0=.999(2b/3)\). Frozen Rankin and the macro
+lower bound give \(N\le H^{\alpha+o(1)}\) and
+\(I_2\le H^{\alpha-s_0+o(1)}\).
+
+### Exact averaging below the physical height
+
+Let \(D=H^\nu\), with fixed \(0<\nu<1\), and let \({\cal P}\) be
+any nonempty set of ordinary primes in \([D/2,D]\). In this section
+the positive discrete mass is averaged with weight \(1/(|{\cal P}|p)\)
+at a **nonzero** numerator \(a\bmod p\). Then for \(j=1,2\),
+\[
+ T_j:=|{\cal P}|^{-1}\sum_{p\in{\cal P}}p^{-1}
+         \sum_{a=1}^{p-1}|F(a/p)|^{2j}
+ =\left(1-|{\cal P}|^{-1}\sum_{p\in{\cal P}}p^{-1}\right)
+       \int|F|^{2j}+O_\nu\big(N^{2j}/|{\cal P}|\big).               \tag{34}
+\]
+Indeed the coefficient at the genuine integer defect \(k\) is
+\(p^{-1}c_p(k)=\mathbf1_{p\mid k}-p^{-1}\). For \(k=0\) this is
+\(1-1/p\). A nonzero \(|k|\le jH\) has only \(O_\nu(1)\) prime
+divisors in the band. The \(\ell^1\) mass of the physical defect
+coefficient sequence is \(N^{2j}\). No limit in the angular
+variable or identification of a modulo-\(p\) equality with an
+integer equality is made.
+
+For all primes of the band at \(\nu=.41\), the fourth-moment error is
+\(H^{.744934+o(1)}\), and the second-moment error is at most
+\(H^{.167467+o(1)}\). On the *same* grid the portion of \(T_2\)
+with \(|F(a/p)|\le H^{.2517}\) is at most \(H^{.5034}T_1\), hence
+at most \(H^{.747578+o(1)}\). These exponents use the largest values
+over the stated \(b\)-interval. The sample union-to-product debit
+\(H^{.00002}\) still leaves both absolute errors strictly below
+\(H^{.748}\). Thus the high-amplitude receiver may use only this
+finite family of exact prime grids, including the real alias cost.
+
+### Removal of a long translated numerator progression
+
+Fix \(M\ge1\), a positive margin \(\delta\), and coprime positive
+integers \(A,B\) of polynomial height in \(H\), with
+\[
+       1\le M\le D,\qquad A\ge(D/M)H^\delta.
+\]
+These data can depend on \(H\) but the slope \(A/B\) is fixed across
+the prime sample. For every \(p\nmid AB\) take arbitrary \(a_p\bmod p\)
+and retain only numerators in
+\[
+ \mathcal U_p=\{a_p+bAB^{-1}\bmod p: 1\le b\le M\}.
+\]
+An omitted \(p\mid AB\) can be discarded entirely at cost
+\(O(N^4/|{\cal P}|)\), since there are \(O(1)\) such primes.
+The positive mass of the retained portion, with the normalization
+in (34), is at most
+\[
+        O\!\left((M/D)E+N^4/|{\cal P}|\right).                   \tag{35}
+\]
+The constant depends on the fixed heights and margins, not the
+translations. To see this, majorize the true progression with a
+nonnegative smooth compactly supported \(\psi(b/M)\ge1\) for
+\(0\le b\le M\), summing over integer \(b\). Include numerator zero
+if it occurs in this positive enlargement. The discrete coefficient
+at actual \(k\) in the majorant at \(p\) is
+\[
+  {e(ka_p/p)\over p}\sum_{b\in\mathbb Z}
+      \psi(b/M)e(kbAB^{-1}/p).
+\]
+Poisson summation, with the other periods included, bounds its
+absolute value by \(O_J((M/D)(1+M|r_p|/D)^{-J})\) for any fixed
+\(J>1\), where \(r_p\) is the least absolute representative of
+\(kAB^{-1}\bmod p\). The zero defect costs \(O(M/D)\).
+For \(k\ne0\), every fixed integer \(r\) with \(Br-Ak\ne0\) is
+\(r_p\) for \(O(1)\) primes, by divisibility of the nonzero
+polynomial-height integer \(Br-Ak\). Summing the decaying bound in
+\(r\) costs \(O(1+D/M)\) before the factor \(M/D\) and the prime
+average. In the equality case \(Br_p=Ak\), coprimality gives
+\(B\mid k\) and \(|r_p|\ge A\); hence this part costs
+\(O_J((M/D)H^{-J\delta})\). Choose \(J\delta>\nu\).
+Expanding the same \(|F|^4\) against this positive majorant and
+summing the nonzero coefficients proves (35).
+
+For example \(D=H^{.41}\), \(M=\lfloor H^{.395}\rfloor\),
+\(A=\lceil H^{.025}\rceil\), \(B=1\) meet the conditions with
+\(\delta=.009\). This pays a full \(H^{.395}\)-length discrete
+numerator progression per prime, allowing its own translation:
+the \(E\) coefficient is \(O(H^{-.015})\) and the other term is
+\(H^{.744934+o(1)}\). The relative term can be absorbed into the
+full moment using (34), before applying the literal-union debit.
+Equivalently, in the §13 normalized macro integral the strict
+part of the deterministic product-weight \(E\) is bounded by
+the expectation of the same literal strict \(Q_{\cal B}(H)\).
+Its two repeated-book diagonals cost only \(O(I_2^2)\), absolutely
+small on that scale. Thus the comparison uses the **same**
+\({\bf E}_t X_{\cal B}\); it does not replace that denominator by
+a weighted stock cardinality or assert a ratio of random variables
+equals a ratio of expectations.
+
+This is a removal from the positive full-moment upper for the
+strict source, not a pointwise localization of the cross-coprime
+gate. It does not force the remaining high numerators into any
+such progression, allow arbitrary \(p\)-dependent slopes, or bound
+the general high-amplitude grid receiver. S01 remains open.
