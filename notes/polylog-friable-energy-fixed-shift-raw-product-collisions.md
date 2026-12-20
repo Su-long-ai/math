@@ -767,3 +767,87 @@ rule out a different decoder for actual smooth collisions. In
 particular the marked condition has not been forced, and high
 degree with too little cheaply routable mass, hence the general
 growing moment and S01, remain open.
+
+### A forced two-wave seed for diffuse matching mass
+
+There is a further decoder when \(S=o(1)\), without a marked
+edge, a chosen product block, or a small cut. Assume all actual
+primes are at least \(L^{1.49}\) and the true graph has maximum
+degree at most \(L^\xi\). Fix \(f\in(1/1.998,1)\). The number of collisions admitting such a matching is at most
+\[
+ H^{[\,f\rho+(2-f)\xi/1.49+o(1)\,]k}.
+\]
+
+For a fixed true collision select each indexed book on the
+first side independently with probability \(f\). At an
+opposite vertex the available mass from selected neighbors is
+\(G_v=\sum_{u\ {\rm selected}}w_{uv}\), with
+\(\mathbb E G_v=f w_v\ge 1.998 f>1\) and
+\(\operatorname{Var}G_v\le s_v^2/4\), where
+\(s_v=(\sum_{u}w_{uv}^2)^{1/2}\). The mean of \(s_v^2\) on either
+side is \(o(1)\), because \(s_v\le2\) and \(S=o(1)\).
+Chebyshev, summed over the opposite vertices, gives an
+expected \(o(k)\) with \(G_v<1\). The seed size is
+\(fk+o(k)\) with probability tending to one. Markov therefore
+gives a single actual seed set with both properties. This
+sampling is over indexed books in an already fixed true word
+collision, not independent sampling of the original palette
+or its prime factors.
+
+Record the graph, seed set and exceptional opposite indices.
+Fix the \(fk+o(k)\) first-side seeds and the \(o(k)\) exceptional
+opposite books. Route enough of the seeds' true prime
+incidences to each other opposite book to reach modulus \(H\).
+Its same-\(h\) CRT then uniquely determines it. Now the complete
+opposite side is known. Reverse the route on the same actual
+matching to send enough true incidences to each **unseeded**
+first-side book, and recover those books by the same CRT.
+The two stages use disjoint matched occurrence pairs: the
+first is incident to seeded first-side books and the second
+to unseeded first-side books. The stage-two masks are recorded
+and interpreted using the already decoded opposite books.
+Verify both original products and both original complete
+endpoints at every recovered book.
+
+There are \((2-f+o(1))k\) CRT completions, each receiving log
+mass at most \(\log H+O(\log L)\) by stopping at the last
+necessary prime. Thus the total number of sent incidences is
+at most \((2-f+o(1))k\log H/(1.49\log L)\). Each chooses among
+at most \(L^\xi\) destinations. Masks and integer count menus
+are \(H^{o(k)}\): one can record the total number sent in each
+stage before enumeration, and then retain only counts
+satisfying this combined budget. In the second stage the
+number of mask choices is bounded uniformly for every decoded
+first-stage path. This establishes the claimed address bound
+without fixing one whole side in advance.
+
+For \(f=.502,\xi=.249\), the upper exponent is \(.341550313\)
+at the worst \(\rho=.1817\), below the actual full-moment lower
+exponent \(.3438\). The relative exponent decreases with
+\(\rho\), so this pays \(H^{-.002k}\) throughout the row range.
+
+This scope is not a reformulation of the preceding budgets.
+For numerical comparison only, use the permutation model of
+the preceding subsection with **no** heavy matching, with
+\(d=\lfloor .4L^{.249}\rfloor\) permutations per shore, and
+\(.9995/d\) log mass on each indexed edge. Both actual-degree
+exponents of this abstract model tend to \(.249\), and
+\(S=o(1)\), by the same bounded-multiplicity estimate.
+Its full degree cost is at least \(.332-o(1)\), and the
+one-sided partial-address price is at least
+\(.249/1.5-o(1)=.166-o(1)>.1644\) to reach unit mass.
+Even a fractional submission followed by a remaining
+\(\phi\)-charge cannot undercut this price, since
+\(\min(\rho,.166)=.166\) on the sample row range.
+A bounded marked neighborhood cannot supply macroscopic
+mass on these diffuse edges. For the actual prior block
+formula repeat the small-destination argument with
+\(\eta=.248\) and the threshold \(kdL^{-.0004}\);
+\(.249-.0004>\eta\) makes the probability beat the union menu.
+It gives block cost at least
+\(.9995\cdot .248/1.5-o(1)=.165250666\ldots-o(1)>.1644\).
+This separates the named prior numerical criteria, even with
+variable block sizes and local fanout, but does not claim
+that integer smooth books realize the abstract graph. Neither
+diffuseness nor the \(.249\) degree threshold has been forced
+for the general arithmetic remainder.
