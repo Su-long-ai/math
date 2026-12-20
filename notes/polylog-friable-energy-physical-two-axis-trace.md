@@ -414,3 +414,105 @@ in \((x,a,b,v)\) order. The sixteen values are distinct.
 The order-\(1\) products are all \(1\), and \(G\) is
 \(77,65,5,11\), respectively. This only shows the new
 intrinsic condition is different and arithmetically nonempty.
+
+## 7. A joint repeated-prime bound for the eight-root collision
+
+For any positive submatrix \(M\) above, put
+\(\mathcal L=\sum_{h,k}M_{hk}^2\). This is the actual
+collision of two complete \(C_\perp\) words sharing the
+same \(h,k\). The axis cardinalities in (1) also give
+\(C/E\ll\mathcal L^{1/2}/(R_hR_k)\), without the
+16-root trace. At the sample in §4 the baseline
+\(\mathcal L\le F C\ll m^2N^2 R_h^2=H^{.928+o(1)}\)
+uses \(C\ll N^2R_h\) directly, not a smaller assumed
+energy envelope. The relative target is
+\(\mathcal L\ll H^{.900-\epsilon}\). A shared root across
+copies fixes their actual origin displacement \(d\)
+from \(h,k\), costing \(O(Cm^4)\) for all coincidences.
+Within each strict word the four roots are already distinct.
+
+For the eight distinct roots arrange the **four actual
+primitive \(h\)-books** by their starts
+\(x,x+k,x+d,x+k+d\) (each book at start \(u\)
+consists of \(u,u+h\)). Primitivity comes from the two
+original \(C_\perp\) gates. Let \(\Omega\) be the product of
+primes occurring in at least two books, and \(\Omega_{\ge3}\)
+the product for at least three. These are actual primes
+repeated among the eight roots: no prime repeats inside
+one primitive book.
+
+There are three pair partitions of the four books, each
+with two orientations. For an orientation fix the two
+anchor books and let \(\Gamma\) be the product of primes
+that occur in the unknown half and repeat somewhere among
+the eight roots.
+
+* In either adjacent partition the unknown two books are
+  a joint translate of the anchors. A repeated prime
+  meeting the anchors divides their physical root product.
+  One repeated only within the unknown half divides one
+  of the known nonzero differences \(v-u+jh\),
+  \(j=-1,0,1\), where \(u,v\) are the anchor starts in
+  consistent order. Eight-root distinctness keeps these
+  differences nonzero.
+* For the opposite-diagonal partition, fix the actual
+  anchor starts \(u,v\). The unknown starts are
+  \(z,u+v-z\), by the true equal sum of starts. Any repeated
+  prime confined to this unknown half divides one of the
+  **positive known sums** \(u+v+jh\), \(j=0,1,2\).
+  Cross-half repeats still divide the actual anchor product.
+  This uses no new coprimality between the two books of
+  either diagonal, and does not divide by \(2\).
+
+In all cases \(\Gamma\) is a divisor of a nonzero
+polynomial-height integer fixed by the anchors. Choosing
+one genuine divisible unknown slot per prime of \(\Gamma\)
+costs only \(4^{\omega(\Gamma)}=H^{o(1)}\). Its coefficient
+in the scalar start coordinate is \(1\) or \(-1\); CRT
+therefore puts that actual coordinate in one progression.
+It may be chosen as one of the unknown physical roots.
+The nonunit normalization and same-stock cap in §6 apply.
+The other three roots are forced, and the resulting
+labelled books restore \(x,h,k,d\) in the original gates.
+Enlargement drops restrictions only on a positive upper.
+The total anchor weight for **each** orientation is at most
+\(\sum_{h\in D_h}r(h)^2\ll N^2 R_h\); there is no second
+menu for the true axes. Thus for \(\Gamma\ge H^\gamma\)
+the original eight-root collision mass is at most
+\[
+ H^{o(1)}N^2R_hm^4(1+H/H^\gamma)^{1/3}
+      \ll H^{.952-\min(\gamma,1)/3+o(1)} .
+\]
+
+A prime in exactly two books straddles two of the three
+partitions, so occurs in both orientations of those two
+and in only one orientation of the third. A prime in at
+least three books straddles all three. Consequently the
+product of the six genuine moduli is **exactly**
+\(\Omega^5\Omega_{\ge3}\). With a fixed positive margin,
+\[
+       5\log_H\Omega+\log_H\Omega_{\ge3}>.936
+\]
+pays the actual \(.900\) target: some orientation has
+\(\log_H\Gamma>.156\). In particular \(\log_H\Omega>.1872\)
+suffices; the two adjacent partitions alone would only
+give the uniform \(.208\) threshold by this argument.
+This combines overlap primes across two same-axis words
+and three partitions, not the old
+[three-pair lcm](polylog-friable-energy-red-blue-mixed-cubic-overlap.md)
+or the [one-cube near-relation](polylog-friable-energy-weighted-cube-near-relations.md)
+restriction. No large \(\Omega\) is forced.
+
+For a finite check in the complete squarefree stock of
+\([640,2304]\) with cutoff \(113\), take \(h=122,k=986,d=308\).
+The four labelled \(h\)-books are
+\((777,899),(1763,1885),(1085,1207),(2071,2193)\).
+Both original gates hold. Here \(\Omega=69002745\) and
+\(\Omega_{\ge3}=1\); the largest diagonal-oriented modulus
+is \(23000915\), against \(4058985\) for the adjacent
+partitions. This only checks that the partitions really
+differ on genuine words. The entire calculation is for
+the product of the two actual word weights. Applying §4's
+correction separately to each word does not justify a
+single literal eight-root union weight when primes are
+shared **between** the two copies.
