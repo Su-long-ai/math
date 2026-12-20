@@ -136,3 +136,112 @@ argument in the central clock interval. Also,
 \(\exp(L^{.622})\) is a stretched-log scale: neither
 bound forces the near-\(H\) joint gap radical used in the
 [separate positive exterior estimate](polylog-friable-energy-fresh-gap-radical-union.md).
+
+## 4. Backward charging pays the actual late clock
+
+This section pays the **original positive increments**, not the
+Cauchy majorant for them or its mixed correlation \(Z_{{\cal B},P}\).
+In particular the conclusion here does not improve (1) as an upper
+bound for the positive receiver.
+
+Fix the same squarefree palette universe, \(V,y,\lambda,D_*\).
+Let \(a(w)\) be the finite weight of an actual ordered strict word,
+now integrated up to \(V\) at its **actual** largest root \(M(w)\):
+\[
+ a(w)=\int_{M(w)}^V H^{-\lambda}\frac{dH}{H}.
+\]
+The word has nonzero gap and two distinct witnesses. The exact norm
+is \(X_B=D_*+\sum_{\operatorname{supp}w\subset B}a(w)\),
+where \(\operatorname{supp}w\) contains the actual distinct prime
+divisors of its four roots. For \(p\notin B\) write
+\(R_p(B)=X_{B+p}/X_B\). We have, uniformly,
+\[
+  0\le R_p(B)-1\ll p^{-\lambda/4}.                              \tag{4}
+\]
+Indeed the squarefree stock after adjoining \(p\) is precisely
+\(A_B(H)\sqcup pA_B(H/p)\) (the second part is empty for \(H<p\)).
+Minkowski for the joint circle and finite height \(L^4\) norm gives
+a norm factor at most \(1+p^{-\lambda/4}\), using the upper endpoint
+\(V/p\) in the rescaled term. The nonnegative strict increase is at
+most the full energy increase because the two trivial diagonals
+are monotone. Their original integrated weight is absorbed in the
+same \(D_*\), so the starting full energy is \(O(X_B)\).
+In particular \(R_p-1\ll\log R_p\) and
+\(\log R_p\ll 1-1/R_p\), including when the old strict count is zero.
+
+Let \(F(t)={\bf E}_t\log X_B\) for the actual Bernoulli clock.
+Differentiating this finite expectation, and then conditioning on the
+flag of \(p\), yields the exact present-side formula
+\[
+ F'(t)
+ =\frac1{1-t}{\bf E}_t\sum_{p\notin B}\log R_p(B)
+ =\frac1t{\bf E}_t\sum_{p\in B}\log R_p(B-p)
+ \quad (0<t<1).
+\]
+For an actual \(B\), the sum of present deletions counts each word
+once for every prime in its support:
+\[
+ \sum_{p\in B}(X_B-X_{B-p})
+ =\sum_{\operatorname{supp}w\subset B}a(w)|\operatorname{supp}w|
+ \ll \frac{L}{\log L} X_B .
+\]
+Here the product of the distinct primes of each word is at most
+\(V^4\); the elementary factorial lower bound for a product of
+distinct primes gives \(|\operatorname{supp}w|\ll L/\log L\).
+Thus \(F'(t)\ll L/(t\log L)\).
+
+Let \(S_p(B)\) be the actual integrated strict increment due to
+words with \(p\) present in exactly one slot, summing the four
+slots once, **before** any positive enlargement of the cofactor
+stock. It is a nonnegative part of \(X_{B+p}-X_B\).
+The contribution on any measurable set \(I\subset(0,1)\) of
+deterministic times is therefore bounded by
+\[
+ {\cal C}(I):=\int_I\frac{{\bf E}_t\sum_{p\notin B}S_p(B)/X_B}{1-t}\,dt
+ \ll\int_I F'(t)\,dt
+ \ll\frac{L}{\log L}\int_I\frac{dt}{t}.                         \tag{5}
+\]
+In particular for fixed \(0<a<1\), all the actual positive
+singleton contributions from \(t_0=\exp(-(\log L)^a)\) to \(1\)
+cost \(O(L/(\log L)^{1-a})=o(L)\). The same is true of the sum
+of the actual log jumps on this interval. There is no terminal
+hazard loss: the present-side denominator is \(t\), not \(1-t\).
+
+There is also a same-palette formula for the original singleton
+drift on **any** \(I\), including times approaching zero. Write
+\(s_1(w)\) for the number of distinct primes occurring in exactly
+one physical slot. Conditioning on the flag of \(p\) gives
+\[
+ {\cal C}(I)=\int_I\frac1t{\bf E}_t\sum_{p\in B}
+                R_p(B-p)\frac{S_p(B-p)}{X_B}\,dt.
+\]
+Removing \(R_p(B-p)\) gives the positive expression
+\[
+ {\cal C}_0(I)=\int_I\frac1t{\bf E}_t
+       \frac{\sum_{\operatorname{supp}w\subset B}a(w)s_1(w)}{X_B}\,dt.
+\]
+It is finite, and \(0\le{\cal C}(I)-{\cal C}_0(I)
+\ll L^{1-\lambda/4}\) uniformly in \(I\). For \(p\le L\),
+use the original absent-side formula: the probability \(1-t\)
+cancels its hazard and (4) bounds the integrated contribution
+by \(O(\sum_{p\le L}p^{-\lambda/4})=O(L^{1-\lambda/4})\).
+For \(p>L\), (4) shows that removing the ratio costs at most
+\(O(L^{-\lambda/4})\) times the full actual drift.
+That drift is \(O(F(1)-F(0))=O(L)\), because every normalized
+strict increment is bounded by a constant times its log jump
+and the finite full word count is at most \(V^4\).
+These bounds establish integrability at zero without relying on
+the crude \(1/t\) bound there.
+
+Together with the [proved early interval](polylog-friable-energy-annealed-initial-clock.md#2-what-this-pays-in-the-actual-clock),
+this confines the unpaid clock to
+\[
+  L^{-(.0945-3\eta/8)}<t<\exp(-(\log L)^a)
+      \qquad (\lambda=.748,\ \beta=1-\eta\text{ as there}).
+\]
+The late endpoint now tends to zero: every fixed positive time
+lies in the paid interval for sufficiently large \(L\). The
+remaining interval can nevertheless have logarithmic length
+comparable to \(\log L\); (5) does not pay its actual drift.
+This neither bounds the mixed thick \(Z\) receiver on the
+remaining times nor proves S01.
