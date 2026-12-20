@@ -2693,3 +2693,181 @@ claim. Unlike the preset bank tail, the dictionary here is
 indexed by earlier true roots, and unlike the §15 reward
 it need not privilege smaller primes. No prime-neighbour concentration is known to be forced
 on the general survivor, and S01 remains open.
+
+## 20. Two real divisor families in a single physical fibre
+
+**Uniform same-stock stretched improvement, not a fixed-power estimate
+for S01.** Take any fixed palette \(\mathcal P\) of primes at most
+\(y\), with \(2\le y\ll L^{3/2}\), \(L=\log V\), and
+\(V^{a_0}\le H\le V\).
+Use its squarefree stock and put
+\[
+ N_f(U)=\sum_{\substack{n\le U,\ n\ {\rm squarefree}\\
+                         \operatorname{supp}(n)\subseteq\mathcal P}}
+                   t^{\omega(n)},\qquad
+ \ell_y=\frac{\log(1/t)}{\log y},\qquad
+ J=H/q,\quad\lambda=\log_H J .
+\]
+Here \(t=1\) or \(t=L^{-b}\) on the fixed time band. Fix a modulus
+\(1\le q\le H^{1-\delta_0}\) with fixed \(\delta_0>0\), actual unit
+classes of \(x,z\) modulo \(q\), and one physical equation
+\(x\pm z=S\) with \(S\) fixed. Both roots have height in
+\([H^{.999},H]\). Restrict to \(\gcd(x,z)\le H^\zeta\), where
+\(\zeta=.00003\) (or \(\zeta=0\) for the strictly coprime pair).
+Set \(s=.999-\zeta\) and
+\(\mathsf h(u)=-u\log u-(1-u)\log(1-u)\). Their actual pair mass
+with weight \(f(x)f(z)\), \(f(n)=t^{\omega(n)}\), is at most
+\[
+ N_f(J)(J/H^{1.998})^{\ell_y}
+ \exp\left\{-\big[2s\mathsf h(\lambda/(2s))-\lambda\log 2\big]
+                    \frac{\log H}{\log y}
+                    +o(L/\log L)\right\}.                   \tag{30}
+\]
+The error is uniform over the palette, classes and fixed signed
+equation. In particular it does not depend on prime density in
+the palette. With \(\log y\sim(3/2)\log L,\ \zeta=.00003\), the
+two explicit savings in units of \(\log H/\log L\) at
+\(\lambda=.46\) and \(\lambda=1\) are \(.5061108\ldots\) and
+\(.4611454\ldots\). The theorem can be applied to far-support
+pairs: there is no near-support hypothesis.
+
+Here is the joint count. For one real pair delete its **actual**
+common divisor from both squarefree roots. Each remaining
+product has log height \(r_i\log H\) for \(s\le r_i\le1\), with
+disjoint true prime supports. On each support take independently
+selected primes with probability \(\theta_i\) chosen so the
+logarithmic mean of the selected product is
+\(\frac12\log J+C\sqrt{L\log L}\), where \(C\) is a sufficiently
+large fixed constant. These probabilities concern subsets of
+a fixed pair, not random old roots. We have
+\(\theta_i=\lambda/(2r_i)+o(1)\), bounded away from zero and
+one. The log variance is at most \(\log y\log H=O(L\log L)\)
+and the selected count variance is \(O(k_i)\), with \(k_i\)
+the number of available primes. By Chebyshev, a fixed positive
+mass gives real divisors
+\[
+ \sqrt J\le D_i\le\sqrt J\,\exp(O(\sqrt{L\log L})),\qquad
+ |\omega(D_i)-\theta_i k_i|=O(\sqrt{k_i}).
+\]
+Every such configuration has probability at most
+\(\exp(-k_i\mathsf h(\theta_i)+O(\sqrt{k_i}))\).
+
+For each selected labelled split \(D=D_1D_2\) use weight
+\(2^{-\omega(D)}\). Thus the weighted multiplicity at a pair
+is at least
+\[
+ \exp\Big(\sum_i k_i[\mathsf h(\theta_i)-\theta_i\log2]
+                         -o(L/\log L)\Big).
+\]
+The brackets are positive on the given range. Use
+\(k_i\ge r_i\log H/\log y\) and that
+\(r\mapsto r\mathsf h(\lambda/(2r))\) is increasing, with
+derivative \(-\log(1-\lambda/(2r))\), to obtain the exponent
+in (30). The size and count truncation errors here are
+\(O(\sqrt{L\log L})+O(\sqrt L)=o(L/\log L)\).
+
+In the other direction \(q,D_1,D_2\) are pairwise coprime.
+The real signed equation and the label split impose one true
+class on \(x\bmod qD_1D_2\); because \(qD_1D_2\ge H\), at
+most two \(x\)'s, hence pairs, are possible. On each squarefree
+\(D\) the split weights total at most \(2^{\omega(D)}2^{-\omega(D)}=1\).
+By removing actual prime factors deterministically until
+\(E\le J\), the range
+\(J\le D\le J\exp(O(\sqrt{L\log L}))\) has recovery menu
+\(\exp(O(\sqrt L(\log L)^{3/2}))=\exp(o(L/\log L))\) per
+true \(E\) in the **same palette**: at most \(O(\sqrt{L\log L})\)
+primes were removed. Moreover
+\[
+ f(x)f(z)
+ \le f(D)(J/H^{1.998})^{\ell_y}\exp(o(L/\log L)),
+ \qquad f(D)\le f(E).
+\]
+This uses the real two cofactors and
+\(\omega(m)\ge\log m/\log y\) for squarefree old \(m\).
+Double counting proves (30).
+
+Taking only one divisor family reaching \(J\) proves the
+corresponding single-root unit-AP comparison against \(N_f(J)\),
+with coefficient \(.999\,\mathsf h(\lambda/.999)\log H/\log y\)
+and cofactor factor \((J/H^{.999})^{\ell_y}\) when \(\lambda\)
+stays in a compact subinterval of \((0,.999)\). This is not
+the \(\Psi_q(H,y)/\Psi_q(q,y)\)-type comparison in
+[HMS §2.3](https://arxiv.org/html/2612.05935v1), which cites
+[Granville, Theorem 4](https://doi.org/10.1007/BF02392787).
+The comparison here is to the genuine shortened stock in the
+same arbitrary squarefree palette; no claim is made that
+counting more than one divisor is itself new.
+
+For \(q=1\), (30) uses both genuine full smooth legs of each
+fixed real sum or nonzero difference. For example, if \(m_h\)
+is the product-weight count of macro primitive pairs of
+difference \(h\) in the given palette, then
+\(\sum_{h\ne0}m_h^2\le(\sup_{h\ne0}m_h)N_f(H)^2\), giving
+\(N_f(H)^3 H^{-.998\ell_y}\exp(-cL/\log L)\) for this
+particular receiver. This is a product-weight statement;
+it is not an uncharged estimate for literal union weights
+with shared prime supports.
+
+### A fixed-power bank charge inside the same true fibre
+
+Return to the actual \(n_4,g_0,q\) of §§16–18, with
+\(H^{.54}\le q\le y^2H^{.54}\), and fix its genuine three residues.
+First expose one old root \(z_0\), leaving two actual unit roots
+\(x,z\) satisfying a single \(x\pm z=S\).
+Each of their top-prime banks, as defined in §19, must now be
+fixed **before either** of those two roots is exposed. They may
+depend on the real \(z_0\) or on an earlier true word in the
+same fibre. Suppose their true log bank fractions are at least
+\(w_1,w_2\). Choose private bank factors on the two legs up to
+prescribed fractions \(v_i\le(w_i-\zeta)_+\) with
+\(v_1+v_2\le\lambda\); only their mutual gcd is discarded.
+Fill with additional real private factors of \(x\) until
+\(D_1D_2\ge J\). The product is at most \(y^2J\); there is
+enough private supply since \(.999-\zeta>\lambda\).
+The same CRT bounds the count per labelled pair. Rankin on
+the labelled products now charges both banks inside the short
+menu, with local factor
+\(1+p^{-a+\mu_1 1_{\mathcal B_1}}+p^{-a+\mu_2 1_{\mathcal B_2}}\),
+\(a=1/3+\epsilon,\ \mu_i=2\sigma_i/3-\epsilon\) for charged
+slots, and zero reward for any uncharged slot. Its Euler log
+is sublinear as in §19. The resulting pair exponent is
+\(\lambda/3-\frac23(\sigma_1v_1+\sigma_2v_2)+O(\epsilon)+o(1)\).
+This counts the two actual legs jointly, not two independent
+occupancy probabilities.
+
+If the bank of \(z_0\) is fixed before \(z_0\), its genuine AP
+lift similarly has exponent
+\(\lambda/3-\frac23\sigma_0\min(w_0,\lambda)+O(\epsilon)+o(1)\):
+take from its bank up to \(\min(H^{w_0},J)\), then fill its
+true divisor to \(J\). Thus three modest bank charges can
+coexist in the **same** two-degree physical fibre.
+
+Concretely let \(Z\) be the true §18 group mass divided by
+\(f(n_4)\), and let \(P\) be its actual Gibbs probability.
+Assume \(Z\ge H^{.748-\alpha}\) and that the fixed residue
+fibre has \(P\)-probability at least \(H^{-.321}\).
+All three chosen banks can be the \(\sigma_i=.15\) neighbour
+banks of a preceding true word in that very fibre. The
+conditional mass having \(w_i=.12\) or greater in all
+three satisfies
+\[
+ \frac{\text{literal mass of the indicated words in the fibre}}
+      {\text{literal mass of that same fibre}}
+ \ \le H^{-.00123+O(\epsilon)+o(1)} .
+\]
+Indeed their joint gain is
+\((2/3)(.15)(.12+2(.12-.00003))=.035994\), while the cost
+against the actual group and fibre thresholds is at most
+\(2(.46)/3-3s_0+.00002-(.748-\alpha-.321)
+=.0347538\) at \(b=.0669\). This applies pointwise to
+the preceding true word before drawing the next target;
+it needs no independence between roots. The compensation
+for shared support is the original §16 debit in the
+numerator, and the denominator here is the mass of the same
+actual fibre, not a new normalization.
+
+Neither a large-projection group nor a word of the original
+source is known to be forced into these near-bank conditions.
+The far-support conclusion (30) is stretched relative to the
+actual shortened stock, and does not fill the fixed-power
+deficit in the main receiver. S01 remains open.
