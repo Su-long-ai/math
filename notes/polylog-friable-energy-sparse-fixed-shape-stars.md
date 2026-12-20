@@ -4318,3 +4318,124 @@ The actual signed joint menus, the center-sum upper
 restriction, and the other middle gates are unchanged.
 The remaining intersection, high \(Q_B\) and S01
 are not proved.
+
+
+### Opposite-time books on the high center-sum branch
+
+On the same actual gates, the high combined center
+payment extends to
+\(\log_H r_+(T)+\log_H r_+(T')\ge .4608\).
+This uses both actual word centers, not a bound on
+either one alone.
+
+For the original noncoincident collision use its two
+positions \(x,z=x+k\) at the fixed real \(T,T'\).
+Write \(A_0,A_1\) for the books at the first position
+at times \(T,T'\), and \(B_0,B_1\) for the second
+position. As above discard the branch where either
+position has cross-time common content above \(H^{.100}\).
+Next discard those with log support intersection between
+the two positions above \(.101\log H\): the complete
+first position is an actual strict seed in the \(Q_B\)
+menu, and the four signed forms of the second position,
+with its own cross-time content already bounded, satisfy
+the preceding \(.130233078\) overlap cap. This charges
+only the original collision statistic. The original
+within-time gcd cut holds for **all six** root pairs in
+each time's original word.
+
+**Return two books from opposite times.** The choices
+are \((A_0,B_1)\) and \((B_0,A_1)\). Each returns one
+real book at \(T\) and one at \(T'\). Their actual sums
+give \(\Delta=(T'-T)/2\); the true position, time and
+root roles (a constant menu) determine \(x,z\) and
+hence \(h,k\). The source orientation is not exchanged.
+In this comparison there is no extra fully returned seed.
+
+Average over these two possible returns, not over new
+inventories. The total hidden-root log multiplicity is
+at least \(4u\log H\), \(u=.99999\), in either case.
+Primes repeated within an original time have log
+radical mass at most \(12\zeta\log H\),
+\(\zeta=10^{-7}\), using the twelve actual gcds.
+Their loss per prime is at most four occurrences,
+so charge \(48\zeta\log H\) for them. Any other
+repeated prime occurs once per time. For a repeat at
+the same position, exactly one occurrence is returned
+and one hidden, costing one copy of its log; the two
+true cross-time contents bound this loss by
+\(.200\log H\). For a repeat at different positions,
+both occurrences are returned or both hidden, with
+equal probabilities, and the mean loss is half a
+copy. The actual inter-position overlap bounds this
+by \(.0505\log H\). Singletons cost nothing in this
+comparison. Thus one real choice of opposite books has
+fresh log support, before the extra witness returns, at least
+\[
+         f\log H,\qquad
+         f=4u-.200-.0505-48\zeta=3.7494552.
+\]
+
+**Restore the two real center menus.** Use log bands
+of width \(.00001\) for the actual \(r_+(T),r_+(T')\),
+with lower exponents \(a,b\). Then \(a+b\ge.46078\);
+the original upper bounds on these rows are
+\(H^{a+.00001},H^{b+.00001}\). Put \(s=.0446\) and
+\(c_2=1/3-2s\). On the two-slot §20 event, the true
+row at \(T\) has at least \(\tfrac12H^a\) books with
+minimum root at least \(H^{u_a}\) and internal gcd at
+most \(H^{1-u_a}\), where \(u_a=(a-.0002)/c_2\).
+Indeed the small-root cut uses a real index window of
+length \(H^{u_a}\) (either endpoint); the large-gcd
+cut divides both roots by the actual \(d\mid T\)
+and uses \(H/d\le H^{u_a}\). Each discarded menu has
+exponent at most \(a-.0002+\varepsilon\), including
+true divisors. The full two-slot cap ensures that
+\(0<u_a<1\) in the nonempty bands, taking the fixed
+error sufficiently small. Define \(u_b\) likewise.
+
+The real witness union at the first center has log
+exponent at least \(3u_a-1\). At the overlap threshold
+\[
+ \gamma_a=\frac{1/3-s(3u_a-1)-a+.0001}{1/3-s}
+\]
+the true §19 high-overlap two-root menu has exponent
+at most \(a-.0001\); above saturation use the zero
+exponent bound. The thresholds are positive in the
+actual bands. Exact intersection pigeonholing gives
+a witness return restoring the real center threshold
+\(H^{a-.00003}\). Use \(\gamma_b\) and \(H^{b-.00003}\)
+at the other center. Take one \(W\) consisting of the
+selected opposite-time books and the two actual witness
+intersections. The comparisons of §19 preserve the two
+ordinary upper bands by shrinking, the original actual
+\(Q_B\) gate and \(1/X_B\). The fresh cost is at most
+\(H^{-sf+(.0671/.995)(\gamma_a+\gamma_b)+o(1)}\):
+this subtracts only the possible debit for the added
+witness returns from the already measured fresh
+support, not a second cost of the visible books.
+
+The strict retained sum menu counts the two true
+centers in \(O(Q_B^2H^{-2(a+b)+.00012})\) ways.
+The two real books then cost at most
+\(H^{a+b+.00002}\). Absorb one \(Q_B\) with the
+original upper gate and leave \(Q_B/X_B\).
+The total relative exponent is bounded by
+\[
+ .7488-(a+b)+.00014-sf
+                      +(.0671/.995)(\gamma_a+\gamma_b).
+\]
+It decreases with \(a+b\); at the lower bin sum
+\(.46078\) it is \(.130970526908\ldots<.1311\).
+Fixed band and moment errors fit inside that margin.
+The good-palette expectation therefore pays this
+part by the original cell Cauchy comparison, using
+no low-center return saving. Rare palettes are
+charged on the original \(Y/X_B\) only.
+
+This changes the upper center-sum end of the
+conditional receiver from \(.4639\) to \(.4608\).
+The lower gates, the two physical middle bands and
+the signed joint menus are unchanged. The remaining
+intersection, general high \(Q_B\), and S01 are not
+proved.
