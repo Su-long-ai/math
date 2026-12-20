@@ -2417,6 +2417,85 @@ This is an actual arithmetic instance of the difference
 between the score tests, not an asymptotic density assertion.
 The proof does not force a general word into this subregion.
 
+### From high total score to one heavy book in a true difference row
+
+There is a relative payment for a larger sector on the same clock
+band, without an upper envelope for \(Q_B(H)\). Keep the actual
+squarefree source, the original strict cross-shore gate and the
+original positive difference \(h\). Write \(D(n)\) for the
+log-degree deficit \(d_i(n)\) above (the function of \(n\) is the
+same in all slots). Call a real book \((u,u+h)\) heavy of the
+first type if
+\[
+ .7995D(u)+.633D(u+h)\ge .0375\log H,
+ \qquad .7995=(1.066+.533)/2 ,
+\]
+and heavy of the second type if the two coefficients are
+interchanged. Let \(Y_B(H)\) count strict cross-coprime words
+with at least one such book. Use the positive horizontal
+orientation for the pair of books; other orders cost only a
+constant. Let \(Z_B(H)\) count actual strict words in the
+union of the four rotations in (26a), so that
+\({\bf E}_t Z_B(H)\ll H^{.7469+o(1)}\).
+
+Fix the actual \(B,H\). Fairly color the primes in \(B\) once,
+requiring the actual lowers red and actual uppers blue. Each
+original strict word survives with probability exactly
+\(2^{-\omega(n_1n_2n_3n_4)}\) since its shores are coprime;
+this probability is uniformly \(V^{-o(1)}\) or larger by
+\(n_1n_2n_3n_4\le V^4\). No separate coloring on each book
+is used. At a fixed true \(h>0\), let \(m_h\) be the number
+of surviving heavy books of one fixed type and \(r(h)\)
+the ordinary uncolored book count. Two distinct such
+colored books make an original strict cross-coprime word.
+For the first type average the two score rotations that
+favor a lower slot: their average is the sum of the two
+first-type book scores, at least \(.075\log H\).
+For the second type favor the upper slots instead. Thus
+at least one rotation lies in \(Z_B(H)\); this does not
+swap the physical gap and horizontal difference.
+Summing \(m_h(m_h-1)\) costs at most \(2Z_B(H)\),
+and the excluded identical books cost
+\(\sum_{h>0}m_h\le N^2\). The incident colored words
+are bounded by \(\sum_{h>0} r(h)m_h\). By Cauchy and (1),
+then by recovering the original \(Y_B\) from its fair-color
+expectation and summing the two types, we obtain
+\[
+ Y_B(H)\ll V^{o(1)}
+       [(Q_B(H)+N^2)(Z_B(H)+N^2)]^{1/2}.
+\]
+
+For a fixed macro window \([V^a,V]\), \(0<a<1\), first
+apply Cauchy in the *original* height measure
+\(d\nu(H)=H^{-\lambda}dH/H\) for each actual \(B\), dividing
+both factors by its same finite \(X_B\). The first integrated
+factor is \(O(1)\) pathwise because \(X_B\) contains the
+full ordinary strict integral; \(N^2\le H^{2/3+o(1)}\)
+pays the macro diagonal. Only then take the palette
+expectation, apply Jensen, and bound the second integrated
+factor using \(X_B\ge1\) and (26a). For fixed
+\(\lambda>.7469\) this proves
+\[
+ {\bf E}_t\left[\frac{\int_{V^a}^{V}Y_B(H)\,d\nu(H)}{X_B}\right]
+       \ll V^{-a(\lambda-.7469)/2+o(1)} .                    \tag{26b}
+\]
+The error is uniform on the stated \(b\)-band, so its
+logarithmic clock factors are harmless. The terminal
+height is not removed, and the estimate is relative,
+not a new unconditional pointwise exponent for \(Y_B(H)\).
+
+For a finite distinction take \(L=22\), \(y=293\), \(H=2^{21}\).
+The ordered roots are \(2069467,2083943,2077267,2091743\),
+with respective prime supports \((31,241,277)\), \((61,127,269)\),
+\((101,131,157)\), \((107,113,173)\). They are squarefree and
+pairwise coprime, with \(h=14476\) and \(k=7800\). All four
+old rotated scores divided by \(\log H\) are below \(.075\)
+(the maximum is \(.074477\) to six decimal places), but the
+first-type score of the first book is \(.059275\). This only
+distinguishes the predicates; it proves no asymptotic coverage.
+The sector in which both books are light for both tests and
+the main S01 estimate remain open.
+
 ## 16. A genuinely long alias with a low-prime quotient
 
 **A positive term of the average-modulus upper bound, not a
