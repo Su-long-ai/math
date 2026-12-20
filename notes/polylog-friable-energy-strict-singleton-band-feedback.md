@@ -1879,3 +1879,65 @@ eligible full-palette squarefree word by exactly
 \(t^{|\operatorname{supp}(w)|}\) in the original finite height
 measure. This is not a product of four independent endpoint
 weights. No small bound for that weighted numerator is obtained.
+
+### Coverage of the remaining logarithmic clock range
+
+The numerical sample is not needed to leave a gap in the allowed
+times. Write \(b=-\log\rho/\log L\),
+\(c_0=\kappa-b\), and assume for the comparison that
+\(0\le b\le b_*<3(1-\lambda)/8\), with fixed strict margin.
+For each actual \(t\) take the proof's top prime split at \(L^c\),
+where
+\[
+ c=(3+4b)/(3-\lambda).
+\]
+This is a split of the **estimates of the jumps** only; no prime is
+added to or removed from the clock, the receiver, or \(X_{\cal B}\).
+The top proxy (25) and the complementary absent-jump proxy have
+the same log exponent
+\[
+ v_0=1-c\lambda/3-b/3
+       =\tfrac12+c(1-\lambda)/2-b,\qquad
+ c_0-v_0=(1-\lambda)(3/4-c/2)>0.
+\]
+The occupied-mark loss against the free odds \(\rho^3\) has
+positive exponent \(c\lambda/2-1/4-3b\): at the upper limiting
+time \(b=3(1-\lambda)/8\) this is \((15\lambda-11)/8>0\)
+near the sample \(\lambda\), and it is larger at smaller \(b\).
+The micro-prime error and the bounded-jump restrictions
+remain smaller uniformly. For instance use log-width
+\(L^{(3c_0+v_0)/4}/\log L\). The entropy proxy and width
+are \(o(Z_t)\), while the tail exponent is larger than \(c_0\)
+by \((c_0-v_0)/2\). Both comparisons of (24) thus have the
+same strict form \(e^{o(Z_t)}\) with additive
+\(\exp[-\omega(Z_t)]\) on compact subranges. Representatives of
+the real time dyads change the displayed exponents by at most
+\(O(1/\log L)\).
+
+For a uniform prescribed height window in this range one can use
+width \(O(L^{.85})\) and chord \(d=L^{-.155}\). The same
+\(\lambda\)-sweep has bad-time fraction \(O(L^{-.005+\eta'})\)
+with fixed \(\eta'<.005\), paid before (22). On good times
+the log-width divided by \(d\) is \(o(L^{.85})\),
+since \(c_0\le\kappa\) and \(\lambda\) is near \(.748\).
+Full \(X_{\cal B}(s)\), with the same regularizer and frozen
+\(V,y\), is used in the sweep; there is no differentiation of
+the auxiliary prime split. The deterministic window again
+contains the actual \(4W\) output window at the same \(H\).
+
+In [the proven initial bound](polylog-friable-energy-annealed-initial-clock.md#2-what-this-pays-in-the-actual-clock)
+the fixed frozen energy saving \(\beta=1-\eta\), \(\eta>0\),
+pays \(b\ge3(\beta-\lambda)/8\). Take one sufficiently narrow
+fixed \(\lambda\)-interval and a common fixed \(b_*\) strictly
+between this early threshold and \(3(1-\lambda)/8\).
+The early payment and the range of this comparison overlap.
+The [late clock payment](polylog-friable-energy-reciprocal-tilt-terminal-clock.md#4-backward-charging-pays-the-actual-late-clock)
+also overlaps at the other end (it pays, in particular,
+\(t\ge\exp[-(\log L)^a]\) for fixed \(0<a<1\)).
+Thus all remaining time dyads can use the **annealed weighted
+integer receiver with a preassigned height window at each actual
+time** just described.
+A sufficiently small ratio there, for example
+\(\overline Y_t/\overline X_t\ll \exp(-C Z_t)\) with a
+sufficiently large fixed \(C\) on the good dyads, would close
+this middle-clock route. That ratio remains unproved.
