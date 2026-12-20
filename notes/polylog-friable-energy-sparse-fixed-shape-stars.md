@@ -636,6 +636,44 @@ are unchanged. This now pays the selected cycles with
 cycles above this threshold on both sides, within the
 remaining conditions of §6, are not estimated here.
 
+
+### A whole transverse-rich dyad at the sample clock
+
+For a whole dyad one need not truncate the autocorrelation
+at all. In the same actual time range, the good seventh
+neighbor moment above is at most
+\[
+ H^{.002}\sum_d m_D(d)^7\le H^{.002}|D|^8
+       \ll H^{.002}\bigl(QH^{-2v}\bigr)^8 .
+\]
+The first comparison uses the same two actual placements
+of the nine-slot shape; the second uses only
+\(\sum_d m_D(d)=|D|^2\) and \(m_D(d)\le|D|\).
+Together with the same factorial-moment Hölder and the
+original four-cycle lower bound, this gives
+\[
+ Y\ll QH^{-u/3}+Q^{13/14}Z(H)^{1/14}
+          +H^{\,3e/2-u/2-8v/7+.001/7}
+\]
+on the actual \(Q\le H^e\) layer, after the existing
+short-root cuts. There is no extra \(m_D\) condition.
+The exponent is \(.74705714\ldots\) at
+\((e,u,v)=(.7488,.22,.233)\), and at most
+\(.74762858\) throughout \(e\le.7488,\ u\ge.22,\
+v\ge.2325\) in this clock. In particular the sample
+\(.233\)-dyad allows \(m_D\) as large as its ambient
+\(H^{.2828}\) bound: the \(.276\) test is not automatic.
+The optimized eight-slot star formula of §3 still
+requires \(v>.23415\) approximately at \(b=.0669\)
+for the same \(e=.7488,\ u=.22\) and target \(.748\).
+
+This removes those actual dyads from the unpaid positive
+mass on the times and heights satisfying the envelope.
+The original denominator and Hölder treatment of \(Z\)
+are unchanged. It provides no estimate for the true
+mass outside the envelope or for the original balanced
+\((.22,.22)\) layer.
+
 ## 8. A genuine local intersection inside the double-high remainder
 
 Keep the sample parameters and graph of §7. Let \(T\) be
