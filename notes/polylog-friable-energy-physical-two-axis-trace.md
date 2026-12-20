@@ -629,3 +629,138 @@ with these labels: its cube vector is primitive by one
 primitive \(h\)-book, and positivity fixes the ray's sign.
 This is not a count of the admissible rays or planes, and
 does not yet give a bound for the remaining collision mass.
+
+## 9. Full private labels: counting a second short direction
+
+This section counts genuine eight-root collisions in the low-overlap
+region of §7. It does not estimate all short planes of §8. In
+particular the modulus here uses each **full** private radical, not
+its \(.84\) prefix. For each word \(X=(x,h,k,d)\) let
+\(n_s=L_s(X)\) be its eight actual squarefree roots, where
+\(s\in\{\pm1\}^3\) labels the vertices and
+\[
+  2L_s(X)=2x+h+k+d+s_1h+s_2k+s_3d.
+\]
+Assume, as in the preceding receiver, \(cH\le n_s\le H\) with
+fixed \(c>0\), the two original \(C_\perp\) gates, and
+\(\Gamma<H^{.157}\) for all six orientations of §7. The eight
+weights remain the original product \(\prod_s f(n_s)\).
+
+Write \(n_s=q_s m_s\), where \(q_s\) contains exactly the primes in
+that slot and no other one, and \(m_s\) contains the rest. Let
+\(\Omega_j\) be the product of the primes occurring in exactly \(j\)
+slots, and \(a_j=\log_H\Omega_j\). One primitive \(h\)-book cannot
+use the same prime in both endpoints, so \(j\le4\). The identity
+for the six \(\Gamma\)'s in §7 and actual squarefreeness give
+\[
+  5a_2+6a_3+6a_4\le .942,\qquad
+  \Omega=\Omega_2\Omega_3\Omega_4,\qquad
+  \prod_s m_s=\Omega_2^2\Omega_3^3\Omega_4^4.
+\]
+Fix the \(\Omega_j\) and the incidence of their primes in the eight
+slots. This fixes the \(m_s\), without recording any \(q_s\).
+On dyads for the three \(\Omega_j\), the frozen smooth count gives
+\(H^{(a_2+a_3+a_4)/3+o(1)}\) choices, uniformly using the dyadic
+exponents up to \(O(1/\log H)\). There are only polylogarithmically
+many dyad triples. Assigning the actual slots costs at most
+\(256^{\omega(\Omega)}=H^{o(1)}\).
+
+**Short-direction bound.** For fixed \(\zeta\ge0\), count only words
+whose full lattice
+\[
+    \Lambda_{\rm priv}(X)
+      =\{Z\in\mathbb Z^4: q_s\mid L_s(Z)\ \text{for every }s\}
+\]
+has a vector \(Y\) independent of \(X\) with
+\(\|Y\|_\infty\ll H^{1+\zeta}\). Equivalently here this is a bound,
+up to fixed constants, on its second successive minimum. There is
+no positivity, smoothness, or weight assumption on \(Y\). The
+total original weighted collision mass of these words is at most
+\[
+ H^{\,o(1)}\left(H^{.323+8\zeta}
+                    +H^{1249/1500+6\zeta}\right).
+\]
+At \(\zeta=.01\) the larger exponent is \(1339/1500=.892666\ldots\),
+strictly below the relative \(.900\) receiver by \(11/1500\).
+This counts the entire branch with an independent \(O(H)\)-short
+vector for the full labels, as well as the stated larger range.
+
+To prove the bound, put \(\eta_s=L_s(Y)/q_s\in\mathbb Z\) and
+\(r_s=\eta_s/m_s=L_s(Y)/n_s\). The true macro-height gives
+\(|\eta_s|\ll H^\zeta m_s\), including signs and zero. Let
+\(v_s=(1,s_1,s_2,s_3)^T,\ \chi(s)=s_1s_2s_3\), and set
+\[
+           G(r)=\tfrac18\sum_s \chi(s)r_s v_s v_s^T.
+\]
+In the space of real functions on the eight vertices, the
+orthogonal complement of the affine functions is their product
+with \(\chi\). Thus a coefficient vector \(u\) belongs to
+\(W=\ker G(r)\) exactly when \(s\mapsto r_s v_s^T u\) is affine.
+In particular the centered coefficient vector of \(X\) is in
+\(W\), since this product gives the twice-evaluated roots of
+\(Y\). We do not assume the coefficient vector of \(Y\) is in \(W\).
+
+The seven distinct entries of \(G\) are the seven nonconstant
+Walsh coefficients of \(r\). Rank zero would make \(r\) constant,
+contrary to independence. All four diagonal entries coincide.
+A nonzero real symmetric matrix of rank one with this property
+must be proportional to \(v_s v_s^T\) for one of the eight \(s\):
+its common diagonal is nonzero and all four coordinates of a
+spanning vector have the same absolute value. This would force a
+vertex of \(X\) to vanish. Rank four is also impossible. These
+ranks refer to \(G\), not to the short-vector span of the lattice.
+
+If the rank is three, record all eight \(\eta_s\). At fixed \(r\)
+the kernel is a line, and contains at most one positive primitive
+actual cube. Indeed \(X\) in the original integer coordinates is
+primitive by a genuine primitive \(h\)-book, and \(L_s(X)>0\)
+fixes the sign. The menu has exponent at most
+\[
+  (a_2+a_3+a_4)/3+2a_2+3a_3+4a_4+8\zeta
+                      \le .680333\ldots+8\zeta.
+\]
+
+If the rank is two, every vertex functional restricts nontrivially
+to the two-dimensional \(W\), by the same actual positive \(X\).
+A proportionality class of restrictions has size at most four:
+a nonzero vector in its common kernel is a nonzero affine
+function on the cube vanishing at all those vertices. Such a
+function has at most four zeros, by pairing signs along a
+nonzero slope (or is a nonzero constant). There is consequently
+a pair \(i,j\) of independent restrictions with
+\(m_i m_j\ge(\prod_s m_s)^{1/4}\). For example, list the
+proportionality classes contiguously and pair positions \(j\)
+and \(j+4\), \(1\le j\le4\); all pairs cross classes and the
+product of the four pair products is \(\prod_s m_s\).
+
+Record this pair of indices and only the other six \(\eta_s\).
+There is at most one rank-two completion for a certified pair.
+Indeed, any changed omitted entry adds a nonzero scalar multiple
+of \(v_i v_i^T\) or \(v_j v_j^T\). The two vectors are independent
+modulo \(\operatorname{range}G=W^\perp\), by the certification.
+Writing \(G=B C B^T\) with \(B\) full column rank and \(C\)
+invertible, adjoining the changed vectors to \(B\) gives a
+full-column-rank matrix with an invertible block-diagonal middle
+matrix. The rank increases by exactly the number of changes,
+regardless of signs. Hence the six entries determine \(r\) in
+this branch. Their menu after counting the repeated primes costs
+at most
+\[
+ H^{(a_2+a_3+a_4)/3+(3/4)(2a_2+3a_3+4a_4)+6\zeta+o(1)}
+       \le H^{.523333\ldots+6\zeta+o(1)} .
+\]
+At fixed \(r\), two independent vertex evaluations determine
+\(X\) in \(W\). They are two genuine smooth roots in the original
+height range, so this costs at most \(H^{2/3+o(1)}\), with no
+auxiliary-root stock. Finally the eight genuine weights cost
+\(H^{-8(.044666\ldots)+o(1)}\) in both branches, as in §4.
+These are positive upper counts: a deterministic choice of one
+eligible \(Y\) for each \(X\) suffices, and no multiplicity of
+witnesses is needed.
+
+The residual low-overlap words can still have no independent
+vector up to \(H^{1.01}\) in their full private lattice. Rank two
+for the shorter prefixes of §8 does not imply membership in
+this paid range. This argument does not bound the remaining eight-root collision
+mass at the required exponent. This is
+not an absolute four-root energy bound or a proof of S01.
