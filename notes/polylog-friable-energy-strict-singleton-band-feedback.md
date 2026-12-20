@@ -3228,3 +3228,118 @@ There is no assertion of an angular decomposition of the
 physical cross-coprime words. The intermediate amplitudes
 between the low cutoff and this near-saturation band remain
 uncontrolled; S01 is not proved.
+
+## 22. True second-moment control of ordinary amplitudes on numerator progressions
+
+Keep the deterministic macro \(f\), \(N,E,I_2\) of §21, and its
+pure-prime sample \(p\asymp D=H^\nu\), with discrete weight
+\(1/(|{\cal P}|p)\). Put \(s=2b/3\), so \(s_0=.999s\) and
+\(\alpha+s=1/3\).
+Here use the **two-root** coefficients \(r_f(k)\) of \(|F|^2\),
+not the four-root defect coefficients of \(|F|^4\), and not a
+parallel six-root moment. On the same retained sites with
+\(|F(a/p)|\le H^\sigma\), their fourth mass is bounded by
+\(H^{2\sigma}\) times their second mass.
+
+### Weight of the true AP resonance
+
+For a fixed actual root \(x\), any positive integer \(g\), and \(U\ge1\),
+the total weight of the genuine roots \(n=x+gv\), \(|v|\le U\), is
+\[
+                  \ll H^{-s_0+o(1)}U^{1/3}.                     \tag{40}
+\]
+To see this put \(G=(x,g)\). Every candidate \(n/G\) lies in the
+**unit** progression of step \(g/G\); if \(G\) is not supported or
+not squarefree there is no root. When \(n/G\ge U\), take a true
+smooth divisor \(d\mid n/G\) between \(U\) and \(yU\) by a prefix.
+It is coprime to \(g/G\), so each choice determines \(v\bmod d\)
+and hence \(O(1)\) values in the actual interval. By squarefreeness
+the unrestricted prime weight of the remaining \(n/d\) is at most
+\(H^{-s_0+o(1)}U^s\), using \(n\ge H^{.999}\) and \(d\le yU\).
+The weighted prefix menu has size \(U^\alpha H^{o(1)}\) by the
+same frozen Rankin bound. When \(n/G<U\), the true macro lower
+bound instead gives \(G\ge H^{.999}/U\); factor out its weight
+\(O(H^{-s_0+o(1)}U^s)\) and count the actual cofactor through \(U\).
+This proves (40) in both branches, including the original nonunit
+or short-cofactor case. Consequently
+\[
+          \sum_{|v|\le U}r_f(gv)\ll N H^{-s_0+o(1)}U^{1/3}.       \tag{41}
+\]
+The weights here are from the same two actual roots in the same
+frozen stock.
+
+### Arbitrary unit slope at each prime
+
+Take \(M\le D\) numerators in an actual progression of step
+\(d_p\in\mathbb F_p^\times\), with arbitrary starts and steps
+depending on \(p\). Write \(J=D/M\). Use the same smooth positive
+majorant and two-defect argument as (36) but for the actual
+coefficients \(r_f(k)\ge0\), whose total mass is \(N^2\).
+For joint hits at a dyadic residue scale \(U\ge J\), the nonzero
+integer determinant and the true double-zero aliases still give
+\(O(U^2)\) possible primes for each genuine pair \(k,l\ne0\).
+If the determinant is zero and the residues are not both zero,
+write \(k=g u,l=g v\) in lowest terms with \(g>0\),
+\(\max(|u|,|v|)\le U\). For each fixed \(k\), every possible
+\(g\) is an actual divisor of \(|k|\); use (41) for **all** such
+\(g\), at total divisor cost \(H^{o(1)}\).
+Thus the weighted resonant term of the squared average is at
+most \(N^3 H^{-s_0+o(1)}U^{1/3}\).
+Cauchy in the same prime sample and dyadic Poisson summation give
+\[
+ T_{1,\mathrm{AP}}\ll (M/D)I_2+
+       {N^2\over\sqrt{|{\cal P}|}}+
+       H^{o(1)}N^{3/2}H^{-s_0/2}(M/D)^{5/6}.                    \tag{42}
+\]
+In particular no list of possible slopes was counted. Frequencies
+with \(k=0\) enter only through \(I_2\); nonzero \(k\) with
+\(p\mid k\) are genuine aliases in the determinant calculation.
+
+For the full prime bands, at \(D=H^{.82},M=\lfloor H^{.527}\rfloor\),
+even multiplication by \(N^2\) bounds the fourth mass by terms
+of exponents at most \(.528645,.744934,.744123\), up to \(o(1)\).
+The corresponding direct fourth-volume and full-grid amplitude
+bounds have exponents \(.861934,.821645\), respectively. At
+\(D=H^{.82},M=\lfloor H^{.58}\rfloor\), on the actual sites
+\(|F|\le H^{.267}\), the largest term is the mixed term
+\(.744823+o(1)\), compared with \(.828\) by direct fourth volume
+and \(.778178\) by full-grid amplitude. These improvements do not
+follow from the fourth-coefficient geometric-mean term of (36):
+the true two-root progression sum (41) is essential, as is applying
+the amplitude upper only *after* bounding the second mass.
+
+### Contiguous numerators at the smaller prime scale
+
+There is also a one-defect version with ordinary numerator intervals
+of length \(M\), with arbitrary translation at each prime. For the
+Poisson coefficient at actual \(k\), write \(j\) for its least residue
+modulo \(p\). If \(j\ne k\), the nonzero integer \(j-k\) gives only
+\(O(1)\) primes per residue, so its average coefficient costs
+\(O(1/|{\cal P}|)\). The exceptional equality is \(j=k\) as
+integers; sum its true coefficients \(r_f(k)\) using (41) with
+\(g=1\) and the dyadic decay in \(|k|/J\).
+Including \(k=0\) in that bound gives
+\[
+ T_{1,\mathrm{interval}}\ll
+       H^{o(1)}N H^{-s_0}(M/D)^{2/3}+N^2/|{\cal P}|.             \tag{43}
+\]
+At \(D=H^{.41}, M=\lfloor H^{.315}\rfloor\), even a menu of up to
+\(H^{.03}\) translated intervals per prime, on \(|F|\le H^{.267}\),
+has positive fourth mass at most
+\(H^{.744845+o(1)}+H^{.731467+o(1)}\).
+This uses a positive sum of the indicated majorants; no overlap
+sign is claimed. Direct fourth volume with that menu would give
+\(H^{1.003}\), and the all-grid amplitude bound \(H^{.778178+o(1)}\).
+The old large-numerator hypothesis on the fixed slope in (35)
+does not include this contiguous slope.
+
+Each stated absolute exponent stays below \(.748\) after the
+\(.00002\) source debit, uniformly in the stated \(b\)-interval.
+Integrating over the same predetermined macro heights against the
+original finite weight and using \({\bf E}_t X_{\cal B}\ge1\)
+pays these portions of the positive prime-grid upper. No different
+normalizer is introduced. They apply also if the progressions or
+interval starts are chosen from the actual Fourier magnitudes;
+they do not force a cover of the remaining high sites by such
+progressions or decompose physical cross-coprime words by angle.
+The unmarked general high-amplitude receiver and S01 remain open.
