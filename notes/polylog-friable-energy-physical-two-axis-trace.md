@@ -764,3 +764,116 @@ for the shorter prefixes of §8 does not imply membership in
 this paid range. This argument does not bound the remaining eight-root collision
 mass at the required exponent. This is
 not an absolute four-root energy bound or a proof of S01.
+
+## 10. Mixed same-\(k\) and cross-face repeated primes
+
+Keep the two original faces, each consisting of two \(k\)-books
+separated by the same actual \(h\). On either face the original
+\(C_\perp\) gate allows a prime on at most one \(h\)-shore. A
+prime present twice on one face thus divides the same actual
+\(k\). Its occurrences on the other face are then either zero
+or two. Hence no prime occurs in exactly three slots.
+
+For a genuine all-distinct collision, let \(Q\) be the product of
+the primes dividing \(k\) that occur in at least one actual
+root, and \(R\) be the product of the primes occurring in both
+faces. Put \(G=\Omega_4\). Exact slot incidence gives
+\[
+ \gcd(Q,R)=G,\qquad \operatorname{lcm}(Q,R)=\Omega,\qquad
+                  QR=\Omega G=\Omega_2\Omega_4^2.
+\]
+For instance, a prime occurring twice in the same face belongs to
+\(Q\), while any other repeated prime belongs to \(R\). These
+products and all subsequent splits are squarefree.
+
+**Mixed payment.** For any fixed \(0<\gamma<1\), the portion with
+\(QR\ge H^\gamma\) has weighted mass
+\[
+                         \ll H^{.976-\gamma/3+o(1)} .
+\]
+Thus \(\gamma>.228\) pays this branch of the relative \(.900\)
+receiver, without requiring any independent lattice direction.
+
+Fix the actual \(Q\), and fix its first-face owner product \(A\):
+these are the primes of \(Q\) appearing on the first face,
+counted once each. Split \(A=ab\) into its two \(k\)-books. There
+are \(H^{o(1)}\) such splits for fixed \(Q\). For fixed \(k\), the
+first book, after division by \(a\), has at most
+\(\Psi(H/a;y)\) choices. Sum the second book over \(Q\mid k\)
+before making this pointwise bound for the first. After division
+by \(b\) its two genuine roots are smooth up to \(H/b\) and in
+the same unit class modulo \(Q/b\): a prime in \(Q/b\) either
+belongs to the other shore or is absent from this face. Choose
+the first normalized root, then count the second in the true AP
+of index length \(O(1+H/Q)\). The first-face weighted cap, with
+the same \(k\) recovered from this book and \(h\) recovered from
+the two books, is therefore
+\[
+      m^4\,H^{1+o(1)}(AQ)^{-1/3}.
+\]
+Here \(Q\le k\le H\). The uniform AP cap for \(J\) available
+indices is \(H^{o(1)}(1+J)^{1/3}\) in the fixed frozen palette:
+in a unit class one can bin the roots smaller than \(J\)
+directly, and each larger smooth root has a smooth divisor
+between \(J\) and \(yJ\), coprime to the step. For each such
+divisor at most \(O(1)\) of the \(J\) indices qualify. Rankin
+gives the stated cap, with \(J\) bounded below by one. In a
+nonunit class one first divides the common gcd of residue
+and step, retaining smoothness of candidate roots and exactly
+the same index span.
+
+Once the first actual face is fixed, \(R\) is a divisor of its
+literal four-root product, a menu of \(H^{o(1)}\) possibilities.
+Let \(B\mid Q\) be the second-face owner product. The relations
+\(AB=QG\) and \(\gcd(B,R)=G\) follow from the same slot
+incidence. Record one actual second-face slot for each prime
+in \(B\cup R\), at cost \(H^{o(1)}\); this prescribes a CRT
+class for its base \(x'\) at the *same* \(h,k\), of modulus
+\[
+                       \operatorname{lcm}(B,R)=QR/A.
+\]
+Compatible choices give just one class; all others can be
+discarded. The AP bound, also when \(QR/A>H\), is at most
+\(m^4 H^{o(1)} (1+HA/(QR))^{1/3}\) including the other three
+root weights. Since \(QR\ge H^\gamma\) and \(\gamma<1\), this
+is at most \(m^4 H^{(1-\gamma)/3+o(1)}A^{1/3}\). Multiplying
+cancels \(A\). The only global menu is the actual smooth \(Q\),
+summed with \(Q^{-1/3}\); the frozen Euler product
+\(\prod_{p\le y}(1+p^{-1/3})=H^{o(1)}\) suffices. Finally
+\(m^8\le H^{-.357333\ldots+o(1)}\) yields the claimed exponent.
+There is no second global \(R\) menu.
+
+For comparison, if only four-slot primes were used, the
+condition would be \(G\ge H^{\gamma/2}\). The mixed bound can
+apply when neither that test nor the original maximum-\(\Gamma\)
+test of §7 applies. In an enlarged finite palette at
+\(H=3{,}200{,}000{,}000,\ y=100{,}000\), the true word with
+\[
+ (x,h,k,d)=(1543525530,308547421,197835876,491985900)
+\]
+has precisely the repeated primes \(2,3\) in four slots and
+\(5\) in two slots. It gives \(Q=6,\ R=30,\ G=6,\ \max\Gamma=30\)
+and \(QR=180\), so it meets \(QR>H^{.229}\) with
+\(\max\Gamma<H^{.156}\) and \(G<H^{.114}\). All eight roots are
+distinct and squarefree, and both original gates hold. This
+finite enlarged-palette check illustrates only the arithmetic
+distinction, not coverage at the natural cutoff.
+
+**Interaction with §9.** After paying \(QR\ge H^{.229}\) and the
+high-\(\Gamma\) branch of §7, we have \(a_3=0\),
+\(a_2+2a_4\le .229\), and \(5a_2+6a_4\le .942\).
+The base six-entry ratio-menu exponent is now bounded by
+\[
+ \tfrac{11}{6}a_2+\tfrac{10}{3}a_4
+   =\tfrac1{12}(5a_2+6a_4)+\tfrac{17}{12}(a_2+2a_4)
+   \le .402916\ldots.
+\]
+For the eight-entry menu the analogous coefficients are
+\(1/12,23/12\), giving \(.517416\ldots\). With the same original
+weights the resulting exponents are at most
+\(.71225+6\zeta\) and \(.160083\ldots+8\zeta\), respectively.
+Thus in this residual region \(\zeta=.03\) also pays the
+short-direction branch (its exponent is at most \(.89225\)).
+Neither argument bounds the remaining low-overlap words whose
+full private lattice has no independent auxiliary vector of
+this size. In particular there is still no main S01 proof.
