@@ -5329,3 +5329,101 @@ This is anisotropic noncontainment of the numerical conditions,
 not an asymptotic existence or coverage assertion. It does
 not pay the balanced high-\(Q_B\) term, the whole time interval
 of the original clock, or S01.
+
+### A deterministic two-root saving inside the actual four-slot shape moment
+
+Keep the same finite clock and macro heights as in §20.
+For \(r\ge2\) fixed, take distinct physical forms
+\(n_i=\epsilon_i x+c_i\), \(\epsilon_i=\pm1\), and count their
+actual squarefree \(B(t)\)-smooth starts through height \(H\).
+Identical forms are merged as before. In addition to the
+existing window bound, there is the following improvement
+at **full height**. For \(c_r(b)=1/3-rs_b>0\),
+there is a fixed \(\varepsilon_*>0\) such that for every
+fixed \(\xi>0\) the count is
+\[
+                \ll H^{(1-3\varepsilon_*)c_r(b)+\xi}
+\]
+on a good palette event. The event is simultaneous for the
+same polynomial menus of forms and macro heights at each
+actual clock time, with probability of failure
+\(\exp(-\Omega_{a_0,\xi}(\log V))\). The constants can be
+taken uniformly on a fixed clock band with \(c_r(b)>0\).
+This is not an assertion of the same saving over an arbitrary
+short physical window.
+
+Use the [true shorter-root affine pair bound](polylog-friable-energy-smooth-gap-pairs.md#fixed-affine-readings-with-a-genuinely-shorter-root)
+in the §20 fixed moment. Keep its deterministic exceptional
+support \(P_0\), the previous actual roots \(P\), and the
+exact same divisor tuple \(D_i=\gcd(n_i,P_0P)\), with
+\(D=\operatorname{lcm}_i D_i\). Split by the slot attaining
+the smallest actual root and its real dyad \([U,2U)\).
+Fix a lower height exponent \(0<\varkappa<1\) first. For
+\(U\ge H^\varkappa\), that slot and any second distinct
+slot satisfy a fixed equation of the form \(n_i\pm n_j=d\)
+with \(d\ne0\). For equal slopes this follows from the
+distinct offsets; for opposite slopes a zero sum cannot
+have two positive roots. Both coefficients have modulus
+one and all actual lengths and offsets are polynomial.
+The shorter bound applies at its physical upper height
+\(2U\), not the index or residue-class length. Its constants
+are uniform because \(H\ge V^{a_0}\), \(U\ge H^\varkappa\),
+and the cutoff remains the original \(y\ll(\log V)^{3/2}\).
+
+On the same genuine divisor fiber we can therefore upper
+bound the number of starts by
+\[
+ H^{o(1)}\min\{U^{1/3-\varepsilon_*},(1+U/D)^{1/3}\}.
+\]
+The first term ignores the congruence; the second uses it
+and includes the nonunit reduction of §20. The literal new
+prime-support probability, conditional only on the fixed
+moment history, is bounded by
+\(H^{o(1)}\min(1,(D/U)^{rs_b})\), exactly once. When
+\(D\le U\), the two powers cross at \(D=U^{3\varepsilon_*}\).
+On the smaller-\(D\) side the combined power is increasing
+in \(D\); on the larger-\(D\) side it is decreasing because
+\(c_r(b)>0\). The maximum is
+\(U^{(1-3\varepsilon_*)c_r(b)}\). When \(D\ge U\) the
+progression cap gives a bounded count up to subpower factors.
+For \(U<H^\varkappa\) use the old
+\(U^{c_r(b)}H^{o(1)}\) estimate and decrease
+\(\varepsilon_*\), if necessary, so that
+\(\varkappa<1-3\varepsilon_*\). The exact history menu is
+subpower at fixed order as in §20. Iteration and Markov give
+the simultaneous good event, with the fixed order chosen
+after the slack. The shorter-root exponent is only known to
+be positive here; no numerical value is used.
+
+**A near-balanced two-axis bin.** Use the same source,
+actual axis bins, \(Q_B(H)\le H^e\), and original \(X_B\)
+as in the varying-axis return. Fix the actual axes with
+lower exponents \(u_2,u_3\). Each fixed cell has the four
+physical forms with slopes displayed there, now counted
+without an erasure. The ordinary true cell menu remains
+\(O(Q_B^2H^{-2(u_2+u_3)})\); the four roots in each
+original strict word are distinct. Multiplying by the new
+four-form cap gives a fixed-power relative payment when
+\[
+              e<2(u_2+u_3)-(1-3\varepsilon_*)c_4(b).
+\]
+Keep the original strict orientation and use
+\(\int Q_B\,d\nu/X_B\le1\) on good palettes; on exceptional
+palettes charge only the original positive source integral.
+There are no auxiliary colors or returns in this estimate.
+
+For numerical noncontainment at \(b=.092\), put
+\(c_4=.088\), \(A_b=.12252008\),
+\(e_*=3c_4+4A_b=.75408032\) and \(u_*=.21052008\).
+The old direct shape and the varying-axis return conditions
+both meet equality at \((e_*,u_*,u_*,u_*)\). Choose all
+three \(u_i=u_*-\rho\) with
+\(0<\rho\le\min\{\varepsilon_*c_4/4,.00005\}\).
+The new margin is \(3\varepsilon_*c_4-4\rho>0\), whereas
+the old shape and return tests fail strictly. The ambient
+thin threshold \(e_*-2\alpha_b=.21008032\) remains below
+these exponents. Fine bins and a sufficiently small fixed
+time interval preserve the strict comparisons. This compares
+conditions, not the existence or mass of such actual bins.
+It does not cover the deeper balanced \(e=.7512\) example,
+nor the whole clock or S01.
