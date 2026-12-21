@@ -1511,3 +1511,158 @@ nondegenerate copies, not for their diagonals. These are
 comparisons of sufficient conditions, not claims of
 asymptotic mass. Thick cells without the required clean-square
 density, the general high-\(Q\) layer, and S01 remain open.
+
+### A higher square density needs no cross-role content restriction
+
+Keep the clock, true \((k,S)\) menus, \(Q\) gate, root height
+window and original measure of §10. Trim the original words
+to those with all six internal pair gcds at most \(H^\zeta\),
+\(\zeta=.00003\); the complementary original words have the
+[existing pair-gcd tail](polylog-friable-energy-sparse-fixed-shape-stars.md#a-quantitative-power-moment-for-the-original-gcd-tail).
+Let \(T_{k,S}\) count the actual squares of four starts in the
+resulting single true set \(F_{k,S}\) whose sixteen physical
+roots are all distinct. There is **no cross-role radical gate**
+or coloring in this count. At the higher true density
+\[
+                         T_{k,S}\ge H^{-.0005}|F_{k,S}|^2       \tag{22}
+\]
+the whole contribution of that cell is payable. As above, any
+further positive square filters may be applied before testing
+the density. The weaker density in (20) is still available with
+its original cross-role gate.
+
+For two distinct representatives of the same cell define
+\(\Gamma\) as the sum of the sixteen interword gcd logarithms
+in units of \(\log H\). Use a literal fresh-support reading:
+for each moving root, take \(D_i\) to be its squarefree part
+whose primes actually meet the fixed seed or another moving
+root. These are not all the primes of the fixed cross
+coefficients. Nevertheless each \(D_i\) divides a polynomial-height
+deterministic integer: the product of the seed roots and the
+nonzero cross coefficients of the moving affine forms.
+A repeated prime between two such forms divides their constant
+difference for equal slopes, or their constant sum for opposite
+slopes. Identical forms cannot occur in an eligible square,
+and opposite proportional forms cannot both be positive.
+For \(D=\operatorname{lcm}_iD_i\) the numerical divisor menu
+is subpower and the readings impose one true class modulo \(D\).
+The complementary fresh parts now have disjoint supports
+without a coloring. Conditional Harris for a literal seed
+and continuation is exactly as in the proof of (21): only
+the seed support is conditioned present, any adaptive source
+filters are dropped for the upper count, and \(1/X_B\) is the
+original reciprocal.
+
+**All six interword readings are light.**
+If every pair of representatives in the square has \(\Gamma<.6\),
+fix its first two words as the seed. Each prime occurs in at
+most two slots of an original \(C_\perp\) word and hence in
+at most four of the eight moving slots. Thus
+\(\prod_iD_i\le D^4\). For \(D\le H\), the AP bound and literal
+fresh cost have a product at most
+\(H^{1/3-8(.9999)s_b+o(1)}\), since \(4s_b-1/3<0\).
+For \(D>H\), use at most constantly many continuations per
+true divisor tuple. The logarithm of \(\prod_iD_i\) is at
+most the old-to-new overlaps (four representative pairs)
+plus twice the overlap between the two new words, and twice
+the internal repetitions in those two words. Only the two
+same-shore pairs within each strict word can repeat primes.
+It follows that \(\prod_iD_i\le H^{3.6+8\zeta}\). This makes the
+\(D>H\) cost at most
+\(H^{-(8(.9999)-3.6-8\zeta)s_b+o(1)}\). Multiplying either
+bound by the original two-word seed bound
+\(H^{c_4(b)+\xi}Q\) leaves a normalized exponent below
+\(.1316\) as before.
+
+**At least one true pair is heavy.**
+For a pair with \(\Gamma\ge .6\), fix one representative as
+seed and use the same rule for the four roots of the other
+representative. A common prime has multiplicities
+\(a,b\in\{1,2\}\) in the two words. Its excess weight in the
+gcd sum over one copy is bounded by
+\(\tfrac32((a-1)+(b-1))\log p\). The internal gcd cuts
+therefore give \(D\ge H^{.6-6\zeta}\) and
+\(\prod_iD_i\le DH^{2\zeta}\).
+For \(D\le H\), the AP-plus-fresh exponent over the true seed
+is at most
+\[
+ \frac13-4(.9999)s_b+2s_b\zeta
+       -\left(\frac13-s_b\right)(.6-6\zeta)<-.0182 .
+\]
+For \(H<D\le H^{3.8}\) the progression has bounded size and
+the exponent is at most
+\(-s_b(4(.9999)-3.8-2\zeta)\le -.00889948\).
+The seed count is \(O(Q)\). These are bounds in the original
+conditional reciprocal comparison, not conditional bounds on
+the actual \(Q\) gate.
+
+If \(D>H^{3.8}\), the radical of the support common to both
+words is at least \(D/H^{2\zeta}\): the remaining primes in
+\(D\) are actual repeated primes of the moving word alone.
+With \(P(x)\) the product of the four roots at start \(x\), the
+reduced ratio \(P(x)/P(z)=a/b\) for the true pair has genuine
+smooth \(a,b\le H^{.20006}\). There is no ratio reconstruction
+from an unrelated third start. In the fixed real cell put
+\[
+  g(x)=x(S-k-x),\qquad C=kS,\qquad P(x)=g(x)(g(x)+C).
+\]
+The identity comes from the two actual \(h\)-pair products.
+For positive \(h=S-k-2x\), \(g(x)\) is strictly increasing, so
+distinct starts give \(a\ne b\). The true ratio equation yields
+\[
+ U^2-abW^2=b(b-a)C^2,\qquad
+ U=b(2g(x)+C),\quad W=2g(z)+C .
+\]
+Its right side is nonzero, all variables have polynomial
+height, and their values recover the true starts at most
+constantly many ways.
+
+For completeness, this norm equation has \(H^{o(1)}\)
+candidates uniformly for the fixed \(k,S,a,b\). If \(ab\)
+is square, factor the difference of squares. Otherwise write
+\(ab=f^2 D_0\) with \(D_0>1\) squarefree. The integral element
+\(U+fW\sqrt{D_0}\) generates an ideal dividing the nonzero
+right-side principal ideal in the quadratic integer ring.
+There are divisor-many such ideals uniformly in the field
+(at most two primes above each rational prime). For each
+principal ideal the generators differ by real quadratic units.
+Both embeddings are bounded above by a fixed power of \(H\)
+and bounded below in absolute value by its reciprocal, by the
+nonzero integer norm. A real quadratic unit of absolute value
+greater than one has a uniform separation from one, so only
+\(O(\log H)\) generators can lie in this range, up to signs.
+This argument uses no quantitative regulator or class-number
+bound.
+
+The two ratio menus cost at most \(H^{2(.20006)/3+o(1)}\)
+by the frozen smooth cardinal bound. The actual pair count
+in this last range divided by the same \(Q\) is consequently
+at most \(H^{.8187-.966+2(.20006)/3+o(1)}\), before
+completing its square. This is a pointwise comparison using the
+true \(Q^2H^{-.966}\) cell menu. No averaging of a short
+ratio distribution against a different palette is involved.
+
+For each bad pair, irrespective of its two roles in the
+four-start square, a third actual start in the **same**
+\(F_{k,S}\) fixes the fourth by the additive relation. There
+are only constantly many role assignments. On the uniform
+good event this costs \(O(H^{c_4(b)+\xi})\), and on its
+complement a polynomial bound times arbitrarily small power
+probability suffices. In particular we do *not* substitute the
+two-representative count for the four-start statistic: the
+largest resulting exponent is the middle-\(D\) exponent plus
+\(c_4(b)\), at most \(.146033850\ldots\) before fixed slack.
+This and the light-square estimate give
+\[
+ {\bf E}_t\int_{V^{a_0}}^V H^{-.14615}
+      \sum_{k,S}T_{k,S}\,\frac{d\nu(H)}{X_B}\ \ll\ 1.
+\]
+The thin cells are paid as above. On the other cells under
+(22), \(|F|\le H^{.0005-.1470}T_{k,S}\), leaving a strict
+relative margin \(.00035\). The norm address in the large
+\(D\) range is used only once, on a true pair, and is combined
+with the explicit cost of the third start in that same cell.
+In contrast with removing heavy *pairs* alone, this estimates
+their full nondegenerate square contribution. It does not
+force (22), cover squares with coincident physical roots, or
+settle the remaining high-energy cells or S01.
