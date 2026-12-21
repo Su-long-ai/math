@@ -1348,3 +1348,166 @@ in that row. Thus any \(U\) of size \(H^{.2615}\) touches at most
 cardinality good event. If such a high-\(Q_B\) branch actually has
 \(H^{.8187-o(1)}\) words, no such \(U\) captures a fixed fraction.
 The general low-\(D\) remainder and S01 are still open.
+
+## 10. Pay high-energy cells rich in genuine four-start translation collisions
+
+Keep the original squarefree clock \(b\in[.0669,.0671]\),
+\(s_b=2b/3\), macro heights \(V^{a_0}\le H\le V\), and the same
+\(Q=Q_B(H)\), \(X_B\), and finite \(d\nu(H)=H^{-.748}dH/H\).
+Retain original strict cross-coprime words with all roots at least
+\(H^{.9999}\), both actual ordinary multiplicities \(r_B(k),R(S)\)
+at least \(H^{.2415}\), and \(Q\le H^{.8187}\). Here \(R\) counts
+ordinary positive sum books and \(S=2x+h+k\). Further positive
+source restrictions are allowed. In each actual \((k,S)\) cell use
+one set \(F=F_{k,S}\) of its retained starting roots. This set can
+depend on the realized \(B,H\); all four starts below use that
+same set. The slot order of its original words is
+\[
+                  x,\ S-k-x,\ x+k,\ S-x.
+\]
+In particular, \(h=S-2x-k>0\) is recovered separately at each
+start, and the cross-coprime test is kept in its original roles.
+
+Count a square in \(F\) by \((x,\ell,\delta)\) with
+\(x,x+\ell,x+\delta,x+\ell+\delta\) all distinct and in \(F\).
+For each such square let \(d\) be the radical of the primes
+occurring in at least two **different original slot roles**
+among its sixteen roots. Let \(M_{k,S}\) count the squares with
+\(d\le H^\zeta\), \(\zeta=.00003\). One may impose more positive
+filters even on the individual squares. The result pays the
+original contribution of cells with \(|F|\le H^{.1470}\) and
+of cells satisfying
+\[
+                      M_{k,S}\ \ge H^{-.015}|F|^2.              \tag{20}
+\]
+There is no upper window on either physical translation.
+The useful new branch is (20) in the balanced high-\(Q\) layer;
+no positive density of such squares is assumed elsewhere.
+
+**A negative-power continuation in the original measure.**
+Use one independent fair four-coloring of the frozen primes.
+In a fixed square exempt precisely its \(d\), and require all
+other primes to have the color of their unique slot role.
+Every such square in the original \(B\) survives with probability
+\(H^{-o(1)}\): there are \(O(\log H/\log\log H)\) different primes
+in the product of the sixteen roots. The palette and \(X_B\)
+do not change when taking the color expectation.
+
+For the upper count fix a deterministic color map, a genuine
+possible smooth \(d\le H^\zeta\), and a deterministic seed
+\((k,S,x,\ell)\) with the first two true representatives.
+The eight moving roots are the last two representatives as
+\(\delta\) varies. Let \(P\) be the radical of the seed product
+times \(d\ell\) (take the absolute value), and let
+\(D_i=(n_i,P)\) for the eight moving roots, \(D=\operatorname{lcm}_iD_i\).
+The tuple of actual divisor readings has subpower cost and
+determines one consistent class for \(\delta\bmod D\), if there
+is any: each physical slope is \(1\) or \(-1\). Count one true
+moving root in the resulting progression, including its
+nonunit gcd reduction as in §7. This gives
+\(H^{o(1)}(1+H/D)^{1/3}\) candidates through \(H\).
+
+Outside \(d\), a prime meeting more than one moving root can
+meet only the two copies of the same role; then it divides
+\(\ell\). A prime in \(D\) outside \(d\ell\) meets one of the
+two seed copies of the same role, so it divides one of
+\(\delta,\delta+\ell,\delta-\ell\), regardless of the slope.
+Distinct starts make all four differences in the following
+bound nonzero. Therefore
+\[
+ D\mid d\,\operatorname{rad}|\ell\delta(\delta+\ell)(\delta-\ell)|,
+ \qquad
+ \prod_iD_i\le D^2d^6,\qquad
+ \prod_iD_i\le D\,|\ell|\,d^7.
+\]
+In particular \(D\ll dH^4\). The upper count for a continuation
+may allow the primes of \(d\ell\) for free. This removes tests,
+not actual flags from \(B\) or any term from \(X_B\).
+The fresh parts \(n_i/D_i\) are pairwise coprime, since a
+prime common to two moving slots is already in \(d\ell\).
+Their joint flag cost is at most
+\[
+                    H^{-8(.9999)s_b+o(1)}\Bigl(\prod_iD_i\Bigr)^{s_b}.
+\]
+This is one cost for a literal continuation, not a product of
+probabilities for two unrelated placements.
+
+For \(D\le H\), the AP bound times the fresh cost is at most
+\(H^{1/3-8(.9999)s_b+o(1)}d^{6s_b}\): the residual exponent of
+\(D\) is \(2s_b-1/3<0\). For \(D>H\), there are at most constantly
+many candidates per divisor tuple and the second product bound
+gives \(H^{-(8(.9999)-5)s_b+o(1)}d^{8s_b}\).
+In both cases the subpower estimates are uniform in the fixed
+seed, \(H\), and \(b\).
+
+For clarity, apply Harris **after fixing** the seed and each
+literal continuation record. Condition only on the presence of
+the true seed support. Ignore occurrence tests on the additional
+allowed \(d\ell\) primes in the continuation, and drop any
+palette-dependent cell or \(Q\) filters in this upper count.
+On the remaining original independent flags the fresh event is
+increasing and \(1/X_B\) is decreasing. The conditional expected
+reciprocal-weighted continuation is thus bounded by its fresh
+flag cost times the conditional expected \(1/X_B\). Sum these
+bounds before summing original seeds. No assertion of
+independence conditional on cell density, or comparison with a
+filled comparison denominator, is used.
+
+In the actual stock the total seed count is at most
+\(O(H^{c_4(b)+\xi}Q)\) on the uniform four-form good event,
+where \(c_4(b)=1/3-4s_b\). Indeed the count of seeds in a cell is
+bounded by its true start count squared; the maximum start
+count is bounded by the four-form estimate, and the total of
+the first powers is \(O(Q)\). The exceptional seed count is
+handled by a polynomial trivial bound and an arbitrarily
+small power probability from the same fixed-order moment
+argument, increasing its fixed order before taking \(V\)
+large. This is not an appeal to a pathwise bounded seed norm.
+There are at most \(H^{\zeta/3+o(1)}\) possible \(d\)'s. Sum them
+and recover the actual uncolored squares by the preceding
+per-record fair probability. The larger net exponent, from
+\(D\le H\), is bounded by
+\[
+             2/3-12s_b+8(.0001)s_b+6s_b\zeta+\zeta/3
+                        \ <\ .131521 .
+\]
+Choosing fixed slack small enough gives the finite comparison
+\[
+ {\bf E}_t\int_{V^{a_0}}^V H^{-.1316}
+         \sum_{k,S} M_{k,S}\,\frac{d\nu(H)}{X_B}\ \ll\ 1.       \tag{21}
+\]
+The same argument at every actual \(b\) has uniform strict slack;
+it needs no event common to all clock times.
+
+**Return to the true cells.** The two heavy label menus each
+have size \(O(QH^{-.483})\): ordinary nonzero difference books
+give the first strict menu, and distinct unordered sum books
+give the second (equal or reversed books are only the ordinary
+sum-row diagonal). Thus there are \(O(Q^2H^{-.966})\) possible
+cells in the same realized stock. The thin cells cost
+\(O(QH^{.8187-.966+.1470})=O(QH^{-.0003})\).
+For each remaining cell under (20),
+\(|F|\le H^{.015-.1470}M_{k,S}\). Equation (21) then gives
+a factor \(V^{-.0004a_0}\) in the original finite norm.
+The \(Q=0\) case is empty. A lower \(Q\) gate is not needed
+for this implication.
+
+For comparison, at an actual \(Q\)-exponent near \(.8187\)
+and three true axis exponents near \(.2415\), neither the
+thin-axis test nor the whole-shore ceiling (about \(.8138\))
+applies. Reassigning any axis in the §19 single-anchor
+budget also leaves a positive ideal limiting exponent
+\(e-3(.2415)-4b/3\) even before witness restoration. Unlike §8,
+(20) uses the actual joint count of
+four starts; it imposes neither concentration in short cells
+nor short crossed differences. Already paid short-geometry
+or high-overlap subfamilies can be left out of the relevant
+source or square count before using (20). The small cross-role
+radical does not require a large **same-role** gcd, an old-prime
+divisor of any axis, or a light reflected row. In contrast with
+the pointwise cube estimate in §9, the \(D\)-bound here gives
+a negative normalized continuation cost only for the true
+nondegenerate copies, not for their diagonals. These are
+comparisons of sufficient conditions, not claims of
+asymptotic mass. Thick cells without the required clean-square
+density, the general high-\(Q\) layer, and S01 remain open.
