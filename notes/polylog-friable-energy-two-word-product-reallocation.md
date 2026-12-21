@@ -173,3 +173,108 @@ This is an absolute two-word reallocation bound. It neither
 bounds a growing-order allocation fibre nor shows that such
 a fibre factors into two-word moves, and it does not provide
 the relative estimate for the actual 870a denominator.
+
+## 4. Isolation from a distinct word with one small exchange LCM
+
+This is a count of original strict words admitting a genuine nearby
+comparison word in the multiplicative sense defined here. It does not
+require an auxiliary product reallocation \(X_iY_i=U_iW_i\).
+
+Use the same frozen cutoff and signs. Let \(A_B(T)\) be the actual
+squarefree stock through \(T\) supported on \(B\), and \(N_B(T)\) its size.
+For two distinct actual strict words \(X,Z\), each through \(H\), put
+\[
+ r_i=Z_i/X_i=u_i/v_i\quad ((u_i,v_i)=1),\qquad
+ D(X,Z)=\operatorname{lcm}(u_1,v_1,\ldots,u_4,v_4).
+\]
+The physical differences of \(X,Z\) may differ. This is one actual
+integer: in the squarefree case its primes are precisely those whose
+membership changes in at least one aligned coordinate. Given a fixed
+\(0<\rho<1\), the number of ordered pairs with \(D(X,Z)\le H^\rho\)
+is at most
+\[
+ H^{o(1)}N_B(H)^2 N_B(H^\rho)
+\]
+if both words belong to \(A_B(H)\). If only \(X\) belongs to \(A_B(H)\)
+and \(Z\) is allowed anywhere in the full squarefree frozen smooth stock
+through \(H\), the upper bound is \(N_B(H)^2 H^{\rho/3+o(1)}\).
+In particular the same bounds hold for the original words \(X\) with
+at least one such \(Z\), counted once each. In the unweighted full
+frozen stock this gives \(H^{2/3+\rho/3+o(1)}\), strictly below
+\(H^{3/4}\) for \(\rho<1/4\).
+
+Indeed the reduced numerators and denominators are squarefree and
+smooth, and supported on \(B\) when both words are. The LCM therefore
+belongs to the indicated genuine stock. For fixed \(D\) the ratio
+vector has at most \(\tau(D)^8=H^{o(1)}\) choices. The two equations
+for \(X\) have rows \((\epsilon_i)\) and \((\epsilon_i r_i)\).
+If the ratios are not all equal, choose two columns with nonzero
+minor as the pivots; the values in the other two slots may be
+enumerated in the real stock, and the pivot roots and all of \(Z\)
+are then uniquely determined. Nonintegral or inadmissible solutions
+are not counted. If all ratios equal a reduced \(u/v\), integrality
+forces \(v\mid\gcd_i X_i=1\), and then \(u\mid\gcd_i Z_i=1\).
+Both overall gcds are one by the original cross-shore gates. This
+leaves only \(Z=X\), already excluded.
+
+### Two uses in the original finite norm
+
+In the squarefree clock let \(L=\log V\), \(t=L^{-b}\), and
+\(\alpha=(1-2b)/3\). On the same uniform sparse Rankin event the
+exponents are \((2+\rho)\alpha\) and \(2\alpha+\rho/3\), respectively,
+up to arbitrarily small fixed slack. For clarity, at each actual
+time take the Rankin exponent \(\alpha+\eta\), with fixed small
+\(\eta>0\). The sum \(\sum_{p\in B}\log(1+p^{-\alpha-\eta})\) has
+mean \(O(L^{1-3\eta/2})\) and bounded independent summands before
+reciprocal normalization. An exponential moment bounds the chance it
+exceeds any fixed positive multiple of \(L\) by \(\exp(-\Omega(L))\).
+Thus the same event bounds both sizes for every actual \(H\) in the
+macro range; no independence between the two words is asserted.
+
+With the original \(\lambda=.748\) and \(X_B\), the following choices
+pay the **marked original words**, not necessarily all ordered pairs:
+\[
+\begin{array}{c|c|c|c}
+ b & \text{actual }Q_B(H)\text{ condition}
+   & \rho\text{ (same }B\text{)} &\rho\text{ (full frozen comparison)}\\
+[.0899,.0901]&\text{none}&.73&.60\\
+[.0669,.0671]&Q_B(H)\ge H^{.81865}&.83&.72
+\end{array}
+\]
+The worst exponents, before the small slack, are respectively
+\((.746382,.7468)\) and \((.817115334,.817466667)\).
+In the first line use \(X_B\ge1\) and integrate over the original
+macro height range. In the second the good-event count is a fixed
+power smaller than the actual \(Q_B(H)\) at the same height.
+Use \(\int Q_B(H)H^{-1-\lambda}\,dH/X_B\le1\) directly,
+without a future interval beyond \(V\). On the bad event only the
+marked original words, dominated by \(Q_B\), are charged to this
+inequality; the comparison pair count is not dominated by \(Q_B\).
+
+This joint LCM is not the width of the prime bins in the
+[literal top-prime swaps](polylog-friable-energy-prime-swap-phase.md)
+or the [near-top-prime bank](polylog-friable-energy-strict-singleton-band-feedback.md#19-a-top-prime-dictionary-determined-by-earlier-actual-roots):
+changed primes need not lie close in size or in the top band, but
+the comparison must itself be a genuine integer word. Nor is it an
+ordinary same-gap twin condition. For two distinct primitive books
+\((a,a+h),(c,c+h)\) at the same real \(h\), the two matching gcds
+are coprime and their product divides \(c-a\). The reduced
+denominators from the first book are coprime, so their LCM is at
+least \(a(a+h)/H\). This already exceeds the cutoffs in the table
+when both first-book roots are at least \(H^{.999}\).
+
+For a finite arithmetic check, at \(H=262144,\ V=H^2,\ y=124\),
+the strict squarefree words
+\((8342,8989,34662,35309)\) and \((25026,98879,173310,247163)\)
+have actual differences \(647\) and \(73853\). Their ratios in slot
+order are \((3,11,5,7)\), so \(D=1155\); the first word has all
+within-word pair gcds at most \(2\). The actual \(B\) can contain
+the union of the prime supports of these eight roots. This checks
+only that the arithmetic predicate can occur. It gives no clock
+or \(Q_B\) assertion and no asymptotic coverage.
+
+After removing the indicated marked words the corresponding source
+is isolated at that exchange scale. Nothing forces two words in a
+general thick tail to fall within that scale. This does not pay the
+thick tail or prove S01.
+
