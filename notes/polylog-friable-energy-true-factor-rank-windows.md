@@ -474,3 +474,109 @@ guards on the \(.34\) sparse chart. The entire-cell index in (5)
 is not the index of an individual triple. Neither (4) nor (5)
 bounds the size of a single rough part of \(g\), and the general
 rank-three receiver and S01 remain open.
+
+### A paired cofactor score cut on the same short line
+
+With the hypotheses of §6, define the logarithmic score
+\[
+ {\cal D}(n)=\sum_{p\mid n} {\cal D}(p),\qquad
+ {\cal D}(p)=\bigl(\log\log V-\tfrac23\log p\bigr)_+ .
+\]
+In any actual thick small-mark cell, the original words with
+some opposite-shore cofactor pair satisfying
+\[
+                   {\cal D}(u_\ell)+{\cal D}(u_m)
+                            \ge .025\log H                    \tag{6}
+\]
+have a power-small fraction of the true cell mass, with no
+\(Q_B(H)\) gate. This pays the corresponding original positive
+subcount in the same \(d\nu/X_B\). It does not force (6) in
+general. The proof uses only the count of each **whole selected
+true cell**, not a choice of a new window for each word.
+
+For one of the four prescribed cross-shore pairs \(\ell,m\),
+fix the actual values of the other two cofactors first. There
+are at most \(V^\epsilon H^{.381128}\) choices at the worst
+clock endpoint. The remaining pair varies on one true integer
+parameter with slopes of magnitudes \(a_m,a_\ell\), over its
+physical interval of length \(O(1+H^{.32})\). In particular
+the pivot fixes this interval before any score is used. The
+two forms are primitive on nonempty strict classes; their
+opposite tag primes cannot divide the corresponding cofactors.
+They are nonproportional because the signed pivot constant
+from §6 is nonzero.
+
+The two actual opposite cofactors are squarefree and coprime.
+Order the primes of their product by decreasing
+\({\cal D}(p)/\log p\) and take the first product \(d\) crossing
+\(H^{.16}\). Thus \(H^{.16}\le d\le yH^{.16}\).
+The prefix has at least the full product's score per unit log
+height: this is the weighted average of a decreasing list,
+with positive weights \(\log p\). Since the full product has
+log height at most \(1.32\log H\), (6) gives
+\[
+               {\cal D}(d)\ge \frac{.16}{1.32}(.025)\log H
+                            >.003\log H .                     \tag{7}
+\]
+All prime marks of \(d\) are present in the original \(B\).
+
+Count the actual marker menu using the tilt of
+[the single-root log-degree bound](polylog-friable-energy-annealed-initial-clock.md#an-explicit-single-root-log-degree-cut):
+with \(\sigma=\alpha+.0001,\ \kappa=1.066\), its weighted
+Rankin expectation at height \(Z\) is
+\(Z^\sigma\exp(o(\log V))\). In the Euler sum the exponent
+\(\sigma+2\kappa/3<1\) and the upper endpoint contributes
+logarithmic power \(1-1.5(.0001)\). Markov and the physical
+height-dyad union, at each fixed clock parameter, therefore
+bound the menu in (7) by
+\[
+                    V^\epsilon H^{.16\alpha+.000016-.003198}
+\]
+on the same type of uniform palette event as earlier.
+Use arbitrarily small fixed good-event slack relative to \(a_0\);
+no random denominator is averaged into the Rankin count.
+
+For a fixed \(d\), split its primes between the two physical
+slots at divisor-many cost. The split imposes a **single**
+class of the original parameter modulo \(d\), since the
+corresponding opposite tag is a unit at each occupied prime.
+Within this class the two fixed affine contents multiply to
+\(d\): each marked prime appears exactly once, and a
+further content prime would divide an opposite tag, which the
+strict mask forbids. The nonzero fixed signed constant is
+unchanged. Thus the short pair bound (3) counts this true
+class by
+\(V^\epsilon(1+H^{.0477946667+2s\cdot.0001}d^{-\alpha})\)
+at the worst endpoint. The actual \(d\)-menu pays its own
+flags once, and the factor \(d^{-\alpha}\) here comes from
+the shorter index and the remaining fresh price. It is not
+a second independent residue or flag choice.
+
+Multiplying these actual menus gives active exponent at most
+\(.425750\) and singleton exponent at most \(.424144\),
+before arbitrarily small fixed slack. Both are strictly
+below \(.42593\). Sum over the four actual choices of pair
+within each thick cell. This compares the selected original
+subcount directly with the genuine cell mass; on the bad
+palette event charge it to the original \(Q_B\), as in §6.
+
+For a finite check of the score predicates take
+\(y=5003=(\log V)^{3/2}\), \(H=57854012382\), and the roots
+\[
+ (57742555847,\ 57754033307,\ 57816565607,\ 57828043067).
+\]
+Their prime triples are
+\((2963,4349,4481),(2939,4409,4457),(2927,4373,4517),
+(2833,4513,4523)\). They are pairwise coprime, with true
+\(h=11477460,\ k=74009760\). All four roots meet the stated
+macro-root cut; the descending \(.34\) tags each take the
+two largest primes. The least sum of opposite cofactor scores
+divided by \(\log H\) is \(>.02840\). The largest original
+one-root score is \(<.02083\), the old collective score
+divided by \(\log H\) is \(<.06791\), and the old asymmetric
+score in any role is \(<.05967\), below their respective
+thresholds \(.02575,\ .0748,\ .075\). This verifies that the
+arithmetic score predicates differ; it does not assert a
+thick cell, asymptotic coverage, or exclusion by other old
+receivers. The general low-paired-score remainder and S01
+remain open.
