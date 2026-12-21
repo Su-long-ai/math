@@ -456,3 +456,100 @@ and is not the old short-quotient estimate with an actual
 thick row. The comparison is of gates, not an assertion
 that any specific dyad is populated. The large-product
 remainder and the original S01 statement are not proved.
+
+### A high-\(Q_B\) bridge from the actual short-pair first moment
+
+On the sample band \(b\in[.0669,.0671]\), consider the same
+original positive strict cross-coprime source, at true macro
+heights \(H\) and on the actual lower gate \(Q_B(H)\ge H^{.81865}\).
+Choose either of its two actual difference axes \(j=h\) or \(j=k\).
+The portion with
+\[
+                  0<j\le H^{.9985},\qquad
+                         r_A(j)\le H^{.24152}
+\]
+has original normalized expected height integral \(O(V^{-c})\)
+for a fixed \(c>0\). Both roots of the other book remain
+completely smooth in the same actual stock. The upper row
+gate is on the **same** axis as the physical length bound;
+it is not a hypothesis about the other axis. No upper
+\(Q_B\) gate is used.
+
+Let \(P_B(H,J)\) count the ordered, distinct actual squarefree
+stock pairs of physical distance at most \(J\).
+For fixed \(0<\theta<1\) and \(J=H^\theta\) the true annealed
+bound, with the original frozen cutoff, is
+\[
+       {\bf E}_t P_B(H,J)\ll
+                 V^{o(1)}H^{1/3-2s_b}J^{1/3},\qquad s_b=2b/3 .
+\]
+In fact for a pair \(a,c\) take its true \(d=\gcd(a,c)\mid|a-c|\),
+hence \(d\le J\). The two squarefree cofactors \(a/d,c/d\)
+are coprime to each other and to \(d\), so the literal presence
+probability is exactly the product of the three support
+weights for \(d,a/d,c/d\). Keep the weight \(t^{\omega(d)}\)
+and upper bound the other two by the product of their
+\((-s)\)-powers, where \(s=b\log L/\log(C'L^{3/2})=s_b+o(1)\)
+as in §1. It is legitimate to drop coprimality afterwards
+for a positive deterministic overcount.
+
+On a true maximal-root dyad \([R,2R]\), \(R>2J\), the
+two physical roots are both comparable to \(R\). Choose
+one genuine cofactor up to \(2R/d\) and use the real
+translated interval of length \(O(J/d)\) for the other.
+The deterministic caps give
+\(V^{o(1)}(R/d)^{1/3}(J/d)^{1/3}\), to which the two
+presence weights add \((R/d)^{-2s}\).
+For \(R\le2J\), sum the two true cofactor heights separately
+using the Rankin stock bound with weight \(n^{-s}\).
+This gives \(V^{o(1)}(J/d)^{2/3-2s}\) rather than
+assuming both endpoints are comparable. Both cases have the
+same divisor factor \(d^{-2/3+2s}\), and
+\(\sum_d t^{\omega(d)}d^{-2/3+2s}=V^{o(1)}\) over
+the entire frozen squarefree menu, since \(2/3-2s>1/3\).
+Summing the genuine height dyads proves the claim at the
+indicated physical \(H\), including near the finite endpoint.
+
+At \(\theta=.9985\) the worst exponent in this expectation is
+\(.576966666\ldots\). At each deterministic upper height
+dyad (capped at \(V\)) apply Markov to that actual positive
+pair count. Its monotonicity in both \(H\) and \(J\),
+and the logarithmic number of dyads, give
+\(P_B(H,H^{.9985})\ll H^{.57701}\) simultaneously on
+\(H\ge V^{a_0}\) except with probability \(O(V^{-c_0})\).
+The row upper and \(Q_B\) lower tests are still at the
+**original** \(H\), not at the rounded-up height. For each
+original word counted, choose one actual \(j\)-book from the
+true short pairs. Its other book must be among the \(r_A(j)\)
+actual ordinary books. This is just a positive regrouping,
+also for \(j=k\); it does not change the original coprimality
+test. The good count \(Y_B(H)\) therefore satisfies
+\[
+                 Y_B(H)\ll H^{.81853}
+                              \le Q_B(H)H^{-.00012}.
+\]
+Use \(\int Q_B\,d\nu/X_B\le1\) on the good palettes.
+On the exceptional palettes use only the original
+\(Y_B\,d\nu/X_B\) integral, bounded by a constant. The
+estimate is uniform in each actual \(t\) and uses Fubini,
+not a common good event for a continuum of times. The same
+comparison works on any fixed compact part of the preceding
+clock band whenever \((1+\theta)/3-4b/3+u<e\) with fixed
+slack, for an actual same-axis row upper exponent \(u\) and
+actual \(Q_B\) lower exponent \(e\).
+
+For comparison take the numerical high bin near
+\(Q_B=H^{.8187}\) and three ordinary axis exponents near
+\(.2415\). The thin-axis cutoff is below them, and the
+[optimized whole-shore condition](polylog-friable-energy-sparse-fixed-shape-stars.md#return-the-varying-third-axis-from-a-complete-actual-shore)
+does not pay those exponents together. A physical length
+of exponent \(.9985\) need not supply the old short
+quotient \(.926\); the untrimmed local index bound at
+length exponent \(.9985\) also has exponent about
+\(.2436\)--\(.2438\) on this clock band, above the
+indicated row scale. The other physical axis can be
+macroscopic, so this is a genuine high-\(Q_B\) portion
+of the large-product remainder, not a new numerical
+threshold for the product gate. The comparisons concern
+the proved gates, not nonemptiness or a claim about
+the whole high-\(Q_B\) bin. S01 remains open.
