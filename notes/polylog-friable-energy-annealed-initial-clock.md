@@ -1275,3 +1275,76 @@ configuration in that box. The statement is conditional on the
 actual small endpoint set. It does not give a better full-stock
 bound at this clock, force the thick red difference weights to
 spread, or prove S01.
+
+### An explicit single-root log-degree cut
+
+On the same sample band, let
+\[
+ D(n)=\sum_{p\mid n}(\log L-\tfrac23\log p)_+,\qquad d_0=.02575 .
+\]
+The original source with \(D(n)\ge d_0\log H\) in at least one
+physical slot has fixed-power small normalized macro norm. This
+includes the actual nonnegative gap marks allowed above. There is
+no individual height cut on that root beyond the original stock,
+and no lower or upper \(Q_B\) gate.
+
+Here the small substock in §9 is the actual
+\(U_B(H)=\{n\in A_B(H):D(n)\ge d_0\log H\}\).
+Put \(a=1/3-2b/3+.0001\) and \(\kappa=1.066\).
+At each fixed time the genuine squarefree Rankin sum gives
+\[
+ {\bf E}_t\sum_{n\in A_B(2H)} e^{\kappa D(n)}
+ \ll H^a
+ \prod_{p\le y}\bigl(1+t p^{-a}
+                     e^{\kappa(\log L-\tfrac23\log p)_+}\bigr)
+ \le H^a \exp(O(L^{.99985})).
+\]
+The upper height may be clipped at \(V\). Below \(L^{3/2}\),
+\(a+2\kappa/3\le .9995\); summing the local additive terms
+is bounded by a constant times
+\(L^{\kappa-b+(3/2)(1-a-2\kappa/3)}
+ =L^{1-(3/2)(.0001)}\). The part above \(L^{3/2}\) in the
+fixed cutoff multiple has the same bound without the reward.
+This is an expectation of a one-root stock, not a product model
+for the roots of a word.
+
+For every physical dyad \(H_j\le H<2H_j\) in the macro range,
+use the envelope \(n\le2H_j,\ D(n)\ge d_0\log H_j\).
+Markov with exponent slack \(.00005\), and then the
+\(O(\log V)\) dyad union, give a simultaneous good event at the
+actual time with exception \(\exp(-\Omega_{a_0}(L))\).
+On it
+\[
+          |U_B(H)|\ll H^{\,1/3-2b/3+.00015-\kappa d_0}
+                      \le H^{.261433834+o(1)} .
+\]
+This lies strictly within §9's one-endpoint gate. Apply it in the
+same measure \(d\nu/X_B\); exceptions are charged to the original
+positive source, not to an enlarged Rankin moment.
+
+This is a one-root score cut, not a reformulation of the
+[collective or heavy-book scores](polylog-friable-energy-strict-singleton-band-feedback.md#15-a-collective-weighted-prime-profile-in-the-four-actual-slots).
+For a finite check with the frozen cutoff exactly \(y=799=L^{3/2}\),
+take \(H=423478777\) and ordered roots
+\((236112991,286869949,372721819,423478777)\).
+Their prime factors are respectively
+\((479,641,769),(643,659,677),(647,757,761),(719,739,797)\).
+They are pairwise coprime, with true \(h=50756958,\ k=136608828\).
+The four \(D/\log H\) values are approximately
+\((.02585116,.01931611,.01052959,.00624476)\).
+The earlier collective score is less than \(.05055\), the maximum
+original asymmetric score is less than \(.04935\), and even the
+heaviest numerical two-root score is less than \(.03290\).
+Thus this example distinguishes the stated arithmetic score
+predicates only; it supplies no asymptotic coverage or claim about
+other old selectors.
+
+Nor does the small-substock argument force endpoint concentration.
+On a true horizontal dyad \(r(h)\le H^{.2415+o(1)}\), a fixed
+physical endpoint is incident to at most \(O(|A_B(H)|H^{.2415+o(1)})\)
+words: choose the other endpoint of its actual book, then a partner
+in that row. Thus any \(U\) of size \(H^{.2615}\) touches at most
+\(H^{.7917334+o(1)}\) words at the sampled clock on the sparse
+cardinality good event. If such a high-\(Q_B\) branch actually has
+\(H^{.8187-o(1)}\) words, no such \(U\) captures a fixed fraction.
+The general low-\(D\) remainder and S01 are still open.
