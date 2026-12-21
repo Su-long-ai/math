@@ -656,3 +656,91 @@ and the rough part is \(508397^2\).
 This checks the index predicates only, not thickness, anchor
 density, low score or asymptotic coverage. The general rough
 index branch and S01 remain open.
+
+### Mixed marks on a true same-pivot step
+
+Keep the actual thick macro-root cell and good-palette basis of §6.
+Fix one of the four opposite-shore pivot types \(i,j\). Two distinct
+rows with the same actual pivot values have remaining cofactors
+\((x,z)\), \((x',z')\) with
+\[
+       x'-x=a_m t,\qquad z'-z=\pm a_\ell t,\qquad t\ne0 .
+\]
+Here \(a_\ell,a_m\) are the cell's actual opposite tags. Write
+\(|t|_B\) for the full prime-power part supported on the actual \(B\)
+and set \(D=(x,x')(z,z')\). The two factors of \(D\) are coprime,
+squarefree, and divide \(t\): the moving cofactors are units at the
+opposite tags and a true opposite pair is primitive.
+
+Mark the actual ordered pair if
+\[
+                      |t|_B\ge H^{.12},\qquad D\ge H^{.003}.
+\]
+Choose a true prefix of \(D\) in \([H^{.003},yH^{.003}]\), then
+extend it by prime factors of the same actual \(|t|_B\) to a divisor
+\(q\) in \([H^{.12},yH^{.12}]\). The extension can use powers.
+We pay the whole \(B\)-supported prime-power menu via the same
+full-power Rankin bound, at \(H^{.12\alpha+o(1)}\).
+For each \(q\) specify \(d_x=(x,\operatorname{rad}q)\) and
+\(d_z=(z,\operatorname{rad}q)\) at divisor cost. These are the
+actual occupied parts, not independent new labels. They are
+coprime, are unchanged at the second row, and satisfy
+\(d_xd_z\ge H^{.003}\) by the retained prefix.
+
+The two actual quotients \(x/d_x,x'/d_x\) are units modulo
+\(a_mq/d_x\). At \(p\mid a_m\) this follows from the opposite
+tag condition. At \(p\mid q\) they are either already units,
+or the one actual squarefree copy in each root was stripped,
+also when a power remains in the modulus. Count the first
+quotient and then its true unit class at height \(U/d_x\),
+using the arbitrary-modulus bound in
+[the same-palette pair estimate](polylog-friable-energy-smooth-gap-pairs.md#arbitrary-moduli-and-two-physical-axes-on-one-modulus).
+This costs
+\[
+ V^\epsilon\left((U/d_x)^\alpha+
+                 (U/d_x)^{2\alpha}(a_mq/d_x)^{-1/3}\right).
+\]
+Recovery of the actual first pair fixes \(t/q\); the remaining
+stripped pair has one exact nonzero difference
+\(\pm a_\ell(q/d_z)(t/q)\) and costs
+\(V^\epsilon(U/d_z)^{c_2}\). The ordinary row cap follows
+by stripping the actual gcd (a divisor of the nonzero shift)
+and using the two-form bound at the shorter height. These
+are sequential positive counts, not independent residue events.
+
+In the active term the \(q\)-menu converts \(q^{-1/3}\) to
+\(q^{-s}\), and \(d_x^{1/3-2\alpha}=d_x^{-c_2}\), so the
+total improvement is \(.12s+.003c_2=.0060844\ldots\) at the
+worst clock endpoint. The singleton term has exponent at most
+\(.66(\alpha+c_2)+.12\alpha=.38634\ldots\).
+The first hidden pair now fixes the actual nonzero constant for
+the two common pivot cofactors (the original \(h\) or \(S\), up
+to sign). Apply (3) once to that true opposite pair. Allowing
+the conservative macro-root correction \(2s\cdot.0001\) in each
+two-form budget, the ordered marked pairs in the cell have exponent
+at most \(.470650774\ldots\), before the arbitrarily small fixed
+uniform-event and divisor slack. The numerical budget is worst at
+\(b=.0669\).
+
+Consequently the original rows having at least \(H^{.04477}\)
+**actual marked partners on their own true pivot line** have
+count at most \(H^{.425880774\ldots+o(1)}\) in the cell.
+Take the finite union over opposite pivot types. This is a
+power-small fraction of the original \(R\ge H^{.42593}\)
+words on the good event. Integrate in the same
+\(d\nu(H)/X_B\); on a bad palette only the original positive
+subsource, bounded by \(Q_B\), is charged. No \(Q\) gate is
+imposed. Fix the error relative to the macro exponent before
+taking \(V\) large.
+
+With the same incidence budget the two features cost separately
+\(.12s=.005352\) and \(.003\alpha=.0008662\ldots\) (even
+using the full occupied-only saving). Neither pays the required
+\(.005985333\ldots\) before macro corrections. The marked step
+is between two actual rows, not a modulus on one original
+\(h\) or \(S\), or a divisor of an individual signed index. Its
+gcds are across two rows, not among the four roots of one word.
+The unrestricted large-pair-content count above, even with
+content \(H^{.12}\), does not give the same-line partner bound
+at \(H^{.04477}\). No high marked degree is forced. The complementary
+same-line source, the general rank-three fibre, and S01 remain open.
