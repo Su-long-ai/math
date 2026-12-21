@@ -185,3 +185,80 @@ frozen cutoff for \(V=2^{30}\). The four residual gcds are
 \(1,1,1,3\), and \({\cal R}=45\le3^4\). The alternating sum of
 the lower starts is \(-2604\). This is not a macro-root or
 near-critical-clock example. S01 is not proved.
+
+
+## Reverse-direction support: recover a true label from the difference
+
+There is a different payment when the extra gcd is between lower
+roots in a common upper-label column, or between upper roots in
+a common lower-label row. Define the true maximum in this direction by
+\[
+ G_{\mathrm{rev},*}=\max\left\{
+ \frac{\gcd(x_{1j},x_{2j})}{d_q},\
+ \frac{\gcd(x_{i1}+h,x_{i2}+h)}{d_p}:i,j=1,2\right\}.
+\]
+The division removes the actual common lower or upper label, as
+appropriate. This is not \(G_*\): the paired lower roots in a column
+have different \(q\)-labels, and a repeat may connect one such label
+to the other root's cofactor.
+
+For \(G_{\mathrm{rev},*}\asymp G,\ {\cal R}\asymp R\), with all
+other hypotheses unchanged, the upper bound is
+\[
+ {\bf E}_t W^{\rm rev}_{G,R}(H)
+ \ll V^{o(1)}H^{1-6s+8s\zeta}G^{-1/3}R^s . \tag{2}
+\]
+Choose the direction and the column attaining the maximum, say the
+column with actual upper label \(p_1\). Fix its exact excess \(g\asymp G\)
+and \(d_q\). Start with the two actual smooth integers
+\(a=x_{11}/(g d_q)\), \(c=x_{21}/(g d_q)\), each at height
+at most \(H/(g d_q)\). They are distinct. The nonzero physical
+difference of their unscaled roots is divisible by \(p_1\), since the
+same two roots after shifting by \(h\) both have that label.
+Cross-shore coprimality makes \(p_1\) a unit modulo \(g d_q\),
+so \(p_1\mid a-c\). Thus \(p_1\) has divisor-many genuine choices;
+\(q_1,q_2\) likewise come from the recovered unscaled lower roots.
+Return one actual upper cofactor \(v=(x_{11}+h)/p_1\le M\).
+This recovers \(h=p_1v-x_{11}\), not a difference in a proxy stock.
+Record \(d_p\mid p_1\) with divisor-many choices, and choose \(p_2\)
+from the actual smooth multiples of \(d_p\) up to \(yM\).
+The other two cells are unique by the original CRT. For the other
+color use the same computation with the signed shift only in the
+algebra.
+
+The divided-root pair costs \(V^{o(1)}H^{2/3}(g d_q)^{-2/3}\).
+The returned cofactor costs \(V^{o(1)}H^{1/6}\), and the last
+label costs \(V^{o(1)}H^{1/6}d_p^{-1/3}\). The actual \(g,d_q\)
+dyadic menus give back only \(G^{1/3}d_q^{1/3}\), up to the
+frozen loss. There is no second full menu for \(d_p\), already
+a divisor of the restored label. Use the same single literal union
+weight as in (1); both label-gcd exponents are now \(s-1/3<0\).
+This proves (2) without a smooth-energy input. It is the true
+\(p_1\)-divisor recovery, not another bound for a single marked pair
+followed by independent sampling of its neighbors.
+
+For \(G_{\mathrm{rev},*}\ge H^{.054}\) and
+\({\cal R}\le H^\epsilon G_{\mathrm{rev},*}^4\), the worst
+endpoint is again \(b=.0669\). The exponent from (2) before
+macro slack is \(.7240336\), compared with
+\(.724233333\ldots\) for the same receiver with \(\rho=.2415\)
+and actual \(Q_B(H)\ge H^{.8187}\). Fix the same macro and residual
+slacks before taking the limit. The rescaling by the real row
+lower bound and the original finite \(X_B\) comparison are
+exactly as above. This removes only this auxiliary term.
+
+For arithmetic separation, take \(H=2048,\ h=883\) and
+\[
+ (x_{11},x_{12},x_{21},x_{22})=(219,511,915,183),\qquad
+ (x_{11}+h,x_{12}+h,x_{21}+h,x_{22}+h)=(1102,1394,1798,1066).
+\]
+Use the real labels \((q_1,q_2)=(73,183)\) and
+\((p_1,p_2)=(58,82)\). The eight roots are squarefree and
+have disjoint prime supports across shores, with \(y\) allowed
+by \(V=2^{27}\). The four aligned residual gcds are all \(1\);
+\(G_{\mathrm{rev},*}=3\) and \({\cal R}=3\).
+The factor \(3\) in the lower first column is in \(q_2\)
+and in the other row's cofactor \(219/73\).
+This finite fixture distinguishes the arithmetic gates only,
+not their macro or near-critical mass. The common complement and
+S01 are open.
