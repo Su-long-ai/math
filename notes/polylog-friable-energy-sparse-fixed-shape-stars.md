@@ -5733,3 +5733,198 @@ This is a full specified dyad without an extra
 autocorrelation filter, but it does not force the
 actual \(Q_B\) gate, give a whole-clock estimate,
 or prove S01.
+
+### Low multiscale content in the actual companion menu
+
+**A payment for one contribution to a ten-slot moment, not a
+payment for the source count.** Keep the finite squarefree clock,
+\(X_B\), \(d\nu\), and macro heights of this section. Here use
+\(b=.088\), \(s_b=2b/3\), \(e=.7645\), \(u=.2154\),
+\(m=e-2u=.3337\), and \(\delta=.0019\). Small fixed time
+bands about \(b=.088\) and fine exponent bins are allowed
+by the strict margins below. Take the actual energy bin
+\(H^{e-\xi}\le Q_B(H)\le H^e\) with \(\xi=10^{-5}\).
+The source consists of true positive strict words with
+all four roots in \([H^{.999},H]\), ordinary \(h,k,S\)
+multiplicities \(\asymp H^u\), and the actual forward
+menu at the first book center \(T=2x+h\) at least
+\(H^{m-\delta}\). This menu is
+\(\#\{k\in D:T+k\in U\}\), where \(D,U\) are the ordinary
+thick gap and sum menus at threshold \(H^u\).
+Use one fixed fair prime coloring, with the lower endpoints
+of the two \(h\)-books red and the upper endpoints blue.
+All statements below are in that same color class; an
+original word is recovered by fair averaging, with only
+subpower loss, after a source comparison.
+
+**The moment and its role.** For each actual \(h\), let
+\(A_h(x,y)\) be the directed source edge between the true
+books starting at \(x<y\), so its actual \(k=y-x\) and
+\(S=x+y+h\) obey the original gates. Write \(Y\) for the
+color-class edge count and let \(\tau\asymp H^u\) bound the
+full ordinary book count of every source row. Set
+\[
+ v_h(2x+h)=\tau^{-1}\sum_y A_h(x,y),\qquad
+ a(T)=\sum_h v_h(T),\qquad
+ R(\ell)=\sum_T a(T)a(T+\ell),\qquad
+ c(\ell)=\sum_h\sum_T v_h(T)v_h(T+\ell).
+\]
+In particular \(0\le v_h\le1\) and \(\sum a=Y/\tau\).
+The ten-slot moment is
+\[
+ \mathcal L_B=\sum_{h,x,x',y}
+      A_h(x,y)A_h(x',y)R(2(x'-x)).
+\]
+It has two original edges with a common real \(h\)-book
+and two other actual anchor books, counted by \(R\).
+Their weights are the original outgoing companion weights.
+
+For clarity, \(\mathcal L_B\) is a receiver because
+Cauchy on \(U\) followed by additive-energy Cauchy gives
+\(E_+(a)\gg (YH^{m-\delta}/\tau)^4/(|U|^2|D|^3)\).
+Fourier Cauchy on the genuine \(h\) labels gives
+\(\widehat c\ge |\widehat a|^2/|D_h|\), hence
+\(\sum_\ell c(\ell)R(\ell)\ge E_+(a)/|D_h|\), where \(D_h\)
+is the actual original \(h\) menu. The kernel
+\(R(2(x'-x))\) is the Gram kernel of integer translates
+of \(a\). Jensen over the actual right books of each
+\(h\) row gives \(\mathcal L_B\ge\tau\sum_\ell c(\ell)R(\ell)\):
+indeed the sum of the column vectors is weighted by the
+true outgoing degrees \(\tau v_h\), and there are at most
+\(\tau\) columns. Since each label menu is
+\(O(Q_BH^{-2u})\), these comparisons on the actual bin give
+\[
+       (Y/Q_B)^4\ll H^{4\delta}\mathcal L_B/(\tau Q_B^2).
+\]
+The \(x=x'\) term is \(O(Y(Q_B+2N^2))\) for \(N=|A_B(H)|\).
+For \(x\ne x'\), the first three books give six distinct
+roots in the one coloring; the positive edges ensure
+\(y>x,x'\). At fixed such three books, a root repeated in the
+other two books leaves two mates of prescribed difference,
+with \(O(N^2)\) choices. A shared root with the first six
+also costs \(O(N^2)\), by choosing its mate and using the
+other book's prescribed sum. There are \(O(\tau Y)\) raw
+three-book choices. Thus these repetitions are lower
+order on the stated macro bin. The payment below can also
+be made without filtering these latter repetitions.
+
+**The actual low-content restriction.** Fix the eight
+anchor slots before the common partner \(y\); let
+\(d=x'-x\), \(T=2x+h\), and \(p=y-x\). The four source
+labels are exactly \(p,p-d,T+p,T+p+d\). Define the relaxed
+menus \(D^-,U^-\) at level \(H^{u-\xi}\) from the outset,
+and the actual joint menu
+\[
+ F_B(T,d)=D^-\cap(D^-+d)\cap\big((U^-\cap(U^--d))-T\big).
+\]
+One may intersect it with the deterministic offsets for
+which \(x+p,x+p+h\) are complete frozen smooth roots in
+the original physical range. Its content is
+\[
+       \inf_{F_B(T,d)\subseteq\bigcup_j I_j}
+               \sum_j (1+|I_j|)^{1/3},
+\]
+over finite covers by physical integer intervals, with
+\(|I_j|\) the number of indices. Retain the component with
+content at most \(H^{.3215}\). This upper condition is
+downward monotone in the actual palette. The uniform
+full-frozen interval bound pays all complete partner
+books in a qualifying menu by \(H^{.3215+o(1)}\);
+the bound is applied to a cover, with no enumeration or
+probability charge for choices of covers.
+
+**Two positive payments on the original normalization.**
+A real partner whose support meets the eight anchor
+roots in at least \(.034\log H\) of log mass is already
+cheap. Fix those roots and the true \(h\). The two-slot
+fixed-history moment with this actual old support, as
+in §§15 and 20, bounds the number of such partners by
+\(H^{(1-.034)/3-s_b(1.998-.034)+o(1)}\) with arbitrarily
+small fixed exponent slack, on a simultaneous good
+palette event. For overlap exponent \(d_0\le1\) the
+progression and fresh factors give
+\((1-d_0)/3-s_b(1.998-d_0)\), decreasing in \(d_0\);
+beyond \(1\) use at most the zero exponent. All words
+use the original macro root cuts and the common color.
+This pays the high-overlap component even without
+the content restriction.
+
+Otherwise the squarefree primitive partner has fresh
+support outside the eight anchors of log mass at least
+\((1.998-.034)\log H\). Erase this fresh support only.
+For each of its four actual \(k,S\) labels retain genuine
+ordinary witnesses meeting the erased support in less
+than \(.003\log H\) of log mass. The ordinary uniform
+two-slot overlap test here may use both the nonzero
+address's prime bank and the fixed erased support.
+At a step with actual lcm exponent \(d_0\ge .003\)
+and minimum root of size \(U_0\), the interval and fresh
+factors are bounded by
+\((1+U_0/H^{d_0})^{1/3}
+\min(1,(H^{d_0}/U_0)^{2s_b})\).
+Taking the true minimum-root dyads and the fixed-order
+moment gives exponent
+\((1-.003)(1/3-2s_b)=.215352<u\).
+Possible sum midpoints contribute only a bounded count.
+This test needs no macro cut on the ordinary witnesses.
+Thus in the original good palette each label keeps
+\(H^{u-o(1)}\) actual witnesses after returning one
+chosen literal intersection for that label. Return
+their one union \(W\), of log mass at most
+\(4(.003)\log H\). The subset menu is subpower. Primes
+below \(L^{.995}\) contribute only \(H^{o(1)}\) to
+the returned flag price; the rest cost at most
+\(H^{4b(.003)/.995+o(1)}\).
+
+Condition on the palette outside the erased support.
+The original literal partner costs its fresh flags once;
+the comparison requires just the returned flags once,
+so their ratio is the price above times the fresh
+support factor. The eight seed roots stay fixed. The
+relaxed label floors survive, while the low content and
+the upper \(Q_B\) gate persist in every intermediate
+palette. The reciprocal of the same original \(X_B\)
+is bounded in the required direction by monotonicity.
+No lower energy gate and no outgoing-degree weights
+are carried to the comparison palette: drop the latter.
+The actual seed menu there is
+\(O(Q_B(H)(Q_B(H)+2N^2))\ll H^{e+o(1)}Q_B(H)\),
+using the strict two-book count for the first pair
+and the ordinary sum-book Cauchy bound for the two
+other books at prescribed center difference. This
+does not assume \(Q_B\gg N^2\) in the comparison.
+The payment exponent per partner is thus
+\[
+  .3215-s_b(1.998-.034)+4b(.003)/.995
+       =.207339973\ldots < .20776
+       =u-4(\delta+.00001).
+\]
+The earlier high-overlap exponent is \(.206778667\ldots\),
+also strictly below the same cutoff.
+
+For the source integral with \(\mathcal L_B/(\tau Q_BX_B)\),
+apply the actual source lower gate to \(1/Q_B\) before
+any erasure; the \(10^{-5}\) loss fits the margin.
+The comparison then uses only the original
+\(\int Q_B\,d\nu/X_B\le1\). Uniform good events are at
+each actual time; the exceptional contribution is
+controlled by \(\mathcal L_B\ll\tau Q_B^2\) on the source
+bin and the original normalized integral. This proves a
+fixed-power payment for the specified component in the
+fourth-power receiver, including the separate
+high-overlap part.
+
+The condition is on the **joint four-label menu** and
+arbitrary physical covers, not the low single-center
+menu or a prespecified short window. As a comparison
+of the conditions, \(H^{.321}\) widely spaced offsets
+across a macroscopic interval can have content at most
+\(H^{.3215}\) by singleton covers, without lying in one
+short interval; either individual center menu can be
+much larger than their joint intersection. This
+distinguishes the gates, not the existence of a
+macroscopic sequence of such actual inventories.
+The unrestricted high-content part of \(\mathcal L_B\)
+is still open. The payment does not bound the original
+\(Y\) by itself, force the menus to have low content,
+or prove S01.
