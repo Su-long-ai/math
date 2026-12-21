@@ -746,3 +746,201 @@ row exponents is about \([.170666-\epsilon,.283866]\);
 the cubic-threshold truncation is still conditional on actual
 \(Q_B(H)\). In particular a true \(.22\)-thick row is not paid
 by this improvement.
+
+## 8. Explicit large old-divisor payments in the actual clock
+
+Freeze \(V,L,y\) and the original finite \(X_B\) as in §7.
+Let \(B=B(L^{-b})\), \(\alpha=(1-2b)/3\), and take \(b\) in
+a fixed compact subinterval of \((0,.10]\). Let \(0<\delta<
+\inf_b 2b/3\) be fixed, and define
+\[
+ \rho=\frac{\delta}{1+\alpha-\delta},
+ \qquad B_j=(1-1/j)\alpha\rho \quad (j\ge2\text{ fixed}).
+\]
+For any fixed \(a_0>0\), and \(0<\nu<\inf_b(1+\rho)^{-1}\),
+the following holds simultaneously at all
+\(V^{a_0}\le H\le V\) outside a palette event of probability
+\(\exp(-\Omega_{a_0}(L))\) at the actual time. For each
+\(D\asymp H^\nu\), the full complete pair moment on the
+actual \(B\)-supported label bank satisfies
+\[
+ \sum_{\substack{D\le d<2D\\p\mid d\ \Rightarrow\ p\in B}}
+       \#\{x,x'\in A^{\mathrm{full}}_B(H):x\equiv x'\pmod d\}
+            \ \ll\ V^{o(1)}H^{2\alpha}D^{-B_j}.                \tag{6}
+\]
+We may use a polylogarithmically enlarged bank with the
+same exponent. This estimate is on the same actual \(B\)
+before and after taking the moment; the diagonal is included.
+
+**Uniform same-clock inputs.** The actual sparse Rankin
+event of §6 supplies \(U^\alpha V^{o(1)}\) for full
+\(B\)-stocks and the corresponding genuine AP bound. For
+nonunit classes divide by the common gcd with the modulus,
+preserving the progression length; both statements use
+the one Rankin event. These estimates hold up to any fixed
+power of \(V\). The literal positive annealed expansion in
+[initial-clock §1](polylog-friable-energy-annealed-initial-clock.md#1-positive-expansion-of-shared-and-repeated-valuations)
+with unweighted exponent \(1\) yields
+\[
+ {\bf E}_t E(A_B^{\mathrm{full}}(U))
+        \ll V^{o(1)} U^{1-8b/3}
+        =V^{o(1)}U^{3\alpha-2b/3}.
+\]
+For use above \(V\), apply that very expansion at the
+auxiliary height \(U\), still with \(L=\log V\), the
+same \(t\) and the same \(y\). The unweighted input there
+is just the cube of the full frozen Rankin cardinal bound.
+The Euler exponent is unchanged, so the bound is uniform
+through \(V^{j+3}\) for the fixed \(j\). Markov at ordinary
+height dyad endpoints, with part of the fixed
+\(2b/3-\delta\) slack, gives \(E(A_B^{\mathrm{full}}(U))\le
+U^{3\alpha-\delta}\) simultaneously at the polynomial
+cofactor heights below (including \(Zy^j\)). Monotonicity
+fills the dyads, and the finitely many polynomial-scale
+lower bounds depend on \(a_0,\nu,j\). No new palette is
+drawn for an auxiliary height.
+
+**Factorization in the complete moment.** In (6) first
+fix the true \(g=(x,d)=(x',d)\), set \(q=d/g\),
+\(Q=D/g\), \(T=H/g\), and divide both roots by \(g\).
+Their genuine normalized residues are \(q\)-units.
+If \(g>\sqrt D\), the AP cap gives at most
+\(V^{o(1)}T^{2\alpha}Q^{-\alpha}\) solutions per \(q\),
+including the diagonal. The number of actual \(q\)'s is
+\(V^{o(1)}Q^\alpha\) (use a constant bound for \(Q=O(1)\)).
+Summing over actual \(B\)-supported \(g\)'s costs at most
+\(V^{o(1)}H^{2\alpha}D^{-\alpha/2}\).
+
+For \(g\le\sqrt D\), let \(Z=Q^{1+\rho}\). Now \(T>Z\)
+by a fixed power, since
+\(T/Z=H D^{-1-\rho}g^\rho\).
+Greedily factor every true divided root into \(j-1\)
+short factors at height \(yZ^{1/j}\), and a last factor
+at height \(T/Z^{(j-1)/j}\). Stop a short factor at the
+first genuine prime crossing; if the integer is exhausted,
+use units for all unused factors. The last bound is at
+least 1. All factors are \(q\)-units. Enlarge positively
+to the product inventory, with the same \(q\). For factor
+\(i\), let \(L_i(q)\) count congruences between its two
+\(j\)-fold products. Multiplicative character Parseval
+and Hölder over \(U(q)\) bound the divided-root pair
+moment by \(\prod_i L_i(q)^{1/j}\). Then use Hölder on
+the **same** actual \(q\)-bank. Every \(j\)-fold product
+has at most \(V^{o(1)}\) representations, and its literal
+integer height is at most \(Zy^j\) for a short factor or
+\(T^j/Z^{j-1}\) for the last.
+
+For a short factor, the actual zero gap contributes at
+most \(V^{o(1)}Z^\alpha Q^\alpha\) after summing over
+\(q\). The ordered nonzero gaps have the form \(qk\);
+their menu has size at most \(V^{o(1)}ZQ^{\alpha-1}\)
+with divisor-many repetitions. Cauchy with the actual
+\(E(A_B^{\mathrm{full}}(Zy^j))\) bounds them by
+\[
+ V^{o(1)} Z^{(1+3\alpha-\delta)/2}Q^{(\alpha-1)/2}.
+\]
+By the choice of \(\rho\), both costs are
+\(V^{o(1)}Z^{2\alpha}Q^{-\alpha\rho}\).
+The long product height \(T^j/Z^{j-1}\) exceeds \(Q\);
+the direct AP and label count therefore cost at most
+\(V^{o(1)}(T^j/Z^{j-1})^{2\alpha}\) there. Combining the
+\(j\) norms gives \(V^{o(1)}T^{2\alpha}Q^{-B_j}\).
+The true \(g\)-sum is bounded dyadically by its
+\(-\alpha+B_j<0\) exponent. Since \(B_j<\alpha/2\)
+at these clock parameters, this proves (6).
+
+**Return to the original four roots.** In a strict word
+\((x,x+h,x+k,x+h+k)\) select any of its three actual axes
+\(h,k,S=2x+h+k\). Require that the selected positive
+integer has a divisor \(\ge H^\nu\) supported on the
+actual \(B\), and that the corresponding ordinary
+difference or sum row has at most \(H^u\) books. A
+genuine divisor prefix gives a label in \([H^\nu,yH^\nu]\).
+For a difference the first book is counted by (6).
+For the positive sum, use the true congruence
+\(x+x'\equiv0\pmod d\): if \(f_d\) counts the actual
+residue classes, \(\sum_v f_d(v)f_d(-v)\le\sum_v f_d(v)^2\).
+Thus the same first-book upper applies. The first book
+fixes the literal row, and the other book has at most
+\(H^u\) choices in that row. This is positive overcounting
+of the original word, not a transposition of its strict
+cross-coprime gate. The bound, allowing any of the three
+axes to qualify, is
+\[
+                       V^{o(1)} H^{2\alpha+u-\nu B_j}.          \tag{7}
+\]
+
+* At \(b\in[.0899,.0901]\), take \(\delta=.0585\), \(j=64\),
+  \(\nu=.70\), \(u=.2101\). The exponent in (7) is at most
+  \(.747828639\ldots<\lambda=.748\), **without a \(Q_B\) gate**.
+* At \(b\in[.0669,.0671]\), take \(\delta=.0435\), \(j=64\),
+  \(\nu=.32\), \(u=.2441\). It is at most
+  \(.818389456\ldots<.81865\). On the actual lower gate
+  \(Q_B(H)\ge H^{.81865}\), this gives a relative payment,
+  without requiring an upper gate.
+
+The absolute case uses \(X_B\ge1\) in the original
+finite height measure. In the relative case use (7)
+over the actual \(Q_B(H)\), and
+\(\int Q_B\,d\nu(H)/X_B\le1\). On bad palettes apply
+this latter pathwise inequality to the original
+unexpanded source, not the auxiliary congruences.
+The two explicit margins survive the frozen subpower
+errors and fixed-height Fubini at the actual time.
+
+The old actual-bank inverse in §6 supplies an
+unspecified constant; in the first sample it would need
+an explicit first-pair saving exceeding \(.0089\).
+Ordinary thin-row counting at that end of the band
+requires \(u<.2012\) for absolute payment. In the same
+sample at \(b=.09\), an actual \(Q_B\)-bin of exponent
+\(.7548\) and three row exponents \(.210\) is not paid by
+the thin-axis estimate. Even allowing free returns,
+zero gcd costs, and full-height roots in the [single-anchor
+erasure ledger](polylog-friable-energy-sparse-fixed-shape-stars.md#19-an-exact-support-erasure-bound-at-an-earlier-clock-band)
+in any of the three axes, its untrimmed \(m\)-leaf relative
+exponent is at least
+\(1/3-.210-.12+m(.7548-3(.210)-.12)>0\).
+Here the first root of the erased star is counted in the
+full inventory, as in that ledger; counting it in the sparse
+inventory while still charging its entire fresh support
+would pay for it twice. Merely counting the possible labels
+by multiples of the divisor bank gives exponent
+\(1-\nu(1-\alpha)\); it does not improve the true thick label
+menu in this comparison.
+
+At the high-\(Q_B\) sample \(b=.0669,e=.8187\), use
+\((.2440,.2415,.2415)\) for the three axis exponents,
+with the new divisor on the \(.2440\) axis.
+The old thin-axis threshold is \(.2412333\ldots\); the
+old two-thick test in the
+[relative transport note](polylog-friable-energy-sparse-fixed-shape-stars.md)
+has \(2u_3+u_2=.7295<.72960659\ldots\).
+For any distinct anchor and variable axes, the idealized
+§19 exponent is
+\(1/3-u_{\rm anchor}-4b/3+
+ m(e-2u_{\rm var}-u_{\rm anchor}-4b/3)\):
+the constant is at least \(.0001333\ldots\) and the
+slope is nonnegative. The high-bin comparison is thus
+not a transfer of the thin-axis or old single-anchor
+payment.
+
+The new divisor need not be a root gcd, a powerful block,
+or a common modulus on two axes. For finite arithmetic
+checks use all primes at most the stated \(y\). At
+\((H,y)=(262144,105)\), the ordered roots
+\((20559,120377,68381,168199)\) have
+\(h=99818=58\cdot1721\), with old part \(58>H^{.32}\).
+At \((H,y)=(33554432,137)\) the roots
+\((4885439,12008461,24515733,31638755)\) have
+\(S=36524194=185402\cdot197\),
+with old part \(185402=2\cdot7\cdot17\cdot19\cdot41>H^{.70}\).
+All eight roots in the two respective words are squarefree,
+pairwise coprime within each word, and all three pairwise
+axis gcds equal 2 in each case. Both marked axes are
+squarefree and include a prime outside \(B\). The examples
+only distinguish the divisor gate from shared-root,
+powerful and common-modulus mechanisms; they do not
+test any asymptotic height, multiplicity or \(Q_B\) box.
+No large old divisor is forced, and this does not pay
+the general thick layer or prove S01.
