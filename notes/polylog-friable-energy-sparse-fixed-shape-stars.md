@@ -6053,3 +6053,123 @@ placements for each such shape simultaneously; it does not
 pay the menu of the offsets or force the shape in the
 original receiver. No particular numerical central clock band,
 or the remaining fixed-power S01 bound, follows.
+
+### Repeated true side pairs and a joint four-label intersection
+
+**A relative conditional payment up to the actual \(.7500\)
+upper gate.** Use the original positive \(h,k\) graph, retaining
+each original strict cross-coprime edge and the two ordinary
+multiplicity dyads \(r(h)\asymp H^a,\ r(k)\asymp H^v\).
+The genuine menus \(D_h,D\) have sizes \(O(QH^{-2a})\) and
+\(O(QH^{-2v})\) in the same actual \(Q=Q_B(H)\). The
+source may be further restricted. All placements below are
+actual in the same squarefree palette, frozen cutoff and
+macro height; \(X_B\) is unchanged. Use \(a=v=.22\),
+\(b\in[.0669,.0671]\), and the upper gate \(Q\le H^{.7500}\).
+Exponent boxes can be as fine as needed for the strict margins.
+The result is not an absolute \(H^{.748}\) source bound.
+
+Count nondegenerate four-cycles \(C\), with canonical increasing
+orders on each side. At fixed \(h\) write the two left starts as
+\(x,x+d\) and the two right starts as \(z,z+e\), with \(d,e>0\).
+Let \(M_h(x,x+d)\) be the number of real right common neighbors
+of the specified left pair in the original retained graph.
+For \(\nu=.2183\), let \(p_L(h,d)\) count the actual left
+pairs at this same \(h,d\) with \(M\ge H^\nu\). Define \(p_R\)
+with genuine left common neighbors for a right pair. This does
+not change the original \(h,k\) roles or the gate on any edge.
+
+**Cut locally before choosing two repeated side pairs.** There
+are \(O(Q)\) distinct physical side pairs in total, since all
+are pairs of true books in the ordinary same-\(h\) rows. Pairs
+with \(M<H^\nu\) cost \(O(QH^{2\nu})\) cycles on either side.
+At fixed \(h,d\) a pair has \(M\ll H^a\) and \(M\le m_D(d)\),
+where \(m_D(d)=|D\cap(D+d)|\): each partner gives distinct
+\(k,k-d\in D\). The right-side mirror uses \(k,k+e\in D\).
+Consequently the cycles from active left pairs with
+\(p_L(h,d)\le H^\kappa\), \(\kappa=.039\), cost at most
+\[
+ O\!\left(|D_h|H^{\kappa+a}\sum_{d>0}m_D(d)\right)
+       \ll Q^3H^{\kappa-a-4v},
+\]
+with the same bound on the right. This uses the actual local
+active fibre, not the global ordinary \(P(d)\) of §6.
+
+For each true \((h,d,e)\), form a graph on the actual left
+and right pairs, joining them if their cycle survived these
+cuts. Iteratively discard vertices of current degree less than
+\(H^\beta\), \(\beta=.035\). For a fixed \(h,d\), all right
+vertices across \(e\) give at most \(O(H^{2a})\) actual pairs.
+Every right vertex is deleted at most once; the corresponding
+first deletions cost \(O(H^{2a+\beta})\) edges at this address.
+If the address occurs here, its **original** cycle count was
+\(\gg p_L(h,d)H^{2\nu}\gg H^{\kappa+2\nu}\), even if later
+cuts made its graph much thinner. Group right deletions by
+\(h,d\), and left deletions by \(h,e\). Their combined loss is
+\(O(H^{2a+\beta-\kappa-2\nu}C)=O(H^{-.0006}C)\).
+This is absorbed in the original total \(C\), not in any
+subcount after filtering.
+
+**Recover a joint menu from two actual copies.** Put
+\[
+ K(d,e)=\{q:q,\ q-d,\ q+e,\ q+e-d\in D\}.
+\]
+In a stable graph choose a cycle and another left pair with
+start \(x_1\) at the same \(h,d\) adjacent to its fixed right
+pair. Then choose another right pair with start \(z_1\) at
+the same \(h,e\) adjacent to its fixed left pair. Each choice
+has \(\gg H^\beta\) possibilities after excluding \(O(1)\)
+choices per step so that the eight physical lower starts
+are distinct. The two new pairs are not required to be
+adjacent to each other. Write \(k=z-x,\ k_L=z-x_1,\
+k_R=z_1-x\). All three are in the **same** \(K(d,e)\). Fix
+\(d,e,k,k_L,k_R\). The eight offsets are
+\[
+ 0,\ d,\ k,\ k+e,\ k-k_L,\ k-k_L+d,\ k_R,\ k_R+e .
+\]
+The two actual placements at \(x,x+h\) recover \(h\) and all
+eight role-labelled books. For eight distinct offsets the
+uniform shape cap of §20 is \(H^\xi\) at the sample clock,
+for any fixed \(\xi>0\). Use the cap on both placements in
+the same good palette; no independence or disjointness
+between halves is asserted.
+
+Restrict the stable cycles to \(|K(d,e)|\le H^\omega\),
+\(\omega=.1645\). The expanded count is at least their
+count times \(\gg H^{2\beta}\). It is at most
+\(O(H^{2\xi}\sum_{|K|\le H^\omega}|K|^3)\).
+Indeed \(\sum_{d,e>0}|K(d,e)|\le |D|^3\), as
+\(q,q-d,q+e\) recover all the labels. The low joint-menu
+part of the stable count is therefore at most
+\[
+ H^{2\xi+2\omega-2\beta}|D|^3
+       \ll Q^3 H^{-1.061+2\xi}.
+\]
+Together with the low \(p_L,p_R\) terms this is at most
+\(O(QH^{.44}H^{-.001+2\xi})\) on the stated upper gate.
+The low-\(M\) cost is \(O(QH^{.4366})\). Absorb the
+relative deletions before taking the original real four-cycle
+fourth root, retaining the high-\(|K|\) stable term. The
+old repeated-pair lower-bound correction gives \(QH^{-a/3}\)
+as usual. Thus the good paid contribution to the source
+count is \(O(QH^{-.00025+\xi/2})\), with \(\xi\) small
+and box errors within the strict slack. Dividing by the
+same \(X_B\) and integrating uses \(\int Q\,d\nu/X_B\le1\).
+On exceptional palettes charge only the actual source.
+
+For comparison, with all three ordinary axes in the \(.22\)
+dyad at the higher actual \(Q\)-bin near exponent \(.7500\),
+the whole-shore gates above reach at most
+\(3(.22)+2s_b\le .7494667\), even giving the limiting
+macro and gcd allowances for free. The §19 leaf coefficient
+is already positive in all axis roles before witness
+return costs, and the ordinary thin cutoff \(e_Q-2\alpha_b\)
+is at most \(.1728\) here (where \(e_Q\) denotes the energy
+exponent, not the physical side length \(e\)). The lower
+\(.7488\) whole-dyad layer has other payments. Local older
+side-ratio, short-window and intersection conditions can
+overlap this branch, but are not the joint \(K(d,e)\)
+test or the true same-\((h,d,e)\) reproduction used here.
+Neither the higher \(Q\) gate nor a low \(K\) is forced.
+There is no assertion of asymptotic nonemptiness or of the
+general S01 bound.
