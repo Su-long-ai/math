@@ -393,3 +393,89 @@ without asserting a clock or \(Q_B\) state or asymptotic coverage.
 No existence of a projected neighbor is forced in the general
 thick tail, and this does not prove S01.
 
+### A small numerator of the actual total-product ratio
+
+There is a different count when the two words have a small reduced
+total-product numerator, including exact equality of the total products.
+Keep the same actual strict words \(X\ne Z\) in the same squarefree
+\(B\) through \(H\), with the same signed slot convention. The physical
+differences of \(X\) and \(Z\) need not agree. Write
+\[
+ Z_i/X_i=e_i/d_i,\qquad (e_i,d_i)=1,\qquad
+ \frac{\prod_i Z_i}{\prod_i X_i}=\frac{A}{C},\qquad (A,C)=1.
+\]
+Require \(A\le H^\mu\), and require that some two actual slots \(i,j\)
+have \(e_i/d_i\ne e_j/d_j\) and \(d_id_j\le H^\Delta\). For fixed
+\(\mu,\Delta\ge0\), in the original sparse clock, the ordered-pair
+count on a simultaneous good palette is
+\[
+                  \ll_\xi V^\xi H^{\alpha(2+\mu+\Delta)}
+\]
+for any prescribed fixed \(\xi>0\), with the good event chosen for that
+slack. This also bounds the number of original words marked by at least
+one such real comparison.
+
+**The true product and pivot menus.** Fix the four actual denominators
+\(d_i\) in dyads \(D_i/2<d_i\le D_i\), then fix \(A\). The numerator
+\(A\) is smooth in the same \(B\), but need not be squarefree. Use the
+full smooth Rankin menu for it. This has the same exponent \(\alpha\):
+for any fixed small \(\eta>0\), the logarithm of the full Euler product
+\(\prod_{p\in B}(1-p^{-\alpha-\eta})^{-1}\) has expectation \(o(L)\)
+in the sparse clock. Its independent bounded summands give an
+exponentially small probability of exceeding any fixed positive
+multiple of \(L=\log V\). In particular this yields
+\(N_B^{\rm all}(T)\ll_\tau V^\tau T^\alpha\) simultaneously over the
+polynomial ranges used here, for arbitrarily small fixed \(\tau>0\).
+No independence between the two words is used.
+
+Since \(C\mid\prod_i d_i\) and \(\prod_i e_i=A\prod_i d_i/C\), the
+denominator \(C\) and the ordered four numerators \(e_i\) then cost
+only \(H^{o(1)}\) choices, by the ordinary divisor bound. The hypothesis
+that the two ratios differ gives a nonzero minor in the actual rows
+\((\epsilon_i d_i)_i,(\epsilon_i e_i)_i\). With
+\(w_i=\gcd(X_i,Z_i)\), these are two linear equations for the true
+\(w_i\). The two nonpivot \(w_l,w_m\) lie in the same smooth stock through
+\(H/d_l,H/d_m\), respectively. Choose them in those shorter heights
+and solve uniquely for the pivot values. Discard nonintegral or
+inadmissible outputs. If all ratios had been equal, the two overall
+gcds being one would force the common ratio to be one and \(Z=X\).
+In a dyad with the required pivot, \(D_iD_j\le4H^\Delta\).
+The four \(d\)-menus and the two shortened free-root menus thus cost,
+apart from the prescribed slack,
+\[
+ \left(\prod_s D_s^\alpha\right)
+       (H/D_l)^\alpha(H/D_m)^\alpha
+                 =H^{2\alpha}(D_iD_j)^\alpha.
+\]
+The \(A\)-menu costs \(H^{\alpha\mu}\); the finitely many pivots and
+\(O((1+\log H)^4)\) dyads are absorbed in the slack.
+
+For example, in the clock \(b\in[.0669,.0671]\), take both pivot
+denominators at most \(H^{.25}\), so \(\Delta=.50\). Exact equal total
+products have \(\mu=0\) and exponent at most \(.721833334\).
+Allowing \(A\le H^{.08}\) gives \(.744932\). Both are strictly below
+\(\lambda=.748\) with slack, without a \(Q_B\) gate. On the good event
+integrate the marked original count over the original macro range
+with \(H^{-1-\lambda}dH/X_B\), using \(X_B\ge1\).
+On the exponentially rare bad event charge only the marked original
+words by \(\int Q_B\,d\nu/X_B\le1\), not the comparison pair count.
+
+The numerator menu and the short nonpivot heights, rather than a
+bound on the joint exchange LCM, are used here. The four-word
+slotwise reallocation earlier in this note has a different hypothesis:
+putting the two words into a global swap gives exactly its excluded
+trivial allocation. For an arithmetic separation from the LCM gates,
+take \(H=101895\), \(V=H^2\), \(y=\lfloor(\log V)^{3/2}\rfloor=110\)
+and the two words
+\[
+ X=(609,22847,6305,28543),\qquad Z=(957,14539,8245,21827).
+\]
+Each word is squarefree and pairwise coprime, with all eight roots
+in the same cutoff. The respective actual shifts are \(22238\) and
+\(13582\). The aligned ratios have denominators \((7,11,13,17)\)
+and numerators \((11,7,17,13)\), so \(A=C=1\). The joint LCM and every
+aligned three-slot LCM are \(17017>H^{.83}\).
+This checks the arithmetic predicates for these comparisons only;
+it gives no asymptotic coverage, no forced comparison for the
+remaining words, and no proof of S01.
+
