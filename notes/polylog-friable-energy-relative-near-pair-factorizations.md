@@ -126,3 +126,136 @@ is less than one: using the
 to impose the gap restriction costs about \(\exp(\eta L^\rho)\),
 which this first moment cannot absorb. The general thick-row second
 moment and S01 remain open.
+
+## 4. Two paired determinants on one true primitive row
+
+**A conditional true-row bound and a local payment, not a
+forced factorization.** This is a different use of actual
+factors from the preceding first-moment argument: keeping a
+single physical difference or sum fixed permits recovery of
+two long factors from one nonzero integer product.
+
+Keep the frozen \(y\ll(\log V)^{3/2}\), \(V^{a_0}\le H\le V\),
+and the same genuine stock and height norm. Fix a nonzero
+true row \(d=y_1-\epsilon x_1\), where \(\epsilon=1\) is a
+difference and \(\epsilon=-1\) is a positive sum. For
+primitive \(x_1,y_1\) (with \(\gcd(x_1,y_1)=1\)) in this row,
+require true factorizations
+\[
+ x_1=A_1 p_1p_2 p'_1p'_2,\qquad
+ y_1=A_2 q_1q_2 q'_1q'_2,
+\]
+with \(p'_i,q'_i\ge H^{\nu_i}>1\), \(\nu_i>0\),
+\(\Sigma=\nu_1+\nu_2\le1\), and with the two actual
+determinants
+\[
+ e_i=p'_i q_i-p_i q'_i,\qquad |e_i|\le H^{\Delta_i}
+ \quad (i=1,2),\qquad \Delta=\Delta_1+\Delta_2.
+\]
+All four auxiliary \(p_i,q_i\) can be \(1\).
+The products \(p'_1p'_2\) and \(q'_1q'_2\), separately,
+are at least \(H^\Sigma\); hence the combined cofactors
+\(A_1 p_1p_2,A_2 q_1q_2\) are at most \(H^{1-\Sigma}\).
+
+There are at most \(H^{2(1-\Sigma)/3+o(1)}\) choices of
+these two actual smooth combined cofactors in the full
+frozen stock. Their true divisor splits cost \(H^{o(1)}\).
+For fixed such data, the two signed determinant menus
+cost \(H^{\Delta+o(1)}\). Put \(P=p_1p_2\), \(Q_0=q_1q_2\),
+\(r_i=q_i'\), and use \(p_i'q_i=p_i r_i+e_i\). Then the
+original row, multiplied by \(Q_0\), gives
+\[
+ \begin{split}
+ M r_1r_2-C_1r_1-C_2r_2&=dQ_0+C_0,\\
+ M=A_2Q_0^2-\epsilon A_1P^2,\quad
+ C_1=\epsilon A_1 p_1^2p_2 e_2,\quad
+ C_2=\epsilon A_1 p_1p_2^2 e_1,\quad
+ C_0&=\epsilon A_1P e_1e_2 .
+ \end{split}
+\]
+If \(M\ne0\), the exact identity is
+\[
+ (Mr_1-C_2)(Mr_2-C_1)=M(dQ_0+C_0)+C_1C_2 .
+\]
+The left factors are nonzero on true solutions. For example
+\(Mr_1=C_2\) implies
+\(A_2q_1q_2^2r_1=\epsilon A_1 p_1p'_1p_2^2\); in the
+positive-sum case the signs are opposite, and in the
+difference case the two positive integers have disjoint
+prime supports by original primitivity, while the first
+is divisible by \(r_1>1\). The second factor is handled
+symmetrically. Thus the right-hand side is a fixed
+nonzero integer of polynomial height. Signed divisor
+choices recover both \(r_i\), and then both \(p'_i\);
+only integral admissible recoveries are counted.
+
+If \(M=0\), necessarily \(\epsilon=1\), and primitivity
+forces \(A_1=A_2=p_i=q_i=1\). This is possible, so must not
+be put into the divisor argument. The true difference
+is now
+\(d=-e_2r_1-e_1r_2-e_1e_2\ne0\).
+After the two determinant choices, one coefficient is
+nonzero. Choose the other genuine smooth \(r_i\) and
+recover the remaining variable; \(r_i\le H^{1-\nu_{\min}}\)
+because the other factor in \(y_1=r_1r_2\) is at least
+\(H^{\nu_{\min}}\). This pays the degenerate case by
+\(H^{(1-\nu_{\min})/3+\Delta+o(1)}\). Consequently the
+conditional row cap in either orientation is
+\[
+ H^{\omega+o(1)},\qquad
+ \omega=\tfrac13\max\{2(1-\Sigma),1-\nu_{\min}\}+\Delta .
+\]
+
+**Use on a true thick row in the actual clock.** Suppose
+the actual ordinary multiplicity on the selected axis
+is \(\asymp H^u\), and at least one of its two genuine
+books meets this condition. For a strict cross-coprime
+word either real difference book is primitive; so is
+either opposite-shore sum book if using the actual sum
+axis instead. Count the other original book in the same
+row, without changing its roles or transferring a
+cross-coprime mask. The sum of the actual thick-row
+multiplicities is \(O(H^{-u}Q_B(H))\) on the difference
+axis, or \(O(H^{-u}(Q_B(H)+2N_B(H)^2))\) on the sum
+axis. The resulting bound
+\[
+        H^{\omega-u+o(1)}(Q_B(H)+2N_B(H)^2)
+\]
+uses the original \(X_B\) and finite height measure.
+In particular \(\omega<u\) pays a relative subregion
+at macro heights; the \(N_B^2\) term costs nothing at
+the required scale since \(\lambda>2/3\).
+
+For one explicit comparison take \(b=.025\), \(t=L^{-b}\),
+\(\lambda=.748\), the actual energy bin near \(e=.749\)
+with upper \(Q_B(H)\le H^{.749}\), \(u_h=.2996\),
+\(u_k=u_S=.116\), \(\nu_i=.285\), and \(\Delta_i=.005\).
+Here \(\omega=.296666\ldots\) (the zero-coefficient
+branch is \(.248333\ldots\)), giving exponent
+\(.746066\ldots\) on the same actual upper gate. Fine
+fixed bins do not spend the strict margin. For the
+direct alternative of first choosing \(y_1\) and its
+divisors and the complete \(x_1\)-cofactor, even giving
+both remaining determinant windows away costs exponent
+\(\alpha_b(2-\Sigma)+u_h=.752433\ldots\) on the actual
+sparse-stock bound at the two heights. The ordinary
+thin-axis threshold \(e-2\alpha_b=.115666\ldots\) does
+not reach either \(.116\) axis. The best two-axis
+whole-shore return of §20 of the
+[sparse shape note](polylog-friable-energy-sparse-fixed-shape-stars.md)
+has upper threshold \(.7484935\) at these inputs. The
+best §19 single-anchor orientation still costs
+\(e-2u_h-.116-2s_b=.0004666\ldots>0\) per leaf even
+before witness return costs, with a positive opening
+term; other axes do not help. The fixed \(b=.025\) is not
+in the late-clock range \(t\ge\exp(- (\log L)^a)\) for
+fixed \(a<1\). These comparisons concern
+the stated numerical inputs, not a denial of every
+possible stronger uniform row constant or of intersection
+with other conditional paid sectors.
+
+This payment uses both real determinant restrictions
+on one primitive book, with its true row fixed before
+recovery. It does not assert the two restrictions
+for general words, or existence of macroscopic actual
+stocks realizing the numerical example. S01 remains open.
