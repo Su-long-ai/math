@@ -5039,3 +5039,67 @@ near-critical \(Q_B\) gate. The present estimate uses neither
 a translation-multiplicity bound nor a short-quotient window.
 The actual low-overlap high-\(Q_B\) remainder and S01 remain
 open.
+
+#### Three collision-created return differences
+
+In the same high-\(Q_B\) \((k,S)\) comparison, with the same
+source cuts and exact two-shore coloring, the collision term
+also pays whenever **any one** of the three genuine difference
+rows
+\[
+             j\in\{\Delta,\ k+\Delta,\ |k-\Delta|\}
+\]
+has actual ordinary multiplicity \(r_A(j)\le H^{.2363}\).
+This uses the whole-shore return above, but the returned
+difference need not be a source cell axis.
+
+Indeed, a whole shore of two different representatives fixes
+\(k,\Delta\), and the signed motion of the other shore is then
+known. Its four slots relative to its first start are
+\(0,k,\epsilon\Delta,k+\epsilon\Delta\) with the actual sign
+\(\epsilon\). Each of the displayed \(j\)'s is the positive
+difference of a pair with one root at each time. The aligned
+choice gives \(\Delta\); the two crossed choices give
+\(k+\Delta\) and \(|k-\Delta|\), in the order appropriate to
+the sign. The excluded numerical coincidences include
+\(k=\Delta\). Return one actual book of the chosen difference
+in the other shore. A bounded spatial/time role choice records
+which root occupies a specified slot; it recovers that shore's
+start and hence all four roots. Thus \(j\) is a known real
+return address in either orientation, not a menu of unknown
+difference labels added after thinning. Its ordinary upper
+row bound survives in the smaller palette.
+
+Let \(a_C,m_C\) be the aligned and crossed sums of actual
+across-time gcd logs on shore \(C\), as above. The hidden
+pair has one root at each time. Its union outside the returned
+book loses at most two same-time gcd logs and the four
+across-time logs on that shore. The opposite-color seed is
+disjoint from it. Its fresh log mass is therefore at least
+\((2u_0-2\zeta-a_{C'}-m_{C'})\log H\).
+Use one actual support erasure, returning the whole seed and
+the other shore's actual \(j\)-book. The unchanged marked seed
+estimate costs \(-(\lambda-\sigma_b)\max(a_C,m_C)/2\) in the
+normalized dyad exponent. The favorable mark is a property
+of the returned seed, not another restoration of hidden
+support. Averaging the bounds from the two actual seed choices
+gives, in the original \(Q_B/X_B\) comparison, the exponent
+\[
+ .2363-s_b(2u_0-2\zeta) +
+ \left(\frac{s_b}{2}-\frac{\lambda-\sigma_b}{8}\right)
+            \sum_C(a_C+m_C).
+\]
+The mark coefficient is negative. At the worst sample time the
+constant term is \(.147191876<.1473\), allowing the fixed fine
+mark bins and subpower errors. The original cell Cauchy
+inequality, finite \(d\nu/X_B\) comparison, and fair color
+average are unchanged.
+
+In particular the two diagonal-row cuts are different from
+the earlier return of the original \(k\)-book or a cut on the
+ordinary translation alone. Together with the preceding
+overlap payment, the remaining collision term in this layer
+can be restricted to \(\Gamma<.028\) with all three displayed
+rows exceeding \(H^{.2363}\). No such thickness or thinness is
+assumed on the whole original source, and the remaining term
+and S01 are not proved.
