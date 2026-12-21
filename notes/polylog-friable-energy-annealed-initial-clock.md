@@ -242,3 +242,119 @@ equals an original source address. The earlier
 [source height-product trim](polylog-friable-energy-singleton-height-product.md)
 does not make such an identification. The complementary
 interior strict moment and the balanced main gap remain open.
+
+## 5. Absolute payment for short physical spans at arbitrary locations
+
+Keep the same squarefree clock with the fixed \(V,y\), the original
+\(\lambda=.748\), \(d\nu(H)=H^{-\lambda}dH/H\), and \(X_B\ge D_*\ge1\).
+Fix \(a_0>0\) and use \(V^{a_0}\le H\le V\). There is a fixed
+\(\delta>0\) such that, uniformly for \(b\in[.03,.08]\) and the
+actual time \(t=L^{-b}\), the original positive cross-coprime words
+\[
+ (x,x+h,x+k,x+h+k),\qquad h,k>0,\qquad h+k\le H^{.622+4b+\delta}
+\]
+at height \(H\), with the original mask
+\(\gcd(x(x+k),(x+h)(x+h+k))=1\), have normalized expected
+height integral \(\mathbf E_t\int Y_B(H)\,d\nu(H)/X_B\ll V^{-c}\)
+for some \(c>0\). There is no actual \(Q_B\) or axis-multiplicity gate.
+This is a payment of a specified source region, not a claim that
+surviving words must have a short span.
+
+**Keep all physical locations.** Put \(J=H^\vartheta\), where
+\(\vartheta=.622+4b+\delta\). In a dyad with largest root in \([R,2R]\),
+\(R>2J\), every actual root is in \([R/2,2R]\). The intervals
+\([jJ,(j+2)J]\) cover all possible four-root placements of span
+at most \(J\): choose the bin containing the smallest actual
+root. Each point is in only \(O(1)\) windows. Write \(N_I\)
+for the size of the **full frozen** smooth stock in the
+resulting window intersected with \([R/2,2R]\).
+Three ordered roots determine the fourth in the original
+integer equation. Thus the deterministic source count is
+at most
+\[
+ \sum_I N_I^3\le(\max_I N_I)\sum_I N_I^2 .
+\]
+This sum does not charge a separate menu of all possible window
+centers.
+
+For \(R\ge H^{.99}\), use both
+[mixed-cell estimates](polylog-friable-energy-mixed-cell-ap.md).
+In each of the two true height shells with bases \(R/2,R\),
+take the ambient parameter \(X=V\), modulus \(m=1\), and
+real resolution comparable to the shell base divided by \(J\).
+For \(0<\delta\le .001\) its logarithmic exponent against the
+shell base is in \([.04,.27]\) for all sufficiently large \(V\),
+uniformly in \(b,H,R\). Both height bases are polynomial in the
+same ambient \(V\). This resolution range is inside Theorem 1's
+fixed interior range and strictly below the upper endpoint in
+Theorem 2 (which exceeds \(1/2\)). Theorem 2 bounds the maximum
+window stock by \(V^{o(1)}J^{1/3}H^{-c_1}\).
+For the square sum, each of the length-\(2J\) windows meets
+\(O(1)\) of either shell's length-\(J\) cells, and each cell
+meets only \(O(1)\) windows. Cauchy for these bounded
+overlaps and for the two shells, followed by Theorem 1, gives
+\[
+ \sum_I N_I^2\ll V^{o(1)}R^{1/3}J^{1/3}H^{-c_2}
+\]
+for fixed \(c_1,c_2>0\). These cells are just a deterministic
+cover of the original four roots, not four independent stocks.
+For \(2J<R<H^{.99}\) the elementary interval and stock bounds
+give the same product \(R^{1/3}J^{2/3}\), without the two savings.
+
+**Pay the true flag union once.** Discard the original words
+with any actual pair gcd above \(H^\zeta\), where \(\zeta>0\)
+will be fixed sufficiently small. The
+[original pair-gcd power moment](polylog-friable-energy-sparse-fixed-shape-stars.md#a-quantitative-power-moment-for-the-original-gcd-tail)
+pays their normalized contribution with the same \(X_B\);
+its positive exponent and Euler bounds are uniform on this
+compact clock band. For the other squarefree words let \(M\)
+be the product of distinct primes in the four original roots.
+Their product divided by the product of the six true pair
+gcds is at most \(M\), prime by prime. In the dyad \(R>2J\)
+this gives \(M\gg R^4 H^{-6\zeta}\).
+The exact flag presence probability is \(t^{\omega(M)}\),
+where \(\omega(M)\) denotes the number of distinct prime
+factors. Since \(p\le y\), this is at most
+\(V^{o(1)}R^{-4s_b}H^{6s_b\zeta}\), \(s_b=2b/3\), uniformly.
+The same shared prime is never paid separately at its slots.
+
+The resulting large-root exponent before the mixed-cell
+gain and the gcd debit is
+\[
+ 1/3-4s_b+2\vartheta/3=.748+2\delta/3.
+\]
+The intermediate dyads save at least
+\(.01(1/3-4s_b)\ge .0012\) even without the mixed-cell gain.
+For \(R\le2J\), all the roots are at height \(O(J)\).
+Use the absolute annealed count (3) at this true smaller
+height with the cutoff still frozen. Even with \(\beta=1\)
+its exponent at \(\delta=0\) is
+\((.622+4b)(1-8b/3)\le .74104\) on the band. It therefore
+has fixed slack for sufficiently small \(\delta\).
+Choose \(\delta,\zeta\) after the uniform cell savings, so
+\(2\delta/3+\sup_b 6s_b\zeta\) is strictly below both
+large-root and intermediate gains. Summing the logarithmic
+number of genuine height dyads costs only \(V^{o(1)}\).
+For these absolute good counts use \(Y_B/X_B\le Y_B\)
+pointwise, then take expectation and use the original finite
+height integral. The bad gcds use their separate estimate
+directly in that same normalized measure. No ratio of
+expectations and no change in the time law is involved.
+
+At \(b=.0669\) the elementary aggregated span budget meets
+\(.748\) at exponent \(.8896\); the mixed-cell savings give
+a fixed extension, with no numerical claim about \(\delta\).
+The top-edge sum window in §4 is pinned to the actual upper
+height and cannot be translated to every physical location
+without accounting for the locations. The
+[short quotient comparison](polylog-friable-energy-sparse-fixed-shape-stars.md#longer-true-quotient-windows-by-charging-only-fresh-support)
+is instead relative to thick actual rows: even its elementary
+local placement exponent at span \(.8896\) is about \(.2075\)
+at the sample clock, so it cannot be charged to a row of
+exponent \(.2073\) by that relative comparison. At \(Q_B\)
+exponent \(.7500\), rows near \(.2073\) on all three axes
+also fail both the ordinary thin-axis and optimized
+whole-shore conditions of that note. These are comparisons of
+the proved numerical gates, not assertions that those
+particular bins are populated. General long-span words
+and S01 remain open.
