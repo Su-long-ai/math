@@ -51,3 +51,117 @@ For every \(x,y\), the condition on \(z\) becomes \(Q(z-(x+y)/2)=c\) for a fixed
 For the other orientation in that slice, take \(x=w+u,\ z=w+v\); the equation is \(B(u,v)=2Q(u)-1\). Two proportional rows with \(u'=\rho u\ne u\) can have the same line only if \(2\rho Q(u)+1=0\), so there is at most one duplicate per nonzero row. Only these \(O(\ell^2)\) row pairs can have more than one common neighbor, giving \(O(\ell^4)\) four-cycles for each fixed \(w\), hence \(O(\ell^6)\) across slices. Swapping shores changes the sign of the nonzero constant and yields the same bounds for the other choices of fixed coordinate and orientation.
 
 For a literal lift, choose coordinates in \([0,\ell-1]\). Retain a largest class of the at most nine vectors of carries in \(x+y-z-w\), whose coordinates lie in \(\{-\ell,0,\ell\}\). Map a coordinate pair \((a,b)\) to \(a+(4\ell+1)b\), shift the fourth slot by the encoded fixed carry, and add a common large positive integer offset. This gives genuine integer equality by slot-injective maps, with all values \(O(\ell^2)\). These restrictions cannot create slice four-cycles. Each pair type has at most \(\ell^4\) cells. The same iterative deletion with threshold \(c_0\ell\), \(c_0>0\) small and absolute, leaves \(\gg\ell^5\) words with degree \(\gg\ell\) in all six types. For any prescribed pair of overlapping rays there are \(\gg\ell^7\) ordered anchor-and-branch choices, of which only \(O(\ell^6)\) can close; the same-shore independent axis example above has none. This is a restriction on what the local branching statement **alone** can prove, not a counterexample for an actual smooth stock or for the S01 estimate.
+
+## 5. Whole small-mark fibres of homogeneous rank at most two
+
+Work in the original sparse clock: \(y=(\log V)^{3/2}\),
+\(t=(\log V)^{-b}\), \(.0669\le b\le .0671\), \(s=2b/3\),
+\(\alpha=1/3-s\), \(c_2=1/3-2s\), and \(V^{a_0}\le H\le V\)
+for fixed \(a_0>0\). Use the actual squarefree stock \(A_B\) and
+its original \(X_B\). An oriented strict word is
+\(n=(x,x+h,x+k,x+h+k)\), \(h,k>0\), with
+\(\gcd(n_1 n_3,n_2 n_4)=1\). Set \(\theta=17/50\).
+For each \(n_i\ge H^\theta\) take the first crossing of \(H^\theta\)
+in its decreasing list of prime factors. Write \(n_i=a_i u_i\);
+then \(a_i\in[H^\theta,yH^\theta]\), \(u_i\le U=H^{1-\theta}\),
+and both factors belong to the **same** actual stock.
+For each fixed ordered \(a=(a_i)\) use the entire genuine strict fibre
+of this deterministic assignment. Keep it if its \(u\)-vectors
+span at most two dimensions over \(\mathbb Q\), through the origin.
+This condition is tested on the whole fibre, not on a plane
+chosen separately for each word.
+
+For any \(\epsilon>0\), on one uniform good event the resulting mass
+is at most
+\[
+ V^\epsilon H^{4\theta\alpha+(1-\theta)(\alpha+c_2)}.
+ \tag{2}
+\]
+No upper or lower \(Q_B(H)\) gate is used. The worst exponent is
+\(.7443693333\ldots\), at \(b=.0669\). On the good event,
+choose \(\epsilon<a_0(.748-.7443693333\ldots)\) with fixed
+slack and integrate (2) against \(H^{-1-.748}\,dH/X_B\), using
+\(X_B\ge1\). On the bad event use \(Y(H)\le Q_B(H)\) for the
+original word subcount and \(\int Q_B(H)H^{-1-.748}\,dH/X_B\le1\).
+All assertions about the palette event are at each fixed clock
+parameter, with constants uniform on the interval.
+
+**Actual short affine count.** The
+[fixed-shape moment](polylog-friable-energy-sparse-fixed-shape-stars.md#20-a-fixed-shape-cap-without-pair-gcd-or-lower-root-cuts)
+also gives \(V^\epsilon U^{c_2}\) for two nonconstant,
+nonproportional integer affines of fixed polynomial height with
+both positive squarefree values at most \(U\) in \(A_B\). Here is the
+extension to arbitrary slopes. Divide out each form's fixed positive
+content, dropping its flag condition only for an upper bound;
+the remaining affines are primitive and their cross determinant is
+nonzero. Adjoin the primes of that determinant to the comparison
+support deterministically. At each step of the fixed moment, mark the
+exact parts \(d_1,d_2\) of the two new roots supported on these primes
+or on previous roots. Their options are divisor-many, the CRT
+conditions give at most one index class modulo
+\(D=\operatorname{lcm}(d_1,d_2)\), and the fresh supports are disjoint.
+A primitive affine's slope is a unit at every prime dividing its
+value. Dyad the two roots and call the smaller dyadic height \(T\).
+The corresponding affine values on the index class have progression
+length \(O(1+T/D)\), also when the slope or the progression is nonunit.
+If \(D\ge T\) this costs \(O(1)\). Otherwise the frozen smooth AP
+bound and the exact fresh probability cost at most
+\[
+ V^{o(1)}(T/D)^{1/3} T^{-2s}(d_1d_2)^s
+ \ \le\ V^{o(1)}T^{c_2}D^{2s-1/3}
+ \ \le\ V^{o(1)} U^{c_2}.
+\]
+Divisor menus, root dyads, and the fixed moment order are subpower.
+With the order fixed sufficiently large after \(\epsilon\), Markov
+and the polynomial union bound give the claimed cap for all such
+forms and heights simultaneously, with bad probability \(O_A(V^{-A})\)
+for any prescribed fixed \(A\). The same one-root argument gives
+the uniform \(V^\epsilon U^\alpha\) cardinality input. Allocate the
+fixed error budget among the uses of these caps in (2).
+
+**The fibre.** Put \(P=\operatorname{span}_{\mathbb Q}\{u\}\).
+Every coordinate functional is nonzero on \(P\) for a nonempty
+fibre. If two opposite-shore coordinate functionals are
+proportional, their two *physical* roots have one fixed positive
+ratio. The strict mask makes the actual pair its reduced
+numerator and denominator. This pins both coordinates, leaving
+at most one linear parameter; one remaining coordinate then
+counts the possibilities by \(V^\epsilon U^\alpha\) (or there is
+only one point). In rank two with no such pair, if there were only
+two projective classes, each shore would lie in its own class.
+The identity \(a_3u_3-a_1u_1=a_4u_4-a_2u_2\) on \(P\)
+would then make both independent functionals on the two sides
+zero, forcing \(k=0\).
+
+Otherwise pin one coordinate and choose two coordinates in two
+other projective classes. The pinned value is positive. On the
+resulting affine line the two chosen coordinates have nonzero slopes
+and nonzero cross determinant. Take an actual integer point on the
+slice and a primitive integral direction, obtained by cancelling the
+pinned coordinate in two true spanning vectors of height at most
+\(U\). This gives polynomial-height integer affines and a
+consecutive physical parameter interval of length \(O(U)\).
+The affine cap counts the slice without altering any original
+\(h,k\), or the orientation of the coprimality mask.
+Summing over the pinned value gives \(V^\epsilon U^{\alpha+c_2}\).
+There are at most \(V^\epsilon H^{4\theta\alpha}\) true ordered
+mark tuples by the same-palette inventory count. This proves (2).
+
+The direct coordinate projection of §1, even with the sparse
+inventory cardinal substituted, gives exponent
+\((4\theta+2(1-\theta))\alpha=.7738053333\ldots\) at the
+worst clock endpoint. In contrast to the
+[repeated large-mark plane](polylog-friable-energy-repeated-cofactor-planes.md)
+estimate, our marks have exponent \(.34\), not \(>15/16\);
+the rank condition here is not forced by mark height.
+As a finite check only, take \(H=1024\), \(V=200000\),
+and \(B=\{2,3,5,13,17,37,41\}\). For the tag tuple
+\((17,13,37,41)\) enumerate the squarefree multiples in stock
+(separate menu sizes \(13,14,10,9\) before the prefix condition).
+Matching the exact positive gaps in the first and second book
+and imposing the original strict mask gives exactly
+\((17,78,185,246)\) and \((17,390,37,410)\), both with the
+specified decreasing prefixes. Their cofactor vectors
+\((1,6,5,6)\) and \((1,30,1,10)\) are independent and give four
+distinct projective coordinate classes on their plane. This proves
+finite nonemptiness only. The general rank-three fibre is not paid.
