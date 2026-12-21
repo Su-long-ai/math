@@ -805,3 +805,120 @@ one already existing crossed short root, not a new full short
 row cap or a proof that the four-thick complement supplies that
 root. The remaining auxiliary mass and original S01 are open.
 
+## Three returned cells: a larger actual short-energy gate
+
+For the same auxiliary sample \(r=.002,\ \zeta=.00001,\ \rho=.2415\),
+\(Q_B(H)\ge H^{.8187}\), the total short-energy gate can be relaxed
+to
+\[
+                         {\cal E}_B(\sqrt H)\le (\sqrt H)^{.8045}.
+\]
+There is no restriction on the four aligned short differences
+or on whether a crossed short witness exists. This remains an
+**actual-stock upper gate**, not a typical-energy claim.
+
+**The real three-cell seed.** Return the supports of the three
+actual books at \(11,12,21\). They give \(h\) and all four
+canonical labels. The CRT determines cell \(22\). With \(P\) the
+product of the original eight roots, the returned radical is at
+most
+\[
+                    \frac{P}{x_{22}y_{22}\,q_1p_1d_qd_p}.
+\]
+Indeed \(q_1,p_1\) each repeat in the seed and a label gcd prime
+occurs there in all three roots of its color. Dividing the
+full union radical by this bound gives literal unreturned
+product at least \(x_{22}y_{22}/(q_2p_2{\cal R})\), hence
+\(V^{-o(1)}H^{1-2\zeta-r}\). Conditional Harris for each fixed
+physical cycle retains the **upper** short-energy and uniform
+shape/count good events, all decreasing in \(B\), and can
+include the original decreasing \(1/X_B\). For the absolute
+expected count below, use its unweighted version. The fourth
+cell's fresh flag price \(H^{-s+2s\zeta+sr+o(1)}\) is paid once;
+nothing in a returned long root is charged again.
+
+**A simultaneous long-root cap at the real short index.**
+For actual \(q,p\) and fixed distinct short \(u,u'\) with
+\(qu,qu'\) both units modulo \(p\), count integers \(D\in[-M,M]\)
+giving both genuine squarefree \(B\)-roots \(qu+pD,qu'+pD\) in
+\([H^{1-\zeta},H]\). Uniformly these counts are at most
+\[
+                    V^{o(1)}H^{1/6-2s+2s\zeta+\epsilon}
+ \tag{A}
+\]
+on one good event with any fixed positive slack \(\epsilon\).
+Here is the fixed-order positive moment proof, which uses
+the **two long heights**, not just the minimum unconstrained
+height of three forms. In each moment first allow the primes
+of the fixed nonzero determinant \(p q(u-u')\) for free, and
+then keep the earlier true long roots in the overlap ledger.
+For either current root its actual old part divides this fixed
+bank times the previous roots; two such parts cost divisor-many
+choices. Their least common multiple \(G\) is a unit to \(p\)
+and fixes one real class of \(D\). Outside the ledger the two
+fresh supports are disjoint. For \(G\le M\) the full smooth AP
+cap and the two literal flags cost at most
+\[
+ V^{o(1)}(M/G)^{1/3}\,H^{-2s(1-\zeta)}G^{2s}
+       \le V^{o(1)}H^{1/6-2s+2s\zeta}.
+\]
+For \(G>M\) there are only \(O(1)\) indices and the flag weight
+is at most one. This argument also handles any repeated starts
+in the moment. The fixed coefficients, windows and physical
+heights have a polynomial menu in \(V\); choose one sufficiently
+large fixed moment order after the slack, giving one simultaneous
+event at this actual time with failure probability \(V^{-c}\)
+for some fixed \(c>0\). The good-count test itself is decreasing
+under deletion of primes. The same proof for one macro root
+gives the diagonal cap \(V^{o(1)}H^{1/6-s+s\zeta+\epsilon}\);
+alternatively use the sparse unit AP bound for that single
+form. All these caps are on the actual original palette and
+its genuine comparison substocks, not on independent draws.
+
+**One positive matrix count for the returned records.** At
+fixed \(q=q_1,p=p_1\), use \(u=u_{11},v=v_{11}\) and the real
+signed differences \(d=u_{12}-u_{11},D=v_{21}-v_{11}\).
+Then \(x_{21}=qu+pD\) and \(y_{12}=pv+qd\). Define the matrix
+\(K_X(d,D)\) by counting \(u,u+d\) in the genuine short
+stock, with \(qu+pD\) in the genuine macro stock. Keep the
+necessary \(p\)-unit conditions on \(qu\); dropping any other
+constraints only enlarges the count. Define \(K_Y(D,d)\)
+by the corresponding true \(v,v+D,pv+qd\) requirements and
+\(q\)-unit condition. They use the same \(B\), the same \(q,p\),
+and the same integer \(d,D\); include only coprime labels.
+A real seed occurs in their positive product, with at most
+divisor-many label conventions (or unique prescribed marks).
+Apply a single Cauchy inequality over the actual \(q,p,d,D\):
+the seed count is at most the product of the two Frobenius
+norms over these indices.
+
+For the squared \(X\)-norm, expand in \(u,u'\). For unequal
+short roots the number of \(d\) is at most
+\(r_B(u'-u;M)\). For these very same \(q,p,u,u'\), the \(D\)-count
+has bound (A). The sum over the actual short \(u,u'\) of
+\(r_B(u'-u;M)\) is at most \({\cal E}_B(M)\), with equality if
+the unit restriction and the unequal-root restriction are
+both removed. The genuine two-label menu costs
+\(V^{o(1)}H^\alpha\). Thus the non-diagonal exponent is at most
+\(\alpha+e_s/2+1/6-2s+2s\zeta\), before the fixed slack.
+For \(u=u'\) use the one-affine cap and the actual short stock
+bound for \(u\) and for \(u+d\), giving
+\(2.5\alpha+s\zeta\) before slack. The \(Y\)-norm has the same
+bounds by the same procedure, so the square roots give those
+very exponents, not an independence claim about the two arms.
+
+Multiplying by the single return price gives the non-diagonal
+absolute exponent
+\[
+               \tfrac12+\tfrac12 e_s-4s+4s\zeta+sr
+                     \le .723940984
+\]
+at \(e_s=.8045\) on the whole band. The diagonal is smaller.
+This is strictly below the worst receiver \(.724233333\ldots\).
+Choose the uniform moment and sparse-stock slacks before the
+asymptotic, then use the same finite high-\(Q_B\) terminal
+comparison and original \(X_B\) as above. In particular this
+improves the earlier total short-energy gate \(.788\), not the
+bound on that energy itself. No short-energy gate is asserted
+to be forced; the remaining auxiliary mass and S01 stay open.
+
