@@ -361,3 +361,113 @@ beat the true thick-cell requirement here. The rank-two
 bound of §5 does not cover these thick cells. The residual
 large index, the general rank-three source, and S01 remain
 open.
+
+### Shared normalized indices and the index of an entire thick cell
+
+Stay in exactly the thick, macro-root, small-mark cell of §6.
+For the fixed true anchors \(u,v\) and their chosen cross pivot
+write \(D=\Delta_{ij}/b_0\) with its sign, and \(z(w)=g(w)/b_0\).
+For a fixed positive polynomial-height integer \(q\), put
+\(Q=(q,|D|)\) and \(d=q/Q\). The number of true third rows with
+\(q\mid z(w)\) has the uniform upper bound
+\[
+ V^\epsilon\left(
+     H^{.381128}+
+     H^{E_0+2s\cdot.0001}q^{-\alpha}\right),                    \tag{4}
+\]
+where the numerical constant-term exponent is taken at the
+worst clock endpoint as in §6. There is no restriction on the
+prime factors of \(q\), or on overlap between \(Q\) and \(d\).
+The active exponent in (4) for \(q\ge H^{.012}\) is at most
+\(.4254578667\ldots+2s\cdot.0001\), before the fixed good-event
+and divisor-menu slack.
+
+For each \(p^e\Vert Q\), use a normalized pivot three-minor
+with a unit coefficient on one of the pivot variables, as in
+the contraction argument in §6. It gives one homogeneous
+linear congruence of the two true pivot cofactors modulo \(p^e\).
+If the other coefficient is also a unit, both cofactors must
+be units, by their true opposite-shore coprimality. Otherwise
+let \(m\) be that coefficient's valuation truncated at \(e\).
+The cofactor at the unit coefficient is forced to be divisible
+by \(p^m\). If \(m\ge2\) the original squarefree class is empty.
+For \(m=1\) divide that cofactor by \(p\), reducing the congruence
+to modulus \(p^{e-1}\); where this modulus remains nontrivial,
+both local coefficients and both stripped cofactor values
+are units. The case \(e=1\) has no residual local congruence.
+
+Collect these mandatory, pairwise disjoint contents as
+\(F_i,F_j\), and put \(F=F_iF_j\). After stripping them the
+two true quotients are still in \(A_B\), and the residual
+modulus is \(Q/F\). The now unit equations fix either quotient
+modulo the whole residual modulus given the other. The actual
+cardinality and residue bounds give
+\[
+ V^\epsilon(U/F_i)^\alpha
+ \left(1+(U/F_j)^\alpha(Q/F)^{-1/3}\right)
+ \le V^\epsilon\bigl(U^\alpha+U^{2\alpha}Q^{-\alpha}\bigr).
+\]
+Thus there is no loss of half the pivot exponent from selecting
+an orientation bank. Multiply back to recover the two physical
+pivot values before counting the two remaining cofactors.
+
+On those **same** pivot values the original integer index has
+the form \(z(t)=z(0)\pm Dt\). Consistency modulo \(q\) leaves
+one real \(t\)-class modulo \(d\), after division by \(Q\), or
+else no row. This is true also at primes common to \(Q,d\).
+The two remaining affines are the actual opposite pair from
+§6, with nonzero determinant, and their fixed contents on
+this class have product at most \(\operatorname{rad}(d)\).
+Apply (3) to the actual interval of length \(O(1+H^{.32}/d)\),
+using a singleton when it has bounded length. Its active term
+is \(V^\epsilon H^{.32/3-2(.66-.0001)s}d^{-\alpha}\).
+Only the two active terms retain the full \(q^{-\alpha}\);
+the singleton terms are bounded by the first term of (4).
+This is sequential counting with the pivots fixed, not a
+product of independently chosen congruence events or flag prices.
+
+Here are two consequences in the actual cell:
+* For a fixed true \(w_0\) with \(z(w_0)\ne0\), enumerate the
+  actual divisors of \(|z(w_0)|\) at subpower cost. The
+  extensions sharing a normalized divisor \(q\ge H^{.012}\)
+  are \(O(H^{.42549})\), with the same choice of small fixed
+  error budgets. By §6, all but a power-small fraction of
+  ordered anchor pairs have \(b_0<H^{.012}\), and the dependent
+  triple exceptions are already thin. Thus all but
+  \(O(R^3 H^{.42577})\) genuine ordered quadruples, with common
+  ordered anchors, have
+  \(\gcd(|g(w_0)|,|g(w)|)<H^{.024}\).
+  Repeated rows are among the negligible exceptions. As in §6
+  the original words with at least \(R^3 H^{-.00004}\) such
+  exceptional ordered anchor triples are a power-small
+  subcount, against the same \(H^{-1-.748}\,dH/X_B\);
+  the bad-palette bound still uses the original \(Q_B\).
+* Let \(\Lambda=\ker(c)\cap\mathbb Z^4\) and let \(\Gamma\) be
+  the integer span of **all** the true cofactor rows in the
+  chosen thick cell. Then
+  \[
+                         [\Lambda:\Gamma]<H^{.024}.             \tag{5}
+  \]
+  The rank is three by the whole-plane cap in §5.
+  In an integral basis of the saturated \(\Lambda\), the index
+  is the gcd of the three-row determinants, which are the
+  literal signed \(g\)'s. Indeed the primitive exterior
+  normal of that basis is the primitive signed \(c\).
+  For any actual first row there exists a distinct actual
+  second row with \(b_0<H^{.012}\), by §6's thin large-pair
+  menu and the thick lower bound. For such a pair put
+  \(J_\Gamma=[\Lambda:\Gamma]\). For every third row,
+  \(J_\Gamma\mid g(w)=b_0z(w)\), including zero, so the
+  **fixed** \(J_\Gamma/(J_\Gamma,b_0)\) divides all \(z(w)\).
+  If \(J_\Gamma\ge H^{.024}\), this is a modulus at least
+  \(H^{.012}\); (4) would bound the entire thick cell by its
+  thin extension cap, which is impossible.
+
+The [earlier balanced rough-overlap bound](polylog-friable-energy-rank-three-rough-overlap.md#3-four-true-cofactor-rows-at-the-same-label)
+uses a rough shared divisor coprime to the complementary pair
+content and a projected rank-three lattice count. The simultaneous
+pivot and true-line charge here applies without those divisor
+guards on the \(.34\) sparse chart. The entire-cell index in (5)
+is not the index of an individual triple. Neither (4) nor (5)
+bounds the size of a single rough part of \(g\), and the general
+rank-three receiver and S01 remain open.
