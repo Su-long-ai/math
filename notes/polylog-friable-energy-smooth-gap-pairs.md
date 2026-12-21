@@ -1647,3 +1647,128 @@ row-thickness gate or asymptotic nonemptiness. In particular
 the polynomial threshold is not a stretched tail bound for
 the actual missing-prime count on a general \(h\). S01 remains
 open.
+
+## 13. A true endpoint divisor on a shifted reading
+
+Keep the original squarefree stock \(A_B(H)\), frozen
+\(y\ll L^{3/2}\), \(L=\log V\), \(t=L^{-b}\), and actual
+\(b\in[.0669,.0671]\). Use the original \(X_B,d\nu(H)=H^{-\lambda}dH/H\)
+with \(\lambda=.748\) on a fixed macro range \(V^{a_0}\le H\le V\).
+Write \(s=2b/3,\ \alpha=1/3-s,\ c_2=1/3-2s\).
+
+Select one original primitive cross-shore book \((x,y_1)\).
+For the difference axis take \(x<y_1\) and
+\(T=y_1-x=h>0\); for the sum axis take either order and
+\(T=x+y_1=S>0\). Write \(T=\epsilon x+y_1\) with
+\(\epsilon=-1\) or \(+1\) accordingly. Require actual divisors
+\[
+ q\mid x,\quad q<x,\qquad r\mid y_1,\quad r\ge H^\nu,\qquad
+                    r\mid x/q-1 .                              \tag{13}
+\]
+The root \(y_1\) need not have any prescribed lower height.
+The divisor \(r\) may be proper, but the proof also allows
+\(r=y_1\) when feasible. The strict condition \(q<x\) prevents
+the zero cofactor reading. With \(j=(x/q-1)/r\ge1\), one has
+\(qrj\le H\), \((r,T)=1\) by primitivity, and
+\(r\mid T-\epsilon q\). This last integer is \(h+q>0\) or
+\(S-q>0\) in the stated orientations. In particular this is
+not an old-divisor gate on the unshifted true address.
+
+Work on the simultaneous Rankin and
+[true affine shape good events](polylog-friable-energy-sparse-fixed-shape-stars.md#put-the-deterministic-saving-on-the-actual-fresh-cofactors)
+for the same actual \(B\) at this time. For two nonproportional
+positive affine forms in an integer interval the latter
+gives the index exponent at most \(c_2\), after dividing exact
+fixed contents, since
+\((c_2-\varepsilon_0)/(1-3\varepsilon_0)\le c_2\).
+The subpower notation below permits arbitrarily small fixed
+slack in the good-event bounds, chosen before the limit.
+
+Use actual dyads \(r\asymp H^\rho\), \(j\asymp H^\theta\);
+thus \(\rho+\theta\le1+o(1)\). For one dyad let \(m_T\)
+count marked true books at address \(T\), allowing the true
+mark multiplicity for an upper bound. Fixing \(x\) gives
+only divisor-many choices of \(q\mid x\) and \(r\mid x/q-1\).
+The actual cofactor \(y_1/r\le H/r\) is in \(B\), and
+determines \(y_1\) and \(T\). Hence
+\[
+                       \sum_T m_T\ll H^{\alpha(2-\rho)+o(1)} .
+\]
+For the maximum row, the same nonnegative count admits two
+different orders:
+
+* Fix \(q\le H^{1-\rho-\theta+o(1)}\), then
+  \(r\mid T-\epsilon q\), with only a divisor menu for \(r\).
+  The actual smooth roots \(x/q=1+rj\) and
+  \(y_1/r=(T-\epsilon q)/r-\epsilon qj\) are two
+  nonproportional affine forms in the same \(j\)-interval.
+  Their determinant is \(T\), up to sign. This costs the row
+  exponent \(L_1=\alpha(1-\rho)-s\theta\).
+* Fix \(j\), then count the actual \(r,1+rj\) together in the
+  \(r\)-dyad, costing \(H^{c_2\rho+o(1)}\). For each such
+  \(r\), write \(q=q_0+ri\) in the actual class
+  \(q\equiv\epsilon T\pmod r\). Now \(q\) and
+  \(y_1/r=(T-\epsilon q(1+rj))/r\) are actual affine
+  roots on the same integer indices, again with determinant
+  \(\pm T\). Their index length is
+  \(O(1+H^{1-2\rho-\theta+o(1)})\). This gives the row
+  exponent \(L_2=\theta+c_2(\rho+(1-2\rho-\theta)_+)\).
+
+In each use of the shape bound both roots are required in
+the same palette. Fixed contents may be stripped for the
+upper bound; they do not make the forms proportional. No
+independence between the two orders or between the books is
+asserted.
+
+For \(\rho\le .3\), split at
+\(\theta_*=s(1-\rho)/(1-c_2+s)\), which lies below
+\(1-2\rho\). Use \(L_2\) below this split and \(L_1\) above.
+With the first moment this bounds \(\sum_T m_T^2\) by
+\[
+ H^{\,\alpha(3-2\rho)-s^2(1-\rho)/(1-c_2+s)+o(1)} .
+\]
+For \(\rho>.3\) the crude \(\alpha(3-2\rho)\) suffices.
+Sum the true dyads by Cauchy, at logarithmic cost. The worst
+exponents for the total square mass are
+\[
+ \begin{array}{c|c}
+ \nu & \text{square-mass exponent at }b=.0669\\ \hline
+ .202 & .7475687031\\
+ .079 & .8182914480 .
+ \end{array}
+\]
+The expression decreases with \(\rho\) on the relevant
+interval, and with \(b\) across the band.
+
+A source word meeting (13) supplies its marked book and its
+other actual book at that same \(T\), with only a bounded
+choice of roles. Let \(Y\) be the original strict subcount.
+Dropping the source mask only for a positive upper count, real
+row Cauchy gives \(Y\ll(E(A_B)\sum_T m_T^2)^{1/2}\), up to
+the bounded union over axes. Both the difference and ordered
+sum row squares are bounded by the ordinary energy, including
+its diagonals. For \(\nu=.202\) take height Cauchy in the
+same measure \(d\nu/X_B\): the energy factor has bounded
+integral by \(E=Q_B+O(|A_B|^2)\), and \(X_B\ge1\) pays the
+square-mass factor since its exponent is below \(.748\).
+There is **no \(Q_B\) gate** here. For \(\nu=.079\) use the
+**actual** lower gate \(Q_B(H)\ge H^{.81865}\) instead:
+\(Y/Q_B\) saves a fixed power pointwise on the good event,
+then \(\int Q_B\,d\nu/X_B\le1\). On exceptional palettes
+charge only the original normalized positive source. These
+arguments preserve the original \(C_\perp\) orientation.
+
+For a finite arithmetic check take \(V=2^{145}\),
+\(y=\lfloor(\log V)^{3/2}\rfloor=1007\), \(H=1007^3\), and the
+strict word \((518453291,583437083,662175341,727159133)\).
+The four disjoint prime supports are
+\((701,857,863),(659,929,953),(733,919,983),(809,907,991)\).
+For its first difference book, \(q=857,r=659,j=918\), and the
+actual \(h=64983792\). The old parts of the nine unshifted
+readings of §11 are all \(1\) for the palette consisting of
+these supports. This only separates the arithmetic predicates:
+it does not verify any \(Q_B\) regime or asymptotic coverage.
+In particular a signed congruence between two divisors of
+\(x\) is not the positive condition \(r\mid x/q-1\), and this
+mark is not known to be forced in general. S01 remains open.
+
