@@ -389,6 +389,164 @@ menu counted and the first-pair estimate normalized by the same
 current \(N^2\). Neither comparison gives the thick strict
 second moment needed to conclude S01.
 
+
+### Stronger first-pair saving from true short factors
+
+Keep the actual squarefree palette and the same \(X_B\). Here
+\(y\asymp L^{3/2}\), \(H\in[V^{a_0},V]\) for fixed \(a_0>0\),
+and write \(t=L^{-b}\) with \(b\) in a fixed compact subinterval
+of \((0,1/2)\). Fix \(0<\sigma<1\), set \(T=\exp(L^\sigma)\),
+and write
+\[
+ s=2b/3,\quad \alpha=1/3-s,\quad
+ \iota=2(1-\sigma)/3,\quad
+ \xi=1-2\sigma/3,\quad \beta=\xi-s=\alpha+\iota .
+\]
+Take a fixed \(\theta>0\) small enough that \(2\theta<1\) and
+\(2\theta\xi<\inf_b\beta\). For the actual receiving bank
+\(J\subset[P,2P]\), with \(\log P\asymp\log L\), set
+\(J'=J\setminus B\) and \(j=\lceil\theta\log T/\log P\rceil\).
+There is \(c>0\) such that, off an event of probability
+\(O(\exp(-cL^\sigma))\) at each fixed actual time, simultaneously
+for all these macro heights,
+\[
+ \sum_{\substack{h\ne0\\d_{J'}(h)\ge j}} r_{A_B(H)}(h)
+          \ll N_B(H)^2\exp(-cL^\sigma).                         \tag{8a}
+\]
+In particular, this is a first-pair estimate, not the squared
+estimate on all thick rows.
+
+**The short count at its own cutoff.** At height \(T\), the
+unchanged cutoff has fixed logarithmic exponent
+\(K'=3/(2\sigma)\), not \(3/2\). Use the
+[fixed logarithmic cutoff energy bound](polylog-friable-energy-general-cutoff.md)
+at this fixed exponent. Its Rankin and progression bounds
+have exponent \(\xi\); its fourth energy is at most
+\(T^{3\xi-\eta_0}\) for a fixed \(\eta_0>0\). The same bounds
+hold at fixed polynomially shorter heights of \(T\), since
+the constant multiplying the logarithmic cutoff is fixed and
+changes only subpower terms in the proof.
+
+The [full-cutoff pair inverse](polylog-friable-energy-smooth-gap-pairs.md#statement)
+works with that \(\xi\) in place of \(1/3\).
+In its proof at \(Q_0=T^{1/m}\), the smooth label scale is
+\(Q_0^\xi\), and the heavy residue threshold is
+\((T/Q_0)^\xi T^{-3\varepsilon}\). In the simultaneous
+projection, labels with a true pair gcd at least \(T^\zeta\)
+cost a factor \(T^{-\xi\zeta+o(1)}\). The unit permutations,
+CRT reconstruction and the final short-interval cuts are
+unchanged. The same low-doubling restriction on the actual
+graph yields a true root subset of size
+\(T^{\xi-O_m(\varepsilon)-o(1)}\) with integer sumset at
+most \(T^{\xi+O_m(\varepsilon)+o(1)}\). Its integer energy is
+at least \(T^{3\xi-O_m(\varepsilon)-o(1)}\), which is the
+contradiction for sufficiently small fixed \(\varepsilon\).
+Fix \(m\) for the lower polynomial divisor scale before
+choosing \(\varepsilon\). Thus the short full-cutoff pair
+bound has exponent \(2\xi-\delta\) for some fixed \(\delta>0\),
+without assuming a random residue distribution.
+
+Apply the [squarefree weighted first-pair argument](polylog-friable-energy-smooth-gap-pairs.md#12-a-frozen-smooth-divisor-need-not-be-an-old-flag)
+at \(T\) with \(\xi\) as the full exponent and \(\beta\) as
+the sparse exponent. To spell out the change, for primitive
+pairs the union price is \((ab)^{-s}T^{o(1)}\); splitting the
+smaller endpoint at \(T^{1-\mu}\) balances the savings
+\(\delta-2s\mu\) and \(\beta\mu\). Divide a true pair gcd
+\(g\) when \(g\le T^{\theta/2}\); the reduced divisor still has
+size at least \(T^{\theta/2}\), at the true polynomially
+shorter height. Its weight is paid once, and the small-\(g\)
+sum converges at exponent \(2\beta+s-\eta>\xi\) for small
+fixed \(\eta<\beta\). Larger \(g\) is paid by the genuine
+Rankin tail at exponent \(\xi+\beta/2\). Multiple moduli
+on a nonzero short difference only cost the subpower
+divisor count at \(T\). The **true zero short difference**
+is separate: its expected cost is at most
+\(T^{\beta+2\theta\xi+o(1)}\). No nonzero long difference
+is used to exclude this short diagonal. By Markov, outside
+probability \(O(\exp(-c_1L^\sigma))\), the full actual short
+residue-square sum obeys, for some fixed \(\eta_1>0\),
+\[
+ \sum_{\substack{T^\theta\le q\le T^{2\theta}\\q\ {\rm smooth}}}
+        \sum_{r\bmod q}|A_B(T)\cap(r\bmod q)|^2
+                  \le T^{2\beta-\eta_1}.                       \tag{8b}
+\]
+This event is about one actual \(B\) and one actual \(T\).
+
+**Return to the two long roots.** On the event that the
+actual old top half of the cutoff contains
+\(\gg t y/\log y\) flags, extend each real old root through
+\(H/U\) using \(\lfloor\log U/\log y\rfloor\) old top
+primes not dividing it. The output stays squarefree and
+through \(H\). Each initial root forbids only
+\(O(L/\log L)\) primes, and each output admits at most
+\(\binom{O(L/\log L)}{\lfloor\log U/\log y\rfloor}\)
+reversals. Comparing the two binomials gives
+\[
+                 N_B(H/U)\le N_B(H)U^{-\alpha+o(1)}
+\]
+for \(U=H^{1/2}\) or \(U=T^{1-\epsilon}\) with fixed
+\(0<\epsilon<1\). In the latter case the logarithmic error
+is \(o(\log T)\). The binomial bad event is smaller than
+\(\exp(-c_1L^\sigma)\). Pairs with a root below \(H^{1/2}\)
+are thereby paid directly, before summing any moduli.
+
+Every genuine squarefree \(n\ge H^{1/2}\) has at least
+\(T^{(1-\epsilon)\iota-o(1)}\) actual divisors
+\(d\in[U,T]\), \(U=T^{1-\epsilon}\). Indeed independently
+sample each prime of \(n\) with probability
+\((1-\epsilon/2)\log T/\log n\). The sampled logarithmic
+weight has the prescribed mean and variance
+\(O(\log y\log T)\); with probability bounded below it
+lies in \([\log U,\log T]\). Each such outcome has at least
+\(\log U/\log y\) selected primes and therefore probability
+at most \(T^{-(1-\epsilon)\iota+o(1)}\). This uses no
+top-prime concentration assumption on the individual root.
+
+For an actual \(q\) made of \(j\) primes of \(J'\), fix the
+two actual cofactors after dividing the long roots by
+these true short divisors. Both cofactors are units
+modulo \(q\) because all its flags are absent. The
+congruence of the two long roots becomes a permutation
+of the short residues. Cauchy bounds the resulting short
+pair count by its same-\(q\) residue square in (8b).
+Divide by the above actual multiplicities for both long
+roots, and use the cofactor count at \(H/U\). The exponent
+in \(T\) after division by \(N_B(H)^2\) is
+\[
+         2\beta-\eta_1-2(1-\epsilon)(\alpha+\iota)+o(1)
+                           =2\epsilon\beta-\eta_1+o(1)<0
+\]
+on choosing \(\epsilon\) sufficiently small. The actual
+\(q\)'s lie in \([T^\theta,T^{2\theta}]\). Each nonzero \(h\)
+with \(d_{J'}(h)\ge j\) has at least one such divisor;
+the upper sum over \(q\) covers it. This proves (8a).
+
+**Same normalized thin or near-saturated rows.** Restrict
+to those actual \(h\)'s whose ordinary row count is at most
+\((1+Q_B(H)/N_B(H)^2)\exp(cL^\sigma/3)\), decreasing \(c\)
+if needed. Multiplying (8a) by this actual cap and by the
+literal \(d_{J'}(h)\ll L/\log L\) gives
+\(\ll (Q_B(H)+N_B(H)^2)\exp(-c' L^\sigma)\) for the
+weighted strict second moment on these rows. The same
+bound applies to the positive subcount with the original
+cross-coprime mask. Integrate in the original \(d\nu/X_B\):
+the \(Q_B\) budget is at most one and the unchanged floor
+pays \(N_B^2\). On bad palettes charge only the original
+source by these same budgets and the literal
+\(O(L/\log L)\) weight. This does not automatically pay
+a stretched factorial multiplier on the bad palettes.
+
+At the same factor-count scale \(D\asymp L^\sigma/\log L\),
+the earlier factorial argument for (8), with a receiving
+bank of typical retained size, has the cost \(t^{-m+o(m)}\)
+for \(m\) labels against \(\binom{D}{m}\). Its optimized
+stretched exponent is \(\sigma-b+o(1)\) at that scale.
+The true short-factor comparison in (8a)
+therefore enlarges that same-palette row cap, without
+asserting that the remaining thick rows enter it. It is
+neither a fixed-power improvement at a particular clock
+nor a proof of S01.
+
 ## 5. A same-clock payment from the true whole-word donor support
 
 There is a separate paid part of the **strict second moment**,
