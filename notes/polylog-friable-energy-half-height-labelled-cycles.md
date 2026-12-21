@@ -690,3 +690,118 @@ gate. In the complement all four actual short rows exceed
 \(M^{.2105}\). This does not force any thin aligned difference,
 pay that four-thick complement, or prove S01.
 
+## A crossed short witness: either fresh flags or a real modulus
+
+Keep the same macro cycle sample, with \({\cal R}\le H^{.002}\) and
+\(\zeta=.00001\). At one actual corner \((x,y)=(q_1u,p_1v)\), let
+\(t=x_{12}/q_1\), \(a=t-u\), and fix \(\epsilon\in\{-1,1\}\).
+Suppose the determined crossed short value
+\[
+                  z=v+\epsilon a
+\]
+is a genuine squarefree root in \(B\) with \(H^{.38}\le z\le M\).
+Allow the other corners and the upper-first mirror at constant
+multiplicity. This entire specified auxiliary branch is paid at
+the high-\(Q_B\) sample, with no assumption about the total short
+energy, the four aligned short-row sizes, or how many primes of
+\(z\) are new. It does not assert the existence of such a short
+root in a general cycle.
+
+**Fresh part.** If the product of the primes of \(z\) outside the
+original eight roots is at least \(H^{.13}\), return the original
+opposite-diagonal seed. Its actual two books recover the full
+cycle and hence \(z\), without a \(z\)-menu. The fresh primes of
+\(z\) are disjoint from the original cycle's fresh primes after
+returning the seed. The latter have product at least
+\(V^{-o(1)}H^{2-4\zeta-.002}\), as in the original diagonal argument.
+Apply conditional Harris to their **one** union and the same
+decreasing \(1/X_B\). The resulting flag exponent is at least
+\(.0446(2+.13-4\zeta-.002)=.094907016\), exceeding
+\(2\alpha-2\rho\le .094466666\ldots\). This arm alone needs no
+lower \(Q_B\) gate.
+
+**Shared part.** Otherwise the shared radical of \(z\) and the
+eight roots is at least \(H^{.25}\). Some original physical root
+\(n\) shares a factor of size at least \(H^{\gamma}\), where
+\(\gamma=.03125\). Use a literal squarefree divisor
+\(H^\gamma\le g\le yH^\gamma\) of \((n,z)\). Such a prefix exists
+because \(z\) is squarefree and smooth. We will use the overlap
+only as an integer modulus, and not charge any additional flag
+for \(z\) in this arm.
+
+Enumerate the two actual corner roots \(x,y\) at height \(H\).
+Their true labels \(q_1,p_1\) and the divisor choices
+\(d_q\mid q_1,\ d_p\mid p_1\) cost at most \(V^{o(1)}\) per
+corner. Enumerate the two short variables \(t\) and
+\(w=(x_{21}+h)/p_1\) or \((x_{22}+h)/p_2\), as specified below.
+At fixed \(t\), \(y_{12}=y+q_1(t-u)\) is the actual upper root
+of the second cell, and \(p_2\mid y_{12}\) costs only a
+divisor menu. The chosen \(w\) likewise fixes the positive
+actual lower root \(p_jw-h\) in its cell, where \(j=1\) or \(2\);
+\(q_2\) is an actual divisor of that root. With the same \(h=y-x\)
+the remaining cells are then recovered by the original CRT
+uniqueness. All divisor menus refer to real nonzero integers
+of polynomial height. The label gcds give the simultaneous
+progression conditions \(t\equiv u\bmod d_p\) and
+\(p_j w\equiv h\bmod d_q\); the latter is a unit linear relation
+because \(p_j\) is of the opposite color.
+
+Here is how to impose the shared modulus on those same two
+physical variables. Write \(y_{ij}=x_{ij}+h\).
+* For \(n=x,y\), \(g\) is a divisor of a known corner value
+  and \(g\mid z\) prescribes \(t\). For \(n=x_{12},y_{12}\)
+  use respectively the fixed divisends
+  \(q_1(v-\epsilon u)=q_1z-\epsilon x_{12}\) and
+  \((p_1-\epsilon q_1)v=y_{12}-\epsilon q_1z\).
+  Both fixed integers are nonzero.
+  The opposite-color \(u,v\) are both \(>1\) at the macro
+  root cutoff and cannot be equal; also \(p_1\ne q_1\).
+  In these four cases put the whole \(g\)-condition on \(t\)
+  and use \(j=1\).
+* For \(n=x_{21},x_{22}\), after \(t\) is fixed the actual
+  \(z\) supplies the divisor menu. For \(j=1,2\) respectively,
+  \(p_j\) is coprime to \(g\) by the true cross-color condition,
+  so \(g\mid p_j w-h\) prescribes one \(w\)-class.
+* For \(n=y_{21},y_{22}\), split the marked squarefree
+  \(g=g_1g_2\) exactly by the prime support of \(p_j\);
+  \(\gcd(g_2,p_j)=1\). For \(j=1\), \(g_1\mid p_1\) is
+  known before \(t\). For \(j=2\), \(g_1\mid p_2\mid y_{12}\)
+  and \(g_1\mid z\), so \(g_1\) is on the known divisor menu
+  of \((p_1-\epsilon q_1)v\), again before \(t\). Impose
+  \(g_1\mid z\) on \(t\); afterward pick the actual \(g_2\)
+  from the divisor menu of \(z\) and impose \(g_2\mid w\).
+  The two bounds are in one count: for each fixed \(g_1\),
+  every allowed \(g_2\) is at least \(H^\gamma/g_1\), so
+  the two power gains multiply even when \(g_2\) depends on \(t\).
+
+Every added modulus on one short variable is combined with its
+label condition by a least common multiple, not by a product of
+possibly overlapping moduli. For a label divisor \(d\le yM\)
+and an assigned part \(g_i\mid g\), the full frozen smooth AP
+cap, including nonunit residues, gives the weighted bound
+\[
+ d^s(1+M/\operatorname{lcm}(d,g_i))^{1/3}
+       \ll V^{o(1)}M^{1/3}g_i^{-\alpha}.
+\]
+If the index interval is non-saturated, use
+\(d^s\operatorname{lcm}(d,g_i)^{-1/3}\le g_i^{-\alpha}\).
+If it is saturated, use \(d^s\le V^{o(1)}M^s\) and \(g_i\le M\).
+The sign changes in an upper-first recording only apply to the
+affine formulas; the source \(C_\perp\) orientation is unchanged.
+
+The raw corner and two short-variable count has base exponent
+\(2/3+2/6=1\). The original eight-root flag factor is
+\(V^{o(1)}H^{-6s+8s\zeta+.002s}(d_qd_p)^s\). The two foregoing
+progressions absorb both label powers, and pay \(g^{-\alpha}\)
+(or \(H^{-\alpha\gamma}\) after the split). Thus the exponent
+of the absolute annealed old arm is at most
+\[
+             1-6s+8s\zeta+.002s-\alpha\gamma
+             \le .723469851334<.724233333\ldots .
+\]
+Apply the preceding finite high-\(Q_B\), same-\(X_B\) comparison with
+the same \(\rho=.2415,\ e=.8187\). The estimate is a dichotomy on
+one already existing crossed short root, not a new full short
+row cap or a proof that the four-thick complement supplies that
+root. The remaining auxiliary mass and original S01 are open.
+
