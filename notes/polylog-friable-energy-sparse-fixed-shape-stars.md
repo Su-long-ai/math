@@ -5103,3 +5103,122 @@ can be restricted to \(\Gamma<.028\) with all three displayed
 rows exceeding \(H^{.2363}\). No such thickness or thinness is
 assumed on the whole original source, and the remaining term
 and S01 are not proved.
+
+### Short residue progressions at the upper end of the sample clock
+
+There is a fixed-power stock improvement in a short **residue**
+progression, not merely a short physical interval. Keep the actual
+squarefree palette \(B\) at time \(t=L^{-b}\), the frozen threshold
+\(y\ll L^{3/2}\), \(V^{a_0}\le H\le V\), and
+\(\alpha_b=1/3-2b/3\). For prime \(p\asymp H^{1/16}\), let \(I\)
+be an arithmetic progression in \(\mathbb F_p\) of nonzero step
+and length at most \(p^{.30}\). For a fixed \(\eta>0\) the count
+\(N_I\) of actual roots in \([H^{.999},H]\) with residue in \(I\)
+satisfies
+\[
+                       N_I\ll H^{\alpha_b-\eta}.
+\]
+This is a pointwise good-palette statement, simultaneous in the
+indicated \(H,p,I\) at each actual \(b\in[.0669,.0671]\).
+Its exceptional palette probability can be made a fixed negative
+power of \(V\). The value of \(\eta\) below is not numerical.
+
+**Complete factors and actual residue weights.**
+Take seven successive actual prime prefixes in
+\([H^{1/8},yH^{1/8}]\) from each macro root and keep its last
+cofactor. There are enough factors to make all seven choices:
+even seven such upper bounds have product below \(H^{.999}\)
+for large \(H\). The last cofactor is at most \(H^{1/8}\).
+All eight complete factors are present in the same actual \(B\)
+and are at most \(Z=yH^{1/8}\). The true root is their product.
+Counting all ordered tuples from the complete stock up to \(Z\)
+is a positive overcover for a residue-membership count; it is
+not a replacement of an exponential sum of the original roots
+by one of independent factors. In particular \(p>y\), so each
+factor is a unit modulo \(p\).
+
+Write \(f(a)\) for the number of actual roots up to \(Z\) in
+residue \(a\bmod p\). The one-slot fresh-support moment as in
+§19–20 gives the true arithmetic progression bound
+\(H^{o(1)}(1+J)^{\alpha_b}\) in a window of \(J\) indices, with
+arbitrarily small fixed power slack on a uniform good event.
+For the present progressions this follows by taking, at each
+fixed moment step, the exact gcd with the product of the earlier
+roots. It is prime to \(p\), and fixes one index class. A
+physical height dyad \(U\) restricts the index interval to
+\(O(1+\min(J,U))\) indices. The full frozen smooth progression
+cap and the fresh flag factor, with actual modulus \(D\), are
+respectively bounded by
+\(H^{o(1)}(1+\min(J,U)/D)^{1/3}\) and
+\(H^{o(1)}\min(1,(D/U)^{2b/3})\).
+A fixed large moment handles the polynomial menu of progressions,
+upper height dyads and residue classes; \(a=0\bmod p\) is empty.
+The identical argument of step one also bounds the full stock.
+In particular, on this event, for any fixed small
+\(\varepsilon>0\) and sufficiently large \(H\),
+\[
+            \sum_a f(a)\le H^{\alpha_b/8+\varepsilon},\qquad
+              \max_a f(a)\le H^{\alpha_b/16+\varepsilon}.
+\]
+Here the actual index length in one class is at most
+\(1+Z/p=H^{1/16+o(1)}\), with the same frozen \(y\) and time.
+Normalize both inequalities by \(U_*=H^{\alpha_b/8+\varepsilon}\).
+The resulting \(\mu=f/U_*\) has total mass at most one and
+point mass at most \(p^{-.27}\).
+
+**Multiplicative product followed by a positive interval test.**
+Use [Bourgain's prime-field multilinear estimate, Theorem A](https://www.math.ias.edu/files/avi/Bourgain_expon2.pdf#page=1).
+Eight sets of cardinality at least \(p^{.25}\) obey its fixed
+entropy conditions (one can use \(\delta=.1\) there), so the
+normalized nonzero additive coefficient of their product has
+a fixed power saving. Multiplying the first set by the nonzero
+frequency makes the constant uniform in that frequency.
+For the actual weights use
+\(\mu(a)=\int_0^{p^{-.27}}{\bf1}_{\mu(a)>s}\,ds\) in each
+variable. The contribution with at least one level set of
+size below \(p^{.25}\) is bounded by \(8p^{-.02}\), since
+its integrated mass is at most \(p^{.25-.27}\).
+On the other levels use the set estimate and integrate the
+eight masses, each at most one. This bounds all nonzero
+coefficients of the product of the actual subprobability
+weights by \(O(p^{-\eta_1})\) for a fixed \(\eta_1>0\).
+
+The normalized Fourier coefficients of \({\bf1}_I\) have
+\(\ell^1\)-norm \(O(\log p)\), by the usual geometric series
+for an interval and a permutation of frequencies for its
+unit step. Its principal coefficient is at most \(p^{-.70}\).
+Fourier expansion and the positive complete-factor overcover
+give \(N_I\ll U_*^8 p^{-\eta_2}\) for some fixed \(\eta_2>0\).
+Choose the earlier \(\varepsilon\) sufficiently small after
+this exponent is fixed, and use \(p\asymp H^{1/16}\); this
+proves the claimed stock estimate. It uses a genuine product
+constraint modulo the prime. Merely summing the one-class
+progression cap on \(|I|=p^{.30}\) would give exponent
+\(\alpha_b+(.30-\alpha_b)/16+o(1)\), not a saving over the
+full stock at this clock time.
+
+**Use on a real high-\(Q_B\) source.**
+At \(b=.0671\), \(\alpha_b=.2886\). Restrict to a fixed
+nonzero time band ending at this point so narrow that
+\(2(\alpha_b-.2886)\le\eta/4\). In the real \(e=.8187\)
+high-\(Q_B\) bin, use \(Q_B(H)\ge H^{.8187-\eta/8}\) and
+the upper dyad \(r_A(k)\le H^{.2415+\eta/10}\).
+For a specified common address \((p,I)\) count only words
+with at least one actual endpoint in that residue progression.
+There are \(O(N_I N)\) possible actual \(k\)-books containing
+that endpoint, where \(N=|A_B(H)|\). For each book multiply
+by the actual ordinary \(r_A(k)\) for the other complete
+\(k\)-book, an upper count preserving the original orientation.
+On the same good event \(N\le H^{\alpha_b+\eta/10}\).
+The resulting exponent is at most \(.8187-.55\eta\), so the
+true lower \(Q_B\) gate gives \(Y_I/Q_B\ll H^{-\eta/3}\).
+Integrate using the original pathwise
+\(\int Q_B\,d\nu/X_B\le1\). Any good-event failure is
+charged only to the original positive source.
+
+The residue address is common to the source being counted
+at the height in question; a union has to pay its menu cost.
+The uniform stock estimate does not permit a separate free
+choice for each word. This lemma does not force such residue
+concentration in the long thick layer, does not claim a gain
+of the required size at \(b=.0669\), and does not prove S01.
