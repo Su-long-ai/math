@@ -629,3 +629,79 @@ All comparisons are pointwise at the original stock and height;
 dividing by a common positive original normalizer does not change
 them. They do not bound the remaining tail, decompose physical
 cross-coprime words by angle, or prove S01.
+
+### Automatic cover from fine phase contacts of the same band
+
+For \(M\ge2\), count only **unequal** true difference labels:
+\[
+ p_W(\theta)=
+ \frac{\#\{(h,h')\in D^2:h\ne h',\
+               \|(h-h')\theta\|_{\mathbb T}\le 1/(4W)\}}{M(M-1)},
+ \qquad S_\tau=\{\theta:p_W(\theta)\ge\tau\},\quad 0<\tau\le1 .
+\]
+There is a menu of \(O(\tau^{-1}\log(2H))\) distinct integers
+\(q=|h-h'|\) from this very \(D\) for which the zero-center packets
+\(\Omega_q\) from (28) cover **all** of \(S_\tau\). In particular
+(29) and (30) give
+\[
+ \int_{S_\tau}|F|^2 |G|
+ \ll \left(\frac{EM}{W}
+         \left(\tau^{-1}\log(2H)+H^{o(1)}M\right)\right)^{1/2}.     \tag{31}
+\]
+
+To construct the menu, give \(q\) the probability with which it
+arises from a uniform ordered unequal pair in \(D^2\). At each
+\(\theta\) the probability that its packet covers \(\theta\) is
+exactly \(p_W(\theta)\). The packets for all candidate \(q\le H\)
+have \(O(H^2)\) boundary points in total. Partition the circle
+into the intervening open arcs and the boundary singletons.
+Membership in every closed packet is constant on each such
+cell. At any step, average over the above probability law: one
+actual \(q\) covers at least a \(\tau\) fraction of the remaining
+cell representatives in \(S_\tau\). Previously chosen \(q\)'s
+cover none of the remaining representatives. After
+\(O(\tau^{-1}\log(2H))\) steps no such cells remain. This
+deterministic cover keeps one center per actual integer \(q\);
+there is no assumption on rational approximability of the
+angles in \(S_\tau\).
+
+At the same dominant exponents \(E=H^{.75+o(1)},R=H^{.22+o(1)}\),
+\(M=H^{.31+o(1)}\), choose \(W=\lfloor H^{.36}\rfloor\) and
+\(\tau=H^{-.34}\). The cost in (31) is \(H^{.52+o(1)}\), a
+power \(.01\) below \(J\). Every nonzero integer difference of
+labels has uniform phase under circular measure, so
+\(\int_{\mathbb T}p_W=1/(2W)\) exactly. The resulting Markov
+measure bound \(1/(2W\tau)=H^{-.02+o(1)}\) alone is insufficient
+for this receiver by direct area: the square bound available
+from it has exponent \(.60\), larger than the full Parseval
+scale \(.31\). The actual pair-weighted cover, not that measure
+bound, supplies the saving.
+
+For a finite check take \(H=262144\), \(y=88\), the complete
+squarefree smooth subset of \([1,H]\), and the entire positive band
+\(256\le r(h)<512\). Enumerating squarefree products of the primes
+at most \(88\) and then the positive differences gives \(N=7117\)
+and \(M=11574\). For \(W=89\) and \(\theta=1/71\), the contact
+test is precisely \(h=h'\bmod 71\); the residue counts give
+\(1{,}986{,}640\) ordered unequal contacts and
+\(p_W=1{,}986{,}640/133{,}945{,}902>H^{-.34}\).
+This angle is outside all zero-center packets with
+\(q\le\lfloor H^{.34}\rfloor=69\); all those inequalities
+are strict in a neighborhood. It is not an extreme-amplitude
+example: Parseval on the 71 residues, excluding the constant
+frequency, gives
+\[
+ |G(1/71)|^2
+ \le 71(1{,}986{,}640+11574)-11574^2
+ =7{,}915{,}718 < M^2/16 .
+\]
+This check only separates the finite angular mechanisms; it
+does not witness a dominant band at the illustrative asymptotic
+exponents or exclude arbitrary shifted packets.
+
+The contact threshold depends on the **original** \(D\), with
+no new height or normalization. A moderate Fourier amplitude
+alone does not give a lower bound of this size for fine contacts:
+it measures one harmonic, not clustering at scale \(1/W\).
+Thus (31) does not force all the remaining contribution into
+\(S_\tau\) or give a physical four-root upper bound.
