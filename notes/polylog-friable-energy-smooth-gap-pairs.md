@@ -1265,3 +1265,257 @@ height-asymptotic, row or \(Q_B\) claim.
 
 Words lacking an adequate coprime pair of old pieces on
 every book still need a new estimate. S01 remains open.
+
+## 11. A radical versus squarefull split on the original word
+
+In the same squarefree clock, put
+\(D_B(u)=\prod_{p\in B}p^{v_p(u)}\) and
+\(R_B(u)=\operatorname{rad}D_B(u)\) for a nonzero actual
+reading \(u\). Read the three matching axes \(h,k,S\) and
+the six complementary readings of §9. All readings here
+are positive; zero differences are not marked. At each
+fixed actual time the following union of original strict
+words is paid by a fixed power in the original finite norm:
+\[
+\begin{array}{c|c|c|c|c}
+ b\ {\rm range} &
+ R_B(u)\ {\rm on\ any\ of\ the\ nine} &
+ D_B(u)\ {\rm on\ a\ complementary\ reading} &
+ D_B(u)\ {\rm on\ a\ matching\ reading} &
+       {\rm actual}\ Q_B\ {\rm condition}\\ \hline
+ [.0899,.0901]&\ge H^{.0396}&\ge H^{.0796}&\ge H^{.1046}&{\rm none}\\
+ [.0669,.0671]&\ge H^{.0106}&\ge H^{.0206}&\ge H^{.0276}&\ge H^{.81865}.
+\end{array}
+\]
+Any one of the three arithmetic columns suffices. No
+individual lower root height or row-size gate is imposed.
+The cuts are in the same actual palette \(B\) as the
+original \(Q_B,X_B\).
+
+Use \(\zeta=.0001\) and first pay any of the six actual
+gcds above \(H^\zeta\). Use the deterministic integrated
+gcd tail from §9, pairing the indicated two slots by
+their true matching difference or sum and dividing both
+roots by the actual gcd. This leaves the original
+\(X_B\), and the discarded normalized expectation is
+a fixed power at macro heights.
+
+### The readout's old radical: free flags or occupied flags
+
+Let \(\epsilon=.0005\). Fix a **literal four-root word**
+and condition on its entire support being present in \(B\).
+Primes dividing a chosen reading \(u\) but no root
+have independent \(t\)-flags under this conditioning
+before the reciprocal tilt. The event that their old
+product exceeds \(H^\epsilon\) is increasing. The
+conditional probability is at most
+\[
+        2^{\omega(u)}t^{\epsilon\log H/\log y}
+                             =H^{-(2b/3)\epsilon+o(1)},
+\]
+by choosing a subset of actual free primes and using
+\(p\le y\). The original reciprocal \(1/X_B\) is
+decreasing, so Harris bounds the weighted occurrence by
+this factor times the original conditional expectation
+of \(1/X_B\). Restore the support probability and sum
+only over the original true words. The pathwise
+\(\int Q_B\,d\nu(H)/X_B\le1\) pays the normalized free
+tail. No independence of the roots or substitution of
+a ratio of expectations is used.
+
+If \(u\) is a matching reading, any prime dividing it
+and present in a root divides both endpoints of one of
+its true books. Its occupied product is thus at most
+\(H^{2\zeta}\). A matching radical in the table forces the
+free branch. For a complementary reading \(\ell\), fix
+its seed book \((u,v)\). Any prime of \(\ell\) occupied
+in the seed divides both seed roots. Its product is at
+most \(H^\zeta\). If the free branch does not apply,
+the opposite book has an occupied radical at least
+\(H^\nu\), with \(\nu=.039\) or \(.010\), respectively.
+These are actual primes in the opposite roots; there is
+no inference from congruences on a proxy word.
+
+**Pay the occupied branch absolutely in expectation.**
+Fix the two seed roots first. Enumerate a true squarefree
+\(d\mid\ell\), \(d\ge H^\nu\), from the occupied product;
+allocate every prime of \(d\) to one opposite endpoint
+it really divides, only once if both are eligible. The
+divisor and allocation menus cost \(V^{o(1)}\) per seed.
+The opposite true matching reading fixes the second
+endpoint once the first is chosen. The fixed allocation
+gives one compatible physical class modulo \(d\),
+with either parallel or opposite slopes. There is no
+requirement that the class be a unit. The full frozen
+smooth AP count follows after dividing the actual
+residue-step gcd, leaving the index length unchanged.
+
+For squarefree roots with the six gcds trimmed, the
+literal Bernoulli membership probability is at most
+\(V^{o(1)}H^{6s\zeta}(uvzw)^{-s}\), where \(s=2b/3\).
+Indeed the union product of the prime supports is at
+least the four-root product divided by the product of
+the six pairwise gcds. This pays all flags **once**,
+including the primes of \(d\). Weighted Rankin on the
+unrestricted seed pair costs \(V^{o(1)}H^{2\alpha}\).
+On the true dyad of the smaller opposite root of size
+\(U\), the number of starts is at most
+\(V^{o(1)}(1+U/d)^{1/3}\), and their pair weight is at
+most \(U^{-2s}\). On \(U\le d\) this is bounded; on the
+active branch the exponent \(1/3-2s>0\) makes \(U=H\)
+the worst. Thus the occupied expected count has
+exponent at most
+\[
+      2\alpha+6s\zeta+\max\{0,(1-\nu)/3-2s\}.
+\]
+The worst values are \(.747302627\) and \(.818293427\),
+respectively, up to the frozen subpower error.
+In the first case \(X_B\ge1\) suffices. In the second,
+use the [original finite terminal bridge](polylog-friable-energy-sparse-fixed-shape-stars.md)
+on the true \(Q_B\ge H^{.81865}\) gate: monotonicity gives
+\(X_B\gg Q_B(H) H^{-\lambda}\min(1,\log(V/H))\).
+Applying this inequality before the expectation, and
+integrating up to \(V(1-V^{-4})\), costs only \(O(L)\).
+The last remaining height interval is harmless by the
+trivial \(O(V^3)\) word count and \(X_B\ge1\).
+This bridge is not a bound on \({\bf E}X_B\).
+
+### Small radical and large full old part of a complementary reading
+
+If the first column's radical test fails but the full
+old part of a complementary reading passes, the actual
+squarefull product of its old prime powers of exponents
+at least two is at least \(H^\nu\), with \(\nu=.040\)
+or \(.010\), respectively. Indeed it is at least
+\(D_B(\ell)/R_B(\ell)\). A genuine squarefull prefix
+at \(H^\nu\) costs an overshoot of at most \(y^2\), starting
+each new prime with \(p^2\) and then inserting single powers.
+
+On the same good sparse Rankin event, the squarefull
+\(B\)-supported moduli of size \(D\) have menu
+\(V^{o(1)}D^{\alpha/2}\): Rankin at \(\alpha/2\) has
+Euler logarithm \(O(\sum_{p\in B}p^{-\alpha})=o(L)\).
+For fixed \(q\) in the bank, the true equal-residue
+pair count is \(\ll V^{o(1)} H^{2\alpha}q^{-\alpha}\)
+by the nonunit AP cap, and the sum case is bounded by it
+by residue reflection. Thus the total marked-seed first
+moment on the actual complementary reading costs
+\(V^{o(1)}H^{2\alpha-\alpha\nu/2}\).
+
+For the maximum in the matching reading use the
+fixed-index argument of §9. Divide by the exact seed
+gcd \(g\le H^\zeta\), recovered divisor-many from \(m\).
+Dividing the complementary integer by \(g\) and then
+discarding residual valuations one loses at most \(g^2\)
+from the squarefull product, prime by prime.
+Consequently the normalized primitive pair has a genuine
+squarefull prefix at \(H^\nu/g^2\). Its two roots are
+units at this modulus, and the real matching reading
+again specifies the residue by the coefficient \(2\),
+with only a constant loss at that prime. Write
+\(\kappa=\log_H g\).
+The true index length is now at most \(H^{1-\nu+\kappa}\),
+while the two reduced roots are bounded by \(H^{1-\kappa}\).
+Using the minimum-root dyad in the same true index
+moment as in §9, the maximum row exponent is bounded by
+\[
+ \tfrac{\alpha}{2}(\nu-2\kappa)
+      +\max\{0,(1-\nu+\kappa)/3-2s(1-\kappa)\}.
+\]
+The two affine slopes in \(\kappa\) are \(-\alpha\) and
+\(2b\), respectively. The maximum times the first
+moment therefore bounds the same squared marked-row
+arm by exponent \(1-8b/3-\nu/3+2b\zeta\) here.
+Its worst values are \(.746951314\) and \(.818280047\).
+Both strict margins pay via the actual finite Cauchy
+comparison in §9, without a row bound. The good event
+is for the same \(B\); its complement is paid only on
+the original word count.
+
+### Small radical and large full old part of a matching reading
+
+If the radical test fails but a matching full old part
+passes, the same quotient by the radical supplies a true
+squarefull prefix \(q\) at \(H^\nu\), with \(\nu=.065\)
+or \(.017\), respectively. Here count the literal union
+of the four root supports **and** the support of \(q\).
+Any prime common to the roots and \(\operatorname{rad}(q)\)
+divides both roots of a true matching book. The total
+overlap is at most the product of the two matching gcds.
+Thus the joint probability is bounded by
+\[
+ V^{o(1)} H^{8s\zeta}
+       (uvzw)^{-s}\operatorname{rad}(q)^{-s}.
+\]
+The six root overlaps and the two possible matching
+gcds are the only losses in this bound. We do not
+condition on the prefix a second time.
+
+For each \(q\), choose one actual endpoint from each
+matching book; weighted Rankin costs \(V^{o(1)}H^{2\alpha}\).
+The other two roots are affine functions of the **same**
+matching reading \(m\), which runs through multiples of
+\(q\). If \(m\) is a positive sum, use that orientation
+directly; for a difference record the two roles. The
+dyad of the smaller moving root of size \(U\) gives
+the actual progression bound \(V^{o(1)}(1+U/q)^{1/3}\)
+for that root, and both moving weights contribute at most
+\(U^{-2s}\). This gives
+\(\max(0,(1-\nu)/3-2s)\) as before, without a bound on
+the actual row size.
+
+The weighted full-frozen squarefull menu
+\(\sum_{q\asymp H^\nu}\operatorname{rad}(q)^{-s}\) is
+\(\ll V^{o(1)}H^{\alpha\nu/2}\): Rankin at \(\alpha/2\)
+has local leading term \(p^{-s-\alpha}=p^{-1/3}\).
+The prefix bank may include its genuine \(y^2\)
+overshoot. The expected exponent is therefore at most
+\[
+       2\alpha+8s\zeta+\alpha\nu/2+
+                   \max\{0,(1-\nu)/3-2s\}.
+\]
+The worst values are \(.747533447\) and \(.818423247\).
+Use the absolute normalization or the actual high-bin
+terminal bridge as in the radical branch. Unlike the
+matching-gap upper that multiplies a first moment by
+a maximum row, this count keeps the two moving roots in
+one genuine progression and charges their joint flags.
+
+### Scope and arithmetic checks
+
+The preceding [opposite-diagonal content](polylog-friable-energy-opposite-diagonal-content.md)
+calculation already uses an occupied factor in the
+opposite roots and a literal weighted AP estimate for
+its prescribed diagonal sector. The new conclusion
+unifies the free and occupied sources of an entire
+radical gate across all nine readings, including
+adjacent-book sums, with no root-lower cut. The earlier
+[power-full gap bound](polylog-friable-energy-power-full-gaps.md)
+uses a marked actual common difference and a row upper;
+here the complementary squarefull bound uses a matching
+squared arm, and the matching squarefull bound uses two
+literal moving roots. Neither needs a row upper. This
+comparison does not assert disjointness from all older
+local geometric conditions.
+
+At \(H=262144,y=105\), take \(B\) to be the union of
+the prime supports of the true roots
+\((13243,69967,43165,99889)\). They are pairwise coprime
+and squarefree. All matching and opposite-diagonal
+old parts are 1; the first adjacent seed sum \(83210\)
+has old part 5, occupied in the opposite root \(43165\).
+This distinguishes the new occupied orientation from
+the old opposite-diagonal gate.
+
+At \(H=268435456,y=149\), take the primes of
+\((14196209,124733431,74947589,185484811)\) and adjoin 2.
+The roots are pairwise coprime and squarefree and all
+nine old radicals equal 2, below \(H^{.0396}\).
+The first adjacent seed sum \(138929640\) has full old
+part 8, above \(H^{.0796}\), and all nine full old parts
+are below \(H^{.17}\). It illustrates the squarefull
+alternative even when the radical arm and the earlier
+large complementary gate are absent. These are finite
+arithmetic separations only, not clock or asymptotic
+lower bounds. Nothing forces either alternative in a
+general word; S01 remains open.
