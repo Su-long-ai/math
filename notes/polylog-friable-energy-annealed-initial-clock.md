@@ -773,3 +773,130 @@ verify the high-\(Q_B\) gate or assert an asymptotic mass.
 The remaining four-root source with no hazardous slot, and
 S01 itself, are not estimated by this argument.
 
+## 7. Pay a selected part of a whole true difference row
+
+Keep the frozen squarefree stock, actual clock
+\(b\in[.0669,.0671]\), macro heights \(V^{a_0}\le H\le V\),
+and original \(Q_B(H),X_B,d\nu(H)=H^{-\lambda}dH/H\) with
+\(\lambda=.748\). Use a fixed partition of the true start
+coordinate into half-open intervals of length \(J=H^\theta\)
+at each \(H\). For a positive actual difference \(h\), let
+\(P_h\) be the complete books \((x,x+h)\) in \(A_B(H)\),
+identified by their starts. Write \(r_h=|P_h|\).
+
+**One choice per actual row.** In each \((B,H,h)\) one may
+select one actual set \(U_h\subseteq P_h\), even using the
+full realized stock. Write \(a_h=|U_h|\), and \(a_{h,i}\)
+for the number of selected starts in cell \(i\). Suppose
+\[
+                 a_h^2\le H^\mu\sum_i a_{h,i}^2.             \tag{12}
+\]
+The source \(Y\) consists of original strict cross-coprime
+words with at least one of their two actual \(h\)-books in
+\(U_h\), with any further positive restriction. The measurable choice of \(U_h\) is not made anew for
+different words of that row.
+The estimates are simultaneous over all such choices.
+
+In particular, choose the \(\lfloor H^\mu\rfloor\) most
+populated cells in each true row, with a fixed tie rule, and
+take all the complete books with starts there. Then (12)
+holds by finite Cauchy--Schwarz without any assumption
+on the rest of the row. Each book outside these cells lies
+in a cell of multiplicity at most
+\(r_h/(\lfloor H^\mu\rfloor+1)\). Alternatively take all
+books in every actual row that satisfies (12) for
+\(U_h=P_h\), and none in the other rows. In this latter
+case the conclusion covers the whole original count on
+those rows, not only the words whose original two starts
+happen to share one cell.
+
+**Compare in the same stock and height.** Put \(N=|A_B(H)|\)
+and \(D_J=\sum_{h,i}|P_h\cap i|^2\). Its diagonal is
+\(O(N^2)\). Two distinct starts \(x,z\) from one actual
+\(h,i\) give \(0<d=|z-x|<J\); the two actual \(d\)-books
+start at \(\min(x,z)\) and \(\min(x,z)+h\).
+Conversely the ordered pair of these \(d\)-books recovers
+\(h\) and the two starts up to orientation. This is an
+auxiliary **ordinary** count: the two distinct books may
+share a numerical endpoint and the original \(C_\perp\)
+mask is not transferred. Thus, with \(P_B(H,J)\) the
+ordered short-pair count of §5,
+\[
+ D_J\ll N^2+P_B(H,J)\max_{0<d\le J}r_B(d),\qquad
+ \sum_h a_h^2\le H^\mu D_J .                                \tag{13}
+\]
+Either physical axis can be used to form the books; when
+using the \(k\)-axis the original positive word and its
+\(C_\perp\) condition are still the source.
+
+The original \(Y\) is at most \(2\sum_h a_h r_h\). The literal
+nonzero-row identity gives \(\sum_{h>0}r_h^2\ll Q_B(H)+N^2\).
+Consequently, at this same \(B,H\),
+\[
+             Y\ll (H^\mu D_J)^{1/2}(Q_B(H)+N^2)^{1/2}.
+                                                               \tag{14}
+\]
+For the full-row choice above one can instead use
+\(Y\ll H^\mu D_J\) directly. Neither inequality uses a
+count from a second palette or a row cap on a different
+physical axis.
+
+**Two parameters in the original finite norm.** At each actual
+time, the short-pair estimate of §5 and Markov on the
+upper true height dyads give the simultaneous good bound
+\(P_B(H,H^\theta)\ll H^{(1+\theta)/3-4b/3+\xi}\), with an
+arbitrarily small fixed \(\xi>0\) and power-small exceptional
+probability in \(V\). As in §5 the last dyad is capped at
+\(V\), and \(H^\theta\) is monotone. The uniform
+[two-form bound on the original stock](polylog-friable-energy-sparse-fixed-shape-stars.md#put-the-deterministic-saving-on-the-actual-fresh-cofactors)
+gives \(r_B(d)\ll H^{1/3-4b/3+\xi}\) simultaneously for
+actual nonzero \(d\); no numerical deterministic saving
+in its constant is needed here. Thus the two upper
+exponents for \(H^\mu D_J\), before the fixed slack
+and subpower errors, are
+\[
+                 \mu+2/3,\qquad
+                 p=\mu+(2+\theta)/3-8b/3.                  \tag{15}
+\]
+
+* With \((\theta,\mu)=(.90,.029)\), \(p\le .817266667\)
+  and \(\mu+2/3<.696\). On the actual lower gate
+  \(Q_B(H)\ge H^{.81865}\), (14) gives a fixed saving
+  relative to \(Q_B(H)\) after allowing both upper-bound
+  errors; there is no \(Q_B\) upper gate. Integrate
+  \(Q_B\,d\nu/X_B\), not an expected energy.
+* With \((\theta,\mu)=(.67,.035)\), \(p\le .7466\) and
+  \(\mu+2/3<.702\). There is **no \(Q_B\) gate** in this
+  example. On the good event \(\int H^\mu D_J\,d\nu/X_B\)
+  has fixed-power decay by \(X_B\ge1\) and \(H\ge V^{a_0}\).
+  The other factor in (14) has bounded integral in this
+  same measure: use \(\int Q_B\,d\nu/X_B\le1\) and the
+  existing diagonal floor for \(\int N^2\,d\nu/X_B\).
+  Cauchy--Schwarz in height gives fixed-power decay.
+
+In either case the exceptional-palette charge uses only
+the original positive \(Y\,d\nu/X_B\) mass, bounded by a
+constant. The estimates hold for each \(b\) separately
+with uniform slack, so they pass through the original
+clock integral. No common good event over all real times
+is asserted.
+
+**Comparison.** The short difference in (13) is between
+auxiliary books in the same actual grid cell; the original
+\(h,k,|h-k|\) can all be long. Thus the short-span, short-gap
+and original-middle-gap gates of §5 do not entail this
+payment for the selected words. At the high gate and
+an actual ordinary axis exponent \(.2415\), the old
+first-moment thin axis threshold is about \(.24118\);
+the uniform local two-form cap at \(J=H^{.90}\) gives
+\(.21972+o(1)\) for a cell. It neither forces this
+concentration nor rules out the per-cell mass required
+by (12), whose maximum must be at least
+\(r_h/H^{.029}\) for the full-row choice. The previously
+optimized single-anchor erasure and the whole-shore
+comparisons do not pay the simultaneous \(.2415\) axes
+at this high gate. The top-cell choice is a whole
+selected branch even when the other book is outside
+the chosen grid cells. The comparisons are between
+proved conditions, not claims of asymptotic nonempty
+mass. The diffuse remainder and S01 remain open.
