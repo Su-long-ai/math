@@ -553,3 +553,116 @@ of the large-product remainder, not a new numerical
 threshold for the product gate. The comparisons concern
 the proved gates, not nonemptiness or a claim about
 the whole high-\(Q_B\) bin. S01 remains open.
+
+### Middle separation through the actual common sum
+
+The original word has three genuine pairings: the two ordinary
+difference pairings of gaps \(h,k\), and its two unordered books
+at the positive sum \(S=2x+h+k\). These are ways to count the
+same word, not transpositions of its original cross-coprime
+test. For any of the three, specifying one actual close book
+and the label leaves at most the actual row count for its
+companion. In the sum pairing, the middle book
+\(\{x+h,x+k\}\) has length \(|h-k|\), and the outer book
+\(\{x,x+h+k\}\) remains fully smooth in the same palette.
+Write \(R(S)\) for the unordered sum books with distinct
+endpoints; either ordinary orientation convention only costs
+a constant in an upper bound. In particular the preceding
+near-pair estimate pays
+\[
+ |h-k|\le H^{.9985},\qquad R(S)\le H^{.24152}
+\]
+on \(b\in[.0669,.0671]\) and the actual **lower** gate
+\(Q_B(H)\ge H^{.81865}\), with the same fixed margin.
+There is no upper \(Q_B\) gate.
+
+There are two complementary bounds with **no** sum-row cap:
+\[
+\begin{array}{c|c|c}
+ b&\hbox{actual middle separation}&\hbox{additional gate}\\ \hline
+ [.03,.08]& |h-k|\le H^{.622+4b+\delta}&\hbox{none}\\
+ [.0669,.0671]& |h-k|\le H^{.9954}& Q_B(H)\ge H^{.81865}.
+\end{array}
+\]
+Here \(\delta>0\) may be the fixed short-span constant above
+or a smaller one. All these counts have \(O(V^{-c})\)
+original normalized expected height integral for a fixed
+\(c>0\); none of the middle-separation tests is asserted to
+hold for every word.
+
+**Use the whole true family of close sum books.**
+Let \(R_J(S)\) count those distinct-endpoint unordered
+books at \(S\) having length at most \(J\), and put
+\(B_J=\sum_S R_J(S)^2\).
+The original subcount is at most a constant times
+\(\sum_S R_J(S)R(S)\). The identical-book term in
+\(B_J\) is \(O(N^2)\). Two different books at the same
+\(S\) cannot share an endpoint and both lie in
+\([(S-J)/2,(S+J)/2]\). They therefore give an ordinary
+strict word of actual span at most \(J\), at constant
+multiplicity. One can use the true ordered gap between
+the two smaller endpoints to see this directly. The
+four-root upper for these words is used without a
+cross-coprime mask; it does not transfer that mask
+to any auxiliary word.
+
+The pathwise square sum \(\sum_S R(S)^2\ll Q_B+N^2\)
+has bounded integral in the actual \(d\nu/X_B\) measure:
+the strict part is part of \(X_B\), and the
+[diagonal regularizer](polylog-friable-energy-strict-singleton-band-feedback.md#3-what-would-close-the-cutoff-recurrence)
+dominates the finite integral of \(N^2\).
+The diagonal in \(B_J\) also has a fixed-power small
+macro integral by \(N^2\ll V^{o(1)}H^{2/3}\) and \(X_B\ge1\).
+
+For the first row of the table the *good* deterministic
+short-span argument above never uses \(C_\perp\).
+It applies to these ordinary strict words with all true
+pair gcds below the chosen cutoff; the flag union is
+still charged only once. The bad pairs of books use
+the same ordinary strict \(Z^*\) estimate. In particular
+this use is uniform for \(b\in[.03,.08]\): with
+\(r=2b/3\) and \(s_*=\lambda/2-1/6+r\), the three
+Euler checks there are \(t y^r=O(1)\),
+\(t\sum_{p\le y}p^{2s_*-r-\lambda}=O(L/\log L)\),
+and \(t\sum_{p\le y}p^{r-\lambda/2}=o(L/\log L)\).
+The true bad-gcd exponent is uniformly positive.
+Thus \({\bf E}_t\int B_J\,d\nu/X_B\ll V^{-c}\).
+Cauchy in the actual finite \(H\)-measure and then
+in the actual palette law gives the first row without
+any \(Q_B\) gate.
+
+For the second row take \(J=H^{.9954}\).
+Use only the crude spatial cells in the short-span
+proof for the good off-diagonal. On maximal-root dyads
+\(R>2J\) its annealed count is at most
+\(V^{o(1)}R^{1/3-4s_b}J^{2/3}H^{6s_b\zeta}\);
+the worst height exponent before the small gcd debit
+is \(.818533333\ldots\). For \(R\le2J\), use the
+entire true height \(O(J)\) in (3), whose worst exponent
+is at most \(.81782064\). Choose \(\zeta\) and the fixed
+Markov slack inside the first strict margin. The good
+count, with its monotone actual gcd cutoff, can thus
+be bounded by \(H^{.81859}\) outside a power-small
+exception after rounding up the physical dyads.
+On the actual high-\(Q_B\) gate at \(H\), also
+\(N^2\ll Q_B\); the good and diagonal terms of \(B_J\)
+therefore give \(Y_B/Q_B\ll H^{-c'}\) by the true
+sum-row Cauchy comparison. The bad gcd part is not
+bounded pointwise by \(Q_B\) with a power saving:
+use the original integral of \(Z^*/X_B\) and Cauchy
+with the bounded square-sum integral. On rare palettes
+charge only the original positive source integral.
+This proves the second row with the same finite
+normalization.
+
+Both physical difference axes can be macroscopic here,
+even when the middle separation is small, so the
+product and single-short-axis bounds need not apply.
+The earlier
+[equal-sum middle-gap estimates](polylog-friable-energy-equal-sum-middle-gap.md)
+use a different unweighted budget or an actual total
+exponent below \(.75\) with a thick crossing axis.
+Neither a small middle separation nor a light sum row
+is forced on the remaining long-axis source. The
+combined payment does not close the whole high-\(Q_B\)
+bin or S01.
