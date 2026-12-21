@@ -165,3 +165,199 @@ specified decreasing prefixes. Their cofactor vectors
 \((1,6,5,6)\) and \((1,30,1,10)\) are independent and give four
 distinct projective coordinate classes on their plane. This proves
 finite nonemptiness only. The general rank-three fibre is not paid.
+
+## 6. Three actual cuts in the thick small-mark fibre
+
+Keep §5's exact tag assignment, clock, \(X_B\), and shore
+convention. Require all four physical roots \(n_i\ge H^{.9999}\);
+write \(M=H^{.66-.0001}/y,\ U=H^{.66}\), so the four cofactors
+lie in \([M,U]\). For fixed ordered tags, a cell is one specified
+actual subfamily of the true strict fibre, possibly selected using
+\(B,H\). It is thick if its true count \(R\ge H^{.42593}\).
+
+For actual distinct rows \(u,v\) in the cell, put
+\(\Delta_{ij}=u_i v_j-u_j v_i\), \(b_0=\gcd_{i<j}|\Delta_{ij}|\),
+and \(c=(a_1,-a_2,a_3,-a_4)\). Choose a cross-shore pivot
+\(i,j\) maximizing \(|\Delta_{ij}|=W\) among cross pivots,
+with fixed tie breaking; its complement \(\ell,m\) is
+also cross-shore. The rows and \(c\) are primitive by the strict
+mask. Distinct positive primitive rows are not proportional,
+and \(\sum_j c_j\Delta_{ij}=0\) shows that \(W\) is at least
+the largest overall minor divided by \(2y\). In particular \(W>0\).
+
+For the third true row \(w\), write \(g\) for its signed index:
+the complementary signed three-minors are \(gc\). This is
+integral by primitivity and is zero for a dependent third row.
+Given \(w_i,w_j\), the other two cofactors obey the actual
+equality with coprime opposite coefficients \(a_\ell,a_m\).
+On their primitive integer parameter \(t\), the slopes have
+magnitudes \(a_m,a_\ell\), and
+\(g(t)=g(0)\pm Wt\) on an interval of length \(O(1+H^{.32})\).
+Indeed the minor on \(i,j,\ell\) changes by
+\(\pm a_m\Delta_{ij}\) in one step and equals \(\pm a_mg\).
+The pivot is fixed from the two true anchors, not reselected
+using the third row.
+
+**Same-stock local inputs.** The §5 moment proof on an actual
+index interval of length \(J\) gives
+\[
+ V^\epsilon(1+J^{1/3}M^{-s}),\qquad
+ V^\epsilon(1+J^{1/3}M^{-2s}(f_\ell f_m)^s),                     \tag{3}
+\]
+respectively for one physical stock interval and two nonconstant
+nonproportional affines with physical values at least \(M\)
+and fixed contents \(f_\ell,f_m\).
+For the pair, strip the contents and run the old-support CRT
+of §5; the progression now has \(O(1+J/D)\) indices, while
+the fresh price is \(M^{-2s}(f_\ell f_m)^s(d_1d_2)^s\).
+For \(D\le J\) use \(d_1d_2\le D^2\); otherwise use the
+singleton bound. The one-form proof is identical with one
+fresh price. Polynomial-height forms and intervals, with
+arbitrary signs, are covered on one uniform palette event at
+each fixed clock parameter. We also use the
+[arbitrary residue bound](polylog-friable-energy-smooth-gap-pairs.md#arbitrary-moduli-and-two-physical-axes-on-one-modulus)
+\(V^\epsilon(1+U^\alpha q^{-\alpha})\) for a specified class
+modulo \(q\), including nonunits. Write
+\(E_0=2(.66)\alpha+.32/3-2(.66)s=.4289226667\ldots\) at
+the worst clock endpoint. In the active two-root estimates
+below, add \(2s\cdot.0001\) for the lower physical heights
+and absorb \(y^{O(1)}\) and the uniform-event costs separately.
+
+1. **Large pair content.** Fix true \(u\), choose the two true
+   pivot values of \(v\), and enumerate \(b_0\mid W\) at
+   divisor cost. Primitivity gives \(v\equiv z u\bmod b_0\);
+   the pivot entries determine \(z\) since the corresponding
+   two opposite cofactors of \(u\) are coprime. The other
+   two congruences give at most one original parameter
+   class modulo \(b_0\) because their slopes are coprime.
+   In a nonempty class, the fixed contents of the two
+   physical forms have product at most \(\operatorname{rad}(b_0)\):
+   opposite tag primes are excluded, and the cofactors are
+   squarefree and cross-coprime. Use (3) with length
+   \(O(1+H^{.32}/b_0)\). If \(b_0\ge H^{.012}\), the active
+   exponent after the two pivot menus is at most
+   \(E_0-.012\alpha=.4254578667\ldots\); bounded-length classes
+   cost only \(H^{.381128+o(1)}\).
+2. **Large primitive overlap.** Fix the true anchors \(u,v\)
+   and put \(D_{ij}=\Delta_{ij}/b_0,\ z_3=g/b_0\) for \(g\ne0\).
+   Enumerate \(q\mid\gcd(|D_{ij}|,|z_3|)\) from the fixed
+   \(D_{ij}\). At each prime of \(q\), one congruence from
+   a pivot three-minor divided by \(b_0\) has a unit
+   coefficient on \(w_i\) or \(w_j\). Otherwise only the
+   complementary minor could be nonzero in the primitive
+   bivector modulo that prime; contracting with \(c\)
+   would force a prime common to \(a_\ell,a_m\).
+   Invert modulo the full prime power, and use the
+   orientation bank of modulus at least \(q^{1/2}\).
+   The two actual pivot menus therefore cost
+   \(V^\epsilon(U^\alpha+U^{2\alpha}q^{-\alpha/2})\).
+   Apply the remaining unfiltered short pair bound (3)
+   once. If \(\gcd(|D_{ij}|,|z_3|)\ge H^{.022}\), the active
+   exponent is at most \(E_0-.011\alpha=.4257466000\ldots\);
+   the singleton alternative is smaller.
+3. **Large palette-supported excess.** With the same fixed
+   anchors and pivot, let \(\mathcal E=|g|/\gcd(|g|,W)\),
+   for \(g\ne0\). If its full part supported on the actual
+   palette \(B\) is at least \(H^{.08}\), choose a true
+   prefix \(d\mid\mathcal E\) in \([H^{.08},yH^{.08}]\),
+   including prime powers. At \(p^k\Vert d\) the true
+   constraint is \(p^{k+\nu_p(W)}\mid g(t)\).
+   In the actual affine identity for \(g(t)\) divide by
+   the fixed \(p^{\nu_p(W)}\) after checking consistency.
+   This leaves one \(t\)-class modulo \(p^k\), even at primes
+   of \(W\). Thus the index length is \(O(1+H^{.32}/d)\).
+
+   The \(d\)-part on the fixed prime support of \(W\) has a
+   subpower menu. Outside \(W\), split the radical into
+   \(F\), occupying neither varying cofactor; \(O\), occupying
+   one for which both same-slot anchors are divisible; and
+   \(P\), the other occupied primes. Each occupied prime lies
+   in just one slot. The \(O\)-menu is a fixed divisor menu;
+   \(F,P\) use true palette cardinality at exponent \(\alpha\).
+   For fixed radicals the allocations and exponent choices
+   cost only subpower, by the divisor bound and by counting
+   exponent vectors of length \(O(\log H/\log\log H)\)
+   and total size \(O(\log H)\). The same exponent-vector
+   count applies on the fixed support of \(W\).
+
+   At each \(p\in P\), a pivot minor modulo \(p\), together
+   with the one occupied cofactor, gives a linear congruence
+   in \(w_i,w_j\) with at least one unit coefficient.
+   Indeed \(W\) is a unit, so both coefficients vanish only
+   when both anchors at the occupied coordinate vanish.
+   The larger orientation bank (product at least \(P^{1/2}\))
+   yields a \(P^{-\alpha/2}\) pivot saving by the residue cap.
+   The content of the remaining affines in the true
+   \(t\)-class uses only occupied primes in \(d\), each once
+   by squarefreeness: opposite tag primes cannot add content.
+   The affine determinant is nonzero, since the signed
+   constant of the remaining-pair equation is the difference
+   of two distinct physical opposite-shore pivot roots.
+   Thus (3) uses the occupied radical in the fresh price,
+   and the **full** \(d\) in the true index length.
+
+   Let \(\rho_F,\rho_O,\rho_P\) be the base-\(H\) logs of the
+   outside-\(W\) radical sizes, \(\eta_{\rm out},\eta_W\) the
+   logs of the two full \(d\)-parts, and
+   \(\rho_{W,\rm occ}\le\eta_W\) the occupied radical on \(W\).
+   The active loss from \(E_0\), including all menus, is at least
+   \[
+   s\rho_F+\alpha\rho_O+(\alpha/2)\rho_P+
+   (\eta_{\rm out}-\rho_F-\rho_O-\rho_P)/3
+   +\eta_W/3-s\rho_{W,\rm occ}\ \ge\ .08s.
+   \]
+   The active exponent is consequently at most
+   \(.4253546667\ldots\); the singleton is at most
+   \(.381128+.08\alpha=.4042266667\ldots\).
+   Occupied flags are not counted as fresh a second time.
+
+**True source and remaining receiver.** There are also two
+geometric exceptions. For fixed \(u\), if all pair minors
+are at most \(H^{1.10}\), fix \(v_i\) at a coordinate with
+\(u_i\ge M\); two other coordinates of \(v\) are in actual
+intervals of length \(O(yH^{1.10-.66+.0001})\), and the last
+is determined by the true equation. The one-form count (3)
+costs exponent \(.4250253333\ldots+2(.0001)(1/3+s)\).
+Off this exception, \(W\gg H^{1.10}/y\), so (3)'s affine
+index identity preceding the local inputs shows that
+\(|g|\le H^{1.09}\), including zero, admits at most one index
+per actual pivot pair for all large \(H\).
+
+All displayed worst endpoints occur at \(b=.0669\);
+with \(2s\cdot.0001\) and sufficiently small fixed errors,
+every exceptional menu above is \(O(H^{.42577})\).
+Choose the errors relative to the fixed macro exponent
+\(a_0\) before taking \(V\) large. In each thick cell the
+exceptional ordered triples have count \(O(R^2H^{.42577})\):
+the first-pair cuts hold fixing each true first row, and
+the third-row cuts hold fixing each eligible actual ordered
+anchor pair. In particular those **original words** having
+at least \(R^2H^{-.00004}\) such exceptional ordered anchor
+pairs are a power-small fraction of the original cell.
+Sum this subcount over the same actual cells, obtaining
+\(O(H^{-.00010})\) times the original word mass on the good
+event. On the bad event it is bounded by the original \(Q_B\).
+Both assertions use the same \(H^{-1-.748}\,dH/X_B\);
+there is no product of probabilities or new denominator.
+
+The surviving triples have \(|g|>H^{1.09}\) and full
+\(B\)-supported part of \(|g|\) less than \(H^{.114}\), since
+\(\gcd(|g|,W)=b_0\gcd(|z_3|,|D_{ij}|)\) and
+\(.012+.022+.08=.114\).
+If the true macro-root source has mass at least \(H^{.81865}\),
+its light cells contribute a power-small proportion, by
+the actual tag budget \(H^{4(.34)\alpha+o(1)}\).
+It therefore forces \(\gg H^{1.67051}\) remaining genuine
+triples in the same physical cells. This lower bound on
+the required receiver does not pay those triples.
+
+The [balanced shared-Smith bounds](polylog-friable-energy-shared-smith-quotient-slices.md)
+already use divisor cuts on a signed quotient. The new
+bounds are for the sparse \(.34\)-tag cells: they use
+the actual pivot residue budget and short pair, not the
+balanced translated-plane count or a shared \(b_{uw}\) gate.
+In particular the three concrete extension exponents above
+beat the true thick-cell requirement here. The rank-two
+bound of §5 does not cover these thick cells. The residual
+large index, the general rank-three source, and S01 remain
+open.
