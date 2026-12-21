@@ -1666,3 +1666,104 @@ In contrast with removing heavy *pairs* alone, this estimates
 their full nondegenerate square contribution. It does not
 force (22), cover squares with coincident physical roots, or
 settle the remaining high-energy cells or S01.
+
+### A small actual translated substock in one collision slot
+
+Keep the sample time band \(b\in[.0669,.0671]\), the original
+finite \(X_B,d\nu\), and the actual \((k,S)\) menu of §10:
+both ordinary row sizes are at least \(H^{.2415}\) and
+\(Q_B(H)\le H^{.8187}\). In counting two different retained
+representatives, use their actual positive starting translation
+\(\Delta\). Here retain only \(r_B(\Delta)\ge H^{.2363}\), with
+no upper bound on this multiplicity. At each realized
+\((B,H,\Delta)\) choose **one** subset \(U_\Delta\) of
+\[
+                    P_\Delta=A_B(H)\cap(A_B(H)-\Delta),
+                    \qquad |U_\Delta|\le H^{.230}.
+\]
+The choice may depend on the actual stock but is shared across
+all the \((k,S)\) cells in this comparison.
+
+The two true representatives have lower starts \(x,x+\Delta\)
+and upper starts \(z,z-\Delta\), where \(z=S-k-x\).
+The auxiliary word
+\[
+                    (x,x+k,z-\Delta,z+k-\Delta)
+\]
+lies in the true \(P_\Delta\), has the original \(k\), and with
+\(\Delta\) recovers \(S\) and both original representatives.
+Their positive gaps give \(z-\Delta>x+\Delta\). This is an
+ordinary energy upper count in the auxiliary stock; it does
+not transfer a strict coprimality condition to mixed-time
+slots. Keep the original \(C_\perp\) condition on each source
+word. Let \(M_*\) count the selected two-representative
+collisions for which at least one of the four auxiliary
+slots belongs to \(U_\Delta\). Further positive filters on
+these source collisions are allowed.
+
+**Use the complete two-leg support in both energy factors.**
+The [three-start translated-stock argument](polylog-friable-energy-sparse-fixed-shape-stars.md#a-high-end-bridge-using-the-true-translation-witness-row)
+applies on its uniform six-form good event to *every*
+actual \(C\subseteq P_\Delta\). Indeed, in a true nonzero
+difference row of \(C\), choose three starts with no
+pairwise differences \(0,\pm\Delta\). A large row supplies
+a fixed fraction of its ordered triples. Once the three
+starts are fixed, the six moving forms are distinct and
+all are in the same original \(A_B(H)\). Small rows cost
+\(O(|C|^2)\) and the zero row \(O(|C|^3)\). Thus the third
+row moment is \(O(H^{c_6+\xi}|C|^3)\), with
+\(c_6=1/3-4b\). Interpolation with the first row moment gives
+\(E(C)\ll H^{c_6/2+\xi}|C|^{5/2}\), adjusting the arbitrarily
+small fixed slack. This is deterministic on the uniform
+shape event; it requires neither independence of \(U_\Delta\)
+nor a union bound over adaptive subsets.
+
+One-slot Fourier Hölder now gives the mixed upper
+\(O(E(U_\Delta)^{1/4}E(P_\Delta)^{3/4})\), with a constant
+union over slot roles. On the required true \(\Delta\) rows,
+\(\sum_\Delta r_B(\Delta)^2\ll Q_B(H)\): the nonzero strict
+row identity pays the squares of these large rows. Therefore
+\[
+\begin{split}
+ M_* &\ll H^{c_6/2+\xi}
+            \sum_{\Delta} |U_\Delta|^{5/8}r_B(\Delta)^{15/8}\\
+     &\ll Q_B(H)\,H^{\,c_6/2+(5(.230)-.2363)/8+\xi}
+      \ \le\ Q_B(H)H^{.147079167+\xi}.
+\end{split}
+\]
+The strict collision budget for the two real cell menus
+is \(.966-.8187=.1473\). The displayed selected term can
+therefore be removed in the same cell Cauchy comparison,
+integrating the original \(Q_B\,d\nu/X_B\); bad palettes
+are charged to the bounded original source norm, not to an
+asserted bound on \(M_*/X_B\). To pay a whole subfamily of
+original words by this term would additionally require that
+enough of its genuine pairs are selected.
+
+For one concrete realization, at each actual \(\Delta\)
+choose once a menu of at most \(H^{.0304}\) signed integer
+offsets \(\epsilon\ne0,\Delta\). Keep the starts \(a\in P_\Delta\)
+for which some \(a+\epsilon\) is an actual root of \(A_B(H)\).
+The three-form cap bounds this union by
+\(H^{.0304+1/3-2b+\xi}<H^{.230}\) at the worst band endpoint
+with small fixed slack. The third root can be far away:
+there is no short physical window or requirement that its
+support be fresh. The offsets cannot be chosen anew for
+each \((k,S)\) or its collision.
+
+For comparison, at \(r_B(\Delta)\) of exponent \(.237\), the
+old \(8/3\) translated-energy power in both arms would give
+relative exponent \((2/3)(.230)=.15333\ldots\). Fixing a
+marked root and bounding the other complete four-form
+placement gives \(.230+c_4-.237=.1479333\ldots\) at the
+worst time. The old \(.2363\) thin-return condition on
+\(\Delta\) itself does not apply. For the third-root example
+the direct five-form plus four-form estimate at fixed
+\((k,\Delta,\epsilon)\), paying the entire offset menu, has
+relative exponent \(.8187-.483-2(.237)+c_5+c_4+.0304
+=.1573666\ldots\) there; the exceptional fixed offsets
+coinciding with a slot can be handled by their actual
+\(k\)-menu. These compare the specified bounds, not
+asymptotic occurrence of the example or exclusion of other
+masks on a given word. No concentration in such a substock
+is forced, and the remaining thick cells and S01 are open.
