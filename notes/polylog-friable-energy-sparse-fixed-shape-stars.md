@@ -6564,3 +6564,122 @@ one true ambient reciprocal replacement count.
 It is not the conditional multiscale content test
 on the ten-root companion menu. The remaining
 high-\(F^+\) term and S01 are open.
+
+### Two heavy physical sum rows on one integer fibre
+
+Use the original frozen squarefree stock, actual clock, and finite
+\(X_B\) above. At \(V^{a_0}\le H\le V\) write \(Q=Q_B(H)\) and
+fix the actual upper gate \(Q\le H^e\), with no lower gate.
+For the original word \((x,x+h,x+k,x+h+k)\), \(h,k>0\), the
+five physical sum labels are
+\[
+ T_1=2x+h,\quad T_2=2x+h+2k,\quad
+ U_1=2x+k,\quad U_2=2x+2h+k,\quad S=2x+h+k .
+\]
+The two \(h\)-books at the **same** height and palette have
+sums \(T_1,T_2\); the two \(k\)-books have sums \(U_1,U_2\).
+The remaining two endpoint pairs have the one common sum
+\(S\), which is only **one** label. Write \(r_+(s)\) for the
+ordinary ordered sum multiplicity. Fix any two distinct label
+roles, with actual values \(s_1,s_2\), and impose
+\(r_+(s_i)\ge H^{a_i}\), with fixed \(a_i>0\).
+There is no requirement on the ordinary \(h,k,S\) dyads,
+the smallest root, or the pair gcds. The original \(C_\perp\)
+mask is retained in the source; all affine estimates are
+positive upper bounds for it.
+
+Put \(c_4(b)=(1/3-8b/3)_+\). For any fixed \(\xi>0\), on the
+simultaneous affine-shape good event at the actual time,
+\[
+ \frac{Y_B(H)}{Q_B(H)}
+ \ll H^{\,e+c_4(b)-2(a_1+a_2)+\xi}
+       +H^{\,1/3-2\max(a_1,a_2)+o(1)}.                 \tag{*}
+\]
+The zero-\(Q\) case is empty. The bound allows any of the ten
+role pairs, with a constant union cost. In particular,
+one can use the two largest actual multiplicities among the
+five labels after a fixed fine partition of their exponents.
+
+**Actual addresses and proportional exceptions.** Each heavy
+ordinary sum menu has size \(O(QH^{-2a_i})\): in a sum row
+the identical/reversed ordered pairs account for at most
+\(2r_+(s)\), so for \(r_+(s)\gg1\) its square is bounded
+by a constant times its genuine nontrivial count in \(Q\).
+This needs neither a diagonal \(N^2\) payment nor an
+independent menu on another palette.
+
+At fixed \((s_1,s_2)\) the original variables belong to an
+empty integer fibre or to a translate of a primitive integer
+line. The dot products of that direction with the four
+root rows have absolute value \(1\) or \(3\), in particular
+none is zero. Number the labels in the displayed order.
+For pairs \(12,13,14,15,23,24,25,34,35,45\) the slopes can be taken
+to be respectively
+\[
+ \begin{gathered}
+ (1,-1,1,-1),\ (1,-1,-1,-3),\ (1,-1,3,1),\ (1,-1,1,-1),\\
+ (1,3,-1,1),\ (-3,-1,-1,1),\ (-1,1,-1,1),\\
+ (-1,-1,1,1),\ (-1,-1,1,1),\ (1,1,-1,-1).
+ \end{gathered}
+\]
+For the pair \(T_1,T_2\) in particular the genuine transverse difference
+is \(k=(s_2-s_1)/2>0\) (or the fibre is empty);
+the forms are \(x,s_1-x,x+k,s_1+k-x\), and \(h=s_1-2x\).
+There is no second time and no leaf-menu product.
+
+On a fibre without proportional slot forms, divide their
+fixed integer contents positively, dropping the corresponding
+prime tests. The resulting four primitive nonproportional
+forms have polynomial-size coefficients, with \(O(H)\)
+possible consecutive indices after intersecting the physical
+bounds. The uniform primitive affine cap above, weakened to
+\(H^{c_4(b)+\xi}\), gives the first term of (*).
+The two address ranges merely overcount the **same** actual
+two-label set. They do not replace a joint probability.
+
+If two slot forms are proportional on a fibre, let \(w_i,w_j\)
+be their nonzero slopes and \(\ell_i,\ell_j\) their original
+root functionals on \((x,h,k)\).
+The nonzero linear functional \(w_i\ell_j-w_j\ell_i\)
+annihilates the direction, so it is a linear combination
+of the two fixed label rows. The proportional fibre
+therefore satisfies \(c_1s_1+c_2s_2=0\). Both coefficients must
+be nonzero on a nonempty positive fibre. For each pair of
+slot roles this leaves at most one second address once the
+first is fixed. Choose the thicker of the two actual sum
+menus; any one physical root, counted in the full frozen
+\(H^{1/3+o(1)}\) stock, determines the index on the fibre.
+This gives the second term of (*), including degeneracies
+where fixed-content division would have merged slots.
+
+For instance, \(b\in[.089999,.090001]\), \(e=.758002\), and
+\(a_1=a_2=.21330\) give exponents at most
+\(-.001862+\xi\) and \(-.0932666\ldots+o(1)\).
+Use \(Q_B\,d\nu/X_B\) on the good event, with pathwise integral
+at most one. Charge the rare bad affine event to the original
+\(Y_B\,d\nu/X_B\), also bounded (up to constant role factors)
+by the original \(Q_B\,d\nu/X_B\). Thus the finite expected
+normalized integral over the stated macro heights is
+\(O(V^{-c})\) for some fixed \(c>0\), uniformly at each time
+in this band. Bounded logarithmic marks are harmless. No event
+common to several times, separate random denominator, or
+hypothetical lower \(Q\) is used.
+
+The two source-book sums here differ from the one native
+center plus \((k,S)\) of §13 and from opposite-time clone
+centers above. At the comparison point \(b=.09,e=.758\) and
+actual \(h,k,S\) exponents all \(.212\), replacing the second
+high address \(.21330\) by one of those ordinary axis floors
+in the direct four-slot bound would leave a positive
+exponent \(.0007333\ldots\). The thin-axis cutoff is
+\(e-2(1/3-2b/3)=.2113333\ldots\); the whole-shore threshold
+even without its macro/gcd debit is \(.756\). In the numerical
+§19 one-anchor return, reselecting any of the three balanced
+axes still leaves the limiting relative exponent
+\(e-3(.212)-4b/3=.002\) even with free witness restoration;
+the full-stock seed has a positive finite-order correction.
+These compare the proved numerical routes, not unknown
+constants in stronger deterministic caps or a claim that a
+specified asymptotic sample occurs. The condition that two of
+the **actual** five rows are thick is not forced. The rest of
+this clock band and S01 remain open.
