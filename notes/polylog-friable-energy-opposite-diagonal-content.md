@@ -341,3 +341,100 @@ In particular it does not improve the fixed-power boundary merely
 by appending \(AB\) on the [relative clock
 receiver](polylog-friable-energy-strict-singleton-band-feedback.md#12-a-filtered-cross-coprime-receiver-on-the-same-middle-clock)
 after that receiver has already trimmed \(AB\) to \(H^{o(1)}\).
+
+## Two anchored contents on the true difference and sum
+
+This is another absolute subregion, using a whole physical shore as
+the anchor instead of the two middle roots. Write the original strict
+word as \((a,a+h,c,c+h)\), \(c=a+k\), \(h,k>0\), and put \(S=a+c+h\).
+Keep \(\gcd(ac,(a+h)(c+h))=1\). Fix two integer polynomials \(P_h,P_S\)
+**before** counting any words. Their values at the counted \((a,c)\)
+must be nonzero and of polynomial height in \(H\). In particular, one
+cannot choose a new polynomial from the current word at no cost.
+Define the actual modulus
+\[
+ d_h=(h,|P_h(a,c)|),\qquad d_S=(S,|P_S(a,c)|),\qquad
+ M_{\rm a}=\operatorname{lcm}(d_h,d_S).
+\]
+Neither content is required to be smooth. They need not be coprime.
+
+Fix the actual lower shore \(a,c\). Each content is recovered from the
+divisor menu of its nonzero anchor value, so the joint menu costs
+\(H^{o(1)}\). The two conditions
+\[
+ h\equiv0\pmod {d_h},\qquad h\equiv-a-c\pmod {d_S}
+\]
+give one class modulo \(M_{\rm a}\) when compatible. Compatibility is
+automatic for a counted word, because the same physical \(h\) satisfies
+both. Modulo every prime of \(d_h\), each hidden root is congruent to
+its opposite-shore partner. Modulo every prime of \(d_S\), it is
+congruent to the negative of the other lower root. The original strict
+gate therefore makes **both** hidden roots units modulo \(M_{\rm a}\).
+Choosing \(a+h\) in that class recovers \(h\) and \(c+h\) without
+exchanging the axes. In the unweighted full frozen stock, the unit AP
+count gives, for \(M_{\rm a}\ge H^\gamma\),
+\[
+ \#\{\text{indicated strict words}\}
+ \ll H^{\,2/3+(1-\gamma)_+/3+o(1)}.                         \tag{6}
+\]
+In particular any fixed \(\gamma>3/4\) gives a fixed power below the
+target in this subregion.
+
+For the literal squarefree weight use the same frozen
+\(y=L^{3/2}\), \(L=\log V\), macro heights \(V^{a_0}\le H\le V\),
+and write \(t=L^{-b_0}\), \(s=2b_0/3\), \(\alpha=1/3-s\).
+As above \(f(n)=t^{\omega(n)}\) on the full allowed squarefree stock,
+and zero off it. Summing the literal lower-shore weight first costs
+\(H^{2\alpha+o(1)}\): with \(g=(a,c)\), the weight is exactly
+\(f(g)f(a/g)f(c/g)\); dropping extra restrictions after this identity
+gives \(H^{2\alpha+o(1)}\sum_{g\ \mathrm{allowed}}g^{-(2\alpha+s)}
+=H^{2\alpha+o(1)}\) by the squarefree Euler bound. Here we used
+\(f(g)\le g^{-s}\) and the weighted Rankin bound at \(\alpha\).
+
+For the hidden shore retain its **entire** true gcd
+\(d=(a+h,c+h)\mid k\), an \(H^{o(1)}\) menu since \(k\ne0\).
+The unit observation gives \((d,M_{\rm a})=1\).
+Thus \(u=(a+h)/d\) is still in one unit class modulo \(M_{\rm a}\),
+and the other reduced root is the actual \(u+k/d\). The hidden
+literal weight is exactly \(f(d)f(u)f(u+k/d)\); the two shore weights
+multiply exactly by strict cross-coprimality. In a dyad
+\(U\le u<2U\), both reduced-root weights together are at most
+\(U^{-2s}\). Use the **unweighted** full-stock unit AP bound for
+the first reduced root and retain the true second-root condition
+until taking this positive upper bound. Summing the dyads up to
+\(H/d\) costs at most
+\[
+ H^{o(1)} f(d)
+ \bigl[1+M_{\rm a}^{-1/3}(H/d)^{1/3-2s}\bigr].
+\]
+The \(1\) also covers genuine intervals shorter than the modulus.
+In the time band below \(1/3-2s>0\), so \(H/d\le H\).
+Combining the two shore bounds and the actual divisor menus gives
+\[
+ \mathbb E Y_{\rm a}(B,H)
+ \ll H^{\,2\alpha+\max\{0,(1-\gamma)/3-2s\}+o(1)}
+ \quad\text{on the source }M_{\rm a}\ge H^\gamma,             \tag{7}
+\]
+where \(Y_{\rm a}(B,H)\) is the indicated original strict count in
+the actual Bernoulli bank. There is no small-gcd, individual macro-root,
+or \(Q_B\) gate. At \(\gamma=.222\) and \(b_0\in[.0669,.0671]\) the worst
+exponent is \(.7476\). Thus (7) pays this macro-height subregion in the
+original \(H^{-.748}dH/H\) integral with the **same** \(X_B\ge1\);
+it is an absolute expected-count bound before division, not a comparison
+to a new denominator. The fixed margin \(.0004\) absorbs the subpower
+terms.
+
+For finite checks take \(H=2^{18}\), \(y=105\). The strict squarefree
+word \((28101,116449,138355,226703)\), in the order \((a,a+h,c,c+h)\),
+has pairwise coprime roots. With \(P_h=a+2c,\ P_S=2a+c\), the actual
+contents are \(13,11<H^{.222}\), but \(M_{\rm a}=143>H^{.222}\).
+The previously combined content \(T D_2 R G\) is only \(3\).
+For (6), the strict squarefree word
+\((18753,54002,133589,168838)\) with \(P_h=P_S=a+2c\) gives contents
+\(101,149\), individually below \(H^{3/4}\), and joint modulus
+\(15049>H^{3/4}\). Its \(h,k,S\) are pairwise coprime and the old
+modulus \(M_*\), even with the two same-shore gcds, is only \(7410\).
+These finite comparisons distinguish the arithmetic entry conditions;
+they do not assert typical libraries, asymptotic coverage, or exclusion
+by every other local estimate. The general S01 source is not known
+to have large \(M_{\rm a}\).
