@@ -6289,3 +6289,125 @@ opposite pair does not provide this new weighted condition
 on actual replacements. This pays bad-anchor cycles even
 in the high-\(K\) range, not the surviving high-\(F_d\)
 core or S01.
+
+#### Keep an actual alternate opposite spacing alive
+
+**A simultaneous closure of one redirection, not arbitrary
+left-right closure.** Keep the original \(C,Q_B,X_B\) and
+sample gates above. Start in the remaining high-\(K\) stable
+graphs, after the preceding bad-anchor cut if used. All
+reference sizes \(p\) are those in the original stable
+graphs before the new cuts; thus \(p\ge H^{.035}\).
+No assertion is made that the new graphs keep those reference
+sizes as ordinary live degrees.
+
+In a live cycle with fixed left pair \(x,x+d\), choose
+one of the two original right books, with start \(z\).
+Let \(U_x(z)\) be the actual starts \(w\ne z\) for which
+the cycle with this left pair and the opposite pair
+\(\{z,w\}\) is **currently live**. The other original
+right book has start \(z'\), so \(e=|z'-z|\).
+Use both choices of the original \(z\), and the two mirrored
+choices of an original left book. First process any nonempty
+such bucket with fewer than \(H^\mu\) live cycles,
+\(\mu=.21825\), by deleting all its currently live cycles.
+
+For a fixed original left pair, the number of its possible
+right-book bucket labels is at most its original common
+neighbor count \(M\ge H^{.2183}\). Each bucket is charged
+only once, and costs at most \(H^\mu\). Its original
+left-pair contribution to \(C\) was \(\binom{M}{2}\).
+Thus all first deletions of this type, including the mirrored
+ones, cost \(O(H^{-.00005}C)\). This uses the original
+four-cycle count, not the size of a later restricted family.
+
+When there is no such low bucket, test each live cycle's
+weighted replacement degree. On the left, fix the same
+\(h,d,z,z'\), and allow the same disjoint true replacement
+pair \(x_1,x_1+d\) only when its cycle with \(\{z,z'\}\)
+is also still live. Weight it by
+\[
+ {\bf1}_{F_d(x_1-x)>H^{.2344}}
+       \bigl|(U_x(z)\cap U_{x_1}(z))\setminus\{z,z'\}\bigr|.
+\]
+If the sum of these **current** weights is below
+\(pH^{.2163}\), delete this cycle and assign its first
+deletion to that test group. Include the mirrored tests.
+Return to the first type of deletion whenever necessary.
+This procedure is finite; the final family satisfies all
+tests simultaneously.
+
+**Freeze at deletion, and charge earlier endpoints.**
+Consider the \(m\) cycles first deleted by one particular
+left weighted group \((h,d,z,z')\), whose reference size
+is \(p\). If \(m<pH^{-.0001}\), sum over groups and
+charge \(O(H^{-.0001}C)\) as before. Otherwise freeze
+each \(U_x(z)\) immediately before that cycle's deletion.
+All frozen sets have size at least \(H^\mu\), by priority
+of the low-bucket test. They are in the same real universe
+of \(O(H^{.22})\) \(h\)-books. Their total ordered common
+weight is therefore \(\gg m^2H^{2\mu-.22}=m^2H^{.2165}\).
+Removing \(z,z'\) and the diagonal or repeated left starts
+costs \(O(m^2+mH^{.22})\), negligible since
+\(m\ge pH^{-.0001}\ge H^{.0349}\).
+
+For an unordered pair of these deleted cycles, the later
+cycle was still live at the earlier cycle's deletion.
+Its later frozen set is contained in its live set at the
+earlier time. Thus the high-\(F_d\) weight of their frozen
+intersection is bounded by what that earlier cycle was
+charged at its **current** degree test. Summing charges
+gives at most \(2mpH^{.2163}=o(m^2H^{.2165})\) in
+ordered weight, regardless of the interleaving of other
+tests. Hence valid low-\(F_d\) weight is
+\[
+     \gg m^2H^{.2165}\gg mH^{.2514}.
+\]
+There is no summation of losses over the number of pruning
+rounds.
+
+The low-weight tuples are actual seven-start configurations
+from the preceding count: fix the true \(d,u\) and the
+three real labels for \(z,z',w\) in \(E_d\cap(E_d+u)\).
+Their roles recover the chosen \(z\) and the other original
+opposite book; the difference \(z'-z\) may now have either
+sign. The three right starts and four left starts are distinct
+within each half, as before. The two genuine placements
+recover the same physical \(h\). With the same bound
+\(H^{.5110667\ldots+2\xi}|D|^3\) for their total,
+the large-group deletions cost
+\[
+ \ll Q^3H^{-1.0603333\ldots+2\xi}
+ \ll QH^{.44}H^{-.0003333\ldots+2\xi}
+ \qquad (Q\le H^{.7500}).
+\]
+A frozen tuple is only used as a positive count; it need
+not survive the algorithm. Both relative-to-\(C\) losses
+are absorbed before applying the original four-cycle
+fourth root. The fixed-power term uses the same
+\(d\nu/X_B\); no extra change of stock or new time gate
+has been introduced.
+
+**The surviving repeated displacement is in the same
+final family.** Each surviving original cycle, on either
+side and with the chosen original opposing book fixed,
+has \(\gg pH^{-.0037}\) genuine high-\(F_d\) replacements
+whose individual live weight is at least \(H^{.2162}\).
+Indeed individually smaller weights total at most
+\(pH^{.2162}\), and each individual weight is
+\(O(H^{.22})\). For each such replacement and each further
+live book \(w\), all four cycles
+\[
+ (x,x+d;\{z,z'\}),\qquad (x_1,x_1+d;\{z,z'\}),\qquad
+ (x,x+d;\{z,w\}),\qquad(x_1,x_1+d;\{z,w\})
+\]
+belong to the **same final family**, with the same genuine
+\(h\) and original edge conditions. Thus the one real
+displacement \(u=x_1-x\) is repeated at
+\(\gg H^{.2162}\) distinct opposite spacings \(|w-z|\)
+(a given spacing has at most two starts). These are two
+live copies of a single-side redirection, not a closure
+between arbitrary replacements chosen on opposite sides.
+The earlier external common-book test did not ensure the
+two redirected cycles were live. The surviving live
+remainder, and S01, are still open.
