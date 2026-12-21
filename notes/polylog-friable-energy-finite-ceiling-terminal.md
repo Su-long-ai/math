@@ -244,3 +244,89 @@ The zero \(k\) can be treated separately.
 No smallness of this actual correlation or of
 the general within-band energy follows from
 the common partition.
+
+## 4. Backward terminal mass on the same actual high-\(Q_B\) palette
+
+Use the original unmarked squarefree denominator
+\(X_B=D_*+\int_1^V Q_B(H)\,d\nu(H)\), where
+\(Q_B(H)=E(A_B(H))-(2N_B(H)^2-N_B(H))\) and
+\(d\nu(H)=H^{-1-\lambda}dH\). Freeze the same stock and take
+\(\lambda=.748\), \(b\in[.0669,.0671]\), \(t=L^{-b}\).
+Consider only the actual endpoint gate
+\(Q_B(V)\ge \tfrac12 V^{.81865}\). For any positive
+subcount \(Y_B(H)\le Q_B(H)\) of the original words, including
+the original strict cross-coprime source,
+\[
+ {\bf E}_t\!\left[
+   {\bf1}_{Q_B(V)\ge V^{.81865}/2}
+     \int_{V-V^{.994}}^V \frac{Y_B(H)}{X_B}\,d\nu(H)\right]
+                      \ll V^{-c}                              \tag{3}
+\]
+for a fixed \(c>0\). There is no condition on an individual
+root, physical difference or row multiplicity.
+
+Put \(W=V^{.995}\) and let \(U=A_B(V)\cap(V-W,V]\) be the
+actual terminal root stock. Write \(s=2b/3\),
+\(\alpha=1/3-s\), and \(c_2=1/3-2s\). Work on the same
+sparse Rankin and
+[uniform two-form](polylog-friable-energy-sparse-fixed-shape-stars.md#put-the-deterministic-saving-on-the-actual-fresh-cofactors)
+good events, at this actual time. The ordinary translated
+interval bound gives \(N_U\ll V^\xi W^\alpha\), for arbitrarily
+small fixed \(\xi>0\). Indeed a larger root has a genuine
+old smooth divisor between \(W\) and \(yW\), marking only
+boundedly many multiples in this actual interval; smaller
+roots are counted in the shorter stock. The actual sparse
+Rankin bound counts that divisor menu with the cutoff frozen.
+For each nonzero physical \(h\), the two requirements \(x,x+h\in U\)
+are distinct primitive affine forms in the real start window
+of length \(W+O(1)\). The two-form cap gives
+\(r_U(h)\ll V^\xi W^{c_2}\): its stated window exponent
+\(((c_2-\varepsilon_0)/(1-3\varepsilon_0))_+\) is at most \(c_2\).
+Keeping the real \(h=0\) term \(N_U^2\) separately, and using
+\(\sum_h r_U(h)=N_U^2\), yields
+\[
+                       E(U)\ll V^{3\xi}W^{\,2\alpha+c_2}.
+\]
+Both bounds are deterministic on the same simultaneous
+good palette event; the terminal pair count is not a
+product of independent stock probabilities.
+
+Every strict word lost between \(V-W\) and \(V\) has at least
+one true root in \(U\). In each of the four possible marked
+slots, Fourier Hölder on the same integer equality bounds
+its count by \(E(U)^{1/4}E(A_B(V))^{3/4}\) after positive
+enlargement. The actual endpoint lower gate makes
+\(E(A_B(V))=Q_B(V)+O(N_B(V)^2)\ll Q_B(V)\), as
+\(N_B(V)^2\ll V^{2\alpha+2\xi}\). Now
+\[
+        .995\sup_b(2\alpha+c_2)=.995\cdot .8216
+                    =.817492<.81865.
+\]
+Choose \(\xi\) within the strict margin. The **actual** loss
+\(Q_B(V)-Q_B(V-W)\) is \(o(Q_B(V))\) on this endpoint gate.
+Thus the same ordinary strict norm gives its mass in the
+past, not a fictitious future interval:
+\[
+ X_B\ \ge\ \int_{V-W}^V Q_B(H)\,d\nu(H)
+           \gg Q_B(V) W V^{-1-\lambda}.
+\]
+Since \(Y_B(H)\le Q_B(V)\) throughout the actual terminal
+layer, the normalized integral on the good event is
+\(O(V^{.994}/W)=O(V^{-.001})\). On the exponentially
+rare bad event, charge only the original source by
+\(\int_1^V Q_B(H)\,d\nu(H)/X_B\le1\). This proves (3).
+
+In contrast to the forward lower comparison beginning at
+an observed height \(H\), the past-window bound remains
+effective at the actual ceiling under the stated endpoint
+gate. The earlier finite-weight terminal argument in §1
+controls words born near the ceiling. Even with the sparse
+window bound used here and \(q=1\), its absolute budget
+is small by a fixed power only for window exponents below
+\((1+\lambda)/(1+\sup_b(2\alpha+c_2))=.959595\ldots\).
+The estimate (3) uses new backwards mass in \(X_B\) on the
+actual endpoint gate. It integrates all original words
+present in the specified terminal layer and does not assert
+that their maximum roots belong to it.
+This is a local high-\(Q_B\) height-layer estimate, not
+a general height bound or a proof of S01.
