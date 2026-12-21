@@ -666,3 +666,110 @@ Neither a small middle separation nor a light sum row
 is forced on the remaining long-axis source. The
 combined payment does not close the whole high-\(Q_B\)
 bin or S01.
+
+## 6. External close neighbours, including a small true return budget
+
+Keep the sample band \(b\in[.0669,.0671]\), \(t=L^{-b}\), fixed
+macro range \(V^{a_0}\le H\le V\), and the same finite \(X_B\) and
+height measure \(d\nu=H^{-\lambda}dH/H\) as in §5. Write \(A_B(H)\)
+for the actual squarefree stock, \(N=N_B(H)\). Put
+\(J=H^\theta\) and \(m=\lfloor\kappa\log H/\log L\rfloor\) for fixed
+\(\theta>0,\ \kappa\ge0\). Call an existing root \(u\in A_B(H)\)
+hazardous if some **distinct** squarefree \(y\)-friable integer \(v\le H\)
+using the frozen allowed palette satisfies
+\[
+  0<|u-v|\le J,\qquad |\operatorname{supp}(v)\setminus B|\le m .
+\]
+Write \(A_{\rm haz}\) for these existing roots. The neighbour \(v\)
+need not be a slot of the original word or belong to \(B\). In
+particular a nonhazardous root has no such neighbour in **any**
+comparison palette obtained by arbitrary deletions and adding up to
+\(m\) flags outside the original \(B\). This comparison uses the
+same physical height, not a relabelled slot in a shortened stock.
+
+Let \(Y\) be the original positive strict cross-coprime count restricted
+to having a hazardous slot. On the whole sample band its expected
+finite norm \({\bf E}_t\int_{V^{a_0}}^V Y\,d\nu/X_B\) is
+\(O(V^{-c})\) for some fixed \(c>0\) in each of the following ranges:
+
+* \((\theta,\kappa)=(.015,0)\), with **no** \(Q_B\) or row gate;
+* \((\theta,\kappa)=(.085,0)\) or \((.0398,.2267)\), restricted to
+  the **actual lower** gate \(Q_B(H)\ge H^{.81865}\), with no
+  \(Q_B\) upper gate or row gate.
+
+For a fixed literal pair \(u,v\), put \(S=\operatorname{supp}(uv)\).
+A successful event specifies a set \(I\subseteq
+\operatorname{supp}(v)\setminus\operatorname{supp}(u)\) of absent
+flags with \(|I|\le m\); every other flag in \(S\) must be present.
+The exact probability is summed over these disjoint events and is
+at most \(2^{|S|}t^{|S|-m}\). Here \(2^{|S|}=V^{o(1)}\) uniformly,
+by the divisor bound at \(uv\le V^2\), and
+\(t^{-m}\le H^{b\kappa}\). Sum over the same physical short pairs
+as in §5. The weight \(t^{|S|}\) is precisely their original
+simultaneous-presence probability, so the ordered close-pair
+estimate there, now at \(J=H^\theta\), gives
+\[
+ {\bf E}_t|A_{\rm haz}|\ll V^{o(1)}H^{p},
+ \qquad p=1/3-4b/3+\theta/3+b\kappa .
+\]
+There is no menu of all possible comparison palettes. For every
+fixed \(\epsilon>0\), Markov at the true upper height dyads (capped
+at \(V\)) gives \(|A_{\rm haz}|\ll H^{p+\epsilon}\) simultaneously
+at macro heights except with probability \(O(V^{-c_\epsilon})\).
+The root bound, distance bound and integer flag budget are all
+monotone when rounding up, and all \(Q_B\) tests are made at the
+original \(H\). Uniformity is for each real \(t\) in the stated
+band; no common event over different \(t\)'s is needed.
+
+At the original \(B,H\), expose which of the four slots is hazardous.
+Ordinary additive orthogonality in a single four-slot Hölder
+bound keeps the true integer equality. Positively enlarge only
+to the full ordinary stock in its three other slots. Thus, writing
+\(E_B(H)=Q_B(H)+2N^2-N\),
+\[
+                  Y\le4|A_{\rm haz}|^{3/4}E_B(H)^{3/4}.
+\]
+Indeed the energy of the hazardous substock is at most its
+cardinality cubed. No cross-coprime condition is transferred to
+another physical orientation. The [diagonal floor and strict
+normalizer](polylog-friable-energy-strict-singleton-band-feedback.md#3-what-would-close-the-cutoff-recurrence)
+give \(\int_1^V E_B\,d\nu/X_B\ll1\) pathwise. In the no-gate case,
+apply Hölder in the **same** measure \(d\nu/X_B\) on each good
+palette: the first factor is at most
+\((\int_{V^{a_0}}^V H^{3(p+\epsilon)-\lambda}dH/H)^{1/4}\),
+using \(X_B\ge1\), and the second is bounded by that pathwise
+budget. Here the worst \(3p=.7474<\lambda\), so this gives a
+fixed gain with exponent \((3(p+\epsilon)-\lambda)/4<0\) in the
+height. On the two high-\(Q_B\) branches \(E_B\ll Q_B\) by the
+macro Rankin bound \(N^2\le H^{2/3+o(1)}\). Thus \(Y/Q_B\ll
+H^{(3(p+\epsilon)-.81865)/4}\) on the same actual state. The
+respective worst values \(3p=.8174,.81769869\) are below \(.81865\);
+choose \(\epsilon\) with uniform slack. Integrate using the original
+\(Q_B\,d\nu/X_B\), then take the palette expectation. In both
+arguments the exceptional palettes contribute at most their
+probability times a constant by the original \(Y\ll Q_B\), not
+by dividing the annealed endpoint estimate by \({\bf E}X_B\).
+
+This is a restriction on an **external** stock neighbour, not on
+any of the six distances within the four slots. For a finite
+predicate check take \(H=2^{22}\), \(y=159\), \(V=\exp(159^{2/3})\).
+The four actual squarefree roots
+\[
+  (752209,\ 2557514,\ 1591053,\ 3396358)
+\]
+have \(h=1805305,\ k=838844,\ |h-k|=966461\) in the
+\((x,x+h,x+k,x+h+k)\) convention and pass the original
+cross-coprime gate. The only frozen squarefree distance-one
+neighbour of these roots is \(752210=2\cdot5\cdot19\cdot37\cdot107\).
+None of the four roots uses \(5\). When \(5\) is missing and all
+other allowed primes are present, the four roots are isolated
+at distance one in the actual palette, but returning this one
+flag makes the first root hazardous \((J\in[1,2),m=1)\).
+If \(5\) is already present, the very same geometry distinguishes
+the original-stock hazard from the earlier absolute short-span,
+short-product and short-middle-gap tests. This only separates
+the arithmetic predicates at a finite height; it does not
+verify the high-\(Q_B\) gate or assert an asymptotic mass.
+The remaining four-root source with no hazardous slot, and
+S01 itself, are not estimated by this argument.
+
