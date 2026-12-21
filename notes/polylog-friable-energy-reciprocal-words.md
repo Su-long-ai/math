@@ -251,3 +251,91 @@ actual friable words with long physical gaps. They do not
 establish coverage. In particular neither the ordinary
 fourth moment nor the remaining long-ratio tensor interaction
 is estimated by these window or menu bounds.
+
+## 5. Short centered reciprocals at either actual modulus
+
+Use the original positive strict word \((a,a+h,c,c+h)\), where
+\(0<a<c\), \(k=c-a>0\), and
+\(\gcd(ac,(a+h)(c+h))=1\). The four endpoints remain in the
+complete stock with frozen cutoff. Let \(S=a+c+h\) and take
+\(M=h\ge2\) or \(M=S\). Both \(a,c\) are units modulo \(h\) by
+the two true differences, and modulo \(S\) by the two true
+cross-shore sums. Let \(j\) be the centered integer residue of
+\(a^{-1}-c^{-1}\pmod M\), using \((-M/2,M/2]\) at a tie.
+For this section the new gate is \(0<|j|\le H^\gamma\).
+
+In either case \(M\mid jac-k\). The integer on the right is not
+zero: \(0<k<ac\), so \(j\le0\) makes it negative and \(j\ge1\)
+makes it positive. After fixing the two genuine observed roots
+\(a,c\) and the signed \(j\), its polynomial-height divisor menu
+has size \(H^{o(1)}\). A positive divisor recovers the actual
+\(h=M\) or \(h=M-a-c\), hence both other roots in the original
+orientation. Keep only the positive, fully friable, strict
+cross-coprime completions meeting the stated gate. The constant
+union over the two true moduli therefore costs
+\[
+                     H^{2/3+\gamma+o(1)}
+\]
+in the unweighted complete stock. In particular \(\gamma<1/12\)
+gives a strict saving below \(3/4\). The excluded \(h=1\) or
+\(j=0\) on the difference axis is the elementary \(h\mid k\)
+case (fix \(a,c\), then choose a divisor of \(k\)); \(j=0\)
+cannot occur for \(S>k\). Nonunit residues are not present
+under the original gate. No axis swap is used.
+
+**Absolute payment at the sample sparse time.** Keep the original
+squarefree palette \(B(L^{-b})\), \(L=\log V\),
+\(b\in[.0669,.0671]\), \(\alpha=1/3-s\), \(s=2b/3\),
+and the [same finite \(X_B,d\nu\)](polylog-friable-energy-strict-singleton-band-feedback.md)
+with \(\lambda=.748\). Fix a macro height range \(V^{a_0}\le H\le V\),
+\(a_0>0\). For the upper-shore gcd \(g_+=\gcd(a+h,c+h)\),
+the component \(g_+>H^\zeta\), \(\zeta>0\) fixed, is already paid
+by the [original power moment (Z*)](polylog-friable-energy-sparse-fixed-shape-stars.md#a-quantitative-power-moment-for-the-original-gcd-tail)
+in this same normalization. Do not add that saving to the
+remaining component.
+
+On \(g_+\le H^\zeta\) use actual dyads \(H^u,H^v,H^w,H^z\)
+for \(a,c,a+h,c+h\), respectively. Their exponents lie in
+\([0,1]+o(1)\); positivity gives \(w\ge u,\ z\ge v\) up to
+dyadic errors. Since the two actual shores have disjoint prime
+supports, the literal Bernoulli weight splits across the shores.
+The upper-shore weight is at most \(H^{-s(w+z-\zeta)+o(1)}\),
+by squarefreeness and the true radical \((a+h)(c+h)/g_+\).
+For the visible shore, write \(a=gx,c=gy\) with its actual gcd
+\(g\). The three supports of \(g,x,y\) are disjoint on the actual
+squarefree records. Summing the two positive cofactor weights
+by frozen Rankin and then summing \(g\) gives at most
+\[
+ H^{\alpha(u+v)+o(1)}
+ \sum_{\substack{g\le H\\g\ {\rm friable}}}g^{-2\alpha-s}
+ \ll H^{\alpha(u+v)+o(1)} ,
+\]
+since \(2\alpha+s>1/3\). The divisor recovery uses both true
+roots before any positive enlargement. The first-shore bound
+and the upper-shore weight are thus on the same actual words.
+Summing the dyads and the short signed menu gives expected
+unscaled count
+\[
+                  H^{\,2/3-4s+\gamma+s\zeta+o(1)} .
+\]
+For \(\gamma=.259,\ \zeta=.00003\) the worst exponent is
+\(.747268005\ldots<.748\). Use \(X_B\ge1\) on this absolute
+branch before taking the expectation in the real finite height
+integral. The already paid large-gcd branch uses (Z*) instead.
+Together they give fixed-power small original normalized mass
+of this sector. There is no \(Q_B\) gate or extra lower-root
+cut.
+
+These are short **modular** reciprocals at the original difference
+or true sum, not the fixed real windows or reduced numerator in
+the earlier sections. For finite checks take \(H=2^{20}\), \(V=H^3\)
+and \(y=\lfloor(\log V)^{3/2}\rfloor=268\). The strict squarefree
+word \((337485,551827,717547,931889)\) has centered residues
+\(20,396092\) at \(h=214342,S=1269374\), respectively; the word
+\((295507,475553,687489,867535)\) has residues \(-36690,20\)
+at \(h=180046,S=1163042\). The six pair gcds in each are \(1\).
+Thus each small-residue predicate can occur without the other
+in the genuine frozen stock. These checks do not establish
+asymptotic mass or force the reciprocal gate on any general thick
+row. S01 remains open.
+
