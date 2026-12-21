@@ -1052,3 +1052,115 @@ bound above applies instead to the selected physical start
 set. There is no conclusion that all representatives in a
 cell, or in the globally dispersed remainder, satisfy (16).
 S01 remains open.
+
+### A short crossed separation between potentially long representatives
+
+Use the same actual \((k,S)\) cells and the same thick-label
+thresholds \(r_B(k),R(S)\ge H^{.2415}\) as above. Let \(Y\)
+be any retained positive original source. Both representatives
+must be true words from this same source when forming its
+collision term. Set \(J=H^{.96}\). The part of that term with
+\[
+                        0<|k-\Delta|\le J                    \tag{17}
+\]
+is at most \(H^{.9632+o(1)+O(\xi)}\) on the same uniform
+good palette. This is a collision payment, not an assertion
+that the entire cell count is covered by (17). The actual
+\(k,\Delta\) may both be long.
+
+To see this, let \(x,x+\Delta\) be the true lower starts and
+put \(z=S-x-k-\Delta\), so \(z>x\) by positivity of the
+new \(h\). Put
+\[
+           e=k+\Delta,\qquad d=|k-\Delta|,\qquad
+           m=(e-d)/2=\min(k,\Delta).
+\]
+The eight original endpoints, including any repetitions
+between the two times, are the two complete sets
+\[
+                t+\{0,m,m+d,e\},\qquad t=x,z .
+\]
+For \(d>0\), each set has distinct roots and consists of an
+inner true \(d\)-book and an outer true \(e\)-book at the
+one actual sum \(2t+e\). Notice this sum is not the original
+\(S=x+z+e\). Call \(L_{e,d}\) the number of starts of these
+four-root shapes in the actual stock, for \(e>d>0\) with
+\(e-d\) even. The two starts and the \(e,d\) labels recover
+\(S\) and both representatives after choosing which of the
+two positive lengths \(m,m+d\) is \(k\) and which is
+\(\Delta\), at cost at most two. This uses the opposite
+motions on the two shores and does not exchange the source
+\(C_\perp\) condition.
+
+The four slopes at fixed \(e,d\) are all one with distinct
+offsets; the uniform four-form bound gives
+\(L_{e,d}\ll H^{c_4(b)+\xi}\), where \(c_4(b)=1/3-8b/3\)
+on this band. For each fixed positive \(d\), specifying the
+actual inner book \((u,u+d)\) fixes the actual sum \(2u+d\).
+One of its actual outer books fixes \(e\) and the start.
+Thus
+\[
+  \sum_e L_{e,d}\le r_B(d)\max_{T>0}R(T),\qquad
+  \sum_{0<d\le J}\sum_e L_{e,d}^2
+     \ll H^{c_4(b)+c_2(b)+2\xi}P_B(H,J),
+  \quad c_2(b)=1/3-4b/3 .
+\]
+The true positive sum cap is the same two-form estimate.
+The short-pair input and its simultaneous actual-height
+comparison are those of §§5 and 7. At \(b=.0669\) the
+upper exponent before fixed slack is at most
+\[
+                    .15493333\ldots
+                      +.24413333\ldots+.56413333\ldots=.9632.
+\]
+This proves the stated bound with no \(Q_B\) gate. The
+degeneracy \(d=0\) means the exact translation \(\Delta=k\);
+for any fixed representative in its true cell there is at
+most one such partner in the positive direction. Charge this
+to the true diagonal, not to an asserted short book of length
+zero.
+
+**Pay either a smaller band or two balanced bands.** In each
+true \((k,S)\) cell with \(k>J\), choose at most once two
+actual start intervals \(I,I+k\) with \(|I|\le J\). In
+each band select a set of complete original representatives,
+of sizes \(n_-,n_+\), respectively. The opposite band must
+contain real representatives from the same original source,
+not formal translates of the first band. Every cross-band
+pair has \(\Delta>0\) and \(|k-\Delta|\le J\). There are
+\(n_-n_+\) actual pairs before removing \(d=0\), which is a
+matching of size at most \(\min(n_-,n_+)\).
+
+One may pay just the smaller selected band (ties fixed), since
+\(\min(n_-,n_+)^2\le n_-n_+\). Or pay both selected bands
+under the actual condition
+\[
+                      (n_-+n_+)^2\le H^{.001} n_-n_+ .        \tag{18}
+\]
+A fixed balance ratio suffices for (18) at macro heights.
+Let \(Y_*\) be the count of the representatives being paid.
+Cauchy--Schwarz over the same actual \((k,S)\) menu then gives
+\[
+   Y_*^2 \ll Q_B^2 H^{-.966+\eta}
+       \bigl(Y_*+H^{.9632+o(1)+O(\xi)}\bigr),
+       \qquad \eta=0\ \text{or}\ .001
+\]
+for the two choices. The \(Y_*\) term covers the exact
+zero-\(d\) matching even in the smaller-band case.
+As above \(Y_*\ll Q_B\ll H^{2/3+c_2(b)+o(1)+O(\xi)}\);
+\(.9632+.001<.966\) also leaves fixed slack. The resulting
+relative bound integrates the **original** \(Q_B\,d\nu/X_B\).
+Bad palettes use only the original normalized source mass.
+
+There is no concentration requirement within either band.
+They can be long compared with the short-translation selector
+above, and macroscopically separated. The previous marked whole-shore comparison used these
+crossed books to choose a seed by its gcd marks. This bound instead
+sums the literal two-center squares. It is also not the
+old light-row condition on \(r_B(|k-\Delta|)\): the new
+physical short crossed separation need not make that
+ordinary row light. These are distinct conditions on actual
+collisions, not claims that either band occurs or that
+long-\(\Delta\) collisions must satisfy (17). The remainder
+with large crossed separation, the unselected representatives
+and S01 remain open.
