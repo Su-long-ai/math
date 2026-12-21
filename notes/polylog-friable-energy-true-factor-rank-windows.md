@@ -177,7 +177,8 @@ actual subfamily of the true strict fibre, possibly selected using
 
 For actual distinct rows \(u,v\) in the cell, put
 \(\Delta_{ij}=u_i v_j-u_j v_i\), \(b_0=\gcd_{i<j}|\Delta_{ij}|\),
-and \(c=(a_1,-a_2,a_3,-a_4)\). Choose a cross-shore pivot
+and \(c=(a_1,-a_2,-a_3,a_4)\), so \(c\cdot u=c\cdot v=0\).
+Choose a cross-shore pivot
 \(i,j\) maximizing \(|\Delta_{ij}|=W\) among cross pivots,
 with fixed tie breaking; its complement \(\ell,m\) is
 also cross-shore. The rows and \(c\) are primitive by the strict
@@ -290,9 +291,11 @@ and absorb \(y^{O(1)}\) and the uniform-event costs separately.
    The content of the remaining affines in the true
    \(t\)-class uses only occupied primes in \(d\), each once
    by squarefreeness: opposite tag primes cannot add content.
-   The affine determinant is nonzero, since the signed
-   constant of the remaining-pair equation is the difference
-   of two distinct physical opposite-shore pivot roots.
+   The affine determinant is nonzero: the signed constant
+   \(-c_iw_i-c_jw_j\) in the remaining-pair equation is either a
+   same-sign sum or an opposite-sign difference of the two
+   distinct physical pivot roots. For pivots \(12,34,14,32\)
+   it is respectively \(h,-h,-S,S\), where \(S=2x+h+k\).
    Thus (3) uses the occupied radical in the fresh price,
    and the **full** \(d\) in the true index length.
 
