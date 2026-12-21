@@ -194,6 +194,102 @@ slot below \(H^{.999}\), paid separately by the true
 one-slot \(H/V^{.001a_0}\) comparison. Only after these cuts
 define the graph degrees.
 
+### A quantitative power moment for the original gcd tail
+
+Keep the squarefree frozen stock and the **unfiltered** ordinary
+strict words in (1) of the [strict clock](polylog-friable-energy-strict-singleton-band-feedback.md).
+This lemma does not impose, transpose or infer the source
+\(C_\perp\) gate. Let \(g(w)\) be the gcd of any one specified
+pair of physical slots. Uniformly for \(b\) in the fixed band of
+this note, put \(r=2b/3\) and \(s_*=\lambda/2-1/6+2b/3\).
+With the actual Bernoulli-\(t=L^{-b}\) palette and the original
+\(X_B,d\nu\), one has
+\[
+ {\bf E}_t\int_1^V {1\over X_B}
+    \sum_{w\ {\rm strict\ in}\ B,\ \max w\le H} g(w)^{s_*}\,d\nu(H)
+       \le \exp(O(L/\log L)).
+ \tag{Z*}
+\]
+Thus the same \(Z(H)\) above, with any fixed threshold \(H^\zeta\),
+can even be charged a factor \(H^\rho\) on \(H\ge V^{a_0}\),
+for \(0\le\rho<s_*\zeta\). Its normalized expectation is then
+\(V^{-a_0(s_*\zeta-\rho)+o(1)}\). At \(b=.067,\lambda=.748\)
+the coefficient is \(s_*=.252\), versus \(\lambda/2-1/3\)
+in the unweighted divisor sum. In contrast to the dyadic
+factorial moment in [the six-pair trim](polylog-friable-energy-marked-six-pair-gcds.md#4-a-smaller-gcd-trim-in-the-actual-sparse-clock),
+(Z*) is one full power moment of the actual gcd, charging its
+primes across all scales together. It only strengthens the
+high-gcd tail.
+
+For the two original difference pairs use the actual address
+\(h\); for the two transverse pairs use the actual \(k\); for
+the remaining two pairs use the actual positive sum \(S\).
+Work with positive \(h,k\), up to the constant orientation
+multiplicity. At a difference address two distinct books
+determine the word in their order. At sum \(S\) use unordered
+sum books: two distinct books with smaller entries \(x<z\le S/2\)
+give endpoints \(x,z,S-z,S-x\), with at most two placements
+and at least one, including \(z=S/2\). Swapping one book is
+not a strict word. At a row of \(r_z\) books, the strict count
+\(e_z\gg r_z(r_z-1)\) when nonzero, and the count \(m_{I,z}\)
+with both roots of the designated pair divisible by
+\(D=\prod_{p\in I}p\) is \(O(r_{I,z}(r_z-1))\). Here \(r_{I,z}\)
+counts true addressed books with those divisibilities.
+Writing \(Q_z=\int e_z\,d\nu\), \(A_{I,z}=\int m_{I,z}\,d\nu\),
+height Cauchy gives \(A_{I,z}^2/Q_z\ll\int r_{I,z}^2\,d\nu\);
+omit zero rows.
+
+Expand \(g^{s_*}\) over its actual prime subsets with weights
+\(\prod_{p\in I}(p^{s_*}-1)\). For actual \(I\subseteq B\) of
+primes dividing the physical address, apply Cauchy over
+\((B,z,I)\), with weights \(p^r\) on \(Q_z/X_B\) and
+\((p^{s_*}-1)^2p^{-r}\) on \(A_{I,z}^2/(Q_zX_B)\).
+
+In the latter factor divide both addressed roots by the same
+\(D\). The address is \(z/D\), injectively for fixed \(D\),
+and squarefreeness leaves those roots in \(B\setminus I\).
+The real height change \(H/D\) gives \(D^{-\lambda}\); the
+upper endpoint is \(V/D\), and heights below 1 contribute
+nothing. The shortened full sum or difference norm (with its
+diagonals) is \(O(X_{B\setminus I})\le O(X_B)\).
+After conditioning off \(I\), the forced flags cost
+\(t^{|I|}\) once. The Euler logarithm is bounded by
+\[
+ t\sum_{p\le y}p^{2s_*-r-\lambda}=O(L/\log L),
+ \qquad 2s_*-r-\lambda=-1/3+2b/3 .
+\]
+
+For the \(Q_z\) factor fix a literal word and first condition
+on its entire support being present. The free address flags
+are independent Bernoulli flags before the reciprocal tilt.
+Their increasing subset sum against the decreasing \(1/X_B\)
+is bounded by Harris's inequality, at a factor at most
+\(\exp(t\sum_{p\mid z}p^r)=\exp(O(L/\log L))\):
+\(z\ne0,\ |z|\le 2V,\ t y^r=O(1)\).
+Every remaining selected prime divides the address and an
+actual root, so divides both roots of at least one addressed
+book (also in the sum orientation). Fix its actual occupied
+slots and strip it from **all** of them. With these masks
+fixed the actual equality has four integer dilations.
+Fourier and height Hölder bound its full integral by
+\(O(X_{B\setminus I'})\prod_i D_i^{-\lambda/4}\), where
+\(I'\) is the occupied selection and \(D_i\) is stripped
+from slot \(i\). The dilations preserve each circle norm;
+the four finite upper endpoints are \(V/D_i\), and the
+original diagonal floor controls the full norms. Since
+each selected prime has at least two slots, its cost is
+at most \(p^{-\lambda/2}\). Use \(X_{B\setminus I'}\le X_B\)
+and the probability \(t^{|I'|}\) once. The constant number
+of masks per prime is harmless since
+\[
+ t\sum_{p\le y}p^{r-\lambda/2}
+    \ll L^{(3/2)(1-\lambda/2)}/\log L=o(L/\log L).
+\]
+Both estimates are uniform in the fixed time band, for
+each separate time law. This proves (Z*) and the tail.
+
+### The conditional star comparison
+
 For \(j=2,3\), count ordered \(j\)-tuples of distinct
 neighbors of a real anchor book. If \(Y\) is the number of
 directed source edges, this count is
