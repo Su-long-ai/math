@@ -547,6 +547,66 @@ asserting that the remaining thick rows enter it. It is
 neither a fixed-power improvement at a particular clock
 nor a proof of S01.
 
+### A frozen subpower divisor on a unit book
+
+Keep \((8a)\)–\((8b)\)'s \(T=\exp(L^\sigma)\), fixed \(\theta\),
+compact clock band, macro-height range and actual palette \(B\).
+A literal nonzero difference or positive sum is now marked if it
+has a genuine divisor \(q\in[T^\theta,T^{2\theta}]\) supported on
+the full frozen cutoff, and the two roots are \(q\)-units. In
+particular the unit gate is automatic for a primitive book:
+a prime of its reading that divides one root divides both. The
+modulus need not be squarefree or come from missing flags; it can
+be fully supported on \(B\). Equivalently for primitive books,
+one can require a frozen smooth part of size at least \(T^\theta\):
+a genuine prime-factor prefix, with multiplicity, then lies in
+\([T^\theta,yT^\theta]\subset[T^\theta,T^{2\theta}]\) for large \(V\).
+
+On the same simultaneous good event the first-pair count for this
+larger mark is still \(\ll N_B(H)^2\exp(-cL^\sigma)\). Indeed the
+short pair bank in (8b) already includes **all** frozen smooth
+\(q\) in this window. First pay roots below \(H^{1/2}\) once, as in
+(8a). Each actual short divisor and its cofactor from either
+remaining root is a \(q\)-unit. For fixed true cofactors \(a,b\), the
+short factors \(u,v\) must satisfy \(v\equiv ab^{-1}u\bmod q\) for
+a difference and \(v\equiv-ab^{-1}u\bmod q\) for a positive sum.
+These are unit permutations, so Cauchy uses the full same-\(q\)
+square in (8b), including its genuine short diagonal. The same
+multiplicities of actual short divisors and the same cofactor
+inventory estimate apply. Sum over the existing bank once; a
+marked pair has at least one eligible \(q\). No conditioning on
+flag absence, change of palette, or second short diagonal estimate
+is used.
+
+For an original strict word use its actual difference \(h\), or
+its actual positive sum \(S\) on the two sum books. Both books
+on either of these axes are primitive under the original
+cross-coprimality condition. This is positive counting of the same
+words, not interchange of the cross-coprime mask. On the actual
+row gate
+\[
+ r_B^\pm(m)\le (1+Q_B(H)/N_B(H)^2)\exp(cL^\sigma/3)
+\]
+for the marked reading \(m\), fixing the first book leaves at most
+that many choices for the second, up to fixed orientation factors.
+Thus the marked source is \(\ll (Q_B(H)+N_B(H)^2)\exp(-c'L^\sigma)\)
+on the original good event. Integrate against the original
+\(d\nu/X_B\), using \(\int Q_B\,d\nu/X_B\le1\) and the same \(N_B^2\)
+floor. On bad palettes charge only the original unweighted source
+by \(Q_B/X_B\) and the original uniform bad-palette probability.
+This is a local stretched payment under the stated row gate,
+not a result for general thick rows.
+
+For a finite arithmetic separation, let \(V=2^{20}, H=2^{11}\),
+take the full frozen palette, and use \(\sigma=.8,\theta=.2\).
+The actual strict word \((1073,1081,1147,1155)\) has \(h=q=8\):
+\(1073=29\cdot37\), \(1081=23\cdot47\),
+\(1147=31\cdot37\), and \(1155=3\cdot5\cdot7\cdot11\).
+The modulus lies in the stated short window, and \(2\) is present,
+so there is no missing-prime mark on this difference. This only
+separates the arithmetic hypotheses; it does not test the good
+event, the row gate or asymptotic mass.
+
 ## 5. A same-clock payment from the true whole-word donor support
 
 There is a separate paid part of the **strict second moment**,
