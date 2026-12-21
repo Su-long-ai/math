@@ -4956,3 +4956,86 @@ high-\(Q_B\) portion than the earlier heavy-book cuts;
 it does not assume any switch of \(h,k\), or a smaller
 expected \(Q_B\). It supplies no upper for the
 near-zero-score balanced remainder and does not prove S01.
+
+### High-\(Q_B\) same-cell collisions with shared true support
+
+Keep the squarefree clock and original finite \(X_B\), the sample
+time band \(b\in[.0669,.0671]\), and the same macro-height range.
+Use the actual \((k,S)\) cell, \(S=2x+h+k\), with actual ordinary
+multiplicities at least \(H^{.2415}\) on both axes and the true
+upper gate \(Q_B(H)\le H^{.8187}\). The four original roots are
+at least \(H^{u_0}\), \(u_0=.999\), and their six pair gcds are
+at most \(H^\zeta\), \(\zeta=.00003\), in each representative.
+As in the whole-shore comparison, use the same one fair prime
+coloring on both representatives. Here the two \(k\)-books are
+exactly the two sides of the original cross-coprime condition,
+so no exemptions are needed. For two representatives of the
+same cell let \(\Gamma\) be the sum, in units of \(\log H\),
+of the eight across-time pair gcd logs taken within the two
+respective shores. The collision term with \(\Gamma\ge .028\)
+can be discarded with fixed-power savings in the original
+relative comparison.
+
+To see this, consider a common prime in the two true words.
+It is in one and the same shore, and has multiplicities
+\(a,b\in\{1,2\}\) in the two books on that shore. Its contribution
+to the eight gcd logs is \(ab\log p\), versus \(\log p\) in the
+intersection of the two root supports. Since
+\(ab-1\le\frac32[(a-1)+(b-1)]\), the excess is charged to the
+four original within-shore pair gcds, at most \(6\zeta\log H\).
+Each leaf word also has true union log mass at least
+\((4u_0-2\zeta)\log H\): its shores are cross-coprime.
+
+Now apply the deterministic-old-support moment of §19 directly
+to the four original moving roots. Fix the complete first word
+and allow its actual prime support \(P\) deterministically only
+for the upper count; the comparison does not change \(X_B\). The other representative moves by \(+\Delta\)
+in the lower \(k\)-book and by \(-\Delta\) in the upper one.
+In each fixed-order moment step take the four exact gcds of
+the current leaf with the support of \(P\) and the preceding
+leaf roots, and let their lcm have log \(d\log H\).
+For the original overlap gate, \(d\ge .028-6\zeta\).
+The divisor tuples are a subpower menu at fixed order and
+give one actual residue class of \(\Delta\) modulo that lcm
+(the slopes are \(\pm1\)). A single physical root gives
+the full frozen smooth progression cap
+\(H^{(1-d)_+/3+o(1)}\), also in a nonunit class. The one
+literal fresh-support probability gives exponent at most
+\(-s_b(4u_0-2\zeta-d)_+\). Their sum decreases on
+\([.028-6\zeta,1]\) and is nonpositive for \(d\ge1\).
+At \(s_b=.0446\) its maximum is
+\[
+  \frac{1-(.028-6\zeta)}3
+    -.0446\bigl(4u_0-2\zeta-(.028-6\zeta)\bigr)
+  =.147081848<.1473.
+\]
+This is the §19 sequential literal union estimate, not an
+independent factor for each root or word. A fixed sufficiently
+large moment gives a simultaneous upper for all first words
+and macro height dyads. There is no need to union over
+colorings: the deterministic leaf test only requires that
+there be no cross-shore shared prime between the two words.
+The actual same-color source satisfies this test. Height
+rounding and subpower terms fit inside the strict margin.
+
+Summing over the actual first words gives a bound
+\(O(Q_B H^{.147081848+\varepsilon})\) for this part of the
+collision count on the good palette event. The original
+true cell menu is \(O(Q_B^2 H^{-4(.2415)})\), so its
+collision target exponent is \(4(.2415)-.8187=.1473\).
+Use Cauchy in the actual colored cells, then the original
+\(\int Q_B\,d\nu/X_B\le1\) and color averaging as above.
+Any exceptional palette is charged only to the original
+positive \(Y/X_B\). In particular this pays a term of the
+collision comparison, not a claim that all contributing
+words have a large-overlap collision.
+
+The new use is on this high-\(Q_B\) cell bin. At the same
+sample parameters the previous marked whole-shore estimate
+pays this high-overlap term starting above
+\(\Gamma=.14597\ldots\); the earlier low-translation
+local-star application used a different shape and the old
+near-critical \(Q_B\) gate. The present estimate uses neither
+a translation-multiplicity bound nor a short-quotient window.
+The actual low-overlap high-\(Q_B\) remainder and S01 remain
+open.
