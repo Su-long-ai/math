@@ -5928,3 +5928,128 @@ The unrestricted high-content part of \(\mathcal L_B\)
 is still open. The payment does not bound the original
 \(Y\) by itself, force the menus to have low content,
 or prove S01.
+
+### Put the deterministic saving on the actual fresh cofactors
+
+**Uniform shape upper, not an original-energy payment.** Use the
+original genuine squarefree Bernoulli stock with \(L=\log V\),
+\(y\ll L^{3/2}\), \(t=L^{-b}\), \(V^{a_0}\le H\le V\), and \(b\)
+in a fixed bounded nonnegative clock range. Fix \(r\ge2\), a coefficient
+height bound \(H^C\) with \(C\) fixed, and \(s_b=2b/3\),
+\(c_r(b)=1/3-rs_b\). There is an absolute
+\(0<\varepsilon_0<1/3\) such that, for every fixed \(\xi>0\), on
+the simultaneous good event at each actual time, the number of
+starts in an actual window of \(J\ge1\) consecutive integer
+indices satisfies
+\[
+ \#\mathrm{starts}\ \ll H^\xi \min\!\left\{
+ H^{(c_r(b)-\varepsilon_0)_+},
+ (1+J)^{((c_r(b)-\varepsilon_0)/(1-3\varepsilon_0))_+}
+ \right\}.                                                    \tag{*}
+\]
+Here \(a_0,C,r,\xi\) are fixed, and failure has probability
+\(\exp(-\Omega_{a_0,C,r,\xi}(L))\). The \(r\) requirements are on
+distinct, nonproportional primitive forms \(n_i=a_i x+c_i\) with
+nonzero integer \(a_i\), \(\gcd(a_i,c_i)=1\), and all actual
+\(1\le n_i\le H\). Fixed integer contents can first be divided out
+with a positive upper bound (drop their flag tests, not an
+equivalence of stock probabilities). After that division combine
+identical forms; opposite proportional primitive forms cannot
+both be positive. Use the resulting number \(r\) of forms. Thus
+an original arithmetic-index window permits nonunit physical
+steps too. No lower root, pair-gcd, or pointwise \(Q_B\) gate is
+needed for this shape cap.
+
+**An exponent uniform in the shorter-height cutoff.** In the
+[Bourgain energy input](polylog-friable-energy-bourgain-fixed-power.md),
+replacing \((\log X)^{3/2}\) by any fixed constant times it changes
+the onset and the \(o(1)\) bounds, not the choices of
+\(\gamma=1/6,k,\theta,\tau_0\) and a fixed positive energy exponent
+saving \(\eta\). Use positivity for cutoffs below that constant
+multiple; the lower stock estimate in the product construction
+uses the enlarged cutoff. In the
+[true divisor-gap argument](polylog-friable-energy-smooth-gap-pairs.md#statement)
+at any one fixed power scale, the dimension and the losses in its
+inverse step are fixed, so its positive saving can likewise be
+chosen independently of that cutoff multiplier. In the
+[shorter affine pair proof](polylog-friable-energy-smooth-gap-pairs.md#fixed-affine-readings-with-a-genuinely-shorter-root)
+take the genuine divisor mark in \([B^{1/4},yB^{1/4}]\)
+at the shorter reduced height \(B\). It is above the fixed
+\(1/3\)-power of the two-factor height \(y\sqrt B\) for large
+\(B\). A real pair gcd above a small fixed power of the shorter
+height pays by shrinking that height; otherwise \(B\) stays within
+a fixed power of it. The fixed coefficient-supported part
+costs only a subpower menu. The mark sum has physical diagonal
+\(B^{1/4+o(1)}\), and the off-diagonal uses the uniform divisor-gap
+saving at the two-factor height. These give a weakened positive
+affine saving \(\varepsilon_0\), taken smaller than the available
+fixed energy saving, for every **fixed** lower height exponent
+\(\kappa>0\). At a shorter root \(U\ge
+H^\kappa\), the cutoff multiplier relative to \(\log U\) may depend
+on \(a_0,\kappa\), and the \(H\)-threshold may also depend on
+the fixed coefficient exponents and \(\kappa\). No threshold
+uniform as \(\kappa\to0\), and no numerical value of
+\(\varepsilon_0\), is used.
+
+**One moment step.** In the fixed-shape moment let \(P_0\) be the
+radical of the product of the nonzero cross coefficients
+\(a_jc_i-a_ic_j\), and allow its primes for free as in the earlier
+shape argument. Let \(P\) be the product of the earlier **actual**
+roots. Fix the true \(D_i=(n_i,P_0P)\) at divisor-many cost and
+put \(D=\operatorname{lcm}_i D_i\). The conditions on \(x\)
+either conflict or give one class modulo \(D\): \(a_i\) is a unit
+at every prime of \(D_i\). The actual quotients
+\(z_i=n_i/D_i\) are smooth, share no primes with \(P_0P\), and have
+pairwise disjoint supports. Indeed any prime common to two
+roots divides their fixed cross coefficient. If their shortest
+genuine height dyad is \([U,2U)\), the one literal fresh flag
+weight is at most \(H^{o(1)}U^{-rs_b}\). This charges each fresh
+prime once, also for repeated starts; allowing \(P_0\) at no
+cost is only a positive upper in the moment.
+
+For the minimum slot \(i\) and another slot \(j\), the **same**
+divisor fibre has the genuine affine relation
+\[
+   a_jD_i z_i-a_iD_j z_j=a_jc_i-a_ic_j\ne0.
+\]
+Both coefficients have fixed polynomial height, and \(z_i\)
+determines the real \(x\). For \(U\ge H^\kappa\) the deterministic
+affine count is \(H^{o(1)}U^{1/3-\varepsilon_0}\). On this very
+fibre \(z_i\) is also in a progression of step \(a_iD/D_i\).
+The original \(J\)-window and its true shorter-height dyad
+leave \(O(1+\min(J/D,UD_i/(|a_i|D)))\) indices. The full frozen
+smooth AP bound, including its real residue-step gcd reduction,
+is therefore at most \(H^{o(1)}(1+J)^{1/3}\). Take the **minimum**
+of these two bounds before multiplying by the fresh flag weight.
+
+The quantified step is bounded by \(H^{(c_r-\varepsilon_0)_++o(1)}\)
+since \(U\le H\); optimizing over \(U\ge1\) instead gives the
+window term of (*), with crossover \(U=(1+J)^{1/(1-3
+\varepsilon_0)}\) when \(c_r>\varepsilon_0\). If \(c_r\le
+\varepsilon_0\), the affine term already makes the optimized
+exponent zero. For \(U<H^\kappa\) the crude one-quotient count
+costs at most \(H^{\kappa/3+o(1)}\), so choose the fixed
+\(\kappa\) after \(\xi\) and after fixing \(\varepsilon_0\),
+not the reverse. Iterate on the actual moment history. The
+fixed-order divisor and dyad menus are \(H^{o(1)}\), and the
+menu of actual polynomial-height coefficients, window endpoints
+(which can be clipped to the feasible index range), and upper
+height dyads is polynomial in \(V\). Choose one sufficiently
+large fixed moment order after the slack and this menu; Markov
+gives one simultaneous event at each real \(t\), not a
+pointwise statement for a comparison palette.
+
+This improves the earlier \(H^{(1-3\varepsilon_0)c_r+\xi}\) at
+full height for \(0<c_r<1/3\), with the same weakened exponent
+available in both arguments. It also improves the earlier
+\((1+J)^{c_r}\) arbitrary-window exponent on polynomial windows
+when \(0<c_r<1/3\) and the slack is sufficiently small. In
+particular the \(H^\xi\) bound for every fixed \(\xi>0\) begins
+at \(b=(1-3\varepsilon_0)/(2r)\) rather than \(1/(2r)\).
+For example this is a fixed positive-width interval for six
+distinct physical slots of three books with a fixed common
+difference and any two fixed relative offsets. This caps
+placements for each such shape simultaneously; it does not
+pay the menu of the offsets or force the shape in the
+original receiver. No particular numerical central clock band,
+or the remaining fixed-power S01 bound, follows.
