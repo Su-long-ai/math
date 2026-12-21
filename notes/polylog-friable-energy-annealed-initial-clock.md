@@ -900,3 +900,155 @@ selected branch even when the other book is outside
 the chosen grid cells. The comparisons are between
 proved conditions, not claims of asymptotic nonempty
 mass. The diffuse remainder and S01 remain open.
+
+## 8. Reflection in the actual sum address
+
+Keep the frozen stock, clock band and original finite norm of §7.
+There are two distinct uses of reflection. Both permit a further
+restriction of the original strict source before selection,
+including its remainder after the two original difference-axis cuts.
+Neither forces the remaining source to concentrate.
+
+### A selected part of the genuine positive sum row
+
+For the true \(S=2x+h+k\) use unordered books with **distinct**
+endpoints, addressed by the smaller one \(u<S/2\): the book is
+\(\{u,S-u\}\). Let \(R(S)\) denote their count. The source word's
+books are its actual outer and inner pairs
+\(\{x,x+h+k\}\), \(\{x+h,x+k\}\). A strict word has both books
+and they are different. As in §7, select one actual set of books
+per \((B,H,S)\), not separately for different words. Apply (12)
+to its size and its smaller-endpoint counts in the same physical
+partition. The entire source touching the selected family is paid,
+with the same two parameter choices in (15). In particular one may
+take all the books in the \(\lfloor H^\mu\rfloor\) most populated
+cells of each true sum row, ties settled by smaller cell index.
+
+Indeed, two distinct smaller endpoints \(u<v<S/2\) in one cell give
+two complete ordinary difference books \((u,v)\) and
+\((S-v,S-u)\), at the **same** \(d=v-u\in(0,J)\). The first
+one is the lower one, so the two books recover \(S\) and the input
+pair up to order. Their intervals are disjoint. Thus the local
+square sum over true sum rows is bounded by (13), including
+\(O(N^2)\) for identical books. The global
+\(\sum_S R(S)^2\ll Q_B(H)+N^2\) also follows from this map with
+no short-distance cut. Apply (14) to the selected sizes and the
+actual \(R(S)\) in place of \(a_h,r_h\). The auxiliary count is
+ordinary; it does not assign a transposed \(C_\perp\) condition to
+either input or output. Both finite-norm arguments of §7 apply
+unchanged.
+
+This is not the §5 short **book length** test. Here an original
+book may be long; the new short distance is between smaller
+endpoints of two auxiliary books. There is a finite mechanism
+check at \(H=2^{20}\), \(y=51\), in the full squarefree stock
+of 4001 integers. Use \((\theta,\mu)=(.67,.035)\), so
+\(J=2^{67/5}\) and one cell is chosen. The genuine word
+\((34615,306878,608235,880498)\) has \(h=272263\),
+\(k=573620\), \(S=915113\) and cross-shore gcd one. The
+\(h,k,S\) book starts are in cells \((3,56),(3,28),(3,28)\),
+respectively, numbering cells from zero. Their respective
+rows have sizes \(5,64,3\) and selected cells \(0,0,3\).
+These data may be checked by enumerating the squarefree products
+through \(H\) and using \(u^5\ge i^5 2^{67}\) to test the
+lower boundary of cell \(i\). Only the sum selection touches the
+word, and both of its sum books are longer than \(J\).
+This just checks the difference between the selection mechanisms;
+it is not a test of the gcd tails or evidence of asymptotic
+nonempty mass in a specified clock layer.
+
+### Selected representatives at a fixed \((k,S)\)
+
+In the same clock band retain true words with
+\[
+                   r_B(k),\ R(S)\ \ge H^{.2415}.
+\]
+There is **no lower or upper \(Q_B(H)\) gate**. For each actual
+\((k,S)\) choose one subset of representatives from the source,
+identified by their physical least roots \(x\). The choice may
+depend on the realized \(B,H\), but is not changed for different
+pairs of representatives. If \(n\) is the selected count and
+\(n_i\) are the selected counts in physical cells of length
+\(J=H^{.85}\), require
+\[
+                    n^2\le H^{.029}\sum_i n_i^2.              \tag{16}
+\]
+In particular (16) holds for representatives in the
+\(\lfloor H^{.029}\rfloor\) most populated cells of each
+\((k,S)\), with a fixed tie rule. Then the selected original
+count \(Y\) has normalized expected finite norm \(O(V^{-c})\)
+for some fixed \(c>0\).
+
+**The two opposite true translations.** For two selected
+representatives in one real cell let the starts be \(x,x+\Delta\),
+where \(0<\Delta<J\). Write \(v=S-x-k\), so the old lower
+\(k\)-book is \((x,x+k)\), the old upper is \((v,v+k)\),
+and the new lower and upper starts are \(x+\Delta,v-\Delta\).
+The books
+\[
+                         (x,x+k),\quad (v-\Delta,v+k-\Delta)
+\]
+both belong to the genuine translated stock
+\(P_\Delta=A_B(H)\cap(A_B(H)-\Delta)\). Their translates by
+\(+\Delta\) are the new lower and old upper books, respectively.
+They are ordered by their distinct actual starts: the new
+\(h\) is \(h-2\Delta>0\). Their common \(k\), the two starts
+and the actual \(\Delta\) recover \(S=x+(v-\Delta)+k+\Delta\)
+and both original representatives. Physical repetitions across
+the two times do not invalidate the ordinary energy upper.
+Neither of the two original strict masks is transposed onto
+the auxiliary books.
+
+By [the homogeneous translated-stock bound (36)](polylog-friable-energy-sparse-fixed-shape-stars.md#a-true-translated-substock-for-two-representatives-of-one-cell),
+\(E(P_\Delta)\ll H^\xi |P_\Delta|^{8/3}\) on the same
+simultaneous sparse-clock good event. The positive off-diagonal
+in \(\sum_{k,S,i}n_i^2\) is therefore
+\[
+ \ll \sum_{0<\Delta\le J} E(P_\Delta)
+ \ll H^\xi P_B(H,J)\left(\max_{0<\Delta\le J}r_B(\Delta)\right)^{5/3}.
+\]
+This uses the actual short-pair first moment of §5 (with the
+uniform Markov height comparison of §7), not independent
+sampling of the two time layers. On the same good palette the
+upper exponent at the worst clock endpoint, before the
+arbitrarily small fixed slack, is
+\[
+        (1+.85)/3-.0892+(5/3)(1/3-.0892)
+           = .93435555\ldots .
+\]
+The literal diagonal is \(Y\), with no transfer to another
+stock. Since distinct unordered sum books or distinct ordinary
+difference books contribute to \(Q_B(H)\), each of the two
+heavy label menus is \(O(Q_BH^{-2(.2415)})\). There are at
+most \(O(Q_B^2H^{-.966})\) such cells. At the actual \(B,H\),
+Cauchy--Schwarz on the selected sizes and then (16) give
+\[
+   Y^2\ll Q_B^2 H^{-.966+.029}
+                \bigl(Y+H^{.93435556+o(1)+O(\xi)}\bigr).
+\]
+The use of (16) for the top-cell choice is itself finite
+Cauchy--Schwarz on those actual cells. The diagonal is harmless:
+\(Y\ll Q_B\ll N^2\max_{d\ne0}r_B(d)
+ \ll H^{2/3+(1/3-.0892)+o(1)+O(\xi)}\).
+Both \(.93435556+.029=.96335556\) and the diagonal exponent
+with its \(.029\) cost are strictly below \(.966\). Choose the
+fixed slack within these margins. This gives \(Y/Q_B\ll H^{-c'}\)
+on the good event. Integrate the **original** \(Q_B\,d\nu/X_B\);
+exceptional palettes are charged only to the original positive
+source integral. No expectation for a collision is substituted
+for \(Q_B\) or for \(X_B\).
+
+This uses a physical short *translation between two representatives*
+of one actual \((k,S)\), not a short difference of the original
+word. Nor is it the earlier translated-stock gate on the
+multiplicity \(r_B(\Delta)\), or an assumption of large gcd or
+overlap between the representatives. At the nominal \(Q_B\)
+exponent \(.8187\), the explicit direct affine shape cost for
+\(\lfloor H^{.029}\rfloor\) intervals of length \(H^{.85}\)
+would leave the relative exponent
+\(.8187-.966+.029+.85(1/3-.1784)>.0133\),
+with no numerical use of its symbolic saving. The two-time
+bound above applies instead to the selected physical start
+set. There is no conclusion that all representatives in a
+cell, or in the globally dispersed remainder, satisfy (16).
+S01 remains open.
