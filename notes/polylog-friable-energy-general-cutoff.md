@@ -379,3 +379,142 @@ benchmark via the same interpolation with \(I_2\). This does
 not compare to arbitrary later iterations of the
 inverse-bootstrap argument, nor give numerical values for the
 gain or prove S01.
+
+## 7. Factorized conductor moments in the padded receiver
+
+Keep the same \(K=3/2\), \(\gamma=1/6\), and the same \(k,\tau\)
+as in §6. Suppose the existing frozen full-stock energy estimate is
+\(I_4(H,y)\ll H^{1-\eta+o(1)}\), \(0<\eta<1/4\); we may use
+\(\eta\ge\theta_*\tau\) by the strict fourth-moment improvement
+in the [inverse bootstrap](polylog-friable-energy-inverse-bootstrap.md).
+For a fixed integer \(j\ge2\), put
+\[
+ B=\frac{(1-1/j)\eta}{4-3\eta},\qquad
+ a=(2s-3)\tau,\qquad n=2s-3,\qquad c=\frac23 .
+\]
+For every fixed \(s\ge3\) the gain below \((2s-1)/3\) in \(I_{2s}\)
+can be any fixed number strictly below
+\[
+ G_s(\eta,j)=
+ \begin{cases}
+  \theta_*(a+B), & a+B\le c,\\[2mm]
+  \displaystyle \theta_*c\left(1+\frac{a+B-c}{nk}\right),
+          & a+B>c .
+ \end{cases}                                                   \tag{26}
+\]
+In particular a gain strictly below \(G_s(\eta,j)/(s-1)\)
+feeds back into the same frozen fourth moment. The \(j\to\infty\)
+value of \(B\) is interpreted only through strict bounds and a
+sufficiently large **fixed** \(j\). No lower bound for the
+external \(\tau\) is supplied.
+
+### Complete moments on the same conductor bank
+
+Use the actual positive product polynomial \(P\) of §6, and mark
+the actual largest root by a divisor \(q\in[Q,yQ]\), \(Q=H^\theta\).
+The original equality determines that root from the other
+\(2s-1\) physical roots. We use a positive product overcover of
+the other slots in the marked congruence, not a pointwise
+comparison of Fourier polynomials.
+
+At fixed \(D\asymp d\), apply the primitive bound for \(n\)
+factors, leaving the same two factors for the actual complete
+second moment. The
+[factorized conductor bound (1)](polylog-friable-energy-factorized-conductor-second-moment.md)
+is on that entire moment over actual smooth \(d\asymp D\),
+including its physical diagonal and all nonunit cases:
+\[
+ \sum_{d\asymp D}\frac1d\sum_{u\bmod d}|P(u;d)|^2
+             \ll H^{2/3+o(1)}D^{-B} .
+\]
+It applies with the cutoff fixed, for polynomial \(D\) up to
+\(H^{1/3}\), to the same positive polynomial of support
+height \(H^{1+o(1)}\) and subpower weights. Its proof uses the
+assumed previous \(\eta\) at shorter polynomial heights.
+For each actual \(d\), there are at most
+\(H^{o(1)}(Q/D)^{1/3}\) allowed multiples \(q\), by counting
+their genuine smooth cofactors. Thus for \(d\ge q^\lambda\),
+with fixed \(\lambda>0\), the contribution at \(D\) is bounded by
+\[
+          H^{p+o(1)}Q^{-c}D^{c-a'-B},
+          \qquad p=\frac{2s-1}{3},\quad a'=n\tau'.                \tag{27}
+\]
+The factor \(D/Q\) in this ledger is from the complete sum
+at actual conductor \(d\) and the original \(1/q\). The
+genuinely small conductors cost \(H^{p+o(1)}Q^{-c(1-\lambda)}\)
+as before, without invoking the factorized estimate.
+Consequently the gain is any strict margin below
+\(\theta\min(a'+B,c)\), taking \(\lambda\) sufficiently small
+and fixed, and then \(H\) sufficiently large.
+The all-small physical roots cost \(H^{p\theta+o(1)}\), which
+is smaller since every chosen \(\theta<1/3\) and the gain
+is at most \(2/9\).
+
+For \(a+B\le c\), take \(\theta<\theta_*\) and approach it
+with strict fibre margin. Otherwise take
+\(\ell=(a+B-c)/(nk)\), \(\theta=\theta_*(1+\ell)\)
+and \(\tau'=\tau-k\ell\) by §6. This use of padding is allowed:
+\(0<\ell<\tau/k\), \(\tau'=(c-B)/n>0\), and
+\(\theta< (2/7)(1+1/42)<1/3\), using \(k\ge7\) and
+\(\tau\le1/6\). The fibre inequality in §6 has strict margin
+for any such fixed \(\ell\) and fixed \(\lambda>0\); the
+separate smallness conditions there were for its former
+three-band ledger. Now \(a'+B=c\), and (27) and the
+small-conductor term prove (26). A logarithmic sum of dyads
+is absorbed by the fixed slack. Neither the fourth-moment
+feedback nor this padding changes the clock's inventory or
+its normalizer.
+
+### A strict comparison in the saturated range
+
+For \(a\ge c\), (26) with \(j>4/(3\eta)\) strictly improves
+the §6 **one uniform high-band saving** receiver, even if
+its middle/high split is reselected and the uniform
+off-diagonal saving is taken as large as that bound can
+possibly allow. Here is a direct comparison rather than
+an estimate of an unspecified constant in the old proof.
+
+On the original product stock, \(\sum_{d\asymp D}C_d
+\ge H^{2/3-o(1)}D^{-1/3}\) at each fixed polynomial
+\(D=H^\kappa\) used there. Indeed, take at least
+\(D^{1/3-o(1)}\) odd smooth integers \(\le D\), and
+multiply each by a power of 2 to put it in \([D,2D)\).
+This is injective by the odd part. For each resulting
+actual \(d\), take ordered, distinct smooth multiples
+\(d u,d v\le H\). There are
+\((H/D)^{2/3-o(1)}\) such pairs, and each physical root
+has product-cover weight at least one. Thus a uniform
+off-diagonal saving \(\delta\) in (23), with high band
+starting at \(Q^{\lambda_0}\), is at most
+\(\theta\lambda_0/3\) (use the first actual dyad).
+This is only a ceiling on that complete congruence sum;
+it is not a lower estimate for the desired energy.
+
+Write \(\theta=\theta_*(1+\ell)\),
+\(C=1+(a-c)/(nk)\), and \(R=nk\ell-(a-c)=c-a'\).
+For \(R\le0\), the old gain is at most the principal
+\(\theta c\le\theta_* Cc\), strictly below (26).
+For \(R>0\), the middle-band and uniform high-band terms
+of §6 bound its gain from above by the smaller of
+\(\theta(c-\lambda_0 R)\) and \(\theta(c-R+\lambda_0/3)\).
+These two affine bounds give, even with arbitrary split,
+\[
+             G_{\rm old}\le
+             \theta\left(c-\frac{R^2}{R+1/3}\right).
+\]
+Since \(\theta/\theta_*=C+R/(nk)\), for \(0<R\le B\)
+this is strictly less than (26). For \(R>B\) the
+difference is still strictly positive: \(C\ge1\) and
+\[
+  \frac{C R}{R+1/3}>\frac{B}{B+1/3}>2B
+          >\frac{\tau}{k}\ \ge\ \frac{c}{nk}.
+\]
+Here \(B<1/6\) and \(B>\eta/4\ge\theta_*\tau/4=\tau/(2k)\).
+The strict comparison extends to the compact parameter
+range \(0\le\ell\le\tau/k\) used for this budget, so it
+leaves fixed slack when choosing a valid exponent.
+This comparison does not rule out other bounds on the
+off-diagonal sum with a varying saving at each \(D\), or
+a new estimate using how actual fourth-root marks weight
+the conductors. Nor does it give a numerical endpoint for
+any specific prime-clock range or prove S01.
