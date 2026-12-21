@@ -358,3 +358,101 @@ whole-shore conditions of that note. These are comparisons of
 the proved numerical gates, not assertions that those
 particular bins are populated. General long-span words
 and S01 remain open.
+
+### Unequal physical axes: a bound for the product of the two gaps
+
+The two gaps need not both fit the short-span scale. On the same
+clock band and the same original normalization, there is a fixed
+\(\delta_1>0\) such that the positive source with
+\[
+                   hk\le H^{1.244+8b+\delta_1}
+\]
+has normalized expected height integral \(O(V^{-c})\).
+No \(Q_B\) gate, lower row multiplicity, or preset center is used.
+Partition only the longer physical gap into ordinary upper dyads.
+By positive enlargement it suffices to compare genuine short and
+long gap bounds \(J=H^\mu\le K=H^\nu\) with
+\(\mu+\nu=1.244+8b+2\delta_1\), \(\nu\le1\).
+In detail, cap the original long dyad's upper endpoint at \(H\).
+If it is below the square root of the desired product \(JK\),
+enlarge both bounds to that square root. Otherwise enlarge the
+short bound to \(JK\) divided by that upper endpoint; the extra
+\(\delta_1\) absorbs the dyadic factor of two. Taking
+\(2\delta_1\le .001\) gives \(.484\le\mu<.943\) uniformly.
+There are only logarithmically many initial dyads.
+
+**Count the two complete books in the original word.**
+Put \(g=\min(h,k)\) and \(\ell=\max(h,k)\), so the two actual
+books for this count are \((x,x+g)\) and
+\((x+\ell,x+\ell+g)\). This is a change of counting order
+only: if \(g=k\), the original cross-coprime gate is not
+transposed or inferred for these books. The first book
+supplies the actual nonzero \(g\). Once its two roots
+and the start of the other book are chosen, the other
+root and both original physical gaps are determined.
+Use true dyads with the two book maxima in \([R,2R]\) and
+\([T,2T]\), respectively, so \(R\le T\le H\) for dyadic
+lower endpoints. Retain the same actual pair-gcd cut as
+above, chosen again after the fixed saving.
+
+When \(R>2J\), the two roots of the first book are comparable
+to \(R\), and those of the other book to \(T\). The count of
+possible first books in the deterministic full frozen stock
+is at most \(V^{o(1)} R^{1/3}J^{1/3}\), by the ordinary
+stock and physical interval bounds. If \(R\ge H^{.99}\),
+instead compare the adjacent length-\(J\) cells in the two
+shells \([R/2,R]\) and \([R,2R]\). Pairs with \(0<g\le J\)
+are counted by \(O(\sum_I N_I^2)\), with the same bounded
+overlap argument (the diagonal is harmless for this upper).
+The true resolution exponent is in \([.04,.53]\) for large
+\(V\), uniformly, so mixed-cell Theorem 1 with \(m=1\)
+saves a fixed \(H^{-\epsilon}\) on that first-book count.
+The second book's start is in the actual interval
+\([x,x+K]\) intersected with its physical \(T\)-shell.
+Its count is at most \(V^{o(1)}\min(K,T)^{1/3}\); the other
+root is its true translate by \(g\). Thus no independent
+first moment for the second axis is being multiplied.
+
+The literal squarefree union price for these books is at
+most \(V^{o(1)}R^{-2s_b}T^{-2s_b}H^{6s_b\zeta}\), as above.
+The crude bound before the gcd debit, divided by
+\(H^{1/3-4s_b}J^{1/3}K^{1/3}\), is at most
+\[
+       (R/H)^{1/3-4s_b}(R/T)^{2s_b}.
+\]
+This pays \(2J<R<H^{.99}\) with fixed slack, while the
+large-\(R\) segment uses the mixed-cell saving.
+
+**Short first books and the actual original denominator.**
+If \(R\le2J<T\), the first two true roots are at most \(4J\).
+They need not be comparable to each other. Summing their
+separate weights \(n^{-s_b}\) over their actual heights
+costs at most \(V^{o(1)}J^{2/3-2s_b}\) by Rankin and
+dyadic summation. The second book costs at most
+\(V^{o(1)}\min(K,T)^{1/3}T^{-2s_b}\) with its two
+literal root weights; this is at most \(V^{o(1)}K^{1/3-2s_b}\).
+The shared flag correction is still just \(H^{6s_b\zeta+o(1)}\).
+The ratio to the displayed common budget before that debit
+is now \((J/H)^{1/3-4s_b}(J/K)^{2s_b}\), again a fixed
+saving. If \(T\le2J\), all four actual roots are at height
+at most \(4J\). The old absolute annealed estimate (3)
+has the same bottom-height slack as above, since
+\(\mu\le(.622+4b+\delta_1)\).
+
+The common budget's announced height exponent is
+\(.748+2\delta_1/3\). Choose \(\delta_1,\zeta\) after
+the uniform mixed-cell saving and the fixed medium and
+small-height slack. All partitions cost only \(V^{o(1)}\).
+For the good counts use \(Y_B/X_B\le Y_B\) before taking
+expectation; for the actual bad gcds keep the original
+normalized \(Z^*\) comparison. The same finite \(H,t\)
+integration as above proves the claim.
+
+For example at \(b=.0669\), the longer physical axis can
+be macroscopic and the shorter bound crosses exponent
+\(.7792\), without invoking a thick row. This covers a
+shape not covered by the preceding short-span condition,
+and is not the old short-quotient estimate with an actual
+thick row. The comparison is of gates, not an assertion
+that any specific dyad is populated. The large-product
+remainder and the original S01 statement are not proved.
