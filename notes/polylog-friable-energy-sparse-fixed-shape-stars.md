@@ -5222,3 +5222,110 @@ The uniform stock estimate does not permit a separate free
 choice for each word. This lemma does not force such residue
 concentration in the long thick layer, does not claim a gain
 of the required size at \(b=.0669\), and does not prove S01.
+
+### Return the varying third axis from a complete actual shore
+
+Keep the original finite normalization, the squarefree and
+macro/gcd cuts of the two-axis whole-shore return, and
+\(t=L^{-b}\), \(0\le b\le1/8\). In an actual bin let
+\(u_1\le u_2\le u_3\) be lower multiplicity exponents of the
+three ordinary axes, with sufficiently fine fixed dyad width.
+Let \(Q_B(H)\le H^e\); as before all strict inequalities below
+use fixed slack. Put \(s_b=2b/3\) and
+\(A_b=s_b(2u_0-13\zeta)\). A relative payment in this bin is
+\[
+                      e<2u_2+2u_3-u_1+A_b ,
+\]
+with the harmless diagonal requirement \(e<2(u_2+u_3)\).
+For \(e\ge\lambda\) in the nonthin bins of the preceding
+first-moment test this requirement is automatic: the ambient
+stock upper uses \(\alpha_b=1/3-s_b\), so \(u_1\) is at least
+\(e-2\alpha_b\) up to small bin errors, which exceeds \(A_b\).
+This changes which books make up a shore. It does not simply
+return an unknown label using the earlier fixed-axis encoding.
+
+**Three actual coordinate checks.** Fix in the cell the two
+true labels at \(u_2,u_3\), and group each word into its two
+books of the *remaining* axis. Use the physical roles
+\((x,x+h,x+k,x+h+k)\) and let the next representative have
+first root \(x+\Delta\), \(\Delta>0\).
+* For fixed \((h,S)\), the physical roots are
+  \((x,x+h,S-h-x,S-x)\).
+  The two varying \(k\)-books are the first and third roles,
+  and the second and fourth roles. Each moves by
+  \((+\Delta,-\Delta)\); its true label changes from
+  \(k_1\) to \(k_1-2\Delta\).
+* For fixed \((k,S)\), the roots are
+  \((x,S-k-x,x+k,S-x)\).
+  The two varying \(h\)-books are the first and second roles,
+  and the third and fourth roles. They move by
+  \((+\Delta,-\Delta)\) and their true labels change from
+  \(h_1\) to \(h_1-2\Delta\).
+* For fixed \((h,k)\), group into the sum-books of the first
+  and fourth roles, and the second and third roles. Both
+  translate by \((+\Delta,+\Delta)\); the sum changes from
+  \(S_1\) to \(S_1+2\Delta\).
+
+In each case the complete role-labelled shore alone gives
+\(\Delta\) and the two genuine third-axis labels at their
+respective times. Returning one actual first-time book of
+that label in the other shore, with bounded physical role
+choices, thus determines the second book there. This recovers
+both original words, not words with transposed coprimality.
+No further split by the actual third-axis value is made.
+Its ordinary upper multiplicity bound at the recovered label
+is \(H^{u_1+\text{bin width}}\) and survives palette shrinking;
+no lower gate at that label is needed in the comparison.
+
+The two aligned seed pairs have true difference \(\Delta\).
+In the opposite-motion case the crossed pairs
+\((a,b-\Delta)\) and \((a+\Delta,b)\) have the same absolute
+difference, nonzero when the eight roots are distinct. In
+the parallel-motion case the crossed pairs have the same
+positive sum. Numerical coincidences and the diagonal have
+\(O(Y)\) cost as above, since all four physical roles at a
+fixed cell have slope \(+1\) or \(-1\) in \(x\).
+
+**Unchanged erasure and normalized count.** Color the two
+third-axis book groups oppositely in one common fair
+coloring, exempting only the actual shared primes of each
+original word as before. This is a filter on the original
+coprime source, not a new coprimality gate. There is at most
+\(12\zeta\log H\) log support across the two colors of the
+pair, charged to the combined exemptions. With the complete
+seed and one actual opposite book returned, the other
+hidden book has fresh log mass at least
+\((2u_0-13\zeta-a_{C'}-m_{C'})\log H\), with the same
+aligned and crossed across-time gcd sums. Use one exact
+erasure. The two true seed projections have the existing
+marked finite \(Q_B/X_B\) budgets. Choosing the better side
+and bounding by the average of the two costs gives the
+same negative coefficient on the sum of the marks as above;
+the constant exponent is now \(u_1-A_b\).
+This is an absolute normalized collision bound on each real
+height dyad, not a pointwise divisor estimate for \(Q_B\).
+
+The cell menu is still \(O(Q_B^2 H^{-2(u_2+u_3)})\).
+Apply real same-cell Cauchy to the colored source and use
+\(Q_B\le H^e\) and the original
+\(\int Q_B\,d\nu/X_B\le1\). The normalized collision
+target is \(2u_2+2u_3-e\), proving the asserted condition.
+The separate \(O(Y)\) term is paid under the stated diagonal
+requirement. Only after this comparison recover the original
+\(Y\) by fair color averaging, at subpower cost. Both the
+literal erased support and the finite \(X_B\) are the same
+as in the preceding return.
+
+For a strict new numerical range take \(b=.092\), \(e=.7512\),
+and \((u_1,u_2,u_3)=(.2074,.2090,.2092)\).
+Here \(A_b=.12252008\), so the new threshold is \(.75152008\);
+the former fixed-axis threshold is \(.74992008\), and the
+thin-axis cutoff \(e-2\alpha_b=.2072\) is below \(u_1\).
+The inequalities have uniform slack on a sufficiently small
+fixed time interval about \(.092\) (for example
+\([.09195,.09205]\) with sufficiently fine bins and actual
+lower \(Q_B\) near \(H^e\) for the thin-axis comparison).
+This is anisotropic noncontainment of the numerical conditions,
+not an asymptotic existence or coverage assertion. It does
+not pay the balanced high-\(Q_B\) term, the whole time interval
+of the original clock, or S01.
