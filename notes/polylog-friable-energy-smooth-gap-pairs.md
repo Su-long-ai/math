@@ -1772,3 +1772,124 @@ In particular a signed congruence between two divisors of
 \(x\) is not the positive condition \(r\mid x/q-1\), and this
 mark is not known to be forced in general. S01 remains open.
 
+## 14. A uniform rough-modulus cap for actual residue menus
+
+Keep the squarefree stock \(A_B(H)\), the frozen cutoff
+\(y=L^{3/2}\), and the actual Bernoulli time \(t=L^{-b}\).
+Write \(s=2b/3\), \(\alpha=1/3-s\), and \(c_2=1/3-2s\).
+In the numerical applications below \(b\in[.0669,.0671]\).
+All heights lie in \(V^{a_0}\le H\le V\) with fixed \(a_0>0\),
+and the finite measure and normalizer are the original
+\(d\nu(H)=H^{-.748}dH/H\) and \(X_B\).
+
+For every fixed \(C_0,\epsilon,A_0>0\), outside a palette event
+of probability \(O(V^{-A_0})\) at each such time, one has
+simultaneously for all these heights, all \(q\le H^{C_0}\)
+whose prime divisors exceed \(y\), and all \(a\bmod q\),
+\[
+ \#\{n\in A_B(H):n\equiv a\bmod q\}
+ \ll H^\epsilon(1+H^\alpha q^{-1/3}).                      \tag{14}
+\]
+Any nonunit class for \(q>1\) is empty. The modulus need not
+be prime, squarefree, or chosen independently of the actual
+palette. The scale bound on \(q\) is fixed before the moment
+order is chosen.
+
+**Literal fresh support in a true residue class.**
+Take a fixed ordinary moment of the count for a predetermined
+\(H,q,a\). At each step let \(P\) be the product of the preceding
+actual roots, and fix the exact \(D=(n,P)\) from its divisor
+menu. This costs \(V^{o(1)}\) choices at fixed order. All roots
+are squarefree, so the still-unpaid support is exactly that of
+\(u=n/D\). Since \(q\) contains no allowed prime, \(D\) is a
+unit modulo \(q\) and \(u\equiv aD^{-1}\pmod q\), with
+\(u\le H/D\). No progression for an unrestricted residue is
+substituted.
+
+On a dyad \(U\le u<2U\), the complete unweighted frozen
+unit-progression count is \(V^{o(1)}(1+U/q)^{1/3}\) by the
+true smooth-prefix argument in the
+[primitive envelope](polylog-friable-energy-primitive-envelope.md#1-two-basic-controls-proved).
+Its literal fresh price \(t^{\omega(u)}\) is at most \(U^{-s}\),
+since \(u\) is squarefree and all its primes are at most \(y\).
+Sum the actual dyads: those below \(q\) cost \(V^{o(1)}\), and
+those above \(q\) cost \(V^{o(1)}(H/D)^\alpha q^{-1/3}\), since
+\(\alpha>0\). The term \(1\) in (14) retains the short classes.
+Multiplying these sequential bounds counts the literal union
+of present flags once, including repeated roots in the
+moment. Using \((H/D)^\alpha\le H^\alpha\) gives the fixed
+moment upper with base \(1+H^\alpha q^{-1/3}\). The integer
+cutoffs, moduli and residue classes have a polynomial menu in
+\(V\). A sufficiently large fixed Markov order gives (14)
+with the stated exceptional probability. No simultaneous
+assertion across different time laws is needed.
+
+Consequently an arbitrary set of at most \(q^\eta\) residue
+classes costs at most \(H^\epsilon q^\eta(1+H^\alpha q^{-1/3})\),
+even if the set is selected from the actual \(B,H\). For
+\(q\asymp H^{1/16}\), \(\eta=.30\), this is
+\(H^{\alpha-1/480+\epsilon}\). It extends the stock statement
+in the
+[short residue progression argument](polylog-friable-energy-sparse-fixed-shape-stars.md#short-residue-progressions-at-the-upper-end-of-the-sample-clock):
+there is no progression requirement on the residue set, no
+lower cutoff on the roots, and the saving is explicit. The
+proof uses the existing fresh-support method but keeps the
+physical modulus in the *unweighted* count before pricing
+the fresh quotient. Substituting the ordinary index-length
+cap \((H/q)^\alpha\) would lose this improvement.
+
+**A menu on the actual difference, without a row gate.**
+At each realized \(B,H\), choose one admissible
+\(q\asymp H^\theta\) and one set \(C\) of at most \(q^\eta\)
+residues. Restrict the ordinary nonzero difference word
+count to \(h\bmod q\in C\); a further restriction
+\(0<|h|\le J\) is allowed. These are restrictions on the
+*original* \(h\), not on an alias or a transposed axis.
+Fix one actual endpoint of a first book. For that endpoint
+the other true endpoint has a translated residue menu of
+the same size, so (14) and the actual stock bound give
+\[
+ I_C:=\sum_{\substack{h\ne0\\h\bmod q\in C}}r_B(h)
+ \ll H^\epsilon H^\alpha q^\eta(1+H^\alpha q^{-1/3}),
+\]
+with rescaled arbitrary fixed slack. The ordinary
+[two-form cap](polylog-friable-energy-sparse-fixed-shape-stars.md#20-a-fixed-shape-cap-without-pair-gcd-or-lower-root-cuts)
+is \(r_B(h)\ll H^{c_2+\epsilon}\) uniformly for \(h\ne0\)
+in the same palette: the forms \(x,x+h\) are distinct and
+no pair-gcd or lower-root gate is imposed. Thus the restricted
+ordinary nonzero second moment, and in particular the
+corresponding original \(C_\perp\) subcount, are at most
+\[
+ H^\epsilon\big[
+ H^{\alpha+c_2+\theta\eta}
+ + H^{2\alpha+c_2-\theta(1/3-\eta)}
+ \big].                                                     \tag{15}
+\]
+Only one actual menu at a given \(B,H\) is used; uniformity
+does not add the bounds for freely many selected menus.
+
+At \(b=.0669\) (the worst endpoint in this band), the two
+examples are
+\[
+\begin{array}{c|c|c}
+(\theta,\eta)&\text{upper exponent in (15)}&\text{original payment}\\ \hline
+(.16,.30)&.816266667\ldots& Q_B(H)\ge H^{.81865}\\
+(.54,.18)&.7388&\text{no \(Q_B\) gate}.
+\end{array}
+\]
+The first exponent is also below \(.81715\) for the indicated
+short-difference subcount if it is restricted to this actual
+menu. It is not a bound for all short differences. For
+comparison, retaining only \(q^{-\alpha}\) in place of
+\(q^{-1/3}\) in this same first-book/mate budget gives no
+saving over the unconstrained bound \(2\alpha+c_2\) in the
+first example (the menu exponent exceeds \(\alpha\)), and
+gives \(.762884\) in the second, above \(.748\).
+The relative example uses \(Y/Q_B\) on the given actual
+lower gate, not an assumed pointwise row gate. The absolute
+example uses \(X_B\ge1\). On exceptional palettes only the
+original \(Y/X_B\) is charged:
+\(Y\ll Q_B\) and \(\int Q_B\,d\nu/X_B\le1\), and the good
+event is simultaneous in the height. The estimates do not
+show that a general thick family has a small residue menu.
+S01 remains open.
