@@ -1893,3 +1893,130 @@ original \(Y/X_B\) is charged:
 event is simultaneous in the height. The estimates do not
 show that a general thick family has a small residue menu.
 S01 remains open.
+
+### Arbitrary moduli and two physical axes on one modulus
+
+The one-axis bound (15) in fact holds for any integer
+\(1\le q\le H^{C_0}\), with the same exponents. For two
+axes, let \(I,J\subseteq\mathbb Z/q\mathbb Z\) range over
+residue menus for any two of the genuine \(h,k,S\), where
+\[
+ (a,a+h,c,c+h),\quad c=a+k,\quad S=a+c+h,\qquad h,k>0.
+\]
+Keep the original strict condition
+\(\gcd(ac,(a+h)(c+h))=1\). On the same good-palette
+basis, the two-axis subcount is at most
+\[
+ H^\epsilon |I||J| H^\alpha
+        (1+H^\alpha q^{-1/3})(1+H^{c_2}q^{-1/3}).             \tag{16}
+\]
+One common \(q,I,J\) may be selected for each actual \(B,H\);
+there is no sum over independently selected moduli or menus
+for individual books.
+
+**Unit classes and the exact nonunit parts.**
+The proof of (14) works for a unit residue of **any** \(q\):
+the current physical root and hence its overlap divisor with
+the previous support are units, whether or not \(q\) contains
+allowed primes. Run the moment at all integer cutoffs
+\(1\le Z\le V\) and all \(q\le V^{C_0}\), with \(V^\epsilon\)
+slack, to obtain the unit-class bound
+\(V^\epsilon(1+Z^\alpha q^{-1/3})\) on a polynomial menu.
+This also handles submacro cutoffs after division; at a
+macro \(H\) the \(V^\epsilon\) losses are absorbed into
+arbitrarily small fixed \(H\)-power slack.
+
+In an arbitrary class \(a\bmod q\) put \(d=(a,q)\).
+Every actual root is \(n=dv\), with \(v\) in the one unit
+class \(a/d\bmod q/d\). In the nonempty case \(d\) is
+squarefree and allowed. Count \(v\) in the same actual
+stock up to \(H/d\), dropping the mandatory \(d\)-flags
+only to upper bound the count. This is not a change of
+law or a separate flag payment. The resulting bound is
+\[
+ V^\epsilon(1+H^\alpha q^{-1/3}d^s).
+\]
+For a true difference \(y_1-x\equiv i\bmod q\), split by
+the exact \(d=(y_1,q)\mid q\). Then \(x\equiv-i\bmod d\);
+the penalty from its gcd \((i,d)\le d\) gives the upper
+\(V^\epsilon(1+H^\alpha d^{-\alpha})\) for \(x\).
+Given \(x\), the \(y_1\) class has gcd exactly \(d\) whenever
+it is compatible with this split. Multiply the two bounds:
+\(d^{s-\alpha}\le1\) and \(q^{-1/3}d^s\le1\) remove all
+extra factors. Sum divisor-many \(d\)'s and the one true
+residue menu. This recovers \(I_C\) and (15) without
+roughness. The identical first-pair bound for a sum uses
+\(x\equiv i\bmod d\) instead; the ordinary positive-sum
+two-form cap handles its row.
+
+**The remaining true book after one actual anchor.**
+If one axis is \(h\), use the two original \(h\)-books.
+Both are primitive by the original cross-shore condition.
+After the actual anchor is recovered, a \(k\)-residue fixes
+the other lower root by adding or subtracting \(k\), and an
+\(S\)-residue fixes it by subtracting the anchor upper root
+from \(S\). For the pair \(k,S\), use the two books at the
+true sum \(S\), namely \((a,c+h)\) and \((c,a+h)\). These
+are also primitive by the original condition; a \(k\)-residue
+fixes the other lower root from the anchor's actual lower
+root. These are bounded role choices in the same original
+word, not a transposition of its coprimality gate. If the
+two \(h\)-books are exchanged for counting a \(k\)-menu,
+use its negative in that orientation. No division by \(2\)
+modulo \(q\) is required.
+
+In the resulting hidden affine book \(n_1,n_2\), both
+\(d_i=(n_i,q)\) are known in its actual lane. Drop the
+mandatory \(d_i\)-flags as above. The two stripped roots
+are units modulo the **whole** \(q\), by squarefreeness,
+and are coprime to each other. In a fixed moment for this
+deterministic lane, let \(e_i\) be their exact overlaps
+with the preceding stripped roots. These divisor menus
+are subpower. The \(e_i\) are coprime to each other and to
+\(q\). With \(D=e_1e_2\), the starts lie in one class
+modulo \(qD\). In a dyad \(U\) of the smaller **physical**
+root, the true interval for starts has length \(O(U)\).
+After dividing that root by \(d_i e_i\), the progression
+still has \(O(1+U/(qD))\) indices. If \(U<qD\) the count
+is \(O(1)\). Otherwise multiply its full frozen smooth
+cap by the literal fresh price at most
+\(V^{o(1)}(d_1d_2)^s D^s U^{-2s}\). Since \(s<1/3\) and
+\(c_2>0\), the product is at most
+\(V^{o(1)}(d_1d_2)^s H^{c_2}q^{-1/3}\).
+Dyads and the fixed moment give the uniform hidden cap
+\(V^\epsilon[1+(d_1d_2)^s H^{c_2}q^{-1/3}]\).
+Only polynomially many physical labels, moduli, lanes and
+cutoffs are tested. The original positive subcount, not
+this enlarged comparison, pays the exceptional palettes.
+
+Choose as anchor the book with larger product of endpoint
+gcds with \(q\). Count its endpoint of larger gcd \(d_x\)
+first, at cost \(V^\epsilon(H/d_x)^\alpha\), summing
+divisor-many \(d_x\mid q\). Its partner residue is given by
+the anchor-axis menu, with known gcd \(d_y\le d_x\).
+After the two actual anchor roots are known, the other
+menu fixes the hidden lane as above and
+\(d_1d_2\le d_xd_y\). The product left to pay is
+\[
+ (H/d_x)^\alpha
+ (1+H^\alpha q^{-1/3}d_y^s)
+ (1+H^{c_2} q^{-1/3}(d_xd_y)^s).
+\]
+The largest possible divisor factor after expansion is
+bounded by \(d_x^{3s-\alpha}\le1\), as
+\(\alpha\ge3s\) for \(b\le1/8\). All terms obey this
+payment, proving (16) on the stated time band.
+
+At \(q\asymp H^{1/16}\) and \(|I|,|J|\le q^{.30}\)
+the worst exponent is \(.817433333\ldots\), which pays
+on the actual \(Q_B(H)\ge H^{.81865}\) gate. At
+\(q\asymp H^{.54}\) and \(|I|,|J|\le q^{.25}\) it is
+\(.7316<.748\), with no \(Q_B\) gate. Using either menu
+alone in this section's single-axis bound would give,
+respectively, \(.819516666\ldots\) and \(.7766\).
+The same-\(X_B\) integrations are those of (15), with
+no assumption on an actual row dyad. The two restrictions
+are on physical axes, not on prescribed root-slot residue
+sets or on anchored divisibilities of those axes. The
+bound does not imply that a general family lies in either
+kind of menu. S01 remains open.
