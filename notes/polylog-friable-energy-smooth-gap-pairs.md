@@ -1132,3 +1132,136 @@ it does not verify a thick dyad, a typical palette or
 an asymptotic geometric condition. If all complementary
 readings lack such divisors as well, this argument
 provides no payment. S01 remains open.
+
+## 10. Two coprime old pieces on the same true book
+
+Keep §9's actual matching address \(m\) and complementary
+reading \(\ell>0\) on one physical book. Require actual
+coprime \(B\)-supported divisors \(d_1\mid m,\ d_2\mid\ell\),
+of size at least \(H^{v_1},H^{v_2}\), respectively, for
+fixed positive \(v_1,v_2\). The two divisors are on the
+**same** seed book. Put \(\theta=v_1+v_2\) and require
+\(\theta<\inf_b(1+\rho)^{-1}\) for §8. Neither individual
+divisor need reach the respective §8 or §9 sample threshold.
+
+For each fixed \(\varepsilon>0\), the same-clock good-event
+bound on the first squared arm of §9 now has exponent
+\[
+ P_{\rm joint}
+      =2\alpha-\theta B_j+\alpha v_2
+                  +\max\{0,(1-v_2)/3-4b/3\}
+\]
+up to \(\varepsilon\). In particular \(P_{\rm joint}<\lambda\)
+pays this part with no \(Q_B\) gate, and
+\(P_{\rm joint}<e_-\) pays it on the actual lower gate
+\(Q_B(H)\ge H^{e_-}\). There is no actual row-size or
+minimum-root gate. On the active local branch the criterion
+for absolute payment is the single inequality
+\[
+          B_jv_1+(B_j+2b/3)v_2 > 1-8b/3-\lambda.
+\]
+Replace \(\lambda\) by \(e_-\) for the high-\(Q_B\) criterion.
+Thus the total is not an intersection of two separately
+payable estimates.
+
+**One signed congruence for the original seed.** Independently
+truncate each actual divisor by a prime prefix at its stated
+scale. The retained parts remain coprime, and their product
+\(q\) is \(B\)-supported in
+\([H^\theta,y^2H^\theta]\). If \(u,v\) are the roots of the
+book, the difference divisor says \(u\equiv v\) and the
+sum divisor says \(u\equiv -v\), on their respective moduli.
+The roles swap when the matching address is a sum.
+The true CRT multiplier \(\sigma\) is a unit modulo \(q\)
+with \(\sigma^2=1\). At a fixed actual \(q\) there are
+at most \(2^{\omega(q)}\) sign allocations: its entire
+prime power occurs in just one of the two coprime parts.
+This bound is subpower, including when \(2\) occurs.
+For each allocation the true residue counts satisfy
+\(\sum_r f_q(r)f_q(\sigma r)\le\sum_r f_q(r)^2\).
+Multiplication by the unit is a permutation of **all**
+residue classes; neither root has to be a unit in this
+first-moment upper.
+
+Thus apply (6) once on the actual combined \(q\)-bank,
+with no separate divisors' menu and no new flag conditioning.
+The first moment of the marked books is
+\(\ll V^{o(1)}H^{2\alpha-\theta B_j}\).
+For the pointwise maximum in a fixed matching row, ignore
+\(d_1\) and use the **same** local bound from §9 at \(v_2\).
+In particular the small actual seed gcd is divided only in
+that maximum, with its \(H^{v_2}/g\) prefix and \(H/g\)
+height; large seed gcds are paid by the same original
+integral tail there. Multiplying this maximum by the first
+moment is an upper bound on the squared count of the same
+marked books in the same palette. Cauchy against the true
+matching row and the original finite \(d\nu(H)/X_B\)
+proceed exactly as in §9. This preserves the original
+physical \(C_\perp\) gate and does not multiply two independent
+congruence probabilities.
+
+One can also state the gate using full old parts of
+the two readings. Their gcd divides \(2\gcd(u,v)\), since
+both readings are \(u+v\) and \(|u-v|\).
+Allocate each prime power to the reading with the
+larger valuation, counting the entire power in just one.
+Each reading loses at most that common gcd. Thus on
+\(g\le H^\zeta\), a fixed extra margin above \(v_i+\zeta\)
+for both old parts suffices for the coprime gate,
+for large \(H\). This is an exact way to use two moderate
+old parts, not an assumption that those parts are disjoint.
+
+**Two strictly joint ranges.** Use \(j=64\) and the respective
+\(\delta\)'s of §8. The last column retains the same maximum
+but applies the §9 first-pair bound only on \(d_2\).
+\[
+\begin{array}{c|c|c|c}
+ b\ {\rm range}&(v_1,v_2)&{\rm upper\ on}\ P_{\rm joint}&
+                {\rm complementary\ mark\ only}\\ \hline
+ [.0899,.0901]&(.12,.15)&.747777714&.749332804\\
+ [.0669,.0671]&(.06,.047)&.818441421&.819037148
+\end{array}
+\]
+The first is below \(\lambda=.748\); the second is below
+the unchanged original lower gate \(e_-=.81865\).
+These are first squared arm exponents, not pointwise
+four-root-count exponents.
+
+For a same-budget comparison set all three matching-axis
+row exponents to \(u=.20440\) at \(b=.0899,e=.74915\),
+and to \(u=.24190\) at \(b=.0669,e=.8187\), respectively.
+Using an individual mark and this row upper in (7)
+gives, respectively, \(.74964491/.74925614\) and
+\(.81877094/.81890001\) for the matching/complementary mark.
+The matching-only and complementary-only bounds both
+exceed the reference in these boxes; the complementary
+squared-arm budget above exceeds it as well. Neither the
+ordinary thin-axis test nor the old two-thick or even
+idealized single-anchor §19 calculation pays those numerical
+boxes. This compares the stated estimates, not an assertion
+of nonoverlap with every possible additional geometric cut.
+In particular the earlier
+[common crossed-sum modulus](polylog-friable-energy-sum-cross-sum-rough-divisibility.md)
+is not this gate: the two large contributions here use
+coprime pieces with opposite signs, not one large modulus
+common to the two readings.
+
+For a finite separation take \(H=262144\), \(y=105\), and
+the actual palette
+\(\{5,7,13,17,19,29,31,37,41,53,59,71,73,97\}\).
+The distinct squarefree roots
+\((14573,115333,38471,139231)\) are pairwise coprime.
+The matching addresses \(h,k,S\) are
+\((100760,23898,153804)\), with old parts \((5,7,7)\).
+The four adjacent-book sums and two opposite-book gaps,
+in that order, are
+\((129906,177702,53044,254564,124658,76862)\);
+their old parts are \((7,7,1,1,1,1)\).
+All nine old parts are below \(H^{.17}\). The first \(h\)-book
+has the true coprime \(5\mid100760,\ 7\mid129906\),
+above \(H^{.12}\) and \(H^{.15}\), respectively. This checks
+arithmetic noncontainment, not any typical-event,
+height-asymptotic, row or \(Q_B\) claim.
+
+Words lacking an adequate coprime pair of old pieces on
+every book still need a new estimate. S01 remains open.
