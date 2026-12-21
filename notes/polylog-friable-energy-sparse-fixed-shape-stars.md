@@ -5427,3 +5427,108 @@ time interval preserve the strict comparisons. This compares
 conditions, not the existence or mass of such actual bins.
 It does not cover the deeper balanced \(e=.7512\) example,
 nor the whole clock or S01.
+
+### Nine common neighbors on an earlier logarithmic clock band
+
+There is a relative full-dyad payment at a smaller clock
+exponent \(b\) (a later physical time \(t=L^{-b}\)) than in
+§§5 and 7. Keep the actual squarefree \(B(t)\), frozen \(y\),
+macro heights and the original \(X_B\). Retain the actual
+\(h>0,k>0\) graph, with the original cross-coprime condition
+as a source mask. Write \(H^u,H^v\) for the genuine ordinary
+\(h,k\) multiplicity dyads and keep the actual bound
+\(Q=Q_B(H)\le H^e\).
+
+For an integer \(m\ge3\) fixed independently of \(V\), put
+\[
+ c_{m+2}(b)=\big(1/3-2b(m+2)/3\big)_+.
+\]
+Run the literal-support shape moment of §20 at the actual
+time in use, with \(m+2\) slots, and fixed power slack \(\xi\).
+Its proof applies uniformly on compact \(b\)-bands here:
+the full frozen progression bound is unchanged and the
+literal fresh log-support price is \(2b/3+o(1)\).
+On its good event a fixed placement shape through height
+\(H\) has at most \(O(H^{c_{m+2}(b)+\xi})\) starts. No
+event common to different clock times is required.
+
+For one ordered pair of true left books at common \(h\),
+write their starts as \(x,x+d\), \(d\ne0\), and let \(M\)
+be their number of genuine common right neighbors.
+Choose \(m\) ordered distinct neighbors, with starts
+\(x+k_i\). Both \(k_i\) and \(k_i-d\) belong to the actual
+positive transverse menu \(D\). The offsets
+\[
+                         0,\ d,\ k_1,\ldots,k_m
+\]
+are distinct: the neighbors are distinct and no neighbor
+equals either left start because both physical transverse
+gaps are positive. Each of the two halves is a placement
+of this shape, with starts \(x\) and \(x+h\) respectively.
+Both counts use the same actual palette; the product
+of their pointwise caps is an upper bound and does not
+assume independence. The ordered starts uniquely recover
+the actual \(h\), and the offsets then recover the entire
+record. Inter-half numerical coincidences do not affect
+distinctness within either shape. Thus this comparison
+requires neither a short-root or pair-gcd cut nor a
+separate \(Z(H)\) term.
+
+Write \(m_D(d)=|D\cap(D+d)|\). The total falling-factorial
+moment \(W_m=\sum (M)_m\) is at most
+\[
+ O_m\!\left(H^{2(c_{m+2}+\xi)}
+                     \sum_{d\ne0}m_D(d)^m\right)
+ \ll_m H^{2(c_{m+2}+\xi)}|D|^{m+1}.
+\]
+This uses \(\sum_d m_D(d)=|D|^2\), not a side-menu
+cutoff. There are \(O(Q)\) genuine ordered side pairs.
+For every integer \(M\ge0\),
+\((M)_2\ll_m 1+((M)_m)^{2/m}\); the constant handles
+\(M<m\). Hölder therefore bounds distinct-book four-cycles
+by \(O_m(Q+Q^{1-2/m}W_m^{2/m})\).
+As in §4 the lower four-cycle bound is
+\(\gg Y^4H^{2u}/Q^3\) after subtracting \(O(H^uY)\)
+repetitions, unless \(Y\ll QH^{-u/3}\). The \(O(Q)\)
+cycle term costs only \(O(QH^{-u/2})\) in the edge bound.
+Using the actual \(|D|\ll QH^{-2v}\) yields
+\[
+ \frac{Y}{Q}\ll_m H^{-u/3}
+       + H^{\,e/2-u/2-(1+1/m)v+(c_{m+2}+\xi)/m}.
+\]
+The zero-\(Q\) case is empty. The original physical orientation
+was never swapped. Integrate on the real macro heights
+using \(\int Q_B\,d\nu/X_B\le1\). A bad shape palette
+is charged only to the original \(Y/X_B\) integral, also
+bounded by one; fixed-order Markov gives an exponentially
+small bad probability at each actual \(t\). Thus a strict
+negative exponent provides the same finite normalized
+payment, including bounded logarithmic marks.
+
+For a sample take
+\[
+ m=9,\quad b\in[.0454,.0464],\quad e\le .74885,\qquad
+ |u-.22|\le .00001,\quad |v-.2381|\le .00001.
+\]
+There are eleven distinct roots in each of the two
+placements. The worst relative exponent before \(\xi/9\)
+is \(-.00007\), so \(\xi=.00009\) leaves a fixed margin.
+This is relative to the same \(Q_B\), not an absolute
+\(H^{.748}\) count.
+
+For comparison in the near-upper bin \(e\ge .74875\),
+even at the favorable endpoints of this box the
+\(m=7\) paired comparison with the current numerical
+\(c_9\) is above zero by \(.00009190\ldots\);
+\(m=5\) and the ordinary six-, eight- and ten-slot
+whole-dyad bounds above likewise do not pay this box
+with their stated numerical caps. Even the \(m=8\)
+paired comparison is positive by at least
+\(.00003791\ldots\) in the sub-band \(b\le .04575\)
+with the numerical \(c_{10}\); it can pay at the
+upper end of the larger band. These comparisons do
+not rule out stronger future shape exponents.
+This is a full specified dyad without an extra
+autocorrelation filter, but it does not force the
+actual \(Q_B\) gate, give a whole-clock estimate,
+or prove S01.
