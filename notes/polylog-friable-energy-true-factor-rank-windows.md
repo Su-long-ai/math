@@ -744,3 +744,61 @@ The unrestricted large-pair-content count above, even with
 content \(H^{.12}\), does not give the same-line partner bound
 at \(H^{.04477}\). No high marked degree is forced. The complementary
 same-line source, the general rank-three fibre, and S01 remain open.
+
+### Fixed-anchor sharpening of the same-pivot mark
+
+The preceding incidence bound remains valid, but fixing the first
+actual row before choosing the divisor proves a stronger conclusion.
+On the uniform good-palette basis of §6, for **each** actual row
+on **each** true pivot line, the number of actual other rows with
+\(|t|_B\ge H^{.12}\) is at most \(H^{.04246}\), for sufficiently
+large \(V\). Thus the preceding mixed-mark source requiring
+\(H^{.04477}\) marked partners is **empty on the good event**,
+not merely a power-small fraction. This concerns the same actual
+stock \(B\) and original \(X_B\).
+
+Fix the true anchor \((x,z)\). For an actual partner take the exact
+\(d_x=(x,x')\), \(d_z=(z,z')\), \(D=d_xd_z\) as above.
+These choices come from the fixed divisor menu of \(xz\).
+If \(D\le H^{.12}\), start with **all** of \(D\), not a prefix
+of its occupied part, and extend within the full supported part
+of the actual \(|t|\) to \(D\mid q\mid |t|_B\) with
+\(H^{.12}\le q\le yH^{.12}\). For this fixed \(D\), only
+\(q/D\) is enumerated. This is a full \(B\)-supported factor,
+possibly with powers, with
+\(V^\epsilon(H^{.12}/D)^\alpha\) choices by the same-palette
+Rankin bound. There is no unit assumption on \(q/D\) relative
+to \(D\).
+
+On \(t=qj\) the forms \(x+a_mqj,\ z\pm a_\ell qj\) have exact
+fixed contents \(d_x,d_z\). For instance
+\((x,a_mq)=(x,q)=d_x\): the opposite tag is a unit at \(x\);
+every prime common to \(x,q\) must divide the actual \(x'\);
+and \(d_x\mid q\). Squarefreeness removes precisely one copy.
+The other slot is identical, including at remaining prime
+powers. After division the forms are nonproportional, by
+the true nonzero line constant, with actual heights at least
+\(M/d_x,M/d_z\). Their index length is \(O(1+H^{.32}/q)\).
+Thus (3), on the same palette, bounds the fixed \(q,D\) count by
+\[
+       V^\epsilon\bigl(1+
+            H^{.047803587\ldots}q^{-1/3}D^s\bigr)
+\]
+at \(b=.0669\), including the macro-root allowance. Summing
+over \(q/D\) and the divisor menu gives the singleton exponent
+\(.12\alpha=.034648\ldots\); the active exponent is at most
+\(.047803587\ldots-.12s=.042451587\ldots\), since the remaining
+factor is \(D^{s-\alpha}\le1\). If \(D>H^{.12}\), take \(q=D\)
+fixed in its anchor divisor menu. The same bound has active
+factor \(H^{.047803587\ldots}D^{-\alpha}\) and no quotient-menu
+cost. The exponent bounds are worst at \(b=.0669\). All small
+uniform-event errors can be fixed within the stated margin.
+
+For each fixed opposite pivot type in a thick cell, lines of size
+below \(H^{.04477}\) contain at most \(H^{.425898+o(1)}\)
+original rows. On every other line, almost all actual partners
+of every anchor therefore satisfy \(|t|_B<H^{.12}\).
+The bad-palette contribution still uses only the original
+positive source and the original reciprocal \(1/X_B\).
+The low-\(|t|_B\) complementary count, the general rank-three
+fibre, and S01 remain open.
