@@ -944,3 +944,191 @@ powerful and common-modulus mechanisms; they do not
 test any asymptotic height, multiplicity or \(Q_B\) box.
 No large old divisor is forced, and this does not pay
 the general thick layer or prove S01.
+
+## 9. A large old divisor on the complementary reading of one book
+
+Use the same squarefree clock and \(\alpha,\delta,\rho,B_j\) of
+§8. In a positive original word \((x,x+h,x+k,x+h+k)\), choose
+one of the physical books belonging to an actual matching
+axis \(m\). If the book is an adjacent pair, \(m=h\) or \(k\)
+is its difference and its **complementary reading** \(\ell\)
+is its own positive sum. If it is an opposite pair, \(m=S\)
+is the common sum and \(\ell\) is its own absolute difference.
+Require \(\ell>0\) and a real divisor of \(\ell\) of size
+at least \(H^\nu\) supported on \(B\). Nothing is required
+of the old divisors of \(h,k,S\) themselves.
+
+Let \(M_m(H)\) count the marked books in this matching row,
+where the mark is just the above existence test. Fix
+\(0<\zeta<\nu\), and for now keep books with exact endpoint
+gcd at most \(H^\zeta\). For every fixed \(\varepsilon>0\),
+one good event in the same actual palette gives, uniformly
+at the macro heights,
+\[
+ \sum_m M_m(H)^2
+  \ll_\varepsilon H^{P+\varepsilon},\qquad
+ P=2\alpha-\nu B_j+\alpha\nu
+            +\max\{0,(1-\nu)/3-4b/3\}.                         \tag{8}
+\]
+No true row multiplicity or lower endpoint height is assumed.
+For an original word, the matching row remains the one used
+to count its partner; no interchange of the cross-coprime
+orientation is needed.
+
+**Two counts on exactly the same marked books.** The first
+moment of \(M_m\) is on the physical reading \(\ell\).
+A true prefix at \(H^\nu\) and (6) give
+\(\sum_m M_m\ll V^{o(1)}H^{2\alpha-\nu B_j}\), also for sums
+by the residue reflection used in §8. This counts the
+original seed without listing all of its divisor labels.
+
+For a maximum in the other reading \(m\), fix a true
+\(g\mid m\) from the exact endpoint gcd. There are divisor-many
+choices of \(g\). Divide the seed pair physically by \(g\);
+the divided pair is primitive, remains in the squarefree
+\(B\)-stock through \(H/g\), and \(\ell/g\) has an actual
+\(B\)-supported divisor at least \(H^\nu/g\). Indeed the
+original divisor loses at most its gcd with \(g\).
+Take its actual prime prefix \(q\) at that reduced scale.
+The divided endpoints are units modulo \(q\): a prime
+dividing \(q\) and one root would also divide the other.
+With the matching \(m/g\) fixed, the complementary gate
+forces \(2u\equiv\pm m/g\pmod q\) on a chosen endpoint \(u\).
+For each physical role this is at most one class with
+step \(q_0=q/(2,q)\). Both physical forms, of slopes
+\(+q_0,+q_0\) or \(+q_0,-q_0\), use the same integer index.
+
+Here is the fixed-index moment in this progression,
+also for small actual roots. Write \(g=H^\kappa\).
+Dyadize the smaller of the two divided roots at \(U=H^a\).
+Its interval leaves only \(O(1+U/q_0)\) actual indices.
+If \(U\ll q_0\) the count in that dyad is bounded.
+Otherwise, in a fixed ordinary moment let \(D\) be the
+lcm of the two gcds with the product of all preceding
+actual roots. These two overlaps are coprime to \(q_0\).
+Recording the two genuine divisors costs \(H^{o(1)}\);
+their congruences give one class of indices modulo \(D\),
+or no indices. The full frozen smooth count in the
+resulting progression is at most
+\(H^{o(1)}(1+U/(q_0D))^{1/3}\). If its physical
+residue is nonunit, divide the actual common gcd
+with the step, leaving the index length unchanged.
+Because the current pair is primitive and squarefree,
+its fresh union product is at least \(U^2/D\).
+Its one literal fresh-flag price therefore yields,
+with \(\Gamma=\log_H D\), exponent at most
+\[
+ \frac{(a-\nu+\kappa-\Gamma)_+}{3}
+                    -\frac{2b}{3}(2a-\Gamma)_+ .
+\]
+For \(\Gamma\ge a-\nu+\kappa\) this is at most zero.
+Below that threshold it decreases with \(\Gamma\),
+and its value at zero increases with \(a\). Use
+\(a\le1-\kappa+o(1)\). This is the same sequential
+support argument as the [true indexed cap in §9 of the
+shape note](polylog-friable-energy-sparse-fixed-shape-stars.md#9-short-true-index-distances-between-long-primitive-books),
+using the minimum-root dyad and the physical step
+in both placements. A sufficiently large fixed moment
+gives the bound with arbitrary fixed positive slack
+uniformly over the polynomial menu of real moduli,
+classes, matching readings, minimum-root intervals and
+heights. The event is proved without forcing that \(q\)
+belongs to the palette; the actual \(B\)-supported
+label count is used only now.
+
+That label count contributes \(H^{\alpha(\nu-\kappa)+o(1)}\).
+Together with the fixed-index estimate the maximum row
+exponent is at most
+\[
+ \alpha(\nu-\kappa)+
+        \max\{0,(1-\nu)/3-(4b/3)(1-\kappa)\}.
+\]
+As a function of \(\kappa\) both branches decrease:
+their slopes are \(-\alpha\) and \(2b-1/3\).
+Thus use \(\kappa=0\) in this upper. The maximum
+and first moment give (8); the genuine reduction of
+\(q\) has not been charged twice.
+
+**Return to the original normalization.** Write \(r(m)\)
+for the ordinary matching-row count. The number of
+original words in this branch is at most a constant
+times \(\sum_m M_m r(m)\). Use Cauchy on this same
+\(m\), and then in the original finite height measure
+\(d\nu(H)/X_B\). The second squared arm satisfies
+\(\int \sum_m r(m)^2\,d\nu(H)/X_B=O(1)\);
+it is bounded by the original \(Q_B\) plus the original
+\(N_B(H)^2\) diagonal budget. In the first squared arm an
+absolute exponent \(P<\lambda\) suffices. On an
+actual high-\(Q_B\) lower gate \(Q_B(H)\ge H^{e_-}\),
+the weaker \(P<e_-\) suffices, using
+\(\int Q_B\,d\nu(H)/X_B\le1\).
+The arbitrary fixed local slack is chosen smaller than
+these strict gaps. On failed good events pay only the
+original positive word count after normalization.
+
+The omitted large genuine gcds cost a fixed power in
+this very measure, at every palette in use. For each
+\(g\ge V^{a_0\zeta}\), Cauchy over the matching address
+and height bounds the contribution by \(O(g^{-\lambda/2})\):
+divide the two marked endpoints by \(g\) in their
+squared arm, changing the height to \(H/g\) and scaling
+the true matching address by \(g\). Its upper endpoint
+decreases and the unchanged \(X_B\) bounds the resulting
+complete norm. Sum over full frozen smooth \(g\), using
+fixed Rankin exponent between \(1/3\) and \(\lambda/2\).
+This justifies removing both the gcd restriction and
+any macro lower bound on individual roots in the claim.
+
+For \(\zeta=.01,\ j=64\), two explicit clock payments
+follow, using the distinct \(\delta\)'s of §8:
+\[
+\begin{array}{c|c|c|c}
+ b\ {\rm range}&\nu& {\rm upper\ on}\ P&
+             {\rm budget\ without\ the\ saving\ in\ (6)}\\ \hline
+ [.0899,.0901]&.17&.747874956&.750078\\
+ [.0669,.0671]&.060&.818328274&.818924
+\end{array}
+\]
+The first is absolute in the first squared arm at
+\(\lambda=.748\), with no restriction on \(Q_B\).
+The second uses the actual lower gate \(e_-=.81865\)
+and no upper gate. There is **no** row-size gate in
+either case. The entries in the last column use \(N^2\)
+instead of (6) in the first moment, with the same
+fixed-index bound. In particular a direct use of the
+local cap and Rankin alone does not give these endpoints.
+
+For comparison, at the left ends of these ranges choose
+numerical boxes \((e,u)=(.7495,.2032)\) and
+\((.8187,.24140)\), respectively, with all three actual
+matching-axis exponents \(u\). These \(u\)'s exceed the
+ordinary thin-axis threshold \(e-2\alpha\) but are below
+the old maximum marked-row caps
+\(.203278\) and \(.24145733\ldots\), respectively.
+The idealized single-anchor budget of §19 is still
+positive, even choosing any two axes and allowing free
+returns and full-height roots:
+\(1/3-u-4b/3+m(e-3u-4b/3)>0\) for any leaf count \(m\).
+The old two-thick budget on these equal exponents also
+does not pay the boxes. These compare the calculated
+budgets, not a claim that either box has asymptotic
+mass. A single complementary reading need not share
+a large divisor with a matching axis; nor is a short
+height or a short physical separation inferred. The earlier
+[common crossed-sum divisor](polylog-friable-energy-sum-cross-sum-rough-divisibility.md)
+requires one large modulus on both readings of its factorized
+half, not just on the complementary reading here.
+
+For an arithmetic separation use \(H=262144,\ y=105\)
+and \(B\) the primes at most \(y\). The true roots
+\((20995,145337,56357,180699)\) are squarefree and pairwise
+coprime. Their matching readings
+\((124342,35362,201694)=(h,k,S)\) each have old part
+exactly 2. But the first \(h\)-book has sum \(166332=
+996\cdot167\), with squarefree old divisor
+\(498=2\cdot3\cdot83>H^{.17}\). This finite check
+separates the new gate from a marked matching axis;
+it does not verify a thick dyad, a typical palette or
+an asymptotic geometric condition. If all complementary
+readings lack such divisors as well, this argument
+provides no payment. S01 remains open.
