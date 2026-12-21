@@ -1519,3 +1519,131 @@ large complementary gate are absent. These are finite
 arithmetic separations only, not clock or asymptotic
 lower bounds. Nothing forces either alternative in a
 general word; S01 remains open.
+
+## 12. A frozen smooth divisor need not be an old flag
+
+Keep the squarefree clock, \(H\in[V^{a_0},V]\) for fixed
+\(a_0>0\), and the original \(Q_B,X_B,d\nu\) from §11. Let
+\(s=2b/3\), \(\alpha=1/3-s\), and let \(b\) range over a fixed
+compact subinterval of \((0,1/2)\). Fix \(0<\nu_0<1\). A marked
+reading \(m\) is a **literal** positive difference or positive
+sum of a pair of actual roots, with a divisor \(d\ge H^{\nu_0}\)
+all of whose primes lie in the full frozen cutoff. The divisor
+may have none of its primes in the current palette \(B\).
+
+There is a fixed \(\eta>0\), uniform on these bands, for which
+the expected first moment of these actual squarefree pairs is
+\[
+                 \ll V^{o(1)}H^{2\alpha-\eta}.                 \tag{12}
+\]
+This includes nonprimitive pairs. In an original strict
+cross-coprime four-root word, use any one of the three actual
+matching axes \(h,k,S\). If the selected axis is marked and its
+ordinary row in the **same** \(B,H\) has at most \(H^u\) books,
+the corresponding positive source \(Y_B(H)\) satisfies
+\[
+                     {\bf E}_tY_B(H)\ll V^{o(1)}H^{2\alpha+u-\eta}.
+                                                                  \tag{13}
+\]
+Consequently this source is small by a fixed power in the
+original normalized macro-height integral if
+\(2\alpha+u-\eta<\lambda\) with fixed slack. On the original
+gate \(Q_B(H)\ge H^e\) the corresponding relative condition is
+\(2\alpha+u-\eta<e\) with fixed slack.
+
+**Full-cutoff and squarefree weighted pairs.** For a temporary
+macro height \(T\), the old nonzero difference theorem (1)
+counts full-cutoff marked pairs with a fixed power saving over
+\(T^{2/3}\). Use a genuine smooth prefix at \(T^\theta\), with
+fixed \(0<\theta<\nu_0/2\) and \(\theta<1\), whenever the original
+divisor is at least \(T^{\nu_0/2}\). The prefix lies in
+\([T^\theta,yT^\theta]\) and still divides the reading. For a
+positive sum and a fixed such modulus \(q\), let \(f_q(r)\)
+count the full-cutoff stock in the actual residue \(r\). The
+opposite-residue count \(\sum_r f_q(r)f_q(-r)\) is at most
+\(\sum_r f_q(r)^2\). The nonzero physical differences in the
+last sum are paid by (1) over the same prefix menu. Its actual
+diagonal contributes at most \(V^{o(1)}T^{(1+\theta)/3}\),
+also power-small. This proves the required full-cutoff
+positive-sum pair bound, allowing nonunit classes, with a
+common saving \(\delta>0\) for both signs.
+
+For primitive squarefree pairs \((a',b')\) the literal
+inclusion probability is at most
+\(V^{o(1)}(a'b')^{-s}\), since their supports are disjoint and a
+prime in the frozen cutoff contributes a factor \(t=L^{-b}\).
+The weighted stock through any \(U\le V\) is
+\(\ll V^{o(1)}U^\alpha\) by Rankin and dyadic summation.
+If either root is below \(T^{1-\mu}\), this gives the pair
+exponent \(2\alpha-\alpha\mu\). If both are above it, use the
+full-cutoff marked-pair bound, with exponent
+\(2\alpha-\delta+2s\mu\). Decrease the fixed \(\delta\) if needed
+and put \(\mu=\delta/(\alpha+2s)\in(0,1)\). Both branches save
+\(\alpha\delta/(\alpha+2s)\), uniformly positive on the
+specified clock band.
+
+Now fix \(g=\gcd(a,b)\) in the original squarefree pair. Write
+\(a=ga'\), \(b=gb'\). The three squarefree supports of
+\(g,a',b'\) are disjoint, so the price is
+\(V^{o(1)}g^{-s}(a'b')^{-s}\), charging the shared support once.
+For \(g\le H^{\nu_0/2}\), the true divisor \(d/(d,g)\) of the
+reduced reading is at least \(H^{\nu_0/2}\ge (H/g)^{\nu_0/2}\).
+Apply the primitive weighted count at the actual macro height
+\(T=H/g\); its cutoff is still frozen and lies within a fixed
+multiple of \((\log T)^{3/2}\). Choose the retained saving
+\(\eta\) below the primitive saving and below
+\(\alpha\) uniformly. The \(g\)-sum is subpower since
+\(2\alpha+s-\eta=1/3+\alpha-\eta>1/3\).
+For \(g>H^{\nu_0/2}\) drop the mark and use the two weighted
+stocks at the shorter height. The total is at most
+\[
+ V^{o(1)}H^{2\alpha}
+     \sum_{\substack{g>H^{\nu_0/2}\\g\ {\rm smooth}}}g^{-(1/3+\alpha)}
+ \ll V^{o(1)}H^{2\alpha-\alpha\nu_0/4},
+\]
+using Rankin with the power \(\alpha/2\). This proves (12) on
+taking \(\eta\) strictly below both savings. No flag of the
+modulus was conditioned present in this argument.
+
+**Return to the original norm.** Choosing the first marked
+book fixes its real reading. The other complete book has
+at most \(H^u\) choices in that row; differences and unordered
+positive-sum books recover original positions with bounded
+multiplicity. The three possible axis choices are a bounded
+positive union. This only changes the order of counting:
+an original \(C_\perp\) word is not assumed to satisfy a
+transposed coprimality mask. The row cap is used pointwise
+before taking the expectation of the first-book count, so
+there is no product of the two books' membership probabilities.
+
+For the absolute case integrate using \(X_B\ge1\). For the
+relative case, apply the actual terminal lower bound
+\[
+ X_B\ge Q_B(H)H^{-\lambda}
+           \frac{1-(H/V)^\lambda}{\lambda}\qquad(H<V)
+\]
+before expectation. Away from the final interval
+\(V(1-V^{-6})<H\le V\) the terminal factor costs only
+\(\int_{V^{a_0-1}}^{1-V^{-6}}dz/[z(1-z^\lambda)]\ll\log V\).
+On that final interval the
+original \(Y_B\ll V^3\) and \(X_B\ge1\) suffice. This is a
+comparison to the same \(X_B\), not a ratio of expectations.
+
+This extends the ordinary first-moment row threshold
+\(u<e-2\alpha\) (or \(u<\lambda-2\alpha\) absolutely) by a
+positive **symbolic** amount on the indicated marked sector.
+Unlike §8, the divisor in this sector need not belong to the
+old palette. No numerical saving at a particular clock or
+claim of forced coverage is made. A finite arithmetic
+separation is \(V=2^{48}\), \(H=2^{24}\),
+\(y=\lfloor(\log V)^{3/2}\rfloor=191\), with four roots
+\((675371,2828021,4577131,6729781)\). They are pairwise
+coprime and squarefree, and \(h=2152650=150\cdot113\cdot127\).
+Taking \(B\) to be just the union of their supports, the
+divisor \(113\cdot127>H^{.57}\) is entirely absent, and the
+nine readings in §11 have old part \(1\). This checks only
+that the arithmetic predicates differ, not any \(Q_B\) or
+row-thickness gate or asymptotic nonemptiness. In particular
+the polynomial threshold is not a stretched tail bound for
+the actual missing-prime count on a general \(h\). S01 remains
+open.
