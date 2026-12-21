@@ -390,3 +390,86 @@ checks separation of the actual factor predicates, not a macro
 or near-critical example. Equation (4) pays only these auxiliary
 cycles. The remaining cycles, their source comparison, and
 S01 are not closed.
+
+
+## One unconditional high-content cut for the auxiliary cycles
+
+At the same sample \(Q_B(H)\ge H^{.8187}\) and \(r_h\ge
+H^{.2415}\), the three content statistics can be combined without
+any separate repeat-budget or label-gcd assumption. The sufficient
+gate for this auxiliary payment is
+\[
+              \max\{G_{\rm rev,*},\,C,\,G_*^{.865}\}\ge H^{.13}.
+                                                               \tag{5}
+\]
+In particular this includes high reverse content even when the
+large literal repeat product defeated the earlier \(G^4\) gate.
+
+Use a common set of genuine dyads for all the statistics, with
+exponent notation \(g=\log_H G_{\rm rev,*}\),
+\(c=\log_H C\), \(a=\log_H G_*\), \(r=\log_H {\cal R}\).
+Select the shore realizing \(C\), and write \(d\) for the exponent
+of the **opposite** label gcd in this orientation. All quantities
+are taken in this same cycle before the count. Dyadic endpoints
+supply only the usual subpower factors. By (3) we have
+\(r\le 4g+2c\). Moreover, for either shore its common cofactor
+product \(C_{\rm side}\) is at most \(H/\max(g_1,g_2)\):
+both individual column products \(u_{1j}u_{2j}\) are at most
+\(H\). Thus \(g_1g_2 C_{\rm side}\le H\min(g_1,g_2)\)
+and \(r\le2+2g\), with \(g\le1\).
+
+Relative to \(H^{1-6s+8s\zeta+o(1)}\), two valid exponent
+savings on the same dyad are
+\[
+ F_1=g/3+(1/3-s)d-sr,\qquad
+ F_2=c/3-sd-sr-\tfrac13(c+g+d-1)_+ .                 \tag{6}
+\]
+For \(F_1\) keep both true label-gcd factors from the proof of
+(2) and drop the favorable factor for the chosen \(C\)-shore.
+This is legal even if the reverse maximum is attained on the
+other shore, since that proof yields the same power for both
+label gcds. For \(F_2\) use the **product-residue** count of the
+preceding section, alone. Its AP factor followed by the actual
+\(h\)-return is \((H/(g_2 C)+d_p)^{1/3}\) when the lower color
+attains \(C\), with \(d_p\) already recovered from the first
+column. There is no need for either of the old small-label or
+small-reverse thresholds for this bound; the positive part
+in (6) retains its possible saturation. The same \(g_1,g_2,C\)
+menus apply and the own-side label-gcd factor remains favorable.
+
+If \(c+g+d\le1\) and \(c\le g\), then \(F_1\ge(1/3-6s)g\).
+If \(c+g+d\le1\) and \(c\ge g\), take the geometric mean of the
+two **upper bounds** with weights \(3s,1-3s\). This cancels
+\(d\) and gives a saving at least
+\((1/3-3s)c-3sg\ge(1/3-6s)c\).
+The aligned recovery (1) also gives the saving
+\((1/3-.27/6)a-sr\) on these dyads. Putting \(z=\max(g,c)\),
+the better of the latter saving and \((1/3-6s)z\) is at least
+\((1/3-6s)\max(z,.865a)\): if \(z<.865a\), use \(r\le6z\)
+in the aligned bound.
+
+If \(c+g+d>1\), take the two bounds in (6) with weights
+\((1+3s)/2,(1-3s)/2\). Again \(d\) cancels. The saving is at
+least \(1/6-s/2+sg-sr\ge1/6-3.5s\) using \(r\le2+2g\).
+These operations never multiply independent probabilities or
+change the underlying \(Q_B\) event.
+
+On the stated clock band the unsaturated bound under (5) gives
+exponent at most \(.723854667\ldots\) before macro slack; the
+saturated bound gives at most \(.721833334\).
+Both are strictly below the same receiver, whose smallest
+exponent is \(.724233333\ldots\) at \(b=.0669\).
+Fix the original macro and dyad losses below the margin and
+use the same actual row multiplier and finite \(X_B\) terminal
+comparison. No numerical external energy saving is needed.
+
+The first finite \(h=317\) grid above also gives a separation
+with upper labels \(106,82\) instead: choose these labels by
+a fixed rule on its actual roots. The upper cofactors in grid
+order are \(15,39,21,15\). Here \(G_*=G_{\rm rev,*}=3\),
+\(C=15\), and \({\cal R}=135>3^4\).
+It fails both former \(G^4\) tests and the small-reverse gate
+(4), but meets (5). This is only finite arithmetic
+noncontainment. The low-content auxiliary cycles outside
+these payments and the lower bound they can still carry
+remain open; S01 is not proved.
