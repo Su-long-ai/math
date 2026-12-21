@@ -278,3 +278,118 @@ is isolated at that exchange scale. Nothing forces two words in a
 general thick tail to fall within that scale. This does not pay the
 thick tail or prove S01.
 
+### Isolation in three slots, with the fourth slot unrestricted multiplicatively
+
+There is a stronger projection statement for the low same-shore-gcd
+family. Keep the same physical words \(X,Z\) in the same actual
+squarefree \(B\). Pick three aligned slots, and label the omitted slot
+\(4\) for this argument, retaining every original sign and shore.
+Require the two omitted roots to be at least \(H^{.999}\) and every
+same-shore pair gcd in **each** word to be at most \(H^\zeta\),
+\(\zeta=.00003\). No lower height bound is imposed on the three
+revealed slots. Mark an original word if a distinct such comparison
+word exists with
+\[
+       M=\operatorname{lcm}_{i\le3}(u_i,v_i)\le H^\sigma ,
+       \qquad Z_i/X_i=u_i/v_i\quad ((u_i,v_i)=1).
+\]
+In the two clock bands of the preceding table, this marking is paid
+at \(\sigma=.046\) (no \(Q_B\) condition) and \(\sigma=.080\)
+(\(Q_B(H)\ge H^{.81865}\)), respectively. The fourth ratio need not
+be small. The comparison belongs to this actual low-gcd family; a
+comparison outside the family is not silently replaced by one inside.
+
+Write \(D=D(X,Z)\), and first use the preceding result for
+\(D\le H^\rho\), with \(\rho=.73\) or \(.83\) in the respective
+bands. For \(D>H^\rho\) put
+\[
+ g=(X_4,Z_4),\qquad K=(M,g),\qquad J_0=(M,X_4Z_4/g^2).
+\]
+Squarefreeness gives \(D=M X_4Z_4/(g^2 J_0)\).
+A prime of \(K\) divides both omitted roots and changes at least
+one of the three revealed coordinates. In one of the words it
+therefore divides both the omitted root and a revealed root.
+The cross-shore gate allows just the sole revealed slot on that
+same shore, so \(K\le H^{2\zeta}\). In particular
+\[
+       \frac{g K J_0}{M}
+       =K\sqrt{\frac{g^2 J_0}{M}}\sqrt{\frac{J_0}{M}}
+       \le H^{1-\rho/2+2\zeta}.
+\]
+The left side is a positive rational **weight factor**, not an
+integer label. No menu is taken for it. The bound uses the actual
+integer divisor \(J_0\mid M\), the exact formula for \(D\), and
+\(X_4Z_4\le H^2\).
+
+For \(i\le3\) remove all primes of \(M\) from \(X_i\) and \(Z_i\);
+their common stripped root is \(a_i=X_i/d_i\), \(d_i=(X_i,M)\).
+Remove the same primes from the two omitted roots as well. The
+literal support union is exactly the primes of \(M\) together with
+the supports of these **five** stripped roots. Outside \(M\) there
+are just three potentially nontrivial pair gcds other than between
+the omitted roots: one among the revealed roots, and one between
+each omitted root and its same-shore revealed root. The former three
+are bounded by \(H^\zeta\) from the original gates in the two
+words; the omitted gcd outside \(M\) is \(g/K\). The product of the
+two omitted parts removed in \(M\) is \(K^2J_0\). Consequently, at
+fixed time, bounding the literal union probability by the power
+\(\operatorname{rad}(\prod X_iZ_i)^{-s+o(1)}\) first, \(s=2b/3\),
+gives the upper weight
+\[
+ H^{3s\zeta+o(1)}
+ \left(\prod_{i\le3} a_i^{-s}\right)(X_4Z_4)^{-s}
+       (g K J_0/M)^s .
+\]
+This bound is on the probability that both words are in the same
+\(B\). In the subsequent deterministic enumeration the seed weights
+are **power weights** \(a_i^{-s}\), not new Bernoulli flags.
+
+For fixed \(M\) the true ratios and the \(d_i\mid M\) cost
+\(H^{o(1)}\). In genuine dyads \(U_i/2<X_i\le U_i\le H\),
+\[
+ M\le\prod_{i\le3}u_i v_i
+     \le \frac{8H^3}{U_1U_2U_3}\left(\prod_{i\le3}v_i\right)^2,
+       \qquad v_i\mid d_i .
+\]
+Thus \(\prod_{i\le3}(U_i/d_i)\ll H^3 M^{-1/2}\).
+Frozen weighted Rankin on the three **actual** ranges
+\(a_i\le U_i/d_i\) costs \(H^{3\alpha+o(1)}M^{-\alpha/2}\).
+Each omitted root is uniquely recovered by its original integer
+equation after the ratios and three seeds are fixed. Its macro
+lower bound pays the corresponding power weight above. The
+weighted full-frozen menu of \(M\le H^\sigma\) costs
+\(H^{\sigma(1/3-\alpha/2)+o(1)}\).
+The absolute expected marked count on \(D>H^\rho\) thus has exponent
+at most
+\[
+ 3\alpha-2s(.999)+s(1-\rho/2+5\zeta)
+                    +\sigma(1/3-\alpha/2)+o(1).
+\]
+The worst values are \(.747564990\) at \((b,\rho,\sigma)=(.0899,.73,.046)\)
+and \(.818304224\) at \((.0669,.83,.080)\), with strict margins.
+
+The first band uses \(X_B\ge1\). In the second, *before* taking
+expectation, on the same real \(Q_B(H)\ge H^{.81865}\) state use
+\[
+       X_B\ge Q_B(H)\int_H^V T^{-1-\lambda}\,dT
+            =Q_B(H)H^{-\lambda}\bigl(1-(H/V)^\lambda\bigr)/\lambda .
+\]
+This follows from monotonicity of the actual \(Q_B(T)\). The
+reciprocal boundary factor integrates at cost \(O(\log V)\)
+up to \(V(1-V^{-4})\). On the final sliver the original marked
+word count is at most \(O(V^3)\) and \(X_B\ge1\).
+The good-stock exception accounting from the preceding result is
+needed only for its \(D\le H^\rho\) branch; there it concerns
+original marked words, not the comparison pair count.
+
+For finite arithmetic separation take \(H=2^{20}\), \(V=H^3\),
+\(y=268\), and the two actual squarefree words
+\((2173,521489,526103,1045419)\) and
+\((6519,521489,526103,1041073)\). Each has all six pair gcds one.
+Omitting the last slot gives \(M=3<H^{.080}\), whereas
+\(D=1088357494587>H^{.83}\); both omitted roots exceed \(H^{.999}\).
+This distinguishes the projected gate from the all-slot gate,
+without asserting a clock or \(Q_B\) state or asymptotic coverage.
+No existence of a projected neighbor is forced in the general
+thick tail, and this does not prove S01.
+
