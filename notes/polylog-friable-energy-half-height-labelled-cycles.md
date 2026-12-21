@@ -650,3 +650,43 @@ particular this does not pay the high short-energy part, force a
 positive proportion of cycles into the gated part, or prove the
 original source bound or S01.
 
+**A true thin aligned short difference, with no total-energy gate.**
+Write \(r_B(d;M)\) for the individual true signed difference count
+inside \({\cal S}_B(M)\) in the definition of \({\cal E}_B(M)\).
+In the preceding recording of a cycle replace the total-energy
+gate by the single test \(r_B(z-u;M)\le M^\sigma\), where \(z-u\)
+is the actual nonzero difference of the two returned cofactors.
+This test is decreasing with the actual palette. In the Harris
+step keep the fixed physical record, including its integer
+\(z-u\), **before** summing over records. There is no assertion that
+the truncated energy as a function of the palette is decreasing.
+
+In the comparison count the folded difference coefficient now
+includes only the true differences whose *current* counts pass
+this individual test. Each residue has \(O(1)\) actual lifts in
+\([-M,M]\); a nonzero difference falling into the zero residue
+is not deleted. Its squared norm is at most
+\[
+ O(1)\sum_{d:\,r_B(d;M)\le M^\sigma} r_B(d;M)^2
+ \le O(1)M^\sigma |{\cal S}_B(M)|^2
+ \le V^{o(1)} M^{\sigma+2\alpha}
+\]
+on the same sparse Rankin event, with the same convention for
+choosing its loss first. The full-stock external arm and literal
+fresh-return cost are unchanged. Thus (*) applies with
+\(e_s=\sigma+2\alpha\), requiring no hypothesis at all on the
+total \({\cal E}_B(M)\). With \(\sigma=.2105\), its worst value is
+\(.787966666\ldots\) on the same \(b\)-band, and with the same \(r,\zeta\)
+the auxiliary exponent is at most \(.724084434667\), strictly below
+\(.724233333\ldots\). The finite same-\(X_B\) receiver is unchanged.
+
+Take a constant union over either lower row and either upper
+column; in the upper-first proof use the signed translate \(-h\)
+for its congruence only, without changing the physical source
+orientation. This pays the indicated auxiliary cycles if **any**
+of their four actual aligned cofactor differences passes the
+test, even when the total short energy is above the preceding
+gate. In the complement all four actual short rows exceed
+\(M^{.2105}\). This does not force any thin aligned difference,
+pay that four-thick complement, or prove S01.
+
