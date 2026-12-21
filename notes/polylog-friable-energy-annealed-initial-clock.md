@@ -1164,3 +1164,114 @@ collisions, not claims that either band occurs or that
 long-\(\Delta\) collisions must satisfy (17). The remainder
 with large crossed separation, the unselected representatives
 and S01 remain open.
+
+## 9. One endpoint in an adaptive small substock
+
+Use the same finite \(X_B\), \(\lambda=.748\), frozen
+\(y\ll L^{3/2}\), and actual squarefree stock \(A=A_B(H)\)
+at \(b\in[.0669,.0671]\) and \(V^{a_0}\le H\le V\).
+Let \(U=U(B,H)\subseteq A\) be any actual substock of size
+at most \(H^{.2615}\). It may be chosen after observing the
+palette and the height. Keep those original words that meet \(U\)
+in at least one physical slot; the other three roots need not be
+in \(U\). Their expected original normalized finite norm is
+\(O(V^{-c})\) for some \(c>0\), without a pointwise \(Q_B\) gate.
+This also pays the corresponding part of the ordinary red
+square-difference receiver, with or without primitive-book cuts.
+
+**Uniform ordinary energy of the actual substock.**
+On the simultaneous good event of the
+[eight-form bound](polylog-friable-energy-sparse-fixed-shape-stars.md#20-a-fixed-shape-cap-without-pair-gcd-or-lower-root-cuts),
+for every fixed arbitrarily small \(\xi>0\) one has
+\[
+                        E(U)\ll H^\xi |U|^{20/7}.                 \tag{19}
+\]
+There is no pair-gcd or minimum-root hypothesis here. The shape event
+is for all actual affine offsets at this height and time in \(A\);
+it restricts to all \(U\) deterministically. No separate event,
+independence assumption, or union bound over subsets \(U\) is used.
+
+For \(j=1,2,3,4\) let \(C_j\) count the integer additive cubes
+\[
+        (x+\omega\cdot{\bf d})_{\omega\in\{0,1\}^j}\subseteq U.
+\]
+The directions are signed, and coincident vertices are included.
+In particular \(C_1=|U|^2\) and \(C_2=E(U)\). The integer cube
+inequalities of
+[Shkredov, Proposition 35 (114)–(115)](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v21i3p44/pdf)
+give, up to absolute constants,
+\[
+                      C_3\gg C_2^4/|U|^8,\qquad
+                      C_4\gg C_3^{7/2}/C_2^3.
+\]
+One can use the projection proof directly on the actual integer
+directions: the start count \(F_j({\bf d})\) has sum \(C_j\) and
+square sum \(C_{j+1}\). Summing \(F_j\) over an omitted direction
+gives the square of the corresponding face count \(F_{j-1}\).
+For \(j=2,3\), discard vectors with any projected face of count below
+\(C_j/(2jC_{j-1})\), losing at most half of \(C_j\). Each retained
+projection has at most \(2j C_{j-1}^2/C_j\) entries. Bound the
+direction pairs by the product of the two projection sizes, or the
+triples by Loomis–Whitney on their three pair projections, and use
+Cauchy on the remaining weighted directions. This proves both
+inequalities without residue completion.
+
+For \(C_4\) with sixteen distinct roots, fix the actual base
+three-cube. Its other face consists of eight distinct affine forms,
+all with slope \(+1\) in the fourth direction, with polynomial-height
+offsets. The eight-form bound gives \(O(H^\xi)\) continuations:
+\(1/3-16b/3<0\) on this band. If any two vertices coincide (including
+on the base face), their equality gives a nonzero linear relation
+in the four directions with coefficients in \(\{-1,0,1\}\).
+For each of the finitely many relations, omit a direction with
+coefficient \(\pm1\). The remaining three directions and base
+point give a genuine \(U\)-cube and uniquely recover the removed
+direction. Thus all the degenerate terms cost \(O(C_3)\), not an
+extra free direction. In total \(C_4\ll H^\xi C_3\). For nonempty
+\(U\) the two lower inequalities now give
+\(C_3\ll H^{2\xi/5} C_2^{6/5}\) and
+\(C_2\ll H^{\xi/7}|U|^{20/7}\), proving (19).
+
+**Pay the one-endpoint source in the original measure.**
+The one-slot Fourier Hölder inequality is the usual one
+(see [the one-slot marginal](polylog-friable-energy-unweighted-marked-rows.md#1-one-genuine-equality-law-without-coefficient-optimization)).
+Indeed the positive integral counting ordinary four roots with one
+specified root in \(U\) is bounded by \(E(U)^{1/4}E(A)^{3/4}\).
+A constant union over roles pays the stated selection. Dropping the
+strict or cross-coprime condition for this upper count does not
+change the equality. The new input is (19) for arbitrary \(U\), not
+the Hölder inequality itself.
+
+For the sample size, \((20/7)(.2615)=.747142857\ldots<\lambda\).
+Choose the fixed slack in (19) within this margin. With
+\(d\mu_B=d\nu(H)/X_B\) on the original macro window,
+\(\int E(U)\,d\mu_B\ll V^{-c_1}\) on the good event by \(X_B\ge1\).
+Also \(E(A)=Q_B+O(|A|^2)\);
+\(\int Q_B\,d\mu_B\le1\) pathwise, while
+\(|A|^2\le V^{o(1)}H^{2/3}\) makes the macro diagonal negligible
+in the same measure. Height Hölder gives \(O(V^{-c_1/4})\).
+The bad palette is charged only to the original normalized
+ordinary source (or its positive subcount), whose pathwise
+macro integral is \(O(1)\). The shape event is simultaneous
+over the height window at each actual time; no common event
+over different times is required. The argument also allows
+multiplying by the actual nonnegative top-prime gap factorial
+weight with \(m\asymp L^\nu/\log L\), fixed \(\nu<1\): a nonzero
+gap has at most \(O(L/\log L)\) top prime divisors, so this
+multiplier is \(V^{o(1)}\) and both fixed-power margins survive.
+
+The cardinality criterion is any fixed exponent below
+\(7\lambda/20=.2618\) with adequate slack. As comparisons, the
+cubic size bound used in the old marginal reaches only
+\(\lambda/3=.249333\ldots\), and the ordinary two-form row cap
+at \(b=.067\) gives the explicit size cutoff \(.252\), before any
+unknown symbolic saving. The selected-endpoint comparison must
+use a first-book menu \(|U||A|\), not \(|U|^2\). For example, the
+exponent box \(b=.067,\ e=.752,\ u_1=u_2=u_3=.218\) does not
+satisfy either the old thin-axis or whole-shore gate when only
+one endpoint is selected and \(|U|=H^{.2615}\). This is a
+comparison of certified budgets, not a claim of an asymptotic
+configuration in that box. The statement is conditional on the
+actual small endpoint set. It does not give a better full-stock
+bound at this clock, force the thick red difference weights to
+spread, or prove S01.
