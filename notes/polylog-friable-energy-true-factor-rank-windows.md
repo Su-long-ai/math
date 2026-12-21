@@ -580,3 +580,79 @@ arithmetic score predicates differ; it does not assert a
 thick cell, asymptotic coverage, or exclusion by other old
 receivers. The general low-paired-score remainder and S01
 remain open.
+
+### A square \(B\)-rough part of the true index
+
+Keep the same thick \(.34\)-tag cells, macro roots and real
+ordered anchor pairs. On a surviving triple, use the same
+opposite pivot \(W=|\Delta_{ij}|\gg H^{1.10}/y\) and its actual
+integer line. On that very pivot,
+\[
+ r=(|g|,W)=b_0(|z_3|,|D_{ij}|)<H^{.034}.
+\]
+The full part of \(|g|\) supported on the actual \(B\) is
+less than \(H^{.114}\) by the three residual tests above.
+Write that full part as \(g_B\), and assume that the genuine
+\(B\)-rough part \(|g|/g_B\) is a square. Write \(g=\delta n^2\)
+with \(\delta\) signed squarefree and \(n>0\). Then
+\(|\delta|\mid g_B\), including when the square root itself has
+rough primes. The signed kernel menu is at most
+\(H^{.114\alpha+o(1)}\) on the same good-palette stock bound.
+
+Fix the two actual pivot cofactors, so \(g=g_0\pm Wt\),
+with \(t\) the actual integer parameter. For a fixed
+\(\delta\), put \(d_0=(|\delta|,W)\). There is nothing
+unless \(d_0\mid g_0\). After dividing the congruence
+\(\delta n^2\equiv g_0\bmod W\) by \(d_0\), the coefficient
+\(\delta/d_0\) is a unit modulo \(M=W/d_0\). Let \(A\) be the
+resulting right-hand side for \(n^2\bmod M\); then
+\((A,M)=r/d_0\), since \((|g_0|,W)=r\) on this line.
+For \(p^e\parallel M\), if \(v_p(A)=j<e\) a root needs even
+\(j\) and has the form \(p^{j/2}u\); there are at most four
+unit classes for \(u\bmod p^{e-j}\), including at \(p=2\).
+These are progressions for \(n\) of period \(p^{e-j/2}\),
+not individual roots modulo \(p^e\). The zero residue
+gives one progression of period \(p^{\lceil e/2\rceil}\).
+CRT therefore gives at most \(4^{\omega(W)}=H^{o(1)}\)
+progressions of period at least
+\[
+ \frac{M}{\sqrt{(A,M)}}=\frac{W}{\sqrt{d_0r}}
+              \ge \frac{W}{r}\gg H^{1.066}/y .
+\]
+The literal minor bound gives \(|g|\ll U^3/\min_i a_i
+\ll H^{1.64}\), so the positive \(n\)-range has size
+\(O(H^{.82})\). Each progression gives at most one \(n\),
+and the resulting signed \(g\) recovers the real \(t\).
+The residual already excludes \(g=0\).
+
+The same two-pivot menu and the kernel menu give exponent
+\(.381128+.114\alpha=.4140436\ldots\) at the worst clock
+endpoint. Thus there are at most \(R^2H^{.4140436+o(1)}\)
+such ordered triples in the cell. Original words with
+at least \(R^2H^{-.00004}\) such genuine anchor pairs are a
+power-small fraction of the same cell, by \(R\ge H^{.42593}\).
+These are original words, not all words having one witness.
+On good palettes sum in the original \(d\nu/X_B\); on bad
+palettes charge the original \(Q_B/X_B\). The same estimate
+can be intersected with the low-score remainder, without
+claiming the rough-square condition is forced there.
+
+For a finite separation from the original three index cuts,
+take \(H=2^{36}\), \(\log V=320\), tags
+\((4861,4871,4877,4889)\), and cofactor rows
+\[
+\begin{split}
+ u&=(14101707,14089306,14072743,14054690),\\
+ v&=(14135461,14106959,14089985,14055917),\\
+ w&=(14106498,14080099,14085510,14053489).
+\end{split}
+\]
+Use the union of the twelve actual root supports for \(B\).
+These give squarefree strict words with the actual greedy
+tags. At pivot \((1,4)\), \(W=457099211771\),
+\(|g|=1033870038436>H^{1.09}\), \(b_0=1\) and
+\((|z_3|,|D_{14}|)=1\); the full \(B\)-part is \(4<H^{.08}\)
+and the rough part is \(508397^2\).
+This checks the index predicates only, not thickness, anchor
+density, low score or asymptotic coverage. The general rough
+index branch and S01 remain open.
