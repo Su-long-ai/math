@@ -209,3 +209,173 @@ Even interpolating any \(s\ge3\) with \(I_2\) permits at most
 \((1/3)(2/3)/(s-1)\le1/9\).
 These are limits of this specific recipe; they do not bound the
 cancellation at an actual smooth unit stock.
+
+## 6. The saturated conductor cap and fixed higher moments
+
+Here take \(K=3/2\), so \(\alpha=1/3\), and keep **one fixed**
+choice \((k,\varepsilon,\tau)\) from the same arbitrary-modulus
+theorem at \(\gamma=1/6\). Write
+\[
+ \theta_*=\frac{\alpha}{k\gamma}=\frac2k,\qquad
+ c=1-\alpha=\frac23,\qquad n=2s-3,\qquad
+ a=n\tau,\qquad p=(2s-1)\alpha .
+\]
+For every fixed \(s\ge2\) there is a fixed \(\zeta_s>0\) such that
+\[
+          I_{2s}(H,y)\ll H^{p-\theta_*\min(a,c)-\zeta_s}
+                   \qquad (y\asymp(\log H)^{3/2}).            \tag{22}
+\]
+Constants depend on the fixed cutoff multiplier and on the fixed
+parameters; the saving can be chosen independently of that
+multiplier. This improves the benchmark in §5 for these same
+external constants, including at saturation \(a=c\). For \(s=2\)
+the non-saturated argument below is the direct fourth-moment
+[inverse bootstrap](polylog-friable-energy-inverse-bootstrap.md),
+not a new gain over that argument. The higher-order conclusion and
+the treatment of the saturated cap do not claim to beat every
+later inverse iteration or to give any numerical clock endpoint.
+
+The set theorem permits nonunits. Its fixed number of factors has
+\(k\ge7\) at this \(\gamma\): otherwise take prime moduli and all
+sets \([1,\lfloor q^{1/6}\rfloor+1]\). They satisfy the fibre
+test, whereas the mean of their positive product divided by \(q\)
+is \(o(1)\) for \(k<6\), and is \(2^{-6}+o(1)\) for \(k=6\).
+Since \(|e(v)-1|\le2\pi |v|\), frequency \(1\) would contradict a
+power decay. In particular \(\theta_*<1\).
+
+### Slightly exceeding the fibre-margin scale
+
+Put \(Q=H^\theta\) and keep the true positive product inventory:
+\(k\) genuine factors up to \(yH^{1/k}\), with product weights
+\(w\) at physical heights at most \(Hy^k\). Their mass is
+\(\mathcal M=H^{\alpha+o(1)}\) and \(w\le H^{o(1)}\). For \(d\mid q\)
+and real \(q\in[Q,yQ]\), let \(\mu\) be the uniform factor
+stock pushed to \(\mathbb Z/d\mathbb Z\). The AP bound and the
+one-integer bound beyond the factor height give
+\[
+       \mu(u\bmod m)\le H^{o(1)}
+              m^{-\min(\alpha,\alpha/(k\theta))}
+                         \qquad(m\mid d).
+\]
+If \(\theta<\theta_*\) with fixed margin, use §2 unchanged and
+write \(\tau'=\tau\). Otherwise take
+\(\theta=\theta_*(1+\ell)\), where \(\ell>0\) is a sufficiently
+small fixed constant, and put \(\tau'=\tau-k\ell>0\).
+For any fixed lower conductor scale \(d\ge q^\lambda\),
+mix \(\mu\) with the uniform probability \(\nu_d\):
+\[
+   \widetilde\mu=d^{-\ell}\mu+(1-d^{-\ell})\nu_d.
+\]
+Because \(m\le d\), the first term gains \(m^{-\ell}\).
+Its fibre exponent is at least \(\gamma/(1+\ell)+\ell\)
+up to the subpower error, strictly greater than \(\gamma\).
+The uniform term has exponent 1. For \(m>d^\varepsilon\)
+the margin survives the error, for the fixed \(\ell,\lambda\)
+and all sufficiently large \(H\). Both probabilities therefore
+satisfy the weighted transfer in §2. Now expand
+\(\mu=d^\ell\widetilde\mu-(d^\ell-1)\nu_d\) multilinearly
+in the \(k\) factors. Apply that transfer to **every** mixed
+term, including those containing \(\nu_d\); such terms are not
+asserted to vanish at composite nonunit conductors. The sum
+of the absolute coefficients is at most \(2^k d^{k\ell}\).
+Consequently the primitive additive coefficient of the same
+physical product stock is \(O(\mathcal M d^{-\tau'})\) on this range.
+No random replacement of the original smooth roots is made.
+
+### Three positive conductor bounds
+
+Use the actual largest root as the genuine \(q\)-marked root,
+uniquely determined by the other \(2s-1\) roots. Use the positive
+product overcover **only** on their congruence count and do not
+identify a Fourier sum of original roots with the larger one.
+For the \(n=2s-3\) primitive factors put \(a'=n\tau'\).
+Keep one fixed large-conductor threshold \(q^{\lambda_0}\).
+For \(d\ge q^{\lambda_0}\), the complete Parseval second
+moment has its literal physical equality part
+\(D_0=\sum_u w(u)^2\ll H^{\alpha+o(1)}\) and its ordered
+nonzero part
+\[
+ C_d=\sum_{\substack{u\ne v\\d\mid u-v}}w(u)w(v).
+\]
+Take \(\theta\) in a fixed neighbourhood of \(\theta_*\) with
+\(\theta\ge\theta_*/2\). All these actual smooth conductors
+are at least \(H^{\theta_*\lambda_0/2}\). The previously proved
+[true gap-pair bound](polylog-friable-energy-smooth-gap-pairs.md#statement),
+used at the enlarged physical product height with the same
+cutoff, gives
+\[
+        \sum_{\substack{d\ {\rm smooth}\\d\ge Q^{\lambda_0}\\
+                         d\le yQ}} C_d\ll H^{2\alpha-\delta+o(1)}
+\]
+with one fixed \(\delta>0\) depending on the lower scale, not on
+\(\theta\) in this range. Divide the conductors into ordinary
+dyads or use the smooth-divisor truncation in that theorem.
+The \(w\)'s cost only \(H^{o(1)}\). This input is from the old
+fixed-power proof and is not derived from (22).
+
+For fixed \(d\), the number of actual marks divisible by \(d\)
+is at most \(H^{o(1)}(Q/d)^\alpha\), by their actual smooth
+cofactors, with the factor \(y\) absorbed at the upper boundary.
+Thus the large-conductor off-diagonal contribution, including
+\(1/q\) and \(d\) from the original coefficient and Parseval,
+is at most
+\[
+ H^{n\alpha+o(1)}Q^{-c}
+                 \sum_{d\ge Q^{\lambda_0}} d^{c-a'} C_d
+ \ll H^{p-\delta+o(1)} Q^{-\min(a',c)}.                       \tag{23}
+\]
+The large-conductor physical diagonal, using divisor-many
+conductors for each actual \(q\), costs
+\[
+                  H^{p-\alpha+o(1)}Q^{\alpha-\min(a',1)} .
+                                                               \tag{24}
+\]
+This includes every possible additive conductor, not only its
+unit-coordinate cases. Below \(q^\lambda\), bound all the \(n\)
+remaining factors trivially, and use the ordinary complete
+second moment. After summing the true marks this gives
+\(H^{p+o(1)}Q^{-c(1-\lambda)}\).
+In the middle \(q^\lambda\le d<q^{\lambda_0}\), use the
+primitive estimate and the same ordinary second moment;
+the bound is
+\[
+                  H^{p+o(1)}Q^{-c+\lambda_0(c-a')_+}.         \tag{25}
+\]
+The words with every root below the marker threshold cost
+\(H^{p\theta+o(1)}\) by the literal free-root count. For
+\(\theta\) close to \(\theta_*\le2/7\) this is strictly below
+the target benchmark.
+
+### Strictness in the two regimes
+
+* If \(a<c\), take a fixed \(0<\lambda_0<(c-a)/(2c)\), use
+  \(\theta<\theta_*\), \(\lambda=\lambda_0\) and \(\tau'=\tau\).
+  There is no middle band. At the limiting marker scale,
+  the small-conductor saving is strictly greater than
+  \(\theta_*a\). So are the respective gaps in (23) and
+  (24), by \(\delta>0\) and \(\alpha(1-\theta_*)>0\).
+  Take a fixed \(\theta<\theta_*\) sufficiently close, leaving
+  fixed power slack.
+* If \(a\ge c\), take a fixed
+  \(0<\lambda_0<c/(8nk)\) **before** choosing \(\ell\),
+  then \(\theta=\theta_*(1+\ell)\) and
+  \(\lambda=\ell/4<\lambda_0\). The low-conductor saving
+  \(\theta c(1-\lambda)\) exceeds \(\theta_*c\).
+  Because \((c-a')_+\le nk\ell\), (25) gives a strict
+  saving beyond \(\theta_*c\) as well, for small fixed
+  \(\ell>0\). In (23) the old positive \(\delta\) was
+  obtained with the fixed \(\lambda_0\), so continuity as
+  \(\ell\) decreases gives strict room even at \(a=c\).
+  The diagonal (24) has positive limiting room
+  \(\alpha(1-\theta_*)\) or more.
+
+After absorbing the subpower errors this proves (22). For the
+**fixed constants in §5**, its fourth-moment interpolation
+benchmarks from individual even orders were
+\(\theta_*\min((2s-3)\tau,c)/(s-1)\); their positive maximum
+is attained at a finite \(s\), since they tend to zero.
+Applying (22) at such an order strictly improves that
+benchmark via the same interpolation with \(I_2\). This does
+not compare to arbitrary later iterations of the
+inverse-bootstrap argument, nor give numerical values for the
+gain or prove S01.
