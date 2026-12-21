@@ -518,3 +518,114 @@ off-diagonal sum with a varying saving at each \(D\), or
 a new estimate using how actual fourth-root marks weight
 the conductors. Nor does it give a numerical endpoint for
 any specific prime-clock range or prove S01.
+
+## 8. Fejér packets for a true popular-difference band
+
+Fix \(V^\kappa\le H\le V\) with \(\kappa>0\) fixed, and keep the
+cutoff \(y\ll(\log V)^{3/2}\) frozen. Let \(A\) be any actual
+subset of the \(y\)-smooth integers in \([1,H]\), \(N=|A|\), and
+\(F(\theta)=\sum_{a\in A}e(a\theta)\), \(e(t)=e^{2\pi i t}\).
+Write \(E=\int_{\mathbb T}|F|^4\) and
+\(r(h)=\#\{(a,b)\in A^2:a-b=h\}\). Take the actual dyadic band
+\[
+ D=\{0<h<H:R\le r(h)<2R\},\quad M=|D|>0,\quad
+ J=\sum_{h\in D}r(h).
+\]
+One may keep any specified subfamily of these real differences. Use
+\(G(\theta)=\sum_{h\in D}e(h\theta)\); then
+\(J=\int_{\mathbb T}|F|^2\overline G\) with no modular aliases and
+no \(h=0\) in \(D\). A dominant band in the estimates below means
+\(E\le H^{o(1)}R^2M\); the integral bounds themselves require no
+dominance hypothesis.
+
+For integers \(q,W\ge1\) and any center \(\theta_q\), let
+\[
+ \Omega_q=\{\theta:\|q(\theta-\theta_q)\|_{\mathbb T}
+                           \le 1/(4W)\},\qquad U_q=\min(W,1+H/q).
+\]
+With all integrals in normalized circular measure, one has
+\[
+ \int_{\Omega_q}|G|^2
+ \ll \frac{M}{W}
+   \min\left(M,\ U_q,\ H^{o(1)}\frac NR U_q^{1/3}\right).       \tag{28}
+\]
+For a set of at most \(\Lambda\) **distinct positive integer** moduli
+with this common \(W\), and one center per modulus,
+\[
+ \int_{\bigcup_q\Omega_q}|G|^2
+           \ll \frac{\Lambda M+H^{o(1)}M^2}{W}.                \tag{29}
+\]
+The centers and the set of moduli can be chosen from the actual
+band. Repeating the same \(q\) with several centers is not free in
+(29).
+
+For the proof, the normalized Fejér kernel
+\[
+ K_W(u)=\left|W^{-1}\sum_{j=0}^{W-1}e(ju)\right|^2
+\]
+is at least \(1/2\) on \(\|u\|\le1/(4W)\), by rotating the
+terms by their middle phase. Its Fourier coefficients are at most
+\(1/W\), supported on \(|j|<W\). Majorize the mask by
+\(2K_W(q(\theta-\theta_q))\). After integration the **literal**
+difference \(h_1-h_2\) must be \(qj\); the center contributes a
+unit phase, which is bounded in absolute value. For fixed \(h_1\),
+the possible \(h_2\)'s lie in one actual progression of \(O(U_q)\)
+indices. On any such progression \(P\),
+\[
+ R|D\cap P|\le\sum_{h\in P}r(h)
+   \le N\,U_q^{1/3}H^{o(1)}.
+\]
+The last bound fixes a genuine endpoint and applies the
+[arbitrary progression receiver](polylog-friable-energy-primitive-envelope.md#1-two-basic-controls-proved)
+to the other, including nonunit steps. This proves (28). For
+(29), sum the nonnegative kernel majorants before estimating:
+\(h_1=h_2\) contributes \(O(\Lambda M/W)\), while each nonzero
+\(\Delta=h_1-h_2\) occurs for at most \(\tau(|\Delta|)=H^{o(1)}\)
+distinct \(q\) since \(q\mid\Delta\). This pays the nonzero term
+without counting a menu of centers.
+
+### Strict comparison on the same receiver
+
+For any of these masks \(\Omega\), its removal from the **actual**
+\(J\) costs at most
+\[
+ \left|\int_\Omega |F|^2\overline G\right|
+ \le\int_\Omega |F|^2|G|
+ \le E^{1/2}\left(\int_\Omega |G|^2\right)^{1/2}.              \tag{30}
+\]
+In particular an \(L\)-mask sum of individual square bounds costs
+\(\sqrt L\), not \(L\), here. At the illustrative dominant exponents
+\(E=H^{.75+o(1)}, R=H^{.22+o(1)}, M=H^{.31+o(1)}\),
+the real target scale is \(J=H^{.53+o(1)}\).
+
+* For \(q\asymp H^{.6}\), \(W=\lfloor H^{.18}\rfloor\),
+  (28) and (30) cost at most \(H^{.526666\ldots+o(1)}\).
+  Direct area gives \(\int_{\Omega_q}|G|^2\ll M^2/W\) and
+  would require \(W>M\) with a fixed margin. The bare Fejér
+  alternative \(M\min(M,W,1+H/q)/W\) gives only \(O(M)\) here,
+  i.e. no fixed saving in (30).
+* For distinct \(q\asymp H^{.6}\), \(W=\lfloor H^{.36}\rfloor\),
+  and \(\Lambda\le H^{.35}\), (29) gives at most
+  \(H^{.30+o(1)}+H^{.26+o(1)}\) for the square integral, hence
+  \(H^{.525+o(1)}\) in (30). The union can have measure of order
+  \(\Lambda/W\) (average over independent uniform centers to
+  see this). At \(\Lambda\asymp H^{.35}\), the area estimate for
+  the square integral has exponent \(.61\), and summing (28)
+  separately has exponent \(.533333\ldots\); neither beats the
+  full Parseval scale \(.31\).
+
+These are examples of strict increments, not endpoints or a cover
+of the actual spectrum. The earlier
+[prime-numerator bounds](polylog-friable-energy-strict-singleton-band-feedback.md#22-true-second-moment-control-of-ordinary-amplitudes-on-numerator-progressions)
+estimate the original \(|F|^2\) on sampled prime sites. Here the
+controlled object is \(G\) from the whole true nonzero-difference
+band, on continuous periodic angular masks. If the removed part
+costs at most \(J/2\), the remaining signed integral still implies
+\[
+  (J/2)^4 \le N^2 E\int_{\mathbb T\setminus\Omega}|G|^4,
+\]
+by Hölder with exponents \(2,4,4\) for \(|F|,|F|,|G|\).
+All comparisons are pointwise at the original stock and height;
+dividing by a common positive original normalizer does not change
+them. They do not bound the remaining tail, decompose physical
+cross-coprime words by angle, or prove S01.
