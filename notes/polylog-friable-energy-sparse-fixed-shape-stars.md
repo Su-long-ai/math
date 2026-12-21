@@ -6173,3 +6173,119 @@ test or the true same-\((h,d,e)\) reproduction used here.
 Neither the higher \(Q\) gate nor a low \(K\) is forced.
 There is no assertion of asymptotic nonemptiness or of the
 general S01 bound.
+
+#### The same anchored pair with a further common book
+
+**A stricter necessary condition inside the high-\(K\) stable
+remainder.** Work on the same actual \(Q\le H^{.7500}\) gate,
+sample clock and \(a=v=.22\) dyads. All groups below are
+formed from the preceding stable graphs, before this new cut.
+One can restrict to the high-\(K(d,e)\) graphs, which is a
+restriction by the whole address. The two sides are considered
+separately on these same graphs, not by asserting that the
+first cut preserves the other side's degrees.
+
+Fix \(h,d,e\) and its actual right pair \(z,z+e\). Its stable
+left neighbors are pairs \(x,x+d\) in a set of size
+\(p\ge H^{.035}\). For each of them let \(N(x)\) denote its
+actual common right books in the original retained positive
+graph for \(h\). They satisfy \(|N(x)|\ge H^{.2183}\)
+and are contained in the same true \(h\)-book universe of
+size \(O(H^{.22})\). In particular \(z,z+e\) belong to
+every \(N(x)\). Write \(E_d=D\cap(D+d)\) and
+\[
+ F_d(u)=|E_d\cap(E_d+u)|.
+\]
+Here \(u=x_1-x\) is a **replacement displacement on the left**,
+not the original right spacing \(e\) in \(K(d,e)\). Only
+consider replacements \(x_1\) in that same stable group whose
+two left books are disjoint from the original left pair.
+The replacement's weight is the number of genuine books in
+\(N(x)\cap N(x_1)\) other than the fixed two right books.
+
+**A weighted bad-anchor charge in the original count.**
+Call a base anchor bad if its total replacement weight from
+\(F_d(u)>H^{.2344}\) is less than \(pH^{.2164}\).
+If there are \(m<pH^{-.0001}\) bad anchors in the group,
+their cycles cost only this relative fraction of its original
+stable edges. Summed over the groups these losses are
+\(O(H^{-.0001}C)\) in the original total \(C\) of the
+preceding comparison, not a relative bound with respect to
+any sliced high-\(K\) or bad-anchor count.
+
+Otherwise \(m\ge pH^{-.0001}\ge H^{.0349}\).
+Cauchy on the true common-right-book universe gives at least
+\(\gg m^2H^{2(.2183)-.22}=m^2H^{.2166}\) ordered
+common-book occurrences between the \(m\) bad anchors.
+The diagonal or shared left starts \(x_1=x,x\pm d\)
+cost \(O(mH^{.22})\), and the fixed two right books cost
+\(O(m^2)\). Both are negligible. The high-\(F_d\) replacement
+weight among the bad anchors is at most \(mpH^{.2164}\)
+even when the sum is restricted to the other bad anchors.
+This is \(o(m^2H^{.2166})\). Therefore the valid low-\(F_d\)
+weight is
+\[
+ \gg m^2H^{.2166}\gg m H^{.2515}.
+\]
+This is a lower count of actual marked configurations with an
+extra common book, not a product of two marginal replacement
+frequencies.
+
+**Recover the three true labels in one intersection.** Fix
+\(d,u=x_1-x\ne0\). For the two original right books and the
+extra one \(w\), the labels \(q=z-x,\ q+e,\ q_w=w-x\) all
+belong to \(E_d\cap(E_d+u)\), since they are actual edges of
+both left pairs. The seven lower offsets are
+\[
+ 0,\ d,\ u,\ u+d,\ q,\ q+e,\ q_w.
+\]
+The four left starts are distinct by the exclusion above,
+and the three right starts are distinct and strictly larger
+than the left starts on the original positive edges. The
+two true placements \(x,x+h\) in the same stock recover
+the original right pair, the source anchor, its replacement,
+and the extra book. Each half uses the same seven-form bound
+\(H^{c_7+\xi}\) of §20 (it suffices to take
+\(c_7=1/3-7(.0446)=.021133333\ldots\) as a uniform upper exponent on the stated clock band); no independence
+between halves and no disjointness between their supports is
+used. On the opposite side use the reflected label set \(-D\);
+this reverses the label signs for the count, not the original
+edge gate. The two groups of starts are again disjoint by the
+original direction.
+
+Summing low-\(F_d\) labels costs
+\[
+ \sum_{d>0,\ u\ne0:\,F_d(u)\le H^{.2344}}\! F_d(u)^3
+ \ \le H^{.4688}\sum_d m_D(d)^2
+ \ \le H^{.4688}|D|^3 .
+\]
+Divide the resulting upper by \(H^{.2515}\).
+Besides the relative \(O(H^{-.0001}C)\) deletions, the
+bad-anchor cycles on either side thus cost at most
+\[
+ O\!\left(Q^3H^{-1.0604333\ldots+2\xi}\right)
+ \ \ll QH^{.44} H^{-.0004333\ldots+2\xi}
+ \quad (Q\le H^{.7500}).
+\]
+The old good-palette event and \(d\nu/X_B\) are the same.
+Absorb the relative loss in the original four-cycle inequality
+before taking its fourth root, retaining the other cycles and
+taking \(\xi\) and the box widths within the fixed slack.
+The exceptional palettes still charge only the actual source.
+
+For each of the two original sides of a surviving cycle,
+with its opposite physical pair held fixed, there are
+\(\gg pH^{-.0036}\) real replacements with \(F_d(u)>H^{.2344}\)
+and at least \(H^{.2163}\) further common books per
+replacement (use the corresponding fibre size \(p\) and the
+mirrored displacement on the other side). This follows by
+removing from \(pH^{.2164}\) the total \(O(pH^{.2163})\)
+weight of individually smaller extensions, then dividing
+by the \(O(H^{.22})\) common-book bound. These replacements
+are read in the original stable graphs, and need not survive
+both new cuts. There is no required edge between the two
+sides' replacements. A large \(K(d,e)\) for the original
+opposite pair does not provide this new weighted condition
+on actual replacements. This pays bad-anchor cycles even
+in the high-\(K\) range, not the surviving high-\(F_d\)
+core or S01.
