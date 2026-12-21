@@ -473,3 +473,83 @@ It fails both former \(G^4\) tests and the small-reverse gate
 noncontainment. The low-content auxiliary cycles outside
 these payments and the lower bound they can still carry
 remain open; S01 is not proved.
+
+
+## A diagonal seed returns both missing cells, with a true flag count
+
+There is a different auxiliary payment which does not require a
+lower or upper \(Q_B(H)\) gate. At each fixed true height and
+clock time choose the canonical labels by a rule on the individual
+physical roots and \(H\), independent of the palette. For one of
+the two diagonals of an actual four-cycle, let \(A\) be the prime
+support of its two complete books, and let \(F\) be the extra
+support of the other two books outside \(A\). Use the diagonal
+leaving the larger actual \(|F|\), with a fixed tie rule on
+the same integers.
+
+**Exact recovery with no returned label menu.** The two opposite
+books give the actual physical difference \(h\), both \(q\)-labels
+from their two lower roots and both \(p\)-labels from their two
+upper roots. After recording the constant number of role bits,
+the other two true cells have at most one book each by the same
+CRT. Thus at most a constant number of these labeled cycles give
+a prescribed ordered physical seed. This is not the earlier
+whole-shore return with an extra book counted on an actual axis:
+no extra book or extra modulus is enumerated.
+
+**Compare product flags in the original normalized stock.**
+For a fixed physical configuration and the just-chosen seed,
+condition on the actual flags of \(A\) being present. The
+remaining flags have the original product measure at \(t=L^{-b}\).
+The event that \(F\) is all present is increasing and \(1/X_B\) is
+decreasing. The conditional Harris inequality therefore gives
+\[
+ {\bf E}_t\frac{\mathbf1_{A\cup F\subseteq B}}{X_B}
+ \ \le\ t^{|F|}\,{\bf E}_t\frac{\mathbf1_{A\subseteq B}}{X_B}.
+\]
+The seed and \(F\) were fixed using genuine integers, not chosen
+after seeing \(B\). Any additional \(B\)-dependent restrictions
+on the counted source may simply be dropped in the positive
+upper. The same original palette and \(X_B\) occur on both
+sides. In particular, for the actual auxiliary cycles with
+\(b|F|\log L\ge\gamma\log H\), unique recovery and the ordinary
+true two-book count give, pointwise in \(H\),
+\[
+ {\bf E}_t\frac{W_\gamma(H)}{X_B}
+ \ \ll H^{-\gamma}\,{\bf E}_t\frac{Q_B(H)}{X_B}.
+\]
+On the same actual colored row receiver with \(r_h\ge H^\rho\),
+the rescaling cost is \(H^{2\alpha-2\rho+O(\xi)}\) as above.
+Consequently the auxiliary contribution is paid if
+\(\gamma>2\alpha-2\rho\) with a fixed margin:
+\(\int Q_B(H)d\nu(H)/X_B\le1\) pathwise suffices. There is no
+lower-\(Q_B\) terminal substitution. On the whole sample time
+band, \(\rho=.2415\) and \(\gamma=.095\) leave a fixed margin
+over the maximum \(.094466666\ldots\); fix the row/event
+slacks first. This only removes those auxiliary cycles, not
+the original source by itself.
+
+The distinction from the content gates is literal. All four labels
+are already present in each seed. If \(P_{\rm other}\) is the
+product of the other four roots, the product of the fresh primes
+lies between \(P_{\rm other}/(q_1q_2p_1p_2{\cal R})\) and
+\(P_{\rm other}/(q_1q_2p_1p_2)\). In the lower bound,
+\(d_qd_p\) cancels because the seed product already repeats those
+factors. Thus ideal clean macro support alone gives just the
+baseline \(2s\), whose worst endpoint is \(.0892\); actual macro
+and repeat losses must be accounted for as well. It does not
+give the requisite \(.095\) flag price.
+
+For a finite check of different predicates, at \(H=2048\),
+\(V=2^{28}\), \(h=618\), use the lower grid
+\((295,1121,793,1403)\) and upper grid
+\((913,1739,1411,2021)\) in row order, with labels \(q=(59,61)\),
+\(p=(83,47)\). The actual roots are squarefree, smooth for this
+frozen cutoff, and cross-shore coprime. Both label gcds,
+\(G_*,G_{\rm rev,*},C,{\cal R}\) are all \(1\).
+Each diagonal leaves exactly four fresh flags, giving
+\(b|F|\log L/\log H>.104\) in the sample band. This finite
+fixture separates the flag condition from the old content
+predicates only; it proves neither a macro-height instance
+nor that enough auxiliary cycles satisfy the condition.
+The low-flag, low-content cycles and S01 remain open.
