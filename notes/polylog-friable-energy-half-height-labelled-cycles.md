@@ -922,3 +922,91 @@ improves the earlier total short-energy gate \(.788\), not the
 bound on that energy itself. No short-energy gate is asserted
 to be forced; the remaining auxiliary mass and S01 stay open.
 
+## Two intersecting short rows: their actual multiplicity product
+
+Keep the same clean auxiliary sample, \(b\in[.0669,.0671]\),
+\(r=.002,\zeta=.00001,\rho=.2415\), and the actual
+\(Q_B(H)\ge H^{.8187}\) receiver. There is no upper assumption
+on the total short energy. At a corner take the actual signed
+short row and column differences \(d=u_{12}-u_{11}\ne0\) and
+\(D=v_{21}-v_{11}\ne0\), and write \(r_d=r_B(d;M)\),
+\(r_D=r_B(D;M)\), \(M=\sqrt H\). The auxiliary cycles with
+\[
+                         r_d r_D\le M^{.4542}
+\tag{B}
+\]
+are paid. A constant union allows any actual lower row and
+any actual upper column: they intersect at a corner. These
+are two actual differences of the given cycle, not two
+arbitrary short rows in the ambient stock.
+
+Return the same three true cells at the chosen corner. For
+each fixed physical cycle its \(d,D\) are fixed, and (B) is
+a decreasing event in the actual palette. Conditional
+Harris retains this event and the decreasing count/shape
+good events while charging the fourth cell's literal
+unreturned support once, at cost
+\(V^{o(1)}H^{-s+2s\zeta+sr}\). Use the absolute expected
+count first and then the original high-\(Q_B\), same-\(X_B\)
+finite receiver. No \(Q_B\) lower gate is transferred by
+Harris. In the resulting positive comparison count evaluate
+\(r_d,r_D\) and \(K_X(d,D),K_Y(D,d)\) on that same comparison
+palette, with the same \(q,p,d,D\).
+
+If either \(K_X\) or \(K_Y\) is at most one, their product is
+bounded by their sum. Discard (B) for this count. The genuine
+two-label menu costs \(V^{o(1)}H^\alpha\), the two short
+roots in either matrix cost at most \(V^{o(1)}H^\alpha\),
+and the one-long-form cap from the preceding section is at
+most \(V^{o(1)}H^{\alpha/2+\epsilon}\) (use
+\(1/6-s+s\zeta\le\alpha/2\)). Including the same fourth-cell
+price, the exponent is at most \(5\alpha/2-s+2s\zeta+sr\)
+before fixed slack. Do not multiply this arm by a reciprocal
+weight conversion factor.
+
+In the other arm both integer entries are at least two.
+Only here use on (B)
+\[
+ 1\le H^{.11355}\big((r_d\vee1)(r_D\vee1)\big)^{-1/2}.
+\]
+The power is \(.4542/4\) because \(M=\sqrt H\). Apply
+Cauchy over the same \(q,p,d,D\), with \(K_X\) divided by
+\(\sqrt{r_d\vee1}\) and \(K_Y\) divided by
+\(\sqrt{r_D\vee1}\). In each square use
+\(K^2\le2K(K-1)\) before dropping the restrictions in the
+comparison sum. Thus only ordered distinct starts survive
+and the two-long-form cap (A) applies. In the \(X\) square,
+for each \(d\) the unordered-pair convention is not needed:
+there are at most \(r_d^2\) ordered pairs of short books
+\(u,u+d\) and \(u',u'+d\). Dividing by \(r_d\vee1\)
+leaves at most \(r_d\), and \(\sum_d r_d\le N_B(M)^2\).
+The \(Y\) square uses the signed \(D\) and the same argument.
+Each squared norm consequently costs at most
+\(V^{o(1)}H^{2\alpha+1/6-2s+2s\zeta+\epsilon}\);
+the product of their square roots has the same bound.
+The high-entry split is only comparison-side algebra, not
+a monotonicity claim about either lower entry condition.
+
+With the fourth-cell price and the one unweighting factor,
+the worst high-entry exponent is
+\[
+           \tfrac56-5s+4s\zeta+sr+.11355
+             \le .723974317334
+             < .724233333333\ldots .
+\]
+The low-entry exponent is at most \(.677323425334\).
+Choose the fixed slacks below these margins and use the
+same finite normalization and original exceptional-palette
+accounting. This pays the specified auxiliary subcount,
+not every original word on the source rows.
+
+For comparison, four aligned rows with respective
+exponents \((.218,.218)\) and \((.236,.236)\) at height \(M\)
+would pass (B) even with total short energy exponent
+\(.810\); neither the earlier \(.2105\) single-row test nor
+the total-energy gate \(.8045\) covers that numerical range.
+This is a comparison of hypotheses, not an assertion of
+asymptotic nonemptiness. Neither high short energy nor the
+original thick-row condition has been shown to force a
+corner satisfying (B); the remaining auxiliary mass and
+S01 stay open.
