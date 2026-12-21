@@ -262,3 +262,131 @@ and in the other row's cofactor \(219/73\).
 This finite fixture distinguishes the arithmetic gates only,
 not their macro or near-critical mass. The common complement and
 S01 are open.
+
+
+## Distributed repeats across the two true columns
+
+For the lower color put
+\[
+ g_j=\gcd(x_{1j},x_{2j})/d_q,\quad
+ C_j=\frac{\operatorname{lcm}(x_{1j},x_{2j})}
+                {\operatorname{lcm}(q_1,q_2)},\quad
+ C_R=\gcd(C_1,C_2).
+\]
+The upper color uses the two actual rows instead of the columns;
+write its two reverse excesses as \(g'_1,g'_2\) and its corresponding
+gcd as \(C_B\). All four \(g_j,g'_i\) are at most \(G_{\rm rev,*}\).
+With \(C=\max(C_R,C_B)\), the literal repeat product satisfies
+\[
+                    {\cal R}=g_1g_2g'_1g'_2\,C_RC_B . \tag{3}
+\]
+Indeed for the lower color, writing \(x_{ij}=q_i u_{ij}\),
+one has \(u_{1j}u_{2j}=g_j C_j\). The lower-color lcm is
+\(\operatorname{lcm}(q_1,q_2)C_1 C_2/C_R\) and, by squarefreeness,
+is the exact lower-color radical. Dividing the product of the four
+roots by this radical and by \(q_1q_2d_q\) gives \(g_1g_2 C_R\).
+The upper computation is identical, and the colors are disjoint.
+Thus this identity neither treats two columns independently nor
+charges the same prime again for a different repeat.
+
+The following region is paid with the same actual receiver as
+above, **without** a condition of the form \({\cal R}\le H^\epsilon G^4\):
+\[
+             G_{\rm rev,*}\le H^{.054},\qquad C\ge H^{.091}.   \tag{4}
+\]
+All the integers here come from one actual four-cycle. Select the
+color giving \(C\); take it to be lower, using signed shift only
+for the mirrored algebra if necessary. First assume both actual
+label gcds are at most \(H^{.44}\). Fix the actual two lower labels,
+the two actual reverse excesses \(g_1,g_2\), and the actual \(C=C_R\).
+Choose \(A=C_1/C\), a genuine smooth number at most
+\(H/(g_1 C)\). The two actual first-column cofactors factor
+\(g_1 C A\), so there are divisor-many allocations.
+Their unscaled nonzero root difference recovers the actual
+\(p_1\) divisor menu. **Now** enumerate the actual \(d_p\mid p_1\)
+divisor-many, before counting the other column.
+
+There are two upper bounds for that same second-column count:
+
+* The four lower roots are in the same physical residue class
+  \(-h\bmod d_p\). Consequently
+  \(g_2(C_2/C)\equiv g_1 A\bmod d_p\): cancel the lower-color
+  units \(q_1q_2 C\). Count the true smooth \(C_2/C\) in this
+  class with index length at most \(H/(g_2 C d_p)\), then split
+  its true cofactor product divisor-many.
+* Alternatively count the two actual lower quotients individually
+  in their two prescribed residues modulo \(d_p\), obtained from
+  the known first lower root. Every prime of \(g_2\) divides at
+  least one of these quotients: otherwise it would be in both
+  lower labels, and would already have been removed by \(d_q\).
+  Allocate its actual support once to the two quotients.
+  Both divisions are by units modulo \(d_p\). With at most
+  \(V^{o(1)}\) allocations, the two actual AP caps give
+  \(V^{o(1)}H^{1/3}g_2^{-1/3}d_p^{-2/3}\).
+  Both possible index lengths \(M/(g_{2,i}d_p)\) dominate \(1\)
+  because \(g_{2,i}\le g_2\le H^{.054}\) and \(d_p\le H^{.44}\).
+
+After either count, restore \(p_2\) from the second true
+nonzero lower difference, divisor-many. The actual upper
+cofactor \(v=(x_{11}+h)/p_1\) lies in one real progression modulo
+\(p_2/d_p\), from \(p_2\mid x_{12}+p_1 v-x_{11}\). Its index
+length in \([1,M]\) is \(O(d_p)\), so its menu is
+\(V^{o(1)}d_p^{1/3}\). It restores the same \(h\) and all upper
+roots. No second \(d_p\)-menu is needed.
+
+In ranges for \(g_1,g_2,C,d_q,d_p\), write \(\chi=\log_H C\)
+for exponent bookkeeping (dyadic endpoints only cost subpower
+factors). The first-stage \(A\)-count, the chosen second-column
+count and \(h\)-return, the lower-label pair count, and the
+true smooth \(g_1,g_2,C,d_q\) menus give the following factor
+before the literal palette weight:
+\[
+ V^{o(1)}H\,d_q^{-1/3} C^{-1/3}
+       \min\!\big(1,(C/d_p)^{1/3}\big) H^{(\chi-.506)_+/3}.
+\]
+Indeed the product-residue alternative after the return has
+factor \((H/g_2C+d_p)^{1/3}\); the double-AP alternative after
+the return has factor \((H/g_2d_p)^{1/3}\).
+The first alternative can saturate only when \(\chi>.506\),
+since \(.054+.44=.494\), and the stated common loss covers it.
+The \(g_i^{1/3}\) menus cancel their shortening costs, and only
+one true common \(C\) menu is needed. In the literal flag weight
+\(H^{-6s+8s\zeta}(d_qd_p{\cal R})^s\), the \(d_q\) factor is
+summable and
+\[
+ d_p^s\min(1,(C/d_p)^{1/3})\le C^s,\qquad
+ {\cal R}\le H^{.216}C^2
+\]
+by \(s<1/3\) and (3). Thus the absolute exponent before macro
+slack is at most
+\[
+          1-6s+.216s-(1/3-3s)\chi+(\chi-.506)_+/3.
+\]
+For \(.091\le\chi\le.506\) this is at most
+\(.723876066\ldots\) on the stated clock band; for \(\chi>.506\),
+use \(C\le H\) to get at most \(.707167\).
+If either actual label gcd exceeds \(H^{.44}\), instead retain
+the two negative label-gcd exponents \(-1/3+s\) in the proof
+of (2), even with \(G\ge1\). Since (3) gives
+\({\cal R}\le H^{.216+2}\), this costs at most \(.704191\).
+There is no added charge for an independent \(d_p\) draw.
+
+The worst endpoint of the new comparison is \(b=.0669\), with
+receiver \(.724233333\ldots\) at the same actual \(Q_B\ge
+H^{.8187}\) and true \(\rho=.2415\). The margin
+\(.000357266\ldots\) is a fixed exponent before macro, Rankin
+and dyad losses. For example fix \(\zeta=10^{-5}\) and then
+all remaining losses sufficiently small before taking the limit.
+Use the same row multiplier and the same pointwise finite
+comparison with \(X_B\) as for (1); no conditional expected
+denominator is substituted.
+
+For finite arithmetic noncontainment use the \(h=317\) books
+above with upper labels \(318,246\), both their true column
+gcds, instead of \(318,82\). With \(q_1,q_2=67,83\) the aligned
+and reverse excess gcds are all \(1\), but \(C_B=5\) and
+\({\cal R}=5\), from upper row products \(65,35\). This only
+checks separation of the actual factor predicates, not a macro
+or near-critical example. Equation (4) pays only these auxiliary
+cycles. The remaining cycles, their source comparison, and
+S01 are not closed.
