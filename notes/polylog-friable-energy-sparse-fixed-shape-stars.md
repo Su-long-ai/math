@@ -5200,6 +5200,111 @@ rows exceeding \(H^{.2363}\). No such thickness or thinness is
 assumed on the whole original source, and the remaining term
 and S01 are not proved.
 
+#### A concentrated across-time gcd at the same high gate
+
+Keep this same high-\(Q_B\) \((k,S)\) comparison: the same
+time band, original orientation and fair coloring, \(r_A(k),r_+(S)
+\ge H^{.2415}\), \(Q_B(H)\le H^{.8187}\), \(u_0=.999\),
+and \(\zeta=.00003\). Work with the different representatives
+whose eight roots are distinct. For a chosen full shore \(C\),
+let \(g_C\) be the **largest individual** across-time pair
+gcd in that shore, and let \(\Gamma_{C'}\) be the sum of the
+four across-time gcd logs, in units of \(\log H\), on the
+opposite shore. Return a complete book there of one of the
+actual labels
+\[
+ j\in\{k,\Delta,k+\Delta,|k-\Delta|\},\qquad
+ \kappa_j=\begin{cases}1&\text{for the original \(k\)-book return},\\
+                         2&\text{for a cross-time return}.
+          \end{cases}
+\]
+Write \(r_A(j)\) for its ordinary row size in the **source**.
+A collision part satisfying, for some fixed \(\rho<.1473\),
+\[
+ r_A(j)\,H^{-s_b(2u_0-\kappa_j\zeta-\Gamma_{C'})}
+                      \le H^\rho g_C^{s_*},
+ \qquad s_b=2b/3,\quad s_*=\lambda/2-1/6+2b/3 ,
+ \tag{41}
+\]
+has a fixed-power saving in the original comparison. The
+choice of shore, return role and marked gcd is a finite union.
+
+The whole returned shore is an ordinary strict \(\Delta\)-word:
+the two aligned books are distinct, and their physical roles
+recover \(k,\Delta\) and the signed motion of the other shore.
+It need not be cross-coprime in this seed encoding. The marked
+pair can be aligned or crossed, since (Z*) covers all six
+physical pairs of this actual seed. For the chosen \(j\),
+returning a genuine opposite book then determines both
+representatives, up to a constant role choice. The two hidden
+roots share no primes with the opposite-colored seed. For a
+\(k\)-book return the same-time loss is just the gcd within the
+hidden book, at most \(\zeta\log H\). For a cross-time return
+there can instead be two hidden-to-visible same-time pair
+gcds; charge both, at \(2\zeta\log H\). The other overlaps
+are bounded by \(\Gamma_{C'}\log H\), using the actual four
+across-time pairs. Thus the fresh log mass is at least the
+quantity in the parentheses of (41), times \(\log H\).
+
+For each fixed integer seed and visible book use the one
+literal support comparison of §19, returning their union
+of supports \(W\) instead of the full support \(P\). Its price
+\(t^{|P|-|W|}\) is at most \(H^{-s_b(2u_0-\kappa_j\zeta-\Gamma_{C'})
++o(1)}\). Fixing \(B\setminus P\), the compared palette contains
+the visible book and is contained in the source palette
+with all of \(P\) present. Its true row size \(\widetilde r(j)\)
+is therefore positive and no larger than the source
+\(r_A(j)\). The source condition (41) bounds the erasure
+price by \(H^{\rho+o(1)}g_C^{s_*}/\widetilde r(j)\) in that
+comparison. The height is unchanged and the reciprocal
+\(1/X_B\) has the same monotone direction as in §19.
+At fixed seed and return role the number of possible
+returned books is \(O(\widetilde r(j))\), so this division
+pays exactly that menu in the same compared palette. There
+is no new probability for the marked pair: both roots of
+that pair are already in the returned seed.
+
+On each actual height dyad \([R,2R)\), (Z*) now bounds the
+expected normalized integral of this part of the collision
+count by \(R^{\rho+o(1)}\). This is not a pointwise bound on
+the collision count divided by \(Q_B\). Apply the original
+colored cell Cauchy comparison with the true \(Q_B\) gate
+and \(\int Q_B\,d\nu/X_B\le1\); the required exponent is
+\(4(.2415)-.8187=.1473\). Only after that step average the
+same fair coloring of the source. No lower witness gate
+is transferred to a smaller palette.
+
+For example, return the original \(k\)-book, take
+\(g_C\ge H^{.021},\ \Gamma_{C'}\le .002,\ r_A(k)\le H^{.24152}\).
+The upper exponent at the worst sample time is
+\[
+ .24152-.0446(2(.999)-.00003-.002)
+       -(.748/2-1/6+.0446)(.021)
+       =.147209138<.1473 .
+\]
+For a cross-time return with the same upper menu the extra
+\(\zeta\) changes this to \(.147210476\), still strict.
+The old marked-seed rate was at most \(.230\) times the
+greater of the two paired log marks on a shore, rather
+than the full \(s_*=.2519333\ldots\) on this individual
+large mark. To compare within the old low-overlap region,
+one may take the narrower budget \(\Gamma_C\le .0214\),
+\(\Gamma_{C'}\le .0002\), and \(b\in[.0669,.06694]\).
+Even granting the old rate on the entire \(.0216\) mark
+sum, with no hidden overlap debit and a \(.2415\) return
+exponent, its bound is at least \(.14736792>.1473\).
+The total overlap is below the old \(.028\) test. The
+numerical comparison allows all the old return rows
+and all the original axes to have exponents near \(.2415\),
+so neither the earlier thin-return test nor the general
+balanced two-axis budget pays it. A bare application of
+(Z*) to a source representative does not see the new mark:
+it is across the two times, not a within-word gcd.
+This is a strict enlargement of the conditional collision
+payment, not an existence assertion for the sample budget,
+not a payment of the general low-overlap three-thick
+remainder, and not a proof of S01.
+
 ### Short residue progressions at the upper end of the sample clock
 
 There is a fixed-power stock improvement in a short **residue**
