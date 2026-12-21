@@ -2,7 +2,8 @@
 
 21 December 2026 UTC. **A fixed-power payment for an auxiliary
 eight-root count in the squarefree clock, not for all source words.**
-No numerical smooth-energy saving is used.
+The overlap branches use no numerical smooth-energy saving. The
+final mixed branch instead states its actual short-energy gate explicitly.
 
 ## The genuine count
 
@@ -553,3 +554,99 @@ fixture separates the flag condition from the old content
 predicates only; it proves neither a macro-height instance
 nor that enough auxiliary cycles satisfy the condition.
 The low-flag, low-content cycles and S01 remain open.
+
+## A mixed return seed with an actual short-energy upper gate
+
+This is a conditional payment for the same auxiliary cycles in the
+high-\(Q_B\) sample, not a bound for arbitrary short stocks. Put
+\[
+ {\cal E}_B(M)=\sum_{d\in\mathbb Z}
+ \bigl(\#\{(u,z)\in{\cal S}_B(M)^2:z-u=d\}\bigr)^2,
+\]
+where \({\cal S}_B(M)\) is the genuine squarefree stock supported in
+the very same \(B\), truncated at \(M=\sqrt H\). This energy includes
+the ordinary equal and diagonal pairs. Intersect the cycle class
+with the actual upper test \({\cal E}_B(M)\le M^{e_s}\), the usual
+sparse Rankin good event, and \({\cal R}\le H^r\). The same canonical
+labels, \(h\), and macro lower root bound \(H^{1-\zeta}\) are kept.
+If the sparse good event is written with a fixed \(V^\xi\)
+loss, the bound below carries an additional \(V^{O(\xi)}\) factor;
+choose \(\xi\) before taking the asymptotic at any fixed macro
+lower limit. The resulting auxiliary count \(W_{\rm mix}\) satisfies
+\[
+ {\bf E}_t W_{\rm mix}(B;H)
+ \ll V^{o(1)}H^{\,3/4-5s+e_s/4+8s\zeta+sr}.
+ \tag{*}
+\]
+
+To see this, return the primes of all four physical labels and of
+the two lower cofactors \(u=x_{11}/q_1,\ z=x_{12}/q_1\) on the
+first actual row. Do **not** return
+\(v=(x_{11}+h)/p_1\), or require it in the sparse stock in the
+comparison count. It will be counted from the full frozen smooth
+stock at \(M\), and its fresh primes, if any, are paid with the
+other unreturned primes. The seed radical is at most
+\((q_1q_2p_1p_2)/(d_qd_p)\cdot uz\). Since the union radical is
+\(P/(q_1q_2p_1p_2d_qd_p{\cal R})\), the literal set of fresh
+primes has product at least
+\(P/((q_1q_2p_1p_2)^2{\cal R}\,uz)
+ \ge V^{-o(1)}H^{3-8\zeta-r}\).
+In particular, the two label gcds cancel in this flag calculation.
+The probability factor for those fresh primes is at most
+\(V^{o(1)}H^{-3s+8s\zeta+sr}\). For a fixed physical cycle,
+condition on the seed being present. The fresh-presence event
+is increasing, whereas both upper gates are decreasing in the
+remaining Bernoulli flags (use the monotone Rankin Euler product
+for the label good event). Conditional Harris therefore bounds
+the gated full-cycle probability by that factor times the
+gated seed probability. The same comparison is valid with
+\(1/X_B\) included in the decreasing factor. For (*) use its
+unweighted version and then the finite terminal comparison on
+the true \(Q_B(H)\) gate, not a comparison to \({\bf E}X_B\).
+
+For fixed labels, keep the necessary true relation
+\(z-u\equiv-p_1q_1^{-1}v\bmod p_2\).
+The squared norm of the folded difference counts of the *actual*
+\(u,z\) stock is \(O({\cal E}_B(M))\), since the physical
+difference interval has length at most \(2M<2p_2\). For the
+full-stock \(v\), each residue image has one true index class
+modulo \(p_2/d_p\); the consecutive-index smooth bound gives a
+maximum fibre of \(V^{o(1)}d_p^{1/3}\). This is valid for nonunit
+original residues. Its squared norm is at most
+\(V^{o(1)}d_p^{1/3}M^{1/3}\). One Cauchy bound on this joint
+congruence therefore costs
+\(V^{o(1)}d_p^{1/6}M^{1/6}\sqrt{{\cal E}_B(M)}\).
+There is no further factor for other cells: the given \(u,v\)
+recover the actual \(h\), and the four labels determine the
+physical CRT cells. On the sparse label event the true dyad menus
+cost \(V^{o(1)}H^{2\alpha}d_q^{-\alpha}d_p^{-\alpha}\), by
+counting pairs with a fixed gcd and then summing its genuine
+smooth menu. Both dyad powers after Cauchy are nonpositive.
+Multiplying by the fresh-flag factor gives (*).
+
+For example \(e_s=.788,\ r=.002,\ \zeta=.00001\) gives
+\(3/4-5s+e_s/4+8s\zeta+sr\le .724092768\) on the indicated
+\(b\)-band. This is below the required auxiliary exponent
+\(e+2\rho-2\alpha\ge .724233333\ldots\) at the actual
+\(Q_B(H)\ge H^e,\ e=.8187,\ \rho=.2415\) sample. The margin is
+fixed before taking the frozen asymptotic. Apply the same
+\(H^{2\alpha-2\rho}\) receiver and the same finite terminal
+comparison: away from the final \(V^{-10}\) relative height
+interval the endpoint factor integrates with at most a logarithmic
+loss, while on that last interval the crude count of at most
+\(O(V^5)\) ordered cycles and \(X_B\ge1\) suffice. The good-event
+failure is still charged on the original source, not asserted
+to give a pointwise auxiliary saving.
+
+This mixed packet uses the earlier folded Cauchy inequality, but
+uses actual \(B\) on its difference arm and the *full* stock on
+its external arm. Putting that external short factor in \(B\)
+would spend its return flags earlier. The cutoff-free labelled
+count \(1-6s+8s\zeta+sr\) alone exceeds this sample's budget; the
+opposite-diagonal flag condition also is not assumed here. The
+number \(.788\) is an additional upper gate on the real short
+stock, **not** an established uniform or typical bound. In
+particular this does not pay the high short-energy part, force a
+positive proportion of cycles into the gated part, or prove the
+original source bound or S01.
+
