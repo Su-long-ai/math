@@ -288,3 +288,43 @@ This follows by expanding \((s/2-w)_+=\tfrac12(P_+-P_-)_+\) in the pointwise ide
 Now let \(W\) count the accepted widths of the blocks \(R\ge q^{c'}\) only, and define \(J_{\mathrm{tail}}\) under the full sampler itself. The same necessary inequality and upper limits for \(\mathbb E W\) follow. Every full path exposes total block width \(>.95-o(1)\). Hence the expected total width of actual blocks in \(q^{.0003}<R<q^{.04}\) is at least \(.7628865979\ldots-o(1)\) forward, or \(.8003092784\ldots\) in the almost-flat reverse limit. This is an average under the specified full sampling law, not a bare original factor density, and it does not give profitable continuation inside the small-block range.
 
 The frozen cutoff, positive three-line source and original integer return are unchanged, and S01 remains open.
+
+
+### Internal prime pressure on the same full sampling law
+
+Keep the full sampler just defined, with \(c=.0003\), without changing any of its choices, quantiles, or actual pruned fibres. Its conditional input sets always contain the original complete frozen roots, not the indices of their affine progressions. All entropy and widths below use base \(q\). The two different positive-triple extractions retain their own \(G_A,G_R,d\); this does not change the assumptions on, or obtain a numerical bound for, the BGS constant.
+
+**Near-flat true block projections and remaining sizes.** On an accepted block \(R\) of width \(w=\log_q R\), let \(P_i\) be the actual support of the \(i\)-th retained projection and \(b_i\) its maximum atom. The true projection-menu bound gives \(\prod_i|P_i|\le 8q^{-2c}R^2\). The proper-divisor comparison applied to *maximum atoms*, with the same normalizations as for the collision probabilities above, gives \(\prod_i b_i\le q^{2c+o(1)}R^{-2}\): use \(R/p\) if scanned, and otherwise \(R\le q^c y\) and the trivial bound. Thus
+\[
+ \sum_i\log_q |P_i|=2(w-c)+o(1),\qquad
+ 1\le b_i|P_i|\le q^{o(1)}\quad(i=1,2,3).
+\]
+In particular the sum of the three actual conditional projection entropies is \(2(w-c)+o(1)\). This is near-flatness within each single-block projection, not independence of its prime coordinates.
+
+With probability \(1-o(1)\), simultaneously along a full path, each sampled residue in each factor has surprisal \(\log_q |P_i|+o(1)\). Indeed the probability of drawing an atom below \(q^{-\varepsilon}/|P_i|\) is at most \(q^{-\varepsilon}\) at any node, the opposite inequality follows from the maximum atom bound, and there are at most \(1/c\) accepted blocks; one can let \(\varepsilon\) tend to zero slowly. The real cardinality of a next input fibre is the previous size times its pruning fraction and that actual atom. The cumulative pruning exponents are uniformly \(o(1)\). Consequently, writing \(W_j\) for the width accepted through step \(j\), the product of the three actual remaining fibre cardinalities has exponent
+\[
+ 3n-2(W_j-cj)+o(1)
+\]
+simultaneously at every prefix of a typical full path. It lies between \(1\) and \(q^{1-W_j+o(1)}\) by the true unit AP bound. Hence \(2W_j-3n-o(1)\le 2cj\le W_j+1-3n+o(1)\). At the final \(W_j\in(.95,1]\) this gives between 1500 and 1696 accepted blocks on a \(1-o(1)\) fraction of the full sampler's paths. Also \(W_j-cj\le 1/2+o(1)\) there. For any fixed \(\gamma>1\), the width in blocks of width at least \(\gamma c\) is therefore at most \(\gamma/[2(\gamma-1)]+o(1)\) on such paths. In particular at least \(.95-2/3-o(1)\) width is in the range \(w<4c\), where the preceding bulk Fourier gain is zero as a guaranteed lower bound.
+
+**Signed internal prime surplus.** Choose a secondary cutoff \(c_\star=\gamma c\) with fixed \(\gamma>4\), and call the accepted blocks with \(w<c_\star\) small for this statement. In each such block reveal its primes in numerical order using exactly the retained product of actual fibres at that node. This changes only how the same block outcome is written: iterated conditional sampling has precisely the original transition law. Outer block choices and the eventual tail are unchanged. Inside the block the three inputs are independent given their true local histories, not identically distributed in general. Let \(U_i\) be their clipped conditional surprisals at a prime of width \(v=\log_q p\), and put \(s=U_1+U_2+U_3\), \(m=\max_i U_i\). In sums over these internal prime steps and expectations under the *same full law*, define
+\[
+ Z=\sum \mathbb E(s-2v)_+,\qquad I=\sum \mathbb E(2m-s)_+.
+\]
+The mixed prime entropy receiver above now applies inside the accepted blocks. Its exact formula
+\[
+ \psi_v-\tfrac13s=\tfrac16s-\tfrac12(s-2v)_+
+                  +\tfrac12(2m-s)_+
+\]
+gives total small-block gain at least \(H_{\rm small}/6-(Z-I)/2-o(1)\) relative to one third of the input entropy, where \(H_{\rm small}\) is the sum of the actual conditional input entropies in those blocks. The clipping and probability-profile errors still sum to \(o(1)\) even at these refined histories. Continue to use bulk Fourier on the other accepted blocks and the coarse one-third baseline in the final tail.
+
+Write \(W_{\rm big},B_{\rm big}\) for the width and number of the accepted blocks with \(w\ge c_\star\). By the true remaining-fibre AP bound the tail input entropy is at most \(.05+o(1)\). Hence \(H_{\rm small}\ge 3n-.05-2\mathbb E W_{\rm big}+2c\mathbb E B_{\rm big}-o(1)\). The bulk gains in the big blocks are at least \((\mathbb E W_{\rm big}-4c\mathbb E B_{\rm big})/3-o(1)\). In their sum with the small-block receiver the big width cancels. Using the unchanged global budget \(G=G_A+2G_R\), we obtain
+\[
+ Z-I\ \ge\ n-2G-\frac{.05}{3}-2c\,\mathbb E B_{\rm big}-o(1)
+      \ \ge\ n-2G-\frac{.05}{3}-\frac{6G}{\gamma-4}-o(1).
+\]
+The last step uses the same full sampler's bulk gain \((c_\star-4c)/3\) per big block, with nonnegative gains in all other blocks. This is a payment test for the original positive-triple branch if its actual signed surplus is below the right-hand side by a fixed margin. It does not require exchanging the big- and small-block laws.
+
+For \(c_\star=.04\), the resulting lower bounds on \(Z-I\) are \(.1868099656\ldots-o(1)\) in the forward case and \(.2115713058\ldots\) in the almost-flat reverse limit (arbitrarily small fixed \(\beta\) before the asymptotic). Here \(n\ge 1/3-\tau-o(1)\), \(G\le10\tau+o(1)\) or \(8\tau+2\beta+o(1)\), respectively, and \(\tau=.00605\). Since \((s-2v)_+\le (s/3)\mathbf 1_{s>2v}\), this forces at least \(.5604298968\ldots\) or \(.6347139175\ldots\) of normalized actual input entropy into jointly dense prime steps inside the specified small blocks. At the stricter cutoff \(c_\star=.003=10c\), the same law still forces \(.38735\) or \(.49625\), respectively, of such entropy on the corresponding internal prime steps.
+
+There is also actual support content to the excess, rather than just large surprisal of rare atoms. For \(c_\star=.04\), \(Z\ge Z-I\) and the total internal width is at most one, so the positive expected width on \(s\ge2.1v\) is at least \((Z-.1)/.9\), using \((s-2v)_+\le v\). Use the true probability bins in the proof of the mixed prime receiver and write \(V_i\) for the log-size of the actual selected bin. The summed expected \(|V_i-U_i|\) error is \(o(1)\). Discarding the recorded events with \(\sum_i|V_i-U_i|>.05v\) therefore loses \(o(1)\) width, without conditioning or reweighting the sampling law. In the remaining events the product of the three true conditional bin-support sizes is at least \(p^{2.05}\). They account for width at least \(.0964555173\ldots\) in the forward branch or \(.1239681175\ldots\) in the flat limit. These supports are in one prime at a time with their actual previous histories; they do not produce a CRT product box, a density in the original independent library, or an expansion theorem for the correlated small blocks. The strict S01 bound remains open.
