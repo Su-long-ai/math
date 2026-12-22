@@ -728,3 +728,49 @@ At least three zero evaluations \(L_s(v)\) would restrict primitive \(v\) to fin
  \le1.315208333\ldots .
 \]
 Indeed with \(d_\Delta=\log_H\Delta,\ \tau=\log_H t\), the two exponents are \(3(2d_\Delta-\tau-2\gamma)\) and \(1-(2\tau+2\gamma-2d_\Delta)/8\). This completes all cases for the stated balanced low-area range. The complementary middle area, the high-second-minimum remainder and the original strict four-root bound remain open.
+
+
+## 11. The larger balanced low-area range from the actual shared line
+
+In the same ordinary squarefree good-basis source, keep the actual labels balanced with \(D\le H^{3.10}\). The entire short rank-two range \(B\le H^{1.08}\) has at most \(H^{1.315855+o(1)}\) cubes. In particular balanced \(D\le H^{3.079}\) has short rank at least three outside the exception, by (14) and the same rank-one exclusion as in §10. This strengthens the area range by counting actual shared-line values, not by assuming that the shared line is smooth.
+
+Reuse the construction of §10 with \(\delta=1.94\), after dropping the already-paid smallest \(B\). The fixed-plane receiver (19) still holds: the product of full private primes nonautomatic on the fixed plane exceeds its required size by a fixed power. The short wedge rank-one exponent is \(1.313333333\ldots\), and the short wedge rank-three exponent is at most
+\[
+ (49/8)\cdot1.08+1-(13/4)\cdot1.94=1.310.
+\]
+The shared-line rank-three contradiction remains valid since its common line has size \(O(BH^{-\delta/2})\), while the actual owner product used in that wedge lattice is \(\gg BH^\delta\).
+
+It remains to count the actual rank-two wedge plateau. As in §10, all centered legal subsets give the same wedge pencil \(W\) through a primitive line \(v\) and inside a primitive hyperplane \(\nu^\perp\). Use a centered subset containing all of the true primes \(F\) that are nonautomatic on \(\nu^\perp\), so its wedge lattice inside \(W\) has the same area \(\Delta=F\|v\|\|\nu\|\) as for the full actual \(t\). Write
+\[
+ B=H^{\beta+o(1)},\quad \|v\|=H^{\gamma+o(1)},\quad
+ t=H^{\tau+o(1)},\quad k=2\beta-\log_H\Delta .
+\]
+Here \(k\ge-o(1)\), since this rank-two lattice has two independent wedges of size \(O(B)\), and \(\tau\ge\beta+2-o(1)\) is from the original short rank-two span. All sizes below can be taken dyadically.
+
+**Count the line and its true owner groups.** Let \(z\) be the number of actual zero evaluations \(L_s(v)\); let \(t_s\) be the actual part of \(t\) in slot \(s\), and \(\tau_z=\sum_{s:L_s(v)=0}\log_H t_s\). We have \(z\le2\), as in §10: any three zero rows force a bounded primitive line, which cannot carry the actual owner product. Also \(\tau_z\le .3875z+o(1)\). For a nonzero slot, at fixed sizes the possible values \(L_s(v)=t_s m_s\) have menu
+\[
+ H^{\gamma-(2/3)\log_H t_s+o(1)},
+\]
+by (2) for the true smooth divisor and a size interval for the signed, unrestricted integer quotient. If such a divisor exceeds the possible nonzero value there is no point. A zero slot gives a single value. The uniform orbit of any four-slot affine basis under symmetries of the Boolean cube contains each vertex with probability \(1/2\); therefore some independent basis has at most half the sum of these logarithmic menu costs. Its four evaluations determine the integer \(v\). Once \(v\) is fixed, the \(t_s\) in all nonzero slots are now actual divisors of fixed nonzero integers, so only divisor-many choices remain there. The zero slots cost at most \(H^{\tau_z/3+o(1)}\), for their frozen smooth tags. Thus the joint menu for \((v,t,\text{owners})\) is
+\[
+ H^{(4-z/2)\gamma-\tau/3+(2/3)\tau_z+o(1)} .
+\]
+There is no independent menu for the chosen centered subset of \(t\); it is a genuine divisor of that same integer with inherited owners. For fixed centered subset and \(B\) dyad, the short wedge span is determined, and its primitive wedges at radius \(O(B)\) number \(H^{k+o(1)}\). Use (19) on each resulting real plane. The exponent of this receiver is therefore at most
+\[
+ (4-z/2)\gamma-\frac23\beta+\frac{31}{120}z+k .                       \tag{20}
+\]
+
+**Pair with the true hyperplane count.** Alternatively count the true \(\nu^\perp\) containing \(X\). Its automatic product \(t'=t/F\) and small square differences give the same estimates of §10:
+\[
+ t'\gg t^2\|v\|^2/\Delta^2,\qquad
+ |a_i|\ll\Delta^2/(t\|v\|^2).
+\]
+The bound \(\gamma\ge(\beta+1.225)/6-o(1)\) of §10 shows that \(t'\) exceeds the product of the largest four actual tags, so repeats are excluded. The elliptic normal menu and true three-root bound (15) give exponent at most
+\[
+ (37/4)\beta-\frac{11}{2}-\frac{25}{4}(\gamma+k).                     \tag{21}
+\]
+For \(z=0,1\), put \(u=\gamma+k\). Since \(k\ge-o(1)\), (20) is at most \((4-z/2)u-(2/3)\beta+(31/120)z+o(1)\). At a common real dyad we may take the smaller bound (20) and (21). The intersection of the increasing and decreasing lines bounds their lower envelope; its value increases with \(\beta\), and at \(\beta=1.08\) is \(1.313170731\ldots\) for \(z=0\) and \(1.315854700\ldots\) for \(z=1\).
+
+If \(z=2\), there are at most four distinct nonzero absolute evaluations of \(v\). By flipping the cube put one zero at the origin. The second is at Hamming distance one, two, or three: in the first case one coordinate direction vanishes, giving at most three absolute values; in the second two directions are opposite, giving values among \(|a|,|b|,|a+b|,|a-b|\); in the third the three directions sum to zero, again giving at most three. Real owner tags in slots sharing an absolute value are pairwise coprime, so their product divides that value. Consequently \(t\ll H^{.775+o(1)}(C\|v\|)^4\), which gives \(\gamma\ge(\beta+1.225)/4-o(1)\). Now (21) alone is bounded above by \(.8884375+o(1)\). The counts cover both receivers on the same original \(t\) and pencil, without multiplying unrelated bounds or requiring any auxiliary plane to contain a smooth cube.
+
+Thus all short wedge cases in this balanced physical area range are paid. The larger-area middle, the general high-second-minimum branch, and the original strict cross-coprime four-root S01 hypothesis remain open.
