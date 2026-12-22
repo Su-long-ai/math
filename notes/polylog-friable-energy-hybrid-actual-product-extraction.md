@@ -372,3 +372,51 @@ To verify the cost, condition the actual law on both exact factor histories and 
 For any overflowing role the clipped loss is at most \(w\), and one of its genuine reference overflow labels has conditional probability at most \(p^{1-B}\). In either bank the sum of expected negative log reference label masses is at most \(K_F+o(1)\), or \(K_{\widetilde F}+o(1)\), respectively: cross-entropy is the actual label entropy plus its conditional KL, and the latter is bounded by the same bank's chain KL by data processing. Thus the total overflow-width charge is at most \((K_F+K_{\widetilde F}+o(1))/(B-1)\). Regular product bins need no additional reference KL charge. The same argument in the direct bank alone, with \(C_i\) replaced by its direct bin support, gives the stronger one-bank loss \(3a+\eta+o(1)\). Neither argument supposes that the actual product remains independent after the added observations.
 
 Let \(Z_\cap=\sum_{\rm small}\mathbb E(\sum_i V_i-2w)_+\). The positive-part Lipschitz bound gives \(Z_\cap\ge Z-3(a+a')-\eta-o(1)\). At \(c_\star=.04\) and \(\tau=.00605\) the preceding same-law surplus and \(a+a'\le2\tau+o(1)\) give a lower bound \(.1505099656\ldots-\eta-o(1)\) forward, or \(.1934213058\ldots-\eta\) in the almost-flat reverse limit (arbitrarily small fixed ratio slack before the asymptotic). Since every \(V_i\le w\) and total width is at most one, the width of \(\sum_i V_i\ge2.1w\) is at least \((Z_\cap-.1)/.9\). Thus width at least \(.0561221840\ldots\) or \(.1038014509\ldots\), respectively, up to the arbitrarily small slack, consists of genuine sampled histories and labels with the three **intersection** sizes of product at least \(p^{2.1}\). In the direct bank alone the analogous product of bin supports is at least \(p^{2.1}\) on width at least \(.0762888507\ldots\) or \(.1239681175\ldots\), respectively. These are true conditional reference supports selected by the unchanged full sampler, not an unconditional independent law for that sampler or an assertion of a complete CRT box. Turning these intersection distributions into the necessary fixed energy saving remains open, as do the weak whole-stock target and strict S01.
+
+
+### Composite contact and actual marginal quantiles
+
+Use both literal representation arrays above on the same full-sampler law. We may reveal disjoint true CRT blocks by any deterministic rule from the exact earlier residues of both arrays; this changes disclosure, not the actual full arrays. For comparison, take twelve independent original factors only as a reference, with the same deterministic rule (extended away from actual histories). Its transition kernels at exact histories are the corresponding independent \(A\)-fibres. The total chain KL of the actual arrays relative to this reference is
+\[
+ K_{\rm tot}=K_F+K_{\widetilde F}+H(P).
+\]
+Indeed the two actual arrays determine the common full triple \(P\) and are independent *given* it, so their mutual information is exactly \(H(P)\).
+
+Write \(\mathcal H\) for the two exact factor histories at a step and \(h=H(P_R\mid\mathcal H)\) for the current product triple entropy. Let \(J\) be the sum of the two conditional mutual informations between the three first and the three second factors within each array at this block. Each current array determines \(P_R\), and the product and one half of its factors recover the other half. Thus their joint conditional entropy is at most \(3h+J\). The conditional KL to the corresponding independent reference factors is at least \(h+J\), by separating the two arrays and then their factor marginals. Summing gives
+\[
+ \sum h\ \ge\ \tfrac12(H(F,\widetilde F)-K_{\rm tot})
+ \ \ge\ H(P)-3(a+a')-o(1).
+\]
+In particular this exposed common-entropy lower bound still holds if the order is chosen using both actual factor histories rather than only the products.
+
+**A linear operator on the true divisors.** In a fixed role and block, normalize the two unit coefficients so its four actual factors satisfy \(uv+\widetilde u\widetilde v=s\bmod R\). The right side is a unit, coming from the true third product role. The estimate uses the odd coordinates (an even unit coordinate with nonzero intercept would have no such contact). For comparison only, form the product of four probability laws on the unit residues and write \(c_\ell(r)\) for the collision probability of the \(\ell\)-th law projected to an actual \(r\mid R\). The independent comparison contact probability satisfies
+\[
+ \rho_R\le \frac{\tau(R)}{R}
+   \max_{r\mid R}\left(r^{3/2}\sqrt{\prod_{\ell=1}^4c_\ell(r)}\right).
+\]
+For each odd prime put the first and third factors in the point and the other two in the line coefficients. The matrix of dot product equal to the fixed nonzero intercept, on nonzero vectors, has Gram matrix \(pI+\mathbf J-\bigoplus_{\rm directions}\mathbf J\), where \(\mathbf J\) denotes the appropriate all-ones matrix. Its centered norm is at most \(\sqrt p\). Restricting to the unit pairs preserves that centered bound by zero extension, and the restricted matrix has constant degree \(p-2\). Under uniform-probability normalization on unit pairs its constant eigenvalue is at most \(1/p\) and centered norm at most \(\sqrt p/(p-1)^2\). In the *linear* CRT tensor, split into constant and centered subspaces at each prime. The term centered on the primes of \(r\) uses the true marginal densities on \(r\); the two \(L^2\) norms contribute \(\varphi(r)^2\sqrt{\prod_\ell c_\ell(r)}\). This proves the bound term by term, without multiplying prime marginals within either true law. The divisor overhead accumulates only as \(\sum\log\tau(R)\le\log\tau(q)=o(\log q)\).
+
+**Quantiles of actual marginal laws.** At a sampled exact history and a fixed block and role, let \(\nu_i\) be its actual joint four-factor law and \(h_i\) its common product entropy there. The total correlation of \(\nu_i\), its KL to the product of its own marginals, is at least \(h_i\), and also at least minus the log contact probability under that marginal product. The conditional joint KL to the original reference kernels bounds the sum of the three role total correlations.
+
+Set \(\delta_R=(L^2\tau(R))^{-1}\), \(L=\log q\). For each of the four actual conditional marginal laws and each \(r\mid R\), let \(t_{\ell,r}\) be an upper \(\delta_R\)-quantile of the projected atom masses: the strict upper tail has mass at most \(\delta_R\), and the weak upper tail at least \(\delta_R\). Use an auxiliary copy of the actual role law conditioned on avoiding every one of these strict tails. The mass before normalization is at least \(1-4/L^2\), and the exact contact is preserved. Its marginal collision probabilities are at most \(t_{\ell,r}/(1-4/L^2)\). Entropy and total-correlation differences, summed over the disjoint blocks, are \(o(1)\) by finite-alphabet entropy continuity on alphabets of size at most \(R^4\). This trim is only for the estimate and does not alter the actual sampler.
+
+Put \(w_j=\log_q R\) at this step and
+\[
+ \Delta_i=\max_{r\mid R}\left(\tfrac32\log_q r+
+                                  \tfrac12\sum_{\ell=1}^4\log_q t_{\ell,r}\right).
+\]
+The divisor \(1\) makes this nonnegative. The original role total correlation minus \(h_i\) is at least \((w_j-\Delta_i-h_i)_+\) up to the just bounded errors. Using \(\sum_i h_i\ge h\) and the shared-entropy lower bound yields the same-law receiver
+\[
+ \sum_{j,i}\mathbb E(w_j-\Delta_{j,i}-h_{j,i})_+
+ \ \le\ 6(a+a'+d)+o(1).
+\]
+No actual sampled factors were made independent. In particular the low-entropy spectrum here is measured under genuine actual conditional marginal quantiles, not by rare spikes in the independent reference.
+
+**Forced cumulative concentration within the full sampler.** Apply the receiver to the full sampler's accepted blocks at \(c=.0003,\ c'=.04\). On the small blocks the sum of the three product entropies is at most \(2\mathbb E(W_{\rm small}-cB_{\rm small})+o(1)\), by their true projection support products, even after conditioning on the finer factor histories. Thus
+\[
+ \sum_{\rm small,\,i}\mathbb E\Delta_{j,i}
+ \ \ge\ \mathbb E(W_{\rm small}+2cB_{\rm small})-6(a+a'+d)-o(1).
+\]
+The preceding typical path bound \(W>.95,\ B\ge1500\), and \(B_{\rm big}\le W_{\rm big}/.04\), give \(1.85-1.015\mathbb E W_{\rm big}-o(1)\) for the first term on the right. Put \(k=1.015/(1/3-4c/(3c'))=3.1391752577\ldots\); the total subtracted exponent is at most \(kG+6(a+a'+d)\). Forward, use \(a\le a'\le\tau-d+o(1)\) and \(G\le9\tau+d+o(1)\), giving \((9k+12)\tau+(k-6)d+o(1)\). In the flat limit use \(a=o(1)\), \(a'+d\le\tau+o(1)\) and \(G\le8\tau+2\beta+o(1)\), with the stated ratio slack. At \(\tau=.00605\) the required sum of genuine small-block quantile defects is therefore at least \(1.6064719072\ldots-o(1)\) forward, or \(1.6617639175\ldots\) in the flat limit.
+
+Since \(\Delta_i\le1.5w_j\) and the sum of the three role widths is at most three, expected role-weighted width at least \(.3695199\ldots\) or \(.4197853\ldots\), respectively, has \(\Delta_i\ge .4w_j\). On each such actual role and history a genuine divisor \(r\mid R\) has \(\log_q r\ge 4w_j/15\), and the four actual marginal quantile surprisals on that *same* divisor sum to at most \(3\log_qr-.8w_j\le2.2\log_qr\). Each separate marginal event has mass at least \(\delta_R=q^{-o(1)}\); they are not asserted to occur simultaneously under the actual joint law. This is a necessary composite concentration condition on the original positive source. The existing frozen-stock results do not rule it out, and neither the weak energy target nor the strict S01 bound is yet proved.
