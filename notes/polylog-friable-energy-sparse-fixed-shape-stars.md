@@ -288,6 +288,81 @@ of masks per prime is harmless since
 Both estimates are uniform in the fixed time band, for
 each separate time law. This proves (Z*) and the tail.
 
+### A joint power moment for the two physical shore gcds
+
+For any two actual books at the same nonzero difference (with the
+ordinary repeated books now allowed), let \(g_1,g_2\) be the gcds of
+their respective endpoint pairs. Set
+\[
+              G_\triangle=\frac{g_1g_2}{(g_1,g_2)^2}.
+\]
+In the squarefree stock its support is exactly the symmetric difference
+of the two gcd supports. On the original strict cross-coprime word, use
+the two true \(k\)-books: \(g_1,g_2\) are then coprime and
+\(G_\triangle=g_1g_2\). This is a choice of book address for an upper
+count, not a transposition of the source gate.
+
+With \(r=2b/3\) and the same \(s_*=\lambda/2-1/6+r\) as (Z*), in the
+sample band \(b\in[.0669,.0671]\) the original finite norm satisfies
+\[
+ {\bf E}_t\int_1^V\frac{1}{X_B}
+       \sum_{\substack{\text{ordered pairs of actual books}\\
+                       \text{one true positive difference},\ \max\le H}}
+                    G_\triangle^{s_*}\,d\nu(H)
+       \ \le\ \exp(O(L/\log L)).                              \tag{Z2}
+\]
+It is relevant that (Z2) has the full single-pair exponent \(s_*\) on
+the joint mark, not \(s_*/2\).
+
+Write \(D_I=\prod_{p\in I}p\) and \(c_I=\prod_{p\in I}(p^{s_*}-1)\).
+Expand the symmetric difference by selecting \(I,J\) from the two
+exclusive supports. Positively enlarge this to disjoint \(I,J\)
+dividing their respective book gcds. They both divide the actual
+difference \(k\). For the actual count \(R_{I,k}\) of books with
+\(D_I\) dividing both roots, symmetrically apply
+\[
+ c_Ic_J R_{I,k}R_{J,k}\ \le\
+ \tfrac12\big(c_I^2D_I^{-r}D_J^r R_{I,k}^2+
+             c_J^2D_J^{-r}D_I^r R_{J,k}^2\big).
+\]
+The two terms use the same symmetric menu: \(I,J\subseteq B\),
+\(I\cap J=\varnothing\), and \(D_ID_J\mid k\). Keep both the
+disjointness and the true divisor of \(k\) after symmetrizing.
+In particular no new cross-coprime condition is asserted on
+the actual, possibly repeated, pair counted by \(R_{I,k}^2\).
+
+For each such literal pair fix its support and split \(J\) into the
+occupied and free primes. With the tuple support present, Harris
+against the decreasing \(1/X_B\) pays the increasing free subset
+sum, at cost at most
+\(\exp(t\sum_{p\mid k}p^r)=\exp(O(L/\log L))\), since \(k\ne0\)
+and \(ty^r=O(1)\). For the occupied selections, every prime of \(I\)
+is in all four slots. Each occupied prime of \(J\) is in both roots
+of at least one book because it divides the actual \(k\); it may
+be in all four. Record its exact mask and strip it from *every*
+occupied slot. Squarefreeness puts the remaining roots in the one
+bank with these flags deleted. Their true integer-dilated equality
+admits Fourier Hölder, followed by Hölder in the same finite height
+norm. For slot divisor \(D_i\) the true height substitution gives
+\(D_i^{-\lambda/4}\) with upper endpoint \(V/D_i\). Consequently the
+combined cost is at most \(D_I^{-\lambda}D_{J_{\rm occ}}^{-\lambda/2}\).
+The ordinary fourth norms, including the repeated-book diagonal,
+are \(O(X_{B\setminus (I\cup J_{\rm occ})})\) in that finite norm.
+Monotonicity compares this with the numerator's original \(X_B\);
+the union of the fixed flags costs \(t^{|I|+|J_{\rm occ}|}\) once.
+
+There are only constantly many masks per occupied \(J\)-prime.
+The two Euler logarithms are bounded respectively by
+\[
+ O\!\left(t\sum_{p\le y}p^{2s_*-r-\lambda}\right)
+       =O(L/\log L),\qquad
+ O\!\left(t\sum_{p\le y}p^{r-\lambda/2}\right)
+       =O(L^{.939}/\log L).
+\]
+In the first one the exponent is exactly \(-1/3+r\); the estimate
+uses the finite prime sum and the sparse clock, not convergence at
+the endpoint. This proves (Z2) with the original \(X_B\).
+
 ### The conditional star comparison
 
 For \(j=2,3\), count ordered \(j\)-tuples of distinct
@@ -5304,6 +5379,104 @@ This is a strict enlargement of the conditional collision
 payment, not an existence assertion for the sample budget,
 not a payment of the general low-overlap three-thick
 remainder, and not a proof of S01.
+
+#### Two aligned marks and a return to the uncolored source
+
+In the same high-\(Q_B\) \((k,S)\) comparison, retain the original
+macro-root and within-time pair-gcd gates \(u_0=.999,\ \zeta=.00003\).
+For the returned whole shore \(C\) of two different representatives,
+let \(g_1,g_2\) be the two true *aligned* across-time gcds. Its aligned
+books are at the actual nonzero \(\Delta\); use their ordinary
+\(G_\triangle\), not an inferred cross-coprime gate on that seed.
+In fact \((g_1,g_2)\) divides the within-time book gcd on \(C\).
+If \(a_C=\log_H(g_1g_2)\), then \(G_\triangle\ge H^{a_C-2\zeta}\).
+
+The original (41) argument works with \(G_\triangle^{s_*}\) in place
+of \(g_C^{s_*}\) for this aligned seed. The entire seed is returned,
+so both marks are already present. Returning one true opposite
+\(k\)-book fixes the original two representatives with constant role
+multiplicity. Its two hidden roots still lose at most
+\(\zeta+\Gamma_{C'}\) from their log support in the exact coloring.
+For the true full support \(P\) and returned support \(W\), compare
+the source palette containing \(P\) with the smaller palette
+containing \(W\) in the very same flag coupling as (41).
+Its positive \(\widetilde r(k)\) is at most \(r_A(k)\).
+If
+\[
+ r_A(k)H^{-s_b(2u_0-\zeta-\Gamma_{C'})}
+              \le H^\rho G_\triangle^{s_*},
+\]
+then the erasure price \(t^{|P|-|W|}\) divided by the source \(X_B\)
+is at most \(H^{\rho+o(1)}G_\triangle^{s_*}/(\widetilde r(k)
+X_{\widetilde B})\) on the source. Sum the actual returned
+\(k\)-books in this comparison stock against their own positive
+\(\widetilde r(k)\). Neither a lower row gate nor a lower \(Q_B\)
+gate is moved to the smaller stock. Thus (Z2) bounds the fixed-color
+positive collision integral in the original \(d\nu/X_B\).
+
+For a strict numerical range use \(b\in[.0669,.06694]\).
+Take each aligned log on \(C\) in \([.0106,.01065]\), its two
+crossed log marks of total at most \(.00006\), and
+\(\Gamma_{C'}\le .0001\). Use the actual original \(k\)-book
+return and \(H^{.2415}\le r_A(k)\le H^{.24152}\).
+Then \(a_C-2\zeta\ge .02114\), and the worst return exponent is
+\[
+ .24152-.0446(1.998-.00003-.0001)
+          -(.748/2-1/6+.0446)(.02114)
+       =.147089127333\ldots .                                \tag{42}
+\]
+The upper margin is uniform across the time band. For comparison,
+even granting the old paired-mark rate \(.230\) on the *entire*
+\(\Gamma\le .02146\), with no hidden overlap debit, its budget at
+the most favorable clock and allowed return is
+\[
+ .2415-(2\cdot .06694/3)(1.998)-.230(.02146)
+                    =.14740012>.1473 .
+\]
+The largest individual mark on either shore also does not pay
+(41) here. This range lies below the old \(.028\) overlap gate
+and does not require a thin return axis. These are comparisons
+to the indicated receivers at the same budget, not exclusions
+of all other conditions on a given pair.
+
+There is an explicit conditional source return. Let \(Y(B,H)\)
+be a subfamily of the original uncolored words, selected before
+the fair coloring, on the same true \(r(k),r_+(S)\ge H^{.2415}\),
+\(Q_B(H)\le H^{.8187}\) gate. In its genuine cells write
+\(D(Y)=\sum_{\rm cells}n_c(n_c-1)\) for the ordered, non-diagonal
+pair count. Require that at least \(H^{-.0001}D(Y)\) of these
+pairs meet the above marked range, have eight distinct actual
+roots, and admit a common shore coloring: the union support on
+one physical shore of the two words is disjoint from the union
+support on the other. All original roles and signs persist.
+This condition is on the aggregate actual count; it need not
+hold separately in each cell.
+
+Each qualifying pair survives the *same* fair prime coloring
+with probability at least \(V^{-o(1)}\), for fixed actual \(B,H\).
+If \(L_\chi\) is the fixed-color selected collision count, positivity
+gives \(H^{-.0001}V^{-o(1)}D(Y)\le {\bf E}_\chi L_\chi\).
+The fixed-color return upper can cover all qualifying pairs, so
+neither the selection of \(Y\) nor the density need persist under
+erasure or after coloring. Average this linear collision count
+in the original \(d\nu/X_B\) before doing the uncolored cell
+Cauchy estimate. Equation (42) gives a normalized dyad exponent
+\(.147089127333\ldots+.0001=.147189127333\ldots\) for \(D(Y)\).
+Indeed the actual cell menu is \(O(Q_B^2H^{-.966})\), and
+\(Y^2\ll Q_B^2H^{-.966}(D(Y)+Y)\). The diagonal costs
+\(O(Q_BH^{-.1473})\) after solving this inequality at the actual
+upper gate. Cauchy in height and palette against the pathwise
+\(\int Q_B\,d\nu/X_B\le1\) gives a relative power with per-height
+margin \((.1473-.147189127333\ldots)/2=.000055436333\ldots\)
+before fixed slack. If a simultaneous good-palette event is used
+for any of the preceding source cuts, its exception is charged
+only to the original \(Y/X_B\); (Z2) and this return do not divide
+by a comparison energy.
+
+This is a payment of the specified density-conditioned original
+subfamily, not a lower bound for that density. Neither its
+asymptotic nonemptiness, payment of the general high-\(Q_B\) thick
+rows, nor S01 is proved.
 
 ### Short residue progressions at the upper end of the sample clock
 
