@@ -412,3 +412,83 @@ Hence, at a height satisfying the hypothesized ordinary energy lower bound, the 
 The short-direction calculation uses the exact full-private-label Walsh-matrix argument of [the weighted two-axis collision note, §9](polylog-friable-energy-physical-two-axis-trace.md#9-full-private-labels-counting-a-second-short-direction). The present receiver is different: every root is an ordinary unweighted squarefree stock value; no two original cross-coprime word gates are imposed. The new ordinary box count and every-basis radical charge supply (6). Physical dyads replace the earlier common macro lower bound in the ratio menus; exact repeated-slot multiplicities through \(j=8\), and in particular the known \(\Omega_8\), replace the earlier primitive-book hypothesis in the rank-three recovery. The rank argument itself does not require those older restrictions.
 
 Neither this comparison nor the large product \(D_{\rm priv}\) supplies an independent short direction for the **full** private lattice. A short-span rank restriction obtained for a collection of private prefixes, even if available, does not imply that such a direction survives all the full private divisibilities. The remaining actual cubes with no independent direction in the stated short range have not been bounded here. In particular, the hypothesized \(E\ge H^{.99705}\) has not been contradicted, and S01 remains open.
+
+### 6. Stronger ordinary cube supply and four-ratio completion
+
+With the same frozen squarefree stock as above, suppose at the actual height \(H\) that \(E(\mathcal A_H)\ge H^{.99705}\). Then there are at least \(H^{1.321533333\ldots-o(1)}\) true ordered eight-vertex cubes for which every affine basis radical exceeds \(H^{3.9645}\) and **no** \(Y\in\Lambda_{\rm priv}(X)\) independent of \(X\) has \(\|Y\|_\infty\le C_Y H^{1.108}\), for any fixed \(C_Y>0\). This strengthens the exclusion of the short-direction branch; it does not bound the complementary high-second-direction branch or establish the hypothesized energy upper bound.
+
+**Cube lower bound and basis charge.** Let \(C_8\) count all ordered actual cubes, allowing repetitions initially, and let \(N=|\mathcal A_H|\). Use counting Haar measure on \(\mathbb Z\). The three Gowers seminorm values for \(1_{\mathcal A_H}\) are \(N,E(\mathcal A_H)^{1/4}\) and \(C_8^{1/8}\). [Bennett–Tao, Corollary 2.4 and (2.8)](https://arxiv.org/abs/2306.16558v2), recording an inequality previously obtained by Shkredov and Manners, give
+\[
+ C_8\ge E(\mathcal A_H)^4/N^8\ge H^{4(.99705)-8/3-o(1)}=H^{1.321533333\ldots-o(1)}.
+\]
+As in (5), the cubes with any basis radical at most \(H^{3.9645}\) number at most \(H^{1.3215+o(1)}\). This removes all vertex coincidences: every pair of distinct vertex positions extends to an affine basis.
+
+For the remaining cubes use a different probability distribution on bases: weight \(6/7\) on the uniform cube-symmetry orbit of \(\{000,001,010,101\}\) (three distance-one, two distance-two, and one distance-three pairs), and \(1/7\) on the orbit of \(\{000,011,101,110\}\) (six distance-two pairs). The cube has \(12,12,4\) pairs at the three distances. The respective mixture probabilities are all \(3/14\); each vertex has probability \(1/2\). Use the same prime-incidence inequality \((J-1)_+\ge(2/m)\binom J2\) as in §3 to get
+\[
+ \Delta/2+(3/14)O<.0355,\qquad
+ D_{\rm priv}=H^{8-\Delta-M_{\rm rep}}>H^{7.668666666\ldots}.
+\]
+Moreover every actual root exceeds \(H^{.9645}\), and the gcd of any two distinct slots is less than \(H^{.0355}\), by taking a basis containing the slot or pair.
+
+**Proportionality classes on the true rank-two kernel.** Keep \(q_s,m_s,r_s,\eta_s,U_s,G(r),W\) and the physical dyads exactly as in §4. If \(\operatorname{rank}G=2\), all vertex functionals restrict nontrivially to \(W\). Let \(C\) be a proportionality class. A nonzero \(Z\in W\) in the common kernel vanishes precisely on \(C\); as an affine function it has at most four zero vertices. If \(|C|\ge3\), those three distinct Boolean vertices are affinely independent, and the affine functions vanishing on them form a line. The affine function \(s\mapsto r_s L_s(Z)\) is therefore proportional to \(L_s(Z)\), so \(r_s=\lambda\) on the complement of \(C\). Consequently \(Y-\lambda X\) is a nonzero affine direction vanishing on that complement. If \(|C|=3\), five zero vertices are impossible.
+
+If \(|C|=4\), write \(\lambda=A_0/B_0\) in lowest terms, \(B_0>0\), allowing \(A_0=0\). On the complement \(\lambda m_s=\eta_s\) is integral, hence \(B_0\le H^{.0355}\) by the two-slot gcd bound. Also \(|\lambda|\ll H^{\zeta+.0355}\) from the actual nonzero root heights if \(\|Y\|_\infty\le C_Y H^{1+\zeta}\). The true integer direction \(B_0Y-A_0X\) is nonzero, lies in the full private lattice, and has norm \(O(H^{1+\zeta+.071})\). Vanishing on the four complementary vertices puts it on a rational line spanned by a bounded primitive integer direction \(w\): any three of those vertices already impose independent equations, and the possibilities for the vertex positions are finite. Write \(B_0Y-A_0X=\tau w\) with \(\tau\) a nonzero integer. All \(L_s(w)\) are nonzero for \(s\in C\); otherwise there would be five zero vertices. Since the \(q_s\) are pairwise coprime,
+\[
+ \prod_{s\in C}q_s\ \mid\ \tau\prod_{s\in C} L_s(w),
+ \qquad
+ \prod_{s\in C}q_s\ge D_{\rm priv}/H^4>H^{3.668666666\ldots}.
+\]
+This contradicts \(|\tau|\ll H^{1+\zeta+.071}\) for \(0\le\zeta\le.108\). Thus every class has size at most two throughout the asserted range.
+
+**Four omitted slots, divisor-many completions.** Extend the two-element classes to a perfect pairing of all eight positions. Each such pairing has two complementary transversals that are both affine bases. Here is an exact finite check using the integer determinant test \(\texttt{independent}\) in §3:
+
+```python
+from collections import Counter
+from itertools import product
+
+def pairings(vertices_left):
+    if not vertices_left:
+        yield ()
+        return
+    a = vertices_left[0]
+    for i in range(1, len(vertices_left)):
+        for tail in pairings(vertices_left[1:i] + vertices_left[i+1:]):
+            yield ((a, vertices_left[i]),) + tail
+
+hist = Counter()
+for P in pairings(vertices):
+    good = 0
+    for bits in product((0, 1), repeat=4):
+        A = tuple(P[i][bits[i]] for i in range(4))
+        B = tuple(P[i][1-bits[i]] for i in range(4))
+        good += independent(A) and independent(B)
+    hist[good] += 1
+assert hist == {8: 3, 10: 4, 12: 30, 14: 60, 16: 8}
+```
+
+Each transversal has four distinct restriction classes. Omit the basis with larger product of \(U_s\), at least \((\prod_s U_s)^{1/2}\), and record the other four \(\eta_s\). Let \(V_0\) have the four omitted \(v_s\) as columns. The symmetric matrix \(K=V_0^{-1}G(r)V_0^{-T}\) has fixed off-diagonals once the other four ratios have been recorded; only its four diagonal entries change with the omitted ratios, each injectively. Multiply by a common positive denominator fixed by \(V_0\) and the already recorded \(m_s\) (for example \(8(\det V_0)^2\prod_s m_s\)). All entries are now integers of height \(H^{O(1)}\).
+
+At a certified completion the transformed kernel \(V_0^TW\) projects isomorphically onto every coordinate pair. Its orthogonal complement, the range of \(K\), likewise projects isomorphically onto every coordinate pair: a failure on a pair would give a nonzero kernel vector supported on that pair, vanishing on the complementary one. Thus in \(K=B C_0 B^T\), with \(B\) a range basis and \(C_0\) symmetric invertible, every two-row restriction of \(B\) is invertible. In particular all \(2\)-by-\(2\) minors of \(K\) with distinct rows and columns are nonzero.
+
+Choose a nonzero off-diagonal entry and permute it to position \(34\); an entirely diagonal rank-two matrix would contradict those minors. Write the diagonal as \(x_0,y_0,z_0,w_0\) and the six off-diagonals \(12,13,14,23,24,34\) as \(b,c,d,e,f,g_0\), respectively. Since the leading \(2\)-by-\(2\) block is invertible, the rank-two Schur complement gives
+\[
+ g_0(x_0y_0-b^2)=cd\,y_0+ef\,x_0-b(cf+ed).
+\]
+Equivalently
+\[
+ (g_0x_0-cd)(g_0y_0-ef)=(cf-bg_0)(ed-bg_0)\ne0.
+\]
+The two factors on the right are cross minors, up to sign, and are already fixed. An integer of polynomial height has \(H^{o(1)}\) signed divisors, giving at most \(H^{o(1)}\) choices of \(x_0,y_0\), then unique \(z_0,w_0\) by the same Schur complement. We count only certified rank-two completions, not formal completions with singular minors. After a completion, two actual root values with independent restrictions recover \(X\) as in §4.3.
+
+**Total budgets.** The rank-two exponent is at most
+\[
+ \tfrac23+\tfrac O3+\tfrac12(\Delta+M_{\rm rep})+4\zeta
+ \le \tfrac23+\tfrac{56}{9}\cdot .0355+4\zeta
+ =.887555555\ldots+4\zeta.
+\]
+For rank three use §4.2 unchanged, including the exact scale \(\Omega_8\), with the improved basis charge. Its exponent is at most
+\[
+ \Delta+\tfrac73O+8\zeta\le\tfrac{98}{9}\cdot .0355+8\zeta
+ =.386555555\ldots+8\zeta.
+\]
+At \(\zeta=.108\) these are \(1.319555555\ldots\) and \(1.250555555\ldots\), both strictly below the new cube supply exponent. The dyadic and fixed divisor losses remain subpower. No height averaging, prime thinning, or cross-coprime assumption enters this deterministic ordinary-cube implication. It gives no upper bound for the remaining family, where every independent direction is longer.
