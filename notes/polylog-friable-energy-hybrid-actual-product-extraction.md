@@ -215,3 +215,76 @@ Choose one actual \(R\)-fibre size dyad inside \(V\) and run the complementary b
 Thus the first significant deletion in a surviving forward ratio set has \(R\le q^{.1815+24\varepsilon+o(1)}\). On the separate almost-maximal-weight reverse branch the corresponding exponent is \(.1452+24\varepsilon+o(1)\) in the limit of the arbitrarily small fixed ratio slack. In either case this is a constraint on the forced *first* divisor, not a prohibition of small \(R\), and no repeated deletion at such scales is asserted to pay all the remaining mass.
 
 These are sufficient ways to pay specified cases of the genuine positive triple, not a proof that their hypotheses cover the correlated complement. In particular the high-exposure surplus can coexist with insufficient divisor spread in these bounds. The frozen cutoff, actual unit set, and original integer return are unchanged, and S01 remains open.
+
+
+## Adaptive mixed-divisor exposure without an order cost
+
+Keep the same actual unit factors \(X\subset A\) and support bounds in the positive three-line extraction. All entropies in this section are normalized by \(\log q\). Write \(n=\log_q|X|\), \(G=G_A+2G_R\) and \(n\ge 1/3-d-o(1)\). For each odd prime in \(q\), split its units into two complementary sets by choosing one member of each pair \(\{x,-x\}\) for the first set. Retain a largest actual common sign profile in \(X\), at cost at most \(2^{\omega(q)}=q^{o(1)}\); from now on relabel this actual subfamily by \(X\) and calculate \(n,G\) on it, with the same preceding bounds up to \(o(1)\). Thus the sum of any two retained roots is a unit on the odd part of \(q\). A factor 2 has deterministic input and output residues and can be treated as known from the start. We keep the original physical representatives, complete frozen friability and all original unit restrictions. In particular, if a previous exposure fixes a residue modulo \(q/S\), then the true unit AP bound gives at most
+\[
+ S^{1/3}q^{o(1)}
+\]
+roots in each surviving fibre, uniformly for the actual \(S\mid q\). One elementary proof marks a true friable divisor in \([S/y,S]\) of any root exceeding \(S\), by taking a prefix of its prime factors with multiplicity. Fixing that divisor leaves at most \(1+y\) terms in the actual quotient progression, and roots up to \(S\) are counted directly by frozen Rankin. This does not assert that the affine progression indices are friable.
+
+**Exact adaptive accounting.** Sample three actual roots \(A_1,A_2,A_3\) by revealing disjoint nontrivial CRT blocks until all residues are known. At each node the next true divisor may depend jointly on all three exact input histories. The node starts with a product of three actual fibres. It may keep separate actual nonempty subsets in the three factors, with relative sizes \(\beta_i\), and samples the next coordinates independently in those retained factors. Each child continues in the corresponding three actual subfibres. Let \(\nu\) be the resulting law, which need not be independent globally, and let \(T=(A_1+A_2)/A_3\). If \(D=\mathbb E_\nu\sum_{\mathrm{nodes},i}(-\log_q\beta_i)\), telescoping the cardinalities along the sampled paths gives \(H_\nu(A_1,A_2,A_3)=3n-D\). Every leaf is a triple of actual roots. No comparison of different moduli as independent is involved.
+
+Let \(\mathcal S=(R_1,R_2,\ldots)\) be the block order, padded with trivial blocks. The observation transcript with previous order and observed output coordinates is \(\mathcal O_{<j}=(R_{<j},T_{R_{<j}})\). In the chain rule for \(H(T,\mathcal S)\), the sum of the terms \(H(R_j\mid\mathcal O_{<j})\) is at least \(H(\mathcal S\mid T)\), since \(\mathcal O_{<j}\) is determined by \(R_{<j},T\). After subtracting \(H(\mathcal S\mid T)\), condition the remaining terms on the three exact input histories \(\mathcal H_{<j}\); those histories determine \(R_j\) and \(\mathcal O_{<j}\). Hence, even with an adaptive order and with no bound on the number of possible orders,
+\[
+ H_\nu(T)\ge\sum_j \mathbb E_\nu H(T_{R_j}\mid\mathcal H_{<j}).
+\]
+The common-output comparison also applies to this dependent law. The two readouts \((A_1+A_2,A_3)\) and \((A_2/A_1,A_3/A_1)\) have common function \(T\) and together recover the actual input triple. Their supports lie in the actual sum, factors and ratios of this same \(X\), so
+\[
+ H_\nu(T)\le 4n+G-H_\nu(A_1,A_2,A_3).
+\]
+Using dependence in the sampling law does not change the upper bound's positive geometric source.
+
+**A two-scale first-heavy rule on the actual fibres.** Fix \(0<c<c'<.05\) with \(2c<.05\). If the remaining modulus is \(S\ge q^{.05}\), scan its genuine divisors \(r\ge q^c\) in numerical order, using \(\delta=1/(100\tau(S))\) at this node. Under the current uniform law in each of the three temporary fibres let \(\alpha_i\) be an upper \(\delta\)-quantile of the atom masses of the actual \(r\)-projection: the strict upper tail has mass at most \(\delta\), and the weak upper tail has mass at least \(\delta\). Stop this scan at the first modulus satisfying
+\[
+ \prod_{i=1}^3\min(\alpha_i,\delta)>\delta^3 q^{2c}r^{-2}.
+\]
+If the inequality fails, temporarily delete the strict upper tail in each fibre before scanning the next divisor. This costs at most \(1/100\) of each original node fibre in total. The full \(S\) is heavy if reached: its projection is injective in each actual node fibre of size at most \(S^{1/3}q^{o(1)}\), and the normalized product of the three clipped quantiles is at least \(S^{-1}q^{-o(1)}\), strictly greater than \(q^{2c}S^{-2}\). At \(r=q^c\) the strict test is impossible, and exact uniformity over all unit residues of a scanned modulus cannot trigger the test since \(\delta=q^{-o(1)}\). In particular this is not a heavy condition created by a tiny normalization on a single small prime.
+
+If the first heavy \(R<q^{c'}\), stop the macro exposure without implementing any of the temporary deletions at that node. Otherwise implement them, and in each current fibre of cardinality \(m\) select exactly \(\lceil\delta m\rceil\) genuine roots from the weak upper tail, filling whole actual classes until the final class. In each factor at most \(2\delta/\min(\alpha_i,\delta)\) projected residues suffice: when \(\alpha_i\ge\delta\) one class suffices; otherwise the previously filled classes each contain at least \(m\alpha_i\) roots and their total is strictly less than \(\delta m\). Thus the product of the three retained projection sizes is at most \(8q^{-2c}R^2\). The density kept in each original node fibre is at least \(.99\delta=q^{-o(1)}\).
+
+For an accepted block let \(c_{i,r}\) be the collision probability of the \(i\)-th retained projection modulo \(r\mid R\), with its actual uniform-root weights. For an earlier scanned proper divisor \(r\), the nonheavy clipped test and the strict-tail removals give
+\[
+ \prod_i c_{i,r}\le q^{2c+o(1)}r^{-2}.
+\]
+Indeed, after normalization each maximum atom is at most \(\min(1,\alpha_i/(.99\delta))\); the earlier \(\alpha_i\) is the quantile for that same \(r\), not for \(R\). All unscanned divisors have \(r^2\prod_i c_{i,r}\le q^{2c}\). The full \(R\) uses monotonicity \(c_{i,R}\le c_{i,R/p}\) for a genuine prime factor \(p\mid R\). Since \(R\ge q^{c'}\) and \(p\le y=q^{o(1)}\), \(R/p\) was within the earlier scanned range and the cost is subpower. The mixed conductor Fourier estimate of the previous section now gives
+\[
+ H(T_R\mid\mathcal H)\ge H_2(T_R\mid\mathcal H)\ge \log_q R-2c-o(1).
+\]
+One third of the sum of the three actual conditional projection entropies is at most \((2\log_q R-2c)/3+o(1)\). The local output therefore gains at least \((\log_q R)/3-4c/3-o(1)\) over this one-third input baseline. If \(W\) is the sum of \(\log_q R\) over accepted macro blocks, there are at most \(W/c'\le1/c'\) such blocks on any path. The full selection loss \(D\) is \(o(1)\), and the sum of their gains is at least \((1/3-4c/(3c'))\mathbb E_\nu W-o(1)\).
+
+**The remaining coordinates and genuine mixed surplus.** Revealing all remaining coordinates with no further trimming gives output entropy at least a third of the sum of the three actual conditional input entropies: condition on two inputs to recover the entropy of the third, using the sign profile for the denominator variable. A stronger optional bound exposes the remaining primes in numerical order, still without trimming.
+
+At one such odd prime of weight \(w=\log_q p\), let \(U_i\) be the actual conditional surprisal of its next residue under the \(i\)-th fibre law, clipped to \([0,w]\). The three variables are independent conditional on those exact histories, but the three laws may differ. With \(s=U_1+U_2+U_3\) and \(m=\max_i U_i\), the local entropy is at least
+\[
+ \mathbb E\big[\psi_w(U_1,U_2,U_3)\mid\mathcal H\big]
+   -O\big(\log(2+\log p)/\log q\big),\qquad
+ \psi_w=\max\{m,\min(s/2,w)\}.
+\]
+For completeness, bin each original atom probability by powers of two. Each bin index has entropy \(O(\log(2+\log p))\), by the entropy bound for a nonnegative integer of mean \(O(\log p)\); the selected bin log-size approximates the corresponding surprisal in mean by the same error. Conditional on the three bins, the three laws are within constant factors of uniform on the three genuine supports. If their sizes are \(n_1,n_2,n_3\), with \(P=n_1n_2n_3\le p^2\) and \(\max n_i\le\sqrt P\), the true lines \((x+b)/d\) for the second and third support sets give \(O(P^{3/2})\) collisions by [Yazici–Murphy–Rudnev–Shkredov, Theorem 19](https://arxiv.org/pdf/1512.06613). In the dense case \(P>p^2\), the mixed Fourier bound over the field gives \(O(P^2/p)\) collisions for uniform weights before normalization. In the unbalanced case, and also as a competing bound in the other cases, the output entropy is at least the largest input entropy because each coordinate map is injective with the other two inputs fixed. Conditioning on bins costs no lower-entropy defect beyond the stated mean profile errors. Their sum is \(o(1)\) over all the true primes of \(q\).
+
+Let \(J_{\mathrm{tail}}\ge0\) be the sum of the expected \(\psi_w-s/3\) at these actual terminal prime steps; set it to zero if using the coarser whole-tail bound. The adaptive entropy accounting gives the single necessary bound
+\[
+ \bigl(1/3-4c/(3c')\bigr)\mathbb E_\nu W+J_{\mathrm{tail}}
+ \le G+o(1).
+\]
+Indeed, all actual conditional input entropies add to \(H_\nu(A_1,A_2,A_3)\), by following the exact input histories. The lower bound gains the left-hand side over one third of this input entropy. Subtracting this one-third input baseline from the dependent-law upper bound gives \(G+4D/3=G+o(1)\).
+
+This also gives a fixed prime-order improvement with no macro blocks or pruning. In that case the three actual conditional surprisals have the same law after averaging over their respective independent histories. Relative to the separate Jensen bound \(\tfrac32\mathbb E U-\tfrac32\mathbb E(U-\tfrac23w)_+\), the extra local term is
+\[
+ \tfrac12\mathbb E\big[\min(P_+,P_-)+(2m-s)_+\big],\qquad
+ P_\pm=\sum_i(\pm(U_i-\tfrac23 w))_+.
+\]
+This follows by expanding \((s/2-w)_+=\tfrac12(P_+-P_-)_+\) in the pointwise identity for \(\psi_w\); neither empirical mixing nor a uniform per-history digit size is assumed. For example, for the abstract profile \(U=w\) with probability \(1/3\) and 0 otherwise, it adds \(10w/27\). That is a comparison of the inequalities, not a claim that such profiles occur in the actual extraction.
+
+**Numerical consequence for the same positive triple.** Take \(c=.0003,\ c'=.04\), so \(1/3-4c/(3c')=.3233333333\ldots\). The actual forward range has \(G\le6\tau+3a+4d+o(1)\le10\tau+o(1)\) at \(\tau=.00605\); the separate almost-flat reverse extraction has \(G\le8\tau+2\beta+o(1)\) with arbitrarily small fixed ratio slack \(\beta\). Thus \(\mathbb E_\nu W\le .1871134020\ldots+o(1)\) forward or \(.1496907216\ldots\) in the flat limit, with \(J_{\mathrm{tail}}\) only improving these bounds. Unless the process stops at a genuine first heavy \(q^{.0003}<R<q^{.04}\), it has accepted width \(W>.95\). Consequently the probability of such a small-block stop is at least \(.8030385241\ldots-o(1)\) forward, and at least \(.8424308193\ldots\) in the flat limit. These probabilities refer to the actual adaptive law \(\nu\), not to bare frequency in the original independent factor set; the fixed slack is chosen before taking the flat asymptotic. In contrast to the previous *first* divisor bound, this forces a positive mass of small-scale stops even when many smaller-than-critical but macroscopically large blocks have been used together.
+
+**Cumulative small-block width in the full sampler.** In a separate run continue even after finding a first heavy \(q^c<R<q^{c'}\), using the same actual selection rule at that node, and stop only when \(S<q^{.05}\). This full sampler agrees with the stopped sampler up to the first small-block encounter, not necessarily after it. There are at most \(1/c\) accepted blocks and hence the total pruning cost is still \(o(1)\). The local Fourier lower bound remains \(\log_q R-2c-o(1)\): if \(R/p\) was below the scanned range, then \(R\le q^c y\) and the trivial full-conductor bound already costs at most \(2c+o(1)\). The sign profile gives the one-third input baseline even at such a block, so the guaranteed gain is \(\max(0,(\log_q R)/3-4c/3)-o(1)\) at every accepted block. Thus, with \(w_j=\log_q R_j\) and the tail of this full law,
+\[
+ \frac13\mathbb E\!\sum_j (w_j-4c)_+ + J_{\mathrm{tail}}\le G+o(1).
+\]
+Now let \(W\) count the accepted widths of the blocks \(R\ge q^{c'}\) only, and define \(J_{\mathrm{tail}}\) under the full sampler itself. The same necessary inequality and upper limits for \(\mathbb E W\) follow. Every full path exposes total block width \(>.95-o(1)\). Hence the expected total width of actual blocks in \(q^{.0003}<R<q^{.04}\) is at least \(.7628865979\ldots-o(1)\) forward, or \(.8003092784\ldots\) in the almost-flat reverse limit. This is an average under the specified full sampling law, not a bare original factor density, and it does not give profitable continuation inside the small-block range.
+
+The frozen cutoff, positive three-line source and original integer return are unchanged, and S01 remains open.
