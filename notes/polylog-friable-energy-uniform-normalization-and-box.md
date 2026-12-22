@@ -1,0 +1,414 @@
+# Uniform normalization and an ordinary cube receiver at the frozen smooth cutoff
+
+22 December 2026 UTC. **Two finite comparisons for S01, not the main proof.**
+
+The first comparison keeps the original integrated denominator. It relates deterministic positive receiver families to their literal Bernoulli means and gives a simultaneous absolute energy gate in the same common-clock coupling. A reverse inequality specifies how small a deterministic full-stock upper bound would have to be before this mean gate can lose a fixed power. These statements do not determine the mean at the critical clock.
+
+The second comparison starts instead from high *unweighted* energy in the complete stock. It obtains true eight-root cubes and counts the subfamily with an independent short vector in the full private lattice. The complementary high-second-minimum cubes are not counted here. Neither comparison changes the explicit analytical hypothesis in Lean.
+
+## Fixed-family normalization and uniform fixed-height energy gates
+
+This note concerns deterministic positive families of actual records in the frozen squarefree model, and absolute exceptional-set control for adaptive positive subfamilies. It does not prove a new bound for the mean energy or the S01 counting conjecture. In particular it does not replace the finer, genuinely shape-dependent receiver in the feedback note, §13.
+
+Put \(L=\log V\), freeze \(y\le C L^{3/2}\), and give each prime up to \(y\) an independent uniform variable on \([0,1]\). At clock \(t\), retain precisely the primes with variable at most \(t\), yielding \(B_t\). For \(1\le H\le V\), let \(A_B(H)\) be the actual squarefree \(B\)-friable integers through \(H\). Write \(N_B(H)=|A_B(H)|\), and let \(E_B(H)\) be its ordered additive energy, with \(Q_B(H)=E_B(H)-2N_B(H)^2+N_B(H)\) the ordinary nondegenerate ordered count. Let \(d\nu(H)=H^{-\lambda}dH/H\), with the original \(\lambda=.748\), and retain the original denominator
+\[
+ X_B=D_*+\int_1^V Q_B(H)\,d\nu(H).
+\]
+Here \(D_*\) is the deterministic positive floor of the original normalization, \(D_*\ge1\), and the original diagonal bound gives \(\int_1^V(2N_B(H)^2-N_B(H))\,d\nu(H)\ll D_*\), uniformly in the palette. No replacement denominator is used below.
+
+### Inserting literal supports
+
+Let \(F_B(H,\theta)=\sum_{n\in A_B(H)}e(n\theta)\), with the sum zero at \(H<1\), and \(e(u)=e^{2\pi i u}\). If \(p\notin B\), squarefreeness gives the exact identity
+\[
+ F_{B\cup\{p\}}(H,\theta)=F_B(H,\theta)+F_B(H/p,p\theta).
+\]
+The map \(\theta\mapsto p\theta\) preserves Haar probability on the circle. Changing the height variable gives \(\|F_B(H/p,p\theta)\|_{L^4(d\nu\,d\theta)}\le p^{-\lambda/4}\|F_B\|_4\), since the interval below 1 contributes zero and the upper endpoint only decreases. Put \(Z_B=D_*+\int E_B\,d\nu\), so \(X_B\le Z_B\ll X_B\). The triangle inequality on the \(L^4\) direct sum with the scalar \(D_*^{1/4}\) gives
+\[
+ Z_{B\cup\{p\}}^{1/4}\le (1+p^{-\lambda/4})Z_B^{1/4}.
+\]
+For the literal support \(S\) of any fixed, bounded-size original record of polynomial height, \(\prod_{p\in S}p\le V^{O(1)}\). Consequently
+\[
+ X_B\le X_{B\cup S}\le K_X X_B,
+ \qquad \log K_X=O(L^{1-\lambda/4}/\log L).
+\]
+Indeed the primes at most \(L\) are estimated by the prime-counting bound, and there are \(O(L/\log L)\) primes of \(S\) above \(L\). The comparison \(Z_B\ll X_B\) is used once, not once per prime.
+
+At a deterministic height use \(J_B(H)=D_H+Q_B(H)\), where \(D_H=2N_{[2,y]}(H)^2\) is deterministic and uses the full squarefree stock. Then \(J_B(H)\le D_H+E_B(H)\le2J_B(H)\). The same argument at fixed height replaces \(p^{-\lambda/4}\) by 1. Thus \(J_B(H)\le J_{B\cup S}(H)\le K_J J_B(H)\), with \(\log K_J=O(L/\log L)\), uniformly in the actual height. Neither \(J_B(H)\) nor \(Z_B\) is used in place of \(X_B\) in a normalized count.
+
+### Two-sided Palm comparison
+
+A deterministic positive family has \(Y_B=\sum_i w_i1_{S_i\subseteq B}\), with \(w_i\ge0\) fixed independently of the realized palette; the weights can depend on deterministic \(t,H\) and on the exact physical record. In particular \(EY_B=\sum_i w_i t^{|S_i|}\), with the full union of prime supports, not a product of independently priced roots. Conditioning on \(S_i\subseteq B_t\) is exactly the law of \(B_t\cup S_i\); terms of zero probability can be omitted. Positivity and the insertion comparison give
+\[
+ K_X^{-1}EY_B\,E X_B^{-1}\le E(Y_B/X_B)\le EY_B\,E X_B^{-1}.
+\]
+The same argument applies to the positive expansion of \(X_B\) itself, including its deterministic floor (the empty support) and its original height integration. Hence \(1\le (EX_B)(E X_B^{-1})\le K_X\), the lower inequality being Jensen's. In particular
+\[
+ K_X^{-1}\frac{EY_B}{EX_B}\le E(Y_B/X_B)\le K_X\frac{EY_B}{EX_B}.
+\]
+The ratio of expectations is a consequence up to the displayed error, not a replacement of the original reciprocal normalization. These factors are subpower; they do not preserve a finer stretched-exponential saving below their size. No analogous relative claim is made for an arbitrary palette-dependent selection of records.
+
+### Concentration and the common-clock exceptional set
+
+The following moment argument applies to either \(W=X_B\) or \(W=J_B(H)\), with the corresponding support insertion constant \(K\). Expand one factor of \(W\) into its deterministic positive support records and condition on that support. For integers \(m\ge1\), iteration yields
+\[
+ E(W/EW)^m\le K^{m(m-1)/2},\qquad
+ E(W/EW)^{-m}\le K^{m(m+1)/2}.
+\]
+For the first bound use \(EW^m\le K^{m-1}(EW)EW^{m-1}\). For the second use \(EW^{-(m-1)}\ge K^{-m}(EW)EW^{-m}\). In particular \(EX_B^{-2}\le K_X^3/(EX_B)^2\). Taking \(m\) on the order of \(s/\log K_J\), at \(s=\epsilon L\) with fixed \(\epsilon>0\), gives
+\[
+ \Pr(|\log J_B(H)-\log EJ_B(H)|>s)
+ \le 2\exp(-c_\epsilon L\log L)
+\]
+uniformly at deterministic \(t,H\). The floors ensure that all logarithms exist, including the empty palette.
+
+For completeness the fixed-family relative estimate also holds inside a fixed-height bad gate with the original denominator. Under insertion of one source support \(S_i\), a bad \(J_{B\cup S_i}(H)\) gate at tolerance \(s\) implies a bad \(J_B(H)\) gate at tolerance \(s-\log K_J\); the denominator only increases. First-moment Markov bounds for \(J_B\) and \(J_B^{-1}\) give a probability bound of \(2K_J e^{-s}\) for this union (use monotonicity directly for the lower gate). By Cauchy–Schwarz and the inverse second moment, followed by the lower Palm comparison,
+\[
+ E[1_{\mathrm{bad}}Y_B/X_B]
+ \le \sqrt2 K_X^{5/2}K_J^{1/2}e^{-s/2} E[Y_B/X_B].
+\]
+
+There is also a simultaneous **absolute** statement under the common-uniform coupling. It suffices to check integer heights, since both \(J_B(H)\) and its mean are step functions of \(H\). Use a deterministic grid from \(t_0=e^{-L^2}\) to 1 with successive ratios at most \(e^{1/L}\), including the endpoints. Its size is \(O(1+L^3)\). The mean of the positive support expansion satisfies \(EJ(t')\le(t'/t)^D EJ(t)\) for \(0<t\le t'\le1\), with \(D=O(L/\log L)\) the maximal literal union size (and degree 0 for the floor). Monotonicity then interpolates between grid points, at an extra log loss \(D/L=o(1)\). Below \(t_0\), with probability at least \(1-\pi(y)t_0\) all palettes are empty; the deterministic mean differs from the floor by at most \(t_0 V^4\) up to an absolute constant. A union bound over the grid and all integer heights therefore gives, for each fixed \(\epsilon>0\), a single exceptional event of probability \(\exp(-\Omega_\epsilon(L\log L))\) outside which
+\[
+ e^{-\epsilon L}EJ_{B_t}(H)\le J_{B_t}(H)\le e^{\epsilon L}EJ_{B_t}(H)
+ \quad(0\le t\le1,\ 1\le H\le V).
+\]
+Use tolerance \(\epsilon L/2\) at the grid before interpolation. A genuine expected power gap for \(Q_B(H)\) transfers to an actual high or low gate only where the deterministic floor is negligible at the comparison scale; this result does not establish such a gap.
+
+For any adaptive positive subfamily bounded pointwise by the original \(Q_B(H)\) (up to a fixed orientation constant), the common exceptional event is harmless in **absolute** normalized mass: pathwise \(\int Q_B(H)d\nu(H)/X_B\le1\) at each actual clock. For a deterministic clock window of finite total measure, the absolute expectation on the exceptional event is at most that measure times the displayed probability (up to the orientation constant). This does not bound its mass relative to an arbitrary adaptive family. The fixed-family relative statement above and this absolute exceptional-set statement have different hypotheses.
+
+### A fixed-height check in the reverse direction
+
+At a deterministic macro height \(V^a\le H\le V\), with \(a>0\) fixed, consider any deterministic family of \(Q\) true squarefree additive words fixed before sampling \(B\), and put
+\[
+ M_v=\sum_w L^{-v|\operatorname{supp}(w)|}.
+\]
+For \(v=b\ge0\), \(M_b\) is the literal unnormalized Bernoulli mean at \(t=L^{-b}\). Uniformly for fixed bounded \(b\ge0\) there is the reverse bound
+\[
+ M_b\ge Q^{1+4b/3}H^{-4b-o(1)}.
+\]
+Indeed, select the three slots with largest \(\omega(n)\), breaking ties by position. The size of the prime union of all four slots is at most \(4/3\) times the sum of \(\omega\) in these three slots, and the fourth value is forced by the actual signed additive equation. Consequently
+\[
+ M_{-3/4}
+ \le 4\left(\sum_{n\le H,\; n\ {\rm SF},\;P^+(n)\le y}L^{\omega(n)}\right)^3
+ \le H^{3+o(1)} .
+\]
+Here \({\rm SF}\) means squarefree. For the last step take Rankin exponent \(\sigma=1+(\log L)^{-1/2}\). The terms \(p\le L^{.9}\) in \(\sum_{p\le y}\log(1+Lp^{-\sigma})\) total \(O(L^{.9}\log L)\); the others total \(O(L e^{-.9\sqrt{\log L}}\log L)=o(L)\), even using the harmonic sum over all integers. Also \(H^\sigma=H^{1+o(1)}\) in the frozen macro range. Hölder between the indices \(b\) and \(-3/4\) gives the displayed reverse inequality. At \(b=.0669\), for example, an estimate \(M_b\le H^{.81865-\eta}\) would require
+\[
+ Q\le H^{.997291590157\ldots-\eta/1.0892+o(1)}
+ \quad(\eta>0).
+\]
+This calculation concerns the same deterministic positive source \(Q\) and its mean; it is not an estimate of \(M_b\), a new denominator, or a classification of either side of the gate.
+
+## The full squarefree box and the second short direction of the private lattice
+
+**A conditional consequence of large ordinary energy, with a power-saving bound for one genuine eight-root branch. This is not a bound for the complementary branch or a proof of S01.**
+
+### 1. Frozen stock and statement
+
+Fix constants \(c>0\) and \(C_y>0\), let \(V^c\le H\le V\), and freeze the prime cutoff
+\[
+y\le C_y(\log V)^{3/2}.
+\]
+Let \(A\subset[1,H]\cap\mathbb Z\) be a stock of positive squarefree \(y\)-smooth integers. In particular, \(A\) may be the complete squarefree stock at height \(H\). Set \(N=|A|\) and let
+\[
+E=E^+(A)=\#\{(a,b,c,d)\in A^4:a+b=c+d\}
+\]
+be its ordinary, unweighted, ordered additive energy, including the diagonals. All occurrences of \(H^{o(1)}\) below are uniform with the cutoff frozen and \(c,C_y\) fixed.
+
+We prove the following conditional alternative. Suppose that
+\[
+ E\ge H^{.99705}.
+\]
+Then there are at least \(H^{1.309733333\ldots-o(1)}\) genuine ordered eight-root cubes of the form
+\[
+ X=(x,h,k,d),\qquad
+ n_\epsilon=L_\epsilon(X)=x+\epsilon_1h+\epsilon_2k+\epsilon_3d\in A
+ \quad(\epsilon\in\{0,1\}^3),
+\]
+with eight distinct positive roots, satisfying all of the following properties after discarding a fixed-power-small portion of the supplied cubes:
+
+* For **every** affinely independent set \(B\) of four cube vertices, the union radical of the roots at those vertices satisfies
+  \[
+  R_B=\operatorname{rad}\!\left(\prod_{\epsilon\in B} n_\epsilon\right)>H^{3.929}.
+  \]
+* If \(q_\epsilon\) is the full private radical of \(n_\epsilon\), meaning the product of the primes occurring in that root and in no other one of the eight roots, then
+  \[
+  D_{\rm priv}:=\prod_\epsilon q_\epsilon>H^{7.313666\ldots}.
+  \]
+* For any fixed \(C_Y>0\), their full private lattice
+  \[
+  \Lambda_{\rm priv}(X)
+    =\{Z\in\mathbb Z^4:q_\epsilon\mid L_\epsilon(Z)
+                         \text{ for every }\epsilon\}
+  \]
+  contains **no** vector \(Y\) linearly independent of \(X\) with
+  \[
+  \|Y\|_\infty\le C_Y H^{1+.002}.
+  \]
+
+The last property is a consequence of a genuine upper count for the opposite branch. More precisely, among cubes satisfying the first property, the number admitting such an independent vector is bounded, for any fixed \(\zeta\ge0\) and with \(H^{1+\zeta}\) in place of \(H^{1+.002}\), by
+\[
+ H^{o(1)}\left(
+ H^{.800722222\ldots+8\zeta}
+ +H^{1.295805555\ldots+6\zeta}\right).
+ \tag{1}
+\]
+At \(\zeta=.002\), both powers are strictly below the box-supplied exponent. No claim is made that the remaining branch is empty or has small mass.
+
+The directions \(h,k,d\) are signed integers. They are recovered from actual roots, not from modular completions. No cross-coprimality gates, lower macro-height bounds on individual roots, or weights are part of this statement.
+
+Two elementary arithmetic estimates used throughout are as follows. For squarefree smooth integers of height at most \(Z\),
+\[
+ \#\{n\le Z:n\text{ squarefree and }y\text{-smooth}\}
+ \le Z^{1/3}\prod_{p\le y}(1+p^{-1/3})
+ = Z^{1/3}H^{o(1)}.
+ \tag{2}
+\]
+Indeed, partial summation of the Chebyshev prime bound gives
+\(\sum_{p\le y}p^{-1/3}=O(y^{2/3}/\log(2y))=o(\log H)\)
+at the frozen cutoff (bounded \(y\) is immediate). Also, for an integer of polynomial height in \(H\), its number of distinct prime divisors is \(O(\log H/\log\log H)\). Thus a fixed finite number of choices per prime, and the usual integer-divisor menus, cost \(H^{o(1)}\). These estimates apply, in particular, to all the products of up to eight roots used below.
+
+### 2. The ordinary box supplies fourteen actual roots
+
+On \(A^3\) put
+\[
+ f(a,b,c)=1_A(a+b-c).
+\]
+Then \(\sum_{a,b,c\in A}f(a,b,c)=E\). Applying Cauchy--Schwarz successively in the three coordinates, using the uniform probability measure on \(A\), gives
+\[
+ \mathcal B:=
+ \sum_{a_0,a_1,b_0,b_1,c_0,c_1\in A}
+       \prod_{i,j,\ell\in\{0,1\}} f(a_i,b_j,c_\ell)
+ \ \ge\ \frac{E^8}{N^{18}}.
+ \tag{3}
+\]
+For clarity, the first application bounds \((\mathbb E f)^2\) by
+\(\mathbb E_{a_0,a_1,b,c}\prod_i f(a_i,b,c)\). Squaring this expression and applying Cauchy--Schwarz in \(b\), and then squaring and applying it in \(c\), gives the normalized eight-fold product. Removing the normalization yields (3).
+
+Under the assumed energy lower bound, (2) and (3) give
+\[
+ \mathcal B\ge H^{8(.99705)-6-o(1)}
+             =H^{1.9764-o(1)}.
+\]
+Each counted object consists of six actual smooth anchors
+\[
+ a_0,a_1,b_0,b_1,c_0,c_1
+\]
+and eight further actual smooth roots \(a_i+b_j-c_\ell\). These fourteen linear forms in the six anchor variables are pairwise different as forms. Equality of any two imposes a nonzero integer linear equation. Fixing five of the six actual anchors determines the sixth whenever the equation holds, after choosing a coordinate with nonzero coefficient. Consequently at most \(\binom{14}{2}N^5=H^{5/3+o(1)}\) objects fail fourteen-root distinctness. This is a fixed-power-small loss in (3).
+
+For a surviving object define
+\[
+ x=a_0+b_0-c_0,\qquad
+ h=a_1-a_0,\quad k=b_1-b_0,\quad d=c_0-c_1.
+\]
+The eight supplied roots are exactly \(L_\epsilon(X)\). For a fixed ordered cube \(X\), choosing \(a_0,b_0\in A\) determines \(c_0=a_0+b_0-x\) and then the other three anchors. Thus at most \(N^2\) surviving objects give that same ordered cube. The number of supplied distinct-root cubes is at least
+\[
+ H^{1.9764-2/3-o(1)}
+ =H^{1.309733333\ldots-o(1)}.
+ \tag{4}
+\]
+Integer linear independence of three directions in \(\mathbb Q\) is not assumed or needed; the distinctness assertion concerns the fourteen actual values.
+
+### 3. Every four-vertex basis must have a large union radical
+
+Call a four-element set of cube vertices a basis if the four row vectors \((1,\epsilon_1,\epsilon_2,\epsilon_3)\) are linearly independent. For a fixed basis, its four root values determine \(X\) uniquely over \(\mathbb Q\), and hence determine the actual ordered integer cube whenever it exists.
+
+Consider cubes with
+\[
+ R_B=\operatorname{rad}\!\left(\prod_{\epsilon\in B}n_\epsilon\right)
+ \le H^{3.929}
+\]
+for a fixed basis \(B\). Since every root is squarefree, choosing the genuine squarefree smooth integer \(R_B\) and, for each of its primes, the nonempty subset of the four slots that it divides recovers all four basis roots. The slot assignments cost at most \(15^{\omega(R_B)}=H^{o(1)}\). Thus (2) bounds this portion by
+\[
+ H^{3.929/3+o(1)}
+ =H^{1.309666666\ldots+o(1)}.
+ \tag{5}
+\]
+There are only finitely many bases, so (5) is still fixed-power-small relative to (4) after taking their union. We retain only cubes with \(R_B>H^{3.929}\) for every basis.
+
+Here is the finite basis computation needed for the ensuing average. There are 58 bases of the three-dimensional Boolean cube. By symmetry, each vertex occurs in 29 of them. A pair of vertices of Hamming distance \(1,2,3\) belongs, respectively, to \(12,13,12\) bases. These figures may be reproduced using exact integer arithmetic:
+
+```python
+from itertools import combinations, product
+
+vertices = list(product((0, 1), repeat=3))
+
+def det3(rows):
+    a, b, c = rows
+    return (a[0] * (b[1]*c[2] - b[2]*c[1])
+          - a[1] * (b[0]*c[2] - b[2]*c[0])
+          + a[2] * (b[0]*c[1] - b[1]*c[0]))
+
+def independent(B):
+    base = B[0]
+    rows = [[v[i] - base[i] for i in range(3)] for v in B[1:]]
+    return det3(rows) != 0
+
+bases = [B for B in combinations(vertices, 4) if independent(B)]
+assert len(bases) == 58
+assert all(sum(v in B for B in bases) == 29 for v in vertices)
+for dist, expected in [(1, 12), (2, 13), (3, 12)]:
+    for u, v in combinations(vertices, 2):
+        if sum(a != b for a, b in zip(u, v)) == dist:
+            assert sum(u in B and v in B for B in bases) == expected
+```
+
+In particular the minimum pair-inclusion probability for a uniformly random basis is \(12/58=6/29\).
+
+Let
+\[
+ \Delta=\sum_{\epsilon}(1-\log_H n_\epsilon)\ge0.
+\]
+For \(2\le j\le 8\), let \(\Omega_j\) be the product of primes occurring in exactly \(j\) of the eight roots, and put \(a_j=\log_H\Omega_j\). Empty products are \(1\). Define the repeated mass
+\[
+ O=\sum_{j=2}^8(j-1)a_j.
+\]
+For a prime occurring in \(m\ge2\) slots and a random basis, write \(J\) for the number of its slots in that basis. The loss in passing from the product of the roots in the basis to its radical is \((J-1)_+\log_H p\). Since \(0\le J\le m\),
+\[
+ (J-1)_+\ge \frac{2}{m}\binom J2.
+\]
+Each of the \(\binom m2\) pairs has inclusion probability at least \(6/29\). Taking expectations therefore gives
+\[
+ \mathbb E (J-1)_+\ge\frac{6}{29}(m-1).
+\]
+The expected physical height deficit of the basis roots is \(\Delta/2\), because each root is included with probability \(1/2\). Averaging the strict union-radical condition over all bases now gives the exact necessary inequality
+\[
+ \boxed{\ \frac{\Delta}{2}+\frac{6}{29}O<.071.\ }
+ \tag{6}
+\]
+This estimate uses only actual squarefree roots and their exact prime incidences.
+
+The full repeated part of the roots is conveniently written \(n_\epsilon=q_\epsilon m_\epsilon\), where \(q_\epsilon\) contains precisely the primes occurring in that slot and no other slot, and \(m_\epsilon\) contains all of its repeated primes. Thus
+\[
+ M_{\rm rep}:=\sum_\epsilon\log_H m_\epsilon
+       =\sum_{j=2}^8 j a_j\le 2O,\qquad
+ \log_H D_{\rm priv}=8-\Delta-M_{\rm rep}.
+\]
+From (6),
+\[
+ \Delta+2O
+ \le\max\left(2,\frac{2}{6/29}\right)
+       \left(\frac{\Delta}{2}+\frac6{29}O\right)
+ <\frac{29}{3}\cdot .071,
+\]
+and consequently \(D_{\rm priv}>H^{7.313666\ldots}\), as asserted.
+
+### 4. Count the genuine cubes with a second short direction
+
+We now prove (1) on the retained region (6). This is a count of cubes, not a count of possible auxiliary lattice vectors.
+
+Fix any \(\zeta\ge0\) and \(C_Y>0\). For each cube being counted choose one actual integer vector \(Y\in\Lambda_{\rm priv}(X)\), independent of \(X\), with \(\|Y\|_\infty\le C_Y H^{1+\zeta}\). No positivity or smoothness of \(Y\) is assumed. The deterministic selection of one such witness per cube only avoids an unnecessary multiplicity; its method is irrelevant.
+
+First record the dyadic heights \(N_s\le n_s<2N_s\) of the eight roots and dyadic heights for the seven \(\Omega_j\), \(j=2,\ldots,8\). Here and below label a vertex by \(s\in\{-1,1\}^3\), obtained from \(\epsilon\) by \(s_i=2\epsilon_i-1\). There are only polylogarithmically many dyadic choices. Record the actual repeated products \(\Omega_j\) and the exact set of slots occupied by each of their primes. This fixes every \(m_s\), and also fixes the whole-cube gcd
+\[
+ g=\Omega_8=\gcd(n_s:s\in\{-1,1\}^3)=\gcd(x,h,k,d).
+ \tag{7}
+\]
+Squarefreeness is essential for the first equality. The last equality follows since the vertex roots include \(x,x+h,x+k,x+d\) and every other vertex is an integer linear combination of these values.
+
+By (2), choosing the \(\Omega_j\) has exponent \(\sum_{j=2}^8 a_j/3\le O/3\), up to \(o(1)\). Assigning one exact occurrence pattern per repeated prime costs at most \(256^{\omega(\prod_j\Omega_j)}=H^{o(1)}\). Within a fixed tuple of dyads all logarithmic exponents vary by \(O(1/\log H)\), which is absorbed in the stated uniform \(o(1)\).
+
+For every slot the auxiliary divisibility is exact. Put
+\[
+ \eta_s=L_s(Y)/q_s\in\mathbb Z,\qquad
+ r_s=\eta_s/m_s=L_s(Y)/n_s.
+\]
+Using \(q_s=n_s/m_s\), set the menu bound
+\[
+ U_s=\max(1,4C_Y)\,H^\zeta m_s\,\frac H{N_s}\ge1.
+\]
+Then \(|\eta_s|\le U_s\) and
+\[
+ \log_H\prod_s U_s
+       =\Delta+M_{\rm rep}+8\zeta+o(1).
+ \tag{8}
+\]
+There are \(O(U_s)\) integer choices in a recorded slot, including zero and both signs. This dyadic normalization is what allows smaller physical roots; a common lower bound \(cH\) is not required.
+
+#### 4.1. The exact Walsh matrix
+
+Use centered coefficient coordinates
+\[
+ \widetilde X=(2x+h+k+d,h,k,d)^T,\quad
+ v_s=(1,s_1,s_2,s_3)^T,\quad
+ \chi(s)=s_1s_2s_3.
+\]
+Thus \(v_s^T\widetilde X=2n_s>0\); the same coordinate change can be applied to \(Y\). Define the real symmetric matrix
+\[
+ G(r)=\frac18\sum_{s\in\{-1,1\}^3}
+            \chi(s)\,r_s\,v_s v_s^T,\qquad W=\ker G(r).
+ \tag{9}
+\]
+In the real vector space of functions on the eight vertices, the affine functions have the orthogonal Walsh basis \(1,s_1,s_2,s_3\). Their orthogonal complement is the product of that space with \(\chi\). Consequently \(u\in W\) if and only if \(s\mapsto r_s v_s^T u\) is affine. In particular \(\widetilde X\in W\), because
+\[
+ r_s v_s^T\widetilde X=2L_s(Y)
+\]
+is affine. We make no assertion that the centered coefficient vector of \(Y\) is itself in \(W\).
+
+The seven distinct entries of \(G(r)\) are exactly the seven nonconstant Walsh coefficients of \(r\): the common diagonal is the coefficient of \(\chi\), the three entries with one index \(0\) have degree-two Walsh characters, and the other three off-diagonal entries have degree-one Walsh characters. Rank zero would therefore make \(r\) constant. This would give \(L_s(Y)=r L_s(X)\) at every vertex, forcing \(Y=rX\), contrary to independence.
+
+A nonzero symmetric matrix of rank one is a nonzero scalar times \(v v^T\). Since all four diagonal entries of \(G(r)\) coincide, in rank one the common diagonal is nonzero and all four coordinates of \(v\) have the same absolute value. Rescaling and changing its sign makes \(v=v_s\) for one of the eight signs \(s\). But \(G(r)\widetilde X=0\) would then force that actual root to be zero. This contradicts positivity. Rank four is impossible because \(\widetilde X\ne0\) lies in the kernel. Only ranks two and three remain.
+
+These ranks concern the matrix (9), not the rank of a short-vector span of the private lattice.
+
+#### 4.2. Rank three: record all eight actual ratios
+
+In rank three record all eight integers \(\eta_s\). At fixed \(r\), the kernel \(W\) is a line. Its inverse image under the centered coordinate change is a rational line in the original coordinates whenever it contains an actual integer vector \(X\). The primitive integer vector on that line is unique up to sign. Its positive orientation and the exact gcd \(g\) already known from (7) determine \(X\) uniquely. In particular no primitive-book condition is needed.
+
+The exponent for the repeated-prime and ratio menus is bounded by
+\[
+ \frac O3+\Delta+M_{\rm rep}+8\zeta
+ \le \Delta+\frac73 O+8\zeta.
+\]
+Under (6), the nonconstant part is at most
+\[
+ \max\left(2,\frac{7/3}{6/29}\right)\cdot .071
+       =\frac{203}{18}\cdot .071
+       =.800722222\ldots.
+\]
+This proves the first summand in (1).
+
+#### 4.3. Rank two: record only six ratios
+
+Suppose \(G(r)\) has rank two. Every vertex functional restricts nontrivially to the two-dimensional \(W\), since its value on the genuine \(\widetilde X\) is nonzero. Partition the eight restricted functionals into proportionality classes. Each class has size at most four: a nonzero vector in the common kernel of a class is a nonzero affine function on the Boolean cube vanishing at all of its vertices in that class. Any such affine function has at most four zero vertices, by pairing signs along a nonzero slope, or has no zero vertices if constant.
+
+List the classes contiguously and pair positions \(j\) and \(j+4\), \(1\le j\le4\). No pair is contained within one class. The product of the four pair products of the positive menu bounds \(U_s\) is \(\prod_s U_s\). There is therefore a pair \(i,j\) of independent restricted functionals with
+\[
+ U_iU_j\ge \left(\prod_s U_s\right)^{1/4}.
+ \tag{10}
+\]
+Record the two indices and only the six integers \(\eta_s\) in the other slots.
+
+There is at most one rank-two completion for data certified by such a pair. To see this, fix a rank-two completion \(G=G(r)\) certified by independent restrictions at \(i,j\). Its range is \(W^\perp\). Write \(G=B C B^T\), where \(B\) has two independent columns and the symmetric \(2\)-by-\(2\) matrix \(C\) is invertible. Independence of the restricted functionals says precisely that \(v_i,v_j\) are independent modulo the range of \(G\). Changing one or both omitted entries adds a nonzero scalar multiple of \(v_i v_i^T\) or \(v_j v_j^T\), respectively. Appending the changed vectors to \(B\) gives a full-column-rank matrix; the middle block-diagonal matrix with the changed scalars appended to \(C\) is invertible, regardless of their signs. The rank of the resulting matrix therefore increases by exactly the number of changes. It cannot remain two. This proves uniqueness; the other completion need not itself have been certified by independent restrictions.
+
+For fixed repeated data and the chosen pair, the six recorded integers have at most \(H^{o(1)}(\prod_s U_s)^{3/4}\) possibilities by (10). At fixed completed \(r\), two independent vertex evaluations determine the centered coefficient vector in \(W\). They can be taken to be the same two certified vertex evaluations. Their two actual positive root values lie in the original smooth stock, so they cost at most \(H^{2/3+o(1)}\) by (2). There is no auxiliary smooth-root choice.
+
+Combining the menus, (8) and \(M_{\rm rep}\le2O\) gives the exponent
+\[
+ \frac23+\frac O3+\frac34(\Delta+M_{\rm rep})+6\zeta
+ \le\frac23+\frac34\Delta+\frac{11}{6}O+6\zeta.
+\]
+Using (6),
+\[
+ \begin{aligned}
+ \frac23+\frac34\Delta+\frac{11}{6}O
+ &\le \frac23+\max\left(\frac32,\frac{11/6}{6/29}\right)\cdot .071\\
+ &=\frac23+\frac{319}{36}\cdot .071
+ =1.295805555\ldots .
+ \end{aligned}
+\]
+This proves the second summand in (1).
+
+### 5. Comparison and remaining obstruction
+
+At \(\zeta=.002\), the two exponents in (1) are respectively
+\[
+ .816722222\ldots,\qquad 1.307805555\ldots.
+\]
+The latter is smaller than the ordinary box lower exponent \(1.309733333\ldots\) by \(0.001927777\ldots\). The basis-radical loss in (5) is also fixed-power-small, with margin \(0.000066666\ldots\). All the \(o(1)\) losses can be absorbed by these fixed margins for sufficiently large \(H\).
+
+Hence, at a height satisfying the hypothesized ordinary energy lower bound, the supplied true cubes cannot all have an independent second private-lattice vector as short as \(C_Y H^{1.002}\). After the two positive upper counts, the complementary family still has at least \(H^{1.309733333\ldots-o(1)}\) ordered cubes.
+
+The short-direction calculation uses the exact full-private-label Walsh-matrix argument of [the weighted two-axis collision note, §9](polylog-friable-energy-physical-two-axis-trace.md#9-full-private-labels-counting-a-second-short-direction). The present receiver is different: every root is an ordinary unweighted squarefree stock value; no two original cross-coprime word gates are imposed. The new ordinary box count and every-basis radical charge supply (6). Physical dyads replace the earlier common macro lower bound in the ratio menus; exact repeated-slot multiplicities through \(j=8\), and in particular the known \(\Omega_8\), replace the earlier primitive-book hypothesis in the rank-three recovery. The rank argument itself does not require those older restrictions.
+
+Neither this comparison nor the large product \(D_{\rm priv}\) supplies an independent short direction for the **full** private lattice. A short-span rank restriction obtained for a collection of private prefixes, even if available, does not imply that such a direction survives all the full private divisibilities. The remaining actual cubes with no independent direction in the stated short range have not been bounded here. In particular, the hypothesized \(E\ge H^{.99705}\) has not been contradicted, and S01 remains open.
