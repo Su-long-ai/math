@@ -2020,3 +2020,106 @@ are on physical axes, not on prescribed root-slot residue
 sets or on anchored divisibilities of those axes. The
 bound does not imply that a general family lies in either
 kind of menu. S01 remains open.
+
+## 15. The sum of two actual endpoint factors divides their difference
+
+Keep the original strict word \((x,x+h,x+k,x+h+k)\), with \(h,k>0\),
+and the clock and macro height range of §14. Mark an original \(h\)-book
+\((a,a+h)\) if it has actual divisors \(q\mid a,\ r\mid a+h\) with
+\[
+ a=qu,\qquad a+h=rv,\qquad m=q+r\mid h,\qquad
+ \max(q,r)\ge H^\tau .
+\]
+The two divisors can be at different scales and can be selected from the
+actual book. No support condition is imposed on \(m\). Count each
+marked book once in \(M_h\); the final source consists of original
+strict words with at least one marked book.
+
+The original cross-shore gate makes the book primitive, hence
+\((q,r)=(u,v)=1\). Since \(rv-qu=h\equiv r(v+u)\pmod m\) and
+\((r,m)=1\), one has \(m\mid u+v\). Thus both cofactors are units
+modulo \(m\) (a prime of \(m\) dividing one would divide both), and
+\[
+ 1\le n:=\frac{u+v}{m}\le
+ \frac{H/q+H/r}{q+r}=\frac H{qr}.
+\]
+In particular \(qr\le H\), including the true case \(n=1\).
+
+Use the same-palette Rankin, arbitrary-modulus unit-class bounds of
+§14 (including submacro quotient heights), and the uniform
+[two-affine-form bound](polylog-friable-energy-sparse-fixed-shape-stars.md#20-a-fixed-shape-cap-without-pair-gcd-or-lower-root-cuts)
+at exponent \(c_2\). The polynomial menus of actual indices, heights
+and slopes lie on the simultaneous good events. Work in genuine
+divisor dyads of exponents \(A\le R\) for the smaller and larger
+divisors, respectively, so \(m=H^{R+o(1)}\), \(R\ge\tau-o(1)\),
+and \(A+R\le1+o(1)\). There are only polylogarithmically many dyads
+and two possible orientations for the larger divisor.
+
+* **Across all actual \(h\):** take the full root with the larger tag
+  from the actual stock and recover its tag from its divisor menu.
+  Choose the smaller tag from the actual stock through \(O(H^A)\).
+  The other quotient, at height \(O(H^{1-A})\), is in the **one actual
+  unit class** given by the negative of the exposed quotient modulo
+  \(m\). The first moment costs, with frozen slack, exponent
+  \(\max\{\alpha(1+A),2\alpha-R/3\}\).
+
+* **At fixed actual \(h>0\):** \(m\) is a divisor of \(h\). Choose the
+  smaller tag from the actual stock; the larger is recovered by
+  subtraction. At \(j=h/m\) the two actual quotients are
+  \(u=rn-j,\ v=qn+j\) on one integer interval in \(1\le n\le H/(qr)\).
+  Their determinant has absolute value \(h\), so they are
+  nonproportional. Each fixed content is one since \(q,r\) are
+  coprime to \(h\) in the primitive book. The two-form cap gives row
+  exponent \(\alpha A+c_2(1-A-R)\), up to frozen slack (including a
+  bounded index interval). Selecting the smaller tag for the menu
+  does not change the physical \(h\)-orientation.
+
+These are two upper bounds on **the same dyadic marked-book count**,
+not two independent probabilities. Their product bounds its square
+mass. In the first-moment branch \(\alpha(1+A)\) the combined exponent
+is at most \(2\alpha\), since \(A\le R\), \(A\le1/2+o(1)\), and
+\(\alpha(1+2A)+c_2(1-A-R)\le\alpha+c_2+2sA\).
+In the other branch it is at most
+\(2\alpha+c_2-(2/3-3s)R\), using \(\alpha-c_2=s\) and \(A\le R\).
+Cauchy over the dyads therefore gives
+\[
+ \sum_{h>0} M_h^2\ll H^{P(\tau)+o(1)},\qquad
+ P(\tau)=\max\{2\alpha,\ 2\alpha+c_2-(2/3-3s)\tau\}.
+\]
+At the worst clock endpoint \(b=.0669\), this is
+\(.747531534\) at \(\tau=.139\) and \(.8184028\) at \(\tau=.006\).
+
+The actual unaltered source is bounded by
+\(O(\sum_h M_h r_B(h))\), hence by Cauchy using the marked square
+mass and the ordinary row squares \(O(Q_B+N_B^2)\). At \(\tau=.139\)
+use Cauchy again in the **same** \(d\nu(H)/X_B\): the ordinary energy
+arm has bounded integral on the good event, and \(X_B\ge1\) pays
+the marked arm since \(P(.139)<.748\). There is no \(Q_B\) gate.
+At \(\tau=.006\), on the actual lower gate \(Q_B(H)\ge H^{.81865}\),
+use \(Y/Q_B\) pointwise at the same height; \(N_B^2=o(Q_B)\) there,
+and \(P(.006)<.81865\). Exceptional palettes are charged only the
+original positive \(Y/X_B\), using the deterministic \(Y\ll Q_B\)
+and the simultaneous good events. Neither comparison assumes that
+the partner book is marked.
+
+The condition is not §14's choice of one modulus for the entire
+source: \(m\) may change with the actual book, and the divisor menu
+is available at fixed \(h\), not before counting all \(h\). Even
+giving (15) one residue at no modulus cost yields the active exponents
+\(.775266667\) at modulus exponent \(.139\) and \(.8196\) at \(.006\)
+at the worst clock point. The
+[two anchored contents](polylog-friable-energy-opposite-diagonal-content.md#two-anchored-contents-on-the-true-difference-and-sum)
+instead use polynomials fixed on the whole lower shore before
+counting and require a large combined modulus.
+
+For an arithmetic separation take \(H=2^{18},V=2^{32}\) and the strict
+word \((66263,130913,169153,233803)\), whose pairwise disjoint prime
+supports are \((23,43,67),(31,41,103),(47,59,61),(37,71,89)\), all
+below the frozen cutoff. The second book uses \(q=61,r=89\);
+\(150\mid h=64650\) and \(u+v=2773+2627=36\cdot150\).
+In the palette of just these primes all nine old parts of §11 are
+one. None of the two \(h\)-books or the two \(S\)-books (either
+order for \(S\)) has a nontrivial shifted mark of §13, as is checked
+by the divisor lists of the four roots. This distinguishes the
+arithmetic gates; it verifies no clock or row state and makes no
+claim of asymptotic coverage. The proof does not force this mark in the general source. S01 remains open.
