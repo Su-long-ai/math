@@ -2123,3 +2123,83 @@ order for \(S\)) has a nontrivial shifted mark of §13, as is checked
 by the divisor lists of the four roots. This distinguishes the
 arithmetic gates; it verifies no clock or row state and makes no
 claim of asymptotic coverage. The proof does not force this mark in the general source. S01 remains open.
+
+### A large partial divisor of the same factor sum
+
+The full divisibility \(q+r\mid h\) is not needed on the following
+quarter-height tag dyads. Keep the original primitive \(h\)-book
+\((a,a+h)=(qu,rv)\) in the same strict word and actual squarefree
+palette, with genuine endpoint divisors
+\[
+ H^{1/4}\le q,r\le 2H^{1/4},\qquad
+ m=(q+r,h)\ge H^\mu,\qquad \mu=.145.
+\]
+In particular, \(m\) can vary with the book and need not be supported
+on \(B\) or exhaust \(q+r\). Count a book only once in the marked count
+\(M_h\). The true book is primitive, so \((q,r)=(u,v)=1\),
+\((qr,h)=1\), and \(q,r\) are units modulo \(m\). Since \(r\equiv
+-q\pmod m\), the true equality \(rv-qu=h\) gives \(v\equiv-u\pmod m\).
+Both cofactors in this class are units, as any prime dividing one
+and \(m\) would divide the other.
+
+Use §14's simultaneous arbitrary-modulus unit-class bound
+\(V^\epsilon(1+Z^\alpha m^{-1/3})\) for actual quotients up to \(Z\),
+including the \(1\) term. Across all positive \(h\), first choose the
+actual \(q,r\), then take \(m\) from the divisor menu of \(q+r\). One
+cofactor is free up to \(O(H^{3/4})\); the other is in the one negative
+unit class. The first-moment exponent of the very same \(M_h\) is at
+most
+\[
+ I=\max\{5\alpha/4,\ 2\alpha-\mu/3\}.
+\]
+At fixed true \(h>0\), instead take \(m\) from the divisor menu of
+\(h\), choose the actual \(q\), then count the actual \(r\) in the
+unit class \(-q\bmod m\) up to \(2H^{1/4}\). For those fixed labels
+the true cofactors are \(u=u_0+rj,\ v=v_0+qj\) on a single integer
+interval of length \(O(1+H/(qr))\). If nonempty, its forms are
+primitive since \((qr,h)=1\), and nonproportional since their
+determinant is \(\pm h\). The uniform genuine-slope two-form bound
+linked in §13 is no worse than the index exponent \(c_2\).
+Thus the maximum-row exponent is at most
+\[
+ R=\max\{\alpha/4,\ \alpha/2-\mu/3\}+c_2/2.
+\]
+Both actual divisor menus are subpower. These are two upper bounds
+on the same positive marked source, not a multiplication of two
+independent events or a free choice of \(m\) for every word.
+
+Consequently \(\sum_h M_h^2\ll H^{I+R+o(1)}\) on the simultaneous
+good event. All displayed powers decrease with \(b\) in the stated
+band, so the worst endpoint is \(b=.0669\), at which the maxima
+give \(I+R=2.5\alpha+.5c_2-2\mu/3=.747233333\ldots<.748\).
+This comparison includes the single-index and unit-class saturation
+terms. Apply the preceding marked-book Cauchy bound to the original
+words with at least one marked book. Cauchy in the same
+\(d\nu(H)/X_B\) then pays the marked arm by \(X_B\ge1\), and the
+ordinary arm by \(\int Q_B\,d\nu/X_B\le1\) and the same-stock
+\(N_B(H)^2\ll H^{2\alpha+o(1)}\) bound. Exceptional palettes are
+charged only the original positive words in that same ratio. This
+uses no \(Q_B\) gate.
+
+The partial divisor can be of size \(H^{.145}\); even for a single
+common such modulus the old one-axis, one-class bound (15) gives
+\(.773266666\ldots\) at the worst clock, not an absolute payment.
+No second-axis menu is asserted. The lower-shore anchor in the older
+two-polynomial bound is fixed before the hidden roots are chosen;
+it need not recover a divisor of this factor sum, which uses a tag
+from the upper root, or have large combined modulus.
+
+For arithmetic separation, take \(H=2^{20},V=2^{40}\) and the strict
+word \((271049,431531,775127,935609)\) in the order
+\((a,a+h,c,c+h)\). Its respective prime supports are
+\((47,73,79),(37,107,109),(61,97,131),(53,127,139)\), all disjoint
+and below the frozen cutoff. Here \(h=160482\), and the first book
+has \(q=47,r=37\), so \(m=42<84=q+r\). The only divisor pair on
+either actual \(h\)-book with \(q'+r'\mid h\) is \((1,1)\). With
+the union of these prime supports as the palette, all nine old parts
+in §11 equal one; no true §13 reading passes its absolute threshold
+\(.202\). The previously combined \(M_*\) is \(15\). This finite
+check separates those specified arithmetic gates; it does not verify
+a good clock state, preclude arbitrary other local bounds, or assert
+asymptotic nonemptiness. No partial factor-sum mark is forced in a
+general word, and S01 remains open.
