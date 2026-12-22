@@ -57,3 +57,48 @@ Thus some actual extraction gives loss at most \(7.9\nu+o(1)\). The available qu
 **The return to integer energy.** For the unconditional comparison take \(\nu=(63/500)\bar\rho\). Then \(7.9\nu=.9954\bar\rho<\bar\rho\), with a fixed slack before taking the asymptotic. The weighted true unit triple receives saving \(q^{-\nu/2+o(1)}\) as in the linked note. This time remove roots below \(H^{.99}\), a common gcd with the fourth root at least \(H^{.01}\), or a maximal square-root part of the fourth root at least \(H^{.01}\). The total discarded bound is \(H^{3\theta-.01\theta+o(1)}\). The fourth root's squarefree factor then exceeds \(H^{.97}\), and removing the common prime support of the other three loses at most \(H^{.03}\). Thus a genuine private squarefree prefix reaches \(H^{.49}\). Each other root exceeds \(H^{.99}\), so there are two actual factors of the requisite \(q/y\) to \(q\) sizes. The same positive count and real \(q\)-menu comparison give saving \(.49\nu/2=.03087\bar\rho\), strictly below the discarded-tail saving. This proves the stated bound with any fixed smaller exponent and preserves both original integer legs; it does not impose or solve the strict cross-coprime target.
 
 At \(\kappa=.275\), **if** a growth exponent \(\rho_\kappa\ge .096\) is proved, we may instead take \(\nu=.0121\) since \(7.9(.0121)=.09559<.096\). Then \(.49(.0121)/2=.0029645\) yields \(E^+(\mathcal S(H;y))\le H^{.9970355+o(1)}\), strictly below the existing \(.99705\) weak full-stock threshold. The hypothesis \(\rho_\kappa\ge .096\) is not supplied by the known theorem. Neither this conditional numerical gate nor the unconditional symbolic improvement establishes S01.
+
+## Direct positive triple extraction and a loss-free CRT descent
+
+The previous estimates remain valid. The following strengthens the **same physical two-factor receiver**, without taking a Fourier fourth moment first. With the same \(\rho_\kappa,\bar\rho\) as above, set \(D=1/3-\kappa\). At the frozen \(K=3/2\) cutoff it proves
+\[
+ E^+(\mathcal S(H;y))\ll H^{1-\sigma}
+ \quad\text{for every fixed}\quad
+ 0<\sigma<\min\left(\frac1{300},\frac{.49\bar\rho}{6+\bar\rho/D}\right).
+\]
+This is strictly stronger than the bound above at the same \(\kappa,\rho_\kappa\): \(6+\bar\rho/D\le 6+.096/(7/120)\), and the previous saving is at most \(.03087(.096)<1/300\). It is not a comparison with unknown constants for other methods.
+
+**Use all three real weights at once.** For arbitrary fixed units \(c_1,c_2,c_3\) modulo the same squarefree \(q\), consider the positive mass \(\sum_{c_1z_1+c_2z_2+c_3z_3=0}\mu(z_1)\mu(z_2)\mu(z_3)\). If it exceeds \(N^{-1}q^{-\tau}\), one actual triple of weight dyads gives
+\[
+ |B_i|=Nq^{b_i},\qquad \mu|_{B_i}\asymp N^{-1}q^{-a_i},\qquad
+ T:=\#\{(z_1,z_2,z_3)\in B_1\times B_2\times B_3:\ \textstyle\sum_i c_i z_i=0\}
+ \ge N^2q^{A_0-\tau-o(1)},\quad A_0=\sum_i a_i .
+\]
+Indeed there are only \(O((\log q)^3)\) triples of nonzero weight dyads. The pointwise and total mass bounds give \(a_i\ge-o(1)\), \(d_i:=a_i-b_i\ge-o(1)\). Reindex the three real roles together with their actual coefficients so that \(b_1\le b_2\le b_3\). Here \(B_i\) denotes one of these three dyads, not the first extractor in the preceding section.
+
+For \(s\in -c_3 B_3\), write \(L_s=c_1B_1\cap(s-c_2B_2)\), \(R_s=s-L_s\), and \(F_s=L_s\cup R_s\). Then \(s-F_s=F_s\) and \(|L_s|=|R_s|\le |F_s|\le 2|L_s|\), including overlaps. Since \(\sum_s |L_s|=T\), one nonempty dyad of the actual \(|F_s|\) has second mass \(J\ge T^2/(|B_3|O(\log q))\). Write \(|F_s|\asymp Nq^f\) on it. In particular \(f\ge A_0-\tau-b_3-o(1)\).
+
+Let \(V_0=c_1B_1\cup c_2B_2\), of size at most \(2Nq^{b_2}\). Call a difference good if its representation count in \(V_0-V_0\) is at least \(\epsilon J/|V_0|^2\), with a sufficiently small absolute \(\epsilon>0\). Each ordered pair \(u,v\in V_0\) belongs together to at most its difference representation count many \(F_s\), because the ordered pair \(s-v,s-u\in V_0\) has that same difference and determines \(s\). Hence some \(F_s\) on the selected dyad has at most \(\epsilon |F_s|^2\) bad pairs. Delete vertices with more than \(|F_s|/4\) bad neighbors. This trim commutes with \(x\mapsto s-x\), and removes at most \(4\epsilon |F_s|\) points, so each **actual** \(L_s,R_s\) retains a fixed fraction, even if they overlap.
+
+The good difference menu has size \(\ll |V_0|^4/J\le Nq^{4b_2-2A_0+2\tau+b_3+o(1)}\). Every two retained points have at least \(|F_s|/2\) common good intermediaries in the original \(F_s\), giving distinct menu pairs representing their difference. The whole trim is symmetric, so its sum and difference sets have the same cardinality. Take the trimmed part in the role of smaller \(a_*\in\{a_1,a_2\}\), divide out its own unit coefficient, and call the resulting actual product subset \(P_*\). It has size \(Nq^{f+o(1)}\). Its relative sum-growth exponent is at most \(8b_2+4b_3-6A_0+6\tau+o(1)\).
+
+**Go back to real product factors.** In the true graph \(xy\in P_*\) on \(A\times A\), put \(d=a_*-f\). The retained weights give \(|X|\gg Nq^{-d-o(1)}\) for the mixed-path extractor above, with \(X\) in one fixed actual right neighborhood. In particular \(d\ge-o(1)\). Its relative product-growth exponent is at most \(6a_*+6d+o(1)\). Since \(d\le\tau-a_{\rm other}-d_3+o(1)\), the choice \(a_*\le a_{\rm other}\) gives product growth at most \(6\tau+o(1)\). The factor neighborhood costs one extra \(a_*\) in the additive growth. It is covered by
+\[
+ 6A_0-8b_2-4b_3=6a_1+6d_2+6d_3+2(b_3-b_2)\ge a_*-o(1).
+\]
+Thus both growth bounds hold on the **same** \(X\), with total relative growth at most \(q^{6\tau+o(1)}\) and \(d\le\tau+o(1)\).
+
+**Descend in actual good-growth fibres.** At an offending divisor \(r\) of the current quotient, partition the current unit set \(C\) into its real classes \(C_i\) modulo \(r\). The diagonal sumsets are in classes \(2i\); the diagonal product sets are in classes \(i^2\). Each sum class occurs at most twice. Each product class occurs at most \(2^{\omega(r)}\) times on unit classes, by the prime-field root count and squarefree CRT, including \(2\). Hence
+\[
+ \sum_i (|C_i+C_i|+|C_iC_i|)
+ \le 2^{1+\omega(r)}(|C+C|+|CC|).
+\]
+There are at most \(r^\kappa\) fibres. Discarding those below \(|C|/(2r^\kappa)\) removes at most half the mass. Among the rest, averaging relative growth with weight \(|C_i|\) finds one fibre that is both large and has relative growth at most \(2^{2+\omega(r)}\) times that of \(C\). It projects injectively into the remaining CRT factor. Thus there is **no** \(R^\kappa\) cost in relative growth. The chosen divisors are disjoint; there are \(O_\kappa(\log\log q)\) steps since each divisor exceeds the current quotient to the power \(\kappa/3\). The total growth overhead is \(q^{o(1)}\). If \(R\) is their product, the same original \(A\)-fibre bound gives \(R\le q^{d/D+o(1)}\) from the size lower bound \(Nq^{-d-o(1)}R^{-\kappa}\). Since \(\tau<D\), the final modulus \(q/R\) remains polynomial in \(q\). The final set has size at most \((q/R)^{1/3+o(1)}\) and meets every required BGS projection threshold. We obtain a contradiction whenever
+\[
+ \tau(6+\bar\rho/D)<\bar\rho ,
+\]
+because \(q^{6\tau+o(1)}<(q/R)^{\bar\rho}\). All strict inequalities are fixed before taking the scale large.
+
+**Return to the same integer sources.** Use the same tail deletions and true private \(H^{.49}\le q\le yH^{.49}\) from the fourth root as above. The three real cofactors are units modulo that same \(q\); after fixing them, the two genuine factors of each other root give precisely the positive mass just bounded. Cofactors cost \((H/q^2)^{3\theta}H^{o(1)}\); the factor choices cost \(q^{5\theta-\tau+o(1)}\). The fourth root is determined by the physical integer equation, and the real smooth \(q\)-menu cancels \(q^{-\theta}\) before the saving \(q^{-\tau}\). Together with the discarded-tail exponent \(1-1/300\), this proves the displayed saving, with the original frozen cutoff and no independence of different moduli.
+
+At \(\kappa=.275\), take \(\tau=.00605\). The condition is now \(\bar\rho>2541/62740=.04050047816\ldots\), so **if** \(\rho_{.275}\ge .0406\) is supplied, the integer exponent is \(1-.49(.00605)=.9970355<.99705\). Neither that numerical BGS constant nor the strict cross-coprime S01 bound is proved here.
