@@ -438,3 +438,81 @@ These finite comparisons distinguish the arithmetic entry conditions;
 they do not assert typical libraries, asymptotic coverage, or exclusion
 by every other local estimate. The general S01 source is not known
 to have large \(M_{\rm a}\).
+
+## Mixed short-order power content
+
+This is a local absolute subregion of the same original strict source.
+Keep \((a,b,c,d)=(a,a+h,a+k,a+h+k)\) with \(h,k>0\) and
+\(\gcd(ac,bd)=1\). For \(J=\max(3,\lfloor(\log\log(3H))^{1/3}\rfloor)\)
+write
+\[
+ G_j=\gcd(b^j-a^j,c^j-a^j,d^j-a^j),\qquad
+ Q_{\mathrm{tor}}=\operatorname{lcm}_{2\le j\le J}G_j.
+\]
+The count on \(Q_{\mathrm{tor}}\ge H^\gamma\), for fixed \(\gamma>0\),
+in the full frozen inventory is
+\[
+ \ll H^{2/3+(1-\gamma)_+/3+o(1)}.
+\]
+
+Fix the same two actual anchors \(a,c\). Their difference is positive,
+so \(P=\prod_{j=2}^J(c^j-a^j)\) is nonzero and \(Q_{\mathrm{tor}}\mid P\).
+Although \(P\) need not have polynomial height with a fixed exponent,
+\(\log P\ll J^2\log H\). The standard maximal-order divisor bound
+\(\log\tau(P)\ll \log(3P)/\log\log(3P)\), and the elementary bound of
+the same order for \(\omega(P)\), give
+\(\tau(P)(2J^2)^{\omega(P)}=H^{o(1)}\). Indeed
+\(J^2\log(2J)=o(\log\log H)\); these bounds hold uniformly also for
+smaller \(P\). Thus \(Q_{\mathrm{tor}}\) is enumerated by its *actual*
+anchor divisor menu, not by a list of all moduli up to its maximum.
+
+For each \(p^e\parallel Q_{\mathrm{tor}}\), some actual \(j\le J\)
+attains \(p^e\mid G_j\). All four roots are units at \(p\): if \(p\)
+divided one root, the equal powers would force it into all four,
+contrary to strict cross-coprimality. Enumerate one such \(j\) per prime
+and the resulting unit classes \(b/a\bmod p^e\) satisfying \(z^j=1\).
+There are at most \(j\) such classes for odd \(p\) and at most \(2j\)
+for \(p=2\), by the unit groups modulo prime powers, including powers
+dividing \(j\). The total enumeration is bounded by the preceding
+subpower menu, without assuming the same \(j\) works at every prime.
+CRT gives the corresponding classes for \(b\) modulo the actual
+\(Q_{\mathrm{tor}}\). Choosing \(b\) fixes \(h\) and \(d=b+c-a\).
+For \(Q_{\mathrm{tor}}\le H\) apply the usual full frozen-stock unit AP
+bound; for \(Q_{\mathrm{tor}}>H\) each class has literally at most one
+point. This also avoids any extension of a uniform AP statement
+beyond its polynomial-modulus range.
+
+For the literal Bernoulli squarefree weight, use the same macro height
+and parameters as in (7):
+\(L=\log V,\ y=L^{3/2},\ t=L^{-b_0},\ s=2b_0/3,\ \alpha=1/3-s\).
+The weighted anchor sum costs \(H^{2\alpha+o(1)}\): split off the
+actual \((a,c)\), and sum the resulting factor
+\(g^{-(2\alpha+s)}\) over the allowed squarefree \(g\), as in (7).
+Fix the actual hidden gcd \(g'=(b,d)\), a divisor of \(c-a\), hence
+a subpower menu, coprime to \(Q_{\mathrm{tor}}\). Then \(u=b/g'\)
+lies in one unit class modulo that modulus and the actual other
+reduced root is \(u+(c-a)/g'>u\). Strictness makes the two shore
+weights multiply exactly. In a dyad \(U\le u<2U\), the hidden
+weight is at most \(f(g')U^{-2s}\). Use the unweighted AP cap
+\(H^{o(1)}(1+U/Q_{\mathrm{tor}})^{1/3}\) (or the literal
+one-point bound when the step exceeds the dyad span), then sum the
+positive dyads through \(H/g'\). In the clock band below
+\(1/3-2s>0\); using \(f(g')\le1\) gives
+\[
+ \mathbb E Y_{\mathrm{tor}}(B,H)
+ \ll H^{\,2\alpha+\max\{0,(1-\gamma)/3-2s\}+o(1)}.
+\]
+At \(\gamma=.222,\ b_0\in[.0669,.0671]\) the worst exponent is
+\(.7476\). Thus this indicated positive source is paid absolutely
+in the original \(H^{-.748}dH/H\) integral, using the same
+\(X_B\ge1\), without any energy gate, individual macro-root
+condition, or new denominator.
+
+For a finite check take \(H=32768,\ V=\lceil e^{15}\rceil\) and the
+strict squarefree word \((174,1219,546,1591)\). All roots are
+\(y\)-smooth for this frozen \(y\); \(G_2=5,\ G_3=589\), and
+\(Q_{\mathrm{tor}}=2945\). In particular the two actual orders
+give different contributions, and their combination crosses
+\(H^{3/4}\). The comparison is only about this recovery mechanism:
+it does not rule out other local payments, establish asymptotic
+prevalence, or force the general S01 source into the new subregion.
