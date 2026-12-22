@@ -1144,3 +1144,68 @@ This contradicts the actual \(Q\)-step AP cap. The other orientation is identica
 **Return to the actual source, and the local short lines.** Keeping only marked edges and repeating the ordinary constant-degree peel preserves a fixed fraction of \(M\). The §16–18 rectangle extraction can be rerun on this graph, using its own true co-degrees and low-reuse comparisons. It still gives the full \(H^{4e-8/3+.231016666\ldots-o(1)}\) supply; every retained corner now has a fully distinct local 18-root witness in its own actual original marked part. The witness may be selected in that fixed marked graph, not necessarily in the subsequent peeled graph, and need not be the original extracted rectangle. This is a statement on the whole positive auxiliary source, not an additional optional shape gate.
 
 For each local witness, take any pair of its books in any one role, and keep the common \(x,z\). Add to the six literal root-divisibility constraints the difference congruence modulo one actual unused role product of size \(H^{.30+o(1)}\); this is a genuine congruence since the two positions share a \(Q\)-cell. The six-root proof of §18 applies. Its two actual good diagonal-face budgets are the same; the last reuse charge in (25) is now \(.09999\), giving \(D_{\rm eff}\ge H^{6.05801-o(1)}\). In the proportional head/tail case the actual gcd exponent is now at most \(.15+.09999\), so the worst nonzero-kernel estimate there becomes \(3.95649<4.05801\). All other rank obstructions are unchanged and strict. Thus all these fixed-six short spans are rank one. For the two defining axes choose the unused third role product: this congruence follows from the full local grid's literal third-book conditions at a fixed opposite coordinate. The two projection scalars agree on the actual nonzero common anchors, so the complete local short span is rank one as well. This still uses the complete literal support data, not a cheap label certificate or a counting upper bound. In particular neither the remaining ordinary auxiliary upper bound nor the strict cross-coprime S01 hypothesis is established.
+
+## 20. Forced spacing of mixed complete-book products in the same local cell
+
+Keep the literal opposite-root \(.60\) source of §§16–19, with its original frozen squarefree stock. We show that a power-smaller exceptional set of **original eight-root cubes** can be deleted before any of the peels. In the remaining actual \(Q\)-cells, mixed quadratic readings of the three complementary books have no short cyclic collisions. The conclusion therefore holds on the full re-extracted positive 18-root source, not just a cell chosen for having the property.
+
+**A short affine congruence count.** Put \(L=z-x=h+k+d\). Fix bounds \(|u|\le C H^{\beta_u}, |v|\le C H^{\beta_v}, |w|\le C H^{\beta_w}, |t|\le C H^\omega\) with constant \(C\), nonnegative fixed exponents, and \((u,v,w)\ne(0,0,0)\). The number of original cubes admitting
+\[
+ ku+hv-w(x+z)\equiv t\pmod Q
+\]
+is at most \(H^{31/30+\beta_u+\beta_v+\beta_w+\omega+o(1)}\). A specified zero coefficient costs no menu. The same assertion holds with \(z-x\) in place of \(x+z\), and for either other genuine pair of axes.
+
+Indeed, select the six actual moving flags, at total cost \(H^{.30+o(1)}\); the two anchor flags will be actual divisors of \(x,z\), with divisor-many choices. The moving flags are squarefree, odd and pairwise coprime, so each prime of \(Q\) contributes exactly one moving-owner equation. In coordinates \((x,z,h,k)\), its row is one of
+\[
+ (1,0,1,0),\ (0,1,-1,0),\ (1,0,0,1),\ (0,1,0,-1),\
+ (0,1,-1,-1),\ (1,0,1,1).
+\]
+In particular exactly one anchor coordinate is nonzero. The extra row \((-w,-w,v,u)\), or \((w,-w,v,u)\) with the other center, is independent of that owner row unless it is zero modulo the prime. Write \(G=\gcd(Q,u,v,w)\). Thus the system has rank two at primes of \(Q/G\) and rank one at primes of \(G\) that are compatible with \(t\); incompatible systems have no candidates.
+
+Now use the four literal positive smooth roots \((x,z,x+h,x+k)\), a unimodular change of variables. Reverse elimination in a single fixed coordinate order at each prime assigns one or two pivot variables whose classes are specified by previously counted variables. Multiplying the assigned prime moduli gives \(Q^2/G\); no two coordinate counts are treated as independent of the earlier values. The actual frozen progression bound applies to every resulting class, using its fixed residue gcd for nonunit classes. The four-root count is at most
+\[
+ H^{4/3+o(1)}(Q^2/G)^{-1/3}\le H^{11/15+o(1)}G^{1/3}.
+\]
+For a fixed \(G\mid Q\) and a fixed nonempty support of nonzero coefficients, each coefficient on that support is a nonzero multiple of \(G\) in its actual centered range. The count for support size \(j\) loses \(G^{-j}\), which pays \(G^{1/3}\). The remaining divisor menu is \(H^{o(1)}\), and the full signed \(t\) menu costs \(H^{\omega+o(1)}\). This proves the count with the six flags. It uses four original true roots, not independent projected inventories.
+
+**Read two or three complete books at once.** In a true full \(Q\)-cell with its fixed anchors and tuple, let
+\[
+ P_i=(x+i)(z-i)=xz+Li-i^2\quad(i=h,k,d),\qquad
+ J_e=e_hP_h+e_kP_k+e_dP_d .
+\]
+Take an integer coefficient triple \(e\) with at least two nonzero entries. All values of \(J_e\) in the cell have one residue \(c_e\bmod Q\); define the normalized reading \(\rho_e=(J_e-c_e)/Q\bmod Q\), using one common representative for \(c_e\). A real move \((h,k,d)\mapsto(h+Qu,k+Qv,d-Q(u+v))\) changes this reading by \(A L+B h+C k\bmod Q\), where
+\[
+ A=(e_h+e_d)u+(e_k+e_d)v,\quad
+ B=-2((e_h+e_d)u+e_dv),\quad
+ C=-2(e_du+(e_k+e_d)v).
+\]
+The coefficient map \((u,v)\mapsto(A,B,C)\) has rank two over \(\mathbb Q\). In fact \(A=B=C=0\) gives \(e_hu=e_kv=e_d(u+v)=0\); with at least two nonzero \(e_i\) this gives \(u=v=0\).
+
+The same ordered-root count applies to the extra row \((-A,A,B,C)\) with right side \(t\). For each fixed \(e\), choose one nonzero integer two-row minor \(\Delta_e\) of the coefficient map. A prime at which all three coefficients vanish either divides \(\Delta_e\) or divides both \(u,v\). Thus the actual missing-rank modulus divides \(\operatorname{rad}(|\Delta_e|)\gcd(Q,u,v)\). The possible exceptional primes of the minor are charged **once** in the root count. For the remaining factor group the move parameters by the actual divisor \(\gcd(Q,u,v)\) and use the same nonzero-support sum as above. The three coefficients \(A,B,C\) are not separate menus.
+
+For any preselected **fixed finite** family of \(e\), nonzero moves with \(|u|,|v|\le C H^{.10}\) and cyclic error \(|t|\le H^{.088}\) therefore cost at most \(H^{31/30+.20+.088+o(1)}=H^{1.321333333\ldots+o(1)}\). One may also require the assertion simultaneously for **all** \(|e_i|\le H^{.002}\) with at least two nonzero entries, at cyclic error \(H^{.08}\): the whole \(e\) menu costs \(H^{.006+o(1)}\), and \(|\Delta_e|\ll H^{.004}\) costs \(H^{.004/3+o(1)}\) via the missing-rank modulus. The resulting bad-source exponent is \(31/30+.20+.08+.006+.004/3=1.320666666\ldots\).
+
+**Use the actual source after deletion.** Both exponents are strictly below the original ordered-cube supply \(H^{1.321533333\ldots-o(1)}\). The same is true of the first affine count for \(w=0,\ \beta_u=\beta_v=.10,\ \omega=.088\). Delete this finite union of exceptional original cubes before the first degree peel, preserving the original once-chosen flags. The §16 address budgets and the §§18–19 local tests are unchanged on subgraphs, so their peels, marking, and true rectangle extraction can all be rerun. The full \(H^{4e-8/3+.231016666\ldots-o(1)}\) positive 18-root supply is retained, with all four actual corners of each chosen local witness surviving the new gates.
+
+The two true coordinate differences in a cell are multiples of the **full** \(Q\); since their corresponding roots are in \([1,H]\) and \(Q\ge H^{.90}\), their normalized widths are at most \(H^{.10}\). Thus distinct edges have cyclically separated \(\rho_e\) by more than \(H^{.088}\) for the fixed family, and more than \(H^{.08}\) for the polynomial coefficient menu. The affine case \(w=0\) gives the same \(H^{.088}\) separation for the normalized actual products \(hk,hd,kd\).
+
+More generally, fix an order \(m\) before taking the height large, and use the constant \(C\) large enough for differences of sums of \(m\) genuine moves in a cell. In that cell the normalized readout is affine-linear **modulo \(Q\)** in the two actual step indices, with the same coefficients for all moves from an actual base edge. If two \(m\)-tuples of actual edges have sums of their readings within the appropriate cyclic error, their two actual integer coordinate sums are separately equal. Conversely equality of both coordinate sums implies equality of the readout sums modulo \(Q\), not necessarily as unnormalized integers. In particular, an interval of that cyclic length accepts at most one actual two-coordinate sum address, though it can accept many tuples at that address. No assertion is made for growing \(m\), for reading sums of different cells, or that these mixed products themselves are full smooth roots. This is a forced simultaneous constraint on the ordinary auxiliary source, not a total count for it or the strict cross-coprime S01 bound.
+
+**An integer positive moment, not just a modular address.** For the same polynomial coefficient menu, suppose \(e_h,e_k,e_d\ge0\) and at least two are positive. Let \(R_e=(J_e-c_e)/Q\) now be the **integer** quotient, without reduction modulo \(Q\). In the actual two short coordinates \((u,v)\) from a fixed edge it is an affine function minus \(Q\mathcal N_e(u,v)\), where
+\[
+ \mathcal N_e(u,v)=e_hu^2+e_kv^2+e_d(u+v)^2
+\]
+is positive definite. Let \(G_0\) be any set of actual edges in the retained cell, and let \(r_m(s)\) be the sum of \(\prod_{i=1}^m w(g_i)\) over ordered \(m\)-tuples of edges with \(\sum_i R_e(g_i)=s\), for arbitrary nonnegative edge weights \(w\). For every fixed \(m\ge2\) the same generic cell satisfies
+\[
+ \sum_s r_m(s)^2\ \le\ H^{o(1)}|G_0|^{m-2}\Big(\sum_{g\in G_0}w(g)^2\Big)^m .
+\]
+The empty set case is understood separately. In particular the integer fourth moment is bounded by a subpower times the square of the weighted second mass.
+
+For a nonempty integer sum fibre fix one of its tuples. Every other tuple first has the same two integer coordinate sums, by the modular result. The affine parts now cancel, so it also has the same sum of \(\mathcal N_e\). Fix its first \(m-2\) entries. The last two coordinates \(p,p'\) have a known sum \(s_0\) and a known norm sum \(W_0\), so \(\mathcal N_e(2p-s_0)=2W_0-\mathcal N_e(s_0)\). A zero norm allows only one candidate, and a negative norm none. For positive norm, write \(\mathcal N_e(x,y)=a x^2+bxy+c y^2\) and \(D=4ac-b^2>0\). The injective map \((x,y)\mapsto 2ax+by+y\sqrt{-D}\) gives an algebraic integer of norm \(M=4a\mathcal N_e(x,y)\ll_m H^{.204}\) in the imaginary quadratic field \(\mathbb Q(\sqrt{-D})\). Uniformly in the field the number of integral ideals of norm \(M\) is at most \(\tau(M)\): over each rational prime of exponent \(j\) there are at most \(j+1\) choices, from splitting, inertia, or ramification. Each principal ideal has at most six generators of that norm. Thus there are \(H^{o(1)}\) possibilities for the last pair, including any parity restrictions. The fibre has at most \(H^{o(1)}|G_0|^{m-2}\) tuples. Cauchy–Schwarz within each integer fibre and summing proves the claim for arbitrary weights. This upper bound is for the actual mixed book reading on each cell; there is no asserted lower bound of the required size for this reading, or transfer of the upper bound to the whole original S01 source.
+
+The **three-component integer** reading improves the last bound by one factor of \(|G_0|\) for \(m\ge3\). Here each \(R_i=(P_i-c_i)/Q\) uses its own common residue \(c_i\) in the same cell. Let \(\mathbf r_m\) be the analogous weighted sum over tuples with specified sum of the vector \((R_h,R_k,R_d)\). Then
+\[
+ \sum_{\mathbf s}\mathbf r_m(\mathbf s)^2
+ \ \le\ H^{o(1)}|G_0|^{m-3}\Big(\sum_{g\in G_0}w(g)^2\Big)^m .
+\]
+Indeed equality of vector sums implies equality of the scalar sum at \(e=(1,1,1)\), hence the true two coordinate sums. Subtracting the three affine parts fixes the sum of \(u^2,v^2,(u+v)^2\) separately, equivalently the full \(2\times2\) quadratic Gram sum. Fix a reference tuple and the first \(m-3\) entries of another tuple in its fibre. The final three points \(p_1,p_2,p_3\) have fixed sum \(s_0\) and Gram sum. Set \(x'=3p_1-s_0,\ y'=3p_2-s_0,\ z'=3p_3-s_0=-x'-y'\); their Gram sum is fixed as well. Its first diagonal entry specifies \(2(x'_1{}^2+x'_1y'_1+y'_1{}^2)\), with \(H^{o(1)}\) possible integer pairs by the same norm argument. If \((x'_1,y'_1)\ne(0,0)\), the off-diagonal entry is a nonzero linear equation in \((x'_2,y'_2)\) with coefficients \(2x'_1+y'_1,x'_1+2y'_1\). It meets the positive-definite second diagonal equation in at most two points. If \((x'_1,y'_1)=(0,0)\), the second diagonal alone again has \(H^{o(1)}\) possibilities. This bounds the last three points, and the same per-fibre Cauchy–Schwarz proves the vector estimate. Both integer moments preserve the whole re-extracted source as a domain of application, without giving its required total upper bound.
