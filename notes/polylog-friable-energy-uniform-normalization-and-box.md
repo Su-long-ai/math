@@ -540,3 +540,91 @@ lie on the nonsingular curve
 This follows by substituting \(\xi+A/a_i=(A/a_i)(u_i/u_0)^2\). The three roots are distinct and rational. Both the described Weierstrass coefficients and the rational \(x\)-coordinate have polynomial height in \(H\), uniformly. [Naccarato, Theorem 1.1](https://arxiv.org/abs/2105.04032) bounds the number of rational points with \(x\)-height at most \(B\) by \(B^{C/\log\log B}\) once \(B\ge\max(e^e,(eH(E))^{c_0})\), with absolute constants. A fixed sufficiently large power of \(H\) works for \(B\) for all these curves, giving \(H^{o(1)}\) points for a fixed triple. Such a point recovers \((u_i/u_0)^2=1+a_i\xi/A\), so there are only finitely many projective sign possibilities; primitive \(\nu\) is then fixed up to sign. The entire normal menu is therefore \(H^{.30+o(1)}\), with no separate label or \(t\) menu. For each normal, three independent original smooth vertex evaluations determine \(X\) at cost \(H^{1+o(1)}\). This proves the claimed uniform exceptional count in rank three.
 
 The automatic-divisor observation alone is already used in the [long weighted prefix reduction, §8](polylog-friable-energy-physical-two-axis-trace.md#8-forced-rank-at-long-private-prefixes). There it bounds the possible rank at total label exponent \(6.72\), without counting the rank-three normal menu at these shorter labels. Here the exact normal projection and three simultaneous square differences give an actual upper count at the scale (12), for the unweighted ordinary cubes of §6. This does not transfer the four directions across any union of label sets, control the full-private second minimum, or prove a new energy upper bound.
+
+### 8. Low and high prefix ranks, and the length of a common rank-three span
+
+Consider the same actual ordinary cubes after removing the small-basis-radical portion of §6. In particular every root exceeds \(H^{.9645}\) and every pair of slots has gcd below \(H^{.0355}\). Keep the short radius \(3H\) and the original integer coordinates of §7. For a tuple of genuine odd private tags write \(D=\prod_s\ell_s\). The following hold simultaneously outside at most \(H^{1.316666666\ldots+o(1)}\) actual cubes:
+
+* If all \(\ell_s\le H^{.49}\) and \(D\le y^8H^{2.19}\), the short span has rank four. No lower bound on the number or size of the labels is needed.
+* If \(D\ge H^{5.68}\), the short span has rank at most two. If \(D\ge H^{7.09}\), it has rank one.
+* Suppose two actual nested choices have short rank three, products \(D_-\) and \(D_+\), and \(\ell_{s,+}\le y D_+^{1/8}\) in every slot. They cannot have both \(D_+\ge H^{4.01}\) and \(D_+/D_-\ge H^{1.82}\).
+
+Under the high-energy assumption of §6 the positive cube supply still exceeds this exceptional count by a fixed power. These are constraints on ranks along the same real cube and its legitimate partial labels. They do not rule out narrow rank transitions, a skipped rank at the given radius, or the high second minimum in the full private lattice.
+
+**Short projection and actual plane content.** In rank \(r\le3\), put \(\Gamma=P\cap\mathbb Z^4\), \(B=\operatorname{covol}(\Gamma)\). Call a prime of a tag automatic if the corresponding original vertex form vanishes on \(\Gamma\bmod p\); \(t\) is the product of those primes. The same restriction CRT as in §7 gives
+\[
+ \operatorname{covol}(\Lambda\cap P)=BD/t,\qquad
+ \operatorname{covol}(\operatorname{proj}_{P^\perp}\Lambda)=t/B .
+ \tag{14}
+\]
+In any rank \(r\le3\) the projected lattice has shortest nonzero length \(\gg H\). Indeed choose \(r\) independent lattice vectors of norm at most \(3H\) spanning \(P\). Starting at the last Gram–Schmidt direction, round the coefficients of the projection of a representative onto \(P\), subtracting integer multiples of those actual vectors. The residual tangential norm is at most \(\sqrt r\,3H/2\). A transverse distance at most \(3H\sqrt{1-r/4}\) would give a short vector outside \(P\). Thus \(t/B\gg H^{4-r}\) by Minkowski's first theorem, and the short vectors also give \(BD/t\ll H^r\).
+
+In rank three \(B=\|\nu\|_2\) for a primitive original normal. For a fixed such plane, let \(c_s>0\) be the gcd of the values of \(L_s\) on \(\Gamma\). This is a genuine squarefree smooth divisor of the actual root \(L_s(X)\); the product of the eight \(c_s\) is at least \(t\). The matroid of eight restrictions on \(P\) has \(r(S)\ge 3|S|/8\): the original vertex rows have every three independent and every five spanning four dimensions, restriction loses at most one rank, and no row vanishes on \(P\). Greedy selection with the weights \(\log c_s\) therefore finds three independent rows with product of their \(c_s\) at least \(t^{3/8}\) (sum the rank bound over the successive differences of sorted weights). Their actual quotients have the same frozen cutoff and determine \(X\). By (2) the count at this fixed plane is at most
+\[
+ H^{1+o(1)}t^{-1/8}.                                                   \tag{15}
+\]
+When using a dyadic \(t\) range with a fixed normal, (15) only needs the existence of such a tag tuple, since the \(c_s\) depend on the normal alone.
+
+**Rank-three gates and plateaux.** Keep the notation \(u,a_i\) from §7. In rank three (14) gives \(t\gg HB\) and \(t\gg DB/H^3\). As \(t\ll B^2\) by the nonzero square difference, \(t\gg H^2\) and \(t\gg D^2/H^6\). When \(D\le y^8H^{2.19}\) and each label is at most \(H^{.49}\), equal squares would force \(t\le H^{1.96}\) by the same four-owner argument as in §7. At fixed \(t=H^{\tau+o(1)}\), the small integers \(a_i\) have height \(O(t/H^2)\); the same rational elliptic curve count gives a plane menu of exponent \(3(\tau-2)\), up to \(o(1)\). With (15) and the dyadic sum, the exception is \(H^{(23/8)(2.19)-5+o(1)}=H^{1.29625+o(1)}\).
+
+At \(D\ge H^{5.68}\) we have \(t\gg H^{5.36}\); equal squares would give \(t\le H^4\), even without a per-slot cap. As \(B\ll H^3\), now \(|a_i|\ll BH^3/D\ll H^{.32}\); (15) again gives at most \(H^{3(.32)+1-5.36/8+o(1)}=H^{1.29+o(1)}\) true cubes. Rank four is impossible there by the index \(D\) and the determinant of four short independent vectors.
+
+For the nested choices in the third claim, their rank-three spans are equal, since the spaces are nested and have equal rank. Automatic prime products are nondecreasing along this nested pair for the **same** normal. The low and high versions of (14) give
+\[
+ B\ll D_-/H,\qquad
+ |a_{i,+}|\ll BH^3/D_+\ll H^2D_-/D_+\ll H^{.18}.
+\]
+A repeated square at the high endpoint would give \(t_+\le y^4D_+^{1/2}\), contradictory to \(t_+\gg D_+^2/H^6\) when \(D_+\ge H^{4.01}\). Also \(t_+\ge t_-\gg H^2\). The same three-integer menu and (15) give \(H^{3(.18)+1-2/8+o(1)}=H^{1.29+o(1)}\). Only the common normal was transported, not individual short directions from different spans.
+
+**Low ranks and the large-product rank-two reduction.** For rank one all tag primes are automatic (the primitive cube ray is obtained by dividing \(X\) by its gcd, coprime to all private labels). Equation (14) implies \(D\gg H^3\), excluding rank one at the low gate. For rank two use the primitive saturated wedge in centered coordinates from [the weighted trace, §8](polylog-friable-energy-physical-two-axis-trace.md#8-forced-rank-at-long-private-prefixes): \(a=(w_{01},w_{02},w_{03})\), \(b=(w_{23},w_{31},w_{12})\), with \(a\cdot b=0\), and height comparable to \(B\). This fixed coordinate change has determinant \(2\), so the odd automatic primes are unchanged. At such a prime in slot \(s\in\{-1,1\}^3\), \(a=s\times b\bmod p\). Thus \(t\) divides
+\[
+ K=a_1a_2a_3+\sum_{\rm cyc}a_i b_j b_k,\qquad
+ Q_i=(a_i^2-(b_j+b_k)^2)(a_i^2-(b_j-b_k)^2).
+ \tag{16}
+\]
+The cubic identity follows by putting \(c_i=s_i b_i\): the components after their sign changes are the three cyclic differences of the \(c_i\), up to a common sign. At least one \(Q_i\) is nonzero. Indeed, if \(b=0\) this is immediate. Otherwise the line of solutions of \(a=s\times b\) would, when all \(Q_i\) vanish, meet each pair of constraints \(|s_j|,|s_k|\le1\), hence all three by the interval intersection criterion on that line. If only one component of \(b\) is nonzero, the other two coordinates of \(s\) are fixed and the two corresponding \(Q_i=0\) put them at signs, with the live coordinate free. But an \(s\) in the closed sign cube is impossible: a true positive centered cube \(X=(x_0,\mathbf x)\in P\) has \(x_0>\sum|x_i|\), whereas \(x_0 b=\mathbf x\times a\), \(\mathbf x\cdot b=0\) would give \(x_0=-s\cdot\mathbf x\). Therefore \(t\ll B^4\). With \(t/B\gg H^2\) this implies \(D\ge t\gg H^{8/3}\), excluding rank two at the low gate.
+
+For \(D\ge H^{7.09}\), we have \(B\ll H^2\) and \(t\gg DB/H^2\), so \(K=0\) as an integer and \(t\gg B^2,H^4\). No \(b_i\) vanishes: for example \(b_1=0\) forces the **unsquared** quadratic differences \(a_2^2-b_3^2,a_3^2-b_2^2\) to be divisible by \(t\) and hence zero. Orthogonality gives a consistent sign for the first owner coordinate wherever \(b_2\) or \(b_3\) is a unit. At least one is a unit at every automatic prime (otherwise \(a=s\times b\) would also vanish there, contrary to primitivity). A fixed sign confines all automatic primes to four slots, so \(t\le H^4\), a contradiction. If \(a_1=0\), the equations \(a\cdot b=K=0\) give \(b_2=\sigma b_3,\ a_2=-\sigma a_3\) for \(\sigma=\pm1\), since \(a=0\) is impossible by \(x_0b=\mathbf x\times a\). The owner satisfies \(s_2=\sigma s_3\), directly from \(a_1=0\) if \(b_3\) is a unit, and from \(a_2=-\sigma a_3\) using the unit \(b_1\) otherwise. Again only four slots are possible. Cyclically, all \(a_i,b_i\) are nonzero.
+
+Write \(r_i=a_i/b_i\). The three \(Q_i/t\) are nonzero integers of one signed squareclass, with \(Q_i/Q_j=(r_i/r_j)^2\). Here is the algebra: normalize \(b=(1,v,z)\), \(a=(uz-wv,w,-u)\). Then \(K=0\) gives
+\[
+ k=(u^2+v^2-1)/(uv)=(w^2+z^2-1)/(wz).
+\]
+The vectors \((u,v),(w,z)\) both have value \(1\) under \(U^2+V^2-kUV\). The binary Gram determinant gives \(Q_1=(k^2-4)(vz(uz-wv))^2\); directly \(Q_2=(k^2-4)(wz)^2\), \(Q_3=(k^2-4)(uv)^2\). For the first equality, with \(J\) the bilinear pairing of the two vectors, \((uz-wv)^2-v^2-z^2=-2vzJ\) and \(1-J^2=(1-k^2/4)(uz-wv)^2\). The normalization scales all three quartics by the same fourth power. The case \(k^2=4\) would make all quartics zero, already excluded.
+
+Consequently \(r_i=\lambda c_i\) with a primitive signed integer triple of height
+\[
+ R\ll (B^4/t)^{1/2}\ll H^{.455}.
+\]
+Set \(c_4=-c_1-c_2-c_3\); \(K=0\) gives \(\lambda^2=c_4/(c_1c_2c_3)\), so the integer \(c_1c_2c_3c_4\) is a nonzero square and each triple determines only finitely many \(r\). An opposite pair cannot sum to zero: up to permuting the first three coordinates that would give \(r_1=\pm1,\ r_2=\mp1,\ r_3=m/n\) with \(|m|,n\ll R\). For an actual \(X\), the identity \(x_0 b=\mathbf x\times a\) gives
+\[
+ x_0^2+r_2r_3 x_1^2+r_1r_3 x_2^2+r_1r_2 x_3^2=0                        \tag{17}
+\]
+by the determinant of \(x_0 I-[\mathbf x]_\times\operatorname{diag}(r)\), after cancelling \(x_0\ne0\). In the opposite-pair case, put \(A_0=x_0+x_3,\ B_0=x_0-x_3,\ C_0=x_1+x_2,\ D_0'=x_1-x_2\). Then \(A_0B_0=(\pm m/n)C_0D_0'\). The true slot pairs \(A_0\pm C_0,A_0\pm D_0'\) give \(\gcd(A_0,C_0),\gcd(A_0,D_0')\ll H^{.0355}\). Divide \(A_0,C_0\) by their gcd to get coprime \(a_0,c_0\). With \(g=\gcd(na_0,mc_0)\), \(D_0'\) is a multiple of \(na_0/g\), so \(\gcd(A_0,D_0')\ge a_0/\gcd(a_0,g)\ge a_0/|m|\). This gives \(A_0\ll H^{.071}R\), contrary to \(A_0\gg H^{.9645}\). Thus all opposite sums are nonzero.
+
+**The coefficient menu.** Primitive signed four-tuples \((c_i)\) just described, of height \(O(R)\), have at most \(R^{10/7+o(1)}\) possibilities. Write
+\[
+ c_i=\sigma_i x_i^2\prod_{j\ne i} d_{ij}
+\]
+with positive \(x_i\), signs \(\sigma_i\), and pairwise coprime squarefree \(d_{ij}=d_{ji}\) for \(i<j\). By primitivity and the square product, every prime with odd exponent somewhere has odd exponent in exactly two slots. Put \(D_0=\prod_{i<j}d_{ij},\ T=\prod_i x_i\); then \(TD_0\ll R^2\). Fix all sizes dyadically. One bound records all the \(d_{ij}\), and the two \(x_i\)'s with largest incident products, whose product is at least \(D_0\). Their menu is \(O(RD_0^{-1/2})\), leaving a binary quadratic norm with nonzero right side (the corresponding opposite sum is nonzero). A signed divisor count for square discriminant, or the count of principal ideals dividing the norm with a unit interval of logarithmic length \(O(\log R)\) in a quadratic field, is \(R^{o(1)}\) uniformly. Indeed all coefficients and both conjugate sizes are bounded polynomially in \(R\), the norm is a nonzero integer, and distinct real units with absolute value above \(1\) are uniformly separated multiplicatively (imaginary quadratic units are bounded in number). This first bound is \(R D_0^{1/2+o(1)}\).
+
+For the other bound take a smallest opposite product \(P_0=d_{12}d_{34}\le D_0^{1/3}\), and name the four other divisors \(a',b',c',d'=d_{13},d_{14},d_{23},d_{24}\). At fixed \(x_i,d_{12},d_{34}\) set the signed numbers \(A'=\sigma_1 d_{12}x_1^2,\ B'=\sigma_2 d_{12}x_2^2,\ C'=\sigma_3 d_{34}x_3^2,\ F'=\sigma_4 d_{34}x_4^2\). The zero sum reads \(A'a'b'+B'c'd'+C'a'c'+F'b'd'=0\). Then
+\[
+ U=(c_1+c_3)/(a'd'),\qquad V=(c_1+c_4)/(b'c')
+\]
+are nonzero integers by the coprime opposite pairs, and \(UV=C'F'-A'B'\). For example \(Ud'=A'b'+C'c'\), \(Ua'=-F'b'-B'c'\), and \(Vc'=A'a'+F'd'\), \(Vb'=-C'a'-B'd'\). The gcd of the four signed coefficients is \(1\) by primitivity of \((c_i)\). These two systems have Smith indices \(|U|\) on the pair \((b',c')\) and \(|V|\) on \((a',d')\), since each matrix has entry gcd \(1\) and determinant of absolute value \(|UV|\). Each pair determines the other. In either box the primitive integer pair count is \(O(1+\mathrm{area}/\mathrm{index})\): points of one lattice direction contribute only primitive signs, and otherwise the two successive minima give the area bound. Taking the smaller **area divided by its own index** gives at most \(O(1+\sqrt{D_0/(P_0|UV|)})\). There are only divisor-many \(U,V\) at fixed \(A',B',C',F'\), and \(|UV|\ge\sqrt{P_0T}\), as it is a nonzero signed sum or difference of the squares of \(d_{12}x_1x_2,d_{34}x_3x_4\). Including the fixed menu \(O(TP_0)\) gives
+\[
+ R^{o(1)}\left(R^2D_0^{-2/3}+R^{3/2}D_0^{-1/6}\right).
+\]
+Use the first bound when \(D_0\le R^{6/7}\), and this one otherwise. This proves the stated coefficient count.
+
+Finally (17) has a divisor-size completion once two neighboring true vertices are fixed. Write \(\alpha=r_2r_3,\ \beta=r_1r_3,\ \gamma=r_1r_2\). Fix the actual doubled roots \(\ell_\pm=x_0+x_1+x_2\pm x_3\), and put \(z=(\ell_++\ell_-)/2\). Substitute \(x_0=z-x_1-x_2\). Completing the square for \((x_1,x_2)\) gives a binary form with matrix
+\[
+ N_0=\begin{pmatrix}1+\alpha&1\\1&1+\beta\end{pmatrix},\qquad
+ \det N_0=-r_3^2,
+\]
+and right side \(\gamma\ell_+\ell_-\ne0\), since \(1+1/\alpha+1/\beta+1/\gamma=0\). The binary form splits into two independent rational linear factors. All coefficients and the shifts after completing the square have polynomial height in \(H\); clearing fixed denominators makes the two factors integers of a fixed nonzero polynomial-height product for actual integer \(X\). Thus at most \(H^{o(1)}\) completions remain per true pair. The total is
+\[
+ H^{2/3+o(1)} R^{10/7}\le H^{1.316666666\ldots+o(1)}.
+\]
+Neither a tuple-of-labels menu nor a general plane menu is used on this branch. This proves the large-product rank-two exclusion and completes the stated profile.
