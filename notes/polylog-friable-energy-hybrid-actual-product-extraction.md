@@ -512,3 +512,67 @@ For fixed unit \(r\), the ratio lane \(w\equiv rv\bmod q\) with **actual** \((v,
 **Actual positive contact.** Let \(s\) be a unit and count \(uv+u'v'\equiv s\bmod q\) with all four factors in \(A\). Fix \(\gamma<\eta/6\). Fixing a true \(v,v'\), the remaining pair satisfies \(u+(v'/v)u'=s/v\); the unit-right-hand-side affine bound pays it by \(q^{\theta-\gamma+o(1)}\). In particular the subfamily with the actual \((v,v')>q^g\) costs at most \(q^{3\theta-\gamma-\theta g+o(1)}\), for fixed \(g>0\): count the true smooth common divisor in dyads and the two shorter actual cofactors first, at cost \(q^{2\theta-\theta g+o(1)}\), then apply the single affine count. The same holds for \((u,u')\). The remaining lanes with those gcds at most \(q^g\) obey the just-proved restricted ratio bound; their counts are not independent.
 
 Write \(r_A(r)=\#\{v,v'\in A:v'/v=r\bmod q\}\). The exact ratio/product collision identity gives \(\sum_r r_A(r)^2=\sum_P m_q(P)^2\le q^{3\theta-\gamma+o(1)}\). For \(0\le\zeta<\gamma/2\), a true direction with \(r_A(r)\ge q^{\theta-\zeta}\) therefore comes from a menu of size at most \(q^{\theta-\gamma+2\zeta+o(1)}\). If \(r=v'/v\) is such a direction, fix that direction and the true \(u'\); the actual remaining equation is \(v(u+ru')=s\). Use the shifted product bound and recover \(v'\) uniquely. This pays at most \(q^{3\theta-2\gamma+2\zeta+o(1)}\). If both \(r=v'/v\) and \(t'=u'/u\) are thick, fix both directions. The unit intercept makes \(1+rt'\) a unit and \(uv=s/(1+rt')\); the original product bound pays the last two roots and the other two are recovered. This gives \(q^{3\theta-3\gamma+4\zeta+o(1)}\). Each compares strictly to the general \(q^{3\theta-\gamma+o(1)}\) contact bound in the stated range. These are actual subfamily estimates, not a forcing result for large gcd or thick ratios; the joint low-ratio contribution, the numerical weak energy threshold and strict S01 remain open.
+
+
+### Joint nonzero carries on the genuine reflected factor book
+
+Retain the frozen cutoff, true unit factor inventory, and the actual reflected extraction of the positive three-line sum above. As before \(\theta=1/3\). Use \(\xi>0\) for a fixed uniform saving in the [literal nonzero smooth gap bound](polylog-friable-energy-smooth-gap-pairs.md#4-uniform-nonzero-difference-and-positive-sum-counts), and \(\eta>0\) for a fixed uniform saving in the [fixed affine bound](polylog-friable-energy-smooth-gap-pairs.md#fixed-affine-readings-with-a-genuinely-shorter-root). They are available at all of the fixed polynomial heights below with the original cutoff, and we may decrease them to at most \(.1\). For the final two-layer comparison use a common \(\eta=\xi\), fixed before choosing any scales.
+
+**Count the actual carry integers, not two separate label menus.** Fix \(0<b<1/4\). For the actual rows \(uv\equiv P\bmod q\), choose a deterministic genuine prefix \(B(u)\in[q^b,yq^b]\) when \(u\ge q^b\), and collide the literal \(U=u/B(u)\). Put \(W_i=B_i v_i\le yq^{1+b}\). These are complete smooth unit integers. A collision gives \(W_1-W_2=kq\), \(|k|\le yq^b\). Literal \(W_1=W_2\) means an exact common integer product \(u_1v_1=u_2v_2\), which has only a divisor menu per first pair. If \(k\ne0\), fix only \(k\), use the uniform literal-gap bound at height \(yq^{1+b}\), and then recover each \((B_i,v_i)\) by actual divisors of \(W_i\). There is no independent \(B_1,B_2\) menu. For \(R\) a unit modulo \(q\) write \(L_R\) for the number of complete smooth unit \(W\le yq^{1+b}\) in that class, and \(J_R=L_R(L_R-1)\). The same argument gives
+\[
+ L_R\le q^{\theta b+o(1)},\qquad
+ J:=\sum_R J_R\le q^{\theta-\xi+(1+\theta-\xi)b+o(1)}.
+\]
+The first bound is the real unit AP bound. With \(P\) fixed, \(U\) is recovered uniquely in \([1,q]\) from \(P/W_1\bmod q\); thus the entire nonzero part of the pointwise cofactor collision costs at most \(Jq^{o(1)}\). With the shorter true cofactor menu \(q^{\theta(1-b)+o(1)}\), balancing its diagonal and this nonzero bound at \(b=\xi/(1+2\theta-\xi)\) strengthens the preceding uniform result to \(m_q(P)\le q^{\theta-\xi/(5-3\xi)+o(1)}\). The omitted short \(u\) term is smaller.
+
+**Pay a real reflected factor on the same source.** In the original extraction, \(P_*\) has size \(q^{\theta+f+o(1)}\); its actual products have weights \(q^{-\theta-a+o(1)}\) and the actual reflected products \(P'\) weights \(q^{-\theta-a'+o(1)}\). The exact reflection is \(c_1P+c_2P'=s\), with all coefficients and \(s\) units, and \(d=a-f\). Choose one *actual* right factor \(c'\in A\) for the reflected products and retain only \(P\)'s for which \(P'=c'w'\) with \(w'\in A\). Averaging the at least \(q^{\theta-a'-o(1)}\) real reflected representations per product over the true \(c'\)-menu gives at least \(q^{\theta+f-a'-o(1)}\) retained \(P\)'s. This uses \(P_*\) before the later \(X\)-neighborhood trim, not a different \(X\).
+
+For each retained \(P\) the direct row still has \(q^{\theta-a+o(1)}\) pairs. When \(b>3a\) with fixed slack and the short \(u\) menu is cheaper than the row (as in the applications below), Cauchy–Schwarz on \(U\) and the literal same-product divisor bound force
+\[
+ q^{2\theta-a-a'-d+\theta b-o(1)}
+\]
+genuine nonzero carry collisions across these rows. For a fixed ordered \(W_1,W_2\) in residue \(R\) and its divisor labels, \(P=RU\bmod q\) and the retained reflection is
+\[
+ c_1 R U+c_2c'w'=s\bmod q,\qquad U\le q^{1-b},\quad w'\in A.
+\]
+Let \(n_R\) count these two true smooth roots. The nonzero collision upper bound is \(q^{o(1)}\sum_R J_R n_R\), since \(U\) fixes the original \(P\) and each \(u_i=B_iU\). None of the positive terms here independently chooses a \(P\) and an unrelated reflected product.
+
+For use below, the actual modular affine count has a rectangular version on this same modulus and true shorter \(U\). Split \(U\) at \(q^c\) and collide the literal \(V=U/D(U)\). For fixed \(D_1,D_2\), the real integer \(D_2w'_1-D_1w'_2\) is in one prescribed class \((D_2-D_1)s/(c_2c')\bmod q\), of length \(O(yq^c)\) in the quotient. Literal zero forces \(D_1=D_2\) since \(s\) is a unit and both prefixes are below \(q\), and then the two pairs are identical. Nonzero values cost \(q^{\theta-\eta+(2\theta+1)c+o(1)}\) by the fixed affine bound and the genuine prefix and quotient menus. The cofactor has height \(q^{1-b-c}\); balancing gives \(c=(\eta-\theta b)/2\) and
+\[
+ n_R\le q^{\theta(1-b)-(\eta-\theta b)/6+o(1)}
+\]
+when \(\eta>\theta b\) and the short term is cheaper. Using this in \(\sum_R J_R n_R\) gives, by letting \(b\) approach \(3a\) from above in the small-dyad range,
+\[
+ (19-18\xi)a+6a'+6d\ \ge\ 6\xi+\eta-o(1).
+\]
+In particular, with common saving \(\eta=\xi\), a positive three-line obstruction has \(\tau\ge 7\eta/(25-18\eta)-o(1)\), since \(a\le\tau\), \(a'+d\le\tau+o(1)\). If this last inequality were violated, \(b\) close to \(3a\) and the displayed \(c\) are in the required range, with fixed slack. This first use of the reflected factor already improves the pointwise product threshold for the same saving.
+
+**A second cofactor collision on that same reflection.** In the preceding rectangular argument keep \(c\) free, and restrict first to \(U\ge q^c\). A fixed genuine nonzero affine record \((D_1,D_2,D_2w'_1-D_1w'_2,w'_1,w'_2)\) determines the unit \(A_0=RV=(s-c_2c'w'_1)/(c_1D_1)\); nonunit values can be discarded. It now suffices to sum \(J_R\) only over \(R\)'s for which this actual \(V\le q^{1-b-c}\) exists, not to pay all \(J\) again.
+
+For this purpose let \(K(A_0)\) count the true \((W,V)\) with \(W\le yq^{1+b}\), \(V\le q^{1-b-c}\), both smooth units, and \(WV\equiv A_0\bmod q\). For fixed \(R\) there is at most one such \(V\) since \(V<q\), so the desired sum is at most \((\max_R L_R)K(A_0)\). To bound \(K\), split \(W\) by a deterministic actual prefix \(E(W)\in[q^{b+c+t},yq^{b+c+t}]\) and collide its literal residual of height at most \(yq^{1-c-t}<q\). The true carry integers \(E_i V_i\) have height at most \(yq^{1+t}\). Their literal equality is again one real integer product with a divisor menu; a nonzero difference \(kq\) is counted by the true gap bound, with \(O(yq^t)\) choices of \(k\). For the latter the prefix and \(V_i\) are recovered by divisors, and the common residual is recovered uniquely from \(A_0/(E_iV_i)\bmod q\). Balancing at \(t=(\eta-\theta c)/(1+2\theta-\eta)\), and putting \(\Delta=\theta t=(\eta-\theta c)/(5-3\eta)\), gives
+\[
+ K(A_0)\le q^{\theta(1-c)-\Delta+o(1)},\qquad
+ \sum_{R:\ \exists V,\ RV=A_0}J_R\le q^{\theta(1+b-c)-\Delta+o(1)}.
+\]
+All \(V\)'s in this sum are the actual smooth short units just specified. The short \(W<q^{b+c+t}\) alternative is cheaper for the parameters used next.
+
+Write \(T=\sum_R J_R n_R^{\ge c}\), using the actual \(U\ge q^c\) count. The separate short term is at most \(Jq^{\theta c+o(1)}\). Weighted Cauchy–Schwarz over the actual residues, then the true \(V\)-collision and the last estimate for each nonzero record, give
+\[
+ T^2\le
+ J\,q^{\theta(1-b-c)+o(1)}
+ \left(T+q^{\,2\theta+\theta b-\eta+(\theta+1)c-\Delta+o(1)}\right).
+\]
+The \(T\)-term is the literal zero affine term. The other term pays each actual nonzero affine record once, then uses its own \(A_0\) to restrict the **same** \(R\)'s. This is a positive bound, without an independence claim about the two banks or a second unrestricted \(J\)-menu.
+
+Choose
+\[
+ \tau_*=\frac{\eta(27-15\eta)}{94-117\eta+36\eta^2},\qquad
+ b=3\tau_*,\qquad c=(12-9\eta)\tau_*-3\eta .
+\]
+For \(0<\eta\le .1\), these are positive, \(\eta>\theta c\), \(b+2c+2t<1\), and all the short-root terms above are cheaper. If \(\tau<\tau_*\), then \(b>3a\) with fixed slack. Put \(S=a+a'+d\le2\tau+o(1)\), \(A_*=2\theta-S+\theta b\), \(j=\theta-\eta+(1+\theta-\eta)b\), \(v=\theta(1-b-c)\) and \(w=2\theta+\theta b-\eta+(\theta+1)c-\Delta\). The collision lower bound after the cheaper short-\(U\) deletion is \(T\ge q^{A_*-o(1)}\). Direct substitution gives
+\[
+ A_*-j-v=2\tau_*-S,\qquad 2A_*-j-v-w=4\tau_*-2S .
+\]
+Both are strictly positive, contradicting the last quadratic bound. Thus every fixed \(\tau<\tau_*\) is available for the **same-modulus uniform** positive three-line estimate. The improvement over \(7\eta/(25-18\eta)\) is strict for \(0<\eta\le .1\): after cross-multiplication its numerator has the sign of \(17-42\eta+18\eta^2>0\).
+
+This uniform estimate returns through the unchanged genuine private-divisor menu for every fixed whole-stock saving below \(\min(1/300,.49\tau_*)\). It does not compare unknown constants with bounds obtained by averaging the moduli. For the benchmark \(\tau=.00605\), this uniform route would require a common input \(\eta>.0207616089876\ldots\); no such numerical value is supplied by the cited bounds. Neither the numerical weak whole-stock target nor strict S01 is asserted.
