@@ -492,3 +492,51 @@ For rank three use §4.2 unchanged, including the exact scale \(\Omega_8\), with
  =.386555555\ldots+8\zeta.
 \]
 At \(\zeta=.108\) these are \(1.319555555\ldots\) and \(1.250555555\ldots\), both strictly below the new cube supply exponent. The dyadic and fixed divisor losses remain subpower. No height averaging, prime thinning, or cross-coprime assumption enters this deterministic ordinary-cube implication. It gives no upper bound for the remaining family, where every independent direction is longer.
+
+### 7. A simultaneous full-rank theorem for genuine partial private labels
+
+Retain the complete frozen squarefree stock and suppose at the actual height \(H\) that \(E(\mathcal A_H)\ge H^{.99705}\). Except for at most \(H^{1.30+o(1)}\) actual cubes, the following holds **for every** qualifying choice of tags. Choose odd divisors \(\ell_s\mid q_s\) of the eight full private labels, with
+\[
+ \max_s\ell_s\le H^{.49},\qquad
+ \#\{s:\ell_s\ge H^{.10}\}\ge5,\qquad
+ D=\prod_s\ell_s\le y^8 H^{2.10}.
+ \tag{12}
+\]
+Here the choices can depend on the entire real cube; an unused label may equal \(1\). Let \(\Lambda\) require \(\ell_s\mid L_s(Z)\) for each actual vertex form \(L_s(Z)=z_0+s_1z_1+s_2z_2+s_3z_3\), using uncentered \(s\in\{0,1\}^3\) and \(Z\in\mathbb Z^4\). Then \(\Lambda\cap \{\|Z\|_2\le3H\}\) spans all of \(\mathbb Q^4\). The excluded count is for the existence of even one exceptional choice, not an estimate for each chosen tuple separately.
+
+In particular, after also discarding the \(H^{1.3215+o(1)}\) small-basis-radical portion in §6, at least \(H^{1.321533333\ldots-o(1)}\) real cubes have the asserted simultaneous property. For these cubes the full private product exceeds \(H^{7.668666\ldots}\), so each label exceeds \(H^{.668666\ldots}\). Removing the factor \(2\) if necessary, each has a true divisor in \([H^{.2625},yH^{.2625}]\) by prime-factor crossing. Those choices satisfy (12) for large \(H\); thus the quantifier includes a genuinely available range of labels. The claim is about **partial** lattices only, not the existence of a second short direction after all remaining prime divisibilities are reimposed.
+
+**Ranks at most two.** The true cube vector \(X\) has norm at most \(2H\), so belongs to the span \(P\) of the short body in the statement. The exact label tuple determines \(P\). Its product \(D\) is squarefree and frozen smooth, and knowing \(D\) and the one owner of each prime recovers the tuple: the total menu is \(H^{.70+o(1)}\) by (2) and \(8^{\omega(D)}=H^{o(1)}\). The five or more forms with labels at least \(H^{.10}\) span the full original dual, since a nonzero affine function on the Boolean cube has at most four zeros. Their restrictions therefore span \(P^*\). If \(r=\dim P\le2\), take \(r\) independent actual evaluations among them. They are smooth multiples of the already named labels and each has a genuinely smooth quotient at height at most \(H^{.90}\). They determine \(X\) in \(P\). The count is at most \(H^{.70+.30r+o(1)}\le H^{1.30+o(1)}\).
+
+**Exact normal projection in rank three.** Let \(\nu\in\mathbb Z^4\) be a primitive normal to \(P\), let \(w_s=(1,s_1,s_2,s_3)\) be the original form row, and define
+\[
+ g_s=\gcd\bigl((w_s\wedge\nu)_{ij}:i<j\bigr),\qquad
+ t=\prod_s \gcd(\ell_s,g_s).
+\]
+No \(g_s\) vanishes because \(w_s(X)>0\). Reduction of \(P\cap\mathbb Z^4\) at any prime \(p\) is exactly \(\ker(\nu\bmod p)\), by primitivity. For \(p\mid\ell_s\) the restriction on this saturated lattice is automatic exactly when \(p\mid g_s\); otherwise it costs index \(p\). The labels are squarefree and pairwise coprime, so CRT gives index \(D/t\) on the saturated lattice, whose Euclidean covolume is \(\|\nu\|_2\). The full lattice has index \(D\). Taking the quotient of the two covolumes, its projection onto the line normal to \(P\) has spacing exactly \(t/\|\nu\|_2\).
+
+Let \(\lambda_i\) be its successive minima for the Euclidean unit ball. Any nonzero actual lattice vector has some nonzero evaluation among the five heavy slots, so \(\lambda_1,\lambda_2\gg H^{.10}\). Rank three means \(\lambda_4>3H\). Minkowski's second theorem now gives \(\lambda_3\ll D/(H^{1+.20})\le H^{.90+o(1)}\). A lattice vector with the first nonzero normal projection can be reduced tangentially by rounding its coefficients in three independent vectors of length \(O(\lambda_3)\) in \(P\); these need not generate the entire tangent lattice. Its resulting tangential component is \(o(H)\), while the vector cannot have length at most \(3H\) outside \(P\). Consequently
+\[
+ t\gg H\|\nu\|_2,\qquad \|\nu\|_2\ll D/H .
+ \tag{13}
+\]
+
+**The small three-integer menu for the normal.** Set \(u=(\nu_0,2\nu_1-\nu_0,2\nu_2-\nu_0,2\nu_3-\nu_0)\), a fixed invertible change applied to the *normal*, not to \(X\). Each prime \(p\mid t\) has one true owner \(s\) and \(\nu\bmod p\) is a nonzero scalar multiple of \(w_s\). Thus \(u_0\) is a unit modulo \(p\), and \(u_i/u_0\equiv 2s_i-1\bmod p\) for \(1\le i\le3\). In particular \(t\mid u_i^2-u_0^2\). Not all three differences can vanish: that would make \(\nu\) proportional to a vertex row and that vertex evaluation on \(X\) zero. Hence \(t\ll\|\nu\|_2^2\), and (13) gives \(t\gg H^2\).
+
+If any two of the four squares \(u_i^2\) are equal, the corresponding exact sign agreement or disagreement forces every prime of \(t\) to be owned by one of the same four slots, since \(t\) is odd and all these residues are units. But then \(t\le H^{4(.49)}=H^{1.96}\), impossible. Thus the three signed integers
+\[
+ a_i=(u_i^2-u_0^2)/t,\qquad i=1,2,3,
+\]
+are all nonzero and pairwise distinct, and \(|a_i|\ll \|\nu\|_2/H\ll D/H^2\le H^{.10+o(1)}\). Also \(u_0\ne0\) by its unit property and \(t>1\).
+
+For a fixed triple put \(A=a_1a_2a_3\). The rational coordinates
+\[
+ \xi=A t/u_0^2,\qquad \eta=A u_1u_2u_3/u_0^3
+\]
+lie on the nonsingular curve
+\[
+ \eta^2=(\xi+A/a_1)(\xi+A/a_2)(\xi+A/a_3).
+\]
+This follows by substituting \(\xi+A/a_i=(A/a_i)(u_i/u_0)^2\). The three roots are distinct and rational. Both the described Weierstrass coefficients and the rational \(x\)-coordinate have polynomial height in \(H\), uniformly. [Naccarato, Theorem 1.1](https://arxiv.org/abs/2105.04032) bounds the number of rational points with \(x\)-height at most \(B\) by \(B^{C/\log\log B}\) once \(B\ge\max(e^e,(eH(E))^{c_0})\), with absolute constants. A fixed sufficiently large power of \(H\) works for \(B\) for all these curves, giving \(H^{o(1)}\) points for a fixed triple. Such a point recovers \((u_i/u_0)^2=1+a_i\xi/A\), so there are only finitely many projective sign possibilities; primitive \(\nu\) is then fixed up to sign. The entire normal menu is therefore \(H^{.30+o(1)}\), with no separate label or \(t\) menu. For each normal, three independent original smooth vertex evaluations determine \(X\) at cost \(H^{1+o(1)}\). This proves the claimed uniform exceptional count in rank three.
+
+The automatic-divisor observation alone is already used in the [long weighted prefix reduction, §8](polylog-friable-energy-physical-two-axis-trace.md#8-forced-rank-at-long-private-prefixes). There it bounds the possible rank at total label exponent \(6.72\), without counting the rank-three normal menu at these shorter labels. Here the exact normal projection and three simultaneous square differences give an actual upper count at the scale (12), for the unweighted ordinary cubes of §6. This does not transfer the four directions across any union of label sets, control the full-private second minimum, or prove a new energy upper bound.
