@@ -774,3 +774,60 @@ For \(z=0,1\), put \(u=\gamma+k\). Since \(k\ge-o(1)\), (20) is at most \((4-z/2
 If \(z=2\), there are at most four distinct nonzero absolute evaluations of \(v\). By flipping the cube put one zero at the origin. The second is at Hamming distance one, two, or three: in the first case one coordinate direction vanishes, giving at most three absolute values; in the second two directions are opposite, giving values among \(|a|,|b|,|a+b|,|a-b|\); in the third the three directions sum to zero, again giving at most three. Real owner tags in slots sharing an absolute value are pairwise coprime, so their product divides that value. Consequently \(t\ll H^{.775+o(1)}(C\|v\|)^4\), which gives \(\gamma\ge(\beta+1.225)/4-o(1)\). Now (21) alone is bounded above by \(.8884375+o(1)\). The counts cover both receivers on the same original \(t\) and pencil, without multiplying unrelated bounds or requiring any auxiliary plane to contain a smooth cube.
 
 Thus all short wedge cases in this balanced physical area range are paid. The larger-area middle, the general high-second-minimum branch, and the original strict cross-coprime four-root S01 hypothesis remain open.
+
+
+## 12. Two actual owner windows and the common hyperplane
+
+Retain the same ordinary squarefree good-basis source and the same actual short rank-two plane \(P\). Write \(d=\log_H D\) for a dyadic label-product exponent and \(\beta=\log_H B\) for the area exponent. For balanced actual odd labels, the following two whole short rank-two ranges can be removed:
+\[
+\begin{array}{ll}
+D\le H^{5.31},\quad B\le H^{1.118}: & H^{1.318667+o(1)},\\[2pt]
+4.05\le d\le5.31,\quad
+\beta\le\min\{1.115+.455(d-4.05),\, .738+.15d\}: & H^{1.320+o(1)} .
+\end{array}                                                        \tag{22}
+\]
+The counts are simultaneous for all actual balanced label choices. In particular balanced \(D\le H^{3.117}\) leaves short rank at least three outside the first exception, by \(B\ll D/H^2\) and the macro rank-one exclusion of §10. The second range uses the true automatic-product gain for larger \(D\); the conclusion there is the specified area exclusion, not a statement that all short rank-two planes are absent.
+
+We give both calculations together. Discard \(B\le H^{.999}\) using §9. Let \(\sigma\) bound the exponent of each genuine balanced tag and write \(t\gg BH^\xi\) for the actual automatic part on \(P\). In the first range use \(\sigma=.66375,\ \xi=2\); in the second use \(\sigma=d/8,\ \xi=d-2\) by (14). Work in fixed dyads throughout. Use centered subchoices of the same actual owner primes as in §10, with high center based at \(BH^{1.94}\) and low center at \(BH^{\delta_l}\), using \(\delta_l=1.65\) in the first range and \(1.90\) in the second. The legal interval at each center has log width \(3\log y\), and the centered interval is the middle \(\log y\) of that width. Use the same radius \(O(B)\), fixed once in the area dyad, at both centers. The actual \(w_P\) is present, and in each window the short wedge span is totally isotropic since the true subset product exceeds \(B^2\) by a fixed power.
+
+**A common hyperplane across ranks two and three.** If a legal choice in the high window has wedge rank one, (19) and the high real label menu give exponent \((2+1.94)/3=1.313333333\ldots\). The rank-three shared-line type is impossible in either window. As in §10, the primitive shared line \(v\) would have \(\|v\|\ll BH^{-\delta/2}\) for the corresponding \(\delta\), by the local rank loss at each selected prime and the covolume \(\|v\|^2\). Crucially \(v\) lies in the original actual \(P\), since \(w_P\) is in the wedge span. Thus it is the full \(t\), not just the subset product, whose owner primes divide the respective actual evaluations on \(v\). Three zero evaluations would give a bounded primitive direction and contradict \(t\gg BH^\xi\). With at most two zeros and \(\beta-\delta/2<\sigma\), one has \(t\ll H^{2\sigma+o(1)}(C\|v\|)^6\). This contradicts \(t\gg BH^\xi\) since \(3\delta>5\beta+2\sigma-\xi\) in both windows of the stated ranges.
+
+Hence high legal ranks are two or three, each with a uniquely determined physical hyperplane \(\nu^\perp\): the sum of the two planes in a rank-two pencil, or the hyperplane whose exterior square is the rank-three space. When short spans of either rank are nested their hyperplanes agree (for \(2\subset3\) use the uniqueness of the physical sum). The centered high choices are connected by the genuine one-prime add/delete paths of §10. Thus they all have the same hyperplane, even when their ranks differ. Write \(F\) for the product of primes of the full original \(t\) nonautomatic on that hyperplane.
+
+For a prime in an actual choice, automaticity on \(\nu^\perp\) gives no index in its saturated wedge span. At a nonautomatic prime the index is \(p\) in rank two, because \(w_P\bmod p\ne0\), and it is \(p^2\) in rank three. In the latter case the exterior squares of two distinct reduced hyperplanes in four-space intersect in the exterior square of their intersection, which has dimension one. This is a lattice index statement: both the primitive hyperplane and the saturated wedge spans have the cited reductions at every prime. It follows from the short vectors that the subset product of nonautomatic primes is \(O(B^2)\) in either high rank. If \(F\) reached the lower edge of the centered high window, selecting only its real primes greedily would contradict that bound. Hence choose a high centered subset containing all \(F\); in particular \(F\ll B^2\). Inside this chosen high subset choose a centered low subset still containing all \(F\), possible since \(BH^{\delta_l}\gg B^2\) and the two windows have a fixed exponent gap.
+
+The low short wedge span contains the high short wedge span. If either has rank three, it has the same physical hyperplane (the shared-line type was excluded). In that rank-three choice the exact index is \(F^2\), so \(F\|\nu\|\ll B^{3/2}\). The product \(t'=t/F\) on the real hyperplane containing the cube now uses the full original automatic \(t\), giving
+\[
+ t'\gg H^\xi\|\nu\|/\sqrt B,\quad
+ t'\gg H^{2\xi}/B,\quad
+ |a_i|\ll \|\nu\|\sqrt B/H^\xi .
+\]
+As in §10, the first inequality and \(t'\ll\|\nu\|^2\) give the second, and the \(a_i\) are the same normal square differences as in §§7–8. Repeats are excluded since \(2\xi-\beta>4\sigma\) in each range. Using the same dyad \(\eta=\log_H\|\nu\|\) both in the elliptic three-integer menu and in the actual root count (15) gives total exponent
+\[
+ 1+(23/8)\eta+(25/16)\beta-(25/8)\xi
+ \le 1+(47/8)\beta-(25/8)\xi .
+\]
+In the first range this is at most \(1.31825\); in the second it is at most \(1.144375\), attained at the low end of the interval. If a nonzero integer required by the elliptic menu has an upper bound tending to zero the branch is empty.
+
+**Both choices have rank two.** In this case they have the same pencil \(W\), the low choice already includes the full \(F\), and its wedge-lattice area is \(\Delta=F\|v\|\|\nu\|\) as in §10. Set \(k=2\beta-\log_H\Delta\), \(\gamma=\log_H\|v\|\), and \(u=\gamma+k\); \(k\ge-o(1)\). When \(k\le k_0\), count this smaller true subset using (19) and the primitive wedges of its actual \(W\). This gives \((2+\delta_l)/3+k_0\), with \(k_0=.102\) in the first range and \(k_0=.020\) in the second.
+
+For \(k>k_0\) refine the two menus of §11. In the line count let \(z\le2\) be the true zero slots, \(\tau=\log_H t\ge\beta+\xi-o(1)\), and \(\tau_z\) the total exponent of the groups at zero slots. The labels at nonzero actual line values are recovered by divisors after the line is specified; a chosen low subset is then a divisor of the same full \(t\) with inherited owners. For \(z=0\) use the same four-slot basis as §11. For \(z=1\), include the true zero slot in the basis. Among the other seven rows, modulo the zero row, any two have rank two and any four have rank three (any five original cube rows span four). Thus their rank function is everywhere at least \(3/7\) times size. The minimum-cost greedy basis has cost at most \(3/7\) of the sum of the seven costs, by summing the rank bounds over sorted cost prefixes. With the same signed integer quotient count of §11 this gives joint line-and-true-label exponent \(3\gamma-(2/7)\tau+(13/21)\tau_z\).
+
+For \(z=2\), use the actual absolute-value grouping of §11. If there are four distinct nonzero absolute classes, the two zero rows leave a two-variable space in which the four distinct forms are, up to signs, \(a,b,a+b,a-b\); any two are independent. Their group labels are products of the genuinely disjoint owner tags, so each group product divides its actual value. Choose two classes with at most half the total cost. Their signed values determine \(v\); later allocation of a recovered group product has only a divisor cost. This gives \(2\gamma-\tau/3+(2/3)\tau_z\). If instead there are at most three classes, use directly \(\gamma\ge(\beta+\xi-2\sigma)/3-o(1)\) from their actual absolute values.
+
+For the first three cases (respectively \(z=0,1\) and four classes at \(z=2\)), including the actual plane menu and (19), the exponent is \(s u+c-(s-1)k\), bounded as follows:
+\[
+ (s,c)=
+ \left(4,\frac{2-2\beta-\xi}{3}\right),\quad
+ \left(3,\frac23-\frac{13}{21}\beta-\frac27\xi+\frac{13}{21}\sigma\right),\quad
+ \left(2,\frac{2-2\beta-\xi}{3}+\frac43\sigma\right).
+\]
+For \(u<.5\) these already pay (use the lower area cut \(\beta>.999-o(1)\)). For \(u\ge.5\), the hyperplane count is also available: \(t'=t/F\gg t^2\|v\|^2/\Delta^2\) exceeds the four-slot repeat threshold since \(2\xi-2\beta+2u>4\sigma\) in both ranges. The exponent of this receiver, with \(|a_i|\ll\Delta^2/(t\|v\|^2)\), is \(A-(25/4)u\), where \(A=1+(37/4)\beta-(13/4)\xi\). In the at-most-three-class case the stated lower bound on \(\gamma\), with \(k>k_0\), already pays by this hyperplane receiver.
+
+In the other cases take the smaller of the line and hyperplane bounds on the same dyads. The intersection of their increasing and decreasing affine bounds has exponent
+\[
+ A-\frac{25}{4}\cdot\frac{A-c+(s-1)k}{s+25/4}.
+\]
+It decreases in \(k\) and increases in \(\beta\) for each of the three specified \(c\)'s. For the first range, evaluating at \(\beta=1.118,\ k=.102\) gives upper bounds \(1.248309,\ 1.306727,\ 1.202233\), respectively. For the second range, the intersection exponent is affine and decreasing along each piece of the upper area curve. At \(d=4.05,\ k=.020\) the three bounds are \(1.315122,\ 1.281559,\ 1.048031\), respectively. This proves (22), including all low and high ranks, not just cubes with a prescribed change in wedge rank.
+
+The true balanced area range in (22) is an ordinary cube result. Neither appearance of a plane in these ranges, nor the general high-second-minimum alternative, nor the strict cross-coprime four-root S01 hypothesis has been proved.
