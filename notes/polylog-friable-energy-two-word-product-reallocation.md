@@ -479,3 +479,193 @@ This checks the arithmetic predicates for these comparisons only;
 it gives no asymptotic coverage, no forced comparison for the
 remaining words, and no proof of S01.
 
+
+## 5. A third primitive book with the same actual difference
+
+**A local comparison, not a bound for the full thick tail.**
+Work in the actual squarefree palette and macro range above, with
+\(b\in[.0669,.0671]\), \(\lambda=.748\),
+\(\alpha=(1-2b)/3\), and \(c_j=(1-2jb)/3\) for \(j=2,3\).
+An original strict word consists of two actual books at the same
+positive difference \(h\), with its original cross-shore gate. Mark a
+word when one of its primitive books has a third, distinct, primitive
+book at that same \(h\) in the same palette through \(H\), satisfying
+the comparison below. The comparison itself need not be compatible
+with both original books. No third book from outside the actual
+palette is admitted. Count the marked original word once.
+
+Order the two comparison starts \(a<c\), put \(b_1=a+h,\ f=c+h\),
+and write the increasing product ratio \(cf/(ab_1)=A/C\) in lowest
+terms. Thus the numerator is always that of the *larger* product.
+Use actual dyadic exponents \(A\asymp H^m,\ A-C\asymp H^\sigma\);
+constant endpoint factors are harmless. For \(m+\sigma\le2\), the
+two following exponents (and arbitrarily small fixed ambient slack)
+suffice for the marked original count on the simultaneous good
+palette, in the ranges used below:
+\[
+ \begin{aligned}
+ E_{\rm sat}&=c_2+\alpha(1+(m+\sigma)/2),\\
+ E_{\rm rem}&=c_2+\alpha(m+\sigma)
+      +\max\{0,(\alpha+c_3)(2-m)/4-c_3\sigma/2\}.
+ \end{aligned}
+\]
+Take the maximum, not the minimum, of the two branch bounds.
+In particular \(A\le H^{.728}\) costs at most
+\(H^{.747167734+o(1)}\) with arbitrarily small fixed exponent slack,
+strictly below \(.748\), without a \(Q_B\) gate. Here and below an
+arbitrarily small fixed loss \(V^\xi\) is absorbed on the fixed macro
+range by choosing the simultaneous good event sufficiently strong.
+
+**The four actual cross gcds.** Write \(p=(a,c),\,q=(a,f),\,
+r=(b_1,c),\,s=(b_1,f)\). Primitivity of the two books and squarefreeness
+give the actual products
+\[
+ a=pqx,\qquad b_1=rsy,\qquad c=prz,\qquad f=qsw,\qquad A=zw,\ C=xy .
+\]
+The four gcds are pairwise coprime and the four private factors involve
+no prime common to the opposite book. The positive integers
+\[
+ t=(c-a)/(ps),\qquad u=(a+f)/(qr)
+\]
+exist since \(f-b_1=c-a\) and \(b_1+c=a+f\).
+The identity \((c-a)(a+f)=cf-ab_1\) gives \(tu=A-C\).
+After fixing \(A,C\), the factorizations \(x,y,z,w,t,u\) are
+divisor-many. Fix \(A\) in the true bank at cost \(H^{\alpha m}\);
+\(C\) lies in a translated interval of length \(O(H^\sigma)\) in that
+same bank and costs \(H^{\alpha\sigma}\), by the genuine divisor-prefix
+short-interval cap. These costs have arbitrarily small slack throughout.
+Do not take a full-height menu for the difference. No assumption that
+\(t\) or \(u\) is smooth is needed.
+
+The two ways of recovering the opposite diagonal are exact:
+\[
+ uq=pz+sy,\quad ur=px+sw,\qquad ts=rz-qx,\quad tp=qw-ry .
+\]
+Write \(D_1=\log_H(ps),\,D_2=\log_H(qr),\,
+T=\log_H t,\,U=\log_H u\), up to dyadic endpoint losses. Then
+\(D_1+D_2\le2-m+o(1)\) and \(T+U=\sigma+o(1)\). Either diagonal
+determines the entire pair of physical books. Use the same actual
+simultaneous [affine shape cap](polylog-friable-energy-sparse-fixed-shape-stars.md#put-the-deterministic-saving-on-the-actual-fresh-cofactors):
+three distinct nonproportional forms on a genuine window of \(J\)
+indices cost \((1+J)^{c_3}\) up to slack. Two genuine forms
+\(v,v+h\) at the recovered \(h\ne0\) cost \(H^{c_2}\) for the other
+original book. This last cost is paid only once, and in particular
+there is no assumption that the third comparison is forced.
+
+**Active and saturated diagonals.** On the \(p,s\) diagonal write its
+ordered height exponents as \(i\le j\), \(D_1=i+j\). For example, fix
+\(p\) when it is smaller. The two congruences modulo \(u\), with
+coefficients \(y,w\) on \(s\), fix one residue class of \(s\):
+\((y,w)=1\), even if either separately is not a unit modulo \(u\).
+Write \(s=s_0+un\); the three genuine roots \(s,q,r\) are affine in
+\(n\) with slopes \(u,y,w\). Their pair determinants are nonzero
+by \(p>0,\ x,z>0,\ zw-xy\ne0\). After dividing fixed contents the
+forms are nonproportional; dropping those contents is a positive
+upper cover. The other choice of smaller coordinate works identically.
+For \(j\ge U\), the genuine index length is \(O(1+H^{j-U})\) and
+the exponent is at most
+\[
+ \alpha i+c_3(j-U)\ \le\ (\alpha+c_3)D_1/2-c_3 U .
+\]
+There is a symmetric estimate with \(D_2,T\) using the two signed
+equations for \(p,s\); the nonzero pair determinants again use
+\(zw-xy\ne0\).
+
+If \(j\le U\), the \(p,s\) diagonal instead costs at most
+\(\alpha\min\{D_1/2,(D_1-U)_+\}\) in the exponent. Indeed fixing the
+smaller coordinate leaves \(O(1)\) possibilities for the larger.
+For the second bound choose a genuine smooth divisor prefix \(P\)
+of the smaller coordinate just beyond a constant times the dyadic
+upper bound for \(ps/u\), or take the whole smaller coordinate if it
+falls below this cutoff. Prefix overshoot is at most the frozen prime
+cutoff; in the latter case the preceding \(O(1)\) completion applies.
+Use \(P=1\) when the target is below one. For fixed proper prefix,
+two candidates with the same prefix have
+\(u\mid(p_1s_2-p_2s_1)\) by the two genuine congruences and Bézout
+(use \((x,z)=1\) or \((y,w)=1\)). Both \(p,s\) are units at \(u\)
+by the primitive books and \(u\mid a+f=b_1+c\), so the same
+divisibility holds after cancellation of \(P\). The two positive
+cross-products after cancellation are strictly below \(u\), by the
+prefix choice, hence equal. Coprimality of the two diagonal entries
+forces equality of the reduced pair, and the original pair follows.
+This injection is not inferred just from a zero-length progression.
+The mirror uses units \(q,r\) at \(t\mid c-a=f-b_1\).
+
+If both diagonals saturate, take the cheaper. If either positive-part
+argument is negative, its cost is bounded; otherwise average the two
+\(D_i-U_i\) bounds to get at most \(\alpha(2-m-\sigma)/2\), where
+\((U_1,U_2)=(U,T)\). This gives \(E_{\rm sat}\). For a mixed case,
+a saturated diagonal with \(D_i\ge U_i\) also satisfies the active
+upper expression since \(D_i\le2U_i\) and \(\alpha\ge c_3\); if
+\(D_i<U_i\) it costs zero in the exponent. Otherwise average the
+two active expressions. This proves \(E_{\rm rem}\). Dyads, endpoint
+choices, the finitely many book orderings and factor menus are
+absorbed in the slack. The two worst exponents at \(m=\sigma=.728\)
+are \(.7430645334\) and \(.7471677334\) respectively at \(b=.0669\);
+the upper expressions are increasing on the indicated endpoint ranges.
+
+**Near actual starts, two distinct scales.** In a real primitive
+\(h\)-row with \(F_h\ge H^\rho\) sort the book starts. Except for
+\(O(H/K)\) starts each has at least two distinct other starts within
+\(K=H^\kappa\): use forward rank span two, with backward span two
+at the last two indices; the sum of these spans is \(O(H)\).
+The number of original strict edges incident to exceptional starts
+is \(O((H/K)F_h)\) in that row, even if an extra compatibility mask
+reduces its degree. For \(\kappa+\rho>1\) this is
+\(O(H^{1-\kappa-\rho}F_h^2)\); the ordinary unmasked non-diagonal
+\(Q_B(H)\) pays its sum over these thick rows, not the masked graph
+alone. At a retained start at least one of the two near books differs
+from its original partner. Only that book's primitivity, not a new
+joint cross-shore condition, is used.
+
+For original roots \(\ge H^{1-\zeta}\) with
+\(K=o(H^{1-\zeta})\) the comparison roots are
+\(\ge H^{1-\zeta}/2\). Since \((A-C)/A=(c-a)(a+f)/(cf)\),
+\[
+ \sigma\le m-(1-\kappa-2\zeta)+o(1).
+\]
+Consequently, apart from the relative isolated-start payment above,
+the following *marked* parts of the original words are paid:
+* For \((\rho,\kappa,\zeta)=(.22,.7801,.00001)\) take \(A\le H^{.845}\)
+  and the slightly weakened gap gain \(.2198\). The two costs are
+  \(.74511454\) and \(.74724196\), both strictly less than \(.748\).
+  The isolated-start relative factor is \(O(H^{-.0001})\).
+* For \((\rho,\kappa,\zeta)=(.2415,.761,.0001)\) take \(A\le H^{1.04}\).
+  The gain is \(.2388\), with endpoint constants absorbed in slack.
+  The costs are \(.7986745734\) and \(.8130000934\), both below
+  \(.81865\), **not** below \(.748\). This pays only on the genuine
+  \(Q_B(H)\ge H^{.81865}\) layer by the finite-endpoint \(X_B\)
+  comparison above (three-slot isolation). The isolated-start factor is \(O(H^{-.0025})\).
+Use the actual \((H,B)\) throughout, taking the simultaneous good
+event for sufficiently small slack. On its rare complement charge
+only marked original words by \(\int Q_B\,d\nu/X_B\le1\), never the
+auxiliary comparison-pair count. An existential mark loses no
+factor for the number of witnesses.
+
+For an arithmetic check take \(H=4479,\ V=H^3,\ y=126,\ h=2339\).
+The books starting at \(742,1106\) have upper ends \(3081,3445\)
+and reduced product ratio \(5/3\). The additional shared book
+starting at \(58\) has upper end \(2397\); each of the two words
+with this book is squarefree and satisfies the strict cross-shore
+gate. In the two-pivot test above, even allowing the two books to
+change alignment, the least products of unequal-ratio pivot
+denominators for these two words are \(53\) and \(79\) in the two
+directions. The old absolute costs at \(b=.0669\) are therefore
+\(\alpha(2+\log_H(5\cdot53))=.76909558\ldots\) and
+\(\alpha(2+\log_H(3\cdot79))=.76526042\ldots\).
+This only separates the specified tests; it is not an asymptotic
+density or a statement about all older gates.
+
+**Limit of the near-neighbor inference.** A genuine fixed support
+bank \(S\) made from a bounded number of actual books has polynomial
+height. In an interval of \(K\) starts, only \(H^{o(1)}\) primitive
+books can have \(\gcd(a(a+h),\operatorname{rad}(S))>K\): choose its
+actual divisor and its assignment to the two coprime ends at
+divisor-many cost. These impose one class modulo that divisor,
+containing \(O(1)\) starts. Thus in a *polynomial-size* local pool one
+can even choose boundedly many books successively with common support
+at most \(K\) against all previous books; for macroscopically large
+ends their fresh products can be large. This does not assert such a
+pool at every retained start. Nearness supplies real witnesses, not
+small reduced numerators: the high-ratio, low-shared-support residual
+and the general S01 estimate remain open.
